@@ -2,7 +2,7 @@
   "id": "legendary_hero_hulls",
   "name": "Notable Crews",
   "author": "Kete",
-  "version": "0.18.5",
+  "version": "0.18.6",
   "description": "Notable captains, ships and missions; first officers with remembered captain familiarity; NPC shipboard crews; named senior specialists and personal conversations.",
   "gameVersion": "0.98.5a-RC4",
   "modPlugin": "legendaryhulls.HeroPlugin",
