@@ -1,0 +1,15 @@
+{
+  "displayName": "Standard",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": true,
+  "hullId": "lh_jackdaw",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "lh_jackdaw_Standard",
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

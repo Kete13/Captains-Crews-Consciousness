@@ -1,0 +1,19 @@
+{
+  "baseHullId": "mule",
+  "skinHullId": "lh_false_manifest",
+  "hullName": "Concealed Mule",
+  "descriptionId": "lh_false_manifest",
+  "tech": "Unique / The Ghost Convoy",
+  "spriteName": "graphics/ships/legendaryhulls/lh_false_manifest.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_group_false_manifest",
+    "lh_ship_of_legend",
+    "shielded_holds"
+  ]
+}

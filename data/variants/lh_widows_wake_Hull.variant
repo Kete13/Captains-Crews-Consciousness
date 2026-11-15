@@ -1,0 +1,15 @@
+{
+  "displayName": "Hull",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": true,
+  "hullId": "lh_widows_wake",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "lh_widows_wake_Hull",
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "displayName": "Hull",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": true,
+  "hullId": "lh_afterimage",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "lh_afterimage_Hull",
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

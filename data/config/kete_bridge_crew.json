@@ -1,0 +1,16 @@
+{
+  "monthlySalary": 50,
+  "promotionChance": 0.0625,
+  "captainPortraitSize": 36,
+  "crewPortraitScale": 0.8,
+  "firstAdvancementChance": 0.125,
+  "secondAdvancementChance": 0.03125,
+  "nonBattleRecruitmentChance": 0.015625,
+  "nonBattleRecruitmentCooldownDays": 7,
+  "traitChanceOnAdvancement": 1.0,
+  "officerEventChance": 0.04,
+  "officerEventCooldownDays": 15,
+  "debugEvents": false,
+  "debugEventMessages": false,
+  "debugOfficerRecruitment": false
+}

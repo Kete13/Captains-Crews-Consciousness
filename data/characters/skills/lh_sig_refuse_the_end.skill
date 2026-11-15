@@ -1,0 +1,16 @@
+{
+	"id":"lh_sig_refuse_the_end",
+	"governingAptitude":"combat",
+	"compressHullmods":false,
+	"elite":false,
+	"effectGroups":[
+		{
+			"name":"Level 1",
+			"requiredSkillLevel":1,
+			"effectBasedOnLevel":false,
+			"effects":[
+				{"type":"SHIP", "script":"legendaryhulls.CaptainSkills$Voss"},
+			]
+		},
+	],
+}

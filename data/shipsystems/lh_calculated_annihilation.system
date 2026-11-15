@@ -1,0 +1,6 @@
+{
+  "id": "lh_calculated_annihilation",
+  "type": "STAT_MOD",
+  "aiType": "HIGH_ENERGY_FOCUS",
+  "statsScript": "legendaryhulls.LegendSystems$Annihilation"
+}

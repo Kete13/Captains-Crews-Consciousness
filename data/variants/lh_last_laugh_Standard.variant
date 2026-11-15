@@ -1,0 +1,33 @@
+{
+  "displayName": "Standard",
+  "fluxCapacitors": 0,
+  "fluxVents": 10,
+  "goalVariant": true,
+  "hullId": "lh_last_laugh",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "lh_last_laugh_Standard",
+  "weaponGroups": [
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 001": "lightneedler",
+        "WS 002": "lightneedler",
+        "WS 003": "lightneedler",
+        "WS 004": "lightneedler"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 006": "pdlaser"
+      }
+    }
+  ],
+  "tags": [
+    "always_recoverable"
+  ]
+}

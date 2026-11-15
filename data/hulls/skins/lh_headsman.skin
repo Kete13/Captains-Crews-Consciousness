@@ -1,0 +1,19 @@
+{
+  "baseHullId": "sunder",
+  "skinHullId": "lh_headsman",
+  "hullName": "Marksman Sunder",
+  "descriptionId": "lh_headsman",
+  "tech": "Unique / Independent",
+  "spriteName": "graphics/ships/legendaryhulls/lh_headsman.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_sentence_passed",
+    "lh_ship_of_legend",
+    "lh_hunting_pair"
+  ]
+}

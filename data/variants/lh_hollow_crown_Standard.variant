@@ -1,0 +1,64 @@
+{
+  "displayName": "Standard",
+  "fluxCapacitors": 5,
+  "fluxVents": 25,
+  "goalVariant": true,
+  "hullId": "lh_hollow_crown",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "lh_hollow_crown_Standard",
+  "weaponGroups": [
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 004": "flak",
+        "WS 005": "flak",
+        "WS 008": "flak",
+        "WS 009": "flak",
+        "WS 010": "flak",
+        "WS 011": "flak"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 002": "gravitonbeam",
+        "WS 003": "gravitonbeam",
+        "WS 006": "gravitonbeam",
+        "WS 007": "gravitonbeam"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 012": "hurricane",
+        "WS 013": "hurricane"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 014": "pdlaser",
+        "WS 015": "pdlaser",
+        "WS 016": "pdlaser",
+        "WS 017": "pdlaser"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 000": "tachyonlance",
+        "WS 001": "tachyonlance"
+      }
+    }
+  ],
+  "tags": [
+    "always_recoverable"
+  ]
+}

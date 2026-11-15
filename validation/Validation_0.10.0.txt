@@ -1,0 +1,12 @@
+Production source compilation: PASS (Java 8 bytecode; available 0.98a-RC7 API).
+Mission/combat API proxy tests: 90 assertions PASS.
+Installed loadout copy tests: 35 assertions PASS.
+Frequency regression tests: 118 assertions PASS.
+153 game data definitions parsed using org.json after removing game-style hash comments.
+All hullmod descriptions and LunaLib text passed String.format validation.
+All 30 missions have descriptor, briefing, icon and compiled source class.
+All 29 captain portraits and custom hullmod icons are present.
+All five new sprites match original dimensions and exact original alpha.
+Existing 24 captain indexes and 10 playtest approval flags retained; five new jobs are unsigned and bar eligible.
+Existing ship-system definitions and weapon variants unchanged from 0.9.7.
+No live 0.98.5a-RC4 engine, campaign or visual test performed.

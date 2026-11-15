@@ -1,0 +1,47 @@
+[
+  {
+    "hull": "gallows",
+    "dimensions": [
+      168,
+      218
+    ],
+    "exact_original_alpha": true,
+    "sprite": "graphics/ships/legendaryhulls/lh_gallows.png"
+  },
+  {
+    "hull": "carrion",
+    "dimensions": [
+      52,
+      96
+    ],
+    "exact_original_alpha": true,
+    "sprite": "graphics/ships/legendaryhulls/lh_carrion.png"
+  },
+  {
+    "hull": "raven",
+    "dimensions": [
+      52,
+      96
+    ],
+    "exact_original_alpha": true,
+    "sprite": "graphics/ships/legendaryhulls/lh_raven.png"
+  },
+  {
+    "hull": "jackdaw",
+    "dimensions": [
+      52,
+      96
+    ],
+    "exact_original_alpha": true,
+    "sprite": "graphics/ships/legendaryhulls/lh_jackdaw.png"
+  },
+  {
+    "hull": "magpie",
+    "dimensions": [
+      52,
+      96
+    ],
+    "exact_original_alpha": true,
+    "sprite": "graphics/ships/legendaryhulls/lh_magpie.png"
+  }
+]

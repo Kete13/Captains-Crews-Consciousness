@@ -1,0 +1,18 @@
+{
+  "baseHullId": "centurion",
+  "skinHullId": "lh_last_bastion",
+  "hullName": "Bastion Centurion",
+  "descriptionId": "lh_last_bastion",
+  "tech": "Unique / The Ironbound",
+  "spriteName": "graphics/ships/legendaryhulls/lh_last_bastion.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_group_last_bastion",
+    "lh_ship_of_legend"
+  ]
+}

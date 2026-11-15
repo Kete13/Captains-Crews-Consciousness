@@ -1,0 +1,5 @@
+fieldID,fieldName,fieldType,defaultValue,secondaryValue,fieldDescription,minValue,maxValue,tab
+lh_missionHeader,Recruitment missions,Header,Recruitment missions,,,,,Hero missions
+lh_barsPerMission,Offer 1 hero mission per X bars,Int,8,,"One offer out of X eligible bars on average. Default 8 = 1 out of 8 (12.5 percent). Lower values mean more frequent offers; 1 means every eligible bar. Rolled per market per month, so re-entering does not reroll. Completed-mission debrief and recruitment contacts remain guaranteed.",1,1000,Hero missions
+lh_debugMode,Enable debug mode,Boolean,false,,Shows the hero debug console in bars. Includes instant recruitment with ships and conversation testing. Off by default. Close and reopen the bar after changing this setting.,,,Debug
+lh_addMillionCredits,"Add 1,000,000 credits (toggle and save)",Boolean,false,,Enable debug mode in a loaded campaign. Change this button in either direction and save settings to add exactly 1 million credits once. Saving without changing it does nothing. No credits are granted on loading a campaign or changing settings from the main menu.,,,Debug

@@ -1,0 +1,17 @@
+CONVOY INTERDICT
+
+Your Omen and light escort face a missile frigate and fast raider. Protect the escort, suppress incoming missiles, and exploit an overloaded enemy.
+
+YOUR FORCE
+lh_widows_wake_Standard
+kite_Standard
+
+OPPOSITION
+vigilance_FS
+hound_Standard
+
+Defeat the opposing force. These are asymmetrical test encounters rather than calibrated challenge missions. Refit is available before starting; campaign ownership and recovery tracking are unaffected.
+
+Predatory Discharge: Increases EMP damage by 25 percent. While the selected enemy ship is overloaded and within 1000 units, maximum combat speed increases by 20 percent. The speed bonus ends immediately when those conditions cease. The upgraded EMP Emitter preserves its ordinary range and timing.
+
+Ship of Legend: This ship is always recoverable when disabled or destroyed in a battle after which ship recovery is available. Applies to both player-owned and enemy hero ships. Recovery can still leave damage and D-mods. Does not prevent defeat or restore a ship after a battle from which you cannot recover ships.

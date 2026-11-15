@@ -1,0 +1,18 @@
+{
+  "baseHullId": "eradicator",
+  "skinHullId": "lh_widowmaker",
+  "hullName": "Executioner Eradicator",
+  "descriptionId": "lh_widowmaker",
+  "tech": "Unique / Independent",
+  "spriteName": "graphics/ships/legendaryhulls/lh_widowmaker.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_executioners_verdict",
+    "lh_ship_of_legend"
+  ]
+}

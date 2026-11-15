@@ -1,0 +1,27 @@
+Rebuild against your actual Starsector installation's API.
+Requires a JDK (javac and jar); the game's bundled JRE may not include them.
+From the HeroHulls directory on Linux/macOS, set STARSECTOR_CORE to the absolute
+path of starsector-core and run:
+
+mkdir -p build/classes
+find src -name '*.java' > build/sources.txt
+javac -source 8 -target 8 -cp "$STARSECTOR_CORE/*" -d build/classes @build/sources.txt
+jar cf jars/HeroHulls.jar -C build/classes .
+
+Use a JDK that supports Java 8 target bytecode (e.g. JDK 8 or 17).
+On Windows use a semicolon rather than colon when adding multiple classpath paths.
+
+The packaged tests exercise the compiled production classes against API proxies.
+They do not simulate the combat engine. To run them, compile documentation/HeroTests.java
+on the same classpath plus build/classes, then run legendaryhulls.HeroTests with
+build/classes and the game libraries on the classpath.
+
+Data uses native .skin inheritance; vanilla collision, engine and weapon slot
+geometry are not duplicated or overridden. Test loadouts derive from public
+vanilla variant data. PNGs are prepared from the approved concept artwork.
+
+For 0.4.0, compile both documentation/HeroTests.java and documentation/RecruitmentTests.java together before running legendaryhulls.HeroTests.
+
+0.12.0 adds CaptainConversations, ConversationText, ConversationDialog and ConversationCampaign.
+Compile all src Java files, including the optional LunaLib adapter, against Starsector API and LunaLib.
+Compile validation/*.java and documentation/HeroTests.java and documentation/RecruitmentTests.java for all archived tests; the current release suites are listed in validation/release_audit_0.12.0.json.

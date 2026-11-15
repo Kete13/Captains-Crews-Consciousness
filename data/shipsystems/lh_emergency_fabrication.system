@@ -1,0 +1,7 @@
+{
+  "id": "lh_emergency_fabrication",
+  "type": "STAT_MOD",
+  "statsScript": "legendaryhulls.SixSystems$Fabrication",
+  "aiScript": "legendaryhulls.SixSystemAI",
+  "aiType": "CUSTOM"
+}

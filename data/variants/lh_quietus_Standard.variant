@@ -1,0 +1,15 @@
+{
+  "displayName": "Standard",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": true,
+  "hullId": "lh_quietus",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "lh_quietus_Standard",
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

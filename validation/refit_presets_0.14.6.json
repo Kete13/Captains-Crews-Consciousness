@@ -1,0 +1,241 @@
+{
+  "version": "0.14.6",
+  "hulls_covered": 46,
+  "enabled_presets": [
+    {
+      "hull": "lh_unbroken",
+      "preset": "lh_unbroken_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_widows_wake",
+      "preset": "lh_widows_wake_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_red_ledger",
+      "preset": "lh_red_ledger_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_lamplighter",
+      "preset": "lh_lamplighter_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_far_horizon",
+      "preset": "lh_far_horizon_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_crown_of_tides",
+      "preset": "lh_crown_of_tides_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_afterimage",
+      "preset": "lh_afterimage_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_bloodhound",
+      "preset": "lh_bloodhound_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_headsman",
+      "preset": "lh_headsman_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_dead_reckoning",
+      "preset": "lh_dead_reckoning_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_the_ark",
+      "preset": "lh_the_ark_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_kings_ransom",
+      "preset": "lh_kings_ransom_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_iron_testament",
+      "preset": "lh_iron_testament_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_pale_equation",
+      "preset": "lh_pale_equation_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_gilded_lie",
+      "preset": "lh_gilded_lie_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_penitent",
+      "preset": "lh_penitent_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_hollow_crown",
+      "preset": "lh_hollow_crown_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_carrion_saint",
+      "preset": "lh_carrion_saint_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_last_laugh",
+      "preset": "lh_last_laugh_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_saint_elmo",
+      "preset": "lh_saint_elmo_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_undertow",
+      "preset": "lh_undertow_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_paper_tiger",
+      "preset": "lh_paper_tiger_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_needle",
+      "preset": "lh_needle_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_wretched",
+      "preset": "lh_wretched_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_last_witness",
+      "preset": "lh_last_witness_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_widowmaker",
+      "preset": "lh_widowmaker_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_carrion_king",
+      "preset": "lh_carrion_king_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_quietus",
+      "preset": "lh_quietus_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_saint_of_ashes",
+      "preset": "lh_saint_of_ashes_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_black_ledger",
+      "preset": "lh_black_ledger_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_redacted",
+      "preset": "lh_redacted_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_final_notice",
+      "preset": "lh_final_notice_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_iron_oath",
+      "preset": "lh_iron_oath_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_last_bastion",
+      "preset": "lh_last_bastion_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_broken_spear",
+      "preset": "lh_broken_spear_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_ghostrunner",
+      "preset": "lh_ghostrunner_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_false_manifest",
+      "preset": "lh_false_manifest_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_needles_eye",
+      "preset": "lh_needles_eye_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_dead_drop",
+      "preset": "lh_dead_drop_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_first_voice",
+      "preset": "lh_first_voice_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_second_voice",
+      "preset": "lh_second_voice_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_gallows",
+      "preset": "lh_gallows_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_carrion",
+      "preset": "lh_carrion_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_raven",
+      "preset": "lh_raven_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_jackdaw",
+      "preset": "lh_jackdaw_Standard",
+      "selectable": true
+    },
+    {
+      "hull": "lh_magpie",
+      "preset": "lh_magpie_Standard",
+      "selectable": true
+    }
+  ],
+  "loadout_assertions": 181,
+  "changed_classes": [
+    "legendaryhulls/FiveVariants.class"
+  ],
+  "in_game_tested": false
+}

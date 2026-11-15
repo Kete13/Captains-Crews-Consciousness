@@ -1,0 +1,16 @@
+package kete.fo;
+import com.fs.starfarer.api.*;
+import com.fs.starfarer.api.campaign.*;
+import com.fs.starfarer.api.campaign.econ.MarketAPI;
+import com.fs.starfarer.api.campaign.rules.MemoryAPI;
+import com.fs.starfarer.api.combat.ShipAPI.HullSize;
+import com.fs.starfarer.api.util.Misc;
+import java.util.*;
+public class TraitVisibilityTests extends RefitIntegrationTests {
+ static void visible(UI ui,Plugin.Officer officer,String context){boolean found=false;for(String text:ui.paragraphs)if(text.startsWith("Traits:")&&text.contains("Precise")&&text.contains("Escape Artist"))found=true;ok(found,"traits visible in "+context);ui.paragraphs.clear();}
+ public static void main(String[] args){ok(!EventDebug.enabled&&!EventDebug.screen&&!Plugin.debugOfficerRecruitment,"all debug features disabled by default");init();UI ui=new UI();installUI(ui);Ship ship=new Ship("traits",HullSize.CRUISER);Plugin.Officer o=officer(Role.GUNNERY);o.ship=ship.id;o.traits.add(Trait.PRECISE);o.traits.add(Trait.ESCAPE_ARTIST);OfficerRow.add(ui.tooltip(),o,780,"Available","Recruit","test",null,id->{});visible(ui,o,"recruitment/refit list");OfficerRow.describe(ui.tooltip(),o,48,780);visible(ui,o,"management and refit description");IntelCards.roster(ui.tooltip(),o,780,()->{});visible(ui,o,"Intel roster");IntelCards.ships(ui.tooltip(),o,780,id->{});visible(ui,o,"assigned ship card");
+  final List<String> text=new ArrayList<String>();TextPanelAPI panel=proxy(TextPanelAPI.class,(n,t,a)->{if(n.equals("addPara"))text.add((String)a[0]);if(n.equals("beginTooltip"))return ui.tooltip();return null;});InteractionDialogAPI dialog=proxy(InteractionDialogAPI.class,(n,t,a)->n.equals("getTextPanel")?panel:n.equals("getVisualPanel")?proxy(VisualPanelAPI.class,(nn,tt,aa)->null):n.equals("getOptionPanel")?proxy(OptionPanelAPI.class,(nn,tt,aa)->null):null);PersonnelDirectory.preview(dialog,Arrays.asList(o));visible(ui,o,"personnel/bar preview");new PromotionDialog(o).init(dialog);ok(text.contains("Traits: "+Trait.describe(o)),"event recommendation includes trait effects");o.traits.clear();OfficerRow.add(ui.tooltip(),o,780,"Available","Recruit","test",null,id->{});ok(ui.paragraphs.contains("Traits: None"),"trait-free recruits display explicit None");
+  MarketAPI market=proxy(MarketAPI.class,(n,t,a)->n.equals("getSize")?5:null);SectorEntityToken target=proxy(SectorEntityToken.class,(n,t,a)->n.equals("getMarket")?market:null);InteractionDialogAPI port=proxy(InteractionDialogAPI.class,(n,t,a)->n.equals("getInteractionTarget")?target:null);CrewCommand command=new CrewCommand();Map<String,MemoryAPI> memory=new HashMap<String,MemoryAPI>();ok(!command.execute("test",port,Misc.tokenize("canDebug"),memory),"debug market option hidden by default");ok(!command.execute("test",port,Misc.tokenize("debug"),memory),"direct debug recruitment command also blocked");ok(command.execute("test",port,Misc.tokenize("canMarket"),memory),"normal recruitment remains available");Plugin.debugOfficerRecruitment=true;ok(command.execute("test",port,Misc.tokenize("canDebug"),memory),"explicit debug opt-in restores option");Plugin.debugOfficerRecruitment=false;
+  System.out.println("PASS: "+checks+" trait visibility and default debug gating checks");
+ }
+}

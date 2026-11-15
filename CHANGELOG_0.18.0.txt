@@ -1,0 +1,15 @@
+Notable Crews 0.18.0
+Author: Kete
+Game target: 0.98.5a-RC4
+
+Three officer positions per ship; one per CATEGORY/border colour, for player and NPC crews. Existing player category conflicts move to reserve without losing identity, traits, advancement or familiarity. Existing NPC crews are normalised to distinct categories.
+Fleet screen: small coloured squares at the bottom right of captain portraits, one per assigned officer; no empty-slot boxes. Transient overlays follow portrait positions and detach on leaving the Fleet tab.
+Completed captain missions move from Missions to Completed Intel history. Active missions and outstanding group recruitment remain under Missions. Completed Yara missions also leave Missions.
+Colony recruitment: 0, 1 or 2 candidates, with probabilities 25%, 50%, 25% (average one). Monthly stability retained; existing oversized colony pools refresh once. Military contact recommendations and bar recruitment remain separate.
+Special officer contributions now produce an Intel notification with that officer's portrait, name and reward text, plus a readable Fleet log entry. Existing text journal remains intact.
+Combat performance: shipboard crew lookups cached per battle rather than repeatedly enumerating the campaign fleet during portrait rendering. Campaign crew synchronization and NPC population work defer during combat. Fleet-support scans are consolidated during campaign synchronization. Frame-time improvement requires in-game confirmation.
+Save-load null-player-fleet fix retained. Basilio remains signed off.
+
+Installation: close Starsector and replace the old Notable_Crews folder with the supplied Notable_Crews folder. LunaLib is required. Only Notable_Crews is supplied; no Bridge_Crew folder is included or required. Back up your save before updating. Existing saves and settings retained.
+
+Validation: all 31 headless automated suites pass. Mission resources and game JSON checked. Not tested in the running game; native Fleet-screen placement and combat smoothness need in-game verification.

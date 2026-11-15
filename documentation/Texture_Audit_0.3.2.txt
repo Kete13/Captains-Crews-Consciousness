@@ -1,0 +1,15 @@
+lh_unbroken: checked native companion textures; 0 required.
+lh_bloodhound: checked native companion textures; 0 required.
+lh_headsman: checked native companion textures; 0 required.
+lh_far_horizon: checked native companion textures; 0 required.
+lh_crown_of_tides: checked native companion textures; 0 required.
+lh_afterimage: checked native companion textures; 0 required.
+lh_the_ark: checked native companion textures; 0 required.
+lh_kings_ransom: checked native companion textures; 0 required.
+lh_lamplighter: checked native companion textures; 0 required.
+lh_widows_wake: checked native companion textures; 0 required.
+lh_dead_reckoning: checked native companion textures; 2 required.
+lh_red_ledger: checked native companion textures; 0 required.
+All required native phase-glow companions packaged as RGBA8 at the hull canvas size.
+Mission-file package audit repeated for all 13 registered missions.
+Full game runtime not available for verification.

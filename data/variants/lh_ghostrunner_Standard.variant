@@ -1,0 +1,15 @@
+{
+  "displayName": "Standard",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": true,
+  "hullId": "lh_ghostrunner",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "lh_ghostrunner_Standard",
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

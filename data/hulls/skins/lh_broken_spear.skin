@@ -1,0 +1,18 @@
+{
+  "baseHullId": "condor",
+  "skinHullId": "lh_broken_spear",
+  "hullName": "Counterstrike Condor",
+  "descriptionId": "lh_broken_spear",
+  "tech": "Unique / The Ironbound",
+  "spriteName": "graphics/ships/legendaryhulls/lh_broken_spear.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_group_broken_spear",
+    "lh_ship_of_legend"
+  ]
+}

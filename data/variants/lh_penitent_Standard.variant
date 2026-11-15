@@ -1,0 +1,68 @@
+{
+  "displayName": "Standard",
+  "fluxCapacitors": 5,
+  "fluxVents": 25,
+  "goalVariant": true,
+  "hullId": "lh_penitent",
+  "hullMods": [
+    "targetingunit"
+  ],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "lh_penitent_Standard",
+  "weaponGroups": [
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 003": "flak",
+        "WS 004": "flak",
+        "WS 005": "flak",
+        "WS 006": "flak"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 007": "harpoon",
+        "WS 008": "harpoon",
+        "WS 009": "harpoon",
+        "WS 010": "harpoon",
+        "WS 020": "harpoon",
+        "WS 021": "harpoon"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 000": "hellbore",
+        "WS 002": "hellbore"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 001": "mark9"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 011": "vulcan",
+        "WS 012": "vulcan",
+        "WS 013": "vulcan",
+        "WS 014": "vulcan",
+        "WS 015": "vulcan",
+        "WS 016": "vulcan",
+        "WS 017": "vulcan"
+      }
+    }
+  ],
+  "tags": [
+    "always_recoverable"
+  ]
+}

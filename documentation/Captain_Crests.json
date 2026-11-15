@@ -1,0 +1,351 @@
+[
+  {
+    "captain": "Admiral Cassian Thorne",
+    "ship": "Iron Testament",
+    "hull": "lh_iron_testament",
+    "hullmods": [
+      "lh_unyielding_doctrine"
+    ],
+    "signature_skill": "lh_sig_veteran_of_the_ashes",
+    "icon": "graphics/hullmods/crest_lh_iron_testament.png",
+    "source": "exec-1e80f4f4-c932-4b84-9a80-db18ba160a10.png",
+    "sha256": "1d6cd9848c40bea37e7bd07985e2218aa7b8af72f536281d8b64f8b2f02462af"
+  },
+  {
+    "captain": "Dr. Elian Vey",
+    "ship": "Pale Equation",
+    "hull": "lh_pale_equation",
+    "hullmods": [
+      "lh_predictive_matrix"
+    ],
+    "signature_skill": "lh_sig_constrained_prediction",
+    "icon": "graphics/hullmods/crest_lh_pale_equation.png",
+    "source": "exec-39c2b39f-cb42-460c-a323-d897c9195237.png",
+    "sha256": "1fc58066c0eadc15d92b0d31e533f51cdbc2c75bb095e0e65c25d78b9b838b86"
+  },
+  {
+    "captain": "Seraphine Marr",
+    "ship": "Gilded Lie",
+    "hull": "lh_gilded_lie",
+    "hullmods": [
+      "lh_fortune",
+      "lh_grand_entrance"
+    ],
+    "signature_skill": "lh_sig_royal_improvisation",
+    "icon": "graphics/hullmods/crest_lh_gilded_lie.png",
+    "source": "exec-d97c1206-0053-4ec7-9634-a66d83c6ef6d.png",
+    "sha256": "2cde4887d7ed90294c0c610885ee9f0f89286045b79d35c69778095699983ddc"
+  },
+  {
+    "captain": "Mara Venn",
+    "ship": "Penitent",
+    "hull": "lh_penitent",
+    "hullmods": [
+      "lh_burden"
+    ],
+    "signature_skill": "lh_sig_atonement",
+    "icon": "graphics/hullmods/crest_lh_penitent.png",
+    "source": "exec-b5cb2a7b-a7a2-423a-adc1-62f91571eb71.png",
+    "sha256": "e8558aaf8064c0089d5a069ce11277337f3808b355b61422a7580435a10372fc"
+  },
+  {
+    "captain": "Elias Corven",
+    "ship": "Hollow Crown",
+    "hull": "lh_hollow_crown",
+    "hullmods": [
+      "lh_prerogative"
+    ],
+    "signature_skill": "lh_sig_kings_guard",
+    "icon": "graphics/hullmods/crest_lh_hollow_crown.png",
+    "source": "exec-3de28171-ef56-434c-8b4e-53c347e6b127.png",
+    "sha256": "c96f714522f5a2e66978f9706fa9e5c482f1bbf2e2b8de8f3450eabcb452936d"
+  },
+  {
+    "captain": "Dr. Nadiya Sol",
+    "ship": "Carrion Saint",
+    "hull": "lh_carrion_saint",
+    "hullmods": [
+      "lh_reclamation"
+    ],
+    "signature_skill": "lh_sig_reclamation",
+    "icon": "graphics/hullmods/crest_lh_carrion_saint.png",
+    "source": "exec-c5c9d6d2-8b92-43a8-b3cc-df794b08c5fb.png",
+    "sha256": "33a0ae06a9bd5f5723d0b5123c7aa77d2c2e24089c7c2a8d577cd14c81e17d6c"
+  },
+  {
+    "captain": "Juno Rask",
+    "ship": "Last Laugh",
+    "hull": "lh_last_laugh",
+    "hullmods": [
+      "lh_ghost_machine"
+    ],
+    "signature_skill": "lh_sig_perfect_timing",
+    "icon": "graphics/hullmods/crest_lh_last_laugh.png",
+    "source": "exec-dab3576a-778e-4f97-af41-2f1833756597.png",
+    "sha256": "5c4447ad948f7624b3910e6c83417cc28a77579b434ac52cf29079eb264a44eb"
+  },
+  {
+    "captain": "Elias Finch",
+    "ship": "Saint Elmo",
+    "hull": "lh_saint_elmo",
+    "hullmods": [
+      "lh_capacitor"
+    ],
+    "signature_skill": "lh_sig_conductive_warfare",
+    "icon": "graphics/hullmods/crest_lh_saint_elmo.png",
+    "source": "exec-c6d87530-923a-4eea-a650-90aeca07c136.png",
+    "sha256": "910ca7e4a53226e56a3737413cea26935b00df391776f31cff4a65e24602300c"
+  },
+  {
+    "captain": "Petra Korr",
+    "ship": "Undertow",
+    "hull": "lh_undertow",
+    "hullmods": [
+      "lh_siege"
+    ],
+    "signature_skill": "lh_sig_artillery_discipline",
+    "icon": "graphics/hullmods/crest_lh_undertow.png",
+    "source": "exec-f668ba05-e491-466b-bca0-6007cc2da06a.png",
+    "sha256": "52c7c1ac814a63fcebf8e88481199f4f54e02d20cd197847acac15b34fda6773"
+  },
+  {
+    "captain": "Mei Arakawa",
+    "ship": "Paper Tiger",
+    "hull": "lh_paper_tiger",
+    "hullmods": [
+      "lh_defensive_obsession"
+    ],
+    "signature_skill": "lh_sig_survival_instinct",
+    "icon": "graphics/hullmods/crest_lh_paper_tiger.png",
+    "source": "exec-0f66c650-9a0e-45bd-be6b-5957a4ce6eaf.png",
+    "sha256": "7a6329c65ff1652df27d2555850e9dd0279a6575c5fbb938077089361b3eaa1e"
+  },
+  {
+    "captain": "Dr. Silas Wren",
+    "ship": "Needle",
+    "hull": "lh_needle",
+    "hullmods": [
+      "lh_spatial_instability"
+    ],
+    "signature_skill": "lh_sig_spatial_intuition",
+    "icon": "graphics/hullmods/crest_lh_needle.png",
+    "source": "exec-9a3738b6-4c8b-4f03-aedb-46d8b460873e.png",
+    "sha256": "a8de50bd01226069a9d6abce59f99aacb447d9356c80c2bc624d1d52027b8fb3"
+  },
+  {
+    "captain": "Orin Black",
+    "ship": "Wretched",
+    "hull": "lh_wretched",
+    "hullmods": [
+      "lh_patchwork"
+    ],
+    "signature_skill": "lh_sig_improvised_engineering",
+    "icon": "graphics/hullmods/crest_lh_wretched.png",
+    "source": "exec-58e69919-9848-44b6-beb3-40c76bcdd569.png",
+    "sha256": "e5bc7cbaaa4cee56746bb7f541601274c5251ebd814626ab5fae248d02ca5a7f"
+  },
+  {
+    "captain": "Dr. Ivo Reznik",
+    "ship": "The Last Witness",
+    "hull": "lh_last_witness",
+    "hullmods": [
+      "lh_echo_protocol"
+    ],
+    "signature_skill": "lh_sig_burden_of_memory",
+    "icon": "graphics/hullmods/crest_lh_last_witness.png",
+    "source": "exec-9d1660f3-4015-4eb6-a4e4-cb31c69b1e94.png",
+    "sha256": "56df90872546034122a01c90297cfb70350c3c218f07c3bc2cc8dad6ccf45f6c"
+  },
+  {
+    "captain": "Zora Flint",
+    "ship": "Widowmaker",
+    "hull": "lh_widowmaker",
+    "hullmods": [
+      "lh_executioners_verdict"
+    ],
+    "signature_skill": "lh_sig_dead_certain",
+    "icon": "graphics/hullmods/crest_lh_widowmaker.png",
+    "source": "exec-83781767-289a-4b63-ae30-fcc81c4681e0.png",
+    "sha256": "09671e5b4a2b4eeb373b6419924e9f6e795577749c2984af9a17086f4918b24c"
+  },
+  {
+    "captain": "Balthazar Pike",
+    "ship": "The Carrion King",
+    "hull": "lh_carrion_king",
+    "hullmods": [
+      "lh_carrion_harvest"
+    ],
+    "signature_skill": "lh_sig_make_do",
+    "icon": "graphics/hullmods/crest_lh_carrion_king.png",
+    "source": "exec-d8a0e2b1-d8dd-4ebe-9116-b8d8db1b781b.png",
+    "sha256": "b479752c9f406c1d998b37b213a34e24181853b7196afaa6adfcbc7223d5ca47"
+  },
+  {
+    "captain": "Commander Tamsin Dacre",
+    "ship": "The Quietus",
+    "hull": "lh_quietus",
+    "hullmods": [
+      "lh_ghost_signal"
+    ],
+    "signature_skill": "lh_sig_signal_discipline",
+    "icon": "graphics/hullmods/crest_lh_quietus.png",
+    "source": "exec-54cd973e-ee07-4cf9-bb49-2790b6145d49.png",
+    "sha256": "fc7e5b9e709f8e1b6f02f34e210587e88947b221c398b31a326dab60757d5940"
+  },
+  {
+    "captain": "Sister Ysabet",
+    "ship": "Saint of Ashes",
+    "hull": "lh_saint_of_ashes",
+    "hullmods": [
+      "lh_purifying_flame"
+    ],
+    "signature_skill": "lh_sig_mercy_in_fire",
+    "icon": "graphics/hullmods/crest_lh_saint_of_ashes.png",
+    "source": "exec-b65773ef-96a8-481a-8a73-0999943b6698.png",
+    "sha256": "83c0baa33e77ed580465bc4d262797bede1fc1e69f3814cb764dd519c5f5b5c0"
+  },
+  {
+    "captain": "Octavian Rehn",
+    "ship": "Black Ledger",
+    "hull": "lh_black_ledger",
+    "hullmods": [
+      "lh_group_black_ledger"
+    ],
+    "signature_skill": "lh_sig_black_ledger",
+    "icon": "graphics/hullmods/crest_lh_black_ledger.png",
+    "source": "exec-11ab4913-cba2-4757-969a-e37f89f6e453.png",
+    "sha256": "71a0cac7017589bb835cd8be56d2641574550661165c98b94c9622b9a92f9d3d"
+  },
+  {
+    "captain": "Ilya Chen",
+    "ship": "Redacted",
+    "hull": "lh_redacted",
+    "hullmods": [
+      "lh_group_redacted"
+    ],
+    "signature_skill": "lh_sig_redacted",
+    "icon": "graphics/hullmods/crest_lh_redacted.png",
+    "source": "exec-c0b662eb-9f26-4469-9c9f-b3db4eb50d2b.png",
+    "sha256": "82f13272d521217737d4db5da6e4327ad04c89ba9ba8bed9bc0c863785f07967"
+  },
+  {
+    "captain": "Dax Mercer",
+    "ship": "Final Notice",
+    "hull": "lh_final_notice",
+    "hullmods": [
+      "lh_group_final_notice"
+    ],
+    "signature_skill": "lh_sig_final_notice",
+    "icon": "graphics/hullmods/crest_lh_final_notice.png",
+    "source": "exec-74d1928c-b6d7-413e-85c6-a89b9d9fa845.png",
+    "sha256": "d9d58e6db918e28035b1dc2b9f33272592871807e1e8c216d1270503b209d376"
+  },
+  {
+    "captain": "Admiral Roland Harker",
+    "ship": "Iron Oath",
+    "hull": "lh_iron_oath",
+    "hullmods": [
+      "lh_group_iron_oath"
+    ],
+    "signature_skill": "lh_sig_iron_oath",
+    "icon": "graphics/hullmods/crest_lh_iron_oath.png",
+    "source": "exec-8266e064-0a57-4e86-bc90-79b6e3c76914.png",
+    "sha256": "ab2da4b161a04a7f61ee21c7ecea4c7c9d1aa9fca4614e0cc5e06d969a6cbd65"
+  },
+  {
+    "captain": "Lieutenant Branka Drazic",
+    "ship": "Last Bastion",
+    "hull": "lh_last_bastion",
+    "hullmods": [
+      "lh_group_last_bastion"
+    ],
+    "signature_skill": "lh_sig_last_bastion",
+    "icon": "graphics/hullmods/crest_lh_last_bastion.png",
+    "source": "exec-1d79814a-89fd-42d0-9f17-0a01a5f8398b.png",
+    "sha256": "ddb892575e7bda17d4c3bd91681f7a6f0408aa3b9a67698207c1456ff9817a0c"
+  },
+  {
+    "captain": "Commander Gideon Shaw",
+    "ship": "Broken Spear",
+    "hull": "lh_broken_spear",
+    "hullmods": [
+      "lh_group_broken_spear"
+    ],
+    "signature_skill": "lh_sig_broken_spear",
+    "icon": "graphics/hullmods/crest_lh_broken_spear.png",
+    "source": "exec-4cf57c0d-8e37-4e84-95c0-a251d7602d9c.png",
+    "sha256": "355fc195b72c6dc141d037bbabaa8679b6a2f7d50857e959169a19cd897e6f09"
+  },
+  {
+    "captain": "Captain Rhea Vance",
+    "ship": "Ghostrunner",
+    "hull": "lh_ghostrunner",
+    "hullmods": [
+      "lh_group_ghostrunner"
+    ],
+    "signature_skill": "lh_sig_ghostrunner",
+    "icon": "graphics/hullmods/crest_lh_ghostrunner.png",
+    "source": "Indigo Bird Through Broken Ring.png",
+    "sha256": "53df992c47a9124e02495d869b463522e5f1a5e334afc175bc557d4cd6094ad6"
+  },
+  {
+    "captain": "Tomas Greaves",
+    "ship": "False Manifest",
+    "hull": "lh_false_manifest",
+    "hullmods": [
+      "lh_group_false_manifest"
+    ],
+    "signature_skill": "lh_sig_false_manifest",
+    "icon": "graphics/hullmods/crest_lh_false_manifest.png",
+    "source": "exec-f24b96f2-3747-4efc-9936-54bbc81e350a.png",
+    "sha256": "bd24fcf03323988dc62c771ae54818b25e727a387f56e5f64003872e78e31ac0"
+  },
+  {
+    "captain": "Jett Halden",
+    "ship": "Needle's Eye",
+    "hull": "lh_needles_eye",
+    "hullmods": [
+      "lh_group_needles_eye"
+    ],
+    "signature_skill": "lh_sig_needles_eye",
+    "icon": "graphics/hullmods/crest_lh_needles_eye.png",
+    "source": "exec-50ff53b7-4909-4628-8a4c-0c41471735ca.png",
+    "sha256": "23b96c22451c7aff5fc3ff64ff8bf72b2d14fa8cc7105bcd31c3b49962a9f954"
+  },
+  {
+    "captain": "Mavis Tolland",
+    "ship": "Dead Drop",
+    "hull": "lh_dead_drop",
+    "hullmods": [
+      "lh_group_dead_drop"
+    ],
+    "signature_skill": "lh_sig_dead_drop",
+    "icon": "graphics/hullmods/crest_lh_dead_drop.png",
+    "source": "exec-48d307d7-5e02-4e67-bb3f-d595fc9b0592.png",
+    "sha256": "8cb2986825b9a13706bdc6854d256f1e30ae69cc458b84afc0fab7a513382d26"
+  },
+  {
+    "captain": "Dr. Selene Arct",
+    "ship": "First Voice",
+    "hull": "lh_first_voice",
+    "hullmods": [
+      "lh_group_first_voice"
+    ],
+    "signature_skill": "lh_sig_first_voice",
+    "icon": "graphics/hullmods/crest_lh_first_voice.png",
+    "source": "exec-55dfd9f0-4878-4b05-ab7a-a849b591eafe.png",
+    "sha256": "7f53ead3d0dfcee4854f5a9c6bd43c1fd6bb06ce1061dbe1e1365b0a0e5ba65e"
+  },
+  {
+    "captain": "Unit ECHO-7",
+    "ship": "Second Voice",
+    "hull": "lh_second_voice",
+    "hullmods": [
+      "lh_group_second_voice"
+    ],
+    "signature_skill": "lh_sig_second_voice",
+    "icon": "graphics/hullmods/crest_lh_second_voice.png",
+    "source": "exec-be3206eb-6af4-4e40-ac0a-78d89401bb3a.png",
+    "sha256": "a9b191db88369f6bacfe3498bcd0340e6c6d9715baf7ec7bde205336ef9fc63d"
+  }
+]

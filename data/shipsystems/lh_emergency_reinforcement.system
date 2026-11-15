@@ -1,0 +1,7 @@
+{
+  "id": "lh_emergency_reinforcement",
+  "type": "STAT_MOD",
+  "statsScript": "legendaryhulls.FinalSystems$Reinforcement",
+  "aiScript": "legendaryhulls.FinalSystemAI",
+  "aiType": "CUSTOM"
+}

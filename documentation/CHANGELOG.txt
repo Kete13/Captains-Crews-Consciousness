@@ -1,0 +1,219 @@
+0.14.0 - Murder of Crows and conversation journal
+- New scenes stay flagged NEW in intel until completed.
+- Read conversations show the complete transcript with portraits alongside every line.
+- Added The Gallows/Eagle and four Wolf escorts: Carrion, Raven, Jackdaw and Magpie.
+- Five new portraits, shared crow crest, captain skills, hullmods, coordinated chatter and an asymmetric test mission.
+- A Murder Most Foul is one staged bar commission: rescue Jackdaw, gather the pack, assault the corporate fleet and recruit survivors.
+- New ships inherit their original vanilla sprites, systems, mounts and geometry; bespoke paintjobs are not included.
+- New group is in the bar pool but remains unsigned for playtesting.
+- Debug console can recruit the entire Murder without duplicate captains or ships.
+
+0.13.0 - Notable Captains
+- Fixed the intel Hear button being blocked by the intel overlay dialog flag.
+- Difficulty-based starting levels: Easy 3, Moderate 4, Hard 5, Very hard 6, Extreme 7.
+- Ordinary skill count follows starting level; elite skills range from zero to four. Signature skills remain additional.
+- Untouched old level-six builds migrate once. Captains with earned XP keep their build and progress.
+- Removed legendary terminology from player-facing names, descriptions and loadouts.
+- Ship of Legend is now Recoverable Frame; its recovery effect is unchanged.
+- Stable mod, hull, skill and campaign IDs retained for existing saves.
+
+0.12.1 - Debug credit action
+- Added LunaLib Debug-tab credit control: change the toggle and save to add 1000000 credits.
+- Each direction is repeatable; unchanged saves do nothing. Requires a loaded campaign and debug mode.
+- No queued grants on game load, main-menu changes or enabling debug.
+
+0.12.0 - Captain conversations and debug console
+- Nine authored scenes across Mateo/Rehn, Drowned Choir and Ironbound arcs.
+- Portrait dialogue, two player responses per scene, callbacks and persistent intel transcripts.
+- Later scenes need shared combat engagements with all participants deployed and surviving.
+- Combat exchanges acknowledge conversation progress.
+- LunaLib debug mode controls bar console visibility; off by default.
+- Instant recruitment for any hero and one-click recruitment of the seven conversation participants.
+- Debug scene unlocks bypass battle requirements without clearing transcripts.
+- Existing crests, missions, offer frequency and playtest signoffs preserved.
+
+0.11.1 - Captain crests
+- Added 29 approved personal crests to signature hullmods and matching captain skills.
+- Original twelve captain crests retained.
+- Group members share heraldic motifs with individual symbols.
+
+0.6.0
+- Battle chatter: each notable captain now comments in combat, in their own voice, on deployment, kills, big kills, hull damage, low hull, overloads, lost allies and victory. Lines show in the combat message feed and briefly above the ship. Text only; there is a short cooldown between lines so it does not spam. Chatter is attached by the captain's signature skill (CaptainChatter.java), so it only applies to the twelve notable captains, not to enemy officers.
+
+0.5.9
+- Signed off and added to the bar pool: Beyond the Last Beacon (Lin), The Last Claimant (Lucien), Broken Chain (Esme and Darius) and The Ship That Wasn't There (Sevrin). They are marked signed off in the debug console. Still debug-only: A Thousand Souls (Amara) and The Price of Freedom (Basilio).
+- Opposition fleets now carry officers. Each flagship has a commander, other cruisers and capitals have captains, and most destroyers do too; frigates, civilian ships and the automated Remnant defenders do not. Level scales with the job's difficulty (about level 3 on the easiest up to 7-8 on the hardest), with random skills and personalities.
+
+0.5.8
+- New mission: The Price of Freedom (Basilio Quill, King's Ransom). Obtain the shipping records proving the cargo was planted, either by paying a 60000-credit bribe (was 150000) or by defeating a small customs security fleet. The records are held as a mission item (shown in the intel) and handed to Quill at port, after which he joins you. Difficulty lowered to Low-moderate, so it is the second most likely job in bars once signed off. Debug console only until then.
+
+0.5.7
+- New mission: A Thousand Souls (Amara Sayegh, The Ark). Replaces the 100-supplies delivery. The Ark fights beside you with half her fighter bays empty against a major blockade fleet (a capital flagship with cruiser escorts). When it is broken, the refugees are evacuated and Amara joins you. Debug console only until signed off.
+
+0.5.6
+- New mission: The Ship That Wasn't There (Sevrin Vale, Dead Reckoning). Replaces the three-record navigation job. A remote abandoned test range holds a rogue phase squadron (a Doom-class cruiser with phase ships); interact with the beacon to fight it. Debug console only until signed off.
+
+0.5.5
+- New mission: Broken Chain (Esme Kade and Darius Holt). The pair's support crews were captured by a pirate commander. Bloodhound and Headsman both fight beside you against a fortified pirate fleet (a cruiser-class flagship with destroyers). Kade and Holt now join together in one step and need two free officer slots. Debug console only until signed off.
+
+0.5.4
+- New mission: Beyond the Last Beacon (Lin Qadir, Far Horizon). A distress signal in a remote system leads to the Far Horizon, trapped by a reactivated automated defence fleet (drones and a cruiser-sized guardian). Destroy them and Lin joins you. Replaces the old supplies delivery.
+- New mission: The Last Claimant (Lucien Valcourt, Crown of Tides). Valcourt fights beside you in the Crown of Tides against a rival noble fleet led by a capital ship with cruiser escorts. The 80000-credit settlement option is gone. Valcourt's ship uses the same hardened guest-ship handling as Voss's.
+- Both are debug console only until signed off.
+
+0.5.3
+- The Empty Flight Deck (Hana) is signed off: it now appears in bars across the sector and is marked signed off in the debug console.
+- Voss's guest Unbroken: each battle now starts from a freshly created ship (a stale one from an earlier fight could keep low readiness), is repaired, fully crewed (its crew is added to your cargo for the battle and removed afterwards), set to 90% CR, and re-checked just before the fight. The log records its CR and crew ("Voss guest ship ready" / "at battle start") to help diagnose any repeat.
+
+0.5.2
+- New mission: The Empty Flight Deck (Hana Imani, Lamplighter). Hana cannot risk her ship in a rescue, so you intercept the prison transport carrying her captured pilots. The convoy is a cruiser, a prison transport, fighter-heavy carriers and escorts, and a battle starts when you interact with the relay. The rescued pilots are held as mission cargo and handed to Hana at port, after which she joins you with the Lamplighter. Difficulty is High (bar likelihood is lower than the easy jobs).
+- Debug console only for now; Hana is not yet signed off, so it will not appear in ordinary bars.
+
+0.5.1
+- The Last Transport (Voss), A Voice in the Static (Sable) and Outstanding Balance (Rook) are signed off: they now appear in bars across the sector alongside The Ghost Protocol, and are marked as signed off in the debug console.
+
+0.5.0
+- Signature abilities are now real captain skills (Refuse the End, Blackout Window, and so on), shown on the officer card and given only to their captain. They are defined in data/characters/skills (skill_data.csv plus one .skill file each) with effects in CaptainSkills.java, and apply to the ship the captain commands. Effects and numbers are unchanged.
+- The skill is tagged npc_only so it never appears in level-up choices for other officers.
+- The old "Signature Command" hullmod is now inert, and is removed from any ship that still carries it. Existing saves receive the skill automatically.
+- Removed the second combat route (pickShipAI) and the supply-cost tweak in CaptainTransfer, which the skills replace.
+
+0.4.11
+- hero_hulls.json was re-read from disk for every bar the game checked (139 times in one load in a large modded game). The bar chance and debug-terminal flag are now read once and cached.
+
+0.4.10
+- Fixed the Unbroken guest ship (and reward ships) being undeployable: readiness was reset by the captain/variant update that ran after it was set. It is now set afterwards, floored at 60% for Voss's battle, and a variant update can no longer lower it.
+- Signatures: Signature Command is now added as a permanent mod, so refit and fleet checks cannot strip it; a second route applies the signature whenever the combat engine creates the ship (pickShipAI). Both are safe to run together.
+- Logging added to starsector.log: "Signature Command added to ..." and "Signature active: ..." lines, to show whether signatures attach.
+- Joining a fleet now prints the captain's signature ability once in the confirmation.
+
+0.4.9
+- Every hero ship now has three entries in the refit Variants list: Custom (the existing fit), Basic (same weapons and wings, no optional hullmods, half the vents and capacitors) and Hull (empty). Built-in hero hullmods are unaffected.
+- All twelve hulls; 36 variant files. Spawning, rewards and missions still use the Custom fit.
+
+0.4.8
+- Sable Okonkwo "A Voice in the Static" (low-moderate): fly to hidden coordinates in a nearby system (a signal that only appears when you are close), then break a blockade of four smuggler ships (2 destroyers, 2 frigates) refitted with ECCM, ECM, Hardened Subsystems and Insulated Engine. No payment route; the job is a fight.
+- Mateo Rook "Outstanding Balance" (moderate): new branching offer. Help Rook intercept a defended corporate courier (a cruiser and two destroyer escorts) and recover the evidence from the wreckage, or take the corporation's 15000 credits, which closes Rook's offer for 90 days. Deliver the evidence to Rook at any port, then he joins with the Red Ledger. The 20000-credit settlement is gone.
+- The data-core hand-over mechanic (Nyx) now also serves Rook's evidence. Difficulty is now a decimal: Sable 2.5.
+- Neither job is signed off yet; both are debug-terminal only.
+
+0.4.7
+- Irena Voss job "The Last Transport" reworked as an extreme-difficulty set piece: fly to the blockade line, take position beside Voss and fight a large blockade fleet (an Onslaught capital ship, two cruisers, two destroyers and a frigate).
+- Voss's damaged Unbroken (about half hull, 40% CR) joins your fleet for the battle under her own AI command, with her signature active. It is removed again after the battle, before recruitment. The reward ship is a fresh Unbroken.
+- Difficulty table: Voss is 6 (extreme). She is not signed off yet, so she is only offered in the debug terminal.
+
+0.4.6
+- Hero jobs now appear in ordinary bars of any faction. Each bar has a 1 in 6 chance (config: barMissionChance) of a new offer, rolled once per bar per month so reloading does not reroll it. Which job is offered is weighted by 1/difficulty, so easier jobs appear more often (difficulty table in CaptainRoster.DIFFICULTY).
+- Only "signed off" jobs are offered organically (bars and rare emergency transponders). Nyx Serrano is the first. The debug terminal marks signed-off jobs.
+- Jobs underway can be continued or collected at any bar, and finished at any port, not only Independent/pirate ones.
+- The Ghost Protocol facility is now placed in a remote, uncolonised system, further than ordinary jobs, on a wide outer orbit.
+
+0.4.5
+- Job fights now start immediately as a normal fleet encounter (straight into combat) instead of spawning a fleet to fly out and find. Applies to every combat job, including the Ghost Protocol security fleet.
+- Removed the repeated "Name - Title" header and trimmed ship names in the dialog.
+- Recruiting now ends with a clear "X has joined your fleet and taken command of Y" message (also shown on the campaign message bar) and a Continue button. Previously the dialog redrew and contradicted itself.
+
+0.4.4
+- Active job objectives now carry the "!" mission marker on the map. Objectives are visible once you are in the system instead of hidden until discovered.
+- New Nyx Serrano job "The Ghost Protocol": fly to an abandoned test facility (research station), access the archive terminal to take the encrypted data core, and destroy the facility security fleet (Medusa, destroyers and a frigate) that activates. Take the core to a port and hand it to Nyx; she destroys the archive and joins with the Afterimage.
+- The data core is tracked as mission state (shown in intel), not a cargo item.
+- Added build.ps1 / build.sh: delete old build output and the old jar, compile fresh, stop on any error.
+
+0.4.3
+- Recruitment jobs now appear under Intel > Accepted as well as Missions once taken, until the captain is recruited.
+- Intel and dialog now say exactly what to do: where the relay is (name and star system), what to do there (fight, pay, deliver or search) and what counts as completion.
+- Each job's comm relay now has a descriptive name, and arriving at it shows a short scene-setting message.
+- Removed captain stat/skill dumps from all job text. Dialog and intel now use in-character wording; the reward line names the captain and the ship.
+- Added in-character port debrief lines for each captain, and an on-screen message when a job's objective is finished.
+- Hero ships now have their own class names: Battleworn Onslaught, Custom Omen, Mercenary Hammerhead, Veteran Heron, Expedition Apogee, Gilded Conquest, Prototype Medusa, Tracker Wolf, Marksman Sunder, Shrouded Doom, Sanctuary Astral, Chartered Atlas. Ship names are unchanged.
+- All new wording lives in src/legendaryhulls/CaptainText.java and CaptainRoster.INTRO.
+
+0.4.2
+- Recruitment now rewards the captain AND their notable ship. On recruiting, the hero hull is added to your fleet (named, full Recoverable Frame protection, captain aboard and signature active).
+- If you already own that hull (fleet or any storage) no second copy is issued; the captain still joins.
+- Any NPC fleet copy or wreck of that hero is retired so the reward remains the single active copy. An NPC fleet left empty is despawned.
+- Bloodhound/Headsman: Esme and Darius each bring their own ship.
+- Dialog, intel and job text updated to state the reward.
+
+0.4.1
+- Added guaranteed persistent hero recruitment terminal in player-owned bars (debugPlayerBars, enabled by default).
+- Menu exposes all twelve contacts, including active jobs.
+- Adds terminal to existing player-market bar caches without rerolling other events or changing expiry.
+- Player-owned ports can complete return/debrief in debug mode.
+- Normal NPC bar rules and recruitment costs/limits remain unchanged.
+
+0.4.0
+- Added fixed level-6 builds, three starting elites and personalities for all twelve captains.
+- Added twelve transferable signatures and individual officer level progression.
+- Added persistent recruitment commissions, bar contacts, fleet conversations, intel, survivor signals and recovered-log contacts.
+- Added resource/recovery/combat/settlement jobs with no deadlines.
+- Added independent recruitment offers for the hunting duo after their shared bounty.
+- Preserved all 0.3.3 mission, portrait and phase-texture fixes, ship rarity and guaranteed recovery.
+- First objective-based recruitment build; no separate AI civilian convoy escorts or bespoke fallback quest chains.
+
+0.3.3
+- Fixed mission captain assignment skipping player-controlled flagships.
+- Set the matching portrait and name on the mission default commander.
+- Explicitly preload notable portraits before assignment.
+- Preserve campaign player-captain protection.
+
+0.3.2
+- Fixed Dead Reckoning combat crash: missing implicit glow1/glow2 textures.
+- Audited native glow companions for all twelve base hulls.
+
+0.3.1
+- Fixed startup failure: missing mission_text.txt in the three new missions.
+- Added a ZIP-level audit of every registered mission and its required files.
+
+0.3.0
+- Added Dead Reckoning, The Ark and King's Ransom, their descriptions and passive hullmods.
+- Added twelve notable captain portraits and NPC/test-mission assignments.
+- Added three asymmetric test missions with icons and briefings.
+- Preserved all 0.2.3 fixes and rare encounter/recovery rules.
+- Author: Kete.
+
+0.2.3
+Replaced all ten mirrored test encounters with asymmetric fleets and briefings.
+Unsettled Accounts reaches its +15% cap in 3 seconds instead of 10. Each opponent
+has independent progress that fades from full strength over 8 seconds while
+unselected or out of range; reacquiring the target resumes remaining progress.
+Fixed icon portability: explicit RGBA8 PNGs for all eleven hullmods, restored
+the coloured Lamplighter/Far Horizon emblems, and 256x256 RGB JPEG thumbnails
+for all ten missions. Bundled a local Recoverable Frame icon.
+Made Crown of Tides' central Conquest void transparent without changing pixels
+outside that opening.
+
+0.2.2
+Fixed hullmod-hover crashes caused by unescaped percentage signs in CSV tooltip
+descriptions. Java formatter regression test reproduces invalid original text
+and confirms all eleven hullmod descriptions render with the original visible
+wording. Runtime code, mechanics, saves and artwork unchanged.
+
+0.2.1
+Fixed the mission-loading crash reported in starsector(2).log. Added the missing
+mission_text.txt briefing to all ten missions, not only Afterimage. Mission
+descriptors now use the vanilla MEDIUM difficulty label. Added explicit checks
+for every listed mission's briefing and icon. Runtime code and gameplay unchanged.
+
+0.2.0
+Added Afterimage (Medusa), Bloodhound (Wolf), and Headsman (Sunder).
+Added Phase Echo, Run to Ground, Sentence Passed and the shared Hunting Pair hullmod.
+All three include Recoverable Frame and the existing live-copy/acquisition rules.
+Added three individual test missions and a paired Broken Chain test mission.
+Added approved reskins, emblems and descriptions; retained native hull geometry.
+Expanded the existing eligible hero pools from six to nine, preserving existing
+registry keys and ownership history. The duo remains individually eligible in
+campaign encounters; their combat synergy applies whenever deployed together.
+
+0.1.2
+Added Recoverable Frame as a zero-OP built-in hullmod to all six heroes.
+Uses the native always_recoverable tag for guaranteed recovery where post-battle
+recovery is available. Covers stock variants, generated fleet fits, damaged
+variants and existing campaign ships/wrecks/storage. No hull-HP bonus added.
+
+0.1.1
+Added persistent rare hero derelicts and repeat chances for missed encounters.
+Changed permanent once-issued suppression to permanent suppression after player acquisition.
+Added sector-wide live-copy checks, immediate ownership events and storage migration.
+Preserved hero identities on damaged hulls and original variant references for battle wreck generation.
+No artwork, hullmod balance values, loadouts or ship descriptions changed.

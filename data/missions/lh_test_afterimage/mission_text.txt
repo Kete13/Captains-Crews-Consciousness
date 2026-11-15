@@ -1,0 +1,17 @@
+A FRACTION AHEAD
+
+One experimental destroyer faces three frigates with different weapons. Skim between firing lanes and take short energy volleys during the three-second Phase Echo window. Avoid being caught between all three opponents.
+
+YOUR FORCE
+lh_afterimage_Standard
+
+OPPOSITION
+lasher_Assault
+lasher_CS
+wolf_Assault
+
+Defeat the opposing force. These are asymmetrical test encounters rather than calibrated challenge missions. Refit is available before starting; campaign ownership and recovery tracking are unaffected.
+
+Phase Echo: For 3 seconds after completing a Phase Skimmer jump, energy weapons deal 20 percent more damage and generate 20 percent more firing flux. Further jumps refresh the duration without stacking. No change to weapon fire rate, system cooldown, or time flow.
+
+Ship of Legend: This ship is always recoverable when disabled or destroyed in a battle after which ship recovery is available. Applies to both player-owned and enemy hero ships. Recovery can still leave damage and D-mods. Does not prevent defeat or restore a ship after a battle from which you cannot recover ships.

@@ -1,0 +1,18 @@
+{
+  "baseHullId": "venture",
+  "skinHullId": "lh_carrion_king",
+  "hullName": "Reclaimer Venture",
+  "descriptionId": "lh_carrion_king",
+  "tech": "Unique / Independent",
+  "spriteName": "graphics/ships/legendaryhulls/lh_carrion_king.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_carrion_harvest",
+    "lh_ship_of_legend"
+  ]
+}

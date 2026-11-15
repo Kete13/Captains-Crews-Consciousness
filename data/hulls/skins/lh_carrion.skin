@@ -1,0 +1,19 @@
+{
+  "baseHullId": "wolf",
+  "skinHullId": "lh_carrion",
+  "hullName": "Crow Wolf",
+  "descriptionId": "lh_carrion",
+  "tech": "Murder of Crows",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_crows_carrion",
+    "lh_crows_tactics",
+    "lh_ship_of_legend"
+  ],
+  "spriteName": "graphics/ships/legendaryhulls/lh_carrion.png"
+}

@@ -1,0 +1,31 @@
+{
+  "displayName": "Basic",
+  "fluxCapacitors": 5,
+  "fluxVents": 2,
+  "goalVariant": true,
+  "hullId": "lh_widows_wake",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "lh_widows_wake_Basic",
+  "weaponGroups": [
+    {
+      "autofire": false,
+      "mode": "ALTERNATING",
+      "weapons": {
+        "WS 003": "swarmer"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 001": "pdlaser",
+        "WS 002": "pdlaser"
+      }
+    }
+  ],
+  "tags": [
+    "always_recoverable"
+  ]
+}

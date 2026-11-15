@@ -1,0 +1,7 @@
+{
+  "id": "lh_final_absolution",
+  "type": "STAT_MOD",
+  "statsScript": "legendaryhulls.SixSystems$Absolution",
+  "aiScript": "legendaryhulls.SixSystemAI",
+  "aiType": "CUSTOM"
+}

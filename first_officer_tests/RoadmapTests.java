@@ -1,0 +1,50 @@
+package kete.fo;
+import com.fs.starfarer.api.*;
+import com.fs.starfarer.api.campaign.*;
+import com.fs.starfarer.api.campaign.listeners.*;
+import com.fs.starfarer.api.combat.*;
+import com.fs.starfarer.api.combat.ShipAPI.HullSize;
+import com.fs.starfarer.api.impl.campaign.intel.events.*;
+import com.fs.starfarer.api.impl.campaign.intel.events.ht.*;
+import com.fs.starfarer.api.ui.*;
+import java.util.*;
+
+/** Current single-First-Officer architecture and roadmap mechanics. */
+public class RoadmapTests extends RefitIntegrationTests {
+ static void capacityMigration(){
+  reset();Ship small=new Ship("small",HullSize.FRIGATE),large=new Ship("large",HullSize.CAPITAL_SHIP);ok(Plugin.slots(small.api)==3&&Plugin.slots(large.api)==3,"three positions regardless of hull size");
+  Plugin.State state=Plugin.state();state.version=3;Plugin.Officer first=officer(Role.GUNNERY),extra=officer(Role.SCIENCE);first.ship=extra.ship=large.id;extra.advancement=2;extra.background="hegemony";extra.affinity="heavy";extra.traits=Arrays.asList(Trait.EXPLORER);String portrait=extra.person.getPortraitSprite();Plugin.migrate(state);
+  ok(large.id.equals(first.ship)&&large.id.equals(extra.ship)&&state.roster.size()==2,"migration preserves distinct specialists");ok(extra.advancement==2&&extra.background.equals("hegemony")&&extra.affinity.equals("heavy")&&extra.person.getPortraitSprite().equals(portrait)&&extra.traits.contains(Trait.EXPLORER),"migration preserves identity progression training portrait and traits");extra.ship=null;ok(Plugin.assign(extra,large.api)==null,"second distinct specialist joins existing officer");extra.ship=null;
+  first.ship=null;ok(Plugin.assign(extra,large.api)==null,"reserve officer assignable after existing position freed");close(large.stats.api.getDynamic().getMod(com.fs.starfarer.api.impl.campaign.ids.Stats.getSurveyCostReductionId("heavy_machinery")).computeEffective(0),30.8f,"capital survey scaling retains hull class despite one officer slot");
+  ok(state.version==5,"save migration version advanced");Plugin.migrate(state);ok(extra.ship.equals(large.id),"reloading does not reshuffle assignments");
+ }
+ static void fleetBenefits(){
+  reset();Ship a=new Ship("a",HullSize.CRUISER),b=new Ship("b",HullSize.CRUISER),recipient=new Ship("recipient",HullSize.FRIGATE);Plugin.Officer junior=officer(Role.GUNNERY),veteran=officer(Role.GUNNERY),reserve=officer(Role.GUNNERY);junior.ship=a.id;veteran.ship=b.id;veteran.advancement=1;reserve.advancement=2;
+  Plugin.sync(true);ok(FleetSupport.leaders().get(Role.GUNNERY)==veteran,"strongest active provider wins; distinguished reserve excluded");close(recipient.stats.api.getBallisticWeaponDamageMult().getModifiedValue(),100.66f,"fleet recipient receives one strongest 0.66% benefit");close(b.stats.api.getBallisticWeaponDamageMult().getModifiedValue(),103.96f,"local and fleet effects have separate additive modifier IDs");Plugin.sync(true);close(recipient.stats.api.getBallisticWeaponDamageMult().getModifiedValue(),100.66f,"reapplying does not stack fleet perks");
+  b.mothballed=true;Plugin.sync(true);ok(FleetSupport.leaders().get(Role.GUNNERY)==junior,"mothballing strongest provider falls back to weaker active provider");close(recipient.stats.api.getBallisticWeaponDamageMult().getModifiedValue(),100.6f,"weaker provider has correct replacement value");
+  junior.ship=null;Plugin.sync(true);close(recipient.stats.api.getBallisticWeaponDamageMult().getModifiedValue(),100,"last provider removal clears stale bonuses");ok(!recipient.mods.contains(Plugin.MOD),"support hullmod removed when no active provider remains");
+  b.mothballed=false;veteran.advancement=0;junior.ship=a.id;Trait.list(junior).add(Trait.MENTOR);ok(FleetSupport.leaders().get(Role.GUNNERY)==junior,"mentor affects strongest-wins selection without stacking");
+  reset();Ship navShip=new Ship("nav",HullSize.CRUISER),other=new Ship("other",HullSize.CRUISER);Plugin.Officer n1=officer(Role.HELM),n2=officer(Role.HELM);n1.ship=navShip.id;n2.ship=other.id;Plugin.sync(true);close(other.stats.api.getMaxBurnLevel().getModifiedValue(),101,"multiple navigators still give only +1 burn");
+ }
+ static void traits(){
+  reset();Ship ship=new Ship("traits",HullSize.CRUISER);Plugin.Officer o=officer(Role.GUNNERY);o.ship=ship.id;Plugin.firstAdvancementChance=1;Plugin.secondAdvancementChance=1;Plugin.traitChance=1;Plugin.promotionChance=0;
+  Events events=new Events();events.attempt("battle:trait1","battle",null,Arrays.asList(ship.id));ok(o.advancement==1&&Trait.list(o).size()==1,"advancement can grant a positive persistent personal trait");events.attempt("battle:trait1","battle",null,Arrays.asList(ship.id));ok(o.advancement==1&&Trait.list(o).size()==1,"duplicate battle cannot reroll traits or advancement");events.attempt("battle:trait2","battle",null,Arrays.asList(ship.id));ok(o.advancement==2&&Trait.list(o).size()==2,"second advancement grants different trait, maximum two");events.attempt("battle:trait3","battle",null,Arrays.asList(ship.id));ok(o.advancement==2&&Trait.list(o).size()==2,"max rank and trait cap enforced");ok(Progression.rank(o).equals("Distinguished"),"rank display updated without changing numeric advancement");
+  o.traits=new ArrayList<Trait>(Arrays.asList(Trait.DAMAGE_VETERAN,Trait.ESCAPE_ARTIST));Trait.apply(o,ship.stats.api);close(ship.stats.api.getCombatWeaponRepairTimeMult().getModifiedValue(),95,"contextual repair veteran effect");close(ship.stats.api.getMaxTurnRate().getModifiedValue(),102,"contextual escape artist effect");Trait.clear(ship.stats.api);close(ship.stats.api.getCombatWeaponRepairTimeMult().getModifiedValue(),100,"trait cleanup");Plugin.firstAdvancementChance=.125f;Plugin.secondAdvancementChance=.03125f;
+ }
+ static void recruitmentBalance(){
+  reset();new Ship("explorer",HullSize.CRUISER);Plugin.promotionChance=1;Plugin.nonBattleRecruitmentChance=1;Plugin.nonBattleCooldownDays=7;Events events=new Events();events.attempt("survey:1","survey","planet",null);ok(Plugin.state().promotions.size()==1,"first qualifying non-battle activity can recommend");testElapsedDays=1;events.attempt("survey:2","survey","planet2",null);ok(Plugin.state().promotions.size()==1,"seven-day cooldown prevents consecutive non-battle recommendations");events.attempt("battle:cooldown","battle",null,Arrays.asList("explorer"));ok(Plugin.state().promotions.size()==2,"battle recruitment unaffected by non-battle cooldown");testElapsedDays=8;events.attempt("salvage:new","salvage","wreck",null);ok(Plugin.state().promotions.size()==3,"new non-battle activity eligible after cooldown");Plugin.nonBattleRecruitmentChance=.015625f;Plugin.promotionChance=.0625f;
+ }
+ static class TestTopography extends HyperspaceTopographyEventIntel {
+  static int awarded;TestTopography(){super(null,false);}protected void setup(){}public void addFactor(EventFactor factor,InteractionDialogAPI dialog){awarded+=factor.getProgress(this);}
+ }
+ static void discoveryEvents(){
+  reset();SectorAPI original=Global.getSector();SettingsAPI oldSettings=Global.getSettings();Map<String,Object> memory=new HashMap<String,Object>();com.fs.starfarer.api.campaign.rules.MemoryAPI mem=proxy(com.fs.starfarer.api.campaign.rules.MemoryAPI.class,(n,t,a)->{if(n.equals("get"))return memory.get(a[0]);if(n.equals("set")){memory.put((String)a[0],a[1]);return null;}return null;});ListenerManagerAPI listeners=proxy(ListenerManagerAPI.class,(n,t,a)->null);com.fs.starfarer.api.campaign.comm.IntelManagerAPI intel=proxy(com.fs.starfarer.api.campaign.comm.IntelManagerAPI.class,(n,t,a)->null);
+  Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("getColor")?java.awt.Color.GREEN:null));Global.setSector(proxy(SectorAPI.class,(n,t,a)->{if(n.equals("getMemoryWithoutUpdate"))return mem;if(n.equals("getListenerManager"))return listeners;if(n.equals("getIntelManager"))return intel;if(n.equals("getPersistentData"))return persistent;if(n.equals("getPlayerFleet"))return original.getPlayerFleet();if(n.equals("getPlayerFaction"))return original.getPlayerFaction();if(n.equals("getCampaignUI"))return original.getCampaignUI();if(n.equals("getClock"))return original.getClock();return null;}));
+  TestTopography.awarded=0;new TestTopography();Ship ship=new Ship("science",HullSize.CRUISER);Plugin.Officer science=officer(Role.SCIENCE);science.ship=ship.id;science.advancement=2;Plugin.officerEventChance=1;Plugin.officerEventCooldownDays=15;Plugin.nonBattleRecruitmentChance=0;Plugin.firstAdvancementChance=0;Plugin.secondAdvancementChance=0;Events events=new Events();events.attempt("survey:discovery","survey","new world",null);ok(TestTopography.awarded==4,"supported native topography factor awards correct distinguished reward");ok(Plugin.state().officerEvents.get(0).contains("Recovered survey data"),"event journal attributes contextual outcome to officer");testElapsedDays=1;events.attempt("survey:too-soon","survey","other world",null);ok(TestTopography.awarded==4,"shared event cooldown prevents spam");testElapsedDays=20;events.attempt("survey:later","survey","third world",null);ok(TestTopography.awarded==8,"later activity can award another native factor");
+  Global.setSector(original);Global.setSettings(oldSettings);Plugin.officerEventChance=0;Plugin.nonBattleRecruitmentChance=.015625f;Plugin.firstAdvancementChance=.125f;Plugin.secondAdvancementChance=.03125f;
+ }
+ static void combatCard(){ShipPortraitTests.scene();}
+ static void departments(){Set<Department> found=new HashSet<Department>();for(Role role:Role.recruitable()){Department department=Department.of(role);ok(department!=null&&department.color!=null,"department border defined for "+role);found.add(department);}ok(found.size()==6,"all six departments represented");}
+ public static void main(String[] args)throws Exception {init();BridgeCrewTests.stats();BridgeCrewTests.recruitment();BridgeCrewTests.payroll();capacityMigration();fleetBenefits();traits();recruitmentBalance();discoveryEvents();combatCard();departments();RefitIntegrationTests.panel();System.out.println("PASS: "+checks+" single-officer, fleet support, trait, event, native UI and migration checks");}
+}
+

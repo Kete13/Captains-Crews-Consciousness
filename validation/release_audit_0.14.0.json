@@ -1,0 +1,66 @@
+{
+  "version": "0.14.0",
+  "captains": 46,
+  "campaign_jobs": 33,
+  "test_missions": 33,
+  "group_commissions": 5,
+  "new_group_signed_off": false,
+  "assertions": 969,
+  "game_definitions_parsed": 207,
+  "unread_until_completed": true,
+  "portrait_transcripts": true,
+  "new_portraits": 5,
+  "new_shared_crest": true,
+  "ship_sprites": "inherits vanilla Eagle and Wolf",
+  "all_mission_classes_and_icons_present": true,
+  "in_game_tested": false,
+  "target_game": "0.98.5a-RC4",
+  "compiled_api": "0.98a-RC7",
+  "tests": [
+    {
+      "test": "CrowsTests",
+      "passed": true,
+      "output": "PASS: 53 Crows and journal assertions: shared stages, survivor handling, unread flags, portrait transcripts and combat cleanup."
+    },
+    {
+      "test": "NotableTests",
+      "passed": true,
+      "output": "PASS: 289 notable-captain assertions: 41 starting builds, migrations, XP preservation and intel-button regression."
+    },
+    {
+      "test": "ConversationTests",
+      "passed": true,
+      "output": "PASS: 146 conversation/debug assertions: recruitment, uniqueness, stage gates, UI choices, transcripts, shared battles and live bar visibility."
+    },
+    {
+      "test": "GroupTests",
+      "passed": true,
+      "output": "PASS: 76 shared-group assertions: mission mapping, transports, Choir survival, convoy checkpoints, partial recruitment, permanent rewards and delayed combat replies."
+    },
+    {
+      "test": "GroupCombatTests",
+      "passed": true,
+      "output": "PASS: 39 group-combat and campaign assertions; timed effects, non-stacking auras, partner loss and fleet-bonus cleanup."
+    },
+    {
+      "test": "FiveHeroTests",
+      "passed": true,
+      "output": "PASS: 90 assertions on new mission stages, battle/retreat handling, resource branches, actual port debriefs and combat effects."
+    },
+    {
+      "test": "FiveVariantTests",
+      "passed": true,
+      "output": "PASS: 158 installed-loadout copy assertions; repeat initialization is idempotent."
+    },
+    {
+      "test": "FrequencyTests",
+      "passed": true,
+      "output": "PASS: 118 assertions; 12446/100000 seeded bars passed at default 8."
+    },
+    {
+      "test": "DataChecks",
+      "passed": true,
+      "output": "PASS: 207 game data definitions parsed with Starsector's JSON library; formatter strings and all roster lengths validated."
+    }
+  ]
+}

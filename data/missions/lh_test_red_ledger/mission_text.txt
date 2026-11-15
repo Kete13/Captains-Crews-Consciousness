@@ -1,0 +1,16 @@
+COLLECTING THE DEBT
+
+An armoured Enforcer provides a durable opponent while a Hound attempts to distract you. Build a firing solution quickly; switching targets or losing range now lets progress fade instead of deleting it. Full bonus: 3 seconds. Full fade: 8 seconds.
+
+YOUR FORCE
+lh_red_ledger_Standard
+
+OPPOSITION
+enforcer_Balanced
+hound_Standard
+
+Defeat the opposing force. These are asymmetrical test encounters rather than calibrated challenge missions. Refit is available before starting; campaign ownership and recovery tracking are unaffected.
+
+Unsettled Accounts: Tracking the same selected enemy within ballistic weapon range builds up to 15 percent additional ballistic damage in 3 seconds. Each enemy has its own progress. Progress fades gradually to zero over 8 seconds at full strength while that enemy is not selected or is out of range; returning to it resumes from the remaining progress. Only ballistic hits against the currently selected ship receive its bonus.
+
+Ship of Legend: This ship is always recoverable when disabled or destroyed in a battle after which ship recovery is available. Applies to both player-owned and enemy hero ships. Recovery can still leave damage and D-mods. Does not prevent defeat or restore a ship after a battle from which you cannot recover ships.

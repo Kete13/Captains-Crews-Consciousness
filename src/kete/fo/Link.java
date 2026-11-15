@@ -1,0 +1,16 @@
+package kete.fo;
+import com.fs.starfarer.api.*;
+import com.fs.starfarer.api.combat.*;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import com.fs.starfarer.api.ui.TooltipMakerAPI;
+import java.util.*;
+public class Link extends BaseHullMod {
+ public void applyEffectsBeforeShipCreation(ShipAPI.HullSize size,MutableShipStatsAPI stats,String id){NamedCrewEffects.clear(stats);Role.clear(stats);Trait.clear(stats);FleetSupport.clear(stats);if(!Plugin.fleetReady())return;for(Plugin.Officer o:Plugin.active(stats.getFleetMember())){o.role.applyScaled(stats,size,Affinity.factor(o,stats,size)*Familiarity.factor(o,stats.getFleetMember()));Trait.apply(o,stats);}FleetSupport.apply(stats,size);NamedCrewEffects.apply(stats);}
+ public void applyEffectsAfterShipCreation(ShipAPI ship,String id){Portraits.ensureRegistered(Global.getCombatEngine());NamedCrewEffects.attach(ship);}
+ public void applyEffectsToFighterSpawnedByShip(ShipAPI fighter,ShipAPI carrier,String id){FleetSupport.fighters(fighter,carrier);FleetMemberAPI m=carrier.getFleetMember();for(Plugin.Officer o:Plugin.active(m)){float factor=Affinity.factor(o,carrier.getMutableStats(),m.getHullSpec().getHullSize())*Familiarity.factor(o,m);if(o.role==Role.FLIGHT)Role.damage(fighter.getMutableStats(),Role.key(Role.FLIGHT),5*factor);if(o.role==Role.HANGAR)fighter.getMutableStats().getHullBonus().modifyPercent(Role.key(Role.HANGAR),5*factor);}}
+ public void advanceInCombat(ShipAPI ship,float amount){Portraits.ensureRegistered(Global.getCombatEngine());if(!ship.isFighter())ship.getMutableStats().getMaxSpeed().unmodify(Role.key(Role.PURSUIT));}
+ public boolean isApplicableToShip(ShipAPI ship){return false;}
+ public String getUnapplicableReason(ShipAPI ship){return "Assign first officers through Intel > First officers.";}
+ public void addPostDescriptionSection(TooltipMakerAPI t,ShipAPI.HullSize size,ShipAPI ship,float width,boolean spec){if(ship==null)return;List<Plugin.Officer> crew=Plugin.member(ship.getFleetMemberId())!=null?Plugin.assigned(ship.getFleetMemberId()):Plugin.active(ship.getFleetMember());if(crew.isEmpty())return;OfficerRow.text(t,"First officers: "+crew.size()+" / "+Role.slots(size),6);if(!Plugin.captain(ship.getFleetMember()))OfficerRow.text(t,"Inactive: a captain is required.",3);for(Plugin.Officer o:crew)CrewRefitPanel.describe(t,o,36);}
+}
+

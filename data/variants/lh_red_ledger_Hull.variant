@@ -1,0 +1,15 @@
+{
+  "displayName": "Hull",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": true,
+  "hullId": "lh_red_ledger",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "lh_red_ledger_Hull",
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

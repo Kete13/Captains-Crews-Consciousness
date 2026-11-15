@@ -1,0 +1,19 @@
+{
+  "baseHullId": "dominator",
+  "skinHullId": "lh_iron_testament",
+  "hullName": "Unyielding Dominator",
+  "descriptionId": "lh_iron_testament",
+  "tech": "Unique / Independent",
+  "spriteName": "graphics/ships/legendaryhulls/lh_iron_testament.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_unyielding_doctrine",
+    "lh_ship_of_legend"
+  ],
+  "systemId": "lh_hold_the_line"
+}

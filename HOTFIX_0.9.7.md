@@ -1,0 +1,1 @@
+Fixed a LunaLib settings-menu crash caused by a literal percent sign in the mission frequency description. The description now spells out percent. Default frequency remains one offer per eight eligible bars. Coloured mission difficulty and all gameplay settings are unchanged.

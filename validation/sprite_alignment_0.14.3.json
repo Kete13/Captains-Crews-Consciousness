@@ -1,0 +1,82 @@
+[
+  {
+    "hull": "lh_gallows",
+    "dimensions": [
+      168,
+      218
+    ],
+    "original_alpha_exact": true,
+    "unpainted_visible_pixels_exact": true,
+    "painted_pixels": 18071
+  },
+  {
+    "hull": "lh_black_ledger",
+    "dimensions": [
+      140,
+      230
+    ],
+    "original_alpha_exact": true,
+    "unpainted_visible_pixels_exact": true,
+    "painted_pixels": 12877
+  },
+  {
+    "hull": "lh_redacted",
+    "dimensions": [
+      96,
+      96
+    ],
+    "original_alpha_exact": true,
+    "unpainted_visible_pixels_exact": true,
+    "painted_pixels": 4611
+  },
+  {
+    "hull": "lh_final_notice",
+    "dimensions": [
+      110,
+      54
+    ],
+    "original_alpha_exact": true,
+    "unpainted_visible_pixels_exact": true,
+    "painted_pixels": 2342
+  },
+  {
+    "hull": "lh_carrion",
+    "dimensions": [
+      52,
+      96
+    ],
+    "original_alpha_exact": true,
+    "unpainted_visible_pixels_exact": true,
+    "painted_pixels": 2125
+  },
+  {
+    "hull": "lh_raven",
+    "dimensions": [
+      52,
+      96
+    ],
+    "original_alpha_exact": true,
+    "unpainted_visible_pixels_exact": true,
+    "painted_pixels": 2125
+  },
+  {
+    "hull": "lh_jackdaw",
+    "dimensions": [
+      52,
+      96
+    ],
+    "original_alpha_exact": true,
+    "unpainted_visible_pixels_exact": true,
+    "painted_pixels": 2125
+  },
+  {
+    "hull": "lh_magpie",
+    "dimensions": [
+      52,
+      96
+    ],
+    "original_alpha_exact": true,
+    "unpainted_visible_pixels_exact": true,
+    "painted_pixels": 2125
+  }
+]

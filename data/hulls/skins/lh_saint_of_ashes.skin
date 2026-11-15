@@ -1,0 +1,18 @@
+{
+  "baseHullId": "vanguard",
+  "skinHullId": "lh_saint_of_ashes",
+  "hullName": "Ashen Vanguard",
+  "descriptionId": "lh_saint_of_ashes",
+  "tech": "Unique / Independent",
+  "spriteName": "graphics/ships/legendaryhulls/lh_saint_of_ashes.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_purifying_flame",
+    "lh_ship_of_legend"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "baseHullId": "odyssey",
+  "skinHullId": "lh_gilded_lie",
+  "hullName": "Privateer Odyssey",
+  "descriptionId": "lh_gilded_lie",
+  "tech": "Unique / Independent",
+  "spriteName": "graphics/ships/legendaryhulls/lh_gilded_lie.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_fortune",
+    "lh_grand_entrance",
+    "lh_ship_of_legend"
+  ]
+}

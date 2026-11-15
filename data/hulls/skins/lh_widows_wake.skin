@@ -1,0 +1,19 @@
+{
+  "baseHullId": "omen",
+  "skinHullId": "lh_widows_wake",
+  "hullName": "Custom Omen",
+  "descriptionId": "lh_widows_wake",
+  "tech": "Unique / Independent",
+  "spriteName": "graphics/ships/legendaryhulls/lh_widows_wake.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_widow",
+    "lh_ship_of_legend"
+  ],
+  "systemId": "lh_predatory_emp"
+}

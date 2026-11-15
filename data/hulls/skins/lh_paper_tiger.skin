@@ -1,0 +1,19 @@
+{
+  "baseHullId": "monitor",
+  "skinHullId": "lh_paper_tiger",
+  "hullName": "Survivor Monitor",
+  "descriptionId": "lh_paper_tiger",
+  "tech": "Unique / Independent",
+  "spriteName": "graphics/ships/legendaryhulls/lh_paper_tiger.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_defensive_obsession",
+    "lh_ship_of_legend"
+  ],
+  "systemId": "lh_guardian_field"
+}

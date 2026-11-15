@@ -1,0 +1,7 @@
+{
+  "id": "lh_arc_cascade",
+  "type": "STAT_MOD",
+  "statsScript": "legendaryhulls.SixSystems$Cascade",
+  "aiScript": "legendaryhulls.SixSystemAI",
+  "aiType": "CUSTOM"
+}

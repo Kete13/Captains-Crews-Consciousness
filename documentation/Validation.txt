@@ -1,0 +1,72 @@
+Behavioural API-proxy tests: 97 passed.
+Crown of Tides: 315/315 OP; slot IDs, weapon IDs, hullmods and 190x400 sprite canvas verified.
+Far Horizon: 140/140 OP; slot IDs, weapon IDs, hullmods and 140x280 sprite canvas verified.
+Lamplighter: 100/100 OP; slot IDs, weapon IDs, hullmods and 140x250 sprite canvas verified.
+Red Ledger: 95/95 OP; slot IDs, weapon IDs, hullmods and 108x164 sprite canvas verified.
+The Unbroken: 360/360 OP; slot IDs, weapon IDs, hullmods and 288x384 sprite canvas verified.
+Widow's Wake: 40/40 OP; slot IDs, weapon IDs, hullmods and 66x84 sprite canvas verified.
+lh_test_lamplighter: referenced variants verified.
+lh_test_crown_of_tides: referenced variants verified.
+lh_test_red_ledger: referenced variants verified.
+lh_test_widows_wake: referenced variants verified.
+lh_test_far_horizon: referenced variants verified.
+lh_test_unbroken: referenced variants verified.
+Compilation: passed against the available older public API jar (0.95.1-era), Java 7 bytecode; used API methods cross-checked against current public source.
+No game libraries or compiler dependencies included in the mod.
+Full Starsector 0.98a-RC8 startup, visual alignment in battle and balance testing remain to be performed in game.
+EMP supplements and the custom emitter require an in-game check; API-proxy tests cannot emulate engine damage processing.
+
+0.1.1 encounter revision:
+- Missed fleet despawn permits later appearance; acquisition alone permanently retires a hero.
+- Complete sector census precedes spawning, including stored/market ships and derelict recovery data.
+- Recovery listeners record ownership immediately; fleet checks also run while paused.
+- Daily derelict trials are save-persistent and bounded to one new wreck per day.
+- Existing hero battle wrecks are made persistent, and damaged hull IDs retain their hero identity.
+- Tested: obsolete-ledger migration, active-copy blocking, missed fleet recurrence, recovery retirement, wreck blocking/removal, paused ownership checks, stored ownership migration, daily roll gating, same-day reload gating and time-skip cap.
+- Derelict spawning in tests uses a stub for the actual engine placement operation; campaign entity construction, location selection and recovery UI still require an in-game test.
+
+0.1.2 Recoverable Frame:
+- New dedicated compiled hullmod; all six skins include it, all six stock variants carry always_recoverable.
+- Existing hero fleet/storage/wreck variants are protected during the normal census.
+- Native flag checked against public Misc.isShipRecoverable and FleetEncounterContext source: bypasses normal recovery RNG and enemy recovery exclusion RNG.
+- Story/fleet no-ship-recovery rules and the absence of a recovery screen after defeat still take precedence.
+- Eleven additional API-proxy checks cover lifecycle hooks, damaged variants, every hero and ordinary-ship exclusion.
+- Full post-battle recovery in Starsector 0.98a-RC8 remains untested.
+
+0.2.0 expansion:
+- Nine native skins and stock loadouts now verified against vanilla references.
+- Ten compiled test missions: nine individual and one paired showcase.
+- Phase Echo: verified completion edge, duration, refresh/no stacking, expiry and flux-cost cleanup.
+- Hunters: verified energy-only hits, shield vs armour/hull branches, beam support and projectile ownership.
+- Hunting Pair: verified both ships, damaged identity, range boundary, non-stacking, distance/death removal and enemy exclusion.
+- Recoverable Frame checks now cover all nine hero identities.
+- Full in-game startup, skimmer transition timing, visual mount alignment and combat balance remain untested.
+See Loadout_Validation.txt for per-ship OP budgets and sprite-canvas checks.
+
+0.2.1 mission packaging fix:
+- Reproduced missing data/missions/lh_test_afterimage/mission_text.txt in the 0.2.0 archive; all ten briefings were absent.
+- Added nonempty mission_text.txt files to all ten listed missions.
+- Verified all ten mission icon paths and descriptors; descriptors use the native MEDIUM label.
+- Previous 91 behavioural checks concern unchanged runtime code; this fix changes resources only.
+- Full in-game mission loading remains to be confirmed after installation.
+
+0.2.2 tooltip resource fix:
+- starsector(3).log reports FormatFlagsConversionMismatchException from String.format in StandardTooltipV2Expandable.addPara.
+- Reproduced formatter failures in ten of the eleven original descriptions, including the exact FormatFlagsConversionMismatchException for Ebb and Flow.
+- Escaped literal percent characters as %% in hullmod CSV text fields.
+- All eleven fixed descriptions pass Java String.format with zero arguments and render exactly the pre-escape visible text.
+- No production bytecode changes. Existing 91 gameplay behavioural checks remain applicable; game UI still needs an in-game retest.
+
+0.2.3 feedback revision:
+- 97 behavioural checks passed, including faster Ledger ramp, gradual decay,
+  independent target progress, reacquisition and expiry.
+- All ten mission fleet hull compositions differ between sides; all referenced
+  variants and mission classes were revalidated/recompiled.
+- All eleven bundled hullmod PNGs have 8-bit RGBA colour type 6, visible alpha
+  content and nonblack foreground. All ten mission descriptors reference complete
+  256x256 RGB JPEG icons. Rendered contact sheets were visually inspected.
+- Crown of Tides' central opening clears exactly the 1888-pixel connected void
+  from the vanilla Conquest alpha mask; pixels outside it remain unchanged.
+- All eleven tooltip descriptions still pass the Java formatter regression test.
+- Archive checks cover briefing, descriptor, mission image and hullmod image paths.
+- Full in-game icon loading, encounter balance and battle behaviour need user confirmation.

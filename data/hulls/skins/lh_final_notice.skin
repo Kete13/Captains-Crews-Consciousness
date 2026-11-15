@@ -1,0 +1,18 @@
+{
+  "baseHullId": "brawler",
+  "skinHullId": "lh_final_notice",
+  "hullName": "Collection Brawler",
+  "descriptionId": "lh_final_notice",
+  "tech": "Unique / The Black Ledger",
+  "spriteName": "graphics/ships/legendaryhulls/lh_final_notice.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_group_final_notice",
+    "lh_ship_of_legend"
+  ]
+}

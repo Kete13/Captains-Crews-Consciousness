@@ -1,0 +1,24 @@
+{
+  "displayName": "Standard",
+  "fluxCapacitors": 20,
+  "fluxVents": 16,
+  "goalVariant": true,
+  "hullId": "lh_kings_ransom",
+  "hullMods": [
+    "auxiliarythrusters"
+  ],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "lh_kings_ransom_Standard",
+  "weaponGroups": [
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 001": "lightmg",
+        "WS 002": "lightmg",
+        "WS 003": "lightmg"
+      }
+    }
+  ]
+}

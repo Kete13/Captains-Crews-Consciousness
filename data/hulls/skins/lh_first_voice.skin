@@ -1,0 +1,18 @@
+{
+  "baseHullId": "aurora",
+  "skinHullId": "lh_first_voice",
+  "hullName": "Resonant Aurora",
+  "descriptionId": "lh_first_voice",
+  "tech": "Unique / The Drowned Choir",
+  "spriteName": "graphics/ships/legendaryhulls/lh_first_voice.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_group_first_voice",
+    "lh_ship_of_legend"
+  ]
+}

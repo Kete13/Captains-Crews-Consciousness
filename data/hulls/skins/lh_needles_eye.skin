@@ -1,0 +1,18 @@
+{
+  "baseHullId": "kite",
+  "skinHullId": "lh_needles_eye",
+  "hullName": "Courier Kite",
+  "descriptionId": "lh_needles_eye",
+  "tech": "Unique / The Ghost Convoy",
+  "spriteName": "graphics/ships/legendaryhulls/lh_needles_eye.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_group_needles_eye",
+    "lh_ship_of_legend"
+  ]
+}

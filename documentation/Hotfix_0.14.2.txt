@@ -1,0 +1,1 @@
+Added the missing Murder of Crows standalone mission briefing (mission_text.txt), fixing the startup resource-loading crash. Audited all 33 registered missions for nonempty briefing text, descriptors, icons and compiled mission definitions. Includes all five Crows paintjobs from 0.14.1. No campaign mechanics or recruitment progress changed. Not tested in-game.

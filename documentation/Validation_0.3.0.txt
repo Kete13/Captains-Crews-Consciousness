@@ -1,0 +1,4 @@
+PASS: 117 behavioural API-proxy checks.
+PASS: 138 data, asset and reference checks.
+Compilation: Java 7 bytecode against available public API jar. API methods cross-checked with supplied current API sources.
+Full Starsector 0.98a-RC8 runtime, sprite alignment and mission balance require in-game testing.

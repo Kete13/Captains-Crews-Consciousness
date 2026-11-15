@@ -1,0 +1,19 @@
+Afterimage: 100/100 OP; slot IDs, weapon IDs, built-in hullmods, recovery tag and 134x138 sprite canvas verified.
+Bloodhound: 55/55 OP; slot IDs, weapon IDs, built-in hullmods, recovery tag and 52x96 sprite canvas verified.
+Crown of Tides: 315/315 OP; slot IDs, weapon IDs, built-in hullmods, recovery tag and 190x400 sprite canvas verified.
+Far Horizon: 140/140 OP; slot IDs, weapon IDs, built-in hullmods, recovery tag and 140x280 sprite canvas verified.
+Headsman: 105/105 OP; slot IDs, weapon IDs, built-in hullmods, recovery tag and 112x192 sprite canvas verified.
+Lamplighter: 100/100 OP; slot IDs, weapon IDs, built-in hullmods, recovery tag and 140x250 sprite canvas verified.
+Red Ledger: 95/95 OP; slot IDs, weapon IDs, built-in hullmods, recovery tag and 108x164 sprite canvas verified.
+The Unbroken: 360/360 OP; slot IDs, weapon IDs, built-in hullmods, recovery tag and 288x384 sprite canvas verified.
+Widow's Wake: 40/40 OP; slot IDs, weapon IDs, built-in hullmods, recovery tag and 66x84 sprite canvas verified.
+lh_test_bloodhound: referenced variants verified.
+lh_test_red_ledger: referenced variants verified.
+lh_test_unbroken: referenced variants verified.
+lh_test_widows_wake: referenced variants verified.
+lh_test_crown_of_tides: referenced variants verified.
+lh_test_broken_chain: referenced variants verified.
+lh_test_far_horizon: referenced variants verified.
+lh_test_afterimage: referenced variants verified.
+lh_test_headsman: referenced variants verified.
+lh_test_lamplighter: referenced variants verified.

@@ -1,0 +1,1 @@
+Five custom Crows paintjobs: The Gallows, Carrion, Raven, Jackdaw, Magpie. Generated from supplied vanilla Eagle/Wolf sprites; fitted to original native canvas and alpha silhouette. Hull slots and mechanics unchanged. In-game visual alignment requires playtesting.

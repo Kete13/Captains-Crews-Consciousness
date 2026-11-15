@@ -1,0 +1,6 @@
+{
+  "id": "lh_hold_the_line",
+  "type": "STAT_MOD",
+  "aiType": "FORTRESS_SHIELD",
+  "statsScript": "legendaryhulls.LegendSystems$Hold"
+}

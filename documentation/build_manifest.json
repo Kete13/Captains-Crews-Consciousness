@@ -1,0 +1,74 @@
+[
+  {
+    "hull": "lh_unbroken",
+    "base": "onslaught",
+    "name": "The Unbroken",
+    "hullmod": "lh_scars",
+    "template": "data/variants/onslaught/onslaught_Standard.variant",
+    "spriteCanvas": "288x384"
+  },
+  {
+    "hull": "lh_widows_wake",
+    "base": "omen",
+    "name": "Widow's Wake",
+    "hullmod": "lh_widow",
+    "template": "data/variants/omen_PD.variant",
+    "spriteCanvas": "66x84"
+  },
+  {
+    "hull": "lh_red_ledger",
+    "base": "hammerhead",
+    "name": "Red Ledger",
+    "hullmod": "lh_ledger",
+    "template": "data/variants/hammerhead/hammerhead_Balanced.variant",
+    "spriteCanvas": "108x164"
+  },
+  {
+    "hull": "lh_lamplighter",
+    "base": "heron",
+    "name": "Lamplighter",
+    "hullmod": "lh_guidance",
+    "template": "data/variants/heron_Strike.variant",
+    "spriteCanvas": "140x250"
+  },
+  {
+    "hull": "lh_far_horizon",
+    "base": "apogee",
+    "name": "Far Horizon",
+    "hullmod": "lh_horizon",
+    "template": "data/variants/apogee_Balanced.variant",
+    "spriteCanvas": "140x280"
+  },
+  {
+    "hull": "lh_crown_of_tides",
+    "base": "conquest",
+    "name": "Crown of Tides",
+    "hullmod": "lh_tides",
+    "template": "data/variants/conquest/conquest_Standard.variant",
+    "spriteCanvas": "190x400"
+  },
+  {
+    "hull": "lh_afterimage",
+    "base": "medusa",
+    "name": "Afterimage",
+    "hullmod": "lh_phase_echo",
+    "template": "data/variants/medusa_Attack.variant",
+    "spriteCanvas": "134x138"
+  },
+  {
+    "hull": "lh_bloodhound",
+    "base": "wolf",
+    "name": "Bloodhound",
+    "hullmod": "lh_run_to_ground",
+    "template": "data/variants/wolf/wolf_Assault.variant",
+    "spriteCanvas": "52x96"
+  },
+  {
+    "hull": "lh_headsman",
+    "base": "sunder",
+    "name": "Headsman",
+    "hullmod": "lh_sentence_passed",
+    "template": "data/variants/sunder/sunder_Assault.variant",
+    "spriteCanvas": "112x192"
+  }
+]

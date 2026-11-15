@@ -1,0 +1,18 @@
+{
+  "baseHullId": "manticore",
+  "skinHullId": "lh_second_voice",
+  "hullName": "Linked Manticore",
+  "descriptionId": "lh_second_voice",
+  "tech": "Unique / The Drowned Choir",
+  "spriteName": "graphics/ships/legendaryhulls/lh_second_voice.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_group_second_voice",
+    "lh_ship_of_legend"
+  ]
+}

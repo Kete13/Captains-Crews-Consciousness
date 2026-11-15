@@ -1,0 +1,8 @@
+{
+  "id": "lh_killing_window",
+  "type": "STAT_MOD",
+  "statsScript": "legendaryhulls.SixSystems$Killing",
+  "aiScript": "legendaryhulls.SixSystemAI",
+  "range": 1200,
+  "aiType": "CUSTOM"
+}

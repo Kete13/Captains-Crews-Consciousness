@@ -1,0 +1,18 @@
+{
+  "baseHullId": "medusa",
+  "skinHullId": "lh_afterimage",
+  "hullName": "Prototype Medusa",
+  "descriptionId": "lh_afterimage",
+  "tech": "Unique / Independent",
+  "spriteName": "graphics/ships/legendaryhulls/lh_afterimage.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_phase_echo",
+    "lh_ship_of_legend"
+  ]
+}

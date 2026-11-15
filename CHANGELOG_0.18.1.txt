@@ -1,0 +1,2 @@
+0.18.1
+- Portraits: all legend portraits are now preloaded at game start and again on every game load, and registered in data/config/settings.json. Previously they loaded only when a legend was created or their intel/conversation was shown, so after loading a save the officer, fleet and combat portraits could be blank. A missing portrait file is now logged rather than crashing.

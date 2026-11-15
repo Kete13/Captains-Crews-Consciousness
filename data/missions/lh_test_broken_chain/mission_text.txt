@@ -1,0 +1,14 @@
+THE BROKEN CHAIN
+
+The two hunters face an armoured destroyer with a mixed frigate screen. Bloodhound pressures shields; Headsman punishes exposed armour. Keep them within 1200 units for +10 percent flux dissipation, and separate them to verify that the bonus ends.
+
+YOUR FORCE
+lh_bloodhound_Standard
+lh_headsman_Standard
+
+OPPOSITION
+enforcer_Balanced
+lasher_Assault
+kite_Standard
+
+Defeat the opposing force. These are asymmetrical test encounters rather than calibrated challenge missions. Refit is available before starting; campaign ownership and recovery tracking are unaffected.

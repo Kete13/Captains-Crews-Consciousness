@@ -1,0 +1,25 @@
+{
+  "displayName": "Standard",
+  "fluxCapacitors": 0,
+  "fluxVents": 10,
+  "goalVariant": true,
+  "hullId": "lh_needle",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "lh_needle_Standard",
+  "weaponGroups": [
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 001": "pulselaser",
+        "WS 002": "pulselaser",
+        "WS 003": "pulselaser"
+      }
+    }
+  ],
+  "tags": [
+    "always_recoverable"
+  ]
+}

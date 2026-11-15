@@ -1,0 +1,17 @@
+SURVEY UNDER FIRE
+
+Your expedition cruiser and support tender face a military cruiser and flanker. Use endurance and equipment repairs to sustain the fight. The tender is support, not a second combat cruiser.
+
+YOUR FORCE
+lh_far_horizon_Standard
+shepherd_Frontier
+
+OPPOSITION
+eagle_Assault
+hound_Standard
+
+Defeat the opposing force. These are asymmetrical test encounters rather than calibrated challenge missions. Refit is available before starting; campaign ownership and recovery tracking are unaffected.
+
+Beyond the Charts: Increases peak performance time by 50 percent. Disabled engines and weapons repair 25 percent faster. Does not restore armour or hull, and does not extend weapon ammunition supplies.
+
+Ship of Legend: This ship is always recoverable when disabled or destroyed in a battle after which ship recovery is available. Applies to both player-owned and enemy hero ships. Recovery can still leave damage and D-mods. Does not prevent defeat or restore a ship after a battle from which you cannot recover ships.

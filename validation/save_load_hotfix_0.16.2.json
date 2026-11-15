@@ -1,0 +1,147 @@
+[
+  {
+    "test": "kete.fo.TraitVisibilityTests",
+    "passed": true,
+    "output": "PASS: 12 trait visibility and default debug gating checks\n"
+  },
+  {
+    "test": "kete.fo.EventDebugTests",
+    "passed": true,
+    "output": "PASS: 15 event-debug callback, skip, cooldown, toggle and outcome checks\nlog4j:WARN No appenders could be found for logger (kete.fo.EventDebug).\nlog4j:WARN Please initialize the log4j system properly.\nlog4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.\n"
+  },
+  {
+    "test": "kete.fo.EscapeArtistTests",
+    "passed": true,
+    "output": "PASS: 14 Escape Artist combat trigger, survival and duplicate-roll checks\n"
+  },
+  {
+    "test": "kete.fo.SkillEventTests",
+    "passed": true,
+    "output": "PASS: 618 skill event reward, repair, expiry, coordinates and battle eligibility checks\n"
+  },
+  {
+    "test": "kete.fo.IntelLayoutTests",
+    "passed": true,
+    "output": "PASS: 28 Intel layout, direct clicks, full bonuses and event background checks\n"
+  },
+  {
+    "test": "kete.fo.UiHotfixTests",
+    "passed": true,
+    "output": "PASS: 11 UI hotfix and combat registration checks\n"
+  },
+  {
+    "test": "kete.fo.RoadmapTests",
+    "passed": true,
+    "output": "PASS: 114 single-officer, fleet support, trait, event, native UI and migration checks\nlog4j:WARN No appenders could be found for logger (kete.fo.CrewRefitPanel).\nlog4j:WARN Please initialize the log4j system properly.\nlog4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.\n"
+  },
+  {
+    "test": "kete.fo.CurrentUiTests",
+    "passed": true,
+    "output": "PASS: 35 portrait, scrolling, recruitment-directory and progression checks\n"
+  },
+  {
+    "test": "kete.fo.RefitCrewBoxTests",
+    "passed": true,
+    "output": "PASS: 18 captain-side portrait picker checks\nlog4j:WARN No appenders could be found for logger (kete.fo.RefitCrewBox).\nlog4j:WARN Please initialize the log4j system properly.\nlog4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.\n"
+  },
+  {
+    "test": "kete.fo.SpecialisationTests",
+    "passed": true,
+    "output": "PASS: 273 role, affinity, migration and faction-portrait checks\n"
+  },
+  {
+    "test": "kete.fo.TooltipFormattingTests",
+    "passed": true,
+    "output": "PASS: 861 real LunaLib formatter and literal officer-hover checks\n"
+  },
+  {
+    "test": "kete.fo.GridDebugTests",
+    "passed": true,
+    "output": "PASS: 39 portrait-grid and unlimited debug recruitment checks\n"
+  },
+  {
+    "test": "kete.fo.ModPhaseTests",
+    "passed": true,
+    "output": "PASS: 24 optional mod-faction and phase-specialisation checks\n"
+  },
+  {
+    "test": "kete.fo.SaveLoadTests",
+    "passed": true,
+    "output": "PASS: 11 save-loading lifecycle checks\n"
+  },
+  {
+    "test": "kete.fo.NamedCrewTests",
+    "passed": true,
+    "output": "PASS: 55 merged-state, unique recruitment, signature cleanup, cooldown and conversation checks\n"
+  },
+  {
+    "test": "kete.fo.NamedCrewEncounterTests",
+    "passed": true,
+    "output": "PASS: 20 actual bar, supply/credit settlement, outpost, unique reward and Intel-dialog checks\n"
+  },
+  {
+    "test": "kete.fo.NamedCrewPlacementTests",
+    "passed": true,
+    "output": "PASS: 18 linked placement, existing-save migration, reserve and non-displacement checks\n"
+  },
+  {
+    "test": "kete.fo.FamiliarityTests",
+    "passed": true,
+    "output": "PASS: 27 curve, active-service, pair memory, live talent, display, fleet-support exclusion and migration checks\n"
+  },
+  {
+    "test": "kete.fo.NpcCrewTests",
+    "passed": true,
+    "output": "PASS: 182 NPC distribution, persistence, combat copy, variant and fleet-support isolation checks\n"
+  },
+  {
+    "test": "kete.fo.DebugEscapeTests",
+    "passed": true,
+    "output": "PASS: 11 debug hierarchy, actual shortcut and directory Escape checks\n"
+  },
+  {
+    "test": "legendaryhulls.ReserveDebugTests",
+    "passed": true,
+    "output": "PASS: 26 full-roster reserve, paired/group recruitment, command assignment and debug Escape checks\n"
+  },
+  {
+    "test": "legendaryhulls.FiveHeroTests",
+    "passed": true,
+    "output": "PASS: 90 assertions on new mission stages, battle/retreat handling, resource branches, actual port debriefs and combat effects.\n"
+  },
+  {
+    "test": "legendaryhulls.FiveVariantTests",
+    "passed": true,
+    "output": "PASS: 181 installed-loadout copy assertions; repeat initialization is idempotent.\nlog4j:WARN No appenders could be found for logger (legendaryhulls.FiveVariants).\nlog4j:WARN Please initialize the log4j system properly.\nlog4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.\n"
+  },
+  {
+    "test": "legendaryhulls.FrequencyTests",
+    "passed": true,
+    "output": "PASS: 118 assertions; 12446/100000 seeded bars passed at default 8.\n"
+  },
+  {
+    "test": "legendaryhulls.GroupTests",
+    "passed": true,
+    "output": "PASS: 76 shared-group assertions: mission mapping, transports, Choir survival, convoy checkpoints, partial recruitment, permanent rewards and delayed combat replies.\n"
+  },
+  {
+    "test": "legendaryhulls.GroupCombatTests",
+    "passed": true,
+    "output": "PASS: 39 group-combat and campaign assertions; timed effects, non-stacking auras, partner loss and fleet-bonus cleanup.\n"
+  },
+  {
+    "test": "legendaryhulls.ConversationTests",
+    "passed": true,
+    "output": "PASS: 146 conversation/debug assertions: recruitment, uniqueness, stage gates, UI choices, transcripts, shared battles and live bar visibility.\n"
+  },
+  {
+    "test": "legendaryhulls.NotableTests",
+    "passed": true,
+    "output": "PASS: 289 notable-captain assertions: 41 starting builds, migrations, XP preservation and intel-button regression.\n"
+  },
+  {
+    "test": "legendaryhulls.CrowsTests",
+    "passed": true,
+    "output": "PASS: 53 Crows and journal assertions: shared stages, survivor handling, unread flags, portrait transcripts and combat cleanup.\n"
+  }
+]

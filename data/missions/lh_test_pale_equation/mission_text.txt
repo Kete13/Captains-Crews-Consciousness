@@ -1,0 +1,4 @@
+The Silence Between Stars
+
+An asymmetrical combat test for the new legendary ship and captain. Defeat the opposing fleet. This standalone mission does not award campaign recruitment.
+Pale Equation starts at 50% hull and 45% CR; the standalone test requires defeating every enemy, unlike the command-vessel campaign objective.

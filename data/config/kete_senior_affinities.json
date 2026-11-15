@@ -1,0 +1,2118 @@
+{
+  "specialisationChance": 0.5,
+  "bonusFraction": 0.1,
+  "factions": {
+    "hegemony": {
+      "name": "Hegemony",
+      "hulls": [
+        "onslaught",
+        "onslaught_xiv",
+        "legion",
+        "legion_xiv",
+        "dominator",
+        "enforcer",
+        "lasher",
+        "vanguard",
+        "hound_hegemony",
+        "buffalo_hegemony",
+        "kite_hegemony",
+        "wolf_hegemony"
+      ],
+      "roles": [
+        "DAMAGE_CONTROL",
+        "REPAIRS",
+        "CHIEF_ENGINEER",
+        "TACTICAL"
+      ]
+    },
+    "tritachyon": {
+      "name": "Tri-Tachyon",
+      "hulls": [
+        "paragon",
+        "odyssey",
+        "aurora",
+        "apogee",
+        "fury",
+        "medusa",
+        "tempest",
+        "omen",
+        "scarab",
+        "wolf",
+        "shrike",
+        "harbinger",
+        "doom",
+        "afflictor"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "SHIELDS",
+        "FIRE_CONTROL",
+        "EW"
+      ]
+    },
+    "persean_league": {
+      "name": "Persean League",
+      "hulls": [
+        "conquest",
+        "pegasus",
+        "eagle",
+        "falcon",
+        "hammerhead",
+        "griffin",
+        "centurion"
+      ],
+      "roles": [
+        "GUNNERY",
+        "MISSILES",
+        "FLIGHT",
+        "FLIGHT_DECK"
+      ]
+    },
+    "sindrian_diktat": {
+      "name": "Sindrian Diktat",
+      "hulls": [
+        "brawler_LG",
+        "centurion_LG",
+        "eagle_LG",
+        "falcon_LG",
+        "hammerhead_LG",
+        "sunder_LG"
+      ],
+      "roles": [
+        "BALLISTICS",
+        "GUNNERY",
+        "ENGINEERING"
+      ]
+    },
+    "luddic_church": {
+      "name": "Luddic Church",
+      "hulls": [
+        "buffalo_luddic_church",
+        "hound_luddic_church",
+        "lasher_luddic_church"
+      ],
+      "roles": [
+        "CHIEF_ENGINEER",
+        "QUARTERMASTER",
+        "SURGEON",
+        "STEWARD"
+      ]
+    },
+    "pirates": {
+      "name": "Pirate",
+      "hulls": [
+        "falcon_p",
+        "venture_p",
+        "mule_p",
+        "buffalo2",
+        "cerberus",
+        "hound",
+        "mudskipper2"
+      ],
+      "roles": [
+        "SALVAGE",
+        "SIGNALS",
+        "HELM"
+      ]
+    },
+    "independent": {
+      "name": "Independent",
+      "hulls": [],
+      "roles": [
+        "SCIENCE",
+        "SALVAGE",
+        "CARGO",
+        "JUMP",
+        "QUARTERMASTER"
+      ]
+    },
+    "his_voice": {
+      "name": "His Voice",
+      "hulls": [],
+      "prefixes": [
+        "hv_"
+      ],
+      "roles": [
+        "DAMAGE_CONTROL",
+        "REPAIRS",
+        "GUNNERY",
+        "CHIEF_ENGINEER"
+      ],
+      "requiresCampaignFaction": true,
+      "hullTags": []
+    },
+    "HMI": {
+      "name": "H.M.I.",
+      "hulls": [
+        "ascendate",
+        "brasher",
+        "calico",
+        "category",
+        "cerberus_miner",
+        "cockroach",
+        "fishkill",
+        "hammerhead_hmi",
+        "hmi_convict",
+        "hmi_creep",
+        "hmi_greasy",
+        "hmi_herakles",
+        "hmi_locomotive",
+        "hmi_shotglass",
+        "hmi_snail",
+        "hmi_streak",
+        "jakkle",
+        "junk",
+        "lasher_hmi",
+        "marinas",
+        "marlin",
+        "maunderer",
+        "monjeau",
+        "mule_hmi_heavy",
+        "mule_hmi_light",
+        "nebula_hmi",
+        "roach_king",
+        "scarecrow",
+        "shepherd_heavy",
+        "shepherd_light",
+        "slugworth",
+        "sulemain",
+        "weaver",
+        "zebu"
+      ],
+      "roles": [
+        "QUARTERMASTER",
+        "SALVAGE",
+        "CHIEF_ENGINEER",
+        "DAMAGE_CONTROL"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "HMI",
+      "hullTags": [
+        "hmi_bp",
+        "hmi_junk_bp",
+        "hmi_techmine_bp"
+      ]
+    },
+    "IndEvo_converters": {
+      "name": "Converter Hive",
+      "hulls": [],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Industrial.Evolution-4.1.b",
+      "hullTags": []
+    },
+    "IndEvo_derelict": {
+      "name": "Domain System Defence",
+      "hulls": [],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Industrial.Evolution-4.1.b",
+      "hullTags": []
+    },
+    "MPC_IAIIC": {
+      "name": "IAIIC",
+      "hulls": [],
+      "roles": [
+        "GUNNERY",
+        "ENGINEERING",
+        "CHIEF_ENGINEER",
+        "EXECUTIVE"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "What We Left Behind",
+      "hullTags": [
+        "LC_bp",
+        "LG_bp",
+        "hegemony",
+        "ind",
+        "independent",
+        "lions_guard",
+        "luddic_church",
+        "sindrian_diktat"
+      ]
+    },
+    "Second_BG": {
+      "name": "Second Battlegroup",
+      "hulls": [
+        "apogee_ii",
+        "atlas_iia",
+        "brawler_ii",
+        "champion_ii",
+        "condor_iia",
+        "conquest_ii",
+        "eagle_ii",
+        "hammerhead_ii",
+        "heron_ii",
+        "invictus_ii",
+        "kite_iia",
+        "shepherd_iia",
+        "sunder_ii",
+        "venture_iia"
+      ],
+      "roles": [
+        "DAMAGE_CONTROL",
+        "GUNNERY",
+        "ENGINEERING",
+        "REPAIRS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "II Battlegroup",
+      "hullTags": [
+        "Second_BG"
+      ]
+    },
+    "asm_relic": {
+      "name": "Infected",
+      "hulls": [
+        "asm_aggressor_tac",
+        "asm_dominator",
+        "asm_enforcer",
+        "asm_firetail",
+        "asm_legion",
+        "asm_mora",
+        "asm_onslaught_tac",
+        "asm_subordinator"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Emergent Threats",
+      "hullTags": [
+        "asm_threat"
+      ]
+    },
+    "brighton": {
+      "name": "Brighton",
+      "hulls": [
+        "apex_scav",
+        "apogee_scav",
+        "atlas_mk2_scav",
+        "bastillon_scav",
+        "berserker_scav",
+        "brilliant_scav",
+        "cerberus_scav",
+        "colossus_base_scav",
+        "colossus_scav",
+        "condor_scav",
+        "decketry_scav",
+        "dram_scav",
+        "fulgent_scav",
+        "hound_scav",
+        "kite_scav",
+        "lumen_scav_X",
+        "mule_scav",
+        "nebula_scav",
+        "nova_scav",
+        "odyssey_scav",
+        "phaeton_scav",
+        "radiant_scav",
+        "rampart_scav",
+        "scintilla_scav",
+        "shepherd_scav",
+        "tarsus_scav",
+        "venture_scav",
+        "wayfarer_scav"
+      ],
+      "roles": [
+        "SALVAGE",
+        "SCIENCE",
+        "CHIEF_ENGINEER",
+        "SIGNALS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "HMI_brighton",
+      "hullTags": [
+        "hmi_scav_base_bp",
+        "hmi_scav_bp"
+      ]
+    },
+    "diamond_nexus": {
+      "name": "Diamond Nexus",
+      "hulls": [],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Emergent Threats",
+      "hullTags": []
+    },
+    "diamond_nexus_carrier": {
+      "name": "Diamond Nexus",
+      "hulls": [
+        "vice_mokosh",
+        "vice_nephos"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Emergent Threats",
+      "hullTags": [
+        "vice_nexus_carrier"
+      ]
+    },
+    "domres": {
+      "name": "Domain Resurgent",
+      "hulls": [
+        "domres_barbican",
+        "domres_bastillon",
+        "domres_berserker",
+        "domres_bracket",
+        "domres_centurion",
+        "domres_defender",
+        "domres_eagle",
+        "domres_embrasure",
+        "domres_hammerhead",
+        "domres_hmi_obj_241",
+        "domres_hmi_obj_361",
+        "domres_hmi_obj_440",
+        "domres_hmi_sapper",
+        "domres_mora",
+        "domres_outworks",
+        "domres_picket",
+        "domres_rampart",
+        "domres_sentry",
+        "domres_warden",
+        "station_domres_base"
+      ],
+      "roles": [
+        "REPAIRS",
+        "DAMAGE_CONTROL",
+        "ENGINEERING",
+        "GUNNERY"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "HMI_brighton",
+      "hullTags": [
+        "domres_derelict"
+      ]
+    },
+    "draco": {
+      "name": "Draco Group",
+      "hulls": [
+        "hmi_draco_appeasement",
+        "hmi_draco_brawler",
+        "hmi_draco_centurion",
+        "hmi_draco_champion",
+        "hmi_draco_drover",
+        "hmi_draco_eagle",
+        "hmi_draco_falcon",
+        "hmi_draco_forgiveness",
+        "hmi_draco_hammerhead",
+        "hmi_draco_heron",
+        "hmi_draco_hippocampus",
+        "hmi_draco_ionos",
+        "hmi_draco_pardon",
+        "hmi_draco_remora",
+        "hmi_draco_sunder",
+        "hmi_draco_vigilance"
+      ],
+      "roles": [
+        "MISSILES",
+        "GUNNERY",
+        "FLIGHT",
+        "GROUND"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "HMI_Supervillains",
+      "hullTags": [
+        "draco_bp"
+      ]
+    },
+    "enigma": {
+      "name": "Enigma",
+      "hulls": [
+        "nskr_aed",
+        "nskr_epoch_e",
+        "nskr_epochx_e",
+        "nskr_eternity_e",
+        "nskr_minokawa_e",
+        "nskr_muninn_e",
+        "nskr_nemesis_e",
+        "nskr_sovereign_e",
+        "nskr_torpor_e",
+        "nskr_warfare_e",
+        "nskr_widow_e"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Lost.Sector-1.0.b",
+      "hullTags": [
+        "enigma"
+      ]
+    },
+    "fang": {
+      "name": "Fang Society",
+      "hulls": [
+        "hmi_fang_atlas",
+        "hmi_fang_burro",
+        "hmi_fang_caballoloco",
+        "hmi_fang_cerberus",
+        "hmi_fang_charlie",
+        "hmi_fang_colossus",
+        "hmi_fang_condor",
+        "hmi_fang_eradicator",
+        "hmi_fang_kite",
+        "hmi_fang_mora",
+        "hmi_fang_mule",
+        "hmi_fang_retribution",
+        "hmi_fang_shepherd",
+        "hmi_fang_vanguard",
+        "hmi_fang_wobbie",
+        "hmi_fang_yowie"
+      ],
+      "roles": [
+        "HELM",
+        "SIGNALS",
+        "GUNNERY",
+        "SALVAGE"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "HMI_Supervillains",
+      "hullTags": [
+        "fang_bp"
+      ]
+    },
+    "hmi_exec": {
+      "name": "H.M.I.",
+      "hulls": [
+        "ascendate",
+        "brasher",
+        "calico",
+        "category",
+        "cerberus_miner",
+        "fishkill",
+        "hammerhead_hmi",
+        "hmi_herakles",
+        "hmi_locomotive",
+        "jakkle",
+        "junk",
+        "lasher_hmi",
+        "marinas",
+        "marlin",
+        "maunderer",
+        "monjeau",
+        "mule_hmi_heavy",
+        "mule_hmi_light",
+        "nebula_hmi",
+        "scarecrow",
+        "shepherd_heavy",
+        "shepherd_light",
+        "sulemain",
+        "weaver"
+      ],
+      "roles": [
+        "GUNNERY",
+        "ENGINEERING",
+        "CHIEF_ENGINEER",
+        "EXECUTIVE"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "HMI",
+      "hullTags": [
+        "hmi_bp",
+        "hmi_techmine_bp"
+      ]
+    },
+    "hmi_nightmare": {
+      "name": "Nightmarish Horror",
+      "hulls": [
+        "hmi_spookyboi_base"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "HMI",
+      "hullTags": []
+    },
+    "ironsentinel": {
+      "name": "Iron Sentinel",
+      "hulls": [
+        "eis_audacious",
+        "eis_courageous",
+        "eis_endeavor",
+        "eis_flagellator",
+        "eis_indomitable",
+        "eis_mora",
+        "eis_renown",
+        "eis_skyrend",
+        "eis_tyrant",
+        "eis_valorous",
+        "eis_vanguard_xiv",
+        "eis_vengeance"
+      ],
+      "roles": [
+        "DAMAGE_CONTROL",
+        "REPAIRS",
+        "EXECUTIVE",
+        "GUNNERY"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Iron Shell 1.183aj",
+      "hullTags": [
+        "eis_bp",
+        "eisceleste_bp",
+        "ironshell"
+      ]
+    },
+    "ironshell": {
+      "name": "Iron Shell",
+      "hulls": [
+        "eis_audacious",
+        "eis_courageous",
+        "eis_endeavor",
+        "eis_flagellator",
+        "eis_indomitable",
+        "eis_mora",
+        "eis_renown",
+        "eis_skyrend",
+        "eis_tyrant",
+        "eis_valorous",
+        "eis_vanguard_xiv",
+        "eis_vengeance"
+      ],
+      "roles": [
+        "DAMAGE_CONTROL",
+        "REPAIRS",
+        "EXECUTIVE",
+        "GUNNERY"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Iron Shell 1.183aj",
+      "hullTags": [
+        "eis_bp",
+        "eisceleste_bp",
+        "ironshell"
+      ]
+    },
+    "ix_battlegroup": {
+      "name": "IX Battlegroup",
+      "hulls": [
+        "aquilon_ix",
+        "aurora_ix",
+        "banteng_ix",
+        "buffalo_ix",
+        "candor_ix",
+        "casimir_ix_a",
+        "equalizer_ix",
+        "firebird_ix",
+        "flamebreaker_ix",
+        "flourish_ix",
+        "fury_ix",
+        "hetman_ix_a",
+        "hyperion_ix",
+        "iconoclast_ix",
+        "intrepid_ix",
+        "iris_ix",
+        "mandrake_ix",
+        "medusa_ix",
+        "mokosh_ix",
+        "odyssey_ix",
+        "paragon_ix",
+        "scarab_ix",
+        "shrike_ix",
+        "temblor_ix",
+        "tigershark_ix",
+        "wolf_ix"
+      ],
+      "roles": [
+        "GUNNERY",
+        "ENGINEERING",
+        "SHIELDS",
+        "FIRE_CONTROL"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Emergent Threats-IX Revival",
+      "hullTags": [
+        "ix_auxiliary",
+        "ixbattlegroup"
+      ]
+    },
+    "ix_comsec": {
+      "name": "Hegemony COMSEC",
+      "hulls": [],
+      "roles": [
+        "GUNNERY",
+        "ENGINEERING",
+        "SHIELDS",
+        "FIRE_CONTROL"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Emergent Threats-IX Revival",
+      "hullTags": []
+    },
+    "ix_core": {
+      "name": "Honor Guard",
+      "hulls": [
+        "hyperion_ix",
+        "odyssey_ix",
+        "paragon_ix_elite",
+        "radiant_ix",
+        "scarab_ix",
+        "temblor_ix",
+        "tigershark_ix"
+      ],
+      "roles": [
+        "GUNNERY",
+        "ENGINEERING",
+        "SHIELDS",
+        "FIRE_CONTROL"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Emergent Threats-IX Revival",
+      "hullTags": [
+        "ix_core_bp"
+      ]
+    },
+    "ix_core_only": {
+      "name": "Honor Guard",
+      "hulls": [
+        "hyperion_ix",
+        "odyssey_ix",
+        "paragon_ix_elite",
+        "radiant_ix",
+        "scarab_ix",
+        "temblor_ix",
+        "tigershark_ix"
+      ],
+      "roles": [
+        "GUNNERY",
+        "ENGINEERING",
+        "SHIELDS",
+        "FIRE_CONTROL"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Emergent Threats-IX Revival",
+      "hullTags": [
+        "ix_core_bp"
+      ]
+    },
+    "ix_marzanna": {
+      "name": "Marzanna Protectorate",
+      "hulls": [
+        "casimir_ix_a",
+        "firebird_ix",
+        "hetman_ix_a"
+      ],
+      "roles": [
+        "GUNNERY",
+        "ENGINEERING",
+        "SHIELDS",
+        "FIRE_CONTROL"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Emergent Threats-IX Revival",
+      "hullTags": [
+        "ix_auxiliary"
+      ]
+    },
+    "ix_remnant_hvb": {
+      "name": "Diamond Nexus",
+      "hulls": [],
+      "roles": [
+        "GUNNERY",
+        "ENGINEERING",
+        "SHIELDS",
+        "FIRE_CONTROL"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Emergent Threats-IX Revival",
+      "hullTags": []
+    },
+    "ix_trinity": {
+      "name": "Trinity Worlds",
+      "hulls": [
+        "aquilon_tw",
+        "astral_tw",
+        "banteng_tw",
+        "brawler_tw",
+        "buffalo_tw",
+        "candor_tw",
+        "equalizer_tw",
+        "firebird_tw",
+        "flamebreaker_tw",
+        "flourish_tw",
+        "fury_tw",
+        "glycon_tw",
+        "howler_tw",
+        "iconoclast_tw",
+        "intrepid_tw",
+        "ionos_tw",
+        "iris_tw",
+        "mandrake_tw",
+        "maquech_tw",
+        "omen_tw",
+        "radiant_tw",
+        "shrike_tw",
+        "stonefish_tw",
+        "tigershark_tw"
+      ],
+      "roles": [
+        "GUNNERY",
+        "ENGINEERING",
+        "SHIELDS",
+        "FIRE_CONTROL"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Emergent Threats-IX Revival",
+      "hullTags": [
+        "ix_trinity"
+      ]
+    },
+    "ix_trinity_asm": {
+      "name": "Trinity Worlds Expedition",
+      "hulls": [
+        "aquilon_tw",
+        "astral_tw",
+        "banteng_tw",
+        "brawler_tw",
+        "buffalo_tw",
+        "candor_tw",
+        "equalizer_tw",
+        "firebird_tw",
+        "flamebreaker_tw",
+        "flourish_tw",
+        "fury_tw",
+        "glycon_tw",
+        "howler_tw",
+        "iconoclast_tw",
+        "intrepid_tw",
+        "ionos_tw",
+        "iris_tw",
+        "mandrake_tw",
+        "maquech_tw",
+        "omen_tw",
+        "shrike_tw",
+        "stonefish_tw",
+        "tigershark_tw"
+      ],
+      "roles": [
+        "GUNNERY",
+        "ENGINEERING",
+        "SHIELDS",
+        "FIRE_CONTROL"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Emergent Threats-IX Revival",
+      "hullTags": [
+        "ix_trinity"
+      ]
+    },
+    "jdp_eridaniutopia": {
+      "name": "Eridani Utopia Terraforming",
+      "hulls": [],
+      "roles": [
+        "QUARTERMASTER",
+        "CARGO",
+        "SALVAGE",
+        "SIGNALS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "JaydeePiracy-6.0.3",
+      "hullTags": []
+    },
+    "jdp_fabriqueorbitale": {
+      "name": "Fabrique Orbitale",
+      "hulls": [],
+      "roles": [
+        "QUARTERMASTER",
+        "CARGO",
+        "SALVAGE",
+        "SIGNALS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "JaydeePiracy-6.0.3",
+      "hullTags": []
+    },
+    "jdp_flowerfish": {
+      "name": "Flowerfish Network",
+      "hulls": [
+        "doom"
+      ],
+      "roles": [
+        "QUARTERMASTER",
+        "CARGO",
+        "SALVAGE",
+        "SIGNALS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "JaydeePiracy-6.0.3",
+      "hullTags": []
+    },
+    "jdp_laplacians": {
+      "name": "Laplacians",
+      "hulls": [],
+      "roles": [
+        "QUARTERMASTER",
+        "CARGO",
+        "SALVAGE",
+        "SIGNALS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "JaydeePiracy-6.0.3",
+      "hullTags": []
+    },
+    "jdp_sixth": {
+      "name": "pirates",
+      "hulls": [
+        "jdp_phaeton2",
+        "jdp_plunder"
+      ],
+      "roles": [
+        "QUARTERMASTER",
+        "CARGO",
+        "SALVAGE",
+        "SIGNALS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "JaydeePiracy-6.0.3",
+      "hullTags": [
+        "pirate_bp",
+        "pirates"
+      ]
+    },
+    "jdp_technology": {
+      "name": "Ministry of Technological Standards",
+      "hulls": [],
+      "roles": [
+        "QUARTERMASTER",
+        "CARGO",
+        "SALVAGE",
+        "SIGNALS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "JaydeePiracy-6.0.3",
+      "hullTags": []
+    },
+    "kesteven": {
+      "name": "Kesteven",
+      "hulls": [
+        "buffalo_kesteven",
+        "nskr_blackbird",
+        "nskr_devilcatcher",
+        "nskr_dragontail",
+        "nskr_kingstork",
+        "nskr_mercenary",
+        "nskr_nighthawk",
+        "nskr_prosperity"
+      ],
+      "roles": [
+        "HELM",
+        "FIRE_CONTROL",
+        "SENSORS",
+        "BALLISTICS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Lost.Sector-1.0.b",
+      "hullTags": [
+        "independent",
+        "kesteven"
+      ]
+    },
+    "knights_of_selkie": {
+      "name": "Knights of Ludd",
+      "hulls": [
+        "kol_alysse",
+        "kol_invictus",
+        "kol_larkspur",
+        "kol_lotus",
+        "kol_lunaria",
+        "kol_marigold",
+        "kol_mimosa",
+        "kol_protea",
+        "kol_snowdrop",
+        "kol_sundew",
+        "kol_tamarisk"
+      ],
+      "roles": [
+        "DAMAGE_CONTROL",
+        "GUNNERY",
+        "REPAIRS",
+        "STEWARD"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Knights of Ludd-1.4.0",
+      "hullTags": [
+        "knights_of_ludd",
+        "knights_of_selkie_bp"
+      ]
+    },
+    "mayasura": {
+      "name": "Mayasura",
+      "hulls": [
+        "MSS_Argentavis",
+        "MSS_Argentavis_Elite",
+        "MSS_Arjuna",
+        "MSS_Arjuna_Elite",
+        "MSS_Aurora",
+        "MSS_Carnwennan",
+        "MSS_Carnwennan_Elite",
+        "MSS_Champion_Elite",
+        "MSS_Conquest_Elite",
+        "MSS_Crusader_Elite",
+        "MSS_Excalibur",
+        "MSS_Excalibur_Elite",
+        "MSS_Falcon_Elite",
+        "MSS_Garuda",
+        "MSS_Garuda_Elite",
+        "MSS_Gryphon_Elite",
+        "MSS_Gyrfalcon",
+        "MSS_Gyrfalcon_Elite",
+        "MSS_Hammerhead",
+        "MSS_Heron_Elite",
+        "MSS_Iapetus",
+        "MSS_Javanicus_B",
+        "MSS_Javanicus_B_Elite",
+        "MSS_Loyalist",
+        "MSS_Loyalist_Elite",
+        "MSS_Mako",
+        "MSS_Mako_Elite",
+        "MSS_Manta",
+        "MSS_Moa",
+        "MSS_Moa_Elite",
+        "MSS_Mokarran",
+        "MSS_Mokarran_Elite",
+        "MSS_Mule",
+        "MSS_Nailer",
+        "MSS_Nailer_Elite",
+        "MSS_Nightingale",
+        "MSS_Paladin_Elite",
+        "MSS_Patriot",
+        "MSS_Patriot_Elite",
+        "MSS_Pegasus_Elite",
+        "MSS_Pelican",
+        "MSS_Pelican_Elite",
+        "MSS_Perryi_F",
+        "MSS_Perryi_F_Elite",
+        "MSS_Pilgrim",
+        "MSS_Rhea",
+        "MSS_Rhea_Elite",
+        "MSS_Sarissa",
+        "MSS_Sarissa_Elite",
+        "MSS_Scaramouche",
+        "MSS_Scaramouche_Elite",
+        "MSS_Shikra",
+        "MSS_Shikra_Elite",
+        "MSS_Skyrend_Elite",
+        "MSS_Spartan",
+        "MSS_Spartan_Elite",
+        "MSS_Starliner2",
+        "MSS_Stingray",
+        "MSS_Stingray_Elite",
+        "MSS_Sunder",
+        "MSS_Tiburo",
+        "MSS_Tiburo_Elite",
+        "MSS_Victory",
+        "MSS_Vishnu",
+        "MSS_Vishnu_Elite",
+        "MSS_Winghead",
+        "MSS_Winghead_Elite",
+        "MSS_Winghead_EliteC",
+        "MSS_vigilance_m"
+      ],
+      "roles": [
+        "FLIGHT",
+        "FLIGHT_DECK",
+        "GUNNERY",
+        "MISSILES"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Mayasuran Navy",
+      "hullTags": [
+        "mayasura_bp",
+        "mayasura_c_bp",
+        "mayasura_e_bp",
+        "mayasura_w_bp"
+      ]
+    },
+    "mayasuran_guard": {
+      "name": "Elite Mayasurian Guard",
+      "hulls": [
+        "MSS_Argentavis_Elite",
+        "MSS_Arjuna_Elite",
+        "MSS_Aurora",
+        "MSS_Carnwennan_Elite",
+        "MSS_Champion_Elite",
+        "MSS_Conquest_Elite",
+        "MSS_Crusader_Elite",
+        "MSS_Excalibur_Elite",
+        "MSS_Falcon_Elite",
+        "MSS_Garuda_Elite",
+        "MSS_Gryphon_Elite",
+        "MSS_Gyrfalcon_Elite",
+        "MSS_Hammerhead",
+        "MSS_Heron_Elite",
+        "MSS_Javanicus_B_Elite",
+        "MSS_Loyalist_Elite",
+        "MSS_Mako_Elite",
+        "MSS_Manta",
+        "MSS_Moa_Elite",
+        "MSS_Mokarran_Elite",
+        "MSS_Mule",
+        "MSS_Nailer_Elite",
+        "MSS_Nightingale",
+        "MSS_Paladin_Elite",
+        "MSS_Patriot_Elite",
+        "MSS_Pegasus_Elite",
+        "MSS_Pelican_Elite",
+        "MSS_Perryi_F_Elite",
+        "MSS_Rhea_Elite",
+        "MSS_Sarissa_Elite",
+        "MSS_Scaramouche_Elite",
+        "MSS_Shikra_Elite",
+        "MSS_Spartan_Elite",
+        "MSS_Stingray_Elite",
+        "MSS_Sunder",
+        "MSS_Tiburo_Elite",
+        "MSS_Vishnu_Elite",
+        "MSS_Winghead_Elite",
+        "MSS_Winghead_EliteC",
+        "MSS_vigilance_m"
+      ],
+      "roles": [
+        "FLIGHT",
+        "FLIGHT_DECK",
+        "GUNNERY",
+        "MISSILES"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Mayasuran Navy",
+      "hullTags": [
+        "mayasura_e_bp"
+      ]
+    },
+    "mess": {
+      "name": "Mess",
+      "hulls": [
+        "mess_buffalo",
+        "mess_cerberus",
+        "mess_colossus",
+        "mess_dram",
+        "mess_hound",
+        "mess_kite",
+        "mess_mule",
+        "mess_phaeton",
+        "mess_tarsus",
+        "mess_venture",
+        "mess_wayfarer"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "HMI",
+      "hullTags": [
+        "mess"
+      ]
+    },
+    "mess_remnant": {
+      "name": "Mess",
+      "hulls": [
+        "mess_apex",
+        "mess_aureole",
+        "mess_brilliant",
+        "mess_ecstacy",
+        "mess_flash",
+        "mess_fulgent",
+        "mess_glimmer",
+        "mess_hmi_coelum",
+        "mess_lumen",
+        "mess_lux",
+        "mess_nova",
+        "mess_radiant",
+        "mess_remnant_station2",
+        "mess_revelio",
+        "mess_scintilla",
+        "mess_spark",
+        "scandunt_mess"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "HMI",
+      "hullTags": [
+        "mess_remnant"
+      ]
+    },
+    "na_earth": {
+      "name": "Native Sphere",
+      "hulls": [
+        "na_autonomousunit",
+        "na_macula",
+        "na_mare",
+        "na_sop"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Nightcross Armory-2.1.7",
+      "hullTags": []
+    },
+    "navarchy_of_tania": {
+      "name": "Navarchy of Tania",
+      "hulls": [
+        "tania_aetos_main",
+        "tania_aracari_main",
+        "tania_argentavis_main",
+        "tania_black_hawk_main",
+        "tania_gralha_main",
+        "tania_merite_main",
+        "tania_sandgrouse_main",
+        "tania_shepherd_nt",
+        "tania_touraco_main",
+        "tania_wader_main",
+        "tania_white_stork_main"
+      ],
+      "roles": [
+        "FLIGHT",
+        "FLIGHT_DECK",
+        "GUNNERY",
+        "EXECUTIVE"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Navarchy of Tania - 1.3.1",
+      "hullTags": [
+        "tania",
+        "tania_bp"
+      ]
+    },
+    "nex_derelict": {
+      "name": "Derelict Empire",
+      "hulls": [],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Nexerelin",
+      "hullTags": [
+        "archean_derelict"
+      ]
+    },
+    "nightcross": {
+      "name": "Nightcross Armory",
+      "hulls": [
+        "na_curiosity",
+        "na_echo",
+        "na_elyurias",
+        "na_fossa",
+        "na_ister",
+        "na_kasei",
+        "na_kasei_x",
+        "na_losulci",
+        "na_macula",
+        "na_mare",
+        "na_nammu",
+        "na_sop",
+        "na_tempus",
+        "na_tessera",
+        "na_xanthe",
+        "na_zal"
+      ],
+      "roles": [
+        "FIRE_CONTROL",
+        "EW",
+        "SENSORS",
+        "ENGINEERING"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Nightcross Armory-2.1.7",
+      "hullTags": [
+        "nightcross",
+        "nightcross_bp_fast",
+        "nightcross_bp_heavy",
+        "nightcross_bp_rare"
+      ]
+    },
+    "prot_ops": {
+      "name": "Prototype Operations",
+      "hulls": [
+        "nskr_epoch",
+        "nskr_epochx",
+        "nskr_eternity",
+        "nskr_minokawa",
+        "nskr_muninn",
+        "nskr_nemesis",
+        "nskr_sovereign",
+        "nskr_torpor",
+        "nskr_warfare",
+        "nskr_widow"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Lost.Sector-1.0.b",
+      "hullTags": [
+        "prot"
+      ]
+    },
+    "rat_abyssals": {
+      "name": "Abyssal",
+      "hulls": [
+        "rat_aboleth",
+        "rat_aboleth_m",
+        "rat_chuul",
+        "rat_makara",
+        "rat_merrow",
+        "rat_morkoth"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Random Assortment of Things-3.3.1",
+      "hullTags": [
+        "rat_abyssals"
+      ]
+    },
+    "rat_abyssals_deep": {
+      "name": "Abyssal",
+      "hulls": [
+        "rat_aboleth",
+        "rat_aboleth_m",
+        "rat_chuul",
+        "rat_makara",
+        "rat_merrow",
+        "rat_morkoth"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Random Assortment of Things-3.3.1",
+      "hullTags": [
+        "rat_abyssals"
+      ]
+    },
+    "rat_abyssals_harmony": {
+      "name": "Abyssal",
+      "hulls": [
+        "rat_aboleth",
+        "rat_aboleth_m",
+        "rat_chuul",
+        "rat_makara",
+        "rat_merrow",
+        "rat_morkoth"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Random Assortment of Things-3.3.1",
+      "hullTags": [
+        "rat_abyssals"
+      ]
+    },
+    "rat_abyssals_primordials": {
+      "name": "Primordial",
+      "hulls": [
+        "rat_genesis",
+        "rat_genesis_serpent_head"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Random Assortment of Things-3.3.1",
+      "hullTags": []
+    },
+    "rat_abyssals_serenity": {
+      "name": "Abyssal",
+      "hulls": [
+        "rat_aboleth",
+        "rat_aboleth_m",
+        "rat_chuul",
+        "rat_gabriel",
+        "rat_makara",
+        "rat_merrow",
+        "rat_morkoth",
+        "rat_raguel",
+        "rat_sariel"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Random Assortment of Things-3.3.1",
+      "hullTags": [
+        "rat_abyssals",
+        "rat_seraph"
+      ]
+    },
+    "rat_abyssals_sim": {
+      "name": "Abyssal",
+      "hulls": [
+        "rat_aboleth",
+        "rat_aboleth_m",
+        "rat_chuul",
+        "rat_gabriel",
+        "rat_genesis",
+        "rat_genesis_serpent_head",
+        "rat_makara",
+        "rat_merrow",
+        "rat_morkoth",
+        "rat_raguel",
+        "rat_sariel"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Random Assortment of Things-3.3.1",
+      "hullTags": [
+        "rat_abyssals",
+        "rat_primordial",
+        "rat_seraph"
+      ]
+    },
+    "rat_abyssals_solitude": {
+      "name": "Abyssal",
+      "hulls": [
+        "rat_aboleth",
+        "rat_aboleth_m",
+        "rat_chuul",
+        "rat_gabriel",
+        "rat_makara",
+        "rat_merrow",
+        "rat_morkoth",
+        "rat_raguel",
+        "rat_sariel"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Random Assortment of Things-3.3.1",
+      "hullTags": [
+        "rat_abyssals",
+        "rat_seraph"
+      ]
+    },
+    "rat_abyssals_wastes": {
+      "name": "Threat",
+      "hulls": [
+        "rat_prayer",
+        "rat_saint"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Random Assortment of Things-3.3.1",
+      "hullTags": [
+        "rat_abyss_threat",
+        "threat"
+      ]
+    },
+    "rat_exotech": {
+      "name": "Exo-Tech",
+      "hulls": [
+        "rat_arkas",
+        "rat_hypatia",
+        "rat_leanira",
+        "rat_thestia",
+        "rat_tylos"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Random Assortment of Things-3.3.1",
+      "hullTags": [
+        "rat_exotech_bp"
+      ]
+    },
+    "roider": {
+      "name": "Roider Union",
+      "hulls": [
+        "roider_argos",
+        "roider_basker",
+        "roider_bombard",
+        "roider_calidor",
+        "roider_cowboy",
+        "roider_cyclops",
+        "roider_firestorm",
+        "roider_frame_capital",
+        "roider_frame_cruiser",
+        "roider_frame_destroyer",
+        "roider_frame_frigate",
+        "roider_gambit",
+        "roider_jane",
+        "roider_montauk",
+        "roider_onager",
+        "roider_onager_damper",
+        "roider_pepperbox",
+        "roider_ranch",
+        "roider_ranch_damper",
+        "roider_roach",
+        "roider_rockroach",
+        "roider_sheriff",
+        "roider_telamon",
+        "roider_trailboss",
+        "roider_wrecker"
+      ],
+      "roles": [
+        "SALVAGE",
+        "QUARTERMASTER",
+        "CHIEF_ENGINEER",
+        "JUMP"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Roider Union",
+      "hullTags": [
+        "roider",
+        "roider_bp"
+      ]
+    },
+    "roider_bulk": {
+      "name": "Roider Union",
+      "hulls": [
+        "roider_argos",
+        "roider_basker",
+        "roider_bombard",
+        "roider_calidor",
+        "roider_cowboy",
+        "roider_cyclops",
+        "roider_firestorm",
+        "roider_frame_capital",
+        "roider_frame_cruiser",
+        "roider_frame_destroyer",
+        "roider_frame_frigate",
+        "roider_gambit",
+        "roider_jane",
+        "roider_montauk",
+        "roider_onager",
+        "roider_pepperbox",
+        "roider_ranch",
+        "roider_roach",
+        "roider_sheriff",
+        "roider_telamon",
+        "roider_trailboss",
+        "roider_wrecker"
+      ],
+      "roles": [
+        "SALVAGE",
+        "QUARTERMASTER",
+        "CHIEF_ENGINEER",
+        "JUMP"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Roider Union",
+      "hullTags": [
+        "roider",
+        "roider_bp"
+      ]
+    },
+    "sotf_dreaminggestalt": {
+      "name": "Dreaming Gestalt",
+      "hulls": [
+        "sotf_thorn"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Secrets of the Frontier 0.15.1",
+      "hullTags": [
+        "sotf_dreaminggestalt"
+      ]
+    },
+    "sotf_dustkeepers": {
+      "name": "Dustkeepers",
+      "hulls": [
+        "sotf_anamnesis",
+        "sotf_bastillon_aux",
+        "sotf_berserker_aux",
+        "sotf_cavalier_aux",
+        "sotf_defender_aux",
+        "sotf_keeper_aux",
+        "sotf_picket_aux",
+        "sotf_rampart_aux",
+        "sotf_repose",
+        "sotf_respite",
+        "sotf_sentry_aux",
+        "sotf_warden_aux"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Secrets of the Frontier 0.14.2c",
+      "hullTags": [
+        "sotf_dustkeeper",
+        "sotf_dustkeeper_aux",
+        "sotf_dustkeeper_flagship"
+      ]
+    },
+    "sotf_dustkeepers_burnouts": {
+      "name": "Dustkeeper Burnouts",
+      "hulls": [
+        "sotf_anamnesis",
+        "sotf_bastillon_aux",
+        "sotf_berserker_aux",
+        "sotf_cavalier_aux",
+        "sotf_defender_aux",
+        "sotf_keeper_aux",
+        "sotf_picket_aux",
+        "sotf_rampart_aux",
+        "sotf_repose",
+        "sotf_respite",
+        "sotf_sentry_aux",
+        "sotf_warden_aux"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Secrets of the Frontier 0.14.2c",
+      "hullTags": [
+        "sotf_dustkeeper",
+        "sotf_dustkeeper_aux"
+      ]
+    },
+    "sotf_dustkeepers_proxies": {
+      "name": "Dustkeeper Proxies",
+      "hulls": [
+        "sotf_bastillon_aux",
+        "sotf_berserker_aux",
+        "sotf_cavalier_aux",
+        "sotf_defender_aux",
+        "sotf_keeper_aux",
+        "sotf_picket_aux",
+        "sotf_rampart_aux",
+        "sotf_sentry_aux",
+        "sotf_warden_aux"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Secrets of the Frontier 0.14.2c",
+      "hullTags": [
+        "sotf_dustkeeper_aux"
+      ]
+    },
+    "sotf_sierra_faction": {
+      "name": "Sierra's Coven",
+      "hulls": [],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Secrets of the Frontier 0.14.2c",
+      "hullTags": []
+    },
+    "sotf_symphony": {
+      "name": "Symphony",
+      "hulls": [],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Secrets of the Frontier 0.14.2c",
+      "hullTags": []
+    },
+    "stargazer": {
+      "name": "Stargazer",
+      "hulls": [
+        "naai_elyurias",
+        "naai_fossa",
+        "naai_kasei",
+        "naai_losulci",
+        "naai_macula",
+        "naai_mare",
+        "naai_nammu",
+        "naai_sop",
+        "naai_tempus",
+        "naai_tessera",
+        "naai_voyager"
+      ],
+      "roles": [
+        "GUNNERY",
+        "ENGINEERING",
+        "CHIEF_ENGINEER",
+        "EXECUTIVE"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Nightcross Armory-2.1.7",
+      "hullTags": [
+        "na_sg_loot",
+        "nightcross_bp_restricted",
+        "stargazer_hull"
+      ]
+    },
+    "tahlan_allmother": {
+      "name": "ALLMOTHER",
+      "hulls": [
+        "tahlan_asria",
+        "tahlan_impia",
+        "tahlan_karma",
+        "tahlan_kelpia",
+        "tahlan_melusia",
+        "tahlan_nirvana",
+        "tahlan_rigveda",
+        "tahlan_samaveda",
+        "tahlan_samsara",
+        "tahlan_yajurveda"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "tahlan-shipworks",
+      "hullTags": [
+        "tahlan_lostech"
+      ]
+    },
+    "tahlan_cieveFaction": {
+      "name": "Cieve",
+      "hulls": [],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "tahlan-shipworks",
+      "hullTags": []
+    },
+    "tahlan_greathouses": {
+      "name": "Great Houses",
+      "hulls": [
+        "tahlan_Exa_Pico",
+        "tahlan_Izanami",
+        "tahlan_Ristreza",
+        "tahlan_Ristreza_b",
+        "tahlan_dominator_gh",
+        "tahlan_enforcer_gh",
+        "tahlan_legion_gh",
+        "tahlan_monitor_gh",
+        "tahlan_onslaught_gh",
+        "tahlan_vendetta_gh"
+      ],
+      "roles": [
+        "HELM",
+        "BALLISTICS",
+        "GUNNERY",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "tahlan-shipworks",
+      "hullTags": [
+        "tahlan_knight_bp",
+        "tahlan_knights"
+      ]
+    },
+    "tahlan_legiodaemons": {
+      "name": "Daemonic Horde",
+      "hulls": [
+        "tahlan_DunScaith_dmn",
+        "tahlan_afflictor_dmn",
+        "tahlan_centurion_dmn",
+        "tahlan_champion_dmn",
+        "tahlan_dominator_dmn",
+        "tahlan_doom_dmn",
+        "tahlan_hammerhead_dmn",
+        "tahlan_hound_dmn",
+        "tahlan_kodai_dmn",
+        "tahlan_manticore_dmn",
+        "tahlan_mudskipper_dmn",
+        "tahlan_retribution_dmn",
+        "tahlan_sunder_dmn",
+        "tahlan_vanguard_dmn"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "tahlan-shipworks",
+      "hullTags": [
+        "tahlan_daemon"
+      ]
+    },
+    "tahlan_legioelite": {
+      "name": "Blackwatch",
+      "hulls": [
+        "tahlan_Bronco_p",
+        "tahlan_Castella_pirates",
+        "tahlan_Castigator_P",
+        "tahlan_DunScaith",
+        "tahlan_Eagle_P",
+        "tahlan_Exa_Pico",
+        "tahlan_Flagellator_pi",
+        "tahlan_Hresvelgr_p",
+        "tahlan_Izanami",
+        "tahlan_Ristreza",
+        "tahlan_Ristreza_b",
+        "tahlan_Tempest_P",
+        "tahlan_dominator_gh",
+        "tahlan_eagle_nw",
+        "tahlan_enforcer_gh",
+        "tahlan_falcon_nw",
+        "tahlan_imperator",
+        "tahlan_lasher_pi",
+        "tahlan_legion_gh",
+        "tahlan_monitor_gh",
+        "tahlan_mora_pi",
+        "tahlan_onslaught_gh",
+        "tahlan_providence",
+        "tahlan_raven",
+        "tahlan_raven_phantom",
+        "tahlan_throne",
+        "tahlan_tower",
+        "tahlan_vendetta_gh"
+      ],
+      "roles": [
+        "GUNNERY",
+        "DAMAGE_CONTROL",
+        "HELM",
+        "GROUND"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "tahlan-shipworks",
+      "hullTags": [
+        "pirate_bp",
+        "pirates",
+        "tahlan_blackwatch",
+        "tahlan_knights",
+        "tahlan_legio",
+        "tahlan_nightwatch"
+      ]
+    },
+    "tahlan_legioinfernalis": {
+      "name": "Legio Infernalis",
+      "hulls": [
+        "tahlan_Bronco_p",
+        "tahlan_Castella_pirates",
+        "tahlan_Castigator_P",
+        "tahlan_DunScaith",
+        "tahlan_Eagle_P",
+        "tahlan_Flagellator_pi",
+        "tahlan_Hresvelgr_p",
+        "tahlan_Tempest_P",
+        "tahlan_lasher_pi",
+        "tahlan_mora_pi",
+        "tahlan_tower"
+      ],
+      "roles": [
+        "GUNNERY",
+        "DAMAGE_CONTROL",
+        "HELM",
+        "GROUND"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "tahlan-shipworks",
+      "hullTags": [
+        "pirate_bp",
+        "pirates",
+        "tahlan_legio"
+      ]
+    },
+    "tania_blood_trail": {
+      "name": "Blood Trail",
+      "hulls": [
+        "tania_buffalo_dd",
+        "tania_cerberus",
+        "tania_falcon_p",
+        "tania_hound"
+      ],
+      "roles": [
+        "HELM",
+        "GUNNERY",
+        "SALVAGE",
+        "MISSILES"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Navarchy of Tania - 1.3.1",
+      "hullTags": []
+    },
+    "tania_dark_scavenger": {
+      "name": "The Black Axe",
+      "hulls": [],
+      "roles": [
+        "HELM",
+        "GUNNERY",
+        "SALVAGE",
+        "MISSILES"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Navarchy of Tania - 1.3.1",
+      "hullTags": []
+    },
+    "tania_grim_phoenix": {
+      "name": "Frost Fire",
+      "hulls": [
+        "tania_gremlin",
+        "tania_sunder",
+        "tania_wendigo"
+      ],
+      "roles": [
+        "HELM",
+        "GUNNERY",
+        "SALVAGE",
+        "MISSILES"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Navarchy of Tania - 1.3.1",
+      "hullTags": []
+    },
+    "vantage_group": {
+      "name": "Vantage Group",
+      "hulls": [],
+      "roles": [
+        "GUNNERY",
+        "ENGINEERING",
+        "CHIEF_ENGINEER",
+        "EXECUTIVE"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Emergent Threats",
+      "hullTags": []
+    },
+    "vice_diktat_navy": {
+      "name": "Diktat Navy",
+      "hulls": [
+        "vice_banteng_sd",
+        "vice_exhortation",
+        "vice_preceptor",
+        "vice_torchbearer_e",
+        "vice_torchbearer_lg",
+        "vice_unifier"
+      ],
+      "roles": [
+        "GUNNERY",
+        "ENGINEERING",
+        "CHIEF_ENGINEER",
+        "EXECUTIVE"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Emergent Threats",
+      "hullTags": [
+        "LG_bp",
+        "lions_guard",
+        "sindrian_diktat"
+      ]
+    },
+    "vice_light_of_ludd": {
+      "name": "Light of Ludd",
+      "hulls": [],
+      "roles": [
+        "GUNNERY",
+        "ENGINEERING",
+        "CHIEF_ENGINEER",
+        "EXECUTIVE"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Emergent Threats",
+      "hullTags": [
+        "LP_bp",
+        "luddic_path",
+        "pirates"
+      ]
+    },
+    "vice_lions_guard": {
+      "name": "Lion's Guard 1st Division",
+      "hulls": [],
+      "roles": [
+        "GUNNERY",
+        "ENGINEERING",
+        "CHIEF_ENGINEER",
+        "EXECUTIVE"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Emergent Threats",
+      "hullTags": []
+    },
+    "vice_project_mayfly": {
+      "name": "Project Mayfly",
+      "hulls": [
+        "vice_banteng",
+        "vice_proteus"
+      ],
+      "roles": [
+        "GUNNERY",
+        "ENGINEERING",
+        "CHIEF_ENGINEER",
+        "EXECUTIVE"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Emergent Threats",
+      "hullTags": [
+        "persean"
+      ]
+    },
+    "zea_dawn": {
+      "name": "Dawntide",
+      "hulls": [
+        "zea_dawn_ao",
+        "zea_dawn_bixi",
+        "zea_dawn_linggui",
+        "zea_dawn_lushu",
+        "zea_dawn_qilin",
+        "zea_dawn_tianma",
+        "zea_dawn_xuangui"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Knights of Ludd-1.4.0",
+      "hullTags": []
+    },
+    "zea_dusk": {
+      "name": "Duskborne",
+      "hulls": [
+        "zea_dusk_ayakashi",
+        "zea_dusk_funayurei",
+        "zea_dusk_furaribi",
+        "zea_dusk_hashihime",
+        "zea_dusk_ikiryo",
+        "zea_dusk_onibi",
+        "zea_dusk_onryo",
+        "zea_dusk_shiryo"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Knights of Ludd-1.4.0",
+      "hullTags": []
+    },
+    "zea_elysians": {
+      "name": "Elysians",
+      "hulls": [
+        "zea_edf_kiyohime",
+        "zea_edf_mizuchi",
+        "zea_edf_ryujin",
+        "zea_edf_seiryu",
+        "zea_edf_suzaku",
+        "zea_edf_tamamo",
+        "zea_edf_wani"
+      ],
+      "roles": [
+        "ENGINEERING",
+        "FIRE_CONTROL",
+        "EW",
+        "SHIELDS"
+      ],
+      "requiresCampaignFaction": true,
+      "sourceMod": "Knights of Ludd-1.4.0",
+      "hullTags": []
+    }
+  },
+  "expeditionHulls": [
+    "venture",
+    "apogee",
+    "shepherd",
+    "atlas",
+    "prometheus",
+    "phaeton",
+    "buffalo",
+    "mule",
+    "tarsus"
+  ]
+}

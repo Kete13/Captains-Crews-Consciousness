@@ -1,0 +1,12 @@
+name,id,flux/second,f/s (base rate),f/s (base cap),flux/use,f/u (base rate),f/u (base cap),cr/u,max uses,regen,charge up,active,down,cooldown,toggle,noDissipation,noHardDissipation,hardFlux,noFiring,noTurning,noStrafing,noAccel,noShield,noVent,isPhaseCloak,tags,icon
+Predatory EMP Emitter,lh_predatory_emp,1,,,,,0.2,,,,0.5,4,0.5,3,,,,,TRUE,,,,,,,"defensive, offensive",graphics/icons/hullsys/emp_emitter.png
+Hold the Line,lh_hold_the_line,,,,,,,,,,0.5,8,0.5,30,,,,,,,,,,,,defensive,graphics/icons/hullsys/emp_emitter.png
+Calculated Annihilation,lh_calculated_annihilation,,,,,,,,,,0.5,8,0.5,30,,,,,,,,,,,,offensive,graphics/icons/hullsys/emp_emitter.png
+Final Absolution,lh_final_absolution,,,,2000,,,,,,0.25,8,0.25,35,,,,,,,,,,,,"offensive, defensive",graphics/icons/hullsys/emp_emitter.png
+Sovereign Command,lh_sovereign_command,,,,0,,,,,,0.25,12,0.25,40,,,,,,,,,,,,"offensive, defensive",graphics/icons/hullsys/emp_emitter.png
+Emergency Fabrication,lh_emergency_fabrication,,,,0,,,,,,0.25,10,0.25,60,,,,,,,,,,,,"offensive, defensive",graphics/icons/hullsys/emp_emitter.png
+Killing Window,lh_killing_window,,,,0,,,,,,0.25,5,0.25,30,,,,,,,,,,,,"offensive, defensive",graphics/icons/hullsys/emp_emitter.png
+Arc Cascade,lh_arc_cascade,,,,300,,,,,,0.25,1,0.25,15,,,,,,,,,,,,"offensive, defensive",graphics/icons/hullsys/emp_emitter.png
+Anchored Barrage,lh_anchored_barrage,,,,0,,,,,,0.25,8,0.25,25,,,,,,,,,,,,"offensive, defensive",graphics/icons/hullsys/emp_emitter.png
+Guardian Field,lh_guardian_field,,,,,,,,,,0.25,8,0.25,25,,,,,,,,,,,,defensive,graphics/icons/hullsys/emp_emitter.png
+Emergency Reinforcement,lh_emergency_reinforcement,,,,,,,,,,0.25,10,0.25,35,,,,,,,,,,,,defensive,graphics/icons/hullsys/emp_emitter.png

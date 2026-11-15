@@ -1,0 +1,19 @@
+{
+  "baseHullId": "paragon",
+  "skinHullId": "lh_pale_equation",
+  "hullName": "Predictive Paragon",
+  "descriptionId": "lh_pale_equation",
+  "tech": "Unique / Independent",
+  "spriteName": "graphics/ships/legendaryhulls/lh_pale_equation.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_predictive_matrix",
+    "lh_ship_of_legend"
+  ],
+  "systemId": "lh_calculated_annihilation"
+}

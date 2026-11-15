@@ -1,0 +1,63 @@
+{
+  "displayName": "Standard",
+  "fluxCapacitors": 5,
+  "fluxVents": 25,
+  "goalVariant": true,
+  "hullId": "lh_carrion_saint",
+  "hullMods": [
+    "targetingunit"
+  ],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "lh_carrion_saint_Standard",
+  "weaponGroups": [
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 002": "flak",
+        "WS 003": "flak",
+        "WS 004": "flak",
+        "WS 005": "flak",
+        "WS 007": "flak"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 000": "hellbore"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 001": "mark9"
+      }
+    },
+    {
+      "autofire": true,
+      "mode": "LINKED",
+      "weapons": {
+        "WS 008": "vulcan",
+        "WS 009": "vulcan",
+        "WS 014": "vulcan",
+        "WS 015": "vulcan",
+        "WS 018": "vulcan",
+        "WS 019": "vulcan",
+        "WS 020": "vulcan",
+        "WS 021": "vulcan"
+      }
+    }
+  ],
+  "tags": [
+    "always_recoverable"
+  ],
+  "wings": [
+    "talon_wing",
+    "talon_wing",
+    "talon_wing",
+    "talon_wing"
+  ]
+}

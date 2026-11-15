@@ -1,0 +1,19 @@
+{
+  "baseHullId": "wolf",
+  "skinHullId": "lh_bloodhound",
+  "hullName": "Tracker Wolf",
+  "descriptionId": "lh_bloodhound",
+  "tech": "Unique / Independent",
+  "spriteName": "graphics/ships/legendaryhulls/lh_bloodhound.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_run_to_ground",
+    "lh_ship_of_legend",
+    "lh_hunting_pair"
+  ]
+}

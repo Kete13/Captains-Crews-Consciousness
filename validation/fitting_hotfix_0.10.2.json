@@ -1,0 +1,9 @@
+{
+  "compile_passed": true,
+  "fitting_assertions": 39,
+  "mission_combat_assertions": 90,
+  "frequency_assertions": 118,
+  "total_assertions": 247,
+  "in_game_tested": false,
+  "glow_textures_retained": true
+}

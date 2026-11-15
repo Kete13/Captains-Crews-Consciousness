@@ -1,0 +1,21 @@
+# Temporary files
+*.log
+*.tmp
+*.bak
+
+# Java build output
+*.class
+build/
+out/
+
+# IDE files
+.idea/
+.vscode/
+
+# Archives and backups
+*.zip
+*.7z
+
+# Operating system files
+Thumbs.db
+.DS_Store

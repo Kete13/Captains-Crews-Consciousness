@@ -1,0 +1,18 @@
+{
+  "baseHullId": "apogee",
+  "skinHullId": "lh_far_horizon",
+  "hullName": "Expedition Apogee",
+  "descriptionId": "lh_far_horizon",
+  "tech": "Unique / Independent",
+  "spriteName": "graphics/ships/legendaryhulls/lh_far_horizon.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_horizon",
+    "lh_ship_of_legend"
+  ]
+}

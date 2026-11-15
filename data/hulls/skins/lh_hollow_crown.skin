@@ -1,0 +1,68 @@
+{
+  "baseHullId": "pegasus",
+  "skinHullId": "lh_hollow_crown",
+  "descriptionId": "lh_hollow_crown",
+  "hullName": "Exiled Executor",
+  "ordnancePoints": 350,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "tech": "Unique / Independent",
+  "builtInWings": [],
+  "fighterBays": 0,
+  "spriteName": "graphics/ships/legendaryhulls/lh_hollow_crown.png",
+  "baseValueMult": 1.5,
+  "removeWeaponSlots": [],
+  "removeEngineSlots": [],
+  "removeBuiltInMods": [],
+  "removeBuiltInWeapons": [],
+  "systemId": "lh_sovereign_command",
+  "maxSpeed": 50,
+  "shieldEfficiency": 0.6,
+  "builtInMods": [
+    "solar_shielding",
+    "andrada_mods",
+    "coherer",
+    "lh_prerogative",
+    "lh_ship_of_legend"
+  ],
+  "builtInWeapons": {},
+  "weaponSlotChanges": {
+    "WS 000": {
+      "type": "ENERGY",
+      "size": "LARGE"
+    },
+    "WS 001": {
+      "type": "ENERGY",
+      "size": "LARGE"
+    }
+  },
+  "engineSlotChanges": {
+    "3": {
+      "length": 64,
+      "width": 20
+    },
+    "4": {
+      "length": 64,
+      "width": 20
+    },
+    "5": {
+      "length": 64,
+      "width": 20
+    },
+    "6": {
+      "length": 64,
+      "width": 20
+    },
+    "7": {
+      "length": 64,
+      "width": 20
+    },
+    "8": {
+      "length": 64,
+      "width": 20
+    }
+  },
+  "incompatibleWithBaseHull": true
+}

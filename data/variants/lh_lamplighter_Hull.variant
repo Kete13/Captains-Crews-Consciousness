@@ -1,0 +1,15 @@
+{
+  "displayName": "Hull",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": true,
+  "hullId": "lh_lamplighter",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "lh_lamplighter_Hull",
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

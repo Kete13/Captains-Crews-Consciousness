@@ -1,0 +1,146 @@
+package kete.fo;
+
+import com.fs.starfarer.api.*;
+import com.fs.starfarer.api.campaign.*;
+import com.fs.starfarer.api.combat.ShipVariantAPI;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import com.fs.starfarer.api.graphics.SpriteAPI;
+import com.fs.starfarer.api.input.InputEventAPI;
+import com.fs.starfarer.api.ui.*;
+import lunalib.backend.ui.refit.RefitButtonAdder;
+import lunalib.backend.util.ReflectionUtils;
+import org.lwjgl.input.Keyboard;
+import org.lwjgl.opengl.GL11;
+import java.awt.Color;
+import java.util.*;
+
+/** A clickable crew portrait beside the vanilla captain portrait. Transient UI only. */
+public class RefitCrewBox implements EveryFrameScript {
+    private UIPanelAPI attachedTo, popupParent;
+    private UIComponentAPI captain;
+    private CustomPanelAPI box, popup;
+    private FleetMemberAPI member;
+    private ShipVariantAPI variant;
+    private CrewRefitPanel picker;
+    private boolean openRequested, closeRequested, logged;
+    private int frame, missedAnchorFrames;
+    private float size=79;
+
+    @Override public boolean isDone(){return false;}
+    @Override public boolean runWhilePaused(){return true;}
+
+    static Object call(Object object,String name){
+        if(object==null)return null;
+        try{return ReflectionUtils.invoke(name,object,new Object[0],null,0);}catch(RuntimeException failure){return null;}
+    }
+    static List<?> children(Object panel){Object result=call(panel,"getChildrenCopy");return result instanceof List?(List<?>)result:Collections.emptyList();}
+    static boolean hasMethod(Object object,String name){return ReflectionUtils.INSTANCE.hasMethodOfName(name,object);}
+    static Object findRefit(Object root,String memberId){
+        Set<Object> visited=Collections.newSetFromMap(new IdentityHashMap<Object,Boolean>());
+        Deque<Object> queue=new ArrayDeque<Object>();if(root!=null)queue.add(root);
+        while(!queue.isEmpty()&&visited.size()<600){Object node=queue.removeFirst();if(!visited.add(node))continue;
+            if(hasMethod(node,"getOfficerAndCRDisplay")){Object value=call(node,"getMember");if(value instanceof FleetMemberAPI&&memberId.equals(((FleetMemberAPI)value).getId()))return node;}
+            for(Object child:children(node))if(child instanceof UIPanelAPI)queue.addLast(child);
+        }
+        return null;
+    }
+    static UIComponentAPI findCaptain(Object officerPanel){
+        for(Object child:children(officerPanel))if(child instanceof ButtonAPI){UIComponentAPI c=(UIComponentAPI)child;PositionAPI p=c.getPosition();
+            // Vanilla 0.98a's captain picker button is 99x99. Avoid CR/name controls.
+            if(p.getWidth()>=90&&p.getWidth()<=110&&Math.abs(p.getWidth()-p.getHeight())<2)return c;
+        }
+        return null;
+    }
+    private RefitButtonAdder refitAdder(){
+        for(EveryFrameScript script:Global.getSector().getTransientScripts())if(script instanceof RefitButtonAdder)return (RefitButtonAdder)script;
+        return null;
+    }
+    @Override public void advance(float amount){
+        if(Plugin.state()==null||Global.getSector().getCampaignUI().getCurrentCoreTab()!=CoreUITabId.REFIT){detach();return;}
+        RefitButtonAdder adder=refitAdder();
+        if(adder==null||adder.getMember()==null||adder.getVariant()==null||adder.getCorePanel()==null){detach();return;}
+        FleetMemberAPI current=adder.getMember();
+        if(Plugin.member(current.getId())==null){detach();return;}
+        if(member!=null&&!member.getId().equals(current.getId()))detach();
+        member=current;variant=adder.getVariant();
+        if(picker!=null)picker.observeRefit(member,variant);
+        if(closeRequested){closePopup();closeRequested=false;}
+        try{
+            if(box==null||frame++%10==0){
+                Object refit=findRefit(adder.getCorePanel(),member.getId());
+                Object panel=call(refit,"getOfficerAndCRDisplay");UIComponentAPI portrait=findCaptain(panel);
+                if(panel instanceof UIPanelAPI&&portrait!=null){
+                    missedAnchorFrames=0;
+                    if(panel!=attachedTo||captain!=portrait||!children(panel).contains(box))attach((UIPanelAPI)panel,portrait);
+                }else if(++missedAnchorFrames==120){Global.getLogger(RefitCrewBox.class).warn("First officers portrait anchor not found: refit="+(refit==null?"missing":refit.getClass().getName())+", officerPanel="+(panel==null?"missing":panel.getClass().getName()));}
+            }
+            if(box!=null&&captain!=null)box.getPosition().rightOfTop(captain,8);
+            if(openRequested){openRequested=false;openPicker(adder.getCorePanel());}
+        }catch(RuntimeException failure){
+            if(!logged){Global.getLogger(RefitCrewBox.class).warn("Could not attach captain-side first officers box; Additional Options remains available",failure);logged=true;}
+            detach();
+        }
+    }
+    private void attach(UIPanelAPI panel,UIComponentAPI portrait){
+        if(box!=null&&attachedTo!=null)attachedTo.removeComponent(box);
+        attachedTo=panel;captain=portrait;size=portrait.getPosition().getWidth()*.8f;
+        BoxPlugin plugin=new BoxPlugin();box=Global.getSettings().createCustom(size,size+20,plugin);
+        attachedTo.addComponent(box).rightOfTop(portrait,8);
+        Global.getLogger(RefitCrewBox.class).info("First officers box attached for "+member.getShipName());
+        TooltipMakerAPI label=box.createUIElement(size,size+20,false);label.addSpacer(size+2);
+        plugin.label=label.addPara(""+Plugin.assigned(member.getId()).size()+"/"+Plugin.slots(member),0);plugin.label.setAlignment(Alignment.MID);
+        box.addUIElement(label).inTL(0,0);
+        label.addTooltipToPrevious(new TooltipMakerAPI.TooltipCreator(){
+            public boolean isTooltipExpandable(Object data){return false;}
+            public float getTooltipWidth(Object data){return 360;}
+            public void createTooltip(TooltipMakerAPI t,boolean expanded,Object data){t.addPara("First officers - click to select officers",0);for(Plugin.Officer o:Plugin.assigned(member.getId()))CrewRefitPanel.describe(t,o,36);}
+        },TooltipMakerAPI.TooltipLocation.RIGHT);
+    }
+    private void openPicker(UIPanelAPI parent){
+        if(popup!=null)return;
+        float width=Math.min(820,Global.getSettings().getScreenWidth()-80),height=Math.min(660,Global.getSettings().getScreenHeight()-120);
+        PopupPlugin backdrop=new PopupPlugin();popup=Global.getSettings().createCustom(width,height,backdrop);popupParent=parent;
+        parent.addComponent(popup).inMid();parent.bringComponentToTop(popup);
+        picker=new CrewRefitPanel(new RefitControls(){
+            public void closePanel(){closeRequested=true;}
+            public void applyChanges(){RefitButtonAdder.setRequiresVariantUpdate(true);}
+        },popup,member,variant);
+        picker.initialise();
+    }
+    private void closePopup(){if(picker!=null)picker.dispose();if(popup!=null&&popupParent!=null)popupParent.removeComponent(popup);picker=null;popup=null;popupParent=null;}
+    private void detach(){closePopup();if(box!=null&&attachedTo!=null)attachedTo.removeComponent(box);box=null;attachedTo=null;captain=null;member=null;variant=null;openRequested=false;closeRequested=false;}
+
+    private class BoxPlugin implements CustomUIPanelPlugin {
+        PositionAPI position;LabelAPI label;
+        public void positionChanged(PositionAPI p){position=p;}
+        public void advance(float amount){if(label!=null&&member!=null)label.setText(""+Plugin.assigned(member.getId()).size()+"/"+Plugin.slots(member));}
+        public void renderBelow(float alpha){if(position==null||member==null)return;
+            float x=position.getX(),y=position.getY()+position.getHeight()-size;
+            GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
+            try{
+                GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glEnable(GL11.GL_BLEND);GL11.glBlendFunc(GL11.GL_SRC_ALPHA,GL11.GL_ONE_MINUS_SRC_ALPHA);
+                GL11.glColor4f(.02f,.04f,.05f,.95f*alpha);GL11.glRectf(x,y,x+size,y+size);
+                List<Plugin.Officer> crew=Plugin.assigned(member.getId());
+                if(crew.isEmpty()){
+                    GL11.glColor4f(.3f,.65f,.7f,alpha);GL11.glLineWidth(4);GL11.glBegin(GL11.GL_LINES);GL11.glVertex2f(x+size*.3f,y+size*.5f);GL11.glVertex2f(x+size*.7f,y+size*.5f);GL11.glVertex2f(x+size*.5f,y+size*.3f);GL11.glVertex2f(x+size*.5f,y+size*.7f);GL11.glEnd();
+                }else{
+                    GL11.glEnable(GL11.GL_TEXTURE_2D);
+                    GroupPortrait.draw(crew,x+2,y+2,size-4,alpha);
+                }
+                GL11.glDisable(GL11.GL_TEXTURE_2D);java.awt.Color department=Plugin.assigned(member.getId()).isEmpty()?java.awt.Color.GRAY:Department.of(Plugin.assigned(member.getId()).get(0).role).color;GL11.glColor4f(department.getRed()/255f,department.getGreen()/255f,department.getBlue()/255f,alpha);GL11.glLineWidth(4);GL11.glBegin(GL11.GL_LINE_LOOP);GL11.glVertex2f(x,y);GL11.glVertex2f(x+size,y);GL11.glVertex2f(x+size,y+size);GL11.glVertex2f(x,y+size);GL11.glEnd();
+            }finally{GL11.glPopAttrib();}
+        }
+        public void render(float alpha){}
+        public void processInput(List<InputEventAPI> events){if(position==null||popup!=null)return;for(InputEventAPI event:events){if(event.isConsumed())continue;if(event.isLMBDownEvent()&&position.containsEvent(event)){openRequested=true;event.consume();break;}}}
+        public void buttonPressed(Object data){}
+    }
+    private class PopupPlugin implements CustomUIPanelPlugin {
+        PositionAPI position;
+        public void positionChanged(PositionAPI p){position=p;}
+        public void advance(float amount){}
+        public void renderBelow(float alpha){if(position==null)return;GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);try{GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glEnable(GL11.GL_BLEND);GL11.glBlendFunc(GL11.GL_SRC_ALPHA,GL11.GL_ONE_MINUS_SRC_ALPHA);GL11.glColor4f(0,0,0,.55f*alpha);GL11.glRectf(0,0,Global.getSettings().getScreenWidth(),Global.getSettings().getScreenHeight());GL11.glColor4f(.015f,.025f,.03f,.98f*alpha);GL11.glRectf(position.getX(),position.getY(),position.getX()+position.getWidth(),position.getY()+position.getHeight());}finally{GL11.glPopAttrib();}}
+        public void render(float alpha){}
+        public void processInput(List<InputEventAPI> events){for(InputEventAPI event:events){if(event.isConsumed())continue;if(event.isKeyUpEvent()&&event.getEventValue()==Keyboard.KEY_ESCAPE){closeRequested=true;event.consume();continue;}if(event.isKeyboardEvent())event.consume();else if(event.isMouseDownEvent()){if(position!=null&&!position.containsEvent(event))closeRequested=true;event.consume();}else if(event.isMouseMoveEvent()||event.isMouseScrollEvent())event.consume();}}
+        public void buttonPressed(Object data){}
+    }
+}

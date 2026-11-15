@@ -1,0 +1,7 @@
+{
+  "id": "lh_anchored_barrage",
+  "type": "STAT_MOD",
+  "statsScript": "legendaryhulls.SixSystems$Barrage",
+  "aiScript": "legendaryhulls.SixSystemAI",
+  "aiType": "CUSTOM"
+}

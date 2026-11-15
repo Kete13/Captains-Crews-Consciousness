@@ -1,0 +1,18 @@
+{
+  "baseHullId": "atlas",
+  "skinHullId": "lh_kings_ransom",
+  "hullName": "Chartered Atlas",
+  "descriptionId": "lh_kings_ransom",
+  "tech": "Unique / Independent",
+  "spriteName": "graphics/ships/legendaryhulls/lh_kings_ransom.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_royal_charter",
+    "lh_ship_of_legend"
+  ]
+}

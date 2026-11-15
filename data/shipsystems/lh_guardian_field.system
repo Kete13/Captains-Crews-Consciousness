@@ -1,0 +1,7 @@
+{
+  "id": "lh_guardian_field",
+  "type": "STAT_MOD",
+  "statsScript": "legendaryhulls.FinalSystems$Guardian",
+  "aiScript": "legendaryhulls.FinalSystemAI",
+  "aiType": "CUSTOM"
+}

@@ -1,0 +1,135 @@
+[
+  {
+    "mission": "lh_test_unbroken",
+    "title": "The Last Line",
+    "player": [
+      "lh_unbroken_Standard"
+    ],
+    "enemy": [
+      "eradicator_Assault",
+      "enforcer_Balanced",
+      "enforcer_Balanced",
+      "lasher_Assault",
+      "lasher_CS"
+    ],
+    "briefing": "A lone battleship faces an assault cruiser and its escort screen. Hold a coherent front and use the damaged-hull bonus rather than letting the smaller attackers surround you."
+  },
+  {
+    "mission": "lh_test_widows_wake",
+    "title": "Convoy Interdict",
+    "player": [
+      "lh_widows_wake_Standard",
+      "kite_Standard"
+    ],
+    "enemy": [
+      "vigilance_FS",
+      "hound_Standard"
+    ],
+    "briefing": "Your Omen and light escort face a missile frigate and fast raider. Protect the escort, suppress incoming missiles, and exploit an overloaded enemy."
+  },
+  {
+    "mission": "lh_test_red_ledger",
+    "title": "Collecting the Debt",
+    "player": [
+      "lh_red_ledger_Standard"
+    ],
+    "enemy": [
+      "enforcer_Balanced",
+      "hound_Standard"
+    ],
+    "briefing": "An armoured Enforcer provides a durable opponent while a Hound attempts to distract you. Build a firing solution quickly; switching targets or losing range now lets progress fade instead of deleting it. Full bonus: 3 seconds. Full fade: 8 seconds."
+  },
+  {
+    "mission": "lh_test_lamplighter",
+    "title": "Bring Them Home",
+    "player": [
+      "lh_lamplighter_Standard",
+      "wolf_Assault"
+    ],
+    "enemy": [
+      "mora_Assault",
+      "hound_Standard",
+      "hound_Standard"
+    ],
+    "briefing": "A mobile Heron and escort face a tougher assault carrier with raiders. Keep returning strike craft inside the guidance envelope and keep the enemy screen away from your flight decks."
+  },
+  {
+    "mission": "lh_test_far_horizon",
+    "title": "Survey Under Fire",
+    "player": [
+      "lh_far_horizon_Standard",
+      "shepherd_Frontier"
+    ],
+    "enemy": [
+      "eagle_Assault",
+      "hound_Standard"
+    ],
+    "briefing": "Your expedition cruiser and support tender face a military cruiser and flanker. Use endurance and equipment repairs to sustain the fight. The tender is support, not a second combat cruiser."
+  },
+  {
+    "mission": "lh_test_crown_of_tides",
+    "title": "Between Two Batteries",
+    "player": [
+      "lh_crown_of_tides_Standard",
+      "hammerhead_Balanced"
+    ],
+    "enemy": [
+      "dominator_Assault",
+      "enforcer_Balanced",
+      "lasher_Assault",
+      "lasher_CS"
+    ],
+    "briefing": "A fast broadside capital with a destroyer escort faces an armoured cruiser group. Use your handling advantage to manage angles against the Dominator while your escort screens the smaller ships."
+  },
+  {
+    "mission": "lh_test_afterimage",
+    "title": "A Fraction Ahead",
+    "player": [
+      "lh_afterimage_Standard"
+    ],
+    "enemy": [
+      "lasher_Assault",
+      "lasher_CS",
+      "wolf_Assault"
+    ],
+    "briefing": "One experimental destroyer faces three frigates with different weapons. Skim between firing lanes and take short energy volleys during the three-second Phase Echo window. Avoid being caught between all three opponents."
+  },
+  {
+    "mission": "lh_test_bloodhound",
+    "title": "Running Down Prey",
+    "player": [
+      "lh_bloodhound_Standard",
+      "kite_Standard"
+    ],
+    "enemy": [
+      "shrike_Attack"
+    ],
+    "briefing": "Your shield-breaking Wolf and a light escort face a larger mobile destroyer. Run to Ground rewards pressure on its shields. This mission deliberately tests Bloodhound without Headsman."
+  },
+  {
+    "mission": "lh_test_headsman",
+    "title": "An Unpaid Sentence",
+    "player": [
+      "lh_headsman_Standard"
+    ],
+    "enemy": [
+      "mule_Standard",
+      "lasher_Assault"
+    ],
+    "briefing": "A single heavy energy destroyer faces an armed freighter and close escort. Create an opening, then exploit exposed armour and hull with Sentence Passed. Headsman must manage its own flux without Bloodhound."
+  },
+  {
+    "mission": "lh_test_broken_chain",
+    "title": "The Broken Chain",
+    "player": [
+      "lh_bloodhound_Standard",
+      "lh_headsman_Standard"
+    ],
+    "enemy": [
+      "enforcer_Balanced",
+      "lasher_Assault",
+      "kite_Standard"
+    ],
+    "briefing": "The two hunters face an armoured destroyer with a mixed frigate screen. Bloodhound pressures shields; Headsman punishes exposed armour. Keep them within 1200 units for +10% flux dissipation, and separate them to verify that the bonus ends."
+  }
+]

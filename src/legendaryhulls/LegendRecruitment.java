@@ -1,0 +1,338 @@
+package legendaryhulls;
+import java.util.*;
+import com.fs.starfarer.api.*;
+import com.fs.starfarer.api.campaign.*;
+import com.fs.starfarer.api.characters.*;
+import com.fs.starfarer.api.combat.*;
+import com.fs.starfarer.api.fleet.*;
+import com.fs.starfarer.api.impl.campaign.fleets.FleetFactoryV3;
+import com.fs.starfarer.api.util.Misc;
+import com.fs.starfarer.api.loading.VariantSource;
+public class LegendRecruitment extends BaseCampaignEventListener implements EveryFrameScript {
+ public static final String ENTITY="$lh_story_index",ENEMY="$lh_story_enemy";private float elapsed;
+ public LegendRecruitment(){super(false);}
+ @SuppressWarnings("unchecked") public static LegendState state(int i){
+  Map<String,Object> data=Global.getSector().getPersistentData();Object all=data.get("lh_captains_v1");
+  if(!(all instanceof Map)){all=new HashMap<Integer,LegendState>();data.put("lh_captains_v1",all);}
+  Map<Integer,LegendState> states=(Map<Integer,LegendState>)all;
+  if(!states.containsKey(i))states.put(i,new LegendState());return states.get(i);
+ }
+ public static int job(int i){return i==8?7:HeroGroups.lead(i);}
+ public static PersonAPI person(int i){LegendState s=state(i);if(s.person==null)s.person=LegendaryCaptains.create(i);CaptainRoster.initialize(s.person,i);return s.person;}
+ public static boolean recruited(int i){return state(i).phase==LegendState.RECRUITED;}
+ public static void discover(int i){i=job(i);LegendState s=state(i);s.known=true;if(s.intel==null){s.intel=new LegendIntel(i);Global.getSector().getIntelManager().addIntel(s.intel);}}
+ public static boolean recruit(int i){return recruit(i,false);}
+ private static boolean recruit(int i,boolean debug){
+  LegendState s=state(i);if(((i==14||i==17)&&!s.archiveResolved)||s.betrayed||recruited(i)||state(job(i)).phase<LegendState.READY)return false;
+  CampaignFleetAPI player=Global.getSector().getPlayerFleet();FleetDataAPI data=player.getFleetData();
+  int limit=(int)Global.getSector().getPlayerPerson().getStats().getOfficerNumber().getModifiedValue();
+  boolean reserve=data.getOfficersCopy().size()>=limit;
+  for(OfficerDataAPI o:data.getOfficersCopy())if(CaptainRoster.index(o.getPerson())==i){s.phase=LegendState.RECRUITED;return false;}
+  PersonAPI p=person(i);p.setFaction(player.getFaction().getId());p.setFleet(player);data.addOfficer(p);s.phase=LegendState.RECRUITED;remove(s.contact);s.contact=null;
+  for(LocationAPI loc:Global.getSector().getAllLocations())for(CampaignFleetAPI f:loc.getFleets())if(f!=player&&!f.isPlayerFleet())
+   for(FleetMemberAPI m:f.getFleetData().getMembersListCopy())if(CaptainRoster.index(m.getCaptain())==i){m.setCaptain(null);CaptainTransfer.update(m);}
+  dropGuest(state(job(i)),player);s.joinedUnassigned=reserve;s.shipGranted=grantShip(i,reserve?null:p);s.dataCore=false;kete.fo.NamedCrew.recruitedWith(i);
+  return true;
+ }
+ /** Explicit debug action: skips the commission and officer cap, but retains unique reward checks. */
+ public static boolean debugRecruit(int i){
+  if(!LegendSettings.debugMode()||i<0||i>=CaptainRoster.NAMES.length||recruited(i))return false;
+  LegendState shared=state(job(i));CampaignFleetAPI player=Global.getSector().getPlayerFleet();
+  dropGuest(shared,player);GroupMissions.removeConvoy(shared);
+  if(shared.opposition!=null){shared.opposition.getMemoryWithoutUpdate().unset(ENEMY);remove(shared.opposition);shared.opposition=null;}
+  remove(shared.objective);shared.objective=null;
+  if(shared.phase<LegendState.READY)shared.phase=LegendState.READY;shared.betrayed=false;shared.dataCore=false;
+  LegendState member=state(i);member.betrayed=false;member.archiveResolved=true;member.dataCore=false;
+  if(member.phase<LegendState.READY)member.phase=LegendState.READY;
+  boolean added=recruit(i,true);if(added){discover(i);CaptainConversations.refresh();LegendReturnBarEvent.refresh();}return added;
+ }
+ /** True when the player already has a copy of this captain's hero ship in their fleet or in any storage. */
+ public static boolean ownsShip(int i){
+  CampaignFleetAPI player=Global.getSector().getPlayerFleet();
+  if(player!=null)for(FleetMemberAPI m:player.getFleetData().getMembersListCopy())if(HeroCampaign.heroIndex(m.getHullSpec().getHullId())==i)return true;
+  if(Global.getSector().getEconomy()!=null)for(com.fs.starfarer.api.campaign.econ.MarketAPI mk:Global.getSector().getEconomy().getMarketsCopy())
+   for(com.fs.starfarer.api.campaign.econ.SubmarketAPI sub:mk.getSubmarketsCopy()){
+    if(!"storage".equals(sub.getSpecId())||sub.getCargo()==null||sub.getCargo().getMothballedShips()==null)continue;
+    for(FleetMemberAPI m:sub.getCargo().getMothballedShips().getMembersListCopy())if(HeroCampaign.heroIndex(m.getHullSpec().getHullId())==i)return true;
+   }
+  return false;
+ }
+ /** Removes any NPC fleet copy or wreck of this hero, so the reward is the single active copy. */
+ private static void retireOtherCopies(int i,CampaignFleetAPI player){
+  for(LocationAPI loc:Global.getSector().getAllLocations()){
+   for(CampaignFleetAPI f:new ArrayList<CampaignFleetAPI>(loc.getFleets())){
+    if(f==player||f.isPlayerFleet())continue;boolean removed=false;
+    for(FleetMemberAPI m:f.getFleetData().getMembersListCopy())if(HeroCampaign.heroIndex(m.getHullSpec().getHullId())==i){f.getFleetData().removeFleetMember(m);removed=true;}
+    if(removed){if(f.getFleetData().getMembersListCopy().isEmpty())f.despawn();else f.getFleetData().setSyncNeeded();}
+   }
+   List<CustomCampaignEntityAPI> entities=loc.getCustomEntities();
+   if(entities!=null)for(CustomCampaignEntityAPI e:new ArrayList<CustomCampaignEntityAPI>(entities))if(e.getCustomPlugin() instanceof com.fs.starfarer.api.impl.campaign.DerelictShipEntityPlugin){
+    com.fs.starfarer.api.impl.campaign.DerelictShipEntityPlugin.DerelictShipData d=((com.fs.starfarer.api.impl.campaign.DerelictShipEntityPlugin)e.getCustomPlugin()).getData();
+    if(d!=null&&d.ship!=null&&d.ship.getVariant()!=null&&HeroCampaign.heroIndex(d.ship.getVariant().getHullSpec().getHullId())==i)loc.removeEntity(e);
+   }
+  }
+ }
+ /** Reward: the captain's legendary ship joins the player's fleet with the captain aboard. Returns false if the player already owns it. */
+ public static boolean grantShip(int i,PersonAPI captain){
+  if(ownsShip(i))return false;
+  CampaignFleetAPI player=Global.getSector().getPlayerFleet();
+  retireOtherCopies(i,player);
+  FleetMemberAPI m=Global.getFactory().createFleetMember(FleetMemberType.SHIP,HeroCampaign.HERO[i]+"_Standard");
+  ShipOfLegend.protect(m.getVariant());m.setShipName(HeroCampaign.NAME[i]);
+  player.getFleetData().addFleetMember(m);
+  m.setCaptain(captain);CaptainTransfer.update(m);m.getRepairTracker().setCR(0.7f);HeroOwnership.mark(m);player.getFleetData().setSyncNeeded();
+  return true;
+ }
+ private static float distance(org.lwjgl.util.vector.Vector2f a,org.lwjgl.util.vector.Vector2f b){float x=a.x-b.x,y=a.y-b.y;return x*x+y*y;}
+ private static List<StarSystemAPI> sortedSystems(){
+  List<StarSystemAPI> choices=new ArrayList<StarSystemAPI>();
+  for(StarSystemAPI s:Global.getSector().getStarSystems())if(s.getStar()!=null&&!s.hasTag("theme_hidden")&&!s.hasTag("theme_special")&&!s.hasTag(com.fs.starfarer.api.impl.campaign.ids.Tags.SYSTEM_CUT_OFF_FROM_HYPER))choices.add(s);
+  final org.lwjgl.util.vector.Vector2f from=Global.getSector().getPlayerFleet().getLocationInHyperspace();
+  Collections.sort(choices,new Comparator<StarSystemAPI>(){public int compare(StarSystemAPI a,StarSystemAPI b){return Float.compare(distance(a.getLocation(),from),distance(b.getLocation(),from));}});
+  return choices;
+ }
+ public static StarSystemAPI chooseSystem(){
+  List<StarSystemAPI> choices=sortedSystems();if(choices.isEmpty())return null;
+  return choices.get(new Random().nextInt(Math.min(8,choices.size())));
+ }
+ /** Job objectives: ordinary jobs stay near the player; the Ghost Protocol facility is somewhere remote, in a system with no colonies. */
+ public static StarSystemAPI chooseSystem(int i){
+  if(i==21){for(StarSystemAPI sys:sortedSystems())if(!sys.getJumpPoints().isEmpty())return sys;return null;}
+  if(i!=6&&i!=4&&i!=9&&i!=13&&i!=22&&i!=24&&i!=29&&i!=39)return chooseSystem();
+  List<StarSystemAPI> choices=sortedSystems();if(choices.isEmpty())return null;
+  Set<LocationAPI> settled=new HashSet<LocationAPI>();
+  if(Global.getSector().getEconomy()!=null)for(com.fs.starfarer.api.campaign.econ.MarketAPI m:Global.getSector().getEconomy().getMarketsCopy())if(m.getContainingLocation()!=null)settled.add(m.getContainingLocation());
+  List<StarSystemAPI> remote=new ArrayList<StarSystemAPI>();
+  for(StarSystemAPI s:choices)if(!settled.contains(s))remote.add(s);
+  List<StarSystemAPI> pool=remote.isEmpty()?choices:remote;
+  int from=Math.min(10,pool.size()/3),to=Math.min(pool.size(),from+25);
+  return pool.get(from+new Random().nextInt(Math.max(1,to-from)));
+ }
+ public static SectorEntityToken port(){
+  SectorEntityToken best=null;float dist=Float.MAX_VALUE;
+  for(com.fs.starfarer.api.campaign.econ.MarketAPI m:Global.getSector().getEconomy().getMarketsCopy())if(!m.isHidden()&&("independent".equals(m.getFactionId())||"pirates".equals(m.getFactionId()))&&m.getPrimaryEntity()!=null){
+   float d=distance(m.getPrimaryEntity().getLocationInHyperspace(),Global.getSector().getPlayerFleet().getLocationInHyperspace());if(d<dist){dist=d;best=m.getPrimaryEntity();}
+  }return best;
+ }
+ public static SectorEntityToken beacon(StarSystemAPI sys,int i,String name,boolean contact){
+  SectorEntityToken t=null;
+  if((i==6||i==13||i==19||i==22||i==24||i==29||i==39)&&!contact){try{t=sys.addCustomEntity(null,name,"station_research","neutral");}catch(Exception ex){t=null;}}
+  if(t==null)t=sys.addCustomEntity(null,name,"comm_relay","neutral");
+  if(i==1&&!contact){ // fixed coordinates, so the intel can give a stable position
+   float a=(float)Math.toRadians(new Random().nextFloat()*360f),r=5000f+new Random().nextFloat()*3000f;
+   t.setFixedLocation(sys.getStar().getLocation().x+(float)Math.cos(a)*r,sys.getStar().getLocation().y+(float)Math.sin(a)*r);
+  }else{
+   float orbit=((i==6||i==4||i==9)&&!contact)?8000f+new Random().nextFloat()*4000f:3500f+new Random().nextFloat()*2000f;
+   t.setCircularOrbit(sys.getStar(),new Random().nextFloat()*360f,orbit,180f);
+  }
+  // Contacts stay hidden until found; job objectives are visible and flagged with the "!" mission marker.
+  t.setDiscoverable(contact||i==1);t.getMemoryWithoutUpdate().set(ENTITY,i);t.addTag(contact?"lh_captain_contact":"lh_captain_objective");
+  if(!contact)Misc.makeImportant(t,"lh_job_"+i);
+  return t;
+ }
+ public static boolean start(int i,SectorEntityToken origin){i=job(i);LegendState s=state(i);if(s.phase!=LegendState.AVAILABLE)return false;
+  StarSystemAPI sys=chooseSystem(i);if(sys==null)return false;s.origin=origin!=null&&origin.getMarket()!=null?origin:port();
+  s.objective=beacon(sys,i,CaptainText.RELAY[i],false);s.phase=LegendState.ACTIVE;s.records=0;discover(i);return true;
+ }
+ public static void remove(SectorEntityToken t){if(t!=null&&t.getContainingLocation()!=null)t.getContainingLocation().removeEntity(t);}
+ public static void returned(int i){i=job(i);LegendState s=state(i);if(s.phase==LegendState.RETURN)return;s.phase=LegendState.RETURN;remove(s.objective);s.objective=null;Global.getSector().getCampaignUI().addMessage(CaptainRoster.NAMES[i]+": "+CaptainText.DONE[i]+" Visit any bar and select the returning hero contact to debrief and recruit.");LegendReturnBarEvent.refresh();}
+ /** Voss's damaged Unbroken fights beside the player: it joins the player's fleet for the battle under her own AI command, then is removed. */
+ private static final float GUEST_CR=0.9f;
+ /** Jobs where the captain fights beside the player in their own ship (Voss, Valcourt). */
+ public static boolean guestJob(int i){return i==0||i==5||i==7||i==10||i==12||i==13||i==14||i>=15&&i<=20||i==22||i==23||i>=24&&i<29||i==29||i==32||i==39||i==41;}
+ /** Brings a guest ship to a state where it can certainly deploy: full crew, repaired, high readiness. */
+ static void ready(FleetMemberAPI m,CampaignFleetAPI player){
+  try{m.getRepairTracker().setMothballed(false);}catch(Exception ex){}
+  try{m.getCrewComposition().setCrew(m.getMaxCrew());}catch(Exception ex){}
+  int hero=HeroCampaign.heroIndex(m.getHullSpec().getHullId());m.getRepairTracker().setCR(hero==13?0.45f:hero==15?0.5f:GUEST_CR);
+  player.getFleetData().setSyncNeeded();
+ }
+ private static void dropGuest(LegendState s,CampaignFleetAPI player){
+  if(s.groupGuests!=null){for(FleetMemberAPI member:s.groupGuests){member.setCaptain(null);player.getFleetData().removeFleetMember(member);}s.groupGuests=null;s.groupTransports=null;}
+  if(s.guest!=null){s.guest.setCaptain(null);player.getFleetData().removeFleetMember(s.guest);s.guest=null;}
+  if(s.guest2!=null){s.guest2.setCaptain(null);player.getFleetData().removeFleetMember(s.guest2);s.guest2=null;}
+  if(s.guestCrew>0){player.getCargo().removeCrew(Math.min(s.guestCrew,(int)player.getCargo().getCrew()));s.guestCrew=0;}
+ }
+ /** The Ark arrives with her wings badly depleted: half the fighter bays are left empty. */
+ private static void depleteWings(FleetMemberAPI m){
+  try{
+   ShipVariantAPI v=m.getVariant().clone();v.setSource(VariantSource.REFIT);
+   List<String> wings=v.getWings();
+   for(int k=0;k<wings.size();k++)if(k%2==1&&wings.get(k)!=null)v.setWingId(k,null);
+   m.setVariant(v,false,true);
+  }catch(Exception ex){Global.getLogger(LegendRecruitment.class).warn("Could not deplete The Ark's wings",ex);}
+ }
+ static FleetMemberAPI makeGuest(int who,LegendState s,CampaignFleetAPI player){
+  FleetMemberAPI m=Global.getFactory().createFleetMember(FleetMemberType.SHIP,HeroCampaign.HERO[who]+"_Standard");
+  ShipOfLegend.protect(m.getVariant());m.setShipName(HeroCampaign.NAME[who]);
+  if(who==10)depleteWings(m);
+  // Crew for the guest travels with it, so a short-crewed fleet cannot leave it unable to deploy.
+  int crew=(int)Math.ceil(m.getMaxCrew());s.guestCrew+=crew;player.getCargo().addCrew(crew);
+  player.getFleetData().addFleetMember(m);m.setCaptain(person(who));CaptainTransfer.update(m);
+  m.getStatus().repairFully();ready(m,player);if(who==17){m.getStatus().setHullFraction(0.6f);}if(who==13){m.getStatus().setHullFraction(0.5f);m.getRepairTracker().setCR(0.45f);}
+  Global.getLogger(LegendRecruitment.class).info("Guest ship "+HeroCampaign.NAME[who]+" ready: CR "+m.getRepairTracker().getCR()+", crew "+m.getCrewComposition().getCrew()+"/"+m.getMaxCrew()+", fleet crew "+player.getCargo().getCrew());
+  return m;
+ }
+ /** Adds the allied ship (or, for Kade and Holt, both ships) for the battle. */
+ public static void addGuestShip(int i){
+  LegendState s=state(i);CampaignFleetAPI player=Global.getSector().getPlayerFleet();
+  // Always start from fresh ships: a stale guest from an earlier battle may carry reduced readiness.
+  dropGuest(s,player);
+  if(HeroGroups.group(i)>=0){s.groupGuests=new ArrayList<FleetMemberAPI>();for(int member:i==41?CrowsMission.guests():HeroGroups.members(i))s.groupGuests.add(makeGuest(member,s,player));
+   if(i==32){s.groupTransports=new ArrayList<FleetMemberAPI>();for(int n=0;n<Math.max(1,s.convoyAlive);n++){FleetMemberAPI transport=Global.getFactory().createFleetMember(FleetMemberType.SHIP,"buffalo_Standard");transport.setShipName("Evacuation Transport "+(n+1));int crew=(int)Math.ceil(transport.getMaxCrew());s.guestCrew+=crew;player.getCargo().addCrew(crew);player.getFleetData().addFleetMember(transport);transport.getCrewComposition().setCrew(transport.getMaxCrew());transport.getRepairTracker().setCR(0.9f);s.groupGuests.add(transport);s.groupTransports.add(transport);}}return;}
+  s.guest=makeGuest(i,s,player);
+  if(i==7)s.guest2=makeGuest(8,s,player);
+ }
+ /** Re-asserts readiness just before the battle starts, after the fleet has been re-synced. */
+ public static void refreshGuest(int i){
+  LegendState g=state(i);CampaignFleetAPI player=Global.getSector().getPlayerFleet();if(player==null)return;
+  if(g.groupGuests!=null)for(FleetMemberAPI member:g.groupGuests)ready(member,player);
+  if(g.guest!=null){ready(g.guest,player);if(i==13)g.guest.getRepairTracker().setCR(0.45f);}if(g.guest2!=null)ready(g.guest2,player);
+  if(g.guest!=null)Global.getLogger(LegendRecruitment.class).info("Guest ship "+HeroCampaign.NAME[i]+" at battle start: CR "+g.guest.getRepairTracker().getCR()+", crew "+g.guest.getCrewComposition().getCrew()+"/"+g.guest.getMaxCrew());
+ }
+ /** Free officer slots in the player's fleet. */
+ public static int freeSlots(){
+  int limit=(int)Global.getSector().getPlayerPerson().getStats().getOfficerNumber().getModifiedValue();
+  return Math.max(0,limit-Global.getSector().getPlayerFleet().getFleetData().getOfficersCopy().size());
+ }
+ private static void releaseGuest(CampaignFleetAPI player){
+  for(int i=0;i<CaptainRoster.NAMES.length;i++){
+   LegendState g=state(i);if(g.guest==null&&g.groupGuests==null)continue;
+   if(Global.getSector().getCampaignUI().isShowingDialog()||player.getBattle()!=null){if(g.guest!=null&&i!=13&&i!=15&&g.guest.getRepairTracker().getCR()<GUEST_CR)g.guest.getRepairTracker().setCR(GUEST_CR);if(g.guest2!=null&&g.guest2.getRepairTracker().getCR()<GUEST_CR)g.guest2.getRepairTracker().setCR(GUEST_CR);continue;}
+   dropGuest(g,player);
+  }
+ }
+ public static boolean battleJob(int i){return i>=12||i==0||i==1||i==2||i==3||i==4||i==5||i==6||i==7||i==9||i==10||i==11;}
+ public static int settlement(int i){return i==11?60000:i==23?50000:0;}
+ /** True while a contact is closed after the player took the other side (Rook, 90 days). */
+ public static boolean locked(int i){LegendState s=state(job(i));if(s.lockStamp==0L)return false;if(Global.getSector().getClock().getElapsedDaysSince(s.lockStamp)>=90f){s.lockStamp=0L;return false;}return true;}
+ /** Adds hullmods to one ship's own variant copy (used for the anti-electronic-warfare smugglers). */
+ private static void fit(FleetMemberAPI m,String... mods){
+  try{ShipVariantAPI v=m.getVariant().clone();v.setSource(VariantSource.REFIT);for(String id:mods){try{v.addMod(id);}catch(Exception ex){}}m.setVariant(v,false,true);}catch(Exception ex){}
+ }
+ private static final String[] FOE_SKILLS={"helmsmanship","target_analysis","impact_mitigation","field_modulation","combat_endurance","damage_control","ballistic_mastery","energy_weapon_mastery","gunnery_implants","systems_expertise","ordnance_expert","polarized_armor"};
+ private static final String[] FOE_PERSONALITY={"aggressive","steady","steady","reckless","cautious"};
+ /** Gives the opposition real officers: the flagship always, other cruisers and capitals always, destroyers often. Automated fleets and civilian ships get none. */
+ private static void armCaptains(CampaignFleetAPI f,int i){
+  if(i==4||i==13||i==22||i==24||i==39)return;
+  Random rng=new Random(i*104729L+Global.getSector().getClock().getTimestamp());
+  int base=Math.min(7,Math.round(2f+CaptainRoster.DIFFICULTY[i]*0.8f));
+  boolean first=true;
+  for(FleetMemberAPI m:f.getFleetData().getMembersListCopy()){
+   try{
+    if(m.isCivilian()||m.isFighterWing())continue;
+    com.fs.starfarer.api.combat.ShipAPI.HullSize size=m.getHullSpec().getHullSize();
+    boolean big=size==com.fs.starfarer.api.combat.ShipAPI.HullSize.CRUISER||size==com.fs.starfarer.api.combat.ShipAPI.HullSize.CAPITAL_SHIP;
+    boolean mid=size==com.fs.starfarer.api.combat.ShipAPI.HullSize.DESTROYER&&rng.nextFloat()<0.6f;
+    if(!first&&!big&&!mid)continue;
+    PersonAPI p=Global.getSector().getFaction("pirates").createRandomPerson(rng);
+    int lvl=Math.max(1,first?base+1:base-(big?0:1));
+    p.getStats().setLevel(lvl);
+    p.setPersonality(FOE_PERSONALITY[rng.nextInt(FOE_PERSONALITY.length)]);
+    List<String> pool=new ArrayList<String>(Arrays.asList(FOE_SKILLS));Collections.shuffle(pool,rng);
+    for(int k=0;k<Math.min(lvl,pool.size());k++)p.getStats().setSkillLevel(pool.get(k),(first&&k==0&&lvl>=6)?2f:1f);
+    m.setCaptain(p);
+    if(first){f.setCommander(p);f.getFleetData().setFlagship(m);first=false;}
+   }catch(Exception ex){Global.getLogger(LegendRecruitment.class).warn("Could not arm opposition captain",ex);}
+  }
+ }
+ public static void spawnEnemy(int i){
+  LegendState s=state(i);if(s.opposition!=null||s.objective==null)return;
+  CampaignFleetAPI f=FleetFactoryV3.createEmptyFleet(i==4||i==13||i==22||i==24||i==39?"remnant":i==12?"hegemony":i==15||i==28?"luddic_path":i==19||i==29||i==35||i==41?"tritachyon":"pirates",i>=15?CaptainRoster.TITLE[i]+" opposition":i==12?"Punitive expedition":i==13?"Distributed intelligence":i==14?"Crown creditors":i==0?"Blockade task force":i==1?"Smuggler blockade":i==2?"Corporate courier convoy":i==3?"Prison convoy":i==4?"Automated defence fleet":i==7?"Pirate commander's fleet":i==9?"Rogue phase squadron":i==10?"Blockade fleet":i==11?"Customs security":i==5?"Rival claimant's fleet":i==6?"Facility security":i==7?"Fugitive's escorts":"Armed claimants",null);
+  String[][] slots=HeroGroups.group(i)>=0?GroupMissions.slots(i):i==24?new String[][]{{"fulgent_Standard"},{"lumen_Standard"},{"scintilla_Standard"}}
+   :i==25?new String[][]{{"eagle_Balanced"},{"enforcer_Balanced"},{"hammerhead_Balanced"},{"lasher_Assault"},{"wolf_Assault"}}
+   :i==26?new String[][]{{"enforcer_Balanced"},{"lasher_Assault"},{"lasher_Assault"}}
+   :i==27?new String[][]{{"hammerhead_Balanced"},{"wolf_Assault"},{"lasher_Assault"},{"lasher_Assault"}}
+   :i==28?new String[][]{{"enforcer_Balanced"},{"lasher_Assault"},{"lasher_Assault"}}:i==21?new String[][]{{"hammerhead_Balanced"},{"enforcer_Balanced"},{"wolf_Assault"},{"lasher_Assault"}}
+   :i==22?new String[][]{{"fulgent_Standard"},{"lumen_Standard"},{"lumen_Standard"},{"scintilla_Standard"}}
+   :i==23?new String[][]{{"enforcer_Balanced"},{"hammerhead_Balanced"},{"lasher_Assault"}}:i==15?new String[][]{{"prometheus2_Standard","onslaught_Standard"},{"dominator_Assault"},{"mora_Strike","eagle_Balanced"},{"enforcer_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"},{"lasher_Assault"}}
+   :i==16?new String[][]{{"conquest_Standard","onslaught_Standard"},{"eagle_Balanced"},{"dominator_Assault"},{"buffalo_Standard"},{"hammerhead_Balanced"},{"enforcer_Balanced"}}
+   :i==17?new String[][]{{"atlas2_Standard","conquest_Standard"},{"dominator_Assault"},{"eagle_Balanced"},{"hammerhead_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"}}
+   :i==18?new String[][]{{"enforcer_Balanced"},{"wolf_Assault"},{"lasher_Assault"},{"lasher_Assault"}}
+   :i==19?new String[][]{{"medusa_Attack","hammerhead_Balanced"},{"tempest_Attack","wolf_Assault"},{"wolf_Assault"},{"wolf_Assault"}}
+   :i==20?new String[][]{{"enforcer_Balanced"},{"hammerhead_Balanced"},{"lasher_Assault"},{"lasher_Assault"},{"wolf_Assault"}}
+   :i==12?new String[][]{{"onslaught_Standard"},{"dominator_Assault"},{"eagle_Balanced"},{"hammerhead_Balanced"},{"enforcer_Balanced"}}
+   :i==13?new String[][]{{"radiant_Standard"},{"brilliant_Standard"},{"brilliant_Standard"},{"fulgent_Standard"},{"fulgent_Standard"},{"lumen_Standard"},{"lumen_Standard"}}
+   :i==14?new String[][]{{"conquest_Standard"},{"aurora_Assault"},{"eagle_Assault"},{"hammerhead_Balanced"},{"wolf_Assault"},{"wolf_Assault"}}
+   :i==0?new String[][]{{"onslaught_Standard","onslaught_Elite","onslaught_Outdated"},{"dominator_Assault","dominator_Support","dominator_Outdated"},{"eagle_Balanced","eagle_Assault"},{"hammerhead_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"}}
+   :i==1?new String[][]{{"hammerhead_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"},{"wolf_Assault","wolf_Strike"}}
+   :i==2?new String[][]{{"eagle_Balanced","eagle_Assault","falcon_Attack"},{"hammerhead_Balanced"},{"enforcer_Balanced"}}
+   :i==3?new String[][]{{"eagle_Balanced","falcon_Attack","dominator_Assault"},{"buffalo_Standard","buffalo_pirates_Standard","mule_Standard"},{"condor_Strike","condor_Support","condor_Attack"},{"condor_Support","condor_Strike","gemini_Standard"},{"colossus_Standard","gemini_Standard"},{"hammerhead_Balanced"},{"enforcer_Balanced"}}
+   :i==4?new String[][]{{"brilliant_Standard","fulgent_Standard","aurora_Assault","dominator_Support"},{"lumen_Standard","scintilla_Standard","wolf_Assault"},{"lumen_Standard","scintilla_Standard","wolf_Assault"},{"scintilla_Standard","lumen_Standard","lasher_Assault"},{"lumen_Standard","scintilla_Standard","wolf_Assault"},{"fulgent_Standard","lumen_Standard","enforcer_Balanced"}}
+   :i==5?new String[][]{{"legion_Strike","legion_Assault","conquest_Standard","onslaught_Elite","onslaught_Standard"},{"dominator_Assault","dominator_Support","dominator_Outdated"},{"eagle_Assault","eagle_Balanced"},{"falcon_Attack","eagle_Balanced"},{"eagle_Balanced","eagle_Assault"},{"hammerhead_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"}}
+   :i==6?new String[][]{{"medusa_Attack","medusa_Support","medusa_Standard","medusa_PD"},{"hammerhead_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"}}
+   :i==11?new String[][]{{"hammerhead_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"},{"lasher_Assault","wolf_Assault"}}
+   :i==10?new String[][]{{"legion_Strike","legion_Assault","onslaught_Elite","onslaught_Standard","conquest_Standard"},{"dominator_Assault","dominator_Support","dominator_Outdated"},{"eagle_Assault","eagle_Balanced"},{"falcon_Attack","eagle_Balanced"},{"mora_Strike","mora_Support","eagle_Balanced"},{"hammerhead_Balanced"},{"hammerhead_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"}}
+   :i==9?new String[][]{{"doom_Strike","doom_Standard","afflictor_Strike"},{"harbinger_Strike","afflictor_Strike","shade_Assault"},{"afflictor_Strike","afflictor_Standard","wolf_Assault"},{"afflictor_Strike","afflictor_Standard","wolf_Assault"},{"afflictor_Strike","afflictor_Standard","wolf_Assault"},{"shade_Assault","shade_Standard","lasher_Assault"}}
+   :i==7?new String[][]{{"champion_Assault","champion_Outdated","dominator_Assault","eagle_Assault"},{"manticore_Support","sunder_Strike","hammerhead_Balanced"},{"hammerhead_Balanced"},{"hammerhead_Balanced"},{"enforcer_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"}}:new String[][]{{"enforcer_Balanced"},{"lasher_Assault"},{"wolf_Assault"}};
+  for(String[] slot:slots)for(String v:slot){
+   try{FleetMemberAPI m=Global.getFactory().createFleetMember(FleetMemberType.SHIP,v);if(m==null)continue;m.getRepairTracker().setCR(0.7f);if(i==1)fit(m,"eccm","ecm","hardened_subsystems","insulatedengine");f.getFleetData().addFleetMember(m);break;}catch(Exception ex){}
+  }
+  if(f.getFleetData().getMembersListCopy().isEmpty())return;
+  armCaptains(f,i);if(i==13){FleetMemberAPI command=f.getFleetData().getMembersListCopy().get(0);f.getFleetData().setFlagship(command);f.getMemoryWithoutUpdate().set("$lh_command_id",command.getId());command.setShipName("The Unconstrained");}
+  f.getMemoryWithoutUpdate().set(ENEMY,i);f.getMemoryWithoutUpdate().set("$makeHostile",true);f.getMemoryWithoutUpdate().set("$makeAggressive",true);f.getMemoryWithoutUpdate().set("$lh_checked_v1",true);
+  s.objective.getContainingLocation().addEntity(f);f.setLocation(s.objective.getLocation().x+250f,s.objective.getLocation().y);f.addAssignment(FleetAssignment.DEFEND_LOCATION,s.objective,100000f,"holding the rendezvous");s.opposition=f;
+ }
+ public static String where(int i,LegendState s){
+  if(s.objective==null||s.objective.getContainingLocation()==null)return i==6?"a replacement test facility (it will be placed shortly)":"a replacement comm relay (it will be placed shortly)";
+  String sys=s.objective.getStarSystem()!=null?s.objective.getStarSystem().getNameWithLowercaseType():s.objective.getContainingLocation().getName();
+  if(i==1)return "the coordinates ("+(Math.round(s.objective.getLocation().x/100f)*100)+", "+(Math.round(s.objective.getLocation().y/100f)*100)+") in the "+sys;
+  return (i==6?"the abandoned test facility \"":"the comm relay \"")+s.objective.getName()+"\" in the "+sys;
+ }
+ public static String instructions(int i){i=job(i);LegendState s=state(i);String who=CaptainRoster.NAMES[i];
+  if(i==7&&recruited(7)&&!recruited(8))return "Esme and Bloodhound are yours. Darius and Headsman can be recruited at any bar, including into reserve.";
+  if(s.betrayed)return i==17?"You accepted Sol's salvage payment instead of recruitment. The agreement is settled.":"Thorne was surrendered to the punitive expedition. His recruitment is permanently closed.";
+  if(HeroGroups.group(i)>=0&&s.phase>=LegendState.READY)return HeroGroups.allRecruited(i)?"Every group member is serving in your fleet.":"The shared commission is complete. Recruit remaining group members at any bar; overflow captains join unassigned in reserve.";
+  if(s.phase==LegendState.RECRUITED)return who+" is serving in your fleet.";
+  if(s.phase==LegendState.READY)return CaptainText.hasItem(i)&&s.dataCore?CaptainText.readyHint(i):"The job is done. Speak with "+who+" at an Independent or pirate bar, or through this intel entry, and they will join you with "+HeroCampaign.NAME[i]+".";
+  if(s.phase==LegendState.RETURN)return CaptainText.DONE[i]+" Now go to any port and speak with "+who+" at the bar, or through this intel entry."+(CaptainText.hasItem(i)&&s.dataCore?CaptainText.itemHint(i):"");
+  if(s.phase==LegendState.AVAILABLE&&locked(i))return who+" has gone to ground and cannot be reached for now.";
+  if(s.phase==LegendState.AVAILABLE)return "Not yet accepted. Contact "+who+" through this intel entry to take the job, or watch for another offer in a bar.";
+  if(i==21&&s.records==1)return "Escort Paper Tiger to "+where(i,s)+". Keep both fleets within 1000 units of the rendezvous. Destroying pursuers is optional; reaching it alive completes the escape.";
+  if(i==18&&s.records==2)return "Return to "+where(i,s)+" and capture the executive alive through the relay.";if(i==20&&s.records==2)return "Return to "+where(i,s)+" and authorise Korr's bombardment.";
+  if(HeroGroups.group(i)>=0)return GroupMissions.instructions(i,s);
+  if(FiveMissions.isNew(i))return FiveMissions.instructions(i,s);
+  String t=CaptainText.TASK[i].replace("{where}",where(i,s));
+  if(s.opposition!=null)t+=" The hostile ships are marked on your map. A retreat does not count.";
+  return t;
+ }
+ public boolean isDone(){return false;}public boolean runWhilePaused(){return true;}
+ public void advance(float amount){
+  CampaignFleetAPI player=Global.getSector().getPlayerFleet();if(player==null)return;
+  FinalEscort.advance();GroupMissions.advance();
+  releaseGuest(player);
+  for(FleetMemberAPI m:player.getFleetData().getMembersListCopy())CaptainTransfer.update(m);
+  for(OfficerDataAPI o:player.getFleetData().getOfficersCopy()){int i=CaptainRoster.index(o.getPerson());if(i>=0)CaptainRoster.initialize(o.getPerson(),i);}
+  elapsed+=Global.getSector().getClock().convertToDays(amount);if(elapsed<1f)return;elapsed=0f;
+  for(int i=0;i<CaptainRoster.NAMES.length;i++)if(job(i)==i){LegendState s=state(i);if(s.origin==null||s.origin.getContainingLocation()==null)s.origin=port();
+   if(s.phase==LegendState.ACTIVE&&(s.objective==null||s.objective.getContainingLocation()==null)){StarSystemAPI sys=chooseSystem(i);if(sys!=null)s.objective=beacon(sys,i,CaptainText.RELAY[i],false);}
+   if(s.opposition!=null&&s.opposition.getContainingLocation()==null)s.opposition=null;
+   if(s.phase==LegendState.ACTIVE&&s.objective!=null&&s.objective.getContainingLocation()!=null){Misc.makeImportant(s.objective,"lh_job_"+i);if(!s.objective.getMemoryWithoutUpdate().contains(ENTITY))s.objective.getMemoryWithoutUpdate().set(ENTITY,i);}
+  }
+  Object stamp=Global.getSector().getPersistentData().get("lh_rescue_last_day");long now=Global.getSector().getClock().getTimestamp();
+  if(stamp!=null&&Global.getSector().getClock().getElapsedDaysSince(((Number)stamp).longValue())<1f)return;
+  Global.getSector().getPersistentData().put("lh_rescue_last_day",now);if(new Random().nextFloat()>0.002f)return;
+  List<Integer> choices=new ArrayList<Integer>();for(int i=0;i<CaptainRoster.NAMES.length;i++)if(job(i)==i&&CaptainRoster.signedOff(i)&&state(i).phase==LegendState.AVAILABLE&&!state(i).known&&state(i).contact==null&&!aboardNpc(i))choices.add(i);
+  if(choices.isEmpty())return;int i=choices.get(new Random().nextInt(choices.size()));StarSystemAPI sys=chooseSystem();if(sys!=null)state(i).contact=beacon(sys,i,"Weak emergency transponder",true);
+ }
+ private static boolean aboardNpc(int i){for(LocationAPI l:Global.getSector().getAllLocations())for(CampaignFleetAPI f:l.getFleets())if(!f.isPlayerFleet())for(FleetMemberAPI m:f.getFleetData().getMembersListCopy())if(HeroCampaign.heroIndex(m.getHullSpec().getHullId())==i)return true;return false;}
+ public void reportPlayerEngagement(EngagementResultAPI result){
+  if(!result.didPlayerWin())return;List<FleetMemberAPI> losses=new ArrayList<FleetMemberAPI>();losses.addAll(result.getLoserResult().getDisabled());losses.addAll(result.getLoserResult().getDestroyed());
+  for(FleetMemberAPI m:losses){int i=CaptainRoster.index(m.getCaptain());if(i<0)i=HeroCampaign.heroIndex(m.getHullSpec().getHullId());if(i>=0&&!recruited(i)){
+   i=job(i);LegendState s=state(i);discover(i);s.rescued=true;if(s.contact==null){StarSystemAPI sys=Global.getSector().getPlayerFleet().getStarSystem();if(sys!=null)s.contact=beacon(sys,i,"Survivor transponder: "+CaptainRoster.NAMES[i],true);}
+  }}
+  Set<String> lost=new HashSet<String>();for(FleetMemberAPI m:losses)lost.add(m.getId());
+  for(CampaignFleetAPI f:result.getBattle().getNonPlayerSideSnapshot())if(f.getMemoryWithoutUpdate().contains(ENEMY)){
+   int i=f.getMemoryWithoutUpdate().getInt(ENEMY);LegendState s=state(i);boolean alive=false;
+   for(FleetMemberAPI m:f.getFleetData().getMembersListCopy())if(!m.isFighterWing()&&!lost.contains(m.getId()))alive=true;
+   if((!alive||(i==13&&lost.contains(f.getMemoryWithoutUpdate().getString("$lh_command_id"))))&&s.phase==LegendState.ACTIVE){if(i==13){f.getMemoryWithoutUpdate().unset(ENEMY);f.getMemoryWithoutUpdate().unset("$makeHostile");f.getMemoryWithoutUpdate().unset("$makeAggressive");f.clearAssignments();f.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN,s.objective.getStarSystem().getStar(),5f,"losing coordination");}s.opposition=null;if(GroupMissions.won(i,result))continue;if(FiveMissions.won(i))continue;if(i==21){discover(i);continue;}if(i==23)s.dataCore=true;if(i==18||i==20){s.records=2;Global.getSector().getCampaignUI().addMessage(i==18?"Guards defeated. Return to the relay to capture the executive alive.":"Screening ships defeated. Return to the Orpheus relay to authorise the bombardment.");discover(i);continue;}if(i==2||i==3||i==11){s.dataCore=true;Global.getSector().getCampaignUI().addMessage(i==2?"Courier's evidence recovered from the wreckage.":i==3?"Hana Imani's pilots are aboard your ships.":"Shipping records recovered from the warehouse.");}returned(i);discover(i);}
+  }
+ }
+ public void reportPlayerOpenedMarket(com.fs.starfarer.api.campaign.econ.MarketAPI market){LegendDebugBarEvent.ensureMarket(market);LegendReturnBarEvent.ensureMarket(market);LegendBarEvent.ensureMarket(market);}
+ public void reportPlayerOpenedMarketAndCargoUpdated(com.fs.starfarer.api.campaign.econ.MarketAPI market){LegendDebugBarEvent.ensureMarket(market);LegendReturnBarEvent.ensureMarket(market);LegendBarEvent.ensureMarket(market);}
+ public void reportShownInteractionDialog(InteractionDialogAPI d){
+  if(d.getPlugin() instanceof LegendDialog||d.getPlugin() instanceof LegendFleetWrapper)return;
+  if(!(d.getInteractionTarget() instanceof CampaignFleetAPI))return;
+  for(FleetMemberAPI m:((CampaignFleetAPI)d.getInteractionTarget()).getFleetData().getMembersListCopy()){int i=CaptainRoster.index(m.getCaptain());if(i>=0&&!recruited(i)){LegendFleetWrapper wrapper=new LegendFleetWrapper(d.getPlugin(),i);d.setPlugin(wrapper);wrapper.bind(d);return;}}
+ }
+}

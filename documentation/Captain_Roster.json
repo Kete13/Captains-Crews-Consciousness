@@ -1,0 +1,254 @@
+[
+  {
+    "name": "Irena Voss",
+    "personality": "steady",
+    "skills": [
+      "impact_mitigation",
+      "damage_control",
+      "ballistic_mastery",
+      "combat_endurance",
+      "polarized_armor",
+      "target_analysis"
+    ],
+    "elite": [
+      "impact_mitigation",
+      "damage_control",
+      "ballistic_mastery"
+    ],
+    "signature": "Refuse the End",
+    "effect": "Once per battle, below 30 percent hull, take 20 percent less hull and armour damage for 15 seconds. No healing.",
+    "quest": "The Last Transport",
+    "intro": "Voss will not abandon a civilian convoy stranded near an old relay. Clear the raiders and bring its survivors to a safe port."
+  },
+  {
+    "name": "Sable Okonkwo",
+    "personality": "aggressive",
+    "skills": [
+      "field_modulation",
+      "systems_expertise",
+      "helmsmanship",
+      "energy_weapon_mastery",
+      "combat_endurance",
+      "target_analysis"
+    ],
+    "elite": [
+      "field_modulation",
+      "systems_expertise",
+      "helmsmanship"
+    ],
+    "signature": "Blackout Window",
+    "effect": "Deal 15 percent more weapon damage to overloaded ships.",
+    "quest": "A Web Cut Loose",
+    "intro": "An associate has stolen Sable's electronic-warfare package. Recover it by force or negotiate its release."
+  },
+  {
+    "name": "Mateo Rook",
+    "personality": "steady",
+    "skills": [
+      "ballistic_mastery",
+      "ordnance_expert",
+      "gunnery_implants",
+      "target_analysis",
+      "field_modulation",
+      "combat_endurance"
+    ],
+    "elite": [
+      "ballistic_mastery",
+      "ordnance_expert",
+      "gunnery_implants"
+    ],
+    "signature": "Calculated Expenditure",
+    "effect": "Ballistic weapons generate 10 percent less firing flux.",
+    "quest": "Outstanding Balance",
+    "intro": "An employer has withheld Rook's crew pay. Collect collateral from the armed debtors or settle the account for 20000 credits."
+  },
+  {
+    "name": "Hana Imani",
+    "personality": "cautious",
+    "skills": [
+      "combat_endurance",
+      "field_modulation",
+      "systems_expertise",
+      "helmsmanship",
+      "damage_control",
+      "missile_specialization"
+    ],
+    "elite": [
+      "combat_endurance",
+      "field_modulation",
+      "systems_expertise"
+    ],
+    "signature": "Bring Them Home",
+    "effect": "Own fighter replacement time decreases by 15 percent.",
+    "quest": "The Missing Flight",
+    "intro": "Lamplighter's missing pilots last transmitted from a debris field. Search for them and bring them home."
+  },
+  {
+    "name": "Lin Qadir",
+    "personality": "steady",
+    "skills": [
+      "combat_endurance",
+      "systems_expertise",
+      "field_modulation",
+      "damage_control",
+      "helmsmanship",
+      "energy_weapon_mastery"
+    ],
+    "elite": [
+      "combat_endurance",
+      "systems_expertise",
+      "field_modulation"
+    ],
+    "signature": "Field Repairs",
+    "effect": "Disabled weapons and engines repair 20 percent faster.",
+    "quest": "The Unfinished Chart",
+    "intro": "Qadir's expedition needs 30 supplies and 10 heavy machinery to repair its drive and complete its survey."
+  },
+  {
+    "name": "Lucien Valcourt",
+    "personality": "steady",
+    "skills": [
+      "gunnery_implants",
+      "ballistic_mastery",
+      "helmsmanship",
+      "ordnance_expert",
+      "target_analysis",
+      "field_modulation"
+    ],
+    "elite": [
+      "gunnery_implants",
+      "ballistic_mastery",
+      "helmsmanship"
+    ],
+    "signature": "Measured Salvo",
+    "effect": "Ballistic projectile speed increases by 15 percent.",
+    "quest": "A Question of Ownership",
+    "intro": "An armed claimant holds the documents to Valcourt's ship. Recover them or negotiate an 80000-credit settlement."
+  },
+  {
+    "name": "Nyx Serrano",
+    "personality": "aggressive",
+    "skills": [
+      "systems_expertise",
+      "energy_weapon_mastery",
+      "helmsmanship",
+      "field_modulation",
+      "combat_endurance",
+      "target_analysis"
+    ],
+    "elite": [
+      "systems_expertise",
+      "energy_weapon_mastery",
+      "helmsmanship"
+    ],
+    "signature": "Second Nature",
+    "effect": "Ship-system cooldown decreases by 10 percent.",
+    "quest": "A Fraction Missing",
+    "intro": "A salvage team claims Nyx's abandoned test range and flight recordings. Retrieve the records and settle its claim."
+  },
+  {
+    "name": "Esme Kade",
+    "personality": "aggressive",
+    "skills": [
+      "helmsmanship",
+      "energy_weapon_mastery",
+      "field_modulation",
+      "systems_expertise",
+      "target_analysis",
+      "combat_endurance"
+    ],
+    "elite": [
+      "helmsmanship",
+      "energy_weapon_mastery",
+      "field_modulation"
+    ],
+    "signature": "Stay on Their Heels",
+    "effect": "Acceleration and deceleration increase by 25 percent; maximum speed is unchanged.",
+    "quest": "The Broken Chain",
+    "intro": "Kade and Holt have located a fugitive who ambushed them once already. Help them complete the bounty."
+  },
+  {
+    "name": "Darius Holt",
+    "personality": "steady",
+    "skills": [
+      "gunnery_implants",
+      "energy_weapon_mastery",
+      "target_analysis",
+      "ordnance_expert",
+      "field_modulation",
+      "damage_control"
+    ],
+    "elite": [
+      "gunnery_implants",
+      "energy_weapon_mastery",
+      "target_analysis"
+    ],
+    "signature": "Clean Execution",
+    "effect": "Deal 10 percent more weapon damage to ships below 30 percent hull.",
+    "quest": "The Broken Chain",
+    "intro": "Kade and Holt have located a fugitive who ambushed them once already. Help them complete the bounty."
+  },
+  {
+    "name": "Sevrin Vale",
+    "personality": "steady",
+    "skills": [
+      "phase_mastery",
+      "systems_expertise",
+      "helmsmanship",
+      "energy_weapon_mastery",
+      "target_analysis",
+      "combat_endurance"
+    ],
+    "elite": [
+      "phase_mastery",
+      "systems_expertise",
+      "helmsmanship"
+    ],
+    "signature": "Quiet Translation",
+    "effect": "Phase-cloak activation flux decreases by 20 percent.",
+    "quest": "A Route Already Travelled",
+    "intro": "Three navigation buoys contain contradictory records. Collect all three and help Vale plot a safe course home."
+  },
+  {
+    "name": "Amara Sayegh",
+    "personality": "cautious",
+    "skills": [
+      "combat_endurance",
+      "field_modulation",
+      "damage_control",
+      "systems_expertise",
+      "helmsmanship",
+      "missile_specialization"
+    ],
+    "elite": [
+      "combat_endurance",
+      "field_modulation",
+      "damage_control"
+    ],
+    "signature": "Veteran Air Group",
+    "effect": "Own fighters deal 10 percent more weapon damage, including replacements.",
+    "quest": "No More Berths",
+    "intro": "The Ark needs 100 supplies and safe passage for its refugees. Embark the passengers and bring them to an Independent or pirate port."
+  },
+  {
+    "name": "Basilio Quill",
+    "personality": "cautious",
+    "skills": [
+      "helmsmanship",
+      "combat_endurance",
+      "damage_control",
+      "field_modulation",
+      "impact_mitigation",
+      "missile_specialization"
+    ],
+    "elite": [
+      "helmsmanship",
+      "combat_endurance",
+      "damage_control"
+    ],
+    "signature": "Precious Cargo",
+    "effect": "Routine supply maintenance for the assigned ship decreases by 20 percent. No repair or deployment recovery discount.",
+    "quest": "An Unreasonable Fee",
+    "intro": "Quill's shipment is trapped under a fraudulent claim. Recover it from the armed claimants or pay a 150000-credit settlement."
+  }
+]

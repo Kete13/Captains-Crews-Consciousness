@@ -1,0 +1,14 @@
+{
+  "version": "0.15.1",
+  "initial_placement_assertions": 18,
+  "named_officer_regression_assertions": 67,
+  "prior_release_assertions": 3121,
+  "original_mod_ids_preserved": true,
+  "one_time_migration": true,
+  "occupied_slots_preserved": true,
+  "manual_reassignment_preserved": true,
+  "luna_icon": "graphics/ui/nc_mod_icon.png",
+  "trios_icon": "icon.png",
+  "in_game_tested": false,
+  "trios_ui_tested": false
+}

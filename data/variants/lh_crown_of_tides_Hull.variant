@@ -1,0 +1,15 @@
+{
+  "displayName": "Hull",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": true,
+  "hullId": "lh_crown_of_tides",
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "variantId": "lh_crown_of_tides_Hull",
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

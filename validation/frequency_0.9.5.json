@@ -1,0 +1,14 @@
+{
+  "version": "0.9.5",
+  "default_bars_per_mission": 8,
+  "default_probability": 0.125,
+  "regression_assertions": 118,
+  "simulation_markets": 100000,
+  "simulation_offers": 12446,
+  "gameVersion": "0.98.5a-RC4",
+  "lunalib_optional_at_runtime": true,
+  "reflection_used": false,
+  "full_production_compile_errors": 0,
+  "content_and_playtest_flags_unchanged": true,
+  "runtime_game_tested": false
+}

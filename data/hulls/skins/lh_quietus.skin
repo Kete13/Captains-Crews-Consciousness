@@ -1,0 +1,18 @@
+{
+  "baseHullId": "shrike",
+  "skinHullId": "lh_quietus",
+  "hullName": "Signal-Hunter Shrike",
+  "descriptionId": "lh_quietus",
+  "tech": "Unique / Independent",
+  "spriteName": "graphics/ships/legendaryhulls/lh_quietus.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_ghost_signal",
+    "lh_ship_of_legend"
+  ]
+}

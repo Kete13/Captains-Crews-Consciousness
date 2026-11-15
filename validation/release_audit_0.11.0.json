@@ -1,0 +1,138 @@
+{
+  "version": "0.11.0",
+  "captains": 41,
+  "campaign_jobs": 32,
+  "standalone_tests": 32,
+  "group_commissions": 4,
+  "new_group_members": 12,
+  "new_group_signed_off": false,
+  "source_compile": "passed",
+  "java_bytecode_major": 52,
+  "compiled_api": "0.98a-RC7",
+  "target_game": "0.98.5a-RC4",
+  "in_game_tested": false,
+  "tests": {
+    "group_missions_and_radio": 76,
+    "group_support_and_campaign": 39,
+    "earlier_missions_combat": 90,
+    "loadout_compatibility": 123,
+    "bar_frequency_regression": 118
+  },
+  "total_assertions": 446,
+  "game_definitions_parsed": 191,
+  "assets": [
+    {
+      "hull": "lh_black_ledger",
+      "base_sprite": "group_assets/bases/ships/fury/fury.png",
+      "dimensions": [
+        140,
+        230
+      ],
+      "exact_alpha": true
+    },
+    {
+      "hull": "lh_redacted",
+      "base_sprite": "group_assets/bases/ships/scarab/scarab.png",
+      "dimensions": [
+        96,
+        96
+      ],
+      "exact_alpha": true
+    },
+    {
+      "hull": "lh_final_notice",
+      "base_sprite": "group_assets/bases/ships/brawler/brawler_base.png",
+      "dimensions": [
+        110,
+        54
+      ],
+      "exact_alpha": true
+    },
+    {
+      "hull": "lh_iron_oath",
+      "base_sprite": "group_assets/bases/ships/mora/mora.png",
+      "dimensions": [
+        220,
+        190
+      ],
+      "exact_alpha": true
+    },
+    {
+      "hull": "lh_last_bastion",
+      "base_sprite": "group_assets/bases/ships/centurion/centurion.png",
+      "dimensions": [
+        98,
+        92
+      ],
+      "exact_alpha": true
+    },
+    {
+      "hull": "lh_broken_spear",
+      "base_sprite": "group_assets/bases/ships/condor/condor_base.png",
+      "dimensions": [
+        110,
+        204
+      ],
+      "exact_alpha": true
+    },
+    {
+      "hull": "lh_ghostrunner",
+      "base_sprite": "group_assets/bases/ships/falcon/falcon_base.png",
+      "dimensions": [
+        162,
+        222
+      ],
+      "exact_alpha": true
+    },
+    {
+      "hull": "lh_false_manifest",
+      "base_sprite": "group_assets/bases/ships/mule/mule_base.png",
+      "dimensions": [
+        128,
+        192
+      ],
+      "exact_alpha": true
+    },
+    {
+      "hull": "lh_needles_eye",
+      "base_sprite": "group_assets/bases/ships/aeroshuttle/aeroshuttle_base.png",
+      "dimensions": [
+        82,
+        66
+      ],
+      "exact_alpha": true
+    },
+    {
+      "hull": "lh_dead_drop",
+      "base_sprite": "group_assets/bases/ships/buffalo/buffalo_base.png",
+      "dimensions": [
+        100,
+        150
+      ],
+      "exact_alpha": true
+    },
+    {
+      "hull": "lh_first_voice",
+      "base_sprite": "group_assets/bases/ships/aurora/aurora.png",
+      "dimensions": [
+        128,
+        280
+      ],
+      "exact_alpha": true
+    },
+    {
+      "hull": "lh_second_voice",
+      "base_sprite": "group_assets/bases/ships/manticore/manticore_base.png",
+      "dimensions": [
+        164,
+        154
+      ],
+      "exact_alpha": true
+    }
+  ],
+  "removed_individual_tests": [
+    "lh_test_bloodhound",
+    "lh_test_headsman"
+  ],
+  "preserved_shared_hunter_job": 7
+}
