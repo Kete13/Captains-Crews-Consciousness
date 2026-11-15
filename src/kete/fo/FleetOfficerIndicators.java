@@ -17,7 +17,7 @@ import org.lwjgl.opengl.GL11;
  * (LunaLib's ReflectionUtils). Nothing here may import or touch java.lang.reflect.
  */
 public class FleetOfficerIndicators implements EveryFrameScript {
- private static final String[] MEMBER_METHODS={"getMember","getFleetMember","getShip"};
+ private static final String[] MEMBER_METHODS={"getMember","getShip"};
  private static final String[] PERSON_METHODS={"getPerson","getOfficer","getCaptain"};
  private static final String[] ROOT_METHODS={"getCore","getScreenPanel","getCoreUI"};
  private static final String[] DUMP_METHODS={"getMember","getFleetMember","getShip","getPerson","getOfficer","getCaptain","getPortrait","getCaptainPortrait","getOfficerPortrait","getFleet","getFleetData"};
@@ -25,7 +25,7 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  private CoreUITabId lastTab;private int scansOnTab,frames;
  private final Set<CoreUITabId> dumped=EnumSet.noneOf(CoreUITabId.class),announced=EnumSet.noneOf(CoreUITabId.class);
  static class Attached {UIPanelAPI parent;CustomPanelAPI panel;String memberId;Attached(UIPanelAPI p,CustomPanelAPI c,String id){parent=p;panel=c;memberId=id;}}
- public FleetOfficerIndicators(){Global.getLogger(FleetOfficerIndicators.class).info("Crew markers script created (0.18.6)");}
+ public FleetOfficerIndicators(){Global.getLogger(FleetOfficerIndicators.class).info("Crew markers script created (0.18.7)");}
  public boolean isDone(){return false;}public boolean runWhilePaused(){return true;}
 
  /** Colours of the assigned bridge officers, in a fixed order, at most three. */
@@ -39,23 +39,35 @@ public class FleetOfficerIndicators implements EveryFrameScript {
    if(announced.add(CoreUITabId.CHARACTER))Global.getLogger(FleetOfficerIndicators.class).warn("Crew markers disabled after an error",failure);
   }
  }
+ private int wait;private List<Object> rootCache;private int rootAge;
  private void step(){
   CoreUITabId tab=Global.getSector().getCampaignUI().getCurrentCoreTab();
-  if(!Plugin.fleetReady()||(tab!=CoreUITabId.FLEET&&tab!=CoreUITabId.REFIT)){clear();lastTab=null;return;}
-  if(tab!=lastTab){clear();lastTab=tab;scansOnTab=0;}
-  // The campaign is paused while a core tab is open, so "amount" is 0 there. Count frames instead.
-  if(frames++%15!=0)return;
-  List<Object> roots=roots();
+  if(!Plugin.fleetReady()||(tab!=CoreUITabId.FLEET&&tab!=CoreUITabId.REFIT)){clear();lastTab=null;rootCache=null;return;}
+  if(tab!=lastTab){clear();lastTab=tab;scansOnTab=0;rootCache=null;wait=0;}
+  // Cheap, every frame: keep existing markers glued to their portraits (the grid scrolls).
+  reposition();
+  // The campaign is paused while a core tab is open, so "amount" is 0 there; count frames. Full scans are
+  // frequent until something is found and then only once a second, because walking the UI tree is expensive.
+  if(--wait>0)return;
+  wait=attached.isEmpty()?20:60;
+  if(rootCache==null||++rootAge>6){rootCache=roots();rootAge=0;}
+  List<Object> roots=rootCache;
   Set<UIComponentAPI> seen=Collections.newSetFromMap(new IdentityHashMap<UIComponentAPI,Boolean>());
   Set<Object> visited=Collections.newSetFromMap(new IdentityHashMap<Object,Boolean>());
   int[] matches={0};
   if(announced.add(tab))Global.getLogger(FleetOfficerIndicators.class).info("Crew markers running on "+tab+" tab; UI roots found: "+roots.size());
-  for(Object root:roots)scan(root,null,null,tab,seen,visited,matches);
-  if(tab==CoreUITabId.REFIT)scanRefitList(roots,seen,matches);
+  if(tab==CoreUITabId.FLEET)for(Object root:roots)scan(root,null,tab,seen,visited,matches);
+  else scanRefitList(roots,seen,matches);
   Iterator<Map.Entry<UIComponentAPI,Attached>> it=attached.entrySet().iterator();
   while(it.hasNext()){Map.Entry<UIComponentAPI,Attached> e=it.next();if(!seen.contains(e.getKey())){try{e.getValue().parent.removeComponent(e.getValue().panel);}catch(RuntimeException ignored){}it.remove();}}
   // If nothing was recognised after a few scans, leave a one-off description of the UI in starsector.log.
   if(matches[0]==0&&++scansOnTab==8&&dumped.add(tab))dump(roots,tab);
+ }
+ private void reposition(){
+  for(Map.Entry<UIComponentAPI,Attached> e:attached.entrySet()){
+   Attached a=e.getValue();PositionAPI pos=e.getKey().getPosition(),pp=a.parent.getPosition();if(pos==null||pp==null)continue;
+   a.panel.getPosition().inTL(pos.getX()-pp.getX(),pp.getY()+pp.getHeight()-pos.getY()-pos.getHeight());
+  }
  }
 
  /** Every UI root the Fleet/Refit tabs might hang from. */
@@ -79,25 +91,20 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  private FleetMemberAPI memberOf(Object node){for(String name:MEMBER_METHODS){Object v=RefitCrewBox.call(node,name);if(v instanceof FleetMemberAPI)return (FleetMemberAPI)v;}return null;}
  private PersonAPI personOf(Object node){for(String name:PERSON_METHODS){Object v=RefitCrewBox.call(node,name);if(v instanceof PersonAPI)return (PersonAPI)v;}return null;}
 
- private void scan(Object node,UIPanelAPI parent,FleetMemberAPI inherited,CoreUITabId tab,Set<UIComponentAPI> seen,Set<Object> visited,int[] matches){
-  if(node==null||!visited.add(node)||visited.size()>6000)return;
-  FleetMemberAPI own=memberOf(node);FleetMemberAPI member=own!=null?own:inherited;
-  if(member!=null&&parent!=null&&node instanceof UIComponentAPI){
-   UIComponentAPI component=(UIComponentAPI)node;
-   if(tab==CoreUITabId.FLEET){
-    PersonAPI person=personOf(node);PersonAPI captain=member.getCaptain();
-    if(person!=null&&captain!=null&&person.getId()!=null&&person.getId().equals(captain.getId())&&attach(parent,component,member,true,seen))matches[0]++;
-   }else if(own!=null&&isShipListEntry(component)){
-    if(attach(parent,component,member,false,seen)){matches[0]++;return;} // the entry is marked; its children need no marks
+ /** Fleet tab: find ship tiles by size, then ask only those for their ship. Tiles are not descended into. */
+ private void scan(Object node,UIPanelAPI parent,CoreUITabId tab,Set<UIComponentAPI> seen,Set<Object> visited,int[] matches){
+  if(node==null||!visited.add(node)||visited.size()>2500)return;
+  if(parent!=null&&node instanceof UIComponentAPI&&isFleetTile((UIComponentAPI)node)&&!node.getClass().getName().endsWith("FleetMemberView")){
+   FleetMemberAPI member=memberOf(node);
+   if(member!=null){
+    if(!colours(member).isEmpty()){
+     Object[] found=findPortrait((UIPanelAPI)node,0,seen);
+     if(found!=null&&attach((UIPanelAPI)found[0],(UIComponentAPI)found[1],member,true,seen))matches[0]++;
+    }
+    return;
    }
   }
-  // Fleet tab: each ship is a tile (about 250x320, exposes getMember) holding the captain portrait, a ~66px square.
-  // The portrait component has no readable accessor, so it is recognised by size and shape.
-  if(tab==CoreUITabId.FLEET&&own!=null&&node instanceof UIComponentAPI&&isFleetTile((UIComponentAPI)node)&&!node.getClass().getName().endsWith("FleetMemberView")&&!colours(own).isEmpty()){
-   Object[] found=findPortrait((UIPanelAPI)node,0,seen);
-   if(found!=null&&attach((UIPanelAPI)found[0],(UIComponentAPI)found[1],member,true,seen))matches[0]++;
-  }
-  if(node instanceof UIPanelAPI)for(Object child:RefitCrewBox.children(node))scan(child,(UIPanelAPI)node,member,tab,seen,visited,matches);
+  if(node instanceof UIPanelAPI)for(Object child:RefitCrewBox.children(node))scan(child,(UIPanelAPI)node,tab,seen,visited,matches);
  }
  private boolean looksLikePortrait(UIComponentAPI c){PositionAPI p=c.getPosition();return p!=null&&p.getWidth()>=50&&p.getWidth()<=90&&Math.abs(p.getWidth()-p.getHeight())<=3;}
  private boolean isFleetTile(UIComponentAPI c){PositionAPI p=c.getPosition();return c instanceof UIPanelAPI&&p!=null&&p.getWidth()>=150&&p.getWidth()<=400&&p.getHeight()>=150&&p.getHeight()<=500;}
@@ -202,10 +209,10 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  }
 
  static class Badges implements CustomUIPanelPlugin {
-  final FleetMemberAPI ship;PositionAPI position;Badges(FleetMemberAPI ship){this.ship=ship;}
+  final FleetMemberAPI ship;PositionAPI position;List<Color> cached=new ArrayList<Color>();int tick=0;Badges(FleetMemberAPI ship){this.ship=ship;}
   public void positionChanged(PositionAPI p){position=p;}public void advance(float a){}public void renderBelow(float a){}public void processInput(List<com.fs.starfarer.api.input.InputEventAPI> events){}public void buttonPressed(Object id){}
   public void render(float alpha){
-   if(position==null)return;List<Color> colours=colours(ship);if(colours.isEmpty())return;
+   if(position==null)return;if(tick++%30==0)cached=colours(ship);List<Color> colours=cached;if(colours.isEmpty())return;
    float size=Math.max(5,Math.min(9,position.getWidth()*.14f));
    GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
    try{
