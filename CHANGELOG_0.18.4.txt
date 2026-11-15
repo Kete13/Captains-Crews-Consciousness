@@ -1,0 +1,3 @@
+0.18.4
+- Crew markers: the Fleet/Refit scan was timed with the frame time passed to the script, which is zero while the campaign is paused (as it is with the Fleet or Refit tab open), so after its first pass it never ran again. It now counts frames instead. A line "Crew markers script created (0.18.4)" is logged when a game loads, so the log shows that the new jar is the one in use.
+- The scan no longer bails out when a combat engine object exists, matching the refit box (campaign scripts do not run during combat anyway).

@@ -22,7 +22,8 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  private final Map<UIComponentAPI,Attached> attached=new IdentityHashMap<UIComponentAPI,Attached>();
  private final Map<Class<?>,Method[]> accessors=new HashMap<Class<?>,Method[]>();
  private CoreUITabId lastTab;private int scansOnTab;private final Set<CoreUITabId> dumped=EnumSet.noneOf(CoreUITabId.class),announced=EnumSet.noneOf(CoreUITabId.class);
- private float elapsed=1;
+ private int frames;
+ public FleetOfficerIndicators(){Global.getLogger(FleetOfficerIndicators.class).info("Crew markers script created (0.18.4)");}
  static class Attached {UIPanelAPI parent;CustomPanelAPI panel;String memberId;Attached(UIPanelAPI p,CustomPanelAPI c,String id){parent=p;panel=c;memberId=id;}}
  public boolean isDone(){return false;}public boolean runWhilePaused(){return true;}
 
@@ -33,9 +34,10 @@ public class FleetOfficerIndicators implements EveryFrameScript {
 
  public void advance(float amount){
   CoreUITabId tab=Global.getSector().getCampaignUI().getCurrentCoreTab();
-  if(!Plugin.fleetReady()||Global.getCombatEngine()!=null||(tab!=CoreUITabId.FLEET&&tab!=CoreUITabId.REFIT)){clear();lastTab=null;return;}
+  if(!Plugin.fleetReady()||(tab!=CoreUITabId.FLEET&&tab!=CoreUITabId.REFIT)){clear();lastTab=null;return;}
   if(tab!=lastTab){clear();lastTab=tab;scansOnTab=0;}
-  elapsed+=amount;if(elapsed<.25f)return;elapsed=0;
+  // The campaign is paused while a core tab is open, so "amount" is 0 there. Count frames instead of accumulating time.
+  if(frames++%15!=0)return;
   List<Object> roots=roots();
   Set<UIComponentAPI> seen=Collections.newSetFromMap(new IdentityHashMap<UIComponentAPI,Boolean>());
   Set<Object> visited=Collections.newSetFromMap(new IdentityHashMap<Object,Boolean>());
