@@ -21,7 +21,7 @@ import org.lwjgl.opengl.GL11;
 public class FleetOfficerIndicators implements EveryFrameScript {
  private final Map<UIComponentAPI,Attached> attached=new IdentityHashMap<UIComponentAPI,Attached>();
  private final Map<Class<?>,Method[]> accessors=new HashMap<Class<?>,Method[]>();
- private CoreUITabId lastTab;private int scansOnTab;private final Set<CoreUITabId> dumped=EnumSet.noneOf(CoreUITabId.class);
+ private CoreUITabId lastTab;private int scansOnTab;private final Set<CoreUITabId> dumped=EnumSet.noneOf(CoreUITabId.class),announced=EnumSet.noneOf(CoreUITabId.class);
  private float elapsed=1;
  static class Attached {UIPanelAPI parent;CustomPanelAPI panel;String memberId;Attached(UIPanelAPI p,CustomPanelAPI c,String id){parent=p;panel=c;memberId=id;}}
  public boolean isDone(){return false;}public boolean runWhilePaused(){return true;}
@@ -36,22 +36,49 @@ public class FleetOfficerIndicators implements EveryFrameScript {
   if(!Plugin.fleetReady()||Global.getCombatEngine()!=null||(tab!=CoreUITabId.FLEET&&tab!=CoreUITabId.REFIT)){clear();lastTab=null;return;}
   if(tab!=lastTab){clear();lastTab=tab;scansOnTab=0;}
   elapsed+=amount;if(elapsed<.25f)return;elapsed=0;
-  Object core=core();if(core==null)return;
+  List<Object> roots=roots();
   Set<UIComponentAPI> seen=Collections.newSetFromMap(new IdentityHashMap<UIComponentAPI,Boolean>());
   Set<Object> visited=Collections.newSetFromMap(new IdentityHashMap<Object,Boolean>());
   int[] matches={0};
-  try{scan(core,null,null,tab,seen,visited,matches);}catch(RuntimeException failure){Global.getLogger(FleetOfficerIndicators.class).warn("Crew markers scan failed",failure);}
+  if(announced.add(tab))Global.getLogger(FleetOfficerIndicators.class).info("Crew markers running on "+tab+" tab; UI roots found: "+roots.size());
+  for(Object root:roots)try{scan(root,null,null,tab,seen,visited,matches);}catch(RuntimeException failure){Global.getLogger(FleetOfficerIndicators.class).warn("Crew markers scan failed",failure);}
   Iterator<Map.Entry<UIComponentAPI,Attached>> it=attached.entrySet().iterator();
   while(it.hasNext()){Map.Entry<UIComponentAPI,Attached> e=it.next();if(!seen.contains(e.getKey())){try{e.getValue().parent.removeComponent(e.getValue().panel);}catch(RuntimeException ignored){}it.remove();}}
   // If nothing was recognised after a few scans, leave a one-off description of the UI so the structure can be seen in starsector.log.
-  if(matches[0]==0&&++scansOnTab==8&&dumped.add(tab))dump(core,tab);
+  if(matches[0]==0&&++scansOnTab==8&&dumped.add(tab))dump(roots,tab);
  }
 
- private Object core(){
-  Object core=RefitCrewBox.call(Global.getSector().getCampaignUI(),"getCore");
-  if(core==null){InteractionDialogAPI d=Global.getSector().getCampaignUI().getCurrentInteractionDialog();core=RefitCrewBox.call(d,"getCoreUI");}
-  if(core==null)for(EveryFrameScript script:Global.getSector().getTransientScripts())if(script instanceof RefitButtonAdder){core=((RefitButtonAdder)script).getCorePanel();break;}
-  return core;
+ /** Every UI root the Fleet/Refit tabs might hang from. Several routes are tried because the obfuscated names differ between versions. */
+ private List<Object> roots(){
+  List<Object> out=new ArrayList<Object>();
+  CampaignUIAPI ui=Global.getSector().getCampaignUI();
+  collectPanels(out,ui);
+  Object state=gameState();if(state!=null&&state!=ui)collectPanels(out,state);
+  InteractionDialogAPI d=ui.getCurrentInteractionDialog();
+  if(d!=null){Object core=RefitCrewBox.call(d,"getCoreUI");if(core!=null)addRoot(out,core);}
+  for(EveryFrameScript script:Global.getSector().getTransientScripts())if(script instanceof RefitButtonAdder){Object panel=((RefitButtonAdder)script).getCorePanel();if(panel!=null)addRoot(out,panel);break;}
+  return out;
+ }
+ private static void addRoot(List<Object> out,Object o){if(o==null)return;for(Object e:out)if(e==o)return;out.add(o);}
+ /** The game's current state object (the campaign screen), found without compiling against the obfuscated class. */
+ private Object gameState(){
+  try{
+   Class<?> driver=Class.forName("com.fs.state.AppDriver");
+   Object instance=driver.getMethod("getInstance").invoke(null);
+   return instance.getClass().getMethod("getCurrentState").invoke(instance);
+  }catch(Throwable t){return null;}
+ }
+ /** Adds the owner's UI-panel fields (no side effects) and a few well-known accessors. */
+ private void collectPanels(List<Object> out,Object owner){
+  if(owner==null)return;
+  for(String name:new String[]{"getCore","getScreenPanel","getCoreUI"}){Object v=RefitCrewBox.call(owner,name);if(v instanceof UIPanelAPI)addRoot(out,v);}
+  for(Class<?> c=owner.getClass();c!=null&&c!=Object.class;c=c.getSuperclass()){
+   java.lang.reflect.Field[] fields;try{fields=c.getDeclaredFields();}catch(Throwable t){continue;}
+   for(java.lang.reflect.Field f:fields){
+    if(Modifier.isStatic(f.getModifiers())||!UIPanelAPI.class.isAssignableFrom(f.getType()))continue;
+    try{f.setAccessible(true);Object v=f.get(owner);if(v!=null)addRoot(out,v);}catch(Throwable t){}
+   }
+  }
  }
 
  /** [0]=method returning a FleetMemberAPI, [1]=method returning a PersonAPI (either may be null). */
@@ -123,11 +150,11 @@ public class FleetOfficerIndicators implements EveryFrameScript {
   return true;
  }
 
- private void dump(Object core,CoreUITabId tab){
+ private void dump(List<Object> roots,CoreUITabId tab){
   StringBuilder out=new StringBuilder("Notable Crews UI dump for tab "+tab+" (nothing recognised). Please send this part of the log.\n");
   Set<Object> visited=Collections.newSetFromMap(new IdentityHashMap<Object,Boolean>());
-  Deque<Object[]> queue=new ArrayDeque<Object[]>();queue.add(new Object[]{core,0});int lines=0;
-  while(!queue.isEmpty()&&lines<160){
+  Deque<Object[]> queue=new ArrayDeque<Object[]>();for(Object r:roots)queue.add(new Object[]{r,0});int lines=0;if(roots.isEmpty())out.append("  No UI root could be found at all.\n");else{for(Object r:roots)out.append("  root: ").append(r.getClass().getName()).append('\n');}
+  while(!queue.isEmpty()&&lines<200){
    Object[] item=queue.removeFirst();Object node=item[0];int depth=(Integer)item[1];if(!visited.add(node))continue;
    Method[] a=accessors(node);String size="";
    if(node instanceof UIComponentAPI){PositionAPI p=((UIComponentAPI)node).getPosition();if(p!=null)size=" "+Math.round(p.getWidth())+"x"+Math.round(p.getHeight())+" @"+Math.round(p.getX())+","+Math.round(p.getY());}
