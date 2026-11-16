@@ -17,7 +17,7 @@ public class Plugin extends BaseModPlugin {
  public static boolean debugOfficerRecruitment=false;
  public static float salary=50, promotionChance=.0625f, captainSize=36, crewScale=.8f;
  // Keep original class names and fields so 0.1.0 saves can be migrated.
- public static class Officer { public PersonAPI person; public String skill; public int rank; public int advancement; public String ship; public Role role; public String source,story,background,affinity;public List<Trait> traits=new ArrayList<Trait>(); public boolean announced; public Map<String,Float> serviceDays=new HashMap<String,Float>(); }
+ public static class Officer { public PersonAPI person; public String skill; public int rank; public int advancement; public String ship; public Role role; public String source,story,background,affinity;public List<Trait> traits=new ArrayList<Trait>(); public boolean announced; public Map<String,Float> serviceDays=new HashMap<String,Float>();public int familiarityModel; }
  public static class Pool {public List<Officer> people=new ArrayList<Officer>();public int month;}
  public static class State {
   public List<Officer> roster=new ArrayList<Officer>(),candidates=new ArrayList<Officer>();public int month=-1,version;

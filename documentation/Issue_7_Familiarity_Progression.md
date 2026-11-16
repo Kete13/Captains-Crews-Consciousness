@@ -10,9 +10,8 @@ campaign-versus-combat check.
 
 At the original growth rate, the focused regression ran the actual `Plugin.Sync` in `GameState.CAMPAIGN`
 with a retained engine reference. Before the fix, 30 simulated campaign days
-left progress at **0 days**. The original fix recorded **30 days**. Following
-the approved tenfold slowdown below, that same service duration now adds
-**3 legacy progress units**; the test uses the new expected value.
+left progress at **0 days**. The original fix recorded **30 days**. The final fixed schedule below counts those **30 calendar service days**
+but leaves the effective tier at x0.5 until day 100.
 The equivalent NPC service path is covered as well.
 
 ## Changes and compatibility
@@ -104,31 +103,33 @@ after this PR update, at normal and accelerated time, and verify familiarity
 continues to grow. If the map still judders, actual frame-time profiling is
 needed to separate remaining work here from other mods.
 
-## Owner-approved tier and growth-rate update
+## Final owner-approved timing: 0.5 per 100 active service days
 
-- Ordinary talent now uses completed 0.5 familiarity tiers: x0.5, x1.0, x1.5,
-  x2.0, x2.5 and the existing x3.0 cap. Partial progress never grants a partial
-  tier (for example, 1.27 gives x1.0). The underlying diminishing-return curve
-  and cap behavior are retained; higher tiers continue taking longer.
-- Each future calendar day of eligible service adds **0.1 legacy progress
-  units**, so future progress accrual is ten times slower for player and NPC
-  crews. Existing saved history values are not reset or rescaled. The saved
-  field remains named serviceDays for compatibility; after this change it is
-  a progress accumulator, not a literal count of calendar service days.
-- The UI therefore replaces the old day count with the effective multiplier,
-  next threshold and percentage towards it. Established named partnerships
-  still start at x3.0. Other ordinary/signature/fleet-support rules are unchanged.
-- daysFor remains an inverse-progress helper for NPC seeds/tests. It rounds the
-  inverse result upward by a float ULP if needed so an exact seeded threshold
-  is not accidentally placed below that threshold due to floating-point error.
-- Existing progress is retained, but ordinary bonuses round down to the last
-  completed tier. New x0.5 pairings reach x1.0 after about 268 calendar service
-  days. Time to later tiers still has diminishing returns.
-- FamiliarityTierTests covers exact thresholds, below-threshold behavior,
-  tenfold future progress, saved-history retention, stable interim bonuses,
-  live tier activation and established named partners. Performance parity tests
-  deliberately cross a tier, and the actual player/NPC campaign tests use the
-  slower expected accrual. No in-game playtest of this balance change occurred.
+This fixed schedule supersedes the earlier request for tenfold slower growth
+and diminishing-return timing. A new ordinary pairing has these effective
+multipliers: day 0 x0.5; day 100 x1.0; day 200 x1.5; day 300 x2.0; day 400
+x2.5; day 500 x3.0. Partial progress has no partial bonus. Player and NPC crews
+use the same schedule. Existing named established partnerships remain x3.
+
+The serviceDays map is retained, with a new per-officer familiarityModel flag.
+Old officers (flag 0, including previous saves and the earlier development
+iteration) convert lazily and once: the old exponential curve is evaluated,
+then mapped to the equivalent position on the new linear schedule. This
+preserves earned raw familiarity, although the effective multiplier rounds
+down to the completed tier. Newly generated histories use flag 1. No pairing
+is reset or given retroactive extra progress. Converted historical offsets
+represent equivalent progress, not a claim about actual calendar days served.
+Future eligible service accrues normal calendar days up to the 500-day cap.
+
+The UI shows the effective multiplier, next threshold and percentage progress,
+and explicitly explains the 100-day schedule. Transfer/reassignment and saved
+pair identities are retained. FamiliarityTierTests covers all days from 0 to
+500, exact and below-threshold boundaries, legacy conversion, idempotent
+conversion, live tier activation and established partners. The campaign and
+NPC service tests use the final schedule, and parity tests cross a tier.
+No engine save-file round-trip or in-game playtest of this balance change
+occurred; verify an old save converts once and each 100 eligible days grants
+exactly one tier. The same three baseline suite failures remain.
 
 ## Release and sign-off
 
