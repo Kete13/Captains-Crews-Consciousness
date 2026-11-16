@@ -1,0 +1,1304 @@
+{
+  "officers": [
+    {
+      "id": "iona_vey",
+      "name": "Dr. Iona Vey",
+      "role": "SCIENCE",
+      "gender": "FEMALE",
+      "signature": "Echoes of the Domain",
+      "effect": "After a newly completed survey: 15% chance to uncover scattered technological ruins on an uninhabited planet without existing ruins; independently, 10% chance to reveal an existing undiscovered derelict or similar site at least 10 light-years away. Each planet rolls once.",
+      "bio": "Dr. Iona Vey\nXenoarchaeologist  •  Science\nFormer Galatia Academy researcher obsessed with Domain ruins.",
+      "sourceText": "Dr. Iona Vey\nXenoarchaeologist  •  Science\nFormer Galatia Academy researcher obsessed with Domain ruins.SIGNATURE — Echoes of the Domain+10% survey data value; rare chance to uncover an additional exploration lead.\n[IMAGE media/image1.png]\nRecruitment — The Forgotten Signal\nA research expedition has vanished while investigating a Domain-era installation. Iona offers to guide you inside, provided you help recover her missing colleagues.\nPersonal follow-up\nOccasionally recognises patterns in recovered survey data, revealing additional points of interest.\n",
+      "title": "The Forgotten Signal",
+      "intro": "A Galatia expedition has vanished inside a Domain-era installation. Iona will guide a rescue for her missing colleagues.",
+      "stages": [
+        {
+          "title": "Reach the Domain installation",
+          "action": "rescue",
+          "objective": "Recover the missing expedition and its field archive.",
+          "supplies": 10
+        }
+      ],
+      "events": [
+        {
+          "id": "iona_vey_event_0",
+          "title": "Recovered Patterns",
+          "trigger": "survey",
+          "lines": [
+            "The survey archive repeats a Domain structural pattern. Iona thinks it is an engineered trace rather than bedrock.",
+            "Dr. Iona Vey: Record the coordinates instead of disturbing the site. Another expedition can test the pattern.",
+            "You: What do you need from the fleet?",
+            "Dr. Iona Vey: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "lead"
+        }
+      ],
+      "recruitLines": [
+        "A Galatia expedition has vanished inside a Domain-era installation. Iona will guide a rescue for her missing colleagues.",
+        "Dr. Iona Vey: Former Galatia Academy researcher obsessed with Domain ruins.",
+        "You: There is room for someone who can do that work.",
+        "You: Your past remains your own. On this fleet, we explain risks before we ask others to take them.",
+        "Dr. Iona Vey: Then let us discuss a berth."
+      ],
+      "origin": "independent",
+      "personality": "steady"
+    },
+    {
+      "id": "garrick_holt",
+      "name": "Garrick \"Sparks\" Holt",
+      "role": "REACTOR_SPECIALIST",
+      "gender": "MALE",
+      "signature": "Overclocked",
+      "effect": "+5% local flux dissipation; +3% local weapon flux generation.",
+      "bio": "Garrick “Sparks” Holt\nReactor Specialist  •  Engineering\nBrilliant, reckless engineer expelled from multiple shipyards.",
+      "sourceText": "Garrick “Sparks” Holt\nReactor Specialist  •  Engineering\nBrilliant, reckless engineer expelled from multiple shipyards.SIGNATURE — Overclocked+5% flux dissipation, but +3% weapon flux generation.\n[IMAGE media/image2.png]\nRecruitment — The Unstable Genius\nA shipyard engineer is about to be arrested after illegally modifying a station reactor. Helping him escape earns his services.\nPersonal follow-up\nA dangerous experiment can provide a temporary ship enhancement, at the risk of increased repair costs.\n",
+      "title": "The Unstable Genius",
+      "intro": "A shipyard engineer faces arrest after an illegal station-reactor modification. He needs a safe berth beyond the yard.",
+      "stages": [
+        {
+          "title": "Leave the shipyard",
+          "action": "scan",
+          "objective": "Collect the engineer and his tools before the arrest detail arrives.",
+          "supplies": 0
+        },
+        {
+          "title": "Reach a safe workshop",
+          "action": "deliver",
+          "objective": "Deliver Garrick to an independent workshop; offer a permanent berth.",
+          "supplies": 0
+        }
+      ],
+      "events": [
+        {
+          "id": "garrick_holt_event_0",
+          "title": "The Cost of Overclocking",
+          "trigger": "battle",
+          "lines": [
+            "Garrick has found a way to drive the cooling circuit harder. The replacement seals will be expensive if it fails.",
+            "Garrick \"Sparks\" Holt: I can buy safer seals first. It will cost 1,500 credits; refusing leaves the reactor as it is.",
+            "You: What do you need from the fleet?",
+            "Garrick \"Sparks\" Holt: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "overclock"
+        }
+      ],
+      "recruitLines": [
+        "A shipyard engineer faces arrest after an illegal station-reactor modification. He needs a safe berth beyond the yard.",
+        "Garrick \"Sparks\" Holt: Brilliant, reckless engineer expelled from multiple shipyards.",
+        "You: There is room for someone who can do that work.",
+        "You: Your past remains your own. On this fleet, we explain risks before we ask others to take them.",
+        "Garrick \"Sparks\" Holt: Then let us discuss a berth."
+      ],
+      "origin": "independent",
+      "personality": "reckless"
+    },
+    {
+      "id": "nyra_sable",
+      "name": "Nyra \"Ghost\" Sable",
+      "role": "SENSORS",
+      "gender": "FEMALE",
+      "signature": "Ghost Network",
+      "effect": "+5% fleet sensor strength; occasional intercepted-location reports.",
+      "bio": "Nyra “Ghost” Sable\nIntelligence Officer  •  Operations\nFormer Tri-Tachyon intelligence operative with a falsified identity.",
+      "sourceText": "Nyra “Ghost” Sable\nIntelligence Officer  •  Operations\nFormer Tri-Tachyon intelligence operative with a falsified identity.SIGNATURE — Ghost Network+5% sensor strength contribution; occasional intercepted transmissions revealing hidden locations.\n[IMAGE media/image3.png]\nRecruitment — The Woman Who Wasn’t There\nA bar contact asks you to transport an anonymous passenger. Midway through the journey, a corporate fleet demands that you surrender her.\nPersonal follow-up\nOccasionally intercepts intelligence about pirate bases, covert fleets and abandoned facilities.\n",
+      "title": "The Woman Who Wasn't There",
+      "intro": "A passenger travelling under a false identity asks for passage. A corporate recovery team has questions about her name.",
+      "stages": [
+        {
+          "title": "Take the anonymous passenger aboard",
+          "action": "scan",
+          "objective": "Keep Nyra's identity private and depart the rendezvous.",
+          "supplies": 0
+        },
+        {
+          "title": "Resolve the corporate demand",
+          "action": "battle",
+          "objective": "Defeat the pursuing recovery team, or pay 5,000 credits for passage.",
+          "supplies": 0
+        }
+      ],
+      "events": [
+        {
+          "id": "nyra_sable_event_0",
+          "title": "A Name on the Network",
+          "trigger": "exploration",
+          "lines": [
+            "Nyra intercepts a coded reference to a covert fleet. She recognises the routing habit of an old handler.",
+            "Nyra \"Ghost\" Sable: Keep my name off the report. The coordinates can still help us.",
+            "You: What do you need from the fleet?",
+            "Nyra \"Ghost\" Sable: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "lead"
+        }
+      ],
+      "recruitLines": [
+        "A passenger travelling under a false identity asks for passage. A corporate recovery team has questions about her name.",
+        "Nyra \"Ghost\" Sable: Former Tri-Tachyon intelligence operative with a falsified identity.",
+        "You: There is room for someone who can do that work.",
+        "You: Your past remains your own. On this fleet, we explain risks before we ask others to take them.",
+        "Nyra \"Ghost\" Sable: Then let us discuss a berth."
+      ],
+      "origin": "tritachyon",
+      "personality": "cautious"
+    },
+    {
+      "id": "brother_malach",
+      "name": "Brother Malach",
+      "role": "SURGEON",
+      "gender": "MALE",
+      "signature": "No One Left Behind",
+      "effect": "-12% local crew casualties. Injury prevention is inactive unless an officer-injury integration is available.",
+      "bio": "Brother Malach\nMedical Officer  •  Logistics / Support\nDisgraced Luddic healer who treats pirates and refugees.",
+      "sourceText": "Brother Malach\nMedical Officer  •  Logistics / Support\nDisgraced Luddic healer who treats pirates and refugees.SIGNATURE — No One Left Behind-12% crew casualties; rare chance to prevent an officer injury event, if supported.\n[IMAGE media/image4.png]\nRecruitment — Mercy Without Permission\nA Luddic settlement refuses medical assistance to suspected heretics. Malach asks you to smuggle supplies past the authorities.\nPersonal follow-up\nMedical emergencies involving injured crew, refugees or disease outbreaks.\n",
+      "title": "Mercy Without Permission",
+      "intro": "A Luddic settlement has denied medical aid to suspected heretics. Malach asks you to take supplies through its cordon.",
+      "stages": [
+        {
+          "title": "Collect the medical shipment",
+          "action": "scan",
+          "objective": "Load a sealed consignment without falsifying its medical contents.",
+          "supplies": 0
+        },
+        {
+          "title": "Supply the excluded patients",
+          "action": "deliver",
+          "objective": "Deliver 20 supplies to Malach's patients.",
+          "supplies": 20
+        }
+      ],
+      "events": [
+        {
+          "id": "brother_malach_event_0",
+          "title": "Mercy in the Hold",
+          "trigger": "battle",
+          "lines": [
+            "Malach has set up a temporary ward for wounded crew and refugees. He refuses to sort them by uniform.",
+            "Brother Malach: Ten supplies would let me restock the ward. Nobody has to earn the right to treatment.",
+            "You: What do you need from the fleet?",
+            "Brother Malach: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "medical"
+        }
+      ],
+      "recruitLines": [
+        "A Luddic settlement has denied medical aid to suspected heretics. Malach asks you to take supplies through its cordon.",
+        "Brother Malach: Disgraced Luddic healer who treats pirates and refugees.",
+        "You: There is room for someone who can do that work.",
+        "You: Your past remains your own. On this fleet, we explain risks before we ask others to take them.",
+        "Brother Malach: Then let us discuss a berth."
+      ],
+      "origin": "luddic_church",
+      "personality": "steady"
+    },
+    {
+      "id": "kira_voss",
+      "name": "Kira \"Deadeye\" Voss",
+      "role": "FIRE_CONTROL",
+      "gender": "FEMALE",
+      "signature": "Perfect Solution",
+      "effect": "+5% projectile speed; +3% ballistic weapon damage.",
+      "bio": "Kira “Deadeye” Voss\nFire Control Officer  •  Tactical\nFormer Hegemony gunnery instructor turned bounty hunter.",
+      "sourceText": "Kira “Deadeye” Voss\nFire Control Officer  •  Tactical\nFormer Hegemony gunnery instructor turned bounty hunter.SIGNATURE — Perfect Solution+5% projectile speed and +3% ballistic weapon damage.\n[IMAGE media/image5.png]\nRecruitment — One Shot Too Many\nA notorious gunnery instructor challenges local mercenaries to a simulated combat trial. Impressing her earns an offer to join your fleet.\nPersonal follow-up\nOccasionally proposes unusual weapon configurations, granting temporary combat bonuses.\n",
+      "title": "One Shot Too Many",
+      "intro": "A former Hegemony gunnery instructor offers a simulated combat trial to captains willing to learn.",
+      "stages": [
+        {
+          "title": "Complete Kira's simulator trial",
+          "action": "trial",
+          "objective": "Win a trial using disposable copies of the combatants; your campaign ships are not used.",
+          "supplies": 0
+        }
+      ],
+      "events": [
+        {
+          "id": "kira_voss_event_0",
+          "title": "An Unusual Firing Solution",
+          "trigger": "battle",
+          "lines": [
+            "Kira lays out an unfamiliar weapon configuration, annotated in a precise instructor's hand.",
+            "Kira \"Deadeye\" Voss: Try the controlled exercise first. I expect better results, not blind faith.",
+            "You: What do you need from the fleet?",
+            "Kira \"Deadeye\" Voss: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "weapons"
+        }
+      ],
+      "recruitLines": [
+        "A former Hegemony gunnery instructor offers a simulated combat trial to captains willing to learn.",
+        "Kira \"Deadeye\" Voss: Former Hegemony gunnery instructor turned bounty hunter.",
+        "You: There is room for someone who can do that work.",
+        "You: Your past remains your own. On this fleet, we explain risks before we ask others to take them.",
+        "Kira \"Deadeye\" Voss: Then let us discuss a berth."
+      ],
+      "origin": "hegemony",
+      "personality": "steady"
+    },
+    {
+      "id": "unit_k47_patch",
+      "name": "Unit K-47 \"Patch\"",
+      "role": "FLIGHT_DECK",
+      "gender": "MALE",
+      "signature": "Machine Whisperer",
+      "effect": "Drone-wing replacement runs 5% faster; +3 percentage points maximum CR for automated fleet ships while Patch is actively assigned to an eligible crewed ship.",
+      "bio": "Unit K-47 “Patch”\nRobotics Engineer  •  Technical\nIllegally modified maintenance drone with an emerging personality.",
+      "sourceText": "Unit K-47 “Patch”\nRobotics Engineer  •  Technical\nIllegally modified maintenance drone with an emerging personality.SIGNATURE — Machine Whisperer+5% fighter replacement rate for drone wings; +3% automated-ship combat readiness contribution.\n[IMAGE media/image6.png]\nRecruitment — A Machine Called Patch\nRecover a damaged maintenance drone from a derelict ship. It begins communicating with the crew and requests permission to remain aboard.\nPersonal follow-up\nSometimes identifies unusual components in salvaged wrecks, providing rare materials or automated-system improvements.\n",
+      "title": "A Machine Called Patch",
+      "intro": "A derelict maintenance unit is transmitting structured requests for help. Something aboard it is learning to speak.",
+      "stages": [
+        {
+          "title": "Recover the damaged drone",
+          "action": "rescue",
+          "objective": "Use 10 supplies to restore the maintenance unit's mobility.",
+          "supplies": 10
+        }
+      ],
+      "events": [
+        {
+          "id": "unit_k47_patch_event_0",
+          "title": "Components That Answer",
+          "trigger": "salvage",
+          "lines": [
+            "Patch has separated a component everyone else classified as fused scrap. It is still answering a maintenance handshake.",
+            "Unit K-47 \"Patch\": RECOVERY POSSIBLE. REQUEST: DO NOT DISCARD THE PART THAT IS LISTENING.",
+            "You: What do you need from the fleet?",
+            "Unit K-47 \"Patch\": A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "materials"
+        }
+      ],
+      "recruitLines": [
+        "A derelict maintenance unit is transmitting structured requests for help. Something aboard it is learning to speak.",
+        "Unit K-47 \"Patch\": Illegally modified maintenance drone with an emerging personality.",
+        "You: There is room for someone who can do that work.",
+        "You: Your past remains your own. On this fleet, we explain risks before we ask others to take them.",
+        "Unit K-47 \"Patch\": Then let us discuss a berth."
+      ],
+      "origin": "independent",
+      "personality": "steady"
+    },
+    {
+      "id": "sol_renn",
+      "name": "Captain Emeritus Sol Renn",
+      "role": "JUMP",
+      "gender": "MALE",
+      "signature": "Pathfinder",
+      "effect": "3% lower fleet fuel use; occasional hyperspace discovery progress.",
+      "bio": "Captain Emeritus Sol Renn\nNavigation Officer  •  Operations\nElderly explorer who claims to have mapped forgotten hyperspace routes.",
+      "sourceText": "Captain Emeritus Sol Renn\nNavigation Officer  •  Operations\nElderly explorer who claims to have mapped forgotten hyperspace routes.SIGNATURE — Pathfinder+3% fleet fuel efficiency and occasional hyperspace discovery progress.\n[IMAGE media/image7.png]\nRecruitment — The Long Way Home\nAn elderly navigator offers coordinates to a hyperspace shortcut that supposedly no longer exists. Investigating the route reveals a forgotten system.\nPersonal follow-up\nOccasionally contributes progress to the hyperspace discovery track.\n",
+      "title": "The Long Way Home",
+      "intro": "An old navigator has coordinates for a forgotten hyperspace route. He wants to travel it once more.",
+      "stages": [
+        {
+          "title": "Follow the old route",
+          "action": "scan",
+          "objective": "Inspect the first route marker.",
+          "supplies": 0
+        },
+        {
+          "title": "Chart the far end",
+          "action": "scan",
+          "objective": "Record the forgotten route endpoint with Sol.",
+          "supplies": 0
+        }
+      ],
+      "events": [
+        {
+          "id": "sol_renn_event_0",
+          "title": "A Route Remembered",
+          "trigger": "exploration",
+          "lines": [
+            "Sol recognises a pattern in the hyperspace wake. His chart is older than some of your ships.",
+            "Captain Emeritus Sol Renn: Let us add what we actually measured. A good chart admits where memory ends.",
+            "You: What do you need from the fleet?",
+            "Captain Emeritus Sol Renn: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "topography"
+        }
+      ],
+      "recruitLines": [
+        "An old navigator has coordinates for a forgotten hyperspace route. He wants to travel it once more.",
+        "Captain Emeritus Sol Renn: Elderly explorer who claims to have mapped forgotten hyperspace routes.",
+        "You: There is room for someone who can do that work.",
+        "You: Your past remains your own. On this fleet, we explain risks before we ask others to take them.",
+        "Captain Emeritus Sol Renn: Then let us discuss a berth."
+      ],
+      "origin": "independent",
+      "personality": "cautious"
+    },
+    {
+      "id": "tamsin_cole",
+      "name": "Tamsin \"Rivet\" Cole",
+      "role": "DAMAGE_CONTROL_CHIEF",
+      "gender": "FEMALE",
+      "signature": "Too Stubborn to Die",
+      "effect": "+6% local hull integrity; once per battle below 30% hull, repair 3% of maximum hull.",
+      "bio": "Tamsin “Rivet” Cole\nDamage Control Chief  •  Engineering\nFormer pirate shipbreaker who knows how vessels fail.",
+      "sourceText": "Tamsin “Rivet” Cole\nDamage Control Chief  •  Engineering\nFormer pirate shipbreaker who knows how vessels fail.SIGNATURE — Too Stubborn to Die+6% hull integrity; one small emergency hull repair per battle.\n[IMAGE media/image8.png]\nRecruitment — Holding It Together\nEncounter a heavily damaged freighter that survived an impossible battle. Its chief engineer offers to join after you help recover the crew.\nPersonal follow-up\nOccasionally prevents additional ship damage during difficult salvage or recovery operations.\n",
+      "title": "Holding It Together",
+      "intro": "A freighter has survived a battle it could not possibly have won. Its remaining crew need evacuation.",
+      "stages": [
+        {
+          "title": "Recover the freighter crew",
+          "action": "rescue",
+          "objective": "Spend 10 supplies on pressure seals and evacuation gear.",
+          "supplies": 10
+        }
+      ],
+      "events": [
+        {
+          "id": "tamsin_cole_event_0",
+          "title": "One More Pressure Door",
+          "trigger": "salvage",
+          "lines": [
+            "Tamsin catches a pressure-seal failure before the recovery party enters the wreck.",
+            "Tamsin \"Rivet\" Cole: That panel is load-bearing now. Nobody cuts it until I have another brace in place.",
+            "You: What do you need from the fleet?",
+            "Tamsin \"Rivet\" Cole: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "supplies"
+        }
+      ],
+      "recruitLines": [
+        "A freighter has survived a battle it could not possibly have won. Its remaining crew need evacuation.",
+        "Tamsin \"Rivet\" Cole: Former pirate shipbreaker who knows how vessels fail.",
+        "You: There is room for someone who can do that work.",
+        "You: Your past remains your own. On this fleet, we explain risks before we ask others to take them.",
+        "Tamsin \"Rivet\" Cole: Then let us discuss a berth."
+      ],
+      "origin": "pirates",
+      "personality": "aggressive"
+    },
+    {
+      "id": "selka_marr",
+      "name": "Dr. Selka Marr",
+      "role": "EW",
+      "gender": "FEMALE",
+      "signature": "Backdoor",
+      "effect": "+3 percentage points deployed-ship ECM contribution; occasional research-site intelligence.",
+      "bio": "Dr. Selka Marr\nSystems Hacker  •  Science / Technical\nFormer corporate cyberwarfare specialist who erased her research records.",
+      "sourceText": "Dr. Selka Marr\nSystems Hacker  •  Science / Technical\nFormer corporate cyberwarfare specialist who erased her research records.SIGNATURE — Backdoor+3% ECM contribution; rare chance to locate a hidden research facility through intercepted data.\n[IMAGE media/image9.png]\nRecruitment — The Ghost in the Machine\nAn abandoned research station broadcasts a repeating encrypted message. Selka is hiding aboard, attempting to destroy a rogue experimental intelligence.\nPersonal follow-up\nOccasionally discovers hidden research sites or unusual automated threats.\n",
+      "title": "The Ghost in the Machine",
+      "intro": "A deserted laboratory repeats an encrypted signal. Selka is hiding inside with a rogue experimental intelligence.",
+      "stages": [
+        {
+          "title": "Decrypt the station message",
+          "action": "scan",
+          "objective": "Locate Selka inside the isolated research section.",
+          "supplies": 0
+        },
+        {
+          "title": "Silence the rogue intelligence",
+          "action": "battle",
+          "objective": "Defeat the automated defence picket and return to Selka.",
+          "supplies": 0
+        }
+      ],
+      "events": [
+        {
+          "id": "selka_marr_event_0",
+          "title": "A Research Signature",
+          "trigger": "exploration",
+          "lines": [
+            "Selka finds an erased research signature underneath a routine archive checksum.",
+            "Dr. Selka Marr: Whoever removed the records forgot to change the machinery that produced them. I can follow that.",
+            "You: What do you need from the fleet?",
+            "Dr. Selka Marr: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "lead"
+        }
+      ],
+      "recruitLines": [
+        "A deserted laboratory repeats an encrypted signal. Selka is hiding inside with a rogue experimental intelligence.",
+        "Dr. Selka Marr: Former corporate cyberwarfare specialist who erased her research records.",
+        "You: There is room for someone who can do that work.",
+        "You: Your past remains your own. On this fleet, we explain risks before we ask others to take them.",
+        "Dr. Selka Marr: Then let us discuss a berth."
+      ],
+      "origin": "tritachyon",
+      "personality": "cautious"
+    },
+    {
+      "id": "jax_moreno",
+      "name": "\"Lucky\" Jax Moreno",
+      "role": "SALVAGE",
+      "gender": "MALE",
+      "signature": "One More Look",
+      "effect": "+5 percentage points local salvage contribution; occasional small bonus cache.",
+      "bio": "“Lucky” Jax Moreno\nSalvage Coordinator  •  Logistics\nCharming scavenger whose expeditions routinely end in disaster and profit.",
+      "sourceText": "“Lucky” Jax Moreno\nSalvage Coordinator  •  Logistics\nCharming scavenger whose expeditions routinely end in disaster and profit.SIGNATURE — One More Look+5% post-battle salvage contribution; chance to discover a small bonus cache.\n[IMAGE media/image10.png]\nRecruitment — Fortune Favours the Fool\nA salvage broker sells you a supposedly worthless wreck. Jax insists it contains something valuable and offers to help recover it.\nPersonal follow-up\nOccasionally discovers bonus salvage, but sometimes triggers minor complications or amusing encounters.\n\nImplementation notes\nUnique recruitment: each named character can be recruited only once per campaign, via a personal encounter or mission.\nEach receives a custom portrait, fixed signature trait and personal event.\nNormal progression remains available: two ordinary advancements and random traits, subject to the existing progression rules.\nOfficers occupy one of the three Senior Officer slots and must obey the no-duplicate-department/border-colour restriction.\nFleet-wide bonuses should have stacking caps; ship-specific bonuses apply only while assigned.\nSuggested target: legendary officers around 25–50% stronger than comparable ordinary officers, with much of their appeal coming from narrative content.\nProposed rarity: one legendary recruitment opportunity every 15–25 hours of normal campaign play; adjust after testing.\nReconcile department labels and all mechanics with the current build before implementing; officer injuries, automated-ship readiness and event hooks may require additional systems.\n",
+      "title": "Fortune Favours the Fool",
+      "intro": "Jax has bought the rights to a supposedly worthless wreck and needs a partner willing to look twice.",
+      "stages": [
+        {
+          "title": "Inspect the worthless wreck",
+          "action": "scan",
+          "objective": "Check the broker's salvage claim with Jax.",
+          "supplies": 0
+        },
+        {
+          "title": "Make one more pass",
+          "action": "operation",
+          "objective": "Spend 10 supplies to open the sealed compartment.",
+          "supplies": 10
+        }
+      ],
+      "events": [
+        {
+          "id": "jax_moreno_event_0",
+          "title": "The Second Cache",
+          "trigger": "salvage",
+          "lines": [
+            "Jax asks to check one last compartment. The frame groans as he works the release.",
+            "\"Lucky\" Jax Moreno: We can leave with the safe recovery, or try the latch. I promise nothing except a story.",
+            "You: What do you need from the fleet?",
+            "\"Lucky\" Jax Moreno: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "cache"
+        }
+      ],
+      "recruitLines": [
+        "Jax has bought the rights to a supposedly worthless wreck and needs a partner willing to look twice.",
+        "\"Lucky\" Jax Moreno: Charming scavenger whose expeditions routinely end in disaster and profit.",
+        "You: There is room for someone who can do that work.",
+        "You: Your past remains your own. On this fleet, we explain risks before we ask others to take them.",
+        "\"Lucky\" Jax Moreno: Then let us discuss a berth."
+      ],
+      "origin": "independent",
+      "personality": "reckless"
+    },
+    {
+      "id": "barnaby_wexler",
+      "name": "Professor Barnaby \"Fizz\" Wexler",
+      "role": "REACTOR_SPECIALIST",
+      "gender": "MALE",
+      "signature": "It Should Work!",
+      "effect": "+3% flux capacity. Exactly one experiment per battle: 40% chance +8% dissipation; 35% chance +10% acceleration/manoeuvrability; 25% chance +8% weapon damage with +5% weapon flux generation.",
+      "bio": "Professor Barnaby “Fizz” Wexler\nEngineering · Experimental Systems\n\n\n67 (allegedly) | Former Tri-Tachyon R&D\n“Splendid! Now, which of your ships would you say is the least indispensable?”\nAppearance & personality\nWild white hair, huge moustache, magnifying goggles, battered orange coat. Brilliant, enthusiastic, absent-minded and dangerously inventive. His mechanical spider Percival steals cutlery.\nBackground\nDismissed after an experimental flux regulator made a research laboratory disappear for eleven days; the lab returned with backwards-running clocks and allegedly sentient coffee. He still calls it a success.",
+      "sourceText": "Professor Barnaby “Fizz” Wexler\nEngineering · Experimental Systems\n\n[IMAGE media/image1.png]\n67 (allegedly) | Former Tri-Tachyon R&D\n“Splendid! Now, which of your ships would you say is the least indispensable?”\nAppearance & personality\nWild white hair, huge moustache, magnifying goggles, battered orange coat. Brilliant, enthusiastic, absent-minded and dangerously inventive. His mechanical spider Percival steals cutlery.\nBackground\nDismissed after an experimental flux regulator made a research laboratory disappear for eleven days; the lab returned with backwards-running clocks and allegedly sentient coffee. He still calls it a success.\nUnique ability — It Should Work!\nPermanent +3% flux capacity. At battle start, exactly one experimental modification: 40% +8% flux dissipation; 35% +10% acceleration/manoeuvrability; 25% +8% weapon damage with +5% weapon flux generation.\nRecruitment — An Unexpected Detonation\nRecruited after a station gravity reversal and unpaid repair bill. The administrator will waive his debt if you take him aboard.\nPersonal events\nThe Missing Spoon—Percival builds a sensor array (hyperspace discovery progress); Experimental Fuel Additive—temporary fuel efficiency with possible setback; An Entirely Harmless Noise—autonomous drone yields credits or materials; The Professor’s Old Colleague—Tri-Tachyon demands stolen devices.\nImplementation: fixed unique trait plus the standard two random advancements; occupies one of three ship slots and obeys no-duplicate-department rule. All percentages and event probabilities are proposals.\n",
+      "title": "An Unexpected Detonation",
+      "intro": "A station suffered an unexpected reversal of gravity. Its administrator will waive Wexler's repair debt if someone takes him away.",
+      "stages": [
+        {
+          "title": "Meet the station administrator",
+          "action": "scan",
+          "objective": "Arrange Wexler's departure in exchange for his cancelled repair debt.",
+          "supplies": 0
+        }
+      ],
+      "events": [
+        {
+          "id": "barnaby_wexler_event_0",
+          "title": "The Missing Spoon",
+          "trigger": "exploration",
+          "lines": [
+            "Percival has collected the missing cutlery into an elaborate sensor array. Wexler is delighted.",
+            "Professor Barnaby \"Fizz\" Wexler: A spoon is an excellent antenna if one is willing to redefine excellent. Shall we take a reading?",
+            "You: What do you need from the fleet?",
+            "Professor Barnaby \"Fizz\" Wexler: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "topography"
+        },
+        {
+          "id": "barnaby_wexler_event_1",
+          "title": "Experimental Fuel Additive",
+          "trigger": "exploration",
+          "lines": [
+            "Wexler offers a small vial labelled with three contradictory safety warnings.",
+            "Professor Barnaby \"Fizz\" Wexler: We can trial a measured dose. There may be a setback, but there will certainly be data.",
+            "You: What do you need from the fleet?",
+            "Professor Barnaby \"Fizz\" Wexler: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "fuel"
+        },
+        {
+          "id": "barnaby_wexler_event_2",
+          "title": "An Entirely Harmless Noise",
+          "trigger": "salvage",
+          "lines": [
+            "The Professor's abandoned prototype has built an autonomous drone inside a supply locker.",
+            "Professor Barnaby \"Fizz\" Wexler: It is trying to pay rent in reclaimed components. I suggest we accept before it learns economics.",
+            "You: What do you need from the fleet?",
+            "Professor Barnaby \"Fizz\" Wexler: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "materials"
+        },
+        {
+          "id": "barnaby_wexler_event_3",
+          "title": "The Professor's Old Colleague",
+          "trigger": "battle",
+          "lines": [
+            "A Tri-Tachyon colleague demands the return of several devices Wexler insists he merely borrowed.",
+            "Professor Barnaby \"Fizz\" Wexler: We can pay 2,000 credits for a release, or hand back the disputed devices. I would prefer to keep our ship out of the argument.",
+            "You: What do you need from the fleet?",
+            "Professor Barnaby \"Fizz\" Wexler: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "dispute"
+        },
+        {
+          "id": "barnaby_wexler_cross_lyssara_venn",
+          "title": "A Culture of Invention",
+          "trigger": "survey",
+          "requires": "lyssara_venn",
+          "quest": false,
+          "effect": "organics",
+          "lines": [
+            "Wexler: A self-regulating coolant culture! Remarkable.",
+            "Lyssara: It is self-regulating because I kept your additive out of it.",
+            "Wexler: An excellent control group.",
+            "Lyssara: A necessary one. Nothing leaves the sealed lab."
+          ]
+        }
+      ],
+      "recruitLines": [
+        "A station suffered an unexpected reversal of gravity. Its administrator will waive Wexler's repair debt if someone takes him away.",
+        "Professor Barnaby \"Fizz\" Wexler: Dismissed after an experimental flux regulator made a research laboratory disappear for eleven days; the lab returned with backwards-running clocks and allegedly sentient coffee. He still calls it a success.",
+        "You: There is room for someone who can do that work.",
+        "You: Your past remains your own. On this fleet, we explain risks before we ask others to take them.",
+        "Professor Barnaby \"Fizz\" Wexler: Then let us discuss a berth."
+      ],
+      "origin": "tritachyon",
+      "personality": "reckless"
+    },
+    {
+      "id": "marigold_finch",
+      "name": "Marigold \"Magpie\" Finch",
+      "role": "SALVAGE",
+      "gender": "FEMALE",
+      "signature": "Finders Keepers",
+      "effect": "+5 percentage points local salvage contribution; occasional extra cache or exploration clue.",
+      "bio": "Marigold “Magpie” Finch\nLogistics · Salvage & Acquisitions\n\n\nEarly fifties | Former Persean League trading house\n“Stealing is such an ugly word, Captain. I prefer rescuing things from people who don’t appreciate them.”\nAppearance & personality\nSilver hair, crooked nose, mismatched earrings, patched purple coat, ornate golden prosthetic hand. Cheerful, sharp-tongued collector and terrible liar who whistles when hiding something.\nBackground\nDismissed after buying an entire decommissioned orbital station without permission. The station later vanished. She has since worked as salvager, smuggler, auctioneer and confidence trickster.",
+      "sourceText": "Marigold “Magpie” Finch\nLogistics · Salvage & Acquisitions\n\n[IMAGE media/image2.png]\nEarly fifties | Former Persean League trading house\n“Stealing is such an ugly word, Captain. I prefer rescuing things from people who don’t appreciate them.”\nAppearance & personality\nSilver hair, crooked nose, mismatched earrings, patched purple coat, ornate golden prosthetic hand. Cheerful, sharp-tongued collector and terrible liar who whistles when hiding something.\nBackground\nDismissed after buying an entire decommissioned orbital station without permission. The station later vanished. She has since worked as salvager, smuggler, auctioneer and confidence trickster.\nUnique ability — Finders Keepers / An Eye for Treasure\n+5% post-battle salvage contribution; occasional extra cache, potentially a weapon, blueprint fragment, credits or exploration clue.\nRecruitment — The Auction of Absolutely Nothing\nA sealed container auction proves apparently fraudulent, but an invisible experimental device draws hostile interest. Helping Marigold escape recruits her.\nPersonal events\nA Most Fortunate Acquisition—bonus salvage; The Other Left Hand—prosthetic ownership dispute; The Station That Wasn’t There—lost station expedition; A Little Something for the Crew—cheap supplies and possible attention; Percival’s New Hobby—Wexler’s spider steals for her.\nImplementation: fixed unique trait plus the standard two random advancements; occupies one of three ship slots and obeys no-duplicate-department rule. All percentages and event probabilities are proposals.\n",
+      "title": "The Auction of Absolutely Nothing",
+      "intro": "Magpie has auctioned a container that appears empty. An invisible experimental device has attracted armed claimants.",
+      "stages": [
+        {
+          "title": "Inspect the auction container",
+          "action": "scan",
+          "objective": "Help Magpie stabilise the concealed experimental device.",
+          "supplies": 0
+        },
+        {
+          "title": "Escape the claimants",
+          "action": "battle",
+          "objective": "Defeat the recovery squadron or settle the contested claim for 5,000 credits.",
+          "supplies": 0
+        }
+      ],
+      "events": [
+        {
+          "id": "marigold_finch_event_0",
+          "title": "A Most Fortunate Acquisition",
+          "trigger": "salvage",
+          "lines": [
+            "Magpie produces a salvage manifest with a section that nobody remembers loading.",
+            "Marigold \"Magpie\" Finch: Everything on this list was being thrown away. The previous owner had simply not realised it yet.",
+            "You: What do you need from the fleet?",
+            "Marigold \"Magpie\" Finch: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "cache"
+        },
+        {
+          "id": "marigold_finch_event_1",
+          "title": "The Other Left Hand",
+          "trigger": "exploration",
+          "lines": [
+            "A claimant recognises the serial number on Magpie's golden prosthesis. Her whistle gives away her discomfort.",
+            "Marigold \"Magpie\" Finch: Settle the paperwork for 1,000 credits, or I can return the disputed parts. Keep your gun holstered.",
+            "You: What do you need from the fleet?",
+            "Marigold \"Magpie\" Finch: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "hand"
+        },
+        {
+          "id": "marigold_finch_event_2",
+          "title": "The Station That Wasn't There",
+          "trigger": "exploration",
+          "lines": [
+            "An old trading-house ledger contains the drift calculations for the orbital station Magpie bought without permission.",
+            "Marigold \"Magpie\" Finch: It did not vanish. It travelled. I would very much like to find out where it stopped.",
+            "You: What do you need from the fleet?",
+            "Marigold \"Magpie\" Finch: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": true,
+          "effect": "quest"
+        },
+        {
+          "id": "marigold_finch_event_3",
+          "title": "A Little Something for the Crew",
+          "trigger": "salvage",
+          "lines": [
+            "Magpie offers a cheap supply consignment. The markings have been removed with suspicious care.",
+            "Marigold \"Magpie\" Finch: We can pay the broker 500 credits for twenty supplies. Or refuse before anyone asks questions.",
+            "You: What do you need from the fleet?",
+            "Marigold \"Magpie\" Finch: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "bargain"
+        },
+        {
+          "id": "marigold_finch_event_4",
+          "title": "Percival's New Hobby",
+          "trigger": "salvage",
+          "lines": [
+            "Percival has begun bringing Magpie objects that are definitely not scrap. Wexler insists the spider has misunderstood ownership.",
+            "Marigold \"Magpie\" Finch: Magpie: I am teaching it discernment. Wexler: It has taken my spectacles again.",
+            "You: What do you need from the fleet?",
+            "Marigold \"Magpie\" Finch: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "barnaby_wexler",
+          "quest": false,
+          "effect": "supplies"
+        }
+      ],
+      "recruitLines": [
+        "Magpie has auctioned a container that appears empty. An invisible experimental device has attracted armed claimants.",
+        "Marigold \"Magpie\" Finch: Dismissed after buying an entire decommissioned orbital station without permission. The station later vanished. She has since worked as salvager, smuggler, auctioneer and confidence trickster.",
+        "You: There is room for someone who can do that work.",
+        "You: Your past remains your own. On this fleet, we explain risks before we ask others to take them.",
+        "Marigold \"Magpie\" Finch: Then let us discuss a berth."
+      ],
+      "origin": "persean",
+      "personality": "steady"
+    },
+    {
+      "id": "zadie_kwon",
+      "name": "Zadie \"Static\" Kwon",
+      "role": "EW",
+      "gender": "FEMALE",
+      "signature": "Ghost in the Network",
+      "effect": "+3 percentage points local ECM contribution; enemy autofire accuracy within 1,200 units is reduced by 5 percentage points (one strongest disruption, not stacked). Occasional intercepted-location reports.",
+      "bio": "Zadie “Static” Kwon\nOperations · Electronic Warfare / Systems Hacker\n\n\n29 | Volturn, Askonia | Ex-Sindrian Diktat signals intelligence\n“Every system has a back door. Most people are just too polite to kick it in.”\nAppearance & personality\nPurple-blue braided mohawk, shaved temples, facial tattoos, piercings, yellow-black tech jacket. Cocky, impulsive, mischievous and protective of junior crew. Calls the targeting computer Princess Murderface.\nBackground\nRaised around illegal broadcasts; recruited after intercepting military traffic. Exposed a civilian surveillance programme, accidentally propagated fake orders across the Diktat tactical network, and fled with classified records.",
+      "sourceText": "Zadie “Static” Kwon\nOperations · Electronic Warfare / Systems Hacker\n\n[IMAGE media/image3.png]\n29 | Volturn, Askonia | Ex-Sindrian Diktat signals intelligence\n“Every system has a back door. Most people are just too polite to kick it in.”\nAppearance & personality\nPurple-blue braided mohawk, shaved temples, facial tattoos, piercings, yellow-black tech jacket. Cocky, impulsive, mischievous and protective of junior crew. Calls the targeting computer Princess Murderface.\nBackground\nRaised around illegal broadcasts; recruited after intercepting military traffic. Exposed a civilian surveillance programme, accidentally propagated fake orders across the Diktat tactical network, and fled with classified records.\nUnique ability — Ghost in the Network\n+3% ECM contribution from assigned ship; proposed local enemy accuracy disruption within 1,200 units; rare intercepted transmissions revealing locations; occasional hyperspace discovery progress. Effects and stacking need balancing.\nRecruitment — Dead Air\nA bar prank broadcasts the administrator’s private messages; a Sindrian operative tracks her. Transport her to safety, then decide whether to surrender, charge or help her.\nPersonal events\nSomeone Left the Door Open—hidden relay; Princess Murderface—temporary accuracy bonus; The Seventeen-Minute War—forge orders or confront patrol; A Familiar Signature—old ally and new exploration lead; The Professor’s Password—Wexler’s security mishap.\nImplementation: fixed unique trait plus the standard two random advancements; occupies one of three ship slots and obeys no-duplicate-department rule. All percentages and event probabilities are proposals.\n",
+      "title": "Dead Air",
+      "intro": "A bar prank exposed the administrator's private traffic. Zadie needs transport before a Diktat operative arrives.",
+      "stages": [
+        {
+          "title": "Collect Zadie from the bar",
+          "action": "scan",
+          "objective": "Transport her and the surveillance records off-station.",
+          "supplies": 0
+        },
+        {
+          "title": "Reach a safe port",
+          "action": "battle",
+          "objective": "Help her past the operative's interception or negotiate passage for 5,000 credits.",
+          "supplies": 0
+        }
+      ],
+      "events": [
+        {
+          "id": "zadie_kwon_event_0",
+          "title": "Someone Left the Door Open",
+          "trigger": "exploration",
+          "lines": [
+            "Zadie discovers a hidden routing path inside a supposedly isolated relay archive.",
+            "Zadie \"Static\" Kwon: Someone left the door open. I am going to look before they remember the lock.",
+            "You: What do you need from the fleet?",
+            "Zadie \"Static\" Kwon: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "lead"
+        },
+        {
+          "id": "zadie_kwon_event_1",
+          "title": "Princess Murderface",
+          "trigger": "battle",
+          "lines": [
+            "The targeting computer is displaying a crown over an unnervingly cheerful skull. Zadie has patched its prediction routines.",
+            "Zadie \"Static\" Kwon: Princess Murderface is not a virus. She is a very motivated firing solution.",
+            "You: What do you need from the fleet?",
+            "Zadie \"Static\" Kwon: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "accuracy"
+        },
+        {
+          "id": "zadie_kwon_event_2",
+          "title": "The Seventeen-Minute War",
+          "trigger": "battle",
+          "lines": [
+            "Zadie recognises a patrol-authentication error that could support a forged order.",
+            "Zadie \"Static\" Kwon: We can forge a clean transit order and risk a fuel penalty if the patrol notices. Or leave the network alone.",
+            "You: What do you need from the fleet?",
+            "Zadie \"Static\" Kwon: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "forgery"
+        },
+        {
+          "id": "zadie_kwon_event_3",
+          "title": "A Familiar Signature",
+          "trigger": "exploration",
+          "lines": [
+            "An old signals colleague has hidden an exploration lead inside a civilian broadcast.",
+            "Zadie \"Static\" Kwon: That is not a distress code. It is how she tells friends she is still alive.",
+            "You: What do you need from the fleet?",
+            "Zadie \"Static\" Kwon: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "lead"
+        },
+        {
+          "id": "zadie_kwon_event_4",
+          "title": "The Professor's Password",
+          "trigger": "exploration",
+          "lines": [
+            "Wexler has used the name of his mechanical spider as a research-network password. Zadie is almost offended.",
+            "Zadie \"Static\" Kwon: Zadie: You cannot put Percival in every security field. Wexler: He has an excellent memory.",
+            "You: What do you need from the fleet?",
+            "Zadie \"Static\" Kwon: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "barnaby_wexler",
+          "quest": false,
+          "effect": "sensors"
+        },
+        {
+          "id": "zadie_kwon_cross_mei_lin_tan",
+          "title": "The Quiet Channel",
+          "trigger": "exploration",
+          "requires": "mei_lin_tan",
+          "quest": false,
+          "effect": "lead",
+          "lines": [
+            "Zadie: We could break the cipher in five minutes.",
+            "Mei: And tell them we are listening in six.",
+            "Zadie: You would rather sit here?",
+            "Mei: I would rather hear whom they call when they think nobody is listening.",
+            "Zadie: Fine. You listen. I will keep the door open."
+          ]
+        }
+      ],
+      "recruitLines": [
+        "A bar prank exposed the administrator's private traffic. Zadie needs transport before a Diktat operative arrives.",
+        "Zadie \"Static\" Kwon: Raised around illegal broadcasts; recruited after intercepting military traffic. Exposed a civilian surveillance programme, accidentally propagated fake orders across the Diktat tactical network, and fled with classified records.",
+        "You: There is room for someone who can do that work.",
+        "You: Your past remains your own. On this fleet, we explain risks before we ask others to take them.",
+        "Zadie \"Static\" Kwon: Then let us discuss a berth."
+      ],
+      "origin": "sindrian_diktat",
+      "personality": "aggressive"
+    },
+    {
+      "id": "lyssara_venn",
+      "name": "Lyssara \"Lys\" Venn",
+      "role": "SCIENCE",
+      "gender": "FEMALE",
+      "signature": "Adaptive Biology",
+      "effect": "10% lower survey costs on planets with hazard rating at least 150%; -5% local crew casualties; 20% chance of bonus organics after a qualifying survey, once per planet.",
+      "bio": "Lyssara “Lys” Venn\nScience · Xenobiology / Environmental Adaptation\n\n\n34 | Nacre | Environmental Adaptation Institute\n“They’re not elf ears. They’re thermal radiators. And yes, I know they’re pretty.”\nAppearance & personality\nGenetically modified human: blue-grey skin, elongated heat-dissipating ears, amber low-light eyes, luminous facial markings, teal hair. Playful, curious, vain and occasionally reckless.\nBackground\nNacre is a harsh tidally locked colony whose survival adaptations evolved into fashionable genetic design. Lyssara abandoned her family’s design house for xenobiology; an adaptive microorganism incident left a Domain station quarantined and ended her institute career.",
+      "sourceText": "Lyssara “Lys” Venn\nScience · Xenobiology / Environmental Adaptation\n\n[IMAGE media/image4.png]\n34 | Nacre | Environmental Adaptation Institute\n“They’re not elf ears. They’re thermal radiators. And yes, I know they’re pretty.”\nAppearance & personality\nGenetically modified human: blue-grey skin, elongated heat-dissipating ears, amber low-light eyes, luminous facial markings, teal hair. Playful, curious, vain and occasionally reckless.\nBackground\nNacre is a harsh tidally locked colony whose survival adaptations evolved into fashionable genetic design. Lyssara abandoned her family’s design house for xenobiology; an adaptive microorganism incident left a Domain station quarantined and ended her institute career.\nUnique ability — Adaptive Biology\n+10% survey effectiveness on hazardous planets, -5% crew casualties on assigned ship; chance of extra organics or biological research leads. Survey bonus applies once per fleet.\nRecruitment — The Garden That Grew Teeth\nA research outpost is overrun by fast-growing plants. Rescue researchers and recover the central specimen before sterilisation; Lyssara offers to join.\nPersonal events\nSomething in the Soil—extra survey finds; A Matter of Taste—nutritious algae; The Price of Beauty—licensing choice; The Thing in the Ventilation—escaped specimen eats supplies; The Nacre Expedition—return to quarantined research station.\nImplementation: fixed unique trait plus the standard two random advancements; occupies one of three ship slots and obeys no-duplicate-department rule. All percentages and event probabilities are proposals.\n",
+      "title": "The Garden That Grew Teeth",
+      "intro": "An outpost is being consumed by fast-growing plants. Lyssara needs help rescuing the researchers and the central specimen.",
+      "stages": [
+        {
+          "title": "Evacuate the researchers",
+          "action": "rescue",
+          "objective": "Spend 10 supplies to recover the researchers without sterilising the outpost.",
+          "supplies": 10
+        },
+        {
+          "title": "Secure the central specimen",
+          "action": "operation",
+          "objective": "Spend 10 supplies on a sealed specimen container.",
+          "supplies": 10
+        }
+      ],
+      "events": [
+        {
+          "id": "lyssara_venn_event_0",
+          "title": "Something in the Soil",
+          "trigger": "survey",
+          "lines": [
+            "Lyssara finds a useful microbial culture in the latest survey samples.",
+            "Lyssara \"Lys\" Venn: This one is staying inside its container. I would like that in the report.",
+            "You: What do you need from the fleet?",
+            "Lyssara \"Lys\" Venn: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "organics"
+        },
+        {
+          "id": "lyssara_venn_event_1",
+          "title": "A Matter of Taste",
+          "trigger": "survey",
+          "lines": [
+            "A tray of engineered algae is cooling in the galley. Lyssara insists it is both nutritious and an improvement.",
+            "Lyssara \"Lys\" Venn: Taste is an adaptation. Yours may take a little longer.",
+            "You: What do you need from the fleet?",
+            "Lyssara \"Lys\" Venn: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "organics"
+        },
+        {
+          "id": "lyssara_venn_event_2",
+          "title": "The Price of Beauty",
+          "trigger": "exploration",
+          "lines": [
+            "A genetic-design house sends Lyssara a licensing demand for modifications she considers part of her body.",
+            "Lyssara \"Lys\" Venn: Pay 1,000 credits for a negotiated licence, or decline the new cosmetic work. I will not sign away my research.",
+            "You: What do you need from the fleet?",
+            "Lyssara \"Lys\" Venn: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "licence"
+        },
+        {
+          "id": "lyssara_venn_event_3",
+          "title": "The Thing in the Ventilation",
+          "trigger": "salvage",
+          "lines": [
+            "A specimen has escaped into the ventilation and is eating reserve supplies. Lyssara arrives with an empty container.",
+            "Lyssara \"Lys\" Venn: Please do not sterilise the vents. Give me five supplies for bait and I can bring it back alive.",
+            "You: What do you need from the fleet?",
+            "Lyssara \"Lys\" Venn: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "vent"
+        },
+        {
+          "id": "lyssara_venn_event_4",
+          "title": "The Nacre Expedition",
+          "trigger": "exploration",
+          "lines": [
+            "Lyssara has obtained access codes for the quarantined research station associated with her old institute.",
+            "Lyssara \"Lys\" Venn: We can recover the sealed cultures without reopening the habitat. This time, the containment plan comes first.",
+            "You: What do you need from the fleet?",
+            "Lyssara \"Lys\" Venn: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": true,
+          "effect": "quest"
+        },
+        {
+          "id": "lyssara_venn_cross_mei_lin_tan",
+          "title": "A Question of Consent",
+          "trigger": "survey",
+          "requires": "mei_lin_tan",
+          "quest": false,
+          "effect": "organics",
+          "lines": [
+            "Lyssara: Your signal-processing profile would make an excellent adaptation study.",
+            "Mei: That sounds like a polite request for a genetic sample.",
+            "Lyssara: It is. You can say no.",
+            "Mei: Then ask again with the research protocol attached.",
+            "Lyssara: That is fair."
+          ]
+        }
+      ],
+      "recruitLines": [
+        "An outpost is being consumed by fast-growing plants. Lyssara needs help rescuing the researchers and the central specimen.",
+        "Lyssara \"Lys\" Venn: Nacre is a harsh tidally locked colony whose survival adaptations evolved into fashionable genetic design. Lyssara abandoned her family’s design house for xenobiology; an adaptive microorganism incident left a Domain station quarantined and ended her institute career.",
+        "You: There is room for someone who can do that work.",
+        "You: Your past remains your own. On this fleet, we explain risks before we ask others to take them.",
+        "Lyssara \"Lys\" Venn: Then let us discuss a berth."
+      ],
+      "origin": "independent",
+      "personality": "aggressive"
+    },
+    {
+      "id": "mei_lin_tan",
+      "name": "Mei-Lin \"Cipher\" Tan",
+      "role": "SENSORS",
+      "gender": "FEMALE",
+      "signature": "Listening to the Void",
+      "effect": "+5% fleet sensor strength; +3 percentage points local ECM contribution; occasional distant-site intelligence.",
+      "bio": "Mei-Lin “Cipher” Tan\nOperations · Signals Analysis / Electronic Warfare\n\n\n27 | Eochu Bres, Hybrasil | Ex-Tri-Tachyon communications security\n“People think silence means there’s nothing to hear. Usually, it means someone is trying very hard not to be heard.”\nAppearance & personality\nDark asymmetrical hair and bun, geometric waveform tattoos, multiple piercings, white-and-dark technical jacket. Dry-witted, reserved, observant, socially awkward; collects antique radios.\nBackground\nAn exceptional signals analyst who found apparently future-dated fleet transmissions, one seemingly predicting a collision. Tri-Tachyon classified and erased her findings. She kept copies and investigates a possible forgotten Domain hyperspace relay network.",
+      "sourceText": "Mei-Lin “Cipher” Tan\nOperations · Signals Analysis / Electronic Warfare\n\n[IMAGE media/image5.png]\n27 | Eochu Bres, Hybrasil | Ex-Tri-Tachyon communications security\n“People think silence means there’s nothing to hear. Usually, it means someone is trying very hard not to be heard.”\nAppearance & personality\nDark asymmetrical hair and bun, geometric waveform tattoos, multiple piercings, white-and-dark technical jacket. Dry-witted, reserved, observant, socially awkward; collects antique radios.\nBackground\nAn exceptional signals analyst who found apparently future-dated fleet transmissions, one seemingly predicting a collision. Tri-Tachyon classified and erased her findings. She kept copies and investigates a possible forgotten Domain hyperspace relay network.\nUnique ability — Listening to the Void\n+5% fleet sensor strength; +3% ECM contribution from assigned ship; rare hyperspace point-of-interest detection and hostile fleet intelligence. Distinct from Zadie’s active hacking.\nRecruitment — A Voice in the Static\nMei recognises your ship ID in an anomalous signal. Investigate an abandoned relay that broadcasts your ship’s name and warns against opening the second door.\nPersonal events\nThe Song Between Stars—hyperspace clue; An Unfamiliar Voice—derelict lead; The Wrong Frequency—enemy fleet intelligence; A Very Old Recording—crew morale; The Transmission That Hasn’t Happened—long-form Echo Network quest.\nImplementation: fixed unique trait plus the standard two random advancements; occupies one of three ship slots and obeys no-duplicate-department rule. All percentages and event probabilities are proposals.\n\nShared implementation notes\nOne recruitable instance per campaign; use faction-appropriate portraits and full-screen event notifications with portrait.\nThree Senior Officer slots per ship, including NPCs; no two officers from the same department/border colour.\nNormal progression remains available alongside a fixed legendary trait; second random trait cannot duplicate the first.\nFleet-wide bonuses and rare exploration rewards require stacking limits and cooldowns.\nCross-character events: Fizz × Magpie (Percival); Fizz × Zadie (password); Fizz × Lys (experiments); Zadie × Mei (active hacking versus passive signal analysis); Lys × Mei (genetic testing).\nKeep the original concept biographies and events as narrative proposals; verify feasibility and game-lore consistency during implementation.\n",
+      "title": "A Voice in the Static",
+      "intro": "Mei recognises your ship ID in an impossible transmission. An abandoned relay is broadcasting your ship's name.",
+      "stages": [
+        {
+          "title": "Locate the anomalous relay",
+          "action": "scan",
+          "objective": "Decode the signal with Mei.",
+          "supplies": 0
+        },
+        {
+          "title": "Heed the warning",
+          "action": "scan",
+          "objective": "Recover the recording through the first door; leave the second sealed.",
+          "supplies": 0
+        }
+      ],
+      "events": [
+        {
+          "id": "mei_lin_tan_event_0",
+          "title": "The Song Between Stars",
+          "trigger": "exploration",
+          "lines": [
+            "Mei has isolated a repeating signal between ordinary hyperspace interference peaks.",
+            "Mei-Lin \"Cipher\" Tan: It is not silence. It is a pattern that was waiting for us to stop transmitting.",
+            "You: What do you need from the fleet?",
+            "Mei-Lin \"Cipher\" Tan: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "topography"
+        },
+        {
+          "id": "mei_lin_tan_event_1",
+          "title": "An Unfamiliar Voice",
+          "trigger": "salvage",
+          "lines": [
+            "A derelict is broadcasting an antique radio identifier. Mei has heard that voice in an earlier recording.",
+            "Mei-Lin \"Cipher\" Tan: I cannot promise a survivor. I can promise that the signal is real.",
+            "You: What do you need from the fleet?",
+            "Mei-Lin \"Cipher\" Tan: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "lead"
+        },
+        {
+          "id": "mei_lin_tan_event_2",
+          "title": "The Wrong Frequency",
+          "trigger": "battle",
+          "lines": [
+            "Mei compares hostile communications with an old security protocol she remembers from Eochu Bres.",
+            "Mei-Lin \"Cipher\" Tan: They changed the cipher. They did not change how they ask for permission to fire.",
+            "You: What do you need from the fleet?",
+            "Mei-Lin \"Cipher\" Tan: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "lead"
+        },
+        {
+          "id": "mei_lin_tan_event_3",
+          "title": "A Very Old Recording",
+          "trigger": "exploration",
+          "lines": [
+            "Mei shares a preserved civilian radio programme with the crew. For a few minutes the mess is quiet.",
+            "Mei-Lin \"Cipher\" Tan: Nobody recorded this because they expected it to become history. They thought someone might want to hear it again.",
+            "You: What do you need from the fleet?",
+            "Mei-Lin \"Cipher\" Tan: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "morale"
+        },
+        {
+          "id": "mei_lin_tan_event_4",
+          "title": "The Transmission That Hasn't Happened",
+          "trigger": "survey",
+          "lines": [
+            "A future-dated recording names a relay your fleet has not visited. Mei has found a second matching timestamp.",
+            "Mei-Lin \"Cipher\" Tan: We should test the signal against independent records. No second doors, and no assumptions about what sent it.",
+            "You: What do you need from the fleet?",
+            "Mei-Lin \"Cipher\" Tan: A decision we can account for. I will explain the result before we commit."
+          ],
+          "requires": "",
+          "quest": true,
+          "effect": "quest"
+        }
+      ],
+      "recruitLines": [
+        "Mei recognises your ship ID in an impossible transmission. An abandoned relay is broadcasting your ship's name.",
+        "Mei-Lin \"Cipher\" Tan: An exceptional signals analyst who found apparently future-dated fleet transmissions, one seemingly predicting a collision. Tri-Tachyon classified and erased her findings. She kept copies and investigates a possible forgotten Domain hyperspace relay network.",
+        "You: There is room for someone who can do that work.",
+        "You: Your past remains your own. On this fleet, we explain risks before we ask others to take them.",
+        "Mei-Lin \"Cipher\" Tan: Then let us discuss a berth."
+      ],
+      "origin": "tritachyon",
+      "personality": "cautious"
+    },
+    {
+      "id": "calder_duo",
+      "name": "Darius and Rhea Calder",
+      "role": "REPAIRS",
+      "gender": "MALE",
+      "signature": "Two Heads, One Wrench",
+      "effect": "One inseparable Engineering record: +5% local hull integrity; 4% faster disabled-component repairs; once per battle below 30% hull, repair 2% maximum hull. Occasional machinery from salvage. Mara's Safeguard raises emergency repair to 3%.",
+      "bio": "Background — Two Calders, One Wrench\nDarius spent thirty years keeping vessels operational long after sensible engineers would have written them off. With his wife Mara, a talented salvage engineer, he established a small shipbreaking business in Magec. Their daughter Rhea grew up dismantling machinery and rebuilding it into increasingly unconventional devices. She could strip a flux regulator before she could read, and built her first repair drone at twelve.\nMara died during a salvage operation involving an unstable Domain-era reactor. Darius blamed himself for allowing the job to proceed; Rhea blamed the corporation that had concealed the reactor’s condition. Darius became cautious and procedural, while Rhea pursued experimental engineering, convinced that better inventions could prevent another tragedy.\nRhea eventually left to work aboard a salvage vessel. When it suffered a catastrophic drive failure, Darius travelled halfway across the sector to rescue her, only to discover she had already repaired its engines with components from the galley. They have worked together ever since. Their relationship is argumentative, funny and deeply affectionate; both are capable engineers, but their combined judgement and ingenuity are exceptional.\n",
+      "sourceText": "THE CALDER DUO\nOld Iron & Little Trouble\nUnique Paired Senior Officer  •  Engineering / Orange\n\n[IMAGE media/image1.png]\nCharacter dossier, recruitment encounter, personal events, expanded dialogue and implementation notes\nCharacter overview\nDarius “Old Iron” Calder56 · Chief Engineer · Patient, stubborn, protective; cautious after losing his wife.Rhea “Little Trouble” Calder25 · Systems Mechanic · Inventive, irreverent, daring; keen to prove herself.RelationshipFather and daughter; always recruited and assigned together.OriginIndependent orbital scrapyard in the Magec system.DepartmentEngineering (orange); one combined officer occupying one of three slots.\nBackground — Two Calders, One Wrench\nDarius spent thirty years keeping vessels operational long after sensible engineers would have written them off. With his wife Mara, a talented salvage engineer, he established a small shipbreaking business in Magec. Their daughter Rhea grew up dismantling machinery and rebuilding it into increasingly unconventional devices. She could strip a flux regulator before she could read, and built her first repair drone at twelve.\nMara died during a salvage operation involving an unstable Domain-era reactor. Darius blamed himself for allowing the job to proceed; Rhea blamed the corporation that had concealed the reactor’s condition. Darius became cautious and procedural, while Rhea pursued experimental engineering, convinced that better inventions could prevent another tragedy.\nRhea eventually left to work aboard a salvage vessel. When it suffered a catastrophic drive failure, Darius travelled halfway across the sector to rescue her, only to discover she had already repaired its engines with components from the galley. They have worked together ever since. Their relationship is argumentative, funny and deeply affectionate; both are capable engineers, but their combined judgement and ingenuity are exceptional.\nProposed ability — Two Heads, One Wrench\nOld Iron’s Experience+5% hull integrity on assigned ship.Little Trouble’s Ingenuity+4% combat repair effectiveness.Emergency ImprovisationOnce per battle, a heavily damaged assigned ship receives a small emergency hull repair.Scrapyard InstinctsRare additional machinery from ship salvage.ProgressionOne shared officer record, two shared advancements; traits cannot duplicate.RestrictionCannot be separated or assigned alongside another Engineering officer.\nThese are proposed balancing values, not confirmation of an existing implementation.\n1. Recruitment — The Ship That Wouldn’t Die\nA battered freighter drifts near an asteroid field. In its engineering compartment, an older man works beneath an open reactor housing while a younger woman sits on a crate, eating from a foil packet.\nDarius: “If you’re here about the distress signal, you’re late. We’ve already fixed the main drive. Mostly.”\nRhea: “We haven’t fixed the main drive, Dad. We’ve persuaded it to behave for another few hours. There’s a difference.”\nDarius: “A difference you might have considered before replacing the regulator with a component from a coffee dispenser.”\nRhea: “Industrial coffee dispenser. Very important distinction. Those things have to survive years of abuse from dockworkers.”\nDarius emerges from beneath the reactor housing, wiping his hands on an already filthy cloth.\nDarius: “Look, Captain. We appreciate the assistance. But we’re not looking for charity, and we’re certainly not interested in joining another salvage outfit. I’ve spent thirty years watching people tear perfectly good ships apart because the numbers on a spreadsheet told them it was profitable.”\nRhea: “Actually, we might be interested.”\nDarius: “Rhea.”\nRhea: “What? We’ve been stuck on this tub for six months. You complain about it every day. The life support smells like boiled socks, the galley’s broken, and you’ve been sleeping in a chair because your bunk’s full of spare parts.”\nDarius: “Those are important spare parts.”\nRhea: “One of them is a toaster.”\nDarius: “A very useful toaster.”\nRhea: “What sort of ships do you operate? Anything interesting? Experimental drives? Automated systems? Anything with a reactor that hasn’t been properly serviced in fifty years?”\nDarius: “What my daughter means is that we’re experienced engineers. If you’re offering employment, we’ll need to discuss terms. Proper facilities, reasonable access to spare parts, and absolutely no experimental modifications without my approval.”\nRhea: “We can discuss that last one.”\nDarius: “We already have.”\nRhea grins. Darius sighs, but he is already looking over your flagship’s specifications.\n2. Personal event — Just a Little Modification\nYou arrive in engineering to find a disassembled flux regulator and a tense discussion.\nRhea: “Captain! Perfect timing. I’ve got an idea.”\nDarius: “She has an idea.”\nRhea: “You don’t have to say it like that.”\nDarius: “I haven’t said anything yet.”\nRhea: “It’s the way you’re standing.”\nRhea: “The factory configuration is ridiculously conservative. There’s enough unused capacity here to improve dissipation without increasing the load on the main reactor.”\nDarius: “Under normal operating conditions.”\nRhea: “Yes.”\nDarius: “And what happens when the ship takes a missile hit, loses two cooling loops and starts venting plasma into the maintenance corridors?”\nRhea: “Well, then we’ve got bigger problems.”\nDarius: “Exactly.”\nRhea: “You know what? Fine. You’re right about the cooling loops. I hadn’t accounted for a simultaneous failure.”\nDarius: “You hadn’t?”\nRhea: “No. That’s why I showed you the design. I wanted you to find the problems before I installed it.”\nDarius: “Hmm. The secondary bypass is clever. Your mother tried something similar on a Hound once. Nearly melted the engine room.”\nRhea: “You never told me that.”\nDarius: “Didn’t think you needed encouraging.”\nDarius: “Now, if we install an automatic isolation valve here, and reroute the emergency coolant feed...”\nRhea: “We could make it work?”\nDarius: “We might. But we’re testing it on the bench first.”\nRhea: “Of course.”\nDarius: “And we’re not telling the Professor.”\nRhea: “Already told him.”\nDarius: “Of course you did.”\nPlayer choice: authorise the tested modification, reject it, or permit Rhea’s riskier original design.\n3. After battle — Forty-Eight\nAfter a brutal engagement, you find Darius sitting on an equipment crate, turning a newly engraved metal plate in his hands.\nDarius: “Forty-eight. Forty-eight ships that should’ve been scrap. That’s how many we’ve brought home.”\nRhea: “Forty-nine, technically.”\nDarius: “The Miser’s Fortune doesn’t count.”\nRhea: “Why not?”\nDarius: “Because it exploded.”\nRhea: “After we got everyone off. And it made it all the way back to the station before the reactor went. That’s a successful recovery in my book.”\nDarius: “Your book needs editing.”\nRhea sits beside him. For a while, neither speaks.\nRhea: “I thought we’d lost the starboard engine today. I couldn’t get the isolation valves to respond. The whole control assembly had fused.”\nDarius: “I know. I was watching your telemetry.”\nRhea: “I thought you were going to tell me I’d done something wrong.”\nDarius: “You did. You stayed in that compartment too long.”\nRhea: “I couldn’t leave it.”\nDarius: “I know. Your mother used to say that about engines. Couldn’t bear to leave a machine unfinished. I used to tell her that a ship wasn’t worth dying for.”\nRhea: “What did she say?”\nDarius: “That I was right. Then she’d go back to work.”\nDarius: “You did good today, Trouble. But next time I order you out of a compartment, you get out. Understood?”\nRhea: “Understood.”\nHe hands her the plate.\nDarius: “Go on, then. Put it with the others.”\n4. Personal event — The Missing Wrench\nAn unusually heated argument is coming from engineering.\nDarius: “It’s gone. Someone’s taken it. It’s not in the cabinet. It’s not on my bench. It’s not in the maintenance locker.”\nRhea: “Nobody’s taken your wrench, Dad. You’ve got about forty.”\nDarius: “Thirty-seven. And this one’s different.”\nRhea: “It’s a wrench.”\nDarius: “It’s the wrench your mother gave me when we opened the scrapyard.”\nRhea: “Oh. That one. All right. When did you last have it?”\nDarius: “Yesterday. I was repairing that little maintenance drone you brought aboard.”\nRhea: “Percival?”\nDarius: “I refuse to call a maintenance drone Percival.”\nRhea: “It’s his name.”\nDarius: “It’s a machine.”\nRhea: “You named the main reactor Bertha.”\nDarius: “Bertha’s different.”\nThey find the wrench inside the drone’s maintenance compartment.\nRhea: “I might have modified its acquisition routines. Just a little. It was supposed to collect unattended tools and return them to storage.”\nDarius: “And where does it think storage is?”\nRhea: “Apparently... itself.”\nDarius: “Your mother would have found this hilarious.”\nRhea: “She would’ve helped me program it.”\nDarius: “She probably would. Can you teach the bloody thing to bring me a cup of tea?”\nRhea: “Absolutely.”\nDarius: “On second thought, don’t.”\n5. Meeting Professor Wexler — Three Engineers, One Terrible Idea\nWexler and Rhea stand beside an experimental apparatus glowing purple. Darius has summoned you.\nDarius: “Captain. Perhaps you can explain to these two why we do not conduct experimental reactor research next to the ship’s primary fuel manifold.”\nWexler: “My dear fellow, I assure you that the apparatus is perfectly safe. The energy transfer mechanism is entirely theoretical.”\nDarius: “That’s what worries me.”\nRhea: “We’ve checked the calculations. If the containment field holds, we could recover almost thirty percent of the energy normally lost during flux venting.”\nDarius: “And if it doesn’t?”\nWexler: “A fascinating question! There are several possibilities, depending on the nature of the field collapse.”\nDarius: “How many of those possibilities involve an explosion?”\nWexler: “Well, technically, an explosion is merely a rapid redistribution of energy.”\nDarius: “Professor.”\nWexler: “Two. Possibly three.”\nDarius: “Rhea, I thought we agreed you wouldn’t build anything with him without consulting me.”\nRhea: “We did consult you.”\nDarius: “You sent me a message saying, “Don’t worry, we’ve got this.””\nRhea: “That’s consultation.”\nDarius studies the machine.\nDarius: “Your containment geometry is wrong. The magnetic field’s asymmetric. You’ll get a pressure spike along the lower housing. Move that emitter six centimetres left and reinforce the mounting bracket.”\nWexler: “Good heavens. He’s right.”\nRhea: “I told you he was good.”\nDarius: “I am not helping you build this.”\nTwenty minutes later, Darius is helping them build it.\n6. Personal quest — Mara’s Last Project\nRhea has discovered an encrypted data core inside Mara’s old equipment. Darius stands beside a battered storage case.\nRhea: “I found something. It was in Mum’s old equipment. I thought it was just obsolete schematics, but there’s an encrypted data core hidden inside.”\nDarius: “I’ve seen it. I knew she had it. I didn’t know what was on it.”\nRhea: “It’s a reactor stabilisation system. A really clever one. It uses a secondary containment loop to prevent cascading failures during emergency shutdown.”\nRhea: “Dad, this could’ve prevented the accident. The reactor that killed her shouldn’t have failed the way it did. Someone disabled the safeties.”\nDarius: “Rhea...”\nRhea: “I found the maintenance records. The reactor had been deliberately modified before the salvage operation.”\nDarius: “I know.”\nRhea: “What do you mean, you know?”\nDarius: “I found discrepancies after the accident. I went to the company. They told me it was a clerical error. I pushed harder. They threatened to take the scrapyard, our licences, everything.”\nRhea: “And you stopped?”\nDarius: “I had a daughter to raise.”\nRhea: “You could’ve told me.”\nDarius: “You were eleven. You’d just lost your mother. What was I supposed to say? That someone might have killed her? That I couldn’t do anything about it?”\nRhea: “I’m not eleven anymore.”\nDarius: “No. You’re not. I thought if I kept you away from dangerous work, if I taught you to be careful, maybe I wouldn’t lose you too.”\nRhea: “Dad, you can’t fix everything.”\nDarius: “I know.”\nRhea: “But we can try to fix this.”\nDarius: “All right. We’ll find out what happened. But we do it properly. No rushing in, no stupid risks, and no running off without telling me.”\nRhea: “Agreed.”\nDarius: “And if things go wrong, we walk away.”\nRhea: “We’ll see.”\nFor the first time in the conversation, Darius smiles.\nDarius: “That’s your mother’s answer.”\nAdditional character relationships\nProfessor Wexler: Rhea adores his experiments; Darius considers him a walking engineering catastrophe. Marigold Finch: Rhea buys her questionable spare parts despite Darius’s objections. Unit K-47 “Patch”: Rhea wants to modify its programming; Darius insists it works fine. Lyssara Venn: Rhea helps maintain her laboratory, while Darius bans biological specimens from engineering.\nEvent and implementation guidance\nRoutine banter4–8 exchanges; humour, relationship texture and occasional minor rewards.Character events10–18 exchanges; choices, modest bonuses or costs.Personal missions20+ exchanges across stages; sustained character development and lasting outcomes.Character developmentDarius gradually trusts Rhea’s judgement; Rhea increasingly seeks his advice.Quest resolutionEvidence of a concealed preventable engineering failure; no need for a sector-spanning conspiracy.Final proposed rewardMara’s Safeguard: a modest permanent enhancement to their emergency repair trait.\nImplementation target: Starsector 0.98.5a-RC4. Author: Kete. This dossier is narrative and design specification; it does not imply these events have been coded.\n",
+      "title": "The Ship That Wouldn't Die",
+      "intro": "A battered freighter drifts beside an asteroid field. A father and daughter are arguing over its drive regulator.",
+      "stages": [
+        {
+          "title": "Inspect the battered freighter",
+          "action": "scan",
+          "objective": "Meet the Calders at the freighter and discuss employment together.",
+          "supplies": 0
+        }
+      ],
+      "events": [
+        {
+          "id": "calder_duo_event_0",
+          "title": "Just a Little Modification",
+          "trigger": "salvage",
+          "lines": [
+            "You arrive in engineering to find a disassembled flux regulator and a tense discussion.",
+            "Rhea: “Captain! Perfect timing. I’ve got an idea.”",
+            "Darius: “She has an idea.”",
+            "Rhea: “You don’t have to say it like that.”",
+            "Darius: “I haven’t said anything yet.”",
+            "Rhea: “It’s the way you’re standing.”",
+            "Rhea: “The factory configuration is ridiculously conservative. There’s enough unused capacity here to improve dissipation without increasing the load on the main reactor.”",
+            "Darius: “Under normal operating conditions.”",
+            "Rhea: “Yes.”",
+            "Darius: “And what happens when the ship takes a missile hit, loses two cooling loops and starts venting plasma into the maintenance corridors?”",
+            "Rhea: “Well, then we’ve got bigger problems.”",
+            "Darius: “Exactly.”",
+            "Rhea: “You know what? Fine. You’re right about the cooling loops. I hadn’t accounted for a simultaneous failure.”",
+            "Darius: “You hadn’t?”",
+            "Rhea: “No. That’s why I showed you the design. I wanted you to find the problems before I installed it.”",
+            "Darius: “Hmm. The secondary bypass is clever. Your mother tried something similar on a Hound once. Nearly melted the engine room.”",
+            "Rhea: “You never told me that.”",
+            "Darius: “Didn’t think you needed encouraging.”",
+            "Darius: “Now, if we install an automatic isolation valve here, and reroute the emergency coolant feed...”",
+            "Rhea: “We could make it work?”",
+            "Darius: “We might. But we’re testing it on the bench first.”",
+            "Rhea: “Of course.”",
+            "Darius: “And we’re not telling the Professor.”",
+            "Rhea: “Already told him.”",
+            "Darius: “Of course you did.”",
+            "Player choice: authorise the tested modification, reject it, or permit Rhea’s riskier original design."
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "modification"
+        },
+        {
+          "id": "calder_duo_event_1",
+          "title": "Forty-Eight",
+          "trigger": "battle",
+          "lines": [
+            "After a brutal engagement, you find Darius sitting on an equipment crate, turning a newly engraved metal plate in his hands.",
+            "Darius: “Forty-eight. Forty-eight ships that should’ve been scrap. That’s how many we’ve brought home.”",
+            "Rhea: “Forty-nine, technically.”",
+            "Darius: “The Miser’s Fortune doesn’t count.”",
+            "Rhea: “Why not?”",
+            "Darius: “Because it exploded.”",
+            "Rhea: “After we got everyone off. And it made it all the way back to the station before the reactor went. That’s a successful recovery in my book.”",
+            "Darius: “Your book needs editing.”",
+            "Rhea sits beside him. For a while, neither speaks.",
+            "Rhea: “I thought we’d lost the starboard engine today. I couldn’t get the isolation valves to respond. The whole control assembly had fused.”",
+            "Darius: “I know. I was watching your telemetry.”",
+            "Rhea: “I thought you were going to tell me I’d done something wrong.”",
+            "Darius: “You did. You stayed in that compartment too long.”",
+            "Rhea: “I couldn’t leave it.”",
+            "Darius: “I know. Your mother used to say that about engines. Couldn’t bear to leave a machine unfinished. I used to tell her that a ship wasn’t worth dying for.”",
+            "Rhea: “What did she say?”",
+            "Darius: “That I was right. Then she’d go back to work.”",
+            "Darius: “You did good today, Trouble. But next time I order you out of a compartment, you get out. Understood?”",
+            "Rhea: “Understood.”",
+            "He hands her the plate.",
+            "Darius: “Go on, then. Put it with the others.”"
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "morale"
+        },
+        {
+          "id": "calder_duo_event_2",
+          "title": "The Missing Wrench",
+          "trigger": "salvage",
+          "lines": [
+            "An unusually heated argument is coming from engineering.",
+            "Darius: “It’s gone. Someone’s taken it. It’s not in the cabinet. It’s not on my bench. It’s not in the maintenance locker.”",
+            "Rhea: “Nobody’s taken your wrench, Dad. You’ve got about forty.”",
+            "Darius: “Thirty-seven. And this one’s different.”",
+            "Rhea: “It’s a wrench.”",
+            "Darius: “It’s the wrench your mother gave me when we opened the scrapyard.”",
+            "Rhea: “Oh. That one. All right. When did you last have it?”",
+            "Darius: “Yesterday. I was repairing that little maintenance drone you brought aboard.”",
+            "Rhea: “Percival?”",
+            "Darius: “I refuse to call a maintenance drone Percival.”",
+            "Rhea: “It’s his name.”",
+            "Darius: “It’s a machine.”",
+            "Rhea: “You named the main reactor Bertha.”",
+            "Darius: “Bertha’s different.”",
+            "They find the wrench inside the drone’s maintenance compartment.",
+            "Rhea: “I might have modified its acquisition routines. Just a little. It was supposed to collect unattended tools and return them to storage.”",
+            "Darius: “And where does it think storage is?”",
+            "Rhea: “Apparently... itself.”",
+            "Darius: “Your mother would have found this hilarious.”",
+            "Rhea: “She would’ve helped me program it.”",
+            "Darius: “She probably would. Can you teach the bloody thing to bring me a cup of tea?”",
+            "Rhea: “Absolutely.”",
+            "Darius: “On second thought, don’t.”"
+          ],
+          "requires": "",
+          "quest": false,
+          "effect": "supplies"
+        },
+        {
+          "id": "calder_duo_event_3",
+          "title": "Three Engineers, One Terrible Idea",
+          "trigger": "exploration",
+          "lines": [
+            "Wexler and Rhea stand beside an experimental apparatus glowing purple. Darius has summoned you.",
+            "Darius: “Captain. Perhaps you can explain to these two why we do not conduct experimental reactor research next to the ship’s primary fuel manifold.”",
+            "Wexler: “My dear fellow, I assure you that the apparatus is perfectly safe. The energy transfer mechanism is entirely theoretical.”",
+            "Darius: “That’s what worries me.”",
+            "Rhea: “We’ve checked the calculations. If the containment field holds, we could recover almost thirty percent of the energy normally lost during flux venting.”",
+            "Darius: “And if it doesn’t?”",
+            "Wexler: “A fascinating question! There are several possibilities, depending on the nature of the field collapse.”",
+            "Darius: “How many of those possibilities involve an explosion?”",
+            "Wexler: “Well, technically, an explosion is merely a rapid redistribution of energy.”",
+            "Darius: “Professor.”",
+            "Wexler: “Two. Possibly three.”",
+            "Darius: “Rhea, I thought we agreed you wouldn’t build anything with him without consulting me.”",
+            "Rhea: “We did consult you.”",
+            "Darius: “You sent me a message saying, “Don’t worry, we’ve got this.””",
+            "Rhea: “That’s consultation.”",
+            "Darius studies the machine.",
+            "Darius: “Your containment geometry is wrong. The magnetic field’s asymmetric. You’ll get a pressure spike along the lower housing. Move that emitter six centimetres left and reinforce the mounting bracket.”",
+            "Wexler: “Good heavens. He’s right.”",
+            "Rhea: “I told you he was good.”",
+            "Darius: “I am not helping you build this.”",
+            "Twenty minutes later, Darius is helping them build it."
+          ],
+          "requires": "barnaby_wexler",
+          "quest": false,
+          "effect": "dissipation"
+        },
+        {
+          "id": "calder_duo_event_4",
+          "title": "Mara’s Last Project",
+          "trigger": "survey",
+          "lines": [
+            "Rhea has discovered an encrypted data core inside Mara’s old equipment. Darius stands beside a battered storage case.",
+            "Rhea: “I found something. It was in Mum’s old equipment. I thought it was just obsolete schematics, but there’s an encrypted data core hidden inside.”",
+            "Darius: “I’ve seen it. I knew she had it. I didn’t know what was on it.”",
+            "Rhea: “It’s a reactor stabilisation system. A really clever one. It uses a secondary containment loop to prevent cascading failures during emergency shutdown.”",
+            "Rhea: “Dad, this could’ve prevented the accident. The reactor that killed her shouldn’t have failed the way it did. Someone disabled the safeties.”",
+            "Darius: “Rhea...”",
+            "Rhea: “I found the maintenance records. The reactor had been deliberately modified before the salvage operation.”",
+            "Darius: “I know.”",
+            "Rhea: “What do you mean, you know?”",
+            "Darius: “I found discrepancies after the accident. I went to the company. They told me it was a clerical error. I pushed harder. They threatened to take the scrapyard, our licences, everything.”",
+            "Rhea: “And you stopped?”",
+            "Darius: “I had a daughter to raise.”",
+            "Rhea: “You could’ve told me.”",
+            "Darius: “You were eleven. You’d just lost your mother. What was I supposed to say? That someone might have killed her? That I couldn’t do anything about it?”",
+            "Rhea: “I’m not eleven anymore.”",
+            "Darius: “No. You’re not. I thought if I kept you away from dangerous work, if I taught you to be careful, maybe I wouldn’t lose you too.”",
+            "Rhea: “Dad, you can’t fix everything.”",
+            "Darius: “I know.”",
+            "Rhea: “But we can try to fix this.”",
+            "Darius: “All right. We’ll find out what happened. But we do it properly. No rushing in, no stupid risks, and no running off without telling me.”",
+            "Rhea: “Agreed.”",
+            "Darius: “And if things go wrong, we walk away.”",
+            "Rhea: “We’ll see.”",
+            "For the first time in the conversation, Darius smiles.",
+            "Darius: “That’s your mother’s answer.”"
+          ],
+          "requires": "",
+          "quest": true,
+          "effect": "quest"
+        },
+        {
+          "id": "calder_duo_cross_marigold_finch",
+          "title": "A Very Useful Part",
+          "trigger": "salvage",
+          "requires": "marigold_finch",
+          "quest": false,
+          "effect": "supplies",
+          "lines": [
+            "Rhea: Magpie found the exact coupling we need.",
+            "Darius: Where did she find it?",
+            "Marigold: In the hands of someone who was not appreciating it.",
+            "Darius: We are asking for a receipt.",
+            "Rhea: I knew you would say that. I already asked."
+          ]
+        },
+        {
+          "id": "calder_duo_cross_unit_k47_patch",
+          "title": "Tools and People",
+          "trigger": "salvage",
+          "requires": "unit_k47_patch",
+          "quest": false,
+          "effect": "materials",
+          "lines": [
+            "Rhea: Patch asked if I could change its acquisition routines.",
+            "Darius: Does it understand what that would change?",
+            "Patch: REQUEST: EXPLAIN THE CONSEQUENCES BEFORE MODIFICATION.",
+            "Rhea: I am writing them down.",
+            "Darius: Good. Nobody gets rebuilt by surprise in this workshop."
+          ]
+        },
+        {
+          "id": "calder_duo_cross_lyssara_venn",
+          "title": "The Engineering Quarantine",
+          "trigger": "survey",
+          "requires": "lyssara_venn",
+          "quest": false,
+          "effect": "organics",
+          "lines": [
+            "Lyssara: The specimen prefers warm pipes.",
+            "Darius: Then it will enjoy the warm pipes inside your laboratory.",
+            "Rhea: I can build a temperature-controlled enclosure.",
+            "Darius: Inside her laboratory.",
+            "Lyssara: A reasonable compromise. I will label the container this time."
+          ]
+        }
+      ],
+      "recruitLines": [
+        "A battered freighter drifts near an asteroid field. In its engineering compartment, an older man works beneath an open reactor housing while a younger woman sits on a crate, eating from a foil packet.",
+        "Darius: “If you’re here about the distress signal, you’re late. We’ve already fixed the main drive. Mostly.”",
+        "Rhea: “We haven’t fixed the main drive, Dad. We’ve persuaded it to behave for another few hours. There’s a difference.”",
+        "Darius: “A difference you might have considered before replacing the regulator with a component from a coffee dispenser.”",
+        "Rhea: “Industrial coffee dispenser. Very important distinction. Those things have to survive years of abuse from dockworkers.”",
+        "Darius emerges from beneath the reactor housing, wiping his hands on an already filthy cloth.",
+        "Darius: “Look, Captain. We appreciate the assistance. But we’re not looking for charity, and we’re certainly not interested in joining another salvage outfit. I’ve spent thirty years watching people tear perfectly good ships apart because the numbers on a spreadsheet told them it was profitable.”",
+        "Rhea: “Actually, we might be interested.”",
+        "Darius: “Rhea.”",
+        "Rhea: “What? We’ve been stuck on this tub for six months. You complain about it every day. The life support smells like boiled socks, the galley’s broken, and you’ve been sleeping in a chair because your bunk’s full of spare parts.”",
+        "Darius: “Those are important spare parts.”",
+        "Rhea: “One of them is a toaster.”",
+        "Darius: “A very useful toaster.”",
+        "Rhea: “What sort of ships do you operate? Anything interesting? Experimental drives? Automated systems? Anything with a reactor that hasn’t been properly serviced in fifty years?”",
+        "Darius: “What my daughter means is that we’re experienced engineers. If you’re offering employment, we’ll need to discuss terms. Proper facilities, reasonable access to spare parts, and absolutely no experimental modifications without my approval.”",
+        "Rhea: “We can discuss that last one.”",
+        "Darius: “We already have.”",
+        "Rhea grins. Darius sighs, but he is already looking over your flagship’s specifications."
+      ],
+      "origin": "independent",
+      "personality": "steady"
+    }
+  ]
+}

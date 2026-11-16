@@ -118,7 +118,7 @@ public class Plugin extends BaseModPlugin {
   State s=state();if(s==null||Global.getSector().getPlayerFleet()==null)return;
   FleetSnapshot previous=refreshFleet.get();refreshFleet.set(new FleetSnapshot());try{
   CaptainCrew.reconcile();
-  String supportSignature=FleetSupport.signature();boolean supportPresent=!supportSignature.isEmpty();
+  String supportSignature=FleetSupport.signature()+DossierCrew.supportSignature();boolean supportPresent=!supportSignature.isEmpty();
   for(FleetMemberAPI m:members()){
    List<Officer> crew=assigned(m.getId());Set<Department> occupied=new HashSet<Department>();int n=0;for(Officer o:crew){if(o.role==null||occupied.contains(Department.of(o.role))||n>=slots(m)){o.ship=null;continue;}occupied.add(Department.of(o.role));n++;}
    boolean want=!assigned(m.getId()).isEmpty()||supportPresent,had=m.getVariant().hasHullMod(MOD);
@@ -126,7 +126,7 @@ public class Plugin extends BaseModPlugin {
    
    // Transient map avoids storing mutable UI/cache data in variants or save memory.
    if(want!=had){com.fs.starfarer.api.combat.ShipVariantAPI variant=m.getVariant().clone();variant.setSource(com.fs.starfarer.api.loading.VariantSource.REFIT);if(want)variant.addPermaMod(MOD);else variant.removePermaMod(MOD);m.setVariant(variant,false,false);}
-   if(force||had!=want||!signature.equals(Sync.signatures.get(m.getId()))){NamedCrewEffects.clear(m.getStats());Role.clear(m.getStats());FleetSupport.clear(m.getStats());Trait.clear(m.getStats());m.updateStats();Sync.signatures.put(m.getId(),signature);}
+   if(force||had!=want||!signature.equals(Sync.signatures.get(m.getId()))){DossierEffects.clear(m.getStats());NamedCrewEffects.clear(m.getStats());Role.clear(m.getStats());FleetSupport.clear(m.getStats());Trait.clear(m.getStats());m.updateStats();Sync.signatures.put(m.getId(),signature);}
    else if(!talentSignature.equals(Sync.talentSignatures.get(m.getId()))){
     // Only the local role multiplier changed; avoid rerunning every installed hullmod.
     Role.clear(m.getStats());for(Officer o:active(m))o.role.applyScaled(m.getStats(),m.getHullSpec().getHullSize(),Affinity.factor(o,m.getStats(),m.getHullSpec().getHullSize())*Familiarity.factor(o,m));

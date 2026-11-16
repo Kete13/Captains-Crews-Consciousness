@@ -1,0 +1,18 @@
+{
+  "id": "nc_dossier_kira_voss",
+  "governingAptitude": "technology",
+  "elite": false,
+  "effectGroups": [
+    {
+      "name": "Signature",
+      "requiredSkillLevel": 1,
+      "effectBasedOnLevel": false,
+      "effects": [
+        {
+          "type": "SHIP",
+          "script": "kete.fo.DossierSkills$Kira"
+        }
+      ]
+    }
+  ]
+}
