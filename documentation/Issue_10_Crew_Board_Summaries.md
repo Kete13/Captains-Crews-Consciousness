@@ -2,7 +2,7 @@
 
 ## Visible behaviour
 
-Click a ship name in the Command Crew Crew Board to inspect its bonuses in the right-hand panel. The default is the first shown ship; selecting an assigned officer or an empty department slot also selects the relevant ship. The ship summary combines that ship's local crew modifiers with fleet support it receives. A separate fleet-support section shows effective shared contributions and the number of ships receiving each result. Summaries show up to six effects each by default; **Expand bonuses** reveals the complete list.
+Click anywhere on a ship row in the Command Crew Crew Board to inspect its bonuses in the right-hand panel. The default is the first shown ship; selecting an assigned officer or an empty department slot also selects the relevant ship. The ship summary combines that ship's local crew modifiers with fleet support it receives. A separate fleet-support section shows effective shared contributions and the number of ships receiving each result. Summaries show up to six effects each by default; **Expand bonuses** reveals the complete list.
 
 Assigned and reserve officer portraits now use exact square panel bounds with a two-pixel inset, instead of a nested tooltip image with implicit padding. Borders and specialist badges use the same bounds, and portrait coordinates follow the panel while scrolling. Shared sprite size/alpha are restored after drawing. Existing non-board portrait layouts retain their previous rendering. Column positions and slot sizes respond to panel width.
 
@@ -25,7 +25,7 @@ No assignment rules, save keys, role bonuses, stacking rules or auto-assignment 
 ## Verification
 
 - Production and available tests compile targeting Java 8 against the local 0.98a-RC7 API/LunaLib. Declared compatibility remains 0.98.5a-RC4. Rebuilt `jars/HeroHulls.jar` included.
-- **19 selected suites pass, 3,654 assertions.** `CrewBonusSummaryTests` supplies 36 focused checks for multiplier aggregation, exclusion of unrelated modifiers, flat/percentage-point units, temporary-event scopes, strongest providers, affinity/familiarity/progression, inactivity, captain moves, cache reconstruction, bomber scope, ship selection, paused external refresh and scroll-relative portrait geometry.
+- **19 selected suites pass, 3,662 assertions.** `CrewBonusSummaryTests` supplies 44 focused checks for multiplier aggregation, exclusion of unrelated modifiers, flat/percentage-point units, temporary-event scopes, strongest providers, affinity/familiarity/progression, inactivity, captain moves, cache reconstruction, bomber scope, ship selection, paused external refresh and scroll-relative portrait geometry.
 - Existing role, NPC, transfer, save-load, event, familiarity, combat UI and Intel layout checks pass. The established campaign refresh test retains one fleet-list copy per forced refresh and zero full stat rebuilds for familiarity-only changes.
 - The final UI observer/signature and compact-summary change were followed by another production build and focused summary regression run. No Starsector launch or rendered in-game screenshot is claimed; headless geometry checks cannot prove the engine's visual clipping/render order.
 - Historical full-suite capacity assumptions are not rewritten by this UI change. This is not a claim that every legacy test suite passes.
@@ -41,3 +41,10 @@ No assignment rules, save keys, role bonuses, stacking rules or auto-assignment 
 6. Check carriers with bombers and fighters against another carrier and a ship with no fighter bays. Verify local Strike Coordinator effects and shared Flight/Hangar support remain distinct.
 
 Leave issue 10 open pending maintainer acceptance.
+
+## Maintainer feedback follow-up
+
+- Selecting a slot or ship, and automatic refreshes, preserve both pane scroll offsets. Capture happens before the old UI can reset its scroller; restoration is deferred to the new panel's first advance so layout/clamping has completed. Scroll component references are transient.
+- The selected ship has a whole-row background highlight. Row-wide hit testing includes the portrait, name/class, captain, count and gaps. Actual department slot rectangles remain delegated to their assignment controls; those actions also select the target ship for stats.
+- Ship effects now show `total (local bonus)` for every listed stat, including explicit zero-local values for fleet-only contributions. Local values filter out shared fleet-support/navigation effects, retaining assigned-role, trait, named-signature and local event modifiers. Multipliers are combined separately for total and local; the local number is not obtained by subtracting percentages. Wing totals likewise show their carrier-local contribution in brackets.
+- Added regression checks simulate UI teardown resetting the old offsets, click row regions and slot boundaries, confirm one highlighted row, and verify total/local arithmetic. All 19 selected suites pass (3,662 assertions); rebuilt jar included. Actual in-game scrolling/highlight/clipping still require maintainer re-test.

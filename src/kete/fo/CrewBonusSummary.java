@@ -29,13 +29,15 @@ public final class CrewBonusSummary {
   s("Sensor strength",x->x.getSensorStrength()),s("Cargo capacity",x->x.getCargoMod()),s("Weapon turn rate",x->x.getWeaponTurnRateBonus()),s("Beam weapon turn rate",x->x.getBeamWeaponTurnRateBonus()),
   s("Phase activation cost",x->x.getPhaseCloakActivationCostBonus()),s("Phased movement speed",x->x.getDynamic().getMod(Stats.PHASE_CLOAK_SPEED_MOD)));
  static boolean crewId(String id,boolean fleetOnly){if(id==null)return false;if(id.startsWith("kete_fo_fleet_")||id.equals("kete_fo_event_navigation"))return true;return !fleetOnly&&(id.startsWith("kete_bridge_")||id.startsWith("kete_fo_trait_")||id.equals(NamedCrewEffects.KEY)||id.equals("kete_fo_event_cr"));}
- static StatBonus filtered(Object source,boolean fleetOnly){
+ static StatBonus filtered(Object source,boolean fleetOnly){return filtered(source,fleetOnly?1:0);}
+ static boolean inScope(String id,int scope){return scope==2?crewId(id,false)&&!crewId(id,true):crewId(id,scope==1);}
+ static StatBonus filtered(Object source,int scope){
   StatBonus out=new StatBonus();Map<String,MutableStat.StatMod> flats,percents,mults;
   if(source instanceof MutableStat){MutableStat v=(MutableStat)source;flats=v.getFlatMods();percents=v.getPercentMods();mults=v.getMultMods();}
   else if(source instanceof StatBonus){StatBonus v=(StatBonus)source;flats=v.getFlatBonuses();percents=v.getPercentBonuses();mults=v.getMultBonuses();}else return out;
-  for(Map.Entry<String,MutableStat.StatMod> e:flats.entrySet())if(crewId(e.getKey(),fleetOnly))out.modifyFlat(e.getKey(),e.getValue().value);
-  for(Map.Entry<String,MutableStat.StatMod> e:percents.entrySet())if(crewId(e.getKey(),fleetOnly))out.modifyPercent(e.getKey(),e.getValue().value);
-  for(Map.Entry<String,MutableStat.StatMod> e:mults.entrySet())if(crewId(e.getKey(),fleetOnly))out.modifyMult(e.getKey(),e.getValue().value);
+  for(Map.Entry<String,MutableStat.StatMod> e:flats.entrySet())if(inScope(e.getKey(),scope))out.modifyFlat(e.getKey(),e.getValue().value);
+  for(Map.Entry<String,MutableStat.StatMod> e:percents.entrySet())if(inScope(e.getKey(),scope))out.modifyPercent(e.getKey(),e.getValue().value);
+  for(Map.Entry<String,MutableStat.StatMod> e:mults.entrySet())if(inScope(e.getKey(),scope))out.modifyMult(e.getKey(),e.getValue().value);
   return out;
  }
  static String number(float v){return FleetSupport.format(Math.abs(v));}
@@ -46,14 +48,15 @@ public final class CrewBonusSummary {
  }
  public static List<String> applied(FleetMemberAPI member,boolean fleetOnly){List<String> out=new ArrayList<String>();if(member==null)return out;for(Stat stat:STATS){String value=effect(stat,filtered(stat.read.apply(member.getStats()),fleetOnly));if(value!=null)out.add(stat.label+": "+value);}return out;}
  public static List<String> ship(FleetMemberAPI member){
-  List<String> out=applied(member,false);if(member==null)return out;
-  Map<Role,Plugin.Officer> leaders=FleetSupport.leaders();float fighterDamage=0,hull=0,bomberDamage=0,bomberSpeed=0;
+  List<String> out=new ArrayList<String>();if(member==null)return out;
+  for(Stat stat:STATS){Object raw=stat.read.apply(member.getStats());String total=effect(stat,filtered(raw,0)),local=effect(stat,filtered(raw,2));if(total!=null||local!=null){String zero=stat.kind==PERCENT?"0%":stat.kind==POINTS?"0 pp":"0";out.add(stat.label+": "+(total==null?zero:total)+" (local "+(local==null?zero:local)+")");}}
+  Map<Role,Plugin.Officer> leaders=FleetSupport.leaders();float fighterDamage=0,hull=0,bomberDamage=0,bomberSpeed=0,localFighter=0,localHull=0;
   if(!member.isMothballed()){
    if(leaders.containsKey(Role.FLIGHT))fighterDamage+=FleetSupport.strength(leaders.get(Role.FLIGHT));
    if(leaders.containsKey(Role.HANGAR))hull+=FleetSupport.strength(leaders.get(Role.HANGAR));
-   for(Plugin.Officer o:Plugin.active(member)){float f=Affinity.factor(o,member.getStats(),member.getHullSpec().getHullSize())*Familiarity.factor(o,member);if(o.role==Role.FLIGHT)fighterDamage+=5*f;if(o.role==Role.HANGAR)hull+=5*f;if(o.role==Role.STRIKE_COORDINATOR){bomberDamage+=5*f;bomberSpeed+=3*f;}}
+   for(Plugin.Officer o:Plugin.active(member)){float f=Affinity.factor(o,member.getStats(),member.getHullSpec().getHullSize())*Familiarity.factor(o,member);if(o.role==Role.FLIGHT){fighterDamage+=5*f;localFighter+=5*f;}if(o.role==Role.HANGAR){hull+=5*f;localHull+=5*f;}if(o.role==Role.STRIKE_COORDINATOR){bomberDamage+=5*f;bomberSpeed+=3*f;}}
   }
-  if(member.getStats().getNumFighterBays().getModifiedValue()>0){if(fighterDamage>0)out.add("Fighter/bomber weapon damage: "+signed(fighterDamage)+"% (spawned wings)");if(bomberDamage>0)out.add("Bomber weapon damage: "+signed(fighterDamage+bomberDamage)+"% (includes fighter bonus)");if(bomberSpeed>0)out.add("Bomber maximum speed: "+signed(bomberSpeed)+"% (bomber wings only)");if(hull>0)out.add("Fighter/bomber hull: "+signed(hull)+"% (spawned wings)");}
+  if(member.getStats().getNumFighterBays().getModifiedValue()>0){if(fighterDamage>0)out.add("Fighter/bomber weapon damage: "+signed(fighterDamage)+"% (local "+signed(localFighter)+"%; spawned wings)");if(bomberDamage>0)out.add("Bomber weapon damage: "+signed(fighterDamage+bomberDamage)+"% (local "+signed(localFighter+bomberDamage)+"%; bomber wings only)");if(bomberSpeed>0)out.add("Bomber maximum speed: "+signed(bomberSpeed)+"% (local "+signed(bomberSpeed)+"%; bomber wings only)");if(hull>0)out.add("Fighter/bomber hull: "+signed(hull)+"% (local "+signed(localHull)+"%; spawned wings)");}
   return out;
  }
  public static List<String> fleet(){
