@@ -52,7 +52,7 @@ Production compiles against available 0.98a-RC7 API and LunaLib targeting Java 8
 
 In-game core checks: recruit via debug, verify all portraits/signature tooltips, assign/unassign/mothball, inspect Patch on an automated fleet ship, survey at 149%/150% hazard, inspect Iona's ruin/discovery notices, and verify Wexler, Zadie, emergency repairs and mixed drone/human wings in combat. Test save/reload on a copy of a campaign.
 
-Proposed release remains 0.21.0 based on checked main 0.20.1; metadata is unchanged pending release approval. Keep issue #11 open through the remaining parts and owner in-game acceptance. GitHub Project status is unavailable and has not been changed.
+Owner approved release 0.21.0; part one and its version update were merged in PR #27. Keep issue #11 open through the remaining parts and owner in-game acceptance. GitHub Project status is unavailable and has not been changed.
 
 Verified results: **333 core assertions**, **55 original named-crew assertions**, **45 captain-transfer assertions**, and **279 auto-assignment assertions** pass (712 total). Core checks cover unique records and fixed skills, portrait assets, unchanged roster/progression, signature application/cleanup, Patch automated CR and drone-only effects, Lyssara threshold/resources, Iona actual ruins and distant-site revelation plus duplicate suppression, experiment weights, emergency-repair limits and overlapping disruption cleanup. Future event dialogue is checked as data only, not claimed executed.
 
