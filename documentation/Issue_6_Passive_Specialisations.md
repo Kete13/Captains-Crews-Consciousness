@@ -4,7 +4,7 @@
 
 The maintainer approved preserving existing officers, department IDs/colours and configurable capacity, implementing clearly specified passive bonuses first, and documenting unusual roles/events for a later design decision. The original `Senior_Officer_Role_Expansion_Monday.docx` remains the proposal source, not a claim that all 26 concepts are implemented.
 
-The current six departments and 1–6 player capacity setting are unchanged. The previously merged captain-transfer and NPC capacity behaviour is also unchanged. Legacy enum names, order, save classes, keys, officer portraits, traits, advancement and familiarity histories remain intact. Four enum constants are appended; existing officers gain relevant passive extensions without rerolling their specialisation or resetting progress. Existing recruitment pools refresh on their normal schedule.
+The current six departments and 1–6 player capacity setting are unchanged. The previously merged captain-transfer and NPC capacity behaviour is also unchanged. Legacy enum names, order, save classes, keys, officer portraits, traits, advancement and familiarity histories remain intact. Seven enum constants are appended. Existing officers keep their original specialisation and bonuses; none is converted or upgraded into a new role. The maintainer explicitly clarified that the three missile/shield/hull bonuses must be separate recruitable roles. Existing recruitment pools refresh on their normal schedule.
 
 ## New recruitable roles
 
@@ -16,22 +16,25 @@ Values below are base bonuses before existing advancement, hull affinity and cap
 | Propulsion engineer / `PROPULSION_ENGINEER` | Navigation, green | +3% acceleration, deceleration, turn acceleration and maximum turn rate | Ordinary crew-eligible ships; no extra top speed |
 | Phase systems specialist / `PHASE_SYSTEMS` | Engineering, gold | -4% phase activation cost; +3% phased movement speed | Phase hulls only |
 | Strike coordinator / `STRIKE_COORDINATOR` | Command and Tactics, red | +5% bomber weapon damage; +3% bomber maximum speed | Ships with fighter bays; only their BOMBER-role wing craft benefit |
+| Missile specialist / `MISSILE_SPECIALIST` | Command and Tactics, red | +3% missile maximum speed | Ordinary crew-eligible ships |
+| Shield technician / `SHIELD_TECHNICIAN` | Engineering, gold | -3% shield upkeep | Ordinary crew-eligible ships |
+| Damage control chief / `DAMAGE_CONTROL_CHIEF` | Engineering, gold | +5% hull integrity | Ordinary crew-eligible ships |
 
-All four enter the existing standard recruitment pool, faction portraits, department borders, management UI, NPC generation and battle advancement. Reactor/propulsion engineers also use existing engineering-related salvage advancement opportunities. Existing affinity rules supply heavy-hull, escort, phase and carrier training as appropriate. No new event frequency, notification art or special portrait asset is introduced.
+All seven enter the existing standard recruitment pool, faction portraits, department borders, management UI, NPC generation and battle advancement. Reactor/propulsion engineers also use existing engineering-related salvage advancement opportunities. Existing affinity rules supply heavy-hull, escort, phase and carrier training as appropriate. No new event frequency, notification art or special portrait asset is introduced.
 
-These four roles have **no fleet-support contribution**, avoiding unspecified fleetwide stacking. Reactor, phase and propulsion effects apply only on the assigned ship. Strike effects apply only in its fighter-spawn callback, with stable modifier IDs so repeated callbacks do not stack. Existing non-bomber fighters and other carriers are unaffected. This batch adds no per-frame combat search.
+These seven roles have **no fleet-support contribution**, avoiding unspecified fleetwide stacking. Reactor, phase and propulsion effects apply only on the assigned ship. Strike effects apply only in its fighter-spawn callback, with stable modifier IDs so repeated callbacks do not stack. Existing non-bomber fighters and other carriers are unaffected. This batch adds no per-frame combat search.
 
 Phase eligibility is checked in Intel assignment, Refit assignment, captain transfers, active crew and NPC generation. Transfers to non-phase ships retain the specialist in reserve with a visible reason. A manually edited/legacy incompatible placement is inactive and has an explanatory status. Carrier requirements remain enforced for Strike Coordinators.
 
-## Existing role extensions
+## Existing roles remain separate
 
-| Stable role | Retained effect | Added effect |
+| Existing stable role | Unchanged bonus | Separate new role |
 |---|---|---|
-| `MISSILES` | +5% missile ammunition | +3% missile maximum speed |
-| `SHIELDS` | -3% shield damage taken | -3% shield upkeep |
-| `REPAIRS` | -5% disabled engine/weapon repair time | +5% hull integrity |
+| `MISSILES` / Missile officer | +5% missile ammunition | `MISSILE_SPECIALIST` supplies missile speed only |
+| `SHIELDS` / Shield officer | -3% shield damage taken | `SHIELD_TECHNICIAN` supplies upkeep reduction only |
+| `REPAIRS` / Damage-control officer | -5% disabled engine/weapon repair time | `DAMAGE_CONTROL_CHIEF` supplies hull integrity only |
 
-These additions use the existing role progression, affinity and familiarity factors. Existing strongest-provider fleet support remains in place for these legacy roles: the additions inherit its 20%-of-base strength, one strongest provider per role, rather than introducing another stacking path. Fleet support does not scale with captain familiarity. Modifier cleanup covers both ordinary and fleet-support IDs and preserves other mods' modifiers. The shield proposal's vague efficiency terminology is represented by the existing damage-taken reduction; no additional absorption multiplier is layered onto it.
+The three new roles do not inherit the old officers' bonuses. Each enters recruitment independently, has its own saved enum/key and uses the existing category conflict rule. The previous experimental extensions are removed from the old roles, including their fleet support. Cleanup also removes their obsolete modifier IDs when loading a save tested with the first PR build. Existing assignments, advancement, traits and familiarity remain unchanged. New roles use normal advancement/affinity/familiarity scaling and have no fleetwide contribution.
 
 ## Mapping the 20 standard proposals
 
@@ -39,11 +42,11 @@ These additions use the existing role progression, affinity and familiarity fact
 |---|---|
 | Gunnery Chief | Existing Weapons officer (`GUNNERY`) retains +3% ballistic/energy/missile damage. Ammunition-conservation chance deferred. |
 | Fire Control Officer | Existing `FIRE_CONTROL` retains +5 percentage points autofire accuracy; no nerf to the proposed +3%. Target acquisition needs a defined mechanic. |
-| Missile Specialist | Existing `MISSILES` gains the specified +3% speed alongside its +5% ammunition. |
+| Missile Specialist | New `MISSILE_SPECIALIST` grants +3% missile speed only; existing `MISSILES` retains its separate +5% ammunition. This follows the maintainer clarification rather than bundling both perks. |
 | Point Defence Coordinator | Existing `TACTICAL` retains PD range. PD tracking/damage proposal deferred: define whether tracking means weapon turning, autofire accuracy or a different mechanic, and which weapons count. |
-| Shield Technician | Existing `SHIELDS` gains -3% upkeep; existing -3% damage taken retained. |
+| Shield Technician | New `SHIELD_TECHNICIAN` grants -3% upkeep only; existing `SHIELDS` retains its separate damage reduction. No extra efficiency effect is inferred. |
 | Reactor Specialist | New role, separate from the existing dissipation-focused Reactor engineer. |
-| Damage Control Chief | Existing `REPAIRS` gains +5% hull; existing repair-time bonus retained. Rare D-mod prevention deferred. |
+| Damage Control Chief | New `DAMAGE_CONTROL_CHIEF` grants +5% hull only; existing `REPAIRS` retains its separate repair-time bonus. Rare D-mod prevention deferred. |
 | Propulsion Engineer | New role with four thruster response stats, retaining existing Helm officers. |
 | Electronic Warfare Officer | Existing `EW` retained. The proposed +3% contribution needs a decision about relative percentage versus flat ECM points. Sensor benefit lacks a value. |
 | Sensor Analyst | Existing `SENSORS` retains +5% sensor strength. Hidden-fleet detection bonus is not a separate defined effect. |
@@ -74,7 +77,7 @@ Rare-role recruitment weights, events for drones/fighters/emergency repairs, por
 ## Verification and release
 
 - Production and available tests compile targeting Java 8 against the locally available 0.98a-RC7 API/LunaLib. Declared compatibility remains 0.98.5a-RC4; an engine playtest against that version remains required.
-- Selected final run: **17/17 suites pass; 3,401 assertions**. The current jar was rebuilt from the tested production sources.
+- Selected final run: **17/17 suites pass; 3,590 assertions**. The current jar was rebuilt from the tested production sources.
 - RoleExpansionTests exercise stat scaling, cleanup, category conflicts, phase/Refit restrictions, captain-transfer reserve/retry, recruitment generation and bomber-only spawn effects.
 - NPC tests include phase and ordinary hulls and verify category uniqueness/phase eligibility. Existing role/affinity, save-load, captain-transfer, combat and familiarity suites are included in validation.
 - Existing RefitIntegrationTests' hull-capacity expectation also fails against the unchanged main JAR; it is outside this scope. No claim is made that all historical suites pass.
@@ -87,6 +90,6 @@ Rare-role recruitment weights, events for drones/fighters/emergency repairs, por
 2. Assign reactor and propulsion roles; inspect stats, advance ranks/familiarity, then unassign. Confirm stats restore and other hullmods retain their effects.
 3. Assign phase specialists through Intel and Refit; reject ordinary hulls. Move their captain to an ordinary ship, then back to a phase ship; verify reserve explanation/rejoin and preserved relationship history.
 4. Deploy a carrier with bomber and interceptor/fighter wings. Confirm only its bombers gain Strike Coordinator damage/speed. Compare another carrier; repeat spawns and save/reload.
-5. Inspect existing missile, shield and repair officers for retained effects plus the extensions. Check category conflicts, configurable capacity, save/reload, NPC phase eligibility and combat stability.
+5. Recruit Missile Specialist, Shield Technician and Damage Control Chief independently. Verify their new bonuses, then inspect existing Missile, Shield and Damage-control officers to confirm their original bonuses remain unchanged. Check category conflicts, configurable capacity, save/reload, NPC phase eligibility and combat stability.
 
 Leave issue 6 open until maintainer acceptance of this scoped passive batch; rare/event work remains explicitly deferred.

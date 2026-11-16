@@ -18,7 +18,7 @@ public final class Progression {
  static boolean relevant(Role role,String activity){
   if("battle".equals(activity))return true;
   if("survey".equals(activity)||"exploration".equals(activity))return role==Role.SCIENCE||role==Role.JUMP||role==Role.SIGNALS||role==Role.SENSORS;
-  if("salvage".equals(activity))return role==Role.REACTOR_SPECIALIST||role==Role.PROPULSION_ENGINEER||role==Role.SALVAGE||role==Role.ENGINEERING||role==Role.QUARTERMASTER||role==Role.DAMAGE_CONTROL||role==Role.REPAIRS||role==Role.CHIEF_ENGINEER||role==Role.CARGO;
+  if("salvage".equals(activity))return role==Role.DAMAGE_CONTROL_CHIEF||role==Role.SHIELD_TECHNICIAN||role==Role.REACTOR_SPECIALIST||role==Role.PROPULSION_ENGINEER||role==Role.SALVAGE||role==Role.ENGINEERING||role==Role.QUARTERMASTER||role==Role.DAMAGE_CONTROL||role==Role.REPAIRS||role==Role.CHIEF_ENGINEER||role==Role.CARGO;
   return false;
  }
  static void advance(String key,String activity,List<String> sourceIds){

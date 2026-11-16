@@ -28,8 +28,8 @@ public final class Affinity {
  public static void assign(Plugin.Officer o,FactionAPI faction,Random random){o.background=faction==null||faction.getId()==null?"independent":faction.getId();o.affinity=null;if(random.nextFloat()>=chance)return;
   List<String> choices=new ArrayList<String>();String training=normalise(o.background);if(supportsTraining(training)&&!"independent".equals(training))choices.add("faction:"+training);
   if(o.role==Role.PROPULSION_ENGINEER||o.role==Role.HELM||o.role==Role.SIGNALS||o.role==Role.TACTICAL)choices.add("escort");
-  if(o.role==Role.REACTOR_SPECIALIST||o.role==Role.DAMAGE_CONTROL||o.role==Role.ENGINEERING||o.role==Role.REPAIRS)choices.add("heavy");
-  if(o.role==Role.PHASE_SYSTEMS||o.role==Role.HELM||o.role==Role.ENGINEERING||o.role==Role.SIGNALS||o.role==Role.FIRE_CONTROL||o.role==Role.EXECUTIVE||o.role==Role.GUNNERY||o.role==Role.REPAIRS)choices.add("phase");
+  if(o.role==Role.DAMAGE_CONTROL_CHIEF||o.role==Role.REACTOR_SPECIALIST||o.role==Role.DAMAGE_CONTROL||o.role==Role.ENGINEERING||o.role==Role.REPAIRS)choices.add("heavy");
+  if(o.role==Role.SHIELD_TECHNICIAN||o.role==Role.PHASE_SYSTEMS||o.role==Role.HELM||o.role==Role.ENGINEERING||o.role==Role.SIGNALS||o.role==Role.FIRE_CONTROL||o.role==Role.EXECUTIVE||o.role==Role.GUNNERY||o.role==Role.REPAIRS)choices.add("phase");
   if(o.role.carrierRole())choices.add("carrier");
   if(o.role==Role.SCIENCE||o.role==Role.SALVAGE||o.role==Role.QUARTERMASTER||o.role==Role.JUMP||o.role==Role.CARGO)choices.add("expedition");
   if(!choices.isEmpty())o.affinity=choices.get(random.nextInt(choices.size()));

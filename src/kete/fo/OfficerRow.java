@@ -32,8 +32,8 @@ public final class OfficerRow {
         case PURSUIT:return "+5% pursuit speed";case GROUND:return "+10 raid ground support";
         case FLIGHT_DECK:return "-5% fighter replacement time";case JUMP:return "-5% fuel consumption";
         case SURGEON:return "-10% ship/fighter crew losses";case STEWARD:return "+5% CR recovery rate";
-        case BALLISTICS:return "+5% projectile velocity";case MISSILES:return "+5% missile ammo; +3% missile speed";case FIRE_CONTROL:return "+5 pp autofire accuracy";
-        case CHIEF_ENGINEER:return "-10% malfunction chance";case SHIELDS:return "-3% shield damage/upkeep";case REPAIRS:return "+5% hull; -5% component repair time";
+        case BALLISTICS:return "+5% projectile velocity";case MISSILES:return "+5% missile ammo";case FIRE_CONTROL:return "+5 pp autofire accuracy";
+        case CHIEF_ENGINEER:return "-10% malfunction chance";case SHIELDS:return "-3% shield damage taken";case REPAIRS:return "-5% component repair time";
         case EXECUTIVE:return "+5% peak-performance time";case EW:return "+1 pp ECM contribution";case SENSORS:return "+5% sensor strength";case CARGO:return "+5% cargo capacity";case HANGAR:return "+5% fighter hull";
         default:return role.bonus;
     }}

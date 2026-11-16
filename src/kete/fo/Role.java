@@ -24,11 +24,11 @@ public enum Role {
  SURGEON("Ship's surgeon", "-10% ship crew casualties; -10% casualties among its fighter crews", "A spacer medic accustomed to improvised operating theatres."),
  STEWARD("Chief steward", "+5% combat-readiness recovery rate", "An organiser who keeps the crew rested and ready."),
  BALLISTICS("Gunnery officer", "+5% projectile velocity", "A specialist in projectile ballistics and firing solutions."),
- MISSILES("Missile officer", "+5% missile ammunition; +3% missile speed; game rounding applies", "An ordnance specialist who manages missile magazines."),
+ MISSILES("Missile officer", "+5% missile ammunition; game rounding applies", "An ordnance specialist who manages missile magazines."),
  FIRE_CONTROL("Fire-control officer", "+5 percentage points autofire aiming accuracy; game cap applies", "A technician skilled in automated fire-control systems."),
  CHIEF_ENGINEER("Chief engineer", "-10% weapon and engine malfunction chance; only affects existing malfunction risk", "A veteran of worn machinery and emergency maintenance."),
- SHIELDS("Shield officer", "-3% shield damage taken; -3% shield upkeep", "A specialist in shield modulation."),
- REPAIRS("Damage-control officer", "+5% hull integrity; -5% disabled weapon and engine repair time", "A veteran of emergency repairs and damage-control drills."),
+ SHIELDS("Shield officer", "-3% shield damage taken", "A specialist in shield modulation."),
+ REPAIRS("Damage-control officer", "-5% disabled weapon and engine repair time", "A veteran of emergency repairs and damage-control drills."),
  EXECUTIVE("Executive officer", "+5% peak-performance time", "An experienced executive who keeps a ship combat-ready for longer."),
  EW("Electronic-warfare officer", "+1 percentage point deployed-ship ECM contribution; game rules apply", "A specialist in electronic countermeasures."),
  SENSORS("Sensor officer", "+5% campaign sensor strength", "An observer who can distinguish contacts from background noise."),
@@ -37,14 +37,17 @@ public enum Role {
  REACTOR_SPECIALIST("Reactor specialist", "+4% flux capacity; +2% flux dissipation", "A reactor specialist who balances storage capacity against sustained output."),
  PROPULSION_ENGINEER("Propulsion engineer", "+3% acceleration; +3% manoeuvrability", "A propulsion engineer trained to get precise responses from a ship's thrusters."),
  PHASE_SYSTEMS("Phase systems specialist", "-4% phase activation cost; +3% phased movement speed", "A phase systems specialist who tunes the cloak's entry cycle and movement envelope."),
- STRIKE_COORDINATOR("Strike coordinator", "+5% bomber weapon damage; +3% bomber maximum speed", "A strike coordinator who prepares bomber crews for fast, effective attack runs.");
+ STRIKE_COORDINATOR("Strike coordinator", "+5% bomber weapon damage; +3% bomber maximum speed", "A strike coordinator who prepares bomber crews for fast, effective attack runs."),
+ MISSILE_SPECIALIST("Missile specialist", "+3% missile maximum speed", "A missile specialist who tunes ordnance for faster attack runs."),
+ SHIELD_TECHNICIAN("Shield technician", "-3% shield upkeep", "A shield technician who reduces the cost of maintaining the defensive field."),
+ DAMAGE_CONTROL_CHIEF("Damage control chief", "+5% hull integrity", "A damage control chief who reinforces vulnerable hull structures.");
 
  public final String title, bonus, background;
  Role(String title,String bonus,String background){this.title=title;this.bonus=bonus;this.background=background;}
  public static java.util.List<Role> recruitable(){java.util.List<Role> roles=new java.util.ArrayList<Role>(java.util.Arrays.asList(values()));roles.remove(PURSUIT);return roles;}
  public boolean carrierRole(){return this==FLIGHT||this==FLIGHT_DECK||this==HANGAR||this==STRIKE_COORDINATOR;}
  public boolean phaseRole(){return this==PHASE_SYSTEMS;}
- public boolean shipOnly(){return this==REACTOR_SPECIALIST||this==PROPULSION_ENGINEER||this==PHASE_SYSTEMS||this==STRIKE_COORDINATOR;}
+ public boolean shipOnly(){return this==MISSILE_SPECIALIST||this==SHIELD_TECHNICIAN||this==DAMAGE_CONTROL_CHIEF||this==REACTOR_SPECIALIST||this==PROPULSION_ENGINEER||this==PHASE_SYSTEMS||this==STRIKE_COORDINATOR;}
  public static String key(Role r){return "kete_bridge_"+r.name().toLowerCase(java.util.Locale.ROOT);}
  /** Officers allowed per ship. The crew board already displays one slot per department (6). */
  public static final int DEFAULT_OFFICERS=6,BOARD_SLOTS=6;
@@ -58,6 +61,7 @@ public enum Role {
   s.getFluxDissipation().unmodify(key(ENGINEERING));s.getBeamPDWeaponRangeBonus().unmodify(key(TACTICAL));s.getNonBeamPDWeaponRangeBonus().unmodify(key(TACTICAL));s.getArmorBonus().unmodify(key(DAMAGE_CONTROL));
   s.getDynamic().getMod(Stats.getSurveyCostReductionId(Commodities.HEAVY_MACHINERY)).unmodify(key(SCIENCE));s.getDynamic().getMod(Stats.SALVAGE_VALUE_MULT_MOD).unmodify(key(SALVAGE));s.getSuppliesPerMonth().unmodify(key(QUARTERMASTER));s.getSensorProfile().unmodify(key(SIGNALS));s.getMaxSpeed().unmodify(key(PURSUIT));s.getDynamic().getMod(Stats.FLEET_GROUND_SUPPORT).unmodify(key(GROUND));s.getFighterRefitTimeMult().unmodify(key(FLIGHT_DECK));s.getFuelUseMod().unmodify(key(JUMP));s.getCrewLossMult().unmodify(key(SURGEON));s.getDynamic().getStat(Stats.FIGHTER_CREW_LOSS_MULT).unmodify(key(SURGEON));s.getBaseCRRecoveryRatePercentPerDay().unmodify(key(STEWARD));
   s.getProjectileSpeedMult().unmodify(key(BALLISTICS));s.getMissileAmmoBonus().unmodify(key(MISSILES));s.getMissileMaxSpeedBonus().unmodify(key(MISSILES));s.getAutofireAimAccuracy().unmodify(key(FIRE_CONTROL));s.getWeaponMalfunctionChance().unmodify(key(CHIEF_ENGINEER));s.getEngineMalfunctionChance().unmodify(key(CHIEF_ENGINEER));s.getShieldDamageTakenMult().unmodify(key(SHIELDS));s.getShieldUpkeepMult().unmodify(key(SHIELDS));s.getCombatWeaponRepairTimeMult().unmodify(key(REPAIRS));s.getCombatEngineRepairTimeMult().unmodify(key(REPAIRS));s.getHullBonus().unmodify(key(REPAIRS));s.getPeakCRDuration().unmodify(key(EXECUTIVE));s.getDynamic().getMod(Stats.ELECTRONIC_WARFARE_FLAT).unmodify(key(EW));s.getSensorStrength().unmodify(key(SENSORS));s.getCargoMod().unmodify(key(CARGO));
+  s.getMissileMaxSpeedBonus().unmodify(key(MISSILE_SPECIALIST));s.getShieldUpkeepMult().unmodify(key(SHIELD_TECHNICIAN));s.getHullBonus().unmodify(key(DAMAGE_CONTROL_CHIEF));
   s.getFluxCapacity().unmodify(key(REACTOR_SPECIALIST));s.getFluxDissipation().unmodify(key(REACTOR_SPECIALIST));
   id=key(PROPULSION_ENGINEER);s.getAcceleration().unmodify(id);s.getDeceleration().unmodify(id);s.getTurnAcceleration().unmodify(id);s.getMaxTurnRate().unmodify(id);
   id=key(PHASE_SYSTEMS);s.getPhaseCloakActivationCostBonus().unmodify(id);s.getDynamic().getMod(Stats.PHASE_CLOAK_SPEED_MOD).unmodify(id);
@@ -81,15 +85,18 @@ public enum Role {
   case SURGEON:s.getCrewLossMult().modifyMult(id,1-.1f*factor);s.getDynamic().getStat(Stats.FIGHTER_CREW_LOSS_MULT).modifyMult(id,1-.1f*factor);break;
   case STEWARD:s.getBaseCRRecoveryRatePercentPerDay().modifyPercent(id,5*factor);break;
   case BALLISTICS:s.getProjectileSpeedMult().modifyPercent(id,5*factor);break;
-  case MISSILES:s.getMissileAmmoBonus().modifyPercent(id,5*factor);s.getMissileMaxSpeedBonus().modifyPercent(id,3*factor);break;
+  case MISSILES:s.getMissileAmmoBonus().modifyPercent(id,5*factor);break;
   case FIRE_CONTROL:s.getAutofireAimAccuracy().modifyFlat(id,.05f*factor);break;
   case CHIEF_ENGINEER:s.getWeaponMalfunctionChance().modifyMult(id,1-.1f*factor);s.getEngineMalfunctionChance().modifyMult(id,1-.1f*factor);break;
-  case SHIELDS:s.getShieldDamageTakenMult().modifyMult(id,1-.03f*factor);s.getShieldUpkeepMult().modifyMult(id,1-.03f*factor);break;
-  case REPAIRS:s.getHullBonus().modifyPercent(id,5*factor);s.getCombatWeaponRepairTimeMult().modifyMult(id,1-.05f*factor);s.getCombatEngineRepairTimeMult().modifyMult(id,1-.05f*factor);break;
+  case SHIELDS:s.getShieldDamageTakenMult().modifyMult(id,1-.03f*factor);break;
+  case REPAIRS:s.getCombatWeaponRepairTimeMult().modifyMult(id,1-.05f*factor);s.getCombatEngineRepairTimeMult().modifyMult(id,1-.05f*factor);break;
   case EXECUTIVE:s.getPeakCRDuration().modifyPercent(id,5*factor);break;
   case EW:s.getDynamic().getMod(Stats.ELECTRONIC_WARFARE_FLAT).modifyFlat(id,1*factor);break;
   case SENSORS:s.getSensorStrength().modifyPercent(id,5*factor);break;
   case CARGO:s.getCargoMod().modifyPercent(id,5*factor);break;
+  case MISSILE_SPECIALIST:s.getMissileMaxSpeedBonus().modifyPercent(id,3*factor);break;
+  case SHIELD_TECHNICIAN:s.getShieldUpkeepMult().modifyMult(id,1-.03f*factor);break;
+  case DAMAGE_CONTROL_CHIEF:s.getHullBonus().modifyPercent(id,5*factor);break;
   case REACTOR_SPECIALIST:s.getFluxCapacity().modifyPercent(id,4*factor);s.getFluxDissipation().modifyPercent(id,2*factor);break;
   case PROPULSION_ENGINEER:s.getAcceleration().modifyPercent(id,3*factor);s.getDeceleration().modifyPercent(id,3*factor);s.getTurnAcceleration().modifyPercent(id,3*factor);s.getMaxTurnRate().modifyPercent(id,3*factor);break;
   case PHASE_SYSTEMS:s.getPhaseCloakActivationCostBonus().modifyMult(id,1-.04f*factor);s.getDynamic().getMod(Stats.PHASE_CLOAK_SPEED_MOD).modifyMult(id,1+.03f*factor);break;
