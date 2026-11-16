@@ -8,8 +8,9 @@ import com.fs.starfarer.api.ui.*;
 public class OfficerFleetReport extends BaseIntelPlugin {
  private final SectorEntityToken location;private final String description;
  public OfficerFleetReport(SectorEntityToken location,String description){this.location=location;this.description=description;endAfterDelay(7);}
- public String getName(){return "First Officer intelligence report";}public String getIcon(){return Global.getSettings().getSkillSpec("sensors").getSpriteName();}
+ public String getName(){return "Command Crew intelligence report";}public String getIcon(){return Global.getSettings().getSkillSpec("sensors").getSpriteName();}
  public SectorEntityToken getMapLocation(SectorMapAPI map){return location;}
  public void createSmallDescription(TooltipMakerAPI text,float w,float h){text.addPara(description,0);text.addPara("Last reported position. This report expires after 7 days and does not track subsequent movement.",5);}
 }
+
 

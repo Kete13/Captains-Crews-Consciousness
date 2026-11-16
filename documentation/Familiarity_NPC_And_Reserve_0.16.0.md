@@ -1,8 +1,8 @@
-# Familiarity, NPC first officers and reserve recruitment — 0.16.0
+# Familiarity, NPC Command Crew and reserve recruitment — 0.16.0
 
 ## Captain familiarity
 
-Each first officer stores active service days separately for every captain they serve. Moving both people to another ship preserves their relationship. Switching captains starts or resumes that particular pairing. Time apart does not decay familiarity.
+Each Command Crew stores active service days separately for every captain they serve. Moving both people to another ship preserves their relationship. Switching captains starts or resumes that particular pairing. Time apart does not decay familiarity.
 
 The multiplier is `0.5 + 2.5 × (1 − exp(−activeDays / 120))`:
 
@@ -24,7 +24,7 @@ Ordinary ship-role benefits, including the role's carrier fighter bonuses, are m
 
 ## NPC crews
 
-Approximately one in three eligible human-captained NPC ships receive a first officer. Default/unnamed captains, AI-core commands, automated ships, fighter wings and stations are excluded. A captain/ship's first yes/no roll is saved, preventing repeated inflation or encounters from rerolling it. The officer's identity, portrait, role, advancement and familiarity are retained in that captain's saved memory.
+Approximately one in three eligible human-captained NPC ships receive a Command Crew. Default/unnamed captains, AI-core commands, automated ships, fighter wings and stations are excluded. A captain/ship's first yes/no roll is saved, preventing repeated inflation or encounters from rerolling it. The officer's identity, portrait, role, advancement and familiarity are retained in that captain's saved memory.
 
 Initial familiarity spans ×0.5–×3. Pirates, Independents and the Luddic Path use a high-weighted distribution. The Hegemony, Tri-Tachyon, Persean League, Sindrian Diktat and Luddic Church use a low-weighted distribution; unknown/modded factions use a balanced distribution. All three groups can draw values throughout the range. Active NPC fleets in the current location continue accruing service; initial values represent their prior service.
 
@@ -32,7 +32,7 @@ NPC officers apply ordinary ship-role bonuses and appear beside their ships in c
 
 ## Debug Escape navigation
 
-Escape returns to the parent in the captain instant-recruitment and conversation-debug submenus, leaves the root debug console for the bar, returns through the first-officer debug faction/role hierarchy, and closes the debug recruitment directory back to its parent. Directory Escape is consumed and processed once.
+Escape returns to the parent in the captain instant-recruitment and conversation-debug submenus, leaves the root debug console for the bar, returns through the Command Crew debug faction/role hierarchy, and closes the debug recruitment directory back to its parent. Directory Escape is consumed and processed once.
 
 ## Full captain roster
 

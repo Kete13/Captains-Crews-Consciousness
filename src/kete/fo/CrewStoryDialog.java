@@ -8,7 +8,7 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import legendaryhulls.LegendRecruitment;
 public class CrewStoryDialog implements InteractionDialogPlugin {
  public static final String[] TITLE={"The names behind the doors","Tools that can answer","What the silence means","The last transport","The other column"};
- // Alternating first officer and captain/player. Each exchange is authored, not random chatter.
+ // Alternating Command Crew and captain/player. Each exchange is authored, not random chatter.
  public static final String[][] LINES={
  {"Nadia Serrat: You still count the Wolves before you answer the fleet channel.","Corvin Rook: It is a habit.","Nadia Serrat: Mine is counting people. The pressure doors have names written inside them now.","Corvin Rook: I thought those were maintenance marks.","Nadia Serrat: They are. A door that sticks is a problem. A door with three people behind it is a priority.","Corvin Rook: Send me the list. We will make time before the next departure."},
  {"Oren Tal: ECHO asked whether a maintenance drone minds being switched off.","Dr. Selene Arct: What did you tell them?","Oren Tal: That this drone has no evidence of a continuing experience. And that I would change my answer if we found some.","Dr. Selene Arct: They are learning to ask for a distinction instead of assuming it.","Oren Tal: So am I. Nobody gets called a tool merely because I know how their interface works.","Dr. Selene Arct: I would like that included in the next diagnostic protocol."},

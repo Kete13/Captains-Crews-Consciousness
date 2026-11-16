@@ -7,7 +7,7 @@ public class NamedCrewSkills {
   protected abstract int who();
   public void apply(MutableShipStatsAPI s,ShipAPI.HullSize size,String id,float level){}
   public void unapply(MutableShipStatsAPI s,ShipAPI.HullSize size,String id){}
-  public String getEffectDescription(float level){return NamedCrew.EFFECT[who()]+" Requires assignment as this ship's first officer.";}
+  public String getEffectDescription(float level){return NamedCrew.EFFECT[who()]+" Requires assignment as this ship's Command Crew.";}
   public String getEffectPerLevelDescription(){return null;}
   public LevelBasedEffect.ScopeDescription getScopeDescription(){return LevelBasedEffect.ScopeDescription.PILOTED_SHIP;}
  }

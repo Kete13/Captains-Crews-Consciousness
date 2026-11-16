@@ -18,7 +18,7 @@ public final class RefitAssignments {
             return "Choose a ship in your active fleet.";
         if (member.getCaptain() == null || member.getCaptain().isDefault() || member.getCaptain().isAICore() || Misc.isAutomated(edited))
             return "Assign a captain.";
-        if (member.isMothballed()) return "Reactivate this ship before assigning first officers.";
+        if (member.isMothballed()) return "Reactivate this ship before assigning Command Crew.";
         if (member.getId().equals(officer.ship)) return "Already assigned here.";
         if (officer.role.carrierRole()) {
             int bays = edited.getHullSpec().getFighterBays();
