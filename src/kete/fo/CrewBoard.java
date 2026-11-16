@@ -140,7 +140,7 @@ public class CrewBoard extends BaseIntelPlugin {
    else if(id.equals("free"))freeOnly=!freeOnly;
    else if(id.equals("size"))sizeFilter=(sizeFilter+1)%SIZES.length;else if(id.equals("sort"))sortBySize=!sortBySize;
    else if(id.equals("cancel")){selectedOfficer=null;pickShip=null;pickDept=null;}
-   else if(id.equals("unassign")){Plugin.Officer o=find(selectedOfficer);if(o!=null){o.ship=null;Plugin.sync(true);message=o.person.getNameString()+" unassigned.";}selectedOfficer=null;}
+   else if(id.equals("unassign")){Plugin.Officer o=find(selectedOfficer);if(o!=null){CaptainCrew.unassign(o);Plugin.sync(true);message=o.person.getNameString()+" unassigned.";}selectedOfficer=null;}
    else if(id.startsWith("pick:")){String key=id.substring(5);selectedOfficer=key.equals(selectedOfficer)?null:key;pickShip=null;pickDept=null;}
    else if(id.startsWith("slot:")){String[] p=id.split(":");FleetMemberAPI m=Plugin.member(p[1]);Department d=Department.valueOf(p[2]);Plugin.Officer sel=find(selectedOfficer);
     if(sel!=null){String err=Plugin.validateAssignment(sel,m);if(err==null&&Department.of(sel.role)!=d)err="That officer belongs to a different department.";if(err==null){Plugin.assign(sel,m);message=sel.person.getNameString()+" assigned to "+m.getShipName()+".";selectedOfficer=null;}else message=err;}

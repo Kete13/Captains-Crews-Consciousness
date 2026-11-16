@@ -48,7 +48,7 @@ public class Manager extends BaseIntelPlugin {
  public void createConfirmationPrompt(Object id,TooltipMakerAPI t){OfficerRow.text(t,"Permanently dismiss this Command Crew member?",0);}
  public void buttonPressConfirmed(Object data,IntelUIAPI ui){String id=String.valueOf(data);message="";Plugin.State s=Plugin.state();
   if("back".equals(id)){selected=null;portraitMode=false;}else if("portraits".equals(id)){portraitMode=true;}else if("closePortrait".equals(id))portraitMode=false;
-  else if("unassign".equals(id)&&selected!=null){selected.ship=null;Plugin.sync(true);}else if("dismiss".equals(id)&&selected!=null){s.roster.remove(selected);selected=null;Plugin.sync(true);}
+  else if("unassign".equals(id)&&selected!=null){CaptainCrew.unassign(selected);Plugin.sync(true);}else if("dismiss".equals(id)&&selected!=null){s.roster.remove(selected);selected=null;Plugin.sync(true);}
   else if(id.startsWith("manage:")){for(Plugin.Officer o:s.roster)if(o.person.getId().equals(id.substring(7))){selected=o;portraitMode=false;}}
   else if(id.startsWith("ship:")&&selected!=null){String error=Plugin.assign(selected,Plugin.member(id.substring(5)));message=error==null?"Assignment updated.":error;}
   else if(id.startsWith("hire:")){com.fs.starfarer.api.campaign.econ.MarketAPI m=Plugin.currentMarket();if(Plugin.marketAllowed(m)){List<Plugin.Officer> p=Plugin.pool("market:"+m.getId(),m.getFaction(),6);for(Plugin.Officer o:new ArrayList<Plugin.Officer>(p))if(o.person.getId().equals(id.substring(5)))Plugin.recruit(o,p);}else message="Dock at a populated market to recruit.";}

@@ -63,6 +63,8 @@ public class RefitCrewBox implements EveryFrameScript {
         if(Plugin.member(current.getId())==null){detach();return;}
         if(member!=null&&!member.getId().equals(current.getId()))detach();
         member=current;variant=adder.getVariant();
+        boolean needsCrewLink=!Plugin.assigned(member.getId()).isEmpty()||!FleetSupport.leaders().isEmpty();
+        if(variant.hasHullMod(Plugin.MOD)!=needsCrewLink)RefitAssignments.align(member,variant);
         if(picker!=null)picker.observeRefit(member,variant);
         if(closeRequested){closePopup();closeRequested=false;}
         try{

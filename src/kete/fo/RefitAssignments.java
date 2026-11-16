@@ -40,6 +40,7 @@ public final class RefitAssignments {
         if (error != null) return error;
         String previous = officer.ship;
         officer.ship = member.getId();
+        CaptainCrew.bind(officer, member);
         align(member, edited);
         refreshPreviousShip(previous, member.getId());
         return null;
@@ -48,7 +49,7 @@ public final class RefitAssignments {
     public static String unassign(Plugin.Officer officer, FleetMemberAPI member, ShipVariantAPI edited) {
         if (Plugin.state() == null || officer == null || !Plugin.state().roster.contains(officer) || member == null || edited == null || !member.getId().equals(officer.ship))
             return "This officer is no longer assigned to this ship.";
-        officer.ship = null;
+        CaptainCrew.unassign(officer);
         align(member, edited);
         return null;
     }
