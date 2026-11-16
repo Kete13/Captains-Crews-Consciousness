@@ -39,7 +39,7 @@ The equivalent NPC service path is covered as well.
   the existing migration function; it is not an engine save-file round-trip.
 - Production and available test sources compiled targeting Java 8 against the
   local 0.98a-RC7 API and LunaLib. Declared compatibility remains 0.98.5a-RC4.
-- Broader run: 29 of 32 suites passed. Three failures also reproduce on the
+- Broader run: 30 of 33 suites passed. Three failures also reproduce on the
   unmodified production baseline: RoadmapTests/ThreeOfficerTests still assert
   fixed three-slot capacity despite configurable capacity, and NotesUpdateTests
   expects an older Fleet-badge UI hook. They are not fixed in this scoped PR.
@@ -74,6 +74,34 @@ STARSECTOR_CORE=/path/to/starsector-core LUNALIB_JAR=/path/to/LunaLib.jar \
 6. Check staff in an NPC fleet while it remains in the player's current
    campaign location, including after a battle. Off-screen service remains
    outside this system's existing scope.
+
+## Campaign judder follow-up
+
+The supplied starsector(9).log has no repeating runtime error in the latest
+session that establishes the cause of the map judder. No in-game frame timings
+or profiler samples are available, so the visible symptom is not claimed fixed.
+
+A headless operation-count test identified avoidable work in the now-resumed
+half-second synchronisation path: a 30-ship forced refresh materialised the
+player fleet list **1,052 times**. A snapshot scoped to the synchronous refresh
+reduces that to **one** list copy and provides indexed member lookups. It is
+released in a finally block, including on an exception, and never saved or
+reused by a later update.
+
+Familiarity-only changes previously also triggered full updateStats calls,
+rerunning installed hullmods. Separate structural and talent signatures now
+let this path update only ordinary role modifiers. Captain, crew identity,
+role, advancement, traits, affinity and fleet-support changes still trigger the
+full rebuild; explicit force refreshes still rebuild too. The same talent
+rounding and update interval are retained, and no campaign progress is paused.
+
+CampaignSyncWorkTests verifies the operation counts, zero full rebuilds on a
+familiarity-only refresh, cache cleanup and new/unassigned member visibility.
+It compares direct versus forced full-refresh stat values for every current
+recruitable role. For in-game testing, use the same fleet and route before and
+after this PR update, at normal and accelerated time, and verify familiarity
+continues to grow. If the map still judders, actual frame-time profiling is
+needed to separate remaining work here from other mods.
 
 ## Release and sign-off
 
