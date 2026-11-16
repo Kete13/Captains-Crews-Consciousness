@@ -8,10 +8,11 @@ stored engine reference; the active state is separately available through
 `Global.getCurrentState()`. Engine existence is therefore not a reliable
 campaign-versus-combat check.
 
-The focused regression runs the actual `Plugin.Sync` in `GameState.CAMPAIGN`
+At the original growth rate, the focused regression ran the actual `Plugin.Sync` in `GameState.CAMPAIGN`
 with a retained engine reference. Before the fix, 30 simulated campaign days
-leave active service at **0 days**. With the fix, the same scenario records
-**30 days**, updates the multiplier/display, and refreshes the ship's talent.
+left progress at **0 days**. The original fix recorded **30 days**. Following
+the approved tenfold slowdown below, that same service duration now adds
+**3 legacy progress units**; the test uses the new expected value.
 The equivalent NPC service path is covered as well.
 
 ## Changes and compatibility
@@ -20,9 +21,9 @@ The equivalent NPC service path is covered as well.
   `GameState.COMBAT` check.
 - Continue suspending player and NPC service during actual combat; retained
   engines no longer block subsequent campaign updates.
-- Keep the 0.5-to-3.0 diminishing-return curve, active-service rules, named
-  established pairings, update intervals, salary, role bonuses and all saved
-  keys/fields unchanged. This does not implement automatic captain/crew moves.
+- Retain the underlying diminishing-return curve, active-service rules, named
+  established pairings, update intervals, salary, role bonuses and saved
+  keys/fields. The later owner-approved tier/rate change is described below. This does not implement automatic captain/crew moves.
 - Keep the default debug setting off. No historical time is backfilled: a
   frozen save resumes from its saved relationship histories after updating.
 - Include a rebuilt `jars/HeroHulls.jar` from the production source.
@@ -39,7 +40,7 @@ The equivalent NPC service path is covered as well.
   the existing migration function; it is not an engine save-file round-trip.
 - Production and available test sources compiled targeting Java 8 against the
   local 0.98a-RC7 API and LunaLib. Declared compatibility remains 0.98.5a-RC4.
-- Broader run: 30 of 33 suites passed. Three failures also reproduce on the
+- Broader run: 31 of 34 suites passed. Three failures also reproduce on the
   unmodified production baseline: RoadmapTests/ThreeOfficerTests still assert
   fixed three-slot capacity despite configurable capacity, and NotesUpdateTests
   expects an older Fleet-badge UI hook. They are not fixed in this scoped PR.
@@ -102,6 +103,32 @@ recruitable role. For in-game testing, use the same fleet and route before and
 after this PR update, at normal and accelerated time, and verify familiarity
 continues to grow. If the map still judders, actual frame-time profiling is
 needed to separate remaining work here from other mods.
+
+## Owner-approved tier and growth-rate update
+
+- Ordinary talent now uses completed 0.5 familiarity tiers: x0.5, x1.0, x1.5,
+  x2.0, x2.5 and the existing x3.0 cap. Partial progress never grants a partial
+  tier (for example, 1.27 gives x1.0). The underlying diminishing-return curve
+  and cap behavior are retained; higher tiers continue taking longer.
+- Each future calendar day of eligible service adds **0.1 legacy progress
+  units**, so future progress accrual is ten times slower for player and NPC
+  crews. Existing saved history values are not reset or rescaled. The saved
+  field remains named serviceDays for compatibility; after this change it is
+  a progress accumulator, not a literal count of calendar service days.
+- The UI therefore replaces the old day count with the effective multiplier,
+  next threshold and percentage towards it. Established named partnerships
+  still start at x3.0. Other ordinary/signature/fleet-support rules are unchanged.
+- daysFor remains an inverse-progress helper for NPC seeds/tests. It rounds the
+  inverse result upward by a float ULP if needed so an exact seeded threshold
+  is not accidentally placed below that threshold due to floating-point error.
+- Existing progress is retained, but ordinary bonuses round down to the last
+  completed tier. New x0.5 pairings reach x1.0 after about 268 calendar service
+  days. Time to later tiers still has diminishing returns.
+- FamiliarityTierTests covers exact thresholds, below-threshold behavior,
+  tenfold future progress, saved-history retention, stable interim bonuses,
+  live tier activation and established named partners. Performance parity tests
+  deliberately cross a tier, and the actual player/NPC campaign tests use the
+  slower expected accrual. No in-game playtest of this balance change occurred.
 
 ## Release and sign-off
 
