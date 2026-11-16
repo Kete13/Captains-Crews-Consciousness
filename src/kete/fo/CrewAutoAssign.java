@@ -34,6 +34,26 @@ public final class CrewAutoAssign {
   }
   return beam.get(0);
  }
+ /** Exact maximum matching of remaining legal slots; zero/capped benefit is not an exclusion. */
+ static Plan fillRemaining(List<List<Choice>> options,int[] capacity,Plan initial){
+  int n=options.size(),ships=capacity.length,depts=Department.values().length;
+  int shipStart=n+ships*depts,source=shipStart+ships,sink=source+1,size=sink+1;
+  int[][] residual=new int[size][size];List<List<Integer>> edges=new ArrayList<List<Integer>>();for(int i=0;i<size;i++)edges.add(new ArrayList<Integer>());
+  for(int i=0;i<n;i++)if(initial.placements[i]<0){edge(edges,residual,source,i,1);for(Choice c:options.get(i))if((initial.masks[c.ship]&(1<<c.department))==0)edge(edges,residual,i,n+c.ship*depts+c.department,1);}
+  for(int j=0;j<ships;j++){for(int d=0;d<depts;d++)if((initial.masks[j]&(1<<d))==0)edge(edges,residual,n+j*depts+d,shipStart+j,1);edge(edges,residual,shipStart+j,sink,Math.max(0,capacity[j]-initial.counts[j]));}
+  while(true){int[] parent=new int[size];Arrays.fill(parent,-1);parent[source]=source;ArrayDeque<Integer> queue=new ArrayDeque<Integer>();queue.add(source);
+   while(!queue.isEmpty()&&parent[sink]<0){int v=queue.remove();for(int w:edges.get(v))if(parent[w]<0&&residual[v][w]>0){parent[w]=v;queue.add(w);}}
+   if(parent[sink]<0)break;for(int v=sink;v!=source;v=parent[v]){residual[parent[v]][v]--;residual[v][parent[v]]++;}
+  }
+  Plan result=new Plan(initial);for(int i=0;i<n;i++)if(initial.placements[i]<0)for(Choice c:options.get(i)){int slot=n+c.ship*depts+c.department;if(residual[slot][i]>0){result.placements[i]=c.ship;result.counts[c.ship]++;result.masks[c.ship]|=1<<c.department;result.placed++;break;}}
+  return result;
+ }
+ private static void edge(List<List<Integer>> edges,int[][] residual,int a,int b,int count){edges.get(a).add(b);edges.get(b).add(a);residual[a][b]=count;}
+ public static String unassignAll(){
+  if(!Plugin.fleetReady()||Plugin.state()==null)return "Crew assignment is unavailable.";
+  int count=0;for(Plugin.Officer o:Plugin.state().roster){if(o.ship!=null||o.crewCaptain!=null)count++;CaptainCrew.unassign(o);}
+  Plugin.sync(true);return count+" officer(s) unassigned. Captain associations released; familiarity history preserved.";
+ }
  private static void offer(PriorityQueue<Plan> best,Plan p){if(best.size()<BEAM_WIDTH)best.add(p);else if(ORDER.compare(p,best.peek())<0){best.poll();best.add(p);}}
  static boolean idle(Plugin.Officer o){return o.ship==null||Plugin.member(o.ship)==null;}
  static boolean available(Plugin.Officer o){return o.role!=null&&idle(o)&&o.crewCaptain==null;}
@@ -74,17 +94,12 @@ public final class CrewAutoAssign {
     if(direct<=EPS&&(support<=baseline.leaders[o.role.ordinal()]+EPS||fleetFit(o.role,recipients,ship,max)<=EPS))continue;
     row.add(new Choice(i,Department.of(o.role).ordinal(),o.role.ordinal(),direct,support,fleetFit(o.role,recipients,ship,max),o.person.getId()));}options.add(row);}
   Plan result=solve(options,capacity,baseline);
-  // Malfunction protection is conditional: zero current risk must not strand a valid specialist.
-  // Keep every productive placement fixed, then use spare engineering slots for standby protection.
-  List<List<Choice>> standby=new ArrayList<List<Choice>>();
-  for(int i=0;i<officers.size();i++){List<Choice> row=new ArrayList<Choice>();Plugin.Officer o=officers.get(i);
-   if(result.placements[i]<0&&o.role==Role.CHIEF_ENGINEER)for(int j=0;j<ships.size();j++)if(Plugin.validateAssignment(o,ships.get(j).member)==null)
-    row.add(new Choice(j,Department.of(o.role).ordinal(),o.role.ordinal(),1,0,0,o.person.getId()));
-   standby.add(row);
-  }
-  int productive=result.placed;result=solve(standby,capacity,result);int standbyCount=result.placed-productive;
+  List<List<Choice>> remaining=new ArrayList<List<Choice>>();
+  for(Plugin.Officer o:officers){List<Choice> row=new ArrayList<Choice>();for(int j=0;j<ships.size();j++)if(Plugin.validateAssignment(o,ships.get(j).member)==null)
+   row.add(new Choice(j,Department.of(o.role).ordinal(),o.role.ordinal(),0,0,0,o.person.getId()));remaining.add(row);}
+  int productive=result.placed;result=fillRemaining(remaining,capacity,result);int standbyCount=result.placed-productive;
   Set<String> covered=new HashSet<String>();int done=0,affinity=0,familiar=0;for(int i=0;i<officers.size();i++){int j=result.placements[i];if(j<0)continue;Plugin.Officer o=officers.get(i);FleetMemberAPI m=ships.get(j).member;if(!available(o)||Plugin.validateAssignment(o,m)!=null)continue;o.ship=m.getId();CaptainCrew.bind(o,m);done++;covered.add(m.getId());if(Affinity.matches(o,m))affinity++;if(Familiarity.factor(o,m)>Familiarity.MIN)familiar++;}
   if(done>0)Plugin.sync(true);
-  return done+" officer(s) assigned across "+covered.size()+" ship(s). "+affinity+" affinity match(es); "+familiar+" familiar pairing(s). "+(officers.size()-done)+" left idle."+(standbyCount>0?" "+standbyCount+" malfunction specialist(s) assigned on standby.":"")+(linked>0?" "+linked+" captain-linked reserve crew preserved.":"");
+  return done+" officer(s) assigned across "+covered.size()+" ship(s). "+affinity+" affinity match(es); "+familiar+" familiar pairing(s). "+(officers.size()-done)+" left idle."+(standbyCount>0?" "+standbyCount+" additional officer(s) assigned to remaining compatible slots.":"")+(linked>0?" "+linked+" captain-linked reserve crew preserved.":"");
  }
 }

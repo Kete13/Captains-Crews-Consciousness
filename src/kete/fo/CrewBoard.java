@@ -47,13 +47,14 @@ public class CrewBoard extends BaseIntelPlugin {
   TooltipMakerAPI top=panel.createUIElement(w-8,64,false);top.addSectionHeading("Crew board",Alignment.MID,0);
   if(!Plugin.fleetReady()||Plugin.state()==null){OfficerRow.text(top,"The crew board is available once the campaign has loaded.",6);panel.addUIElement(top).inTL(0,0);return;}
   Plugin.State s=Plugin.state();
-  float bx=0;TooltipMakerAPI bar=panel.createUIElement(w-8,28,false);
+  float bx=0;TooltipMakerAPI bar=panel.createUIElement(w-8,56,false);
   bar.addButton("Auto-assign idle officers","auto",190,24,0).getPosition().inTL(0,4);
   bar.addButton(freeOnly?"Free slots: ON":"Free slots: off","free",130,24,0).getPosition().inTL(198,4);
   bar.addButton(SIZES[sizeFilter],"size",110,24,0).getPosition().inTL(336,4);
   bar.addButton(sortBySize?"Sort: size":"Sort: name","sort",100,24,0).getPosition().inTL(454,4);
+  bar.addButton("Unassign all","unassignAll",130,24,0).getPosition().inTL(0,30);
   panel.addUIElement(top).inTL(0,0);panel.addUIElement(bar).inTL(0,24);
-  float bodyY=56,bodyH=h-bodyY-30;
+  float bodyY=84,bodyH=h-bodyY-30;
   float leftW=Math.min(w-300,700),rightW=w-leftW-16;
   final Plugin.Officer sel=find(selectedOfficer);
   final FleetMemberAPI pickedShip=pickShip==null?null:Plugin.member(pickShip);
@@ -134,6 +135,7 @@ public class CrewBoard extends BaseIntelPlugin {
   String id=String.valueOf(data);message="";Plugin.State s=Plugin.state();
   if(s!=null){
    if(id.equals("auto"))message=CrewAutoAssign.assignIdle();
+   else if(id.equals("unassignAll")){message=CrewAutoAssign.unassignAll();selectedOfficer=null;pickShip=null;pickDept=null;}
    else if(id.equals("free"))freeOnly=!freeOnly;
    else if(id.equals("size"))sizeFilter=(sizeFilter+1)%SIZES.length;else if(id.equals("sort"))sortBySize=!sortBySize;
    else if(id.equals("cancel")){selectedOfficer=null;pickShip=null;pickDept=null;}

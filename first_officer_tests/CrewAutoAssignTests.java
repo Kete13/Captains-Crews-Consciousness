@@ -42,7 +42,7 @@ public class CrewAutoAssignTests extends BridgeCrewTests {
   reset();a=new Ship("a",HullSize.CRUISER);b=new Ship("b",HullSize.CRUISER);a.captain=person(true);b.mothballed=true;o=officer(Role.HELM);CrewAutoAssign.assignIdle();ok(o.ship==null,"captainless and mothballed ships excluded");
   reset();a=new Ship("a",HullSize.CRUISER);o=officer(Role.PHASE_SYSTEMS);CrewAutoAssign.assignIdle();ok(o.ship==null,"phase validation enforced");
   reset();a=new Ship("a",HullSize.CRUISER);a.stats.api.getNumFighterBays().setBaseValue(0);o=officer(Role.FLIGHT);CrewAutoAssign.assignIdle();ok(o.ship==null,"carrier validation enforced");
-  reset();a=new Ship("a",HullSize.CRUISER);o=officer(Role.MISSILE_SPECIALIST);CrewAutoAssign.assignIdle();ok(o.ship==null,"missile specialist not wasted on unarmed hull");
+  reset();a=new Ship("a",HullSize.CRUISER);o=officer(Role.MISSILE_SPECIALIST);CrewAutoAssign.assignIdle();ok(a.id.equals(o.ship),"legal zero-current-benefit specialist fills spare slot");
   CrewAutoAssign.ShipFit fit=new CrewAutoAssign.ShipFit(a.api);ok(fit.fit[Role.SHIELDS.ordinal()]==0&&fit.fit[Role.GUNNERY.ordinal()]==0,"shieldless unarmed hull has no shield or weapon utility");
  }
  static void capabilities() throws Exception {
@@ -61,7 +61,7 @@ public class CrewAutoAssignTests extends BridgeCrewTests {
  static void standbyMalfunction(){
   reset();Ship a=new Ship("a",HullSize.CRUISER);a.stats.api.getWeaponMalfunctionChance().setBaseValue(0);a.stats.api.getEngineMalfunctionChance().setBaseValue(0);
   Plugin.Officer o=officer(Role.CHIEF_ENGINEER);Familiarity.history(o).clear();String summary=CrewAutoAssign.assignIdle();
-  ok(a.id.equals(o.ship),"no-affinity unfamiliar malfunction specialist fills valid spare slot at zero risk");ok(summary.contains("1 malfunction specialist(s) assigned on standby"),"standby placement reported");
+  ok(a.id.equals(o.ship),"no-affinity unfamiliar malfunction specialist fills valid spare slot at zero risk");ok(summary.contains("1 additional officer(s) assigned to remaining compatible slots"),"standby placement reported");
   ok(CrewAutoAssign.assignIdle().startsWith("0 officer"),"standby placement stable on repeat");
   reset();a=new Ship("a",HullSize.CRUISER);a.stats.api.getWeaponMalfunctionChance().setBaseValue(0);a.stats.api.getEngineMalfunctionChance().setBaseValue(0);
   Plugin.Officer chief=officer(Role.CHIEF_ENGINEER),reactor=officer(Role.ENGINEERING);String result=CrewAutoAssign.assignIdle();
@@ -69,6 +69,17 @@ public class CrewAutoAssignTests extends BridgeCrewTests {
   reset();a=new Ship("a",HullSize.CRUISER);Ship b=new Ship("b",HullSize.CRUISER);a.stats.api.getWeaponMalfunctionChance().setBaseValue(0);a.stats.api.getEngineMalfunctionChance().setBaseValue(0);
   chief=officer(Role.CHIEF_ENGINEER);CrewAutoAssign.assignIdle();ok(b.id.equals(chief.ship),"real malfunction protection preferred over standby zero-risk hull");
   reset();a=new Ship("a",HullSize.CRUISER);a.captain=person(true);chief=officer(Role.CHIEF_ENGINEER);CrewAutoAssign.assignIdle();ok(chief.ship==null,"standby still requires eligible captain");
+ }
+ static void allLegalAndUnassign(){
+  reset();Ship a=new Ship("a",HullSize.CRUISER);a.stats.api.getAutofireAimAccuracy().setBaseValue(1);Plugin.Officer fire=officer(Role.FIRE_CONTROL);Familiarity.history(fire).clear();
+  CrewAutoAssign.assignIdle();ok(a.id.equals(fire.ship),"capped fire control still assigned without affinity or familiarity");
+  Familiarity.addDays(fire,a.captain,73);String id=a.captain.getId();CrewBoard board=new CrewBoard();board.buttonPressConfirmed("unassignAll",null);
+  ok(fire.ship==null&&fire.crewCaptain==null,"board Unassign all clears placement and captain association");close(Familiarity.history(fire).get(id),73,"Unassign all retains familiarity history");
+  fire.crewCaptain="absent";fire.crewAssociationKnown=true;CrewAutoAssign.unassignAll();ok(fire.crewCaptain==null,"Unassign all releases captain-linked reserve too");
+  CrewAutoAssign.assignIdle();ok(a.id.equals(fire.ship),"released crew can be automatically reassigned");
+  List<List<CrewAutoAssign.Choice>> rows=Arrays.asList(Arrays.asList(c(0,0,0,0,0,"a"),c(1,0,0,0,0,"a")),Arrays.asList(c(0,0,0,0,0,"b")));
+  CrewAutoAssign.Plan p=CrewAutoAssign.fillRemaining(rows,new int[]{1,1},new CrewAutoAssign.Plan(2,2,Role.values().length));ok(p.placed==2&&p.placements[0]==1,"remaining-slot matching reroutes flexible officer to fill scarce match");
+  reset();a=new Ship("a",HullSize.CRUISER);for(Role role:Role.recruitable())officer(role);CrewAutoAssign.assignIdle();for(Plugin.Officer o:Plugin.state().roster)if(o.ship==null)for(com.fs.starfarer.api.fleet.FleetMemberAPI m:fleet)ok(Plugin.validateAssignment(o,m)!=null||o.crewCaptain!=null,"no legal free slot remains for idle unlinked crew");
  }
  static void scaleAndOrder(){
   reset();for(int i=0;i<30;i++)new Ship(String.format("ship%02d",i),HullSize.CRUISER);
@@ -87,5 +98,5 @@ public class CrewAutoAssignTests extends BridgeCrewTests {
   }
  }
  static double brute(List<List<CrewAutoAssign.Choice>> rows,int i,boolean[] used,int[] counts,double direct,double support){if(i==rows.size())return direct+.2*support;double best=brute(rows,i+1,used,counts,direct,support);for(CrewAutoAssign.Choice c:rows.get(i))if(!used[c.ship]){used[c.ship]=true;best=Math.max(best,brute(rows,i+1,used,counts,direct+c.direct+.15,Math.max(support,c.support)));used[c.ship]=false;}return best;}
- public static void main(String[] args) throws Exception {init();matching();support();fitting();capabilities();exhaustive();standbyMalfunction();scaleAndOrder();System.out.println("PASS: "+checks+" auto-assignment checks");}
+ public static void main(String[] args) throws Exception {init();matching();support();fitting();capabilities();exhaustive();standbyMalfunction();allLegalAndUnassign();scaleAndOrder();System.out.println("PASS: "+checks+" auto-assignment checks");}
 }
