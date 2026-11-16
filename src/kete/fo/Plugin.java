@@ -17,7 +17,7 @@ public class Plugin extends BaseModPlugin {
  public static boolean debugOfficerRecruitment=false;
  public static float salary=50, promotionChance=.0625f, captainSize=36, crewScale=.8f;
  // Keep original class names and fields so 0.1.0 saves can be migrated.
- public static class Officer { public PersonAPI person; public String skill; public int rank; public int advancement; public String ship; public Role role; public String source,story,background,affinity;public List<Trait> traits=new ArrayList<Trait>(); public boolean announced; public Map<String,Float> serviceDays=new HashMap<String,Float>();public int familiarityModel; }
+ public static class Officer { public PersonAPI person; public String crewCaptain,crewCaptainName,crewPlacement,crewTransferWarning; public boolean crewAssociationKnown; public String skill; public int rank; public int advancement; public String ship; public Role role; public String source,story,background,affinity;public List<Trait> traits=new ArrayList<Trait>(); public boolean announced; public Map<String,Float> serviceDays=new HashMap<String,Float>();public int familiarityModel; }
  public static class Pool {public List<Officer> people=new ArrayList<Officer>();public int month;}
  public static class State {
   public List<Officer> roster=new ArrayList<Officer>(),candidates=new ArrayList<Officer>();public int month=-1,version;
@@ -105,7 +105,7 @@ public class Plugin extends BaseModPlugin {
   if(crew.size()>=slots(m))return "All "+slots(m)+" officer positions are filled. Unassign an officer first.";
   return null;
  }
- public static String assign(Officer o,FleetMemberAPI m){String error=validateAssignment(o,m);if(error!=null)return error;o.ship=m.getId();sync(true);return null;}
+ public static String assign(Officer o,FleetMemberAPI m){String error=validateAssignment(o,m);if(error!=null)return error;o.ship=m.getId();CaptainCrew.bind(o,m);sync(true);return null;}
  public static Officer generate(FactionAPI faction,Random random,String source){Officer o=new Officer();o.person=faction.createRandomPerson(random);if(faction.getId()!=null)o.person.setFaction(faction.getId());OfficerPortraits.select(o,faction,random);for(MutableCharacterStatsAPI.SkillLevelAPI skill:o.person.getStats().getSkillsCopy())o.person.getStats().setSkillLevel(skill.getSkill().getId(),0);o.person.getStats().setLevel(1);o.role=Affinity.chooseRole(faction,random);Affinity.assign(o,faction,random);o.source=source.startsWith("market:")?"Port personnel office":source.startsWith("bar:")?"Bar encounter":source.startsWith("contact:")?"Military recommendation":source;o.story=o.role.background;return o;}
  public static int colonyCount(int roll){return roll<25?0:roll<75?1:2;}
  public static List<Officer> pool(String key,FactionAPI faction,int count){State s=state();Pool p=s.pools.get(key);int month=month();if(p==null||p.month!=month||(key.startsWith("market:")&&p.people.size()>2)){p=new Pool();p.month=month;Random random=new Random(977L*month+key.hashCode());if(key.startsWith("market:"))count=colonyCount(random.nextInt(100));for(int i=0;i<count;i++)p.people.add(generate(faction,random,key));s.pools.put(key,p);}return p.people;}
@@ -116,6 +116,7 @@ public class Plugin extends BaseModPlugin {
  public static void sync(boolean force){
   State s=state();if(s==null||Global.getSector().getPlayerFleet()==null)return;
   FleetSnapshot previous=refreshFleet.get();refreshFleet.set(new FleetSnapshot());try{
+  CaptainCrew.reconcile();
   String supportSignature=FleetSupport.signature();boolean supportPresent=!supportSignature.isEmpty();
   for(FleetMemberAPI m:members()){
    List<Officer> crew=assigned(m.getId());Set<Department> occupied=new HashSet<Department>();int n=0;for(Officer o:crew){if(o.role==null||occupied.contains(Department.of(o.role))||n>=slots(m)){o.ship=null;continue;}occupied.add(Department.of(o.role));n++;}
