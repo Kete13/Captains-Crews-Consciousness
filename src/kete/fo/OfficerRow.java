@@ -21,7 +21,7 @@ public final class OfficerRow {
     }
     public static LabelAPI bonus(TooltipMakerAPI tooltip,String prefix,String value,float pad){LabelAPI label=tooltip.addPara(prefix+value,pad);if(label!=null){label.setHighlight(value);label.setHighlightColor(BONUS);}return label;}
     public static void traits(TooltipMakerAPI tooltip,final Plugin.Officer officer,float pad,boolean compact){String waiting=CaptainCrew.reserveStatus(officer);if(!waiting.isEmpty())text(tooltip,waiting,pad);text(tooltip,compact?Familiarity.shortDescription(officer,Familiarity.member(officer)):Familiarity.description(officer,Familiarity.member(officer)),pad);int named=NamedCrew.index(officer);if(named>=0)text(tooltip,"Signature: "+NamedCrew.SKILL[named]+(compact?"":" — "+NamedCrew.EFFECT[named]),pad);text(tooltip,"Traits: "+(compact?Trait.names(officer):Trait.describe(officer)),pad);if(compact&&!Trait.list(officer).isEmpty())tooltip.addTooltipToPrevious(new TooltipMakerAPI.TooltipCreator(){public boolean isTooltipExpandable(Object data){return false;}public float getTooltipWidth(Object data){return 360;}public void createTooltip(TooltipMakerAPI t,boolean expanded,Object data){OfficerRow.text(t,Trait.describe(officer),0);}},TooltipMakerAPI.TooltipLocation.RIGHT);}
-    public static String duty(Plugin.Officer officer){com.fs.starfarer.api.fleet.FleetMemberAPI member=Familiarity.member(officer);return member!=null&&Plugin.active(member).contains(officer)?"Active":"Inactive";}
+    public static String duty(Plugin.Officer officer){com.fs.starfarer.api.fleet.FleetMemberAPI member=Familiarity.member(officer);if(member!=null&&officer.role.phaseRole()&&!member.getHullSpec().isPhase())return "Inactive: requires a phase ship";return member!=null&&Plugin.active(member).contains(officer)?"Active":"Inactive";}
 
     public static String shortBonus(Role role){switch(role){
         case HELM:return "+3% speed; +5% manoeuvrability";case GUNNERY:return "+3% weapon damage";
@@ -32,8 +32,8 @@ public final class OfficerRow {
         case PURSUIT:return "+5% pursuit speed";case GROUND:return "+10 raid ground support";
         case FLIGHT_DECK:return "-5% fighter replacement time";case JUMP:return "-5% fuel consumption";
         case SURGEON:return "-10% ship/fighter crew losses";case STEWARD:return "+5% CR recovery rate";
-        case BALLISTICS:return "+5% projectile velocity";case MISSILES:return "+5% missile ammo";case FIRE_CONTROL:return "+5 pp autofire accuracy";
-        case CHIEF_ENGINEER:return "-10% malfunction chance";case SHIELDS:return "-3% shield damage taken";case REPAIRS:return "-5% component repair time";
+        case BALLISTICS:return "+5% projectile velocity";case MISSILES:return "+5% missile ammo; +3% missile speed";case FIRE_CONTROL:return "+5 pp autofire accuracy";
+        case CHIEF_ENGINEER:return "-10% malfunction chance";case SHIELDS:return "-3% shield damage/upkeep";case REPAIRS:return "+5% hull; -5% component repair time";
         case EXECUTIVE:return "+5% peak-performance time";case EW:return "+1 pp ECM contribution";case SENSORS:return "+5% sensor strength";case CARGO:return "+5% cargo capacity";case HANGAR:return "+5% fighter hull";
         default:return role.bonus;
     }}

@@ -92,7 +92,7 @@ public class Plugin extends BaseModPlugin {
  public static boolean captain(FleetMemberAPI m){return m!=null&&m.getCaptain()!=null&&!m.getCaptain().isDefault()&&!m.getCaptain().isAICore()&&!com.fs.starfarer.api.util.Misc.isAutomated(m.getVariant());}
  public static int slots(FleetMemberAPI m){return m==null||m.isFighterWing()?0:Role.slots(m.getHullSpec().getHullSize());}
  public static List<Officer> assigned(String ship){List<Officer> found=new ArrayList<Officer>();State s=state();if(s!=null&&ship!=null)for(Officer o:s.roster)if(ship.equals(o.ship))found.add(o);return found;}
- public static List<Officer> active(FleetMemberAPI m){if(!fleetReady()||state()==null||m==null)return Collections.emptyList();if(member(m.getId())==null)return NpcCrew.active(m);if(m.isMothballed()||!captain(m))return Collections.emptyList();List<Officer> list=assigned(m.getId());return list.subList(0,Math.min(slots(m),list.size()));}
+ public static List<Officer> active(FleetMemberAPI m){if(!fleetReady()||state()==null||m==null)return Collections.emptyList();if(member(m.getId())==null)return NpcCrew.active(m);if(m.isMothballed()||!captain(m))return Collections.emptyList();List<Officer> list=assigned(m.getId());List<Officer> eligible=new ArrayList<Officer>();for(Officer o:list.subList(0,Math.min(slots(m),list.size())))if(o.role!=null&&(!o.role.phaseRole()||m.getHullSpec().isPhase()))eligible.add(o);return eligible;}
  public static boolean has(FleetMemberAPI m,Role r){for(Officer o:active(m))if(o.role==r)return true;return false;}
  public static String validateAssignment(Officer officer,FleetMemberAPI m){
   if(officer==null||!state().roster.contains(officer))return "Officer is no longer on your roster.";
@@ -100,6 +100,7 @@ public class Plugin extends BaseModPlugin {
   if(!captain(m))return "Assign a captain.";
   if(m.isMothballed())return "Reactivate this ship before assigning Command Crew.";
   if(officer.role.carrierRole()&&m.getStats().getNumFighterBays().getModifiedValue()<=0)return "This role requires a ship with fighter bays.";
+  if(officer.role.phaseRole()&&!m.getHullSpec().isPhase())return "This role requires a phase ship.";
   if(m.getId().equals(officer.ship))return "Already assigned to this ship.";
   List<Officer> crew=assigned(m.getId());for(Officer o:crew)if(Department.of(o.role)==Department.of(officer.role))return "This officer category (border colour) is already filled.";
   if(crew.size()>=slots(m))return "All "+slots(m)+" officer positions are filled. Unassign an officer first.";
