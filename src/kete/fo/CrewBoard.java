@@ -133,10 +133,7 @@ public class CrewBoard extends BaseIntelPlugin {
  public void buttonPressConfirmed(Object data,IntelUIAPI ui){
   String id=String.valueOf(data);message="";Plugin.State s=Plugin.state();
   if(s!=null){
-   if(id.equals("auto")){int done=0;for(Plugin.Officer o:new ArrayList<Plugin.Officer>(s.roster)){if(!idle(o))continue;
-     List<FleetMemberAPI> order=allShips();Collections.sort(order,(a,b)->Plugin.assigned(a.getId()).size()-Plugin.assigned(b.getId()).size());
-     for(FleetMemberAPI m:order)if(Plugin.validateAssignment(o,m)==null){Plugin.assign(o,m);done++;break;}}
-    message=done+" officer(s) assigned automatically.";}
+   if(id.equals("auto"))message=CrewAutoAssign.assignIdle();
    else if(id.equals("free"))freeOnly=!freeOnly;
    else if(id.equals("size"))sizeFilter=(sizeFilter+1)%SIZES.length;else if(id.equals("sort"))sortBySize=!sortBySize;
    else if(id.equals("cancel")){selectedOfficer=null;pickShip=null;pickDept=null;}
