@@ -15,3 +15,4 @@ public enum Trait {
  public static void apply(Plugin.Officer o,MutableShipStatsAPI s){for(Trait t:list(o))switch(t){case PRECISE:Role.damage(s,"kete_fo_trait_precision",1);break;case RESOURCEFUL:s.getSuppliesPerMonth().modifyMult("kete_fo_trait_resources",.99f);break;case DAMAGE_VETERAN:s.getCombatWeaponRepairTimeMult().modifyMult("kete_fo_trait_repair",.95f);s.getCombatEngineRepairTimeMult().modifyMult("kete_fo_trait_repair",.95f);break;case ESCAPE_ARTIST:s.getAcceleration().modifyPercent("kete_fo_trait_escape",2);s.getTurnAcceleration().modifyPercent("kete_fo_trait_escape",2);s.getMaxTurnRate().modifyPercent("kete_fo_trait_escape",2);break;default:break;}}
 }
 
+

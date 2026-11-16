@@ -17,7 +17,7 @@ public class Plugin extends BaseModPlugin {
  public static boolean debugOfficerRecruitment=false;
  public static float salary=50, promotionChance=.0625f, captainSize=36, crewScale=.8f;
  // Keep original class names and fields so 0.1.0 saves can be migrated.
- public static class Officer { public PersonAPI person; public String skill; public int rank; public int advancement; public String ship; public Role role; public String source,story,background,affinity;public List<Trait> traits=new ArrayList<Trait>(); public boolean announced; public Map<String,Float> serviceDays=new HashMap<String,Float>(); }
+ public static class Officer { public PersonAPI person; public String skill; public int rank; public int advancement; public String ship; public Role role; public String source,story,background,affinity;public List<Trait> traits=new ArrayList<Trait>(); public boolean announced; public Map<String,Float> serviceDays=new HashMap<String,Float>();public int familiarityModel; }
  public static class Pool {public List<Officer> people=new ArrayList<Officer>();public int month;}
  public static class State {
   public List<Officer> roster=new ArrayList<Officer>(),candidates=new ArrayList<Officer>();public int month=-1,version;
@@ -54,7 +54,7 @@ public class Plugin extends BaseModPlugin {
   RefitButton.register();
   if(!Global.getSector().hasTransientScript(RefitCrewBox.class))Global.getSector().addTransientScript(new RefitCrewBox());
   if(!Global.getSector().hasTransientScript(FleetOfficerIndicators.class))Global.getSector().addTransientScript(new FleetOfficerIndicators());
-  Sync.signatures.clear();sync(true);
+  Sync.signatures.clear();Sync.talentSignatures.clear();sync(true);
  }
  public static void migrate(State s){
   if(s.escapeDangerShips==null)s.escapeDangerShips=new HashSet<String>();s.escapeDangerShips.clear();
@@ -81,8 +81,14 @@ public class Plugin extends BaseModPlugin {
  public static Role legacyRole(String skill){if(skill==null)return Role.HELM;if(skill.equals("helmsmanship"))return Role.HELM;if(skill.equals("combat_endurance"))return Role.STEWARD;if(skill.equals("point_defense"))return Role.TACTICAL;if(skill.equals("field_modulation")||skill.equals("systems_expertise"))return Role.ENGINEERING;if(skill.equals("impact_mitigation")||skill.equals("damage_control")||skill.equals("polarized_armor"))return Role.DAMAGE_CONTROL;if(skill.equals("ordnance_expert"))return Role.QUARTERMASTER;return Role.GUNNERY;}
  public static int month(){return Global.getSector().getClock().getCycle()*12+Global.getSector().getClock().getMonth();}
  public static boolean fleetReady(){return Global.getSector()!=null&&Global.getSector().getPlayerFleet()!=null&&Global.getSector().getPlayerFleet().getFleetData()!=null;}
- public static List<FleetMemberAPI> members(){if(!fleetReady())return Collections.emptyList();return Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy();}
- public static FleetMemberAPI member(String id){if(id!=null)for(FleetMemberAPI m:members())if(id.equals(m.getId()))return m;return null;}
+ // Scoped to one synchronous refresh; never retained in saves or reused by a later tick.
+ private static final class FleetSnapshot {
+  final List<FleetMemberAPI> members;final Map<String,FleetMemberAPI> byId=new HashMap<String,FleetMemberAPI>();
+  FleetSnapshot(){members=Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy();for(FleetMemberAPI member:members)byId.put(member.getId(),member);}
+ }
+ private static final ThreadLocal<FleetSnapshot> refreshFleet=new ThreadLocal<FleetSnapshot>();
+ public static List<FleetMemberAPI> members(){FleetSnapshot snapshot=refreshFleet.get();if(snapshot!=null)return snapshot.members;if(!fleetReady())return Collections.emptyList();return Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy();}
+ public static FleetMemberAPI member(String id){if(id==null)return null;FleetSnapshot snapshot=refreshFleet.get();if(snapshot!=null)return snapshot.byId.get(id);for(FleetMemberAPI m:members())if(id.equals(m.getId()))return m;return null;}
  public static boolean captain(FleetMemberAPI m){return m!=null&&m.getCaptain()!=null&&!m.getCaptain().isDefault()&&!m.getCaptain().isAICore()&&!com.fs.starfarer.api.util.Misc.isAutomated(m.getVariant());}
  public static int slots(FleetMemberAPI m){return m==null||m.isFighterWing()?0:Role.slots(m.getHullSpec().getHullSize());}
  public static List<Officer> assigned(String ship){List<Officer> found=new ArrayList<Officer>();State s=state();if(s!=null&&ship!=null)for(Officer o:s.roster)if(ship.equals(o.ship))found.add(o);return found;}
@@ -109,26 +115,35 @@ public class Plugin extends BaseModPlugin {
  public static void recruit(Officer o,List<Officer> origin){if(o==null||origin==null||!origin.remove(o))return;if(!state().roster.contains(o))state().roster.add(o);}
  public static void sync(boolean force){
   State s=state();if(s==null||Global.getSector().getPlayerFleet()==null)return;
+  FleetSnapshot previous=refreshFleet.get();refreshFleet.set(new FleetSnapshot());try{
   String supportSignature=FleetSupport.signature();boolean supportPresent=!supportSignature.isEmpty();
   for(FleetMemberAPI m:members()){
    List<Officer> crew=assigned(m.getId());Set<Department> occupied=new HashSet<Department>();int n=0;for(Officer o:crew){if(o.role==null||occupied.contains(Department.of(o.role))||n>=slots(m)){o.ship=null;continue;}occupied.add(Department.of(o.role));n++;}
    boolean want=!assigned(m.getId()).isEmpty()||supportPresent,had=m.getVariant().hasHullMod(MOD);
-   String signature=(m.getCaptain()==null?"":m.getCaptain().getId())+":"+m.isMothballed()+":"+m.getHullSpec().getHullSize()+":"+supportSignature;for(Officer o:assigned(m.getId()))signature+=":"+o.role+":"+o.advancement+":"+o.affinity+":"+Trait.list(o)+":"+Math.round(Familiarity.factor(o,m)*1000);
+   String signature=(m.getCaptain()==null?"":m.getCaptain().getId())+":"+m.isMothballed()+":"+m.getHullSpec().getHullSize()+":"+supportSignature;String talentSignature="";for(Officer o:assigned(m.getId())){signature+=":"+o.person.getId()+":"+o.role+":"+o.advancement+":"+o.affinity+":"+Trait.list(o);talentSignature+=":"+Math.round(Familiarity.factor(o,m)*1000);}
    
    // Transient map avoids storing mutable UI/cache data in variants or save memory.
    if(want!=had){com.fs.starfarer.api.combat.ShipVariantAPI variant=m.getVariant().clone();variant.setSource(com.fs.starfarer.api.loading.VariantSource.REFIT);if(want)variant.addPermaMod(MOD);else variant.removePermaMod(MOD);m.setVariant(variant,false,false);}
    if(force||had!=want||!signature.equals(Sync.signatures.get(m.getId()))){NamedCrewEffects.clear(m.getStats());Role.clear(m.getStats());FleetSupport.clear(m.getStats());Trait.clear(m.getStats());m.updateStats();Sync.signatures.put(m.getId(),signature);}
+   else if(!talentSignature.equals(Sync.talentSignatures.get(m.getId()))){
+    // Only the local role multiplier changed; avoid rerunning every installed hullmod.
+    Role.clear(m.getStats());for(Officer o:active(m))o.role.applyScaled(m.getStats(),m.getHullSpec().getHullSize(),Affinity.factor(o,m.getStats(),m.getHullSpec().getHullSize())*Familiarity.factor(o,m));
+   }
+   Sync.talentSignatures.put(m.getId(),talentSignature);
   }
   // Bound candidate caches without allowing repeated same-month rerolls.
   if(s.pools.size()>500){Iterator<Pool> i=s.pools.values().iterator();while(i.hasNext())if(i.next().month!=month())i.remove();}
+  }finally{if(previous==null)refreshFleet.remove();else refreshFleet.set(previous);}
  }
  public static class Sync implements EveryFrameScript {
-  static final Map<String,String> signatures=new HashMap<String,String>();float elapsed;
+  static final Map<String,String> signatures=new HashMap<String,String>(),talentSignatures=new HashMap<String,String>();float elapsed;
   public boolean isDone(){return false;}public boolean runWhilePaused(){return false;}
-  public void advance(float amount){if(Global.getCombatEngine()!=null)return;elapsed+=amount;if(elapsed<.5f)return;Familiarity.advance(elapsed);elapsed=0;debugOfficerRecruitment=legendaryhulls.LegendSettings.debugMode();sync(false);OfficerEvents.maintain();State s=state();
+  public void advance(float amount){// The engine reference may outlive combat (including simulator use).
+   if(Global.getCurrentState()==GameState.COMBAT)return;elapsed+=amount;if(elapsed<.5f)return;Familiarity.advance(elapsed);elapsed=0;debugOfficerRecruitment=legendaryhulls.LegendSettings.debugMode();sync(false);OfficerEvents.maintain();State s=state();
    if(Global.getSector().getCampaignUI().getCurrentInteractionDialog()!=null||Global.getSector().getCampaignUI().isShowingDialog()||Global.getSector().getCampaignUI().isShowingMenu())return;
    for(Officer o:s.promotions)if(!o.announced){o.announced=true;Global.getSector().getCampaignUI().showInteractionDialog(new PromotionDialog(o),Global.getSector().getPlayerFleet());break;}
   }
  }
 }
+
 

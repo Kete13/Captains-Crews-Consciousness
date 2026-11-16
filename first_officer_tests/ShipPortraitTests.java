@@ -1,15 +1,16 @@
 package kete.fo;
 import com.fs.starfarer.api.*;
 import com.fs.starfarer.api.combat.*;
-import com.fs.starfarer.api.combat.ShipAPI.HullSize;
 import java.util.*;
-import org.lwjgl.util.vector.Vector2f;
 public class ShipPortraitTests extends BridgeCrewTests {
- static class Draw extends Portraits {List<String> paths=new ArrayList<String>();List<Float> sizes=new ArrayList<Float>();protected void draw(String path,float x,float y,float size,float alpha){paths.add(path);sizes.add(size);ok(x>=0&&y>=0,"portrait anchored at visible ship");}}
- static ShipAPI combat(Ship member,int owner,boolean alive,boolean fighter){return proxy(ShipAPI.class,(n,t,a)->{if(n.equals("getFleetMember"))return member.api;if(n.equals("getFleetMemberId"))return member.id;if(n.equals("getOwner"))return owner;if(n.equals("isAlive"))return alive;if(n.equals("isFighter"))return fighter;if(n.equals("getLocation"))return new Vector2f(300,300);if(n.equals("getCollisionRadius"))return 30f;return null;});}
- static void scene(){reset();SettingsAPI settings=Global.getSettings();Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("getScreenWidth")||n.equals("getScreenHeight")?1000f:null));
-  Ship player=new Ship("player_portrait",HullSize.CRUISER),ally=new Ship("ally_portrait",HullSize.CRUISER),enemy=new Ship("enemy_portrait",HullSize.CRUISER);Plugin.Officer first=officer(Role.HELM),second=officer(Role.ENGINEERING),third=officer(Role.SCIENCE);first.ship=player.id;second.ship=ally.id;third.ship=enemy.id;
-  ShipAPI playerShip=combat(player,0,true,false),allyShip=combat(ally,0,true,false);List<ShipAPI> ships=Arrays.asList(playerShip,allyShip,combat(enemy,1,true,false),combat(player,0,false,false),combat(ally,0,true,true));boolean[] hidden={false};CombatEngineAPI engine=proxy(CombatEngineAPI.class,(n,t,a)->{if(n.equals("getShips"))return ships;if(n.equals("getPlayerShip"))return playerShip;if(n.equals("isUIShowingHUD"))return !hidden[0];if(n.equals("isEntityInPlay"))return true;return null;});ViewportAPI viewport=proxy(ViewportAPI.class,(n,t,a)->{if(n.equals("convertWorldXtoScreenX")||n.equals("convertWorldYtoScreenY"))return a[0];if(n.equals("getAlphaMult"))return 1f;return null;});Draw renderer=new Draw();renderer.init(engine);renderer.renderInUICoords(viewport);ok(renderer.paths.size()==2,"world portraits render for player and unselected friendly, not enemy/dead/fighter");ok(renderer.paths.contains(first.person.getPortraitSprite())&&renderer.paths.contains(second.person.getPortraitSprite()),"both officers use actual portraits");ok(renderer.sizes.get(0)==Plugin.captainSize*Plugin.crewScale*.9f,"first officer remains smaller than captain");Plugin.Officer fourth=officer(Role.GUNNERY),fifth=officer(Role.CARGO);fourth.ship=fifth.ship=player.id;renderer.paths.clear();renderer.init(engine);renderer.renderInUICoords(viewport);ok(renderer.paths.size()==4&&renderer.paths.contains(fourth.person.getPortraitSprite())&&renderer.paths.contains(fifth.person.getPortraitSprite()),"all three shipboard officers render in combat");com.fs.starfarer.api.campaign.SectorAPI original=Global.getSector();Global.setSector(proxy(com.fs.starfarer.api.campaign.SectorAPI.class,(n,t,a)->{if(n.equals("getPlayerFleet"))throw new AssertionError("repeated combat render rescanned campaign fleet");return n.equals("getPersistentData")?original.getPersistentData():null;}));renderer.renderInUICoords(viewport);ok(renderer.paths.size()==8,"cached combat rendering avoids campaign fleet lookup");Global.setSector(original);hidden[0]=true;renderer.renderInUICoords(viewport);ok(renderer.paths.size()==8,"hide portraits with combat HUD");Global.setSettings(settings);
+ static class Draw extends Portraits {int draws;protected void draw(String path,float x,float y,float size,float alpha){draws++;}}
+ static void scene(){reset();
+  CombatEngineAPI engine=proxy(CombatEngineAPI.class,(n,t,a)->{throw new AssertionError("Rendering touched combat UI: "+n);});
+  Draw renderer=new Draw();renderer.init(engine);renderer.renderInUICoords(null);
+  ok(renderer.draws==0,"command crew render no portraits or statuses in combat");
+  Global.setCombatEngine(null);renderer.renderInUICoords(null);
+  ok(renderer.draws==0,"render callback is safe without an active engine");
+
  }
- public static void main(String[] args){init();scene();System.out.println("PASS: "+checks+" ship-anchored portrait checks");}
+ public static void main(String[] args){init();scene();System.out.println("PASS: "+checks+" disabled combat portrait checks");}
 }
