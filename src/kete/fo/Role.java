@@ -41,8 +41,10 @@ public enum Role {
  public boolean carrierRole(){return this==FLIGHT||this==FLIGHT_DECK||this==HANGAR;}
  public static String key(Role r){return "kete_bridge_"+r.name().toLowerCase(java.util.Locale.ROOT);}
  /** Officers allowed per ship. The crew board already displays one slot per department (6). */
- public static final int MAX_OFFICERS=3;
- public static int slots(HullSize size){return hullScale(size)>0?MAX_OFFICERS:0;}
+ public static final int DEFAULT_OFFICERS=6,BOARD_SLOTS=6;
+ /** Officers allowed per ship: LunaLib slider (1-6), default 6. */
+ public static int maxOfficers(){try{Integer v=lunalib.lunaSettings.LunaSettings.getInt("legendary_hero_hulls","kete_officersPerShip");if(v!=null)return Math.max(1,Math.min(BOARD_SLOTS,v));}catch(Throwable ignored){}return DEFAULT_OFFICERS;}
+ public static int slots(HullSize size){return hullScale(size)>0?maxOfficers():0;}
  public static int hullScale(HullSize size){if(size==null)return 0;switch(size){case FRIGATE:return 1;case DESTROYER:return 2;case CRUISER:return 3;case CAPITAL_SHIP:return 4;default:return 0;}}
  public static void clear(MutableShipStatsAPI s){
   String id=key(HELM);s.getMaxSpeed().unmodify(id);s.getAcceleration().unmodify(id);s.getDeceleration().unmodify(id);s.getTurnAcceleration().unmodify(id);s.getMaxTurnRate().unmodify(id);

@@ -29,7 +29,7 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  public boolean isDone(){return false;}public boolean runWhilePaused(){return true;}
 
  /** Colours of the assigned bridge officers, in a fixed order, at most three. */
- public static List<Color> colours(FleetMemberAPI ship){List<Color> result=new ArrayList<Color>();if(ship!=null)for(Plugin.Officer officer:Plugin.assigned(ship.getId()))if(officer.role!=null&&result.size()<3)result.add(Department.of(officer.role).color);return result;}
+ public static List<Color> colours(FleetMemberAPI ship){List<Color> result=new ArrayList<Color>();if(ship!=null)for(Plugin.Officer officer:Plugin.assigned(ship.getId()))if(officer.role!=null&&result.size()<Role.BOARD_SLOTS)result.add(Department.of(officer.role).color);return result;}
 
  private void clear(){for(Attached a:attached.values())try{a.parent.removeComponent(a.panel);}catch(RuntimeException ignored){}attached.clear();}
 
@@ -42,7 +42,7 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  private int wait;private List<Object> rootCache;private int rootAge;
  private void step(){
   CoreUITabId tab=Global.getSector().getCampaignUI().getCurrentCoreTab();
-  if(!Plugin.fleetReady()||(tab!=CoreUITabId.FLEET&&tab!=CoreUITabId.REFIT)){clear();lastTab=null;rootCache=null;return;}
+  if(!Plugin.fleetReady()||tab!=CoreUITabId.FLEET){clear();lastTab=null;rootCache=null;return;}
   if(tab!=lastTab){clear();lastTab=tab;scansOnTab=0;rootCache=null;wait=0;}
   // Cheap, every frame: keep existing markers glued to their portraits (the grid scrolls).
   reposition();
@@ -57,7 +57,6 @@ public class FleetOfficerIndicators implements EveryFrameScript {
   int[] matches={0};
   if(announced.add(tab))Global.getLogger(FleetOfficerIndicators.class).info("Crew markers running on "+tab+" tab; UI roots found: "+roots.size());
   if(tab==CoreUITabId.FLEET)for(Object root:roots)scan(root,null,tab,seen,visited,matches);
-  else scanRefitList(roots,seen,matches);
   Iterator<Map.Entry<UIComponentAPI,Attached>> it=attached.entrySet().iterator();
   while(it.hasNext()){Map.Entry<UIComponentAPI,Attached> e=it.next();if(!seen.contains(e.getKey())){try{e.getValue().parent.removeComponent(e.getValue().panel);}catch(RuntimeException ignored){}it.remove();}}
   // If nothing was recognised after a few scans, leave a one-off description of the UI in starsector.log.
