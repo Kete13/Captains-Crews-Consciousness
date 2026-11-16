@@ -120,10 +120,12 @@ public class Plugin extends BaseModPlugin {
  public static class Sync implements EveryFrameScript {
   static final Map<String,String> signatures=new HashMap<String,String>();float elapsed;
   public boolean isDone(){return false;}public boolean runWhilePaused(){return false;}
-  public void advance(float amount){if(Global.getCombatEngine()!=null)return;elapsed+=amount;if(elapsed<.5f)return;Familiarity.advance(elapsed);elapsed=0;debugOfficerRecruitment=legendaryhulls.LegendSettings.debugMode();sync(false);OfficerEvents.maintain();State s=state();
+  public void advance(float amount){// The engine reference may outlive combat (including simulator use).
+   if(Global.getCurrentState()==GameState.COMBAT)return;elapsed+=amount;if(elapsed<.5f)return;Familiarity.advance(elapsed);elapsed=0;debugOfficerRecruitment=legendaryhulls.LegendSettings.debugMode();sync(false);OfficerEvents.maintain();State s=state();
    if(Global.getSector().getCampaignUI().getCurrentInteractionDialog()!=null||Global.getSector().getCampaignUI().isShowingDialog()||Global.getSector().getCampaignUI().isShowingMenu())return;
    for(Officer o:s.promotions)if(!o.announced){o.announced=true;Global.getSector().getCampaignUI().showInteractionDialog(new PromotionDialog(o),Global.getSector().getPlayerFleet());break;}
   }
  }
 }
+
 

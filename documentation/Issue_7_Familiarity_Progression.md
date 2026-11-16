@@ -1,0 +1,84 @@
+# Issue #7 — familiarity stopped after combat/simulator use
+
+## Cause and reproduction
+
+Both `Plugin.Sync.advance` and `NpcCrew.advance` returned immediately whenever
+`Global.getCombatEngine()` was non-null. The API implements that getter as a
+stored engine reference; the active state is separately available through
+`Global.getCurrentState()`. Engine existence is therefore not a reliable
+campaign-versus-combat check.
+
+The focused regression runs the actual `Plugin.Sync` in `GameState.CAMPAIGN`
+with a retained engine reference. Before the fix, 30 simulated campaign days
+leave active service at **0 days**. With the fix, the same scenario records
+**30 days**, updates the multiplier/display, and refreshes the ship's talent.
+The equivalent NPC service path is covered as well.
+
+## Changes and compatibility
+
+- Replace only the two engine-existence guards with an explicit
+  `GameState.COMBAT` check.
+- Continue suspending player and NPC service during actual combat; retained
+  engines no longer block subsequent campaign updates.
+- Keep the 0.5-to-3.0 diminishing-return curve, active-service rules, named
+  established pairings, update intervals, salary, role bonuses and all saved
+  keys/fields unchanged. This does not implement automatic captain/crew moves.
+- Keep the default debug setting off. No historical time is backfilled: a
+  frozen save resumes from its saved relationship histories after updating.
+- Include a rebuilt `jars/HeroHulls.jar` from the production source.
+
+## Validation
+
+- The new retained-engine regression was run before the production fix and
+  failed with `0.0 expected 30.0`; it passes after the change.
+- `FamiliarityCampaignTests`: 24 assertions exercising actual player/NPC update
+  services, retained engine, actual combat pause/resume, UI/stat refresh,
+  captain/crew transfers, separate histories, restored captain identity and
+  on-load migration, reserves, mothballing and interval accounting.
+- The restored-identity test models loading through fresh captain objects and
+  the existing migration function; it is not an engine save-file round-trip.
+- Production and available test sources compiled targeting Java 8 against the
+  local 0.98a-RC7 API and LunaLib. Declared compatibility remains 0.98.5a-RC4.
+- Broader run: 29 of 32 suites passed. Three failures also reproduce on the
+  unmodified production baseline: RoadmapTests/ThreeOfficerTests still assert
+  fixed three-slot capacity despite configurable capacity, and NotesUpdateTests
+  expects an older Fleet-badge UI hook. They are not fixed in this scoped PR.
+  NotesUpdateTests' combat fixture was updated to explicitly set COMBAT rather
+  than treating engine existence as combat; its later badge failure remains.
+- As previously documented, the legacy ReturnBarTests references missing
+  HeroTests support, and ScriptLoaderCheck needs an unavailable engine loader
+  class; those checks were excluded from local compilation.
+- No Starsector game launch or in-game playtest was performed.
+
+Repeat the focused checks after building the JAR:
+
+```sh
+STARSECTOR_CORE=/path/to/starsector-core LUNALIB_JAR=/path/to/LunaLib.jar \
+  sh first_officer_tests/run_familiarity_campaign_tests.sh
+```
+
+## In-game acceptance checklist
+
+1. Assign an ordinary Command Crew officer to a human captain. Record their
+   familiarity multiplier and service days in Intel. Use a pairing below the
+   cap; an intentionally established named pairing can already be at x3.
+2. Open and close a combat simulator, then advance 10–30 campaign days.
+   Verify service days, multiplier and ordinary ship talent increase.
+3. Fight a real battle, return to campaign and repeat. Confirm growth resumes
+   without gaining the battle's elapsed time as campaign service.
+4. Move both captain and officer manually to another ship. Confirm their
+   relationship is preserved. Use another captain briefly, then switch back;
+   confirm separate histories and restoration of the original pairing.
+5. Save/reload, advance more campaign days and verify continued growth. Check
+   reserve and mothballed officers do not gain active service time.
+6. Check staff in an NPC fleet while it remains in the player's current
+   campaign location, including after a battle. Off-screen service remains
+   outside this system's existing scope.
+
+## Release and sign-off
+
+Based on the checked default branch's `0.20.0`, the proposed release is
+**0.20.1** (compatible bug fix). The version has not been changed without an
+explicitly approved release bump. Reconcile with any newer release before
+merging. Leave issue #7 open until maintainer in-game acceptance. Project
+status could not be updated through the available connector.
