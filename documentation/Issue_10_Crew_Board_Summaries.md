@@ -20,7 +20,7 @@ Fighter/bomber weapon damage and hull bonuses are evaluated from the same curren
 
 The board uses the existing non-forced production sync on page construction. Assignment actions refresh the Intel item as before. A small panel-local observer checks every 30 UI frames, including zero-time paused frames, for changes in ship/captain/assignment/progression/affinity/familiarity/traits/equipment and temporary-stat state. The signature uses one fleet-list snapshot rather than one copy per officer. Only the current board generation may request an external-change refresh; nothing is installed in campaign scripts or persisted as a calculated bonus cache.
 
-No assignment rules, save keys, role bonuses, stacking rules or auto-assignment logic change. The new optional ship-selection/expanded-state fields default safely on an existing Intel object. PR #23's auto-assignment changes remain separate; this branch is based on main after the approved specialisations.
+No assignment rules, save keys, role bonuses, stacking rules or auto-assignment logic change. The new optional ship-selection/expanded-state fields default safely on an existing Intel object. Before merging, this branch was integrated with the approved PR #23 auto-assignment changes now on main. The new assignment solver and Unassign all button are retained alongside the row selection, scrolling and summaries.
 
 ## Verification
 
