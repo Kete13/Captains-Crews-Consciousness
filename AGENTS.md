@@ -10,6 +10,16 @@ These instructions apply to the entire repository. Follow any more specific inst
 - Do not reintroduce the removed Bridge Crew mod as a separate folder or project.
 - Prefer the project's existing architecture, conventions, APIs, assets, and build workflow. Inspect the code before proposing new structures.
 
+## Mod versioning
+- Use semantic-style versions in `mod_info.json` as `MAJOR.MINOR.PATCH` while the mod is in the 0.x development series.
+- **Patch** (for example `0.20.0 → 0.20.1`): bug fixes and compatible maintenance/optimisation changes that do not add significant functionality.
+- **Minor** (for example `0.20.1 → 0.21.0`): new features or substantial compatible improvements; reset the patch component to zero.
+- **Major**: reserve for substantial or breaking releases, with explicit maintainer approval. Do not automatically move from `0.x` to `1.0.0`.
+- For each implementation PR, **propose** the appropriate next version based on the current default-branch `mod_info.json` and other pending version changes. Do not silently bump versions on feature branches: confirm with the maintainer or follow an explicitly approved release plan.
+- Update `mod_info.json`'s `version` when a release version bump is approved; mention it in the PR summary. Coordinate concurrent PRs to avoid duplicate or conflicting increments.
+- `gameVersion` is **Starsector compatibility**, not the mod release version. Keep it at `0.98.5a-RC4` unless explicitly instructed otherwise.
+- Do not change the version number merely by merging a PR unless that PR includes an approved version update.
+
 ## When asked to "work on the next priority"
 1. Fetch the current open GitHub issues, including **native issue Priority and Type fields**, dependencies, assignees, and linked pull requests. Do not rely on a remembered or hardcoded backlog.
 2. If GitHub Projects access is available, inspect the project's current **Status** and priority ordering. The project may have its own single-select Priority field distinct from the native issue Priority field. Use the project's ordering where available; if they disagree, report the discrepancy rather than silently guessing.
