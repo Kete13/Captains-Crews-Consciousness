@@ -1,0 +1,4 @@
+Notable Crews 0.19.1
+Author: Kete
+
+Fix compile error in the crew board (wrong SectorMapAPI import).
