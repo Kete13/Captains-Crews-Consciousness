@@ -1,0 +1,43 @@
+# Agent instructions — Notable Crews
+
+These instructions apply to the entire repository. Follow any more specific instructions in subdirectories.
+
+## Project and compatibility
+- This repository contains the **Notable Crews** mod for **Starsector**.
+- Use `"gameVersion": "0.98.5a-RC4"` in `mod_info.json` unless the maintainer explicitly changes the target.
+- Use **Kete** as the mod author where an author field is required.
+- Preserve existing save compatibility where practical; flag save-breaking changes before implementing them.
+- Do not reintroduce the removed Bridge Crew mod as a separate folder or project.
+- Prefer the project's existing architecture, conventions, APIs, assets, and build workflow. Inspect the code before proposing new structures.
+
+## When asked to "work on the next priority"
+1. Fetch the current open GitHub issues, including **native issue Priority and Type fields**, dependencies, assignees, and linked pull requests. Do not rely on a remembered or hardcoded backlog.
+2. If GitHub Projects access is available, inspect the project's current **Status** and priority ordering. The project may have its own single-select Priority field distinct from the native issue Priority field. Use the project's ordering where available; if they disagree, report the discrepancy rather than silently guessing.
+3. Prefer the highest-priority actionable issue: **P0 Critical**, then **P1 High**, **P2 Medium**, **P3 Low**. Within a priority, prefer unblocked issues with clear acceptance criteria; if still tied, explain the selection.
+4. Exclude issues that are closed, blocked by unfinished dependencies, already **In Progress** or **In Review**, or have active implementation PRs. If Project status cannot be read, inspect issue/PR activity and state the uncertainty before selecting; do not assume an issue is free.
+5. Read the complete issue, linked discussions, relevant documents, and affected source files. Ask for missing design assets or inaccessible documents rather than inventing their contents.
+6. Briefly state the selected issue, rationale, expected changes, and test plan before substantial edits. Confirm any material ambiguity or breaking design decision with the maintainer.
+
+## Implementation workflow
+- Work on one issue per branch, named descriptively (for example `fix/issue-7-familiarity`); do not commit directly to the default branch for normal feature or bug work.
+- Make the smallest coherent change that satisfies the issue and its acceptance criteria. Avoid unrelated refactors.
+- Follow Starsector API and mod compatibility constraints. Do not assume APIs or game hooks exist without verifying against available source, libraries, or established code.
+- Add or update focused tests and diagnostics where feasible. Run the available build and checks, and distinguish verified results from untested assumptions.
+- Keep debug output and debug-only controls disabled by default unless an issue explicitly requires otherwise.
+- Commit changes and open a pull request referencing the issue (for example `Closes #7` only if merging should close it). Summarize changes, risks, tests performed, and exact in-game verification steps.
+- Do not claim to have built, launched, or playtested Starsector unless that actually happened.
+
+## Status and sign-off
+- **Todo**: not started, including work waiting on dependencies.
+- **In Progress**: implementation actively underway.
+- **In Review**: code ready for review and/or awaiting in-game testing.
+- **Done**: maintainer has tested or explicitly approved the change.
+- When permitted, update Project status to **In Progress** when work starts and **In Review** when implementation is ready. If Project access is unavailable, say so; do not imply it was updated.
+- **Never mark an issue Done or close it merely because coding is finished.** Leave final in-game acceptance and closure to the maintainer, unless explicitly instructed otherwise.
+- Avoid automatic issue-closing keywords in pull requests when closure must wait for in-game testing; use `Refs #N` instead.
+- Keep issue descriptions and checklists accurate; do not erase test history or other people's notes.
+
+## Communication
+- Be explicit about uncertainty, blockers, and missing access.
+- When work is ready, report the issue number, branch/PR, changed files, checks performed, unverified behavior, and a short Starsector playtest checklist.
+- If asked to proceed without access to GitHub Projects, use repository issue data as a fallback and identify the limitations.
