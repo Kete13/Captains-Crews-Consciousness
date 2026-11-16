@@ -46,6 +46,7 @@ public class Plugin extends BaseModPlugin {
   migrate(s);
   EventDebug.message("Event tracing enabled: salvage, discovery, survey, battle and completed-repair checks. Detailed output also goes to starsector.log.");
   if(Global.getSector().getIntelManager().getIntel(Manager.class).isEmpty())Global.getSector().getIntelManager().addIntel(new Manager(),true);
+  if(Global.getSector().getIntelManager().getIntel(CrewBoard.class).isEmpty())Global.getSector().getIntelManager().addIntel(new CrewBoard(),true);
   if(!Global.getSector().hasTransientScript(Sync.class))Global.getSector().addTransientScript(new Sync());
   Global.getSector().getListenerManager().removeListenerOfClass(Payroll.class);Global.getSector().getListenerManager().addListener(new Payroll(),true);
   for(CampaignEventListener listener:new ArrayList<CampaignEventListener>(Global.getSector().getAllListeners()))if(listener instanceof Events)Global.getSector().removeListener(listener);Events events=new Events();Global.getSector().addTransientListener(events);Global.getSector().getListenerManager().removeListenerOfClass(Events.class);Global.getSector().getListenerManager().addListener(events,true);
@@ -90,7 +91,7 @@ public class Plugin extends BaseModPlugin {
   if(officer.role.carrierRole()&&m.getStats().getNumFighterBays().getModifiedValue()<=0)return "This role requires a ship with fighter bays.";
   if(m.getId().equals(officer.ship))return "Already assigned to this ship.";
   List<Officer> crew=assigned(m.getId());for(Officer o:crew)if(Department.of(o.role)==Department.of(officer.role))return "This officer category (border colour) is already filled.";
-  if(crew.size()>=slots(m))return "All three officer positions are filled. Unassign an officer first.";
+  if(crew.size()>=slots(m))return "All "+slots(m)+" officer positions are filled. Unassign an officer first.";
   return null;
  }
  public static String assign(Officer o,FleetMemberAPI m){String error=validateAssignment(o,m);if(error!=null)return error;o.ship=m.getId();sync(true);return null;}
