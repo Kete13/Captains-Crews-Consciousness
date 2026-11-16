@@ -72,12 +72,12 @@ public class RefitCrewBox implements EveryFrameScript {
                 if(panel instanceof UIPanelAPI&&portrait!=null){
                     missedAnchorFrames=0;
                     if(panel!=attachedTo||captain!=portrait||!children(panel).contains(box))attach((UIPanelAPI)panel,portrait);
-                }else if(++missedAnchorFrames==120){Global.getLogger(RefitCrewBox.class).warn("First officers portrait anchor not found: refit="+(refit==null?"missing":refit.getClass().getName())+", officerPanel="+(panel==null?"missing":panel.getClass().getName()));}
+                }else if(++missedAnchorFrames==120){Global.getLogger(RefitCrewBox.class).warn("Command Crew portrait anchor not found: refit="+(refit==null?"missing":refit.getClass().getName())+", officerPanel="+(panel==null?"missing":panel.getClass().getName()));}
             }
             if(box!=null&&captain!=null)box.getPosition().rightOfTop(captain,8);
             if(openRequested){openRequested=false;openPicker(adder.getCorePanel());}
         }catch(RuntimeException failure){
-            if(!logged){Global.getLogger(RefitCrewBox.class).warn("Could not attach captain-side first officers box; Additional Options remains available",failure);logged=true;}
+            if(!logged){Global.getLogger(RefitCrewBox.class).warn("Could not attach captain-side Command Crew box; Additional Options remains available",failure);logged=true;}
             detach();
         }
     }
@@ -86,14 +86,14 @@ public class RefitCrewBox implements EveryFrameScript {
         attachedTo=panel;captain=portrait;size=portrait.getPosition().getWidth()*.8f;
         BoxPlugin plugin=new BoxPlugin();box=Global.getSettings().createCustom(size,size+20,plugin);
         attachedTo.addComponent(box).rightOfTop(portrait,8);
-        Global.getLogger(RefitCrewBox.class).info("First officers box attached for "+member.getShipName());
+        Global.getLogger(RefitCrewBox.class).info("Command Crew box attached for "+member.getShipName());
         TooltipMakerAPI label=box.createUIElement(size,size+20,false);label.addSpacer(size+2);
         plugin.label=label.addPara(""+Plugin.assigned(member.getId()).size()+"/"+Plugin.slots(member),0);plugin.label.setAlignment(Alignment.MID);
         box.addUIElement(label).inTL(0,0);
         label.addTooltipToPrevious(new TooltipMakerAPI.TooltipCreator(){
             public boolean isTooltipExpandable(Object data){return false;}
             public float getTooltipWidth(Object data){return 360;}
-            public void createTooltip(TooltipMakerAPI t,boolean expanded,Object data){t.addPara("First officers - click to select officers",0);for(Plugin.Officer o:Plugin.assigned(member.getId()))CrewRefitPanel.describe(t,o,36);}
+            public void createTooltip(TooltipMakerAPI t,boolean expanded,Object data){t.addPara("Command Crew - click to select officers",0);for(Plugin.Officer o:Plugin.assigned(member.getId()))CrewRefitPanel.describe(t,o,36);}
         },TooltipMakerAPI.TooltipLocation.RIGHT);
     }
     private void openPicker(UIPanelAPI parent){

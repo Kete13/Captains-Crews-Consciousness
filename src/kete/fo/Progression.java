@@ -33,7 +33,7 @@ public final class Progression {
     float roll=random.nextFloat();EventDebug.roll("Advancement",o.person.getNameString()+" aboard "+member.getShipName(),roll,chance);if(roll>=chance)continue;advanced++;
     o.advancement++;Trait.onAdvance(o,random);changed=true;String message=o.person.getNameString()+" - "+o.role.title+" aboard "+member.getShipName()+" advanced to "+rank(o)+" after "+activity+". "+bonus(o);
     s.advancementHistory.add(0,message);while(s.advancementHistory.size()>30)s.advancementHistory.remove(s.advancementHistory.size()-1);
-    Global.getSector().getCampaignUI().addMessage("First officers: "+message);
+    Global.getSector().getCampaignUI().addMessage("Command Crew: "+message);
    }
   }
   EventDebug.message("Advancement result: "+eligible+" eligible officers, "+advanced+" advanced after "+activity+".");if(changed)Plugin.sync(true);

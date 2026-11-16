@@ -20,7 +20,7 @@ public class RefitButton extends BaseRefitButton implements RefitControls {
     }
 
     @Override public String getButtonName(FleetMemberAPI member, ShipVariantAPI variant) {
-        return "First officers (" + Plugin.assigned(member.getId()).size() + "/" + Role.slots(variant.getHullSpec().getHullSize()) + ")";
+        return "Command Crew (" + Plugin.assigned(member.getId()).size() + "/" + Role.slots(variant.getHullSpec().getHullSize()) + ")";
     }
     @Override public String getIconName(FleetMemberAPI member, ShipVariantAPI variant) {
         return "graphics/hullmods/operations_center.png";
@@ -33,8 +33,8 @@ public class RefitButton extends BaseRefitButton implements RefitControls {
     @Override public float getToolipWidth(FleetMemberAPI member, ShipVariantAPI variant, MarketAPI market) { return 380; }
     @Override public void addTooltip(TooltipMakerAPI tooltip, FleetMemberAPI member, ShipVariantAPI variant, MarketAPI market) {
         tooltip.addPara(getButtonName(member, variant), 0);
-        tooltip.addPara("View this ship's first officers or assign officers from your roster.", 5);
-        if (Plugin.assigned(member.getId()).isEmpty()) tooltip.addPara("No first officers assigned.", 8);
+        tooltip.addPara("View this ship's Command Crew or assign officers from your roster.", 5);
+        if (Plugin.assigned(member.getId()).isEmpty()) tooltip.addPara("No Command Crew assigned.", 8);
         for (Plugin.Officer officer : Plugin.assigned(member.getId())) CrewRefitPanel.describe(tooltip, officer, 36);
         if (!Plugin.captain(member)) tooltip.addPara("Bridge bonuses are suspended until a captain is assigned.", 8);
     }

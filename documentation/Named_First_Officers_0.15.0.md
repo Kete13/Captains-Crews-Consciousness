@@ -1,4 +1,4 @@
-# Named first officers
+# Named Command Crew
 
 | Officer | Existing role | Signature | Recruitment |
 |---|---|---|---|
@@ -8,7 +8,7 @@
 | Bram Holt | Chief engineer | **One More Burn:** once per battle below 30% hull, +15% acceleration, deceleration and turn acceleration for 10 seconds | Joins with Roland Harker; bar introduction for existing recruits |
 | Celia Voss | Logistics officer / quartermaster | **Nothing Wasted:** an extra 3% reduction to assigned-ship upkeep, or 5% while that ship is mothballed | Resolve her bar supply dispute with 20 supplies or 2,000 credits |
 
-All five retain the standard role's benefits, two ordinary advancement opportunities and the ordinary salary. Signatures remain modest, assigned-ship effects and do not gain additional scaling from advancement. They are separate from the normal captain officer cap and are never forced into a captain slot. One first officer per ship remains the inherited First Officers 0.11.6 rule.
+All five retain the standard role's benefits, two ordinary advancement opportunities and the ordinary salary. Signatures remain modest, assigned-ship effects and do not gain additional scaling from advancement. They are separate from the normal captain officer cap and are never forced into a captain slot. One Command Crew per ship remains the inherited Command Crew 0.11.6 rule.
 
 Portraits are installed at 128×128. Nadia uses Crows-inspired personal workwear; Oren wears Drowned Choir research gear; Bram retains repaired Ironbound service workwear. Yara and Celia wear their own civilian clothing. Full-resolution original portraits remain separate artwork assets.
 

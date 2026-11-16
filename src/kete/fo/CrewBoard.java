@@ -18,7 +18,7 @@ public class CrewBoard extends BaseIntelPlugin {
  private boolean freeOnly;private int sizeFilter;private boolean sortBySize=true;
  private static final String[] SIZES={"All sizes","Frigates","Destroyers","Cruisers","Capitals"};
 
- public String getName(){return "First officers - Crew board";}
+ public String getName(){return "Command Crew - Crew board";}
  public String getIcon(){return Global.getSettings().getSkillSpec("helmsmanship").getSpriteName();}
  public boolean hasLargeDescription(){return true;}
  public boolean isHidden(){return false;}
@@ -26,7 +26,7 @@ public class CrewBoard extends BaseIntelPlugin {
  public void createSmallDescription(TooltipMakerAPI t,float w,float h){
   if(!Plugin.fleetReady()||Plugin.state()==null){OfficerRow.text(t,"Crew board unavailable.",0);return;}
   int idle=0;for(Plugin.Officer o:Plugin.state().roster)if(o.ship==null||Plugin.member(o.ship)==null)idle++;
-  OfficerRow.text(t,"Assign first officers to ships by department. "+idle+" officer(s) unassigned.",0);
+  OfficerRow.text(t,"Assign Command Crew to ships by department. "+idle+" officer(s) unassigned.",0);
  }
 
  private Plugin.Officer find(String id){if(id!=null&&Plugin.state()!=null)for(Plugin.Officer o:Plugin.state().roster)if(id.equals(o.person.getId()))return o;return null;}

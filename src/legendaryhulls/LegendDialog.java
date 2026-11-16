@@ -24,7 +24,7 @@ public class LegendDialog implements InteractionDialogPlugin {
  protected void show(){
   LegendState s=LegendRecruitment.state(index);dialog.getOptionPanel().clearOptions();dialog.getVisualPanel().showPersonInfo(LegendRecruitment.person(index),true);
   if(objective){objective(s);return;}
-  if(s.phase==LegendState.AVAILABLE)for(int n=0;n<5;n++)if(kete.fo.NamedCrew.CAPTAIN[n]==index&&kete.fo.Plugin.state()!=null&&kete.fo.NamedCrew.memo().phase[n]!=2)say("Additional crew: "+kete.fo.NamedCrew.NAME[n]+" will join as a freely assignable first officer, earning "+(int)kete.fo.Plugin.salary+" credits per month.");
+  if(s.phase==LegendState.AVAILABLE)for(int n=0;n<5;n++)if(kete.fo.NamedCrew.CAPTAIN[n]==index&&kete.fo.Plugin.state()!=null&&kete.fo.NamedCrew.memo().phase[n]!=2)say("Additional crew: "+kete.fo.NamedCrew.NAME[n]+" will join as a freely assignable Command Crew member, earning "+(int)kete.fo.Plugin.salary+" credits per month.");
   if(index==7&&s.phase==LegendState.AVAILABLE){say("Esme Kade: They have our crews. We hunt this one together.");say("Darius Holt: One contract. Both ships. Nobody left in their cells.");}
   if(HeroGroups.group(index)>=0&&GroupMissions.show(index,s,dialog,atPort()))return;
   if(s.betrayed){say(index==17?"You accepted the consortium salvage payment. Sol has settled the agreement and will not join this fleet.":"Thorne surrendered under your guarantee. He will never serve under your flag.");option("Leave","leave");return;}

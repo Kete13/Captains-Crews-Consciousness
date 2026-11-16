@@ -47,9 +47,9 @@ public class Events extends BaseCampaignEventListener implements SurveyPlanetLis
    FactionAPI origin=source.getCaptain().getFaction();if(origin==null)origin=Global.getSector().getPlayerFaction();Plugin.Officer o=Plugin.generate(origin,random,"Promoted after "+activity);
    if(activity.equals("survey")||activity.equals("exploration")){Role[] roles={Role.SCIENCE,Role.JUMP,Role.SIGNALS,Role.SENSORS};o.role=roles[random.nextInt(roles.length)];}
    if(activity.equals("salvage")){Role[] roles={Role.SALVAGE,Role.ENGINEERING,Role.QUARTERMASTER,Role.REPAIRS,Role.CHIEF_ENGINEER,Role.CARGO};o.role=roles[random.nextInt(roles.length)];}
-   Affinity.assign(o,origin,random);o.story="Following "+activity+(place==null?"":" at "+place)+", the captain of "+source.getShipName()+" recommends this crew member for first officer duties. "+o.role.background;s.promotions.add(o);offered++;
+   Affinity.assign(o,origin,random);o.story="Following "+activity+(place==null?"":" at "+place)+", the captain of "+source.getShipName()+" recommends this crew member for Command Crew duties. "+o.role.background;s.promotions.add(o);offered++;
   }
   EventDebug.message("Recruitment result: "+offered+" recommendations from "+eligible.size()+" ship rolls.");if(offered>0&&!battle){s.nonBattleRecruitmentUsed=true;s.lastNonBattleRecruitment=Global.getSector().getClock().getTimestamp();}
-  if(offered>0)Global.getSector().getCampaignUI().addMessage("First officers: "+offered+" crew member"+(offered==1?" has":"s have")+" been recommended after "+activity+". See Intel > First officers.");
+  if(offered>0)Global.getSector().getCampaignUI().addMessage("Command Crew: "+offered+" crew member"+(offered==1?" has":"s have")+" been recommended after "+activity+". See Intel > Command Crew.");
  }
 }

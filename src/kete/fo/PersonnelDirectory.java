@@ -26,7 +26,7 @@ public class PersonnelDirectory implements CustomDialogDelegate,CustomUIPanelPlu
         list=new OfficerScrollList(body,width-24,Math.max(80,height-offset-12),candidates,first,(parent,o,w)->OfficerRow.add(parent,o,w,"Available","Recruit","hire:"+o.person.getId(),null,id->{if(!closed)pending=id;}));panel.addUIElement(body).inTL(12,offset);
     }
     public void advance(float amount){if(closed||pending==null)return;String id=pending;pending=null;if(id.equals("debugRefresh")&&debugRefresh!=null){debugRefresh.run();message="Fresh test candidates generated.";rebuild();return;}if(!id.startsWith("hire:"))return;
-        for(Plugin.Officer o:new ArrayList<Plugin.Officer>(candidates))if(o.person.getId().equals(id.substring(5))){Plugin.recruit(o,candidates);message=o.person.getNameString()+" recruited. Assign through Refit or Intel > First officers.";dialog.getTextPanel().addPara(message);if(onRecruit!=null)onRecruit.run();break;}rebuild();
+        for(Plugin.Officer o:new ArrayList<Plugin.Officer>(candidates))if(o.person.getId().equals(id.substring(5))){Plugin.recruit(o,candidates);message=o.person.getNameString()+" recruited. Assign through Refit or Intel > Command Crew.";dialog.getTextPanel().addPara(message);if(onRecruit!=null)onRecruit.run();break;}rebuild();
     }
     private void close(){if(closed)return;closed=true;if(list!=null)list.dispose();if(onClose!=null)onClose.run();}
     public boolean hasCancelButton(){return false;}public String getConfirmText(){return "Close directory";}public String getCancelText(){return "Cancel";}

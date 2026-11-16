@@ -13,7 +13,7 @@ public class RecruitDialog extends PaginatedOptions {
  public void optionSelected(String text,Object value){String id=String.valueOf(value);if(OPTION_NEXT_PAGE.equals(id)||OPTION_PREV_PAGE.equals(id)){super.optionSelected(text,value);return;}
   if("return".equals(id)){dialog.setPlugin(originalPlugin);dialog.getOptionPanel().clearOptions();FireAll.fire(null,dialog,memoryMap,"PopulateOptions");return;}
   if("list".equals(id)){list();return;}
-  if("hire".equals(id)&&selected!=null){Plugin.recruit(selected,pool);dialog.getTextPanel().addPara(selected.person.getNameString()+" joins your first officers roster. Assign them through Intel > First officers.");selected=null;list();return;}
+  if("hire".equals(id)&&selected!=null){Plugin.recruit(selected,pool);dialog.getTextPanel().addPara(selected.person.getNameString()+" joins your Command Crew roster. Assign them through Intel > Command Crew.");selected=null;list();return;}
   if(id.startsWith("person:")){for(Plugin.Officer o:pool)if(o.person.getId().equals(id.substring(7))){selected=o;dialog.getVisualPanel().showPersonInfo(o.person,true);dialog.getTextPanel().addPara(o.story);dialog.getTextPanel().addPara("Traits: "+Trait.describe(o));dialog.getTextPanel().addPara(o.role.title+": "+o.role.bonus);dialog.getOptionPanel().clearOptions();dialog.getOptionPanel().addOption("Recruit - "+(int)Plugin.salary+" credits/month","hire");dialog.getOptionPanel().addOption("Back to candidates","list");break;}}
  }
 }

@@ -1,6 +1,6 @@
 # Initial assignments and mod icons — 0.15.1
 
-Nadia Serrat, Oren Tal and Bram Holt start assigned to a suitable active ship commanded by Corvin Rook, Selene Arct and Roland Harker respectively. The associated notable hull is preferred if multiple eligible ships are present. An occupied first-officer position is never replaced. If no suitable ship is available, the officer remains in reserve.
+Nadia Serrat, Oren Tal and Bram Holt start assigned to a suitable active ship commanded by Corvin Rook, Selene Arct and Roland Harker respectively. The associated notable hull is preferred if multiple eligible ships are present. An occupied Command Crew position is never replaced. If no suitable ship is available, the officer remains in reserve.
 
 Existing 0.15.0 named officers in reserve receive one initial placement attempt on upgrade. Existing player assignments are respected. A persistent flag records that attempt, so later transfers, unassignments and newly vacant slots do not trigger unwanted automatic reassignment. Yara and Celia remain independent reserves. All officers remain freely assignable.
 

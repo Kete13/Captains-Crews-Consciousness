@@ -13,7 +13,7 @@ public class CrewCommand extends BaseCommandPlugin {
   if("debug".equals(mode)&&Plugin.debugOfficerRecruitment&&market!=null){DebugRecruitment debug=new DebugRecruitment(dialog.getPlugin(),memory);dialog.setPlugin(debug);debug.init(dialog);return true;}
   if("canMarket".equals(mode))return Plugin.marketAllowed(market)&&person==null;
   if("canContact".equals(mode))return Plugin.marketAllowed(market)&&Plugin.military(person);
-  if("market".equals(mode)||"contact".equals(mode)){boolean contact="contact".equals(mode);if(!Plugin.marketAllowed(market)||contact&&!Plugin.military(person))return false;String key=contact?"contact:"+person.getId():"market:"+market.getId();List<Plugin.Officer> pool=Plugin.pool(key,contact&&person.getFaction()!=null?person.getFaction():market.getFaction(),contact?3:6);PersonnelDirectory.open(dialog,pool,contact?"Military officer recommendations":"First Officer directory",null,null);return true;}
+  if("market".equals(mode)||"contact".equals(mode)){boolean contact="contact".equals(mode);if(!Plugin.marketAllowed(market)||contact&&!Plugin.military(person))return false;String key=contact?"contact:"+person.getId():"market:"+market.getId();List<Plugin.Officer> pool=Plugin.pool(key,contact&&person.getFaction()!=null?person.getFaction():market.getFaction(),contact?3:6);PersonnelDirectory.open(dialog,pool,contact?"Military officer recommendations":"Command Crew directory",null,null);return true;}
   return false;
  }
 }
