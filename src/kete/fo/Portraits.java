@@ -19,19 +19,9 @@ public class Portraits extends BaseEveryFrameCombatPlugin {
  static Plugin.Officer officer(ShipAPI ship){if(ship==null||ship.getFleetMember()==null)return null;FleetMemberAPI member=Plugin.member(ship.getFleetMemberId());if(member==null)member=ship.getFleetMember();List<Plugin.Officer> officers=Plugin.active(member);return officers.isEmpty()?null:officers.get(0);}
  static boolean escapeDanger(ShipAPI ship){return (ship.getFluxTracker()!=null&&ship.getFluxTracker().isOverloaded())||(ship.getEngineController()!=null&&ship.getEngineController().isFlamedOut());}
  public void advance(float amount,List<com.fs.starfarer.api.input.InputEventAPI> events){CombatEngineAPI engine=engine();if(engine==null||engine.isPaused()||Plugin.state()==null)return;for(ShipAPI ship:engine.getShips())if(ship.getOwner()==0&&ship.isAlive()&&ship.getFleetMember()!=null&&!ship.isFighter()&&!ship.isStationModule()&&!crew(ship).isEmpty()&&playerShips.contains(ship)){if(ship.getLowestHullLevelReached()>0&&ship.getLowestHullLevelReached()<=.35f)Plugin.state().damagedShips.add(ship.getFleetMemberId());if(escapeDanger(ship))Plugin.state().escapeDangerShips.add(ship.getFleetMemberId());}}
- public void renderInUICoords(ViewportAPI viewport){CombatEngineAPI engine=engine();if(engine==null||Plugin.state()==null||!engine.isUIShowingHUD()||engine.isUIShowingDialog())return;
-  for(ShipAPI ship:engine.getShips()){
-   if(!ship.isAlive()||ship.isFighter()||ship.isStationModule())continue;List<Plugin.Officer> crew=crew(ship);if((ship.getOwner()!=0&&playerShips.contains(ship))||!ship.isAlive()||ship.isFighter()||ship.isStationModule()||!engine.isEntityInPlay(ship))continue;
-   if(crew.isEmpty()||ship.getLocation()==null)continue;
-   float size=portraitSize();
-   // Follow the upper-right ship-info fanout; first officer sits after the captain.
-   float x=viewport.convertWorldXtoScreenX(ship.getLocation().x+ship.getCollisionRadius()*.7071f)+Plugin.captainSize+12;
-   float y=viewport.convertWorldYtoScreenY(ship.getLocation().y+ship.getCollisionRadius()*.7071f)+40;
-   if(x+size<0||y+size<0||x>Global.getSettings().getScreenWidth()||y>Global.getSettings().getScreenHeight())continue;
-   portraitTint=sideColor(ship.getOwner(),ship.isAlly());
-   for(int i=0;i<crew.size();i++)draw(crew.get(i).person.getPortraitSprite(),x+i*(size+3),y,size,Math.max(0,Math.min(1,viewport.getAlphaMult())));
-  }
- }
+ /** Combat observation is retained for damage and Escape Artist progression.
+  * Captain portraits belong to vanilla; command crew have no combat overlay. */
+ public void renderInUICoords(ViewportAPI viewport){}
  static float portraitSize(){return Plugin.captainSize*Plugin.crewScale*.9f;}
  protected void draw(String path,float x,float y,float size,float alpha){SpriteAPI sprite=Global.getSettings().getSprite(path);if(sprite==null)return;float oldWidth=sprite.getWidth(),oldHeight=sprite.getHeight(),oldAlpha=sprite.getAlphaMult(),oldAngle=sprite.getAngle();Color oldColor=sprite.getColor();int src=sprite.getBlendSrc(),dest=sprite.getBlendDest();
   GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);try{
