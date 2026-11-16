@@ -6,6 +6,7 @@ import com.fs.starfarer.api.Global;
 public class HeroPlugin extends BaseModPlugin {
     public void onApplicationLoad() throws Exception {LegendaryCaptains.preloadPortraits();new kete.fo.Plugin().onApplicationLoad();FiveVariants.install();}
     public void onGameLoad(boolean newGame) {
+        MissionMarkers.migrateLegacyHyperspaceRelays();
         LegendaryCaptains.preloadPortraits();
         new kete.fo.Plugin().onGameLoad(newGame);
         kete.fo.NamedCrew.install();
@@ -39,3 +40,4 @@ public class HeroPlugin extends BaseModPlugin {
         Global.getSector().getListenerManager().addListener(ownership,true);
     }
 }
+
