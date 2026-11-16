@@ -1,0 +1,169 @@
+package kete.fo;
+import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.CustomUIPanelPlugin;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import com.fs.starfarer.api.impl.campaign.intel.BaseIntelPlugin;
+import com.fs.starfarer.api.input.InputEventAPI;
+import com.fs.starfarer.api.ui.*;
+import com.fs.starfarer.api.ui.Alignment;
+import com.fs.starfarer.api.util.Misc;
+import org.lwjgl.opengl.GL11;
+import java.awt.Color;
+import java.util.*;
+
+/** Intel page: one row per ship with a slot for each department, plus a pool of unassigned officers. */
+public class CrewBoard extends BaseIntelPlugin {
+ private int generation;
+ private String message="",selectedOfficer,pickShip;private Department pickDept;
+ private boolean freeOnly;private int sizeFilter;private boolean sortBySize=true;
+ private static final String[] SIZES={"All sizes","Frigates","Destroyers","Cruisers","Capitals"};
+
+ public String getName(){return "First officers - Crew board";}
+ public String getIcon(){return Global.getSettings().getSkillSpec("helmsmanship").getSpriteName();}
+ public boolean hasLargeDescription(){return true;}
+ public boolean isHidden(){return false;}
+ public Set<String> getIntelTags(SectorMapAPI map){Set<String> tags=super.getIntelTags(map);tags.add("Fleet log");tags.add("Personal");return tags;}
+ public void createSmallDescription(TooltipMakerAPI t,float w,float h){
+  if(!Plugin.fleetReady()||Plugin.state()==null){OfficerRow.text(t,"Crew board unavailable.",0);return;}
+  int idle=0;for(Plugin.Officer o:Plugin.state().roster)if(o.ship==null||Plugin.member(o.ship)==null)idle++;
+  OfficerRow.text(t,"Assign first officers to ships by department. "+idle+" officer(s) unassigned.",0);
+ }
+
+ private Plugin.Officer find(String id){if(id!=null&&Plugin.state()!=null)for(Plugin.Officer o:Plugin.state().roster)if(id.equals(o.person.getId()))return o;return null;}
+ private boolean idle(Plugin.Officer o){return o.ship==null||Plugin.member(o.ship)==null;}
+ private List<FleetMemberAPI> allShips(){List<FleetMemberAPI> l=new ArrayList<FleetMemberAPI>();for(FleetMemberAPI m:Plugin.members())if(!m.isFighterWing()&&Role.hullScale(m.getHullSpec().getHullSize())>0)l.add(m);Collections.sort(l,(a,b)->{int c=Role.hullScale(b.getHullSpec().getHullSize())-Role.hullScale(a.getHullSpec().getHullSize());return c!=0?c:a.getShipName().compareToIgnoreCase(b.getShipName());});return l;}
+ private List<FleetMemberAPI> ships(){
+  List<FleetMemberAPI> list=new ArrayList<FleetMemberAPI>();
+  for(FleetMemberAPI m:Plugin.members()){if(m.isFighterWing())continue;int scale=Role.hullScale(m.getHullSpec().getHullSize());if(scale==0)continue;if(sizeFilter>0&&scale!=sizeFilter)continue;
+   if(freeOnly&&Plugin.assigned(m.getId()).size()>=Plugin.slots(m))continue;list.add(m);}
+  if(sortBySize)Collections.sort(list,(a,b)->{int c=Role.hullScale(b.getHullSpec().getHullSize())-Role.hullScale(a.getHullSpec().getHullSize());return c!=0?c:a.getShipName().compareToIgnoreCase(b.getShipName());});
+  else Collections.sort(list,(a,b)->a.getShipName().compareToIgnoreCase(b.getShipName()));
+  return list;
+ }
+
+ public void createLargeDescription(CustomPanelAPI panel,float w,float h){
+  final int current=++generation;final IntelUIAPI intel=panel.getIntelUI();
+  final java.util.function.Consumer<String> act=id->{if(intel!=null&&generation==current)buttonPressConfirmed(id,intel);};
+  TooltipMakerAPI top=panel.createUIElement(w-8,64,false);top.addSectionHeading("Crew board",Alignment.MID,0);
+  if(!Plugin.fleetReady()||Plugin.state()==null){OfficerRow.text(top,"The crew board is available once the campaign has loaded.",6);panel.addUIElement(top).inTL(0,0);return;}
+  Plugin.State s=Plugin.state();
+  float bx=0;TooltipMakerAPI bar=panel.createUIElement(w-8,28,false);
+  bar.addButton("Auto-assign idle officers","auto",190,24,0).getPosition().inTL(0,4);
+  bar.addButton(freeOnly?"Free slots: ON":"Free slots: off","free",130,24,0).getPosition().inTL(198,4);
+  bar.addButton(SIZES[sizeFilter],"size",110,24,0).getPosition().inTL(336,4);
+  bar.addButton(sortBySize?"Sort: size":"Sort: name","sort",100,24,0).getPosition().inTL(454,4);
+  panel.addUIElement(top).inTL(0,0);panel.addUIElement(bar).inTL(0,24);
+  float bodyY=56,bodyH=h-bodyY-30;
+  float leftW=Math.min(w-300,700),rightW=w-leftW-16;
+  final Plugin.Officer sel=find(selectedOfficer);
+  final FleetMemberAPI pickedShip=pickShip==null?null:Plugin.member(pickShip);
+
+  // ---- left: ships ----
+  TooltipMakerAPI left=panel.createUIElement(leftW,bodyH,true);
+  float slot=Math.max(28,Math.min(44,(leftW-316-60)/6f));
+  if(message!=null&&!message.isEmpty())OfficerRow.text(left,message,2);
+  OfficerRow.text(left,sel!=null?"Click a highlighted slot to assign "+sel.person.getNameString()+".":"Click a slot to assign an officer, or select an officer first.",2);
+  {CustomPanelAPI head=Global.getSettings().createCustom(leftW-14,22,null);String[] names={"Ship","Captain","Officer slots","Crew"};int[] xs={58,262,316,316+6*(int)(slot+4)+4};
+   for(int i=0;i<names.length;i++){TooltipMakerAPI hl=head.createUIElement(150,20,false);hl.setParaFontVictor14();hl.addPara(names[i],Misc.getGrayColor(),0);head.addUIElement(hl).inTL(xs[i],2);}
+   left.addCustom(head,2);}
+  List<FleetMemberAPI> list=ships();int fleetShips=0,filled=0,total=0;
+  for(FleetMemberAPI m:Plugin.members()){if(m.isFighterWing()||Role.hullScale(m.getHullSpec().getHullSize())==0)continue;fleetShips++;}
+  for(FleetMemberAPI m:list){
+   List<Plugin.Officer> crew=Plugin.assigned(m.getId());filled+=crew.size();total+=Plugin.slots(m);
+   CustomPanelAPI row=Global.getSettings().createCustom(leftW-14,56,null);
+   TooltipMakerAPI pic=row.createUIElement(52,52,false);String path=m.getHullSpec().getSpriteName();
+   if(path!=null){com.fs.starfarer.api.graphics.SpriteAPI sp=Global.getSettings().getSprite(path);float sw=sp==null?48:sp.getWidth(),sh=sp==null?48:sp.getHeight();float k=48/Math.max(1,Math.max(sw,sh));pic.addImage(path,sw*k,sh*k,0);}
+   row.addUIElement(pic).inTL(2,4);
+   TooltipMakerAPI txt=row.createUIElement(196,52,false);txt.setParaFontVictor14();OfficerRow.text(txt,m.getShipName(),0);OfficerRow.text(txt,m.getHullSpec().getHullNameWithDashClass()+" ("+m.getHullSpec().getHullSize().toString().replace('_',' ').toLowerCase(Locale.ROOT)+")",1);row.addUIElement(txt).inTL(58,2);
+   if(m.getCaptain()!=null&&!m.getCaptain().isDefault()){TooltipMakerAPI cp=row.createUIElement(46,46,false);cp.addImage(m.getCaptain().getPortraitSprite(),44,44,0);row.addUIElement(cp).inTL(262,6);}
+   boolean hasCaptain=Plugin.captain(m);
+   int x=316;
+   for(Department d:Department.values()){
+    Plugin.Officer here=null;for(Plugin.Officer o:crew)if(Department.of(o.role)==d)here=o;
+    final Plugin.Officer fo=here;final String sid=m.getId();final Department fd=d;
+    boolean ok=sel!=null&&fo==null&&Department.of(sel.role)==d&&Plugin.validateAssignment(sel,m)==null;
+    boolean picked=pickedShip!=null&&pickedShip.getId().equals(sid)&&pickDept==d;
+    SlotPlugin plug=new SlotPlugin(d,fo==null?null:fo.role,ok||picked,fo!=null&&sel==fo,()->{if(fo!=null)act.accept("pick:"+fo.person.getId());else act.accept("slot:"+sid+":"+fd.name());});
+    CustomPanelAPI cell=Global.getSettings().createCustom(slot,slot,plug);
+    if(fo!=null){cell.addComponent(DepartmentPortrait.create(fo,(int)slot-4)).inTL(0,0);}
+    row.addComponent(cell).inTL(x,(56-slot)/2);x+=slot+4;
+   }
+   TooltipMakerAPI cnt=row.createUIElement(44,24,false);cnt.setParaFontVictor14();OfficerRow.text(cnt,crew.size()+"/"+Plugin.slots(m)+(hasCaptain?"":" !"),0);row.addUIElement(cnt).inTL(x+4,18);
+   left.addCustom(row,3);
+  }
+  if(list.isEmpty())OfficerRow.text(left,"No ships match the current filters.",8);
+  panel.addUIElement(left).inTL(0,bodyY);
+
+  // ---- right: pick list or unassigned officers, plus legend ----
+  TooltipMakerAPI right=panel.createUIElement(rightW,bodyH,true);
+  if(pickedShip!=null&&pickDept!=null){
+   right.addSectionHeading("Choose "+pickDept.title+" officer for "+pickedShip.getShipName(),Alignment.MID,0);
+   int n=0;List<Plugin.Officer> cand=new ArrayList<Plugin.Officer>();
+   for(Plugin.Officer o:s.roster)if(Department.of(o.role)==pickDept&&Plugin.validateAssignment(o,pickedShip)==null)cand.add(o);
+   Collections.sort(cand,(a,b)->(idle(b)?1:0)-(idle(a)?1:0));
+   for(Plugin.Officer o:cand){n++;officerCard(right,o,rightW,idle(o)?"Assign":"Move here","assign:"+o.person.getId(),act);}
+   if(n==0)OfficerRow.text(right,"No eligible officers in this department.",6);
+   right.addButton("Cancel","cancel",100,22,6);
+  }else{
+   int idleCount=0;for(Plugin.Officer o:s.roster)if(idle(o))idleCount++;
+   right.addSectionHeading("Unassigned officers ("+idleCount+")",Alignment.MID,0);
+   for(Plugin.Officer o:s.roster){if(!idle(o))continue;officerCard(right,o,rightW,o==sel?"Selected":"Select","pick:"+o.person.getId(),act);}
+   if(idleCount==0)OfficerRow.text(right,"All officers are assigned.",6);
+   if(sel!=null&&!idle(sel)){right.addSectionHeading("Selected: "+sel.person.getNameString(),Alignment.MID,8);OfficerRow.text(right,sel.role.title+" - on "+(Plugin.member(sel.ship)==null?"?":Plugin.member(sel.ship).getShipName()),3);right.addButton("Unassign","unassign",110,22,4);}
+   if(sel!=null)right.addButton("Deselect","cancel",110,22,4);
+  }
+  right.addSectionHeading("Departments ("+Department.values().length+")",Alignment.MID,10);
+  for(Department d:Department.values()){LabelAPI l=right.addPara(d.title,d.color,3);}
+  panel.addUIElement(right).inTL(leftW+8,bodyY);
+
+  TooltipMakerAPI foot=panel.createUIElement(w-8,26,false);foot.setParaFontVictor14();
+  int idleAll=0;for(Plugin.Officer o:s.roster)if(idle(o))idleAll++;
+  OfficerRow.text(foot,"Fleet ships: "+fleetShips+"   |   Assigned: "+filled+"/"+total+" positions (shown ships)   |   Unassigned officers: "+idleAll+"   |   Each ship has one slot per department; limit: "+Role.maxOfficers()+" officers per ship (mod settings).",0);
+  panel.addUIElement(foot).inTL(0,h-26);
+ }
+
+ private void officerCard(TooltipMakerAPI t,Plugin.Officer o,float width,String label,String id,java.util.function.Consumer<String> act){
+  CustomPanelAPI card=Global.getSettings().createCustom(width-14,52,null);
+  card.addComponent(DepartmentPortrait.create(o,44)).inTL(2,2);
+  TooltipMakerAPI txt=card.createUIElement(width-150,50,false);txt.setParaFontVictor14();OfficerRow.text(txt,o.person.getNameString(),0);OfficerRow.text(txt,o.role.title+" | "+Progression.rank(o),1);card.addUIElement(txt).inTL(54,2);
+  TooltipMakerAPI b=card.createUIElement(80,26,false);RefitClickButton btn=new RefitClickButton(b,label,id,76,true,act);card.addUIElement(b).inTL(width-96,12);
+  t.addCustom(card,3);
+ }
+
+ public void buttonPressConfirmed(Object data,IntelUIAPI ui){
+  String id=String.valueOf(data);message="";Plugin.State s=Plugin.state();
+  if(s!=null){
+   if(id.equals("auto")){int done=0;for(Plugin.Officer o:new ArrayList<Plugin.Officer>(s.roster)){if(!idle(o))continue;
+     List<FleetMemberAPI> order=allShips();Collections.sort(order,(a,b)->Plugin.assigned(a.getId()).size()-Plugin.assigned(b.getId()).size());
+     for(FleetMemberAPI m:order)if(Plugin.validateAssignment(o,m)==null){Plugin.assign(o,m);done++;break;}}
+    message=done+" officer(s) assigned automatically.";}
+   else if(id.equals("free"))freeOnly=!freeOnly;
+   else if(id.equals("size"))sizeFilter=(sizeFilter+1)%SIZES.length;else if(id.equals("sort"))sortBySize=!sortBySize;
+   else if(id.equals("cancel")){selectedOfficer=null;pickShip=null;pickDept=null;}
+   else if(id.equals("unassign")){Plugin.Officer o=find(selectedOfficer);if(o!=null){o.ship=null;Plugin.sync(true);message=o.person.getNameString()+" unassigned.";}selectedOfficer=null;}
+   else if(id.startsWith("pick:")){String key=id.substring(5);selectedOfficer=key.equals(selectedOfficer)?null:key;pickShip=null;pickDept=null;}
+   else if(id.startsWith("slot:")){String[] p=id.split(":");FleetMemberAPI m=Plugin.member(p[1]);Department d=Department.valueOf(p[2]);Plugin.Officer sel=find(selectedOfficer);
+    if(sel!=null){String err=Plugin.validateAssignment(sel,m);if(err==null&&Department.of(sel.role)!=d)err="That officer belongs to a different department.";if(err==null){Plugin.assign(sel,m);message=sel.person.getNameString()+" assigned to "+m.getShipName()+".";selectedOfficer=null;}else message=err;}
+    else{pickShip=p[1];pickDept=d;}}
+   else if(id.startsWith("assign:")){Plugin.Officer o=find(id.substring(7));FleetMemberAPI m=Plugin.member(pickShip);if(o!=null&&m!=null){String err=Plugin.assign(o,m);message=err==null?o.person.getNameString()+" assigned to "+m.getShipName()+".":err;}pickShip=null;pickDept=null;}
+  }
+  if(ui!=null)ui.updateUIForItem(this);
+ }
+
+ /** One department slot: coloured outline, "+" when empty, white outline when it is a valid target. */
+ static class SlotPlugin implements CustomUIPanelPlugin {
+  private PositionAPI pos;private final Color color;private final Department dept;private final Role role;private final boolean empty,target,selected;private final Runnable click;
+  SlotPlugin(Department d,Role r,boolean target,boolean selected,Runnable click){dept=d;role=r;color=d.color;this.empty=r==null;this.target=target;this.selected=selected;this.click=click;}
+  public void positionChanged(PositionAPI p){pos=p;}public void advance(float a){}public void renderBelow(float a){}public void buttonPressed(Object id){}
+  public void render(float alpha){if(pos==null)return;float x=pos.getX(),y=pos.getY(),w=pos.getWidth(),h=pos.getHeight();
+   GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);try{GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glEnable(GL11.GL_BLEND);GL11.glBlendFunc(GL11.GL_SRC_ALPHA,GL11.GL_ONE_MINUS_SRC_ALPHA);
+    if(empty){GL11.glColor4f(color.getRed()/255f,color.getGreen()/255f,color.getBlue()/255f,.14f*alpha);GL11.glRectf(x,y,x+w,y+h);}
+    GL11.glColor4f(color.getRed()/255f,color.getGreen()/255f,color.getBlue()/255f,(empty?.55f:1f)*alpha);GL11.glLineWidth(2f);GL11.glBegin(GL11.GL_LINE_LOOP);GL11.glVertex2f(x,y);GL11.glVertex2f(x+w,y);GL11.glVertex2f(x+w,y+h);GL11.glVertex2f(x,y+h);GL11.glEnd();
+    
+    if(target||selected){GL11.glColor4f(1f,1f,1f,alpha);GL11.glLineWidth(3f);GL11.glBegin(GL11.GL_LINE_LOOP);GL11.glVertex2f(x-2,y-2);GL11.glVertex2f(x+w+2,y-2);GL11.glVertex2f(x+w+2,y+h+2);GL11.glVertex2f(x-2,y+h+2);GL11.glEnd();}
+   }finally{GL11.glPopAttrib();}
+   if(empty)Icons.draw(Icons.dept(dept),x+w/2,y+h/2,w*.58f,color,.6f*alpha);
+   else{float b=Math.max(12,w*.38f);float bx=x+w-b/2-1,by=y+b/2+1;com.fs.starfarer.api.graphics.SpriteAPI ic=Icons.role(role);if(ic!=null){GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);try{GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glEnable(GL11.GL_BLEND);GL11.glColor4f(0,0,0,.75f*alpha);GL11.glRectf(bx-b/2,by-b/2,bx+b/2,by+b/2);}finally{GL11.glPopAttrib();}Icons.draw(ic,bx,by,b-2,color,alpha);}}}
+  public void processInput(List<InputEventAPI> events){if(pos==null)return;for(InputEventAPI e:events){if(e.isLMBDownEvent()&&e.getX()>=pos.getX()&&e.getX()<=pos.getX()+pos.getWidth()&&e.getY()>=pos.getY()&&e.getY()<=pos.getY()+pos.getHeight()){e.consume();click.run();break;}}}
+ }
+}

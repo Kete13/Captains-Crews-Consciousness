@@ -1,0 +1,9 @@
+Notable Crews 0.20.0
+Author: Kete
+
+Crew board:
+- Column headers (Ship / Captain / Officer slots / Crew) now line up with the rows.
+- Department and role icons (from the supplied composite): empty slots show the department icon, filled slots show a small role badge.
+- Auto-assign now considers every ship, ignoring the board filters.
+Officers per ship: default 6; slider 1-6 under Mod settings > First officers.
+Removed the crew-marker module from the Refit screen (Fleet screen squares remain; up to 6 squares).

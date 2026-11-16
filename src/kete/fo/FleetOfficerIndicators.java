@@ -1,7 +1,5 @@
 package kete.fo;
 import java.awt.Color;
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
 import java.util.*;
 import com.fs.starfarer.api.*;
 import com.fs.starfarer.api.campaign.*;
@@ -15,91 +13,150 @@ import org.lwjgl.opengl.GL11;
  * Transient bridge-crew markers, attached only while the Fleet or Refit tab is open.
  *  - Fleet tab: small coloured squares on each captain portrait, one per assigned officer.
  *  - Refit tab: the same squares on each ship entry in the left-hand ship list.
- * The vanilla UI classes are obfuscated, so components are recognised by what they return
- * (a FleetMemberAPI or a PersonAPI from a no-argument method), never by a method name.
+ * Starsector forbids java.lang.reflect in mod code, so every lookup goes through RefitCrewBox.call
+ * (LunaLib's ReflectionUtils). Nothing here may import or touch java.lang.reflect.
  */
 public class FleetOfficerIndicators implements EveryFrameScript {
+ private static final String[] MEMBER_METHODS={"getMember","getShip"};
+ private static final String[] PERSON_METHODS={"getPerson","getOfficer","getCaptain"};
+ private static final String[] ROOT_METHODS={"getCore","getScreenPanel","getCoreUI"};
+ private static final String[] DUMP_METHODS={"getMember","getFleetMember","getShip","getPerson","getOfficer","getCaptain","getPortrait","getCaptainPortrait","getOfficerPortrait","getFleet","getFleetData"};
  private final Map<UIComponentAPI,Attached> attached=new IdentityHashMap<UIComponentAPI,Attached>();
- private final Map<Class<?>,Method[]> accessors=new HashMap<Class<?>,Method[]>();
- private CoreUITabId lastTab;private int scansOnTab;private final Set<CoreUITabId> dumped=EnumSet.noneOf(CoreUITabId.class);
- private float elapsed=1;
+ private CoreUITabId lastTab;private int scansOnTab,frames;
+ private final Set<CoreUITabId> dumped=EnumSet.noneOf(CoreUITabId.class),announced=EnumSet.noneOf(CoreUITabId.class);
  static class Attached {UIPanelAPI parent;CustomPanelAPI panel;String memberId;Attached(UIPanelAPI p,CustomPanelAPI c,String id){parent=p;panel=c;memberId=id;}}
+ public FleetOfficerIndicators(){Global.getLogger(FleetOfficerIndicators.class).info("Crew markers script created (0.18.7)");}
  public boolean isDone(){return false;}public boolean runWhilePaused(){return true;}
 
  /** Colours of the assigned bridge officers, in a fixed order, at most three. */
- public static List<Color> colours(FleetMemberAPI ship){List<Color> result=new ArrayList<Color>();if(ship!=null)for(Plugin.Officer officer:Plugin.assigned(ship.getId()))if(officer.role!=null&&result.size()<3)result.add(Department.of(officer.role).color);return result;}
+ public static List<Color> colours(FleetMemberAPI ship){List<Color> result=new ArrayList<Color>();if(ship!=null)for(Plugin.Officer officer:Plugin.assigned(ship.getId()))if(officer.role!=null&&result.size()<Role.BOARD_SLOTS)result.add(Department.of(officer.role).color);return result;}
 
  private void clear(){for(Attached a:attached.values())try{a.parent.removeComponent(a.panel);}catch(RuntimeException ignored){}attached.clear();}
 
  public void advance(float amount){
+  try{step();}catch(Throwable failure){
+   // Never let a UI-lookup problem reach the game loop.
+   if(announced.add(CoreUITabId.CHARACTER))Global.getLogger(FleetOfficerIndicators.class).warn("Crew markers disabled after an error",failure);
+  }
+ }
+ private int wait;private List<Object> rootCache;private int rootAge;
+ private void step(){
   CoreUITabId tab=Global.getSector().getCampaignUI().getCurrentCoreTab();
-  if(!Plugin.fleetReady()||Global.getCombatEngine()!=null||(tab!=CoreUITabId.FLEET&&tab!=CoreUITabId.REFIT)){clear();lastTab=null;return;}
-  if(tab!=lastTab){clear();lastTab=tab;scansOnTab=0;}
-  elapsed+=amount;if(elapsed<.25f)return;elapsed=0;
-  Object core=core();if(core==null)return;
+  if(!Plugin.fleetReady()||tab!=CoreUITabId.FLEET){clear();lastTab=null;rootCache=null;return;}
+  if(tab!=lastTab){clear();lastTab=tab;scansOnTab=0;rootCache=null;wait=0;}
+  // Cheap, every frame: keep existing markers glued to their portraits (the grid scrolls).
+  reposition();
+  // The campaign is paused while a core tab is open, so "amount" is 0 there; count frames. Full scans are
+  // frequent until something is found and then only once a second, because walking the UI tree is expensive.
+  if(--wait>0)return;
+  wait=attached.isEmpty()?20:60;
+  if(rootCache==null||++rootAge>6){rootCache=roots();rootAge=0;}
+  List<Object> roots=rootCache;
   Set<UIComponentAPI> seen=Collections.newSetFromMap(new IdentityHashMap<UIComponentAPI,Boolean>());
   Set<Object> visited=Collections.newSetFromMap(new IdentityHashMap<Object,Boolean>());
   int[] matches={0};
-  try{scan(core,null,null,tab,seen,visited,matches);}catch(RuntimeException failure){Global.getLogger(FleetOfficerIndicators.class).warn("Crew markers scan failed",failure);}
+  if(announced.add(tab))Global.getLogger(FleetOfficerIndicators.class).info("Crew markers running on "+tab+" tab; UI roots found: "+roots.size());
+  if(tab==CoreUITabId.FLEET)for(Object root:roots)scan(root,null,tab,seen,visited,matches);
   Iterator<Map.Entry<UIComponentAPI,Attached>> it=attached.entrySet().iterator();
   while(it.hasNext()){Map.Entry<UIComponentAPI,Attached> e=it.next();if(!seen.contains(e.getKey())){try{e.getValue().parent.removeComponent(e.getValue().panel);}catch(RuntimeException ignored){}it.remove();}}
-  // If nothing was recognised after a few scans, leave a one-off description of the UI so the structure can be seen in starsector.log.
-  if(matches[0]==0&&++scansOnTab==8&&dumped.add(tab))dump(core,tab);
+  // If nothing was recognised after a few scans, leave a one-off description of the UI in starsector.log.
+  if(matches[0]==0&&++scansOnTab==8&&dumped.add(tab))dump(roots,tab);
+ }
+ private void reposition(){
+  for(Map.Entry<UIComponentAPI,Attached> e:attached.entrySet()){
+   Attached a=e.getValue();PositionAPI pos=e.getKey().getPosition(),pp=a.parent.getPosition();if(pos==null||pp==null)continue;
+   a.panel.getPosition().inTL(pos.getX()-pp.getX(),pp.getY()+pp.getHeight()-pos.getY()-pos.getHeight());
+  }
  }
 
- private Object core(){
-  Object core=RefitCrewBox.call(Global.getSector().getCampaignUI(),"getCore");
-  if(core==null){InteractionDialogAPI d=Global.getSector().getCampaignUI().getCurrentInteractionDialog();core=RefitCrewBox.call(d,"getCoreUI");}
-  if(core==null)for(EveryFrameScript script:Global.getSector().getTransientScripts())if(script instanceof RefitButtonAdder){core=((RefitButtonAdder)script).getCorePanel();break;}
-  return core;
+ /** Every UI root the Fleet/Refit tabs might hang from. */
+ private List<Object> roots(){
+  List<Object> out=new ArrayList<Object>();
+  CampaignUIAPI ui=Global.getSector().getCampaignUI();
+  for(String name:ROOT_METHODS){Object v=RefitCrewBox.call(ui,name);if(v instanceof UIPanelAPI)addRoot(out,v);}
+  InteractionDialogAPI d=ui.getCurrentInteractionDialog();
+  if(d!=null){Object core=RefitCrewBox.call(d,"getCoreUI");if(core instanceof UIPanelAPI)addRoot(out,core);}
+  try{
+   Class<?> driver=Class.forName("com.fs.state.AppDriver");
+   Object instance=RefitCrewBox.call(driver,"getInstance");
+   Object state=RefitCrewBox.call(instance,"getCurrentState");
+   if(state!=null)for(String name:ROOT_METHODS){Object v=RefitCrewBox.call(state,name);if(v instanceof UIPanelAPI)addRoot(out,v);}
+  }catch(Throwable notAvailable){}
+  for(EveryFrameScript script:Global.getSector().getTransientScripts())if(script instanceof RefitButtonAdder){Object panel=((RefitButtonAdder)script).getCorePanel();if(panel instanceof UIPanelAPI)addRoot(out,panel);break;}
+  return out;
  }
+ private static void addRoot(List<Object> out,Object o){for(Object e:out)if(e==o)return;out.add(o);}
 
- /** [0]=method returning a FleetMemberAPI, [1]=method returning a PersonAPI (either may be null). */
- private Method[] accessors(Object node){
-  Class<?> type=node.getClass();Method[] found=accessors.get(type);if(found!=null)return found;
-  found=new Method[2];
-  for(Class<?> c=type;c!=null&&c!=Object.class&&(found[0]==null||found[1]==null);c=c.getSuperclass()){
-   Method[] methods;try{methods=c.getDeclaredMethods();}catch(Throwable t){continue;}
-   for(Method m:methods){
-    if(m.getParameterTypes().length!=0||Modifier.isStatic(m.getModifiers()))continue;
-    Class<?> rt=m.getReturnType();
-    int slot=FleetMemberAPI.class.isAssignableFrom(rt)?0:PersonAPI.class.isAssignableFrom(rt)?1:-1;
-    if(slot<0||found[slot]!=null)continue;
-    try{m.setAccessible(true);found[slot]=m;}catch(Throwable t){}
+ private FleetMemberAPI memberOf(Object node){for(String name:MEMBER_METHODS){Object v=RefitCrewBox.call(node,name);if(v instanceof FleetMemberAPI)return (FleetMemberAPI)v;}return null;}
+ private PersonAPI personOf(Object node){for(String name:PERSON_METHODS){Object v=RefitCrewBox.call(node,name);if(v instanceof PersonAPI)return (PersonAPI)v;}return null;}
+
+ /** Fleet tab: find ship tiles by size, then ask only those for their ship. Tiles are not descended into. */
+ private void scan(Object node,UIPanelAPI parent,CoreUITabId tab,Set<UIComponentAPI> seen,Set<Object> visited,int[] matches){
+  if(node==null||!visited.add(node)||visited.size()>2500)return;
+  if(parent!=null&&node instanceof UIComponentAPI&&isFleetTile((UIComponentAPI)node)&&!node.getClass().getName().endsWith("FleetMemberView")){
+   FleetMemberAPI member=memberOf(node);
+   if(member!=null){
+    if(!colours(member).isEmpty()){
+     Object[] found=findPortrait((UIPanelAPI)node,0,seen);
+     if(found!=null&&attach((UIPanelAPI)found[0],(UIComponentAPI)found[1],member,true,seen))matches[0]++;
+    }
+    return;
    }
   }
-  accessors.put(type,found);return found;
+  if(node instanceof UIPanelAPI)for(Object child:RefitCrewBox.children(node))scan(child,(UIPanelAPI)node,tab,seen,visited,matches);
  }
- private Object invoke(Method m,Object node){if(m==null)return null;try{return m.invoke(node);}catch(Throwable t){return null;}}
- private FleetMemberAPI memberOf(Object node){
-  Object value=invoke(accessors(node)[0],node);
-  if(value==null)value=RefitCrewBox.call(node,"getMember");
-  if(value==null)value=RefitCrewBox.call(node,"getFleetMember");
-  return value instanceof FleetMemberAPI?(FleetMemberAPI)value:null;
- }
- private PersonAPI personOf(Object node){
-  Object value=invoke(accessors(node)[1],node);
-  if(value==null)value=RefitCrewBox.call(node,"getPerson");
-  if(value==null)value=RefitCrewBox.call(node,"getOfficer");
-  return value instanceof PersonAPI?(PersonAPI)value:null;
- }
-
- private void scan(Object node,UIPanelAPI parent,FleetMemberAPI inherited,CoreUITabId tab,Set<UIComponentAPI> seen,Set<Object> visited,int[] matches){
-  if(node==null||!visited.add(node)||visited.size()>6000)return;
-  FleetMemberAPI own=memberOf(node);FleetMemberAPI member=own!=null?own:inherited;
-  if(member!=null&&parent!=null&&node instanceof UIComponentAPI){
-   UIComponentAPI component=(UIComponentAPI)node;
-   if(tab==CoreUITabId.FLEET){
-    PersonAPI person=personOf(node);PersonAPI captain=member.getCaptain();
-    if(person!=null&&captain!=null&&person.getId()!=null&&person.getId().equals(captain.getId())&&attach(parent,component,member,true,seen))matches[0]++;
-   }else if(own!=null&&isShipListEntry(component)){
-    if(attach(parent,component,member,false,seen)){matches[0]++;return;} // the entry is marked; its children need no marks
-   }
+ private boolean looksLikePortrait(UIComponentAPI c){PositionAPI p=c.getPosition();return p!=null&&p.getWidth()>=50&&p.getWidth()<=90&&Math.abs(p.getWidth()-p.getHeight())<=3;}
+ private boolean isFleetTile(UIComponentAPI c){PositionAPI p=c.getPosition();return c instanceof UIPanelAPI&&p!=null&&p.getWidth()>=150&&p.getWidth()<=400&&p.getHeight()>=150&&p.getHeight()<=500;}
+ /** [0]=parent panel, [1]=component of the first portrait-shaped square found within three levels. */
+ private Object[] findPortrait(UIPanelAPI panel,int depth,Set<UIComponentAPI> seen){
+  for(Object child:RefitCrewBox.children(panel)){
+   if(child instanceof UIComponentAPI&&looksLikePortrait((UIComponentAPI)child))return new Object[]{panel,child};
   }
-  if(node instanceof UIPanelAPI)for(Object child:RefitCrewBox.children(node))scan(child,(UIPanelAPI)node,member,tab,seen,visited,matches);
+  if(depth<3)for(Object child:RefitCrewBox.children(panel))if(child instanceof UIPanelAPI){Object[] r=findPortrait((UIPanelAPI)child,depth+1,seen);if(r!=null)return r;}
+  return null;
  }
 
- /** Refit tab: a ship in the left-hand list is a smallish member-bearing component in the left part of the screen. */
+ private static class Entry{UIPanelAPI parent;UIComponentAPI comp;Entry(UIPanelAPI p,UIComponentAPI c){parent=p;comp=c;}}
+ private boolean reportedList;
+ /** The refit screen's ship list is a tall, narrow panel on the left; its entries are shown in fleet order. */
+ private UIPanelAPI findList(List<Object> roots){
+  float limit=Global.getSettings().getScreenWidth()*.25f;
+  Set<Object> visited=Collections.newSetFromMap(new IdentityHashMap<Object,Boolean>());
+  Deque<Object> queue=new ArrayDeque<Object>(roots);
+  while(!queue.isEmpty()&&visited.size()<6000){
+   Object node=queue.removeFirst();if(!visited.add(node))continue;
+   if(node instanceof UIPanelAPI){PositionAPI p=((UIPanelAPI)node).getPosition();
+    if(p!=null&&p.getWidth()>=150&&p.getWidth()<=260&&p.getHeight()>=500&&p.getX()<limit)return (UIPanelAPI)node;}
+   if(node instanceof UIPanelAPI)for(Object child:RefitCrewBox.children(node))queue.addLast(child);
+  }
+  return null;
+ }
+ private void collectEntries(UIPanelAPI list,UIPanelAPI node,int depth,List<Entry> out){
+  PositionAPI lp=list.getPosition();
+  for(Object child:RefitCrewBox.children(node)){
+   if(!(child instanceof UIComponentAPI))continue;
+   UIComponentAPI c=(UIComponentAPI)child;PositionAPI p=c.getPosition();if(p==null)continue;
+   boolean entry=p.getWidth()>=lp.getWidth()*.7f&&p.getWidth()<=lp.getWidth()+4&&p.getHeight()>=30&&p.getHeight()<=220;
+   if(entry)out.add(new Entry(node,c));
+   else if(child instanceof UIPanelAPI&&depth<4)collectEntries(list,(UIPanelAPI)child,depth+1,out);
+  }
+ }
+ private void scanRefitList(List<Object> roots,Set<UIComponentAPI> seen,int[] matches){
+  UIPanelAPI list=findList(roots);if(list==null)return;
+  List<Entry> entries=new ArrayList<Entry>();collectEntries(list,list,0,entries);
+  PositionAPI lp=list.getPosition();
+  Iterator<Entry> it=entries.iterator();
+  while(it.hasNext()){PositionAPI p=it.next().comp.getPosition();if(p.getY()+p.getHeight()<lp.getY()||p.getY()>lp.getY()+lp.getHeight())it.remove();}
+  List<FleetMemberAPI> members=Plugin.members();
+  Collections.sort(entries,new Comparator<Entry>(){public int compare(Entry a,Entry b){return Float.compare(b.comp.getPosition().getY(),a.comp.getPosition().getY());}});
+  if(entries.size()!=members.size()){
+   if(!reportedList){reportedList=true;Global.getLogger(FleetOfficerIndicators.class).warn("Refit ship list: found "+entries.size()+" entries for "+members.size()+" ships; markers skipped. List panel: "+list.getClass().getName()+" "+Math.round(lp.getWidth())+"x"+Math.round(lp.getHeight()));}
+   return;
+  }
+  for(int i=0;i<entries.size();i++)if(!colours(members.get(i)).isEmpty()&&attach(entries.get(i).parent,entries.get(i).comp,members.get(i),false,seen))matches[0]++;
+ }
+
+ /** Refit tab (older approach): a ship in the left-hand list is a smallish member-bearing component in the left part of the screen. */
  private boolean isShipListEntry(UIComponentAPI c){
   PositionAPI p=c.getPosition();if(p==null)return false;
   float w=p.getWidth(),h=p.getHeight();
@@ -123,26 +180,38 @@ public class FleetOfficerIndicators implements EveryFrameScript {
   return true;
  }
 
- private void dump(Object core,CoreUITabId tab){
+ private void dump(List<Object> roots,CoreUITabId tab){
   StringBuilder out=new StringBuilder("Notable Crews UI dump for tab "+tab+" (nothing recognised). Please send this part of the log.\n");
+  if(roots.isEmpty())out.append("  No UI root could be found at all.\n");else for(Object r:roots)out.append("  root: ").append(r.getClass().getName()).append('\n');
   Set<Object> visited=Collections.newSetFromMap(new IdentityHashMap<Object,Boolean>());
-  Deque<Object[]> queue=new ArrayDeque<Object[]>();queue.add(new Object[]{core,0});int lines=0;
-  while(!queue.isEmpty()&&lines<160){
+  Deque<Object[]> queue=new ArrayDeque<Object[]>();for(Object r:roots)queue.add(new Object[]{r,0});
+  int lines=0;
+  while(!queue.isEmpty()&&lines<260){
    Object[] item=queue.removeFirst();Object node=item[0];int depth=(Integer)item[1];if(!visited.add(node))continue;
-   Method[] a=accessors(node);String size="";
-   if(node instanceof UIComponentAPI){PositionAPI p=((UIComponentAPI)node).getPosition();if(p!=null)size=" "+Math.round(p.getWidth())+"x"+Math.round(p.getHeight())+" @"+Math.round(p.getX())+","+Math.round(p.getY());}
-   boolean interesting=a[0]!=null||a[1]!=null;
-   if(interesting||depth<=2){out.append("  ");for(int i=0;i<depth;i++)out.append('.');out.append(node.getClass().getName()).append(size);if(a[0]!=null)out.append(" member=").append(a[0].getName());if(a[1]!=null)out.append(" person=").append(a[1].getName());out.append('\n');lines++;}
+   StringBuilder has=new StringBuilder();for(String m:DUMP_METHODS)if(RefitCrewBox.hasMethod(node,m))has.append(has.length()==0?"":",").append(m);
+   String size="";if(node instanceof UIComponentAPI){PositionAPI p=((UIComponentAPI)node).getPosition();if(p!=null)size=" "+Math.round(p.getWidth())+"x"+Math.round(p.getHeight())+" @"+Math.round(p.getX())+","+Math.round(p.getY());}
+   if(has.length()>0||depth<=3){out.append("  ");for(int i=0;i<depth;i++)out.append('.');out.append(node.getClass().getName()).append(size);if(has.length()>0)out.append(" has[").append(has).append(']');out.append('\n');lines++;}
    if(node instanceof UIPanelAPI)for(Object child:RefitCrewBox.children(node))queue.addLast(new Object[]{child,depth+1});
+  }
+  if(tab==CoreUITabId.REFIT){
+   UIPanelAPI list=findList(roots);
+   if(list==null)out.append("  Refit ship list panel: not found\n");
+   else{out.append("  Refit ship list panel: ").append(list.getClass().getName()).append(" ").append(Math.round(list.getPosition().getWidth())).append('x').append(Math.round(list.getPosition().getHeight())).append('\n');
+    Deque<Object[]> q2=new ArrayDeque<Object[]>();q2.add(new Object[]{list,0});int n=0;
+    while(!q2.isEmpty()&&n<120){Object[] it2=q2.removeFirst();Object node=it2[0];int d=(Integer)it2[1];
+     if(d>0){StringBuilder has=new StringBuilder();for(String m:DUMP_METHODS)if(RefitCrewBox.hasMethod(node,m))has.append(has.length()==0?"":",").append(m);PositionAPI p=node instanceof UIComponentAPI?((UIComponentAPI)node).getPosition():null;
+      out.append("    L");for(int i=0;i<d;i++)out.append('.');out.append(node.getClass().getName());if(p!=null)out.append(' ').append(Math.round(p.getWidth())).append('x').append(Math.round(p.getHeight())).append(" @").append(Math.round(p.getX())).append(',').append(Math.round(p.getY()));if(has.length()>0)out.append(" has[").append(has).append(']');out.append('\n');n++;}
+     if(node instanceof UIPanelAPI&&d<5)for(Object child:RefitCrewBox.children(node))q2.addLast(new Object[]{child,d+1});}
+   }
   }
   Global.getLogger(FleetOfficerIndicators.class).warn(out.toString());
  }
 
  static class Badges implements CustomUIPanelPlugin {
-  final FleetMemberAPI ship;PositionAPI position;Badges(FleetMemberAPI ship){this.ship=ship;}
+  final FleetMemberAPI ship;PositionAPI position;List<Color> cached=new ArrayList<Color>();int tick=0;Badges(FleetMemberAPI ship){this.ship=ship;}
   public void positionChanged(PositionAPI p){position=p;}public void advance(float a){}public void renderBelow(float a){}public void processInput(List<com.fs.starfarer.api.input.InputEventAPI> events){}public void buttonPressed(Object id){}
   public void render(float alpha){
-   if(position==null)return;List<Color> colours=colours(ship);if(colours.isEmpty())return;
+   if(position==null)return;if(tick++%30==0)cached=colours(ship);List<Color> colours=cached;if(colours.isEmpty())return;
    float size=Math.max(5,Math.min(9,position.getWidth()*.14f));
    GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
    try{

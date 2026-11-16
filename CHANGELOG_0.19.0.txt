@@ -1,0 +1,10 @@
+Notable Crews 0.19.0
+Author: Kete
+
+New: Intel > "First officers - Crew board".
+- One row per ship: icon, name, hull, captain portrait, six department slots (empty slots shown as "+"), and a count.
+- Assign either way: select an unassigned officer then click a highlighted slot, or click an empty slot and pick from the eligible officers listed on the right.
+- Click a filled slot to select that officer (then Unassign, or click another slot to move them).
+- Unassigned officers list, department legend, footer summary.
+- Filters: free slots only, hull size, sort by size/name. "Auto-assign idle officers" button.
+- Layout is ready for 6 officers per ship; the enforced limit is Role.MAX_OFFICERS (currently 3).
