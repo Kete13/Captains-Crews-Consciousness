@@ -6,7 +6,7 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import legendaryhulls.CaptainRoster;
 /** Pair-specific active service; legacy histories are converted once without losing progress. */
 public final class Familiarity {
- public static final float MIN=.5f,MAX=3f,STEP=.5f,DAYS_PER_TIER=100f;
+ public static final float MIN=.5f,MAX=3f,STEP=.5f,DAYS_PER_TIER=50f;
  private static final int LINEAR_MODEL=1;
  public static FleetMemberAPI member(Plugin.Officer officer){FleetMemberAPI m=officer==null?null:Plugin.member(officer.ship);return m!=null?m:officer==null?null:NpcCrew.member(officer.ship);}
  public static float curve(float days){return Math.min(MAX,MIN+Math.max(0,days)*STEP/DAYS_PER_TIER);}
@@ -26,5 +26,5 @@ public final class Familiarity {
 
  public static void addDays(Plugin.Officer o,PersonAPI captain,float days){String id=captainKey(captain);if(o==null||id==null||days<=0||Float.isNaN(days)||Float.isInfinite(days))return;Map<String,Float> map=history(o);Float old=map.get(id);map.put(id,Math.min(daysFor(MAX),(old==null?0:old)+days));}
  public static void advance(float amount){if(Global.getSector()==null||Plugin.state()==null||Global.getSector().getClock()==null)return;CaptainCrew.reconcile();float days=Global.getSector().getClock().convertToDays(amount);if(days<=0)return;for(FleetMemberAPI member:Plugin.members())for(Plugin.Officer officer:Plugin.active(member))addDays(officer,member.getCaptain(),days);}
- public static String description(Plugin.Officer o,FleetMemberAPI member){if(member==null||captainKey(member.getCaptain())==null)return "Captain familiarity: x0.50 for a new pairing. Active service unlocks talent multipliers in 0.5 steps, up to x3; past pairings are remembered.";String value=String.format(Locale.ROOT,"%.2f",factor(o,member));return "Captain familiarity: x"+value+" with "+member.getCaptain().getNameString()+". "+(established(o,member)?"Established crew partnership.":"Benefits increase by 0.5 every 100 active service days; "+nextTier(o,member)+".")+" Applies to ordinary ship-role talent only; signatures, traits and fleet support are unchanged.";}
+ public static String description(Plugin.Officer o,FleetMemberAPI member){if(member==null||captainKey(member.getCaptain())==null)return "Captain familiarity: x0.50 for a new pairing. Active service unlocks talent multipliers in 0.5 steps, up to x3; past pairings are remembered.";String value=String.format(Locale.ROOT,"%.2f",factor(o,member));return "Captain familiarity: x"+value+" with "+member.getCaptain().getNameString()+". "+(established(o,member)?"Established crew partnership.":"Benefits increase by 0.5 every 50 active service days; "+nextTier(o,member)+".")+" Applies to ordinary ship-role talent only; signatures, traits and fleet support are unchanged.";}
 }

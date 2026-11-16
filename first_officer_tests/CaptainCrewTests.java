@@ -35,5 +35,24 @@ public class CaptainCrewTests extends BridgeCrewTests {
   SectorAPI sector=Global.getSector();List<String> messages=new ArrayList<String>();CampaignUIAPI ui=proxy(CampaignUIAPI.class,(n,t,v)->{if(n.equals("addMessage"))messages.add((String)v[0]);return null;});CampaignClockAPI clock=proxy(CampaignClockAPI.class,(n,t,v)->n.equals("convertToDays")?1f:null);Global.setSector(proxy(SectorAPI.class,(n,t,v)->n.equals("getCampaignUI")?ui:n.equals("getPlayerFleet")?sector.getPlayerFleet():n.equals("getPersistentData")?persistent:n.equals("getClock")?clock:null));
   float before=Familiarity.history(x).get(captain.getId());Familiarity.advance(1);ok(x.ship.equals(b.id),"transfer precedes service accrual");close(Familiarity.history(x).get(captain.getId()),before+1,"service accrues to associated captain on new hull");b.captain=person(true);CaptainCrew.reconcile();int count=messages.size();for(int i=0;i<20;i++)CaptainCrew.reconcile();ok(messages.size()==count,"repeated waiting checks do not spam notifications");Global.setSector(sector);
  }
- public static void main(String[] args){init();migrationAndSwap();conflicts();restrictionsAndManual();legacyAndRefit();syncAndAmbiguity();noSpamAndAccrual();System.out.println("PASS: "+checks+" captain/crew transfer checks");}
+ static void pausedScreens(){
+  for(final CoreUITabId tab:new CoreUITabId[]{CoreUITabId.FLEET,CoreUITabId.REFIT}){
+   reset();Ship a=new Ship("paused-old",HullSize.CRUISER),b=new Ship("paused-new",HullSize.CRUISER);
+   Plugin.Officer crew=officer(Role.ENGINEERING);crew.ship=a.id;Plugin.sync(true);
+   final SectorAPI sector=Global.getSector();final boolean[] paused={true};
+   CampaignUIAPI ui=proxy(CampaignUIAPI.class,(n,t,v)->n.equals("getCurrentCoreTab")?tab:null);
+   Global.setSector(proxy(SectorAPI.class,(n,t,v)->n.equals("isPaused")?paused[0]:n.equals("getCampaignUI")?ui:n.equals("getPlayerFleet")?sector.getPlayerFleet():n.equals("getPersistentData")?persistent:n.equals("getClock")?sector.getClock():null));
+   Plugin.Sync service=new Plugin.Sync();
+   PersonAPI captain=a.captain;float before=Familiarity.days(crew,a.api);b.captain=captain;a.captain=person(true);
+   // Engine delivery: paused scripts are called with zero campaign time.
+   for(int frame=0;frame<30;frame++)if(service.runWhilePaused())service.advance(0);
+   ok(b.id.equals(crew.ship),tab+" moves crew while paused with zero elapsed time");
+   close(Familiarity.days(crew,b.api),before,tab+" paused reconciliation grants no service time");
+   PersonAPI other=b.captain;b.captain=person(true);
+   for(int frame=0;frame<30;frame++)if(service.runWhilePaused())service.advance(0);
+   ok(crew.ship==null&&other.getId().equals(crew.crewCaptain),tab+" captain unassignment reserves crew while paused");
+   Global.setSector(sector);
+  }
+ }
+ public static void main(String[] args){init();pausedScreens();migrationAndSwap();conflicts();restrictionsAndManual();legacyAndRefit();syncAndAmbiguity();noSpamAndAccrual();System.out.println("PASS: "+checks+" captain/crew transfer checks");}
 }
