@@ -45,6 +45,7 @@ public class LegendDebugBarEvent extends BaseBarEvent {
   talk=null;options.clearOptions();text.addPara("Select a captain to accept a commission or review an existing contact. Recruitment requirements, progress still apply; overflow captains join in reserve.");
   options.addOption("Instant recruitment (skip missions)","lh_debug_instant");
   options.addOption("Recruit all five named Command Crew","nc_debug_crew");
+  options.addOption("Recruit all dossier specialists (Calders together)","nc_debug_dossiers");
   options.addOption("Captain conversations: testing tools","lh_debug_conversations");
   for(int i=0;i<CaptainRoster.NAMES.length;i++){if(LegendRecruitment.job(i)!=i)continue;
    int phase=LegendRecruitment.state(LegendRecruitment.job(i)).phase;
@@ -65,6 +66,7 @@ public class LegendDebugBarEvent extends BaseBarEvent {
  public void optionSelected(String label,Object data){
   if(!enabled()){done=true;return;}
   String action=String.valueOf(data);
+  if("nc_debug_dossiers".equals(action)){int added=0;for(kete.fo.DossierCrew.Definition d:kete.fo.DossierCrew.DEFINITIONS)if(kete.fo.DossierCrew.join(d.id))added++;text.addPara("Dossier specialists recruited: "+added+". They are in reserve; the Calders share one record.");menu();return;}
   if("nc_debug_crew".equals(action)){int added=0;for(int n=0;n<5;n++)if(kete.fo.NamedCrew.join(n))added++;text.addPara("Named Command Crew recruited: "+added+". Assign them through Command Crew.");menu();return;}
   if("lh_debug_back".equals(action)){menu();return;}
   if("lh_debug_instant".equals(action)){talk=null;instantMenu();return;}

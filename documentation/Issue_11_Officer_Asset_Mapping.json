@@ -1,0 +1,306 @@
+[
+  {
+    "id": "iona_vey",
+    "name": "Dr. Iona Vey",
+    "document": "Legendary_Senior_Officers_10_Profiles.docx",
+    "image_relationship_target": "media/image1.png",
+    "portrait": "graphics/portraits/notablecrews/iona_vey.png",
+    "verified": "Document paragraph/image relationship and visual inspection",
+    "status": "Part 1: portrait registered; record and signature implemented; recruitment and narrative pending",
+    "source_repository_path": "documentation/new_officers_Legendary_Senior_Officers_10_Profiles.docx",
+    "source_git_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+    "portrait_pixel_size": [
+      256,
+      256
+    ],
+    "portrait_sha256": "1bb9e4c61120f9ac76aff37f1ff486979e6e587b6bf91f56e9f6d99d3c313384",
+    "normal_role": "SCIENCE",
+    "signature_skill": "nc_dossier_iona_vey",
+    "in_game_verified": false
+  },
+  {
+    "id": "garrick_holt",
+    "name": "Garrick “Sparks” Holt",
+    "document": "Legendary_Senior_Officers_10_Profiles.docx",
+    "image_relationship_target": "media/image2.png",
+    "portrait": "graphics/portraits/notablecrews/garrick_holt.png",
+    "verified": "Document paragraph/image relationship and visual inspection",
+    "status": "Part 1: portrait registered; record and signature implemented; recruitment and narrative pending",
+    "source_repository_path": "documentation/new_officers_Legendary_Senior_Officers_10_Profiles.docx",
+    "source_git_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+    "portrait_pixel_size": [
+      256,
+      256
+    ],
+    "portrait_sha256": "9a89f8223fefc64df36f38d42c4888720ba92fa7b1a1bb9d680b711c6a843c5c",
+    "normal_role": "REACTOR_SPECIALIST",
+    "signature_skill": "nc_dossier_garrick_holt",
+    "in_game_verified": false
+  },
+  {
+    "id": "nyra_sable",
+    "name": "Nyra “Ghost” Sable",
+    "document": "Legendary_Senior_Officers_10_Profiles.docx",
+    "image_relationship_target": "media/image3.png",
+    "portrait": "graphics/portraits/notablecrews/nyra_sable.png",
+    "verified": "Document paragraph/image relationship and visual inspection",
+    "status": "Part 1: portrait registered; record and signature implemented; recruitment and narrative pending",
+    "source_repository_path": "documentation/new_officers_Legendary_Senior_Officers_10_Profiles.docx",
+    "source_git_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+    "portrait_pixel_size": [
+      256,
+      256
+    ],
+    "portrait_sha256": "1c49a743d9148cd1f3ebf936cff345536ae9311b822037c9ca99ce045b8416f6",
+    "normal_role": "SENSORS",
+    "signature_skill": "nc_dossier_nyra_sable",
+    "in_game_verified": false
+  },
+  {
+    "id": "brother_malach",
+    "name": "Brother Malach",
+    "document": "Legendary_Senior_Officers_10_Profiles.docx",
+    "image_relationship_target": "media/image4.png",
+    "portrait": "graphics/portraits/notablecrews/brother_malach.png",
+    "verified": "Document paragraph/image relationship and visual inspection",
+    "status": "Part 1: portrait registered; record and signature implemented; recruitment and narrative pending",
+    "source_repository_path": "documentation/new_officers_Legendary_Senior_Officers_10_Profiles.docx",
+    "source_git_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+    "portrait_pixel_size": [
+      256,
+      256
+    ],
+    "portrait_sha256": "e7cf7714dbfbc614899c7410146ff2d7303933da088cc1c71f797b45e2e83e39",
+    "normal_role": "SURGEON",
+    "signature_skill": "nc_dossier_brother_malach",
+    "in_game_verified": false
+  },
+  {
+    "id": "kira_voss",
+    "name": "Kira “Deadeye” Voss",
+    "document": "Legendary_Senior_Officers_10_Profiles.docx",
+    "image_relationship_target": "media/image5.png",
+    "portrait": "graphics/portraits/notablecrews/kira_voss.png",
+    "verified": "Document paragraph/image relationship and visual inspection",
+    "status": "Part 1: portrait registered; record and signature implemented; recruitment and narrative pending",
+    "source_repository_path": "documentation/new_officers_Legendary_Senior_Officers_10_Profiles.docx",
+    "source_git_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+    "portrait_pixel_size": [
+      256,
+      256
+    ],
+    "portrait_sha256": "11891afb6f8a3de77b521730e635a306dce00c551236fc21050ac4579e1377bd",
+    "normal_role": "FIRE_CONTROL",
+    "signature_skill": "nc_dossier_kira_voss",
+    "in_game_verified": false
+  },
+  {
+    "id": "unit_k47_patch",
+    "name": "Unit K-47 “Patch”",
+    "document": "Legendary_Senior_Officers_10_Profiles.docx",
+    "image_relationship_target": "media/image6.png",
+    "portrait": "graphics/portraits/notablecrews/unit_k47_patch.png",
+    "verified": "Document paragraph/image relationship and visual inspection",
+    "status": "Part 1: portrait registered; record and signature implemented; recruitment and narrative pending",
+    "source_repository_path": "documentation/new_officers_Legendary_Senior_Officers_10_Profiles.docx",
+    "source_git_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+    "portrait_pixel_size": [
+      256,
+      256
+    ],
+    "portrait_sha256": "56146d5b6deb7ac3569ff991397893e4669c0b6119d7e6e7409d6467efa3ee44",
+    "normal_role": "FLIGHT_DECK",
+    "signature_skill": "nc_dossier_unit_k47_patch",
+    "in_game_verified": false
+  },
+  {
+    "id": "sol_renn",
+    "name": "Captain Emeritus Sol Renn",
+    "document": "Legendary_Senior_Officers_10_Profiles.docx",
+    "image_relationship_target": "media/image7.png",
+    "portrait": "graphics/portraits/notablecrews/sol_renn.png",
+    "verified": "Document paragraph/image relationship and visual inspection",
+    "status": "Part 1: portrait registered; record and signature implemented; recruitment and narrative pending",
+    "source_repository_path": "documentation/new_officers_Legendary_Senior_Officers_10_Profiles.docx",
+    "source_git_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+    "portrait_pixel_size": [
+      256,
+      256
+    ],
+    "portrait_sha256": "5485085a9fbed50b50dcbd013a66a34fa4cc5ad5b21097da633b41569afaa96c",
+    "normal_role": "JUMP",
+    "signature_skill": "nc_dossier_sol_renn",
+    "in_game_verified": false
+  },
+  {
+    "id": "tamsin_cole",
+    "name": "Tamsin “Rivet” Cole",
+    "document": "Legendary_Senior_Officers_10_Profiles.docx",
+    "image_relationship_target": "media/image8.png",
+    "portrait": "graphics/portraits/notablecrews/tamsin_cole.png",
+    "verified": "Document paragraph/image relationship and visual inspection",
+    "status": "Part 1: portrait registered; record and signature implemented; recruitment and narrative pending",
+    "source_repository_path": "documentation/new_officers_Legendary_Senior_Officers_10_Profiles.docx",
+    "source_git_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+    "portrait_pixel_size": [
+      256,
+      256
+    ],
+    "portrait_sha256": "d7d11c10af12f823b03cb1ff1079010c07d0365a4d2fe27d946bf65ffedbe19b",
+    "normal_role": "DAMAGE_CONTROL_CHIEF",
+    "signature_skill": "nc_dossier_tamsin_cole",
+    "in_game_verified": false
+  },
+  {
+    "id": "selka_marr",
+    "name": "Dr. Selka Marr",
+    "document": "Legendary_Senior_Officers_10_Profiles.docx",
+    "image_relationship_target": "media/image9.png",
+    "portrait": "graphics/portraits/notablecrews/selka_marr.png",
+    "verified": "Document paragraph/image relationship and visual inspection",
+    "status": "Part 1: portrait registered; record and signature implemented; recruitment and narrative pending",
+    "source_repository_path": "documentation/new_officers_Legendary_Senior_Officers_10_Profiles.docx",
+    "source_git_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+    "portrait_pixel_size": [
+      256,
+      256
+    ],
+    "portrait_sha256": "5fe08fbfb6a753d7066f935418892d0b9e8c443b9fc039986f3684235d56b85f",
+    "normal_role": "EW",
+    "signature_skill": "nc_dossier_selka_marr",
+    "in_game_verified": false
+  },
+  {
+    "id": "jax_moreno",
+    "name": "“Lucky” Jax Moreno",
+    "document": "Legendary_Senior_Officers_10_Profiles.docx",
+    "image_relationship_target": "media/image10.png",
+    "portrait": "graphics/portraits/notablecrews/jax_moreno.png",
+    "verified": "Document paragraph/image relationship and visual inspection",
+    "status": "Part 1: portrait registered; record and signature implemented; recruitment and narrative pending",
+    "source_repository_path": "documentation/new_officers_Legendary_Senior_Officers_10_Profiles.docx",
+    "source_git_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+    "portrait_pixel_size": [
+      256,
+      256
+    ],
+    "portrait_sha256": "f785802b604c6dc3111bb018ae0f95cc98c12a505c492d58078d349658c190f7",
+    "normal_role": "SALVAGE",
+    "signature_skill": "nc_dossier_jax_moreno",
+    "in_game_verified": false
+  },
+  {
+    "id": "barnaby_wexler",
+    "name": "Professor Barnaby “Fizz” Wexler",
+    "document": "Expanded_Unique_Senior_Officers_Five_Profiles.docx",
+    "image_relationship_target": "media/image1.png",
+    "portrait": "graphics/portraits/notablecrews/barnaby_wexler.png",
+    "verified": "Document paragraph/image relationship and visual inspection",
+    "status": "Part 1: portrait registered; record and signature implemented; recruitment and narrative pending",
+    "source_repository_path": "documentation/new_officers_Expanded_Unique_Senior_Officers_Five_Profiles.docx",
+    "source_git_blob_sha": "e7224535ada4b0cee788f0f2f79459ca5ef7dea9",
+    "portrait_pixel_size": [
+      256,
+      256
+    ],
+    "portrait_sha256": "a2c0a71060a268de4affec6df74379117a0ab51c91e2110d409e720f3d7843a1",
+    "normal_role": "REACTOR_SPECIALIST",
+    "signature_skill": "nc_dossier_barnaby_wexler",
+    "in_game_verified": false
+  },
+  {
+    "id": "marigold_finch",
+    "name": "Marigold “Magpie” Finch",
+    "document": "Expanded_Unique_Senior_Officers_Five_Profiles.docx",
+    "image_relationship_target": "media/image2.png",
+    "portrait": "graphics/portraits/notablecrews/marigold_finch.png",
+    "verified": "Document paragraph/image relationship and visual inspection",
+    "status": "Part 1: portrait registered; record and signature implemented; recruitment and narrative pending",
+    "source_repository_path": "documentation/new_officers_Expanded_Unique_Senior_Officers_Five_Profiles.docx",
+    "source_git_blob_sha": "e7224535ada4b0cee788f0f2f79459ca5ef7dea9",
+    "portrait_pixel_size": [
+      256,
+      256
+    ],
+    "portrait_sha256": "70874f6ad967255afa26173e7c672a7ff85a0d9c717a492eb38abad8a18ddde4",
+    "normal_role": "SALVAGE",
+    "signature_skill": "nc_dossier_marigold_finch",
+    "in_game_verified": false
+  },
+  {
+    "id": "zadie_kwon",
+    "name": "Zadie “Static” Kwon",
+    "document": "Expanded_Unique_Senior_Officers_Five_Profiles.docx",
+    "image_relationship_target": "media/image3.png",
+    "portrait": "graphics/portraits/notablecrews/zadie_kwon.png",
+    "verified": "Document paragraph/image relationship and visual inspection",
+    "status": "Part 1: portrait registered; record and signature implemented; recruitment and narrative pending",
+    "source_repository_path": "documentation/new_officers_Expanded_Unique_Senior_Officers_Five_Profiles.docx",
+    "source_git_blob_sha": "e7224535ada4b0cee788f0f2f79459ca5ef7dea9",
+    "portrait_pixel_size": [
+      256,
+      256
+    ],
+    "portrait_sha256": "8f4a4cd4ae2ae0c669c03f80b8d78d2fe119f9b10cc762d0d3e17e3a78bbdba0",
+    "normal_role": "EW",
+    "signature_skill": "nc_dossier_zadie_kwon",
+    "in_game_verified": false
+  },
+  {
+    "id": "lyssara_venn",
+    "name": "Lyssara “Lys” Venn",
+    "document": "Expanded_Unique_Senior_Officers_Five_Profiles.docx",
+    "image_relationship_target": "media/image4.png",
+    "portrait": "graphics/portraits/notablecrews/lyssara_venn.png",
+    "verified": "Document paragraph/image relationship and visual inspection",
+    "status": "Part 1: portrait registered; record and signature implemented; recruitment and narrative pending",
+    "source_repository_path": "documentation/new_officers_Expanded_Unique_Senior_Officers_Five_Profiles.docx",
+    "source_git_blob_sha": "e7224535ada4b0cee788f0f2f79459ca5ef7dea9",
+    "portrait_pixel_size": [
+      256,
+      256
+    ],
+    "portrait_sha256": "1bb5f22fd98979750ff34ffe6f06c705b91f8b3a38407652c17af2c3993e3738",
+    "normal_role": "SCIENCE",
+    "signature_skill": "nc_dossier_lyssara_venn",
+    "in_game_verified": false
+  },
+  {
+    "id": "mei_lin_tan",
+    "name": "Mei-Lin “Cipher” Tan",
+    "document": "Expanded_Unique_Senior_Officers_Five_Profiles.docx",
+    "image_relationship_target": "media/image5.png",
+    "portrait": "graphics/portraits/notablecrews/mei_lin_tan.png",
+    "verified": "Document paragraph/image relationship and visual inspection",
+    "status": "Part 1: portrait registered; record and signature implemented; recruitment and narrative pending",
+    "source_repository_path": "documentation/new_officers_Expanded_Unique_Senior_Officers_Five_Profiles.docx",
+    "source_git_blob_sha": "e7224535ada4b0cee788f0f2f79459ca5ef7dea9",
+    "portrait_pixel_size": [
+      256,
+      256
+    ],
+    "portrait_sha256": "c6548ec9a08d415dd3d623fdf447bb0ec23293a3bebf39ec0597bf55dbdd11a4",
+    "normal_role": "SENSORS",
+    "signature_skill": "nc_dossier_mei_lin_tan",
+    "in_game_verified": false
+  },
+  {
+    "id": "calder_duo",
+    "name": "Darius “Old Iron” Calder and Rhea “Little Trouble” Calder",
+    "document": "Calder_Duo_Expanded_Character_Dossier.docx",
+    "image_relationship_target": "media/image1.png",
+    "portrait": "graphics/portraits/notablecrews/calder_duo.png",
+    "verified": "Document paragraph/image relationship and visual inspection",
+    "status": "Part 1: portrait registered; record and signature implemented; recruitment and narrative pending",
+    "source_repository_path": "documentation/new_officers_Calder_Duo_Expanded_Character_Dossier.docx",
+    "source_git_blob_sha": "e7eeac76d3ee5360f1a435e888fce7fcd2e0b58f",
+    "portrait_pixel_size": [
+      256,
+      256
+    ],
+    "portrait_sha256": "1b595175aa563b883cf582c58ebda52c340d894b37c96e0a857c58de43083ab0",
+    "normal_role": "REPAIRS",
+    "signature_skill": "nc_dossier_calder_duo",
+    "in_game_verified": false
+  }
+]
