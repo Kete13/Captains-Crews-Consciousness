@@ -58,6 +58,18 @@ public class CrewAutoAssignTests extends BridgeCrewTests {
   CrewAutoAssign.Plan p=solve(new int[]{2},Arrays.asList(c(0,0,Role.SALVAGE.ordinal(),1,0,"a")),Arrays.asList(c(0,1,Role.SALVAGE.ordinal(),1,0,"b")));
   close((float)p.score,(float)(2*(Math.sqrt(3)-1)+.15+.075),"salvage marginal utility diminishes");
  }
+ static void standbyMalfunction(){
+  reset();Ship a=new Ship("a",HullSize.CRUISER);a.stats.api.getWeaponMalfunctionChance().setBaseValue(0);a.stats.api.getEngineMalfunctionChance().setBaseValue(0);
+  Plugin.Officer o=officer(Role.CHIEF_ENGINEER);Familiarity.history(o).clear();String summary=CrewAutoAssign.assignIdle();
+  ok(a.id.equals(o.ship),"no-affinity unfamiliar malfunction specialist fills valid spare slot at zero risk");ok(summary.contains("1 malfunction specialist(s) assigned on standby"),"standby placement reported");
+  ok(CrewAutoAssign.assignIdle().startsWith("0 officer"),"standby placement stable on repeat");
+  reset();a=new Ship("a",HullSize.CRUISER);a.stats.api.getWeaponMalfunctionChance().setBaseValue(0);a.stats.api.getEngineMalfunctionChance().setBaseValue(0);
+  Plugin.Officer chief=officer(Role.CHIEF_ENGINEER),reactor=officer(Role.ENGINEERING);String result=CrewAutoAssign.assignIdle();
+  ok(a.id.equals(reactor.ship)&&chief.ship==null,"standby never displaces productive same-department specialist");ok(result.startsWith("1 officer"),"counts exclude standby rejected by occupied department");
+  reset();a=new Ship("a",HullSize.CRUISER);Ship b=new Ship("b",HullSize.CRUISER);a.stats.api.getWeaponMalfunctionChance().setBaseValue(0);a.stats.api.getEngineMalfunctionChance().setBaseValue(0);
+  chief=officer(Role.CHIEF_ENGINEER);CrewAutoAssign.assignIdle();ok(b.id.equals(chief.ship),"real malfunction protection preferred over standby zero-risk hull");
+  reset();a=new Ship("a",HullSize.CRUISER);a.captain=person(true);chief=officer(Role.CHIEF_ENGINEER);CrewAutoAssign.assignIdle();ok(chief.ship==null,"standby still requires eligible captain");
+ }
  static void scaleAndOrder(){
   reset();for(int i=0;i<30;i++)new Ship(String.format("ship%02d",i),HullSize.CRUISER);
   for(int i=0;i<45;i++)officer(i%3==0?Role.HELM:i%3==1?Role.STEWARD:Role.GROUND);
@@ -75,5 +87,5 @@ public class CrewAutoAssignTests extends BridgeCrewTests {
   }
  }
  static double brute(List<List<CrewAutoAssign.Choice>> rows,int i,boolean[] used,int[] counts,double direct,double support){if(i==rows.size())return direct+.2*support;double best=brute(rows,i+1,used,counts,direct,support);for(CrewAutoAssign.Choice c:rows.get(i))if(!used[c.ship]){used[c.ship]=true;best=Math.max(best,brute(rows,i+1,used,counts,direct+c.direct+.15,Math.max(support,c.support)));used[c.ship]=false;}return best;}
- public static void main(String[] args) throws Exception {init();matching();support();fitting();capabilities();exhaustive();scaleAndOrder();System.out.println("PASS: "+checks+" auto-assignment checks");}
+ public static void main(String[] args) throws Exception {init();matching();support();fitting();capabilities();exhaustive();standbyMalfunction();scaleAndOrder();System.out.println("PASS: "+checks+" auto-assignment checks");}
 }

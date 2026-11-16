@@ -73,8 +73,18 @@ public final class CrewAutoAssign {
     // Do not fill a slot merely for coverage when neither direct nor incremental support can help.
     if(direct<=EPS&&(support<=baseline.leaders[o.role.ordinal()]+EPS||fleetFit(o.role,recipients,ship,max)<=EPS))continue;
     row.add(new Choice(i,Department.of(o.role).ordinal(),o.role.ordinal(),direct,support,fleetFit(o.role,recipients,ship,max),o.person.getId()));}options.add(row);}
-  Plan result=solve(options,capacity,baseline);Set<String> covered=new HashSet<String>();int done=0,affinity=0,familiar=0;for(int i=0;i<officers.size();i++){int j=result.placements[i];if(j<0)continue;Plugin.Officer o=officers.get(i);FleetMemberAPI m=ships.get(j).member;if(!available(o)||Plugin.validateAssignment(o,m)!=null)continue;o.ship=m.getId();CaptainCrew.bind(o,m);done++;covered.add(m.getId());if(Affinity.matches(o,m))affinity++;if(Familiarity.factor(o,m)>Familiarity.MIN)familiar++;}
+  Plan result=solve(options,capacity,baseline);
+  // Malfunction protection is conditional: zero current risk must not strand a valid specialist.
+  // Keep every productive placement fixed, then use spare engineering slots for standby protection.
+  List<List<Choice>> standby=new ArrayList<List<Choice>>();
+  for(int i=0;i<officers.size();i++){List<Choice> row=new ArrayList<Choice>();Plugin.Officer o=officers.get(i);
+   if(result.placements[i]<0&&o.role==Role.CHIEF_ENGINEER)for(int j=0;j<ships.size();j++)if(Plugin.validateAssignment(o,ships.get(j).member)==null)
+    row.add(new Choice(j,Department.of(o.role).ordinal(),o.role.ordinal(),1,0,0,o.person.getId()));
+   standby.add(row);
+  }
+  int productive=result.placed;result=solve(standby,capacity,result);int standbyCount=result.placed-productive;
+  Set<String> covered=new HashSet<String>();int done=0,affinity=0,familiar=0;for(int i=0;i<officers.size();i++){int j=result.placements[i];if(j<0)continue;Plugin.Officer o=officers.get(i);FleetMemberAPI m=ships.get(j).member;if(!available(o)||Plugin.validateAssignment(o,m)!=null)continue;o.ship=m.getId();CaptainCrew.bind(o,m);done++;covered.add(m.getId());if(Affinity.matches(o,m))affinity++;if(Familiarity.factor(o,m)>Familiarity.MIN)familiar++;}
   if(done>0)Plugin.sync(true);
-  return done+" officer(s) assigned across "+covered.size()+" ship(s). "+affinity+" affinity match(es); "+familiar+" familiar pairing(s). "+(officers.size()-done)+" left idle."+(linked>0?" "+linked+" captain-linked reserve crew preserved.":"");
+  return done+" officer(s) assigned across "+covered.size()+" ship(s). "+affinity+" affinity match(es); "+familiar+" familiar pairing(s). "+(officers.size()-done)+" left idle."+(standbyCount>0?" "+standbyCount+" malfunction specialist(s) assigned on standby.":"")+(linked>0?" "+linked+" captain-linked reserve crew preserved.":"");
  }
 }
