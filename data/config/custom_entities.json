@@ -1,0 +1,16 @@
+{
+  "lh_mission_marker": {
+    "name": "Mission rendezvous",
+    "defaultName": "Mission rendezvous",
+    "radius": 40,
+    "sprite": "graphics/ui/nc_mod_icon.png",
+    "spriteWidth": 64,
+    "spriteHeight": 64,
+    "icon": "graphics/ui/nc_mod_icon.png",
+    "iconWidth": 24,
+    "iconHeight": 24,
+    "interactable": true,
+    "plugin": "com.fs.starfarer.api.impl.campaign.BaseCustomEntityPlugin",
+    "tags": []
+  }
+}
