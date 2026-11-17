@@ -13,12 +13,13 @@ import java.util.*;
 
 /** Intel page: one row per ship with a slot for each department, plus a pool of unassigned officers. */
 public class CrewBoard extends BaseIntelPlugin {
+ private boolean missionMap;private BaseIntelPlugin mapMission;
  private int generation;private transient int viewGeneration;private int activeTab;private CrewRosterView.State rosterState;private transient CrewRosterView rosterView;
  CrewRosterView.State rosterState(){if(rosterState==null)rosterState=new CrewRosterView.State();return rosterState;}
- public void openRecruitment(){activeTab=1;CrewRosterView.State state=rosterState();state.recruitment=true;state.selectedReport=null;state.portraits=state.fleetHistory=state.reference=false;state.detail=0;state.profileScroll=0;}
- public void openRoster(){activeTab=1;}
- public void openReport(BaseIntelPlugin report){activeTab=1;CrewRosterView.State state=rosterState();state.recruitment=true;state.fleetHistory=state.reference=state.portraits=false;state.detail=0;state.profileScroll=0;state.selectedReport=null;for(Map.Entry<String,BaseIntelPlugin> entry:CrewIntelView.records().entrySet())if(entry.getValue()==report){state.selectedReport=entry.getKey();break;}}
- public void openOfficer(String id){activeTab=1;rosterState().selected=id;rosterState().detail=0;rosterState().fleetHistory=rosterState().recruitment=rosterState().reference=false;}
+ public void openRecruitment(){missionMap=false;activeTab=1;CrewRosterView.State state=rosterState();state.recruitment=true;state.selectedReport=null;state.portraits=state.fleetHistory=state.reference=false;state.detail=0;state.profileScroll=0;}
+ public void openRoster(){missionMap=false;activeTab=1;}
+ public void openReport(BaseIntelPlugin report){missionMap=false;activeTab=1;CrewRosterView.State state=rosterState();state.recruitment=true;state.fleetHistory=state.reference=state.portraits=false;state.detail=0;state.profileScroll=0;state.selectedReport=null;for(Map.Entry<String,BaseIntelPlugin> entry:CrewIntelView.records().entrySet())if(entry.getValue()==report){state.selectedReport=entry.getKey();break;}}
+ public void openOfficer(String id){missionMap=false;activeTab=1;rosterState().selected=id;rosterState().detail=0;rosterState().fleetHistory=rosterState().recruitment=rosterState().reference=false;}
  private transient TooltipMakerAPI shipList,officerList;private transient boolean scrollCaptured;
  private float shipScroll,officerScroll;
  private void rememberScroll(){scrollCaptured=true;if(shipList!=null&&shipList.getExternalScroller()!=null)shipScroll=shipList.getExternalScroller().getYOffset();if(officerList!=null&&officerList.getExternalScroller()!=null)officerScroll=officerList.getExternalScroller().getYOffset();}
@@ -30,10 +31,16 @@ public class CrewBoard extends BaseIntelPlugin {
 
  public String getName(){return "Command Crew"+(Plugin.state()!=null&&!Plugin.state().promotions.isEmpty()?" ["+Plugin.state().promotions.size()+" recommendations]":"")+(CrewHistory.unread()>0?" [NEW conversations]":"");}
  public String getIcon(){return Global.getSettings().getSkillSpec("helmsmanship").getSpriteName();}
- public boolean hasLargeDescription(){return true;}
+ public boolean hasLargeDescription(){return !missionMap;}
+ public com.fs.starfarer.api.campaign.SectorEntityToken getMapLocation(SectorMapAPI map){com.fs.starfarer.api.campaign.SectorEntityToken selected=CrewMissionMap.location(mapMission);if(selected!=null)return selected;List<com.fs.starfarer.api.campaign.SectorEntityToken> targets=CrewMissionMap.objectives();return targets.isEmpty()?null:targets.get(0);}
+ public List<com.fs.starfarer.api.campaign.comm.IntelInfoPlugin.ArrowData> getArrowData(SectorMapAPI map){return CrewMissionMap.routes();}
+ public void locateMission(BaseIntelPlugin card,IntelUIAPI ui){com.fs.starfarer.api.campaign.SectorEntityToken target=CrewMissionMap.location(card);if(ui==null||target==null)return;if(rosterView!=null)rosterView.suspend();generation++;missionMap=true;mapMission=card;ui.recreateIntelUI();ui.selectItem(this);ui.showOnMap(target);}
+
  public boolean isHidden(){return false;}
- public Set<String> getIntelTags(SectorMapAPI map){Set<String> tags=super.getIntelTags(map);tags.add("Fleet log");tags.add("Personal");return tags;}
+ public Set<String> getIntelTags(SectorMapAPI map){Set<String> tags=super.getIntelTags(map);tags.add("Fleet log");tags.add("Personal");if(!CrewMissionMap.objectives().isEmpty())tags.add("Missions");return tags;}
  public void createSmallDescription(TooltipMakerAPI t,float w,float h){
+  if(missionMap){t.addButton("Back to crew","mission-map:back",Math.max(100,w-10),26,0);if(mapMission instanceof CrewIntelContent)OfficerRow.text(t,((CrewIntelContent)mapMission).getName(),6);OfficerRow.text(t,"Selected objective is marked on the map; routes show other active crew missions.",5);if(mapMission!=null)mapMission.createSmallDescription(t,w,h);return;}
+
   if(!Plugin.fleetReady()||Plugin.state()==null){OfficerRow.text(t,"Crew board unavailable.",0);return;}
   int idle=0;for(Plugin.Officer o:Plugin.state().roster)if(o.ship==null||Plugin.member(o.ship)==null)idle++;
   OfficerRow.text(t,"Assign Command Crew to ships by department. "+idle+" officer(s) unassigned.",0);
@@ -169,6 +176,9 @@ public class CrewBoard extends BaseIntelPlugin {
 
  public void buttonPressConfirmed(Object data,IntelUIAPI ui){
   String id=String.valueOf(data);
+  if(id.equals("mission-map:back")){missionMap=false;if(ui!=null){ui.recreateIntelUI();ui.selectItem(this);}return;}
+  if(missionMap&&mapMission!=null){if(id.equals("map")||id.equals("nc_yara_map")||id.equals("hub:map"))locateMission(mapMission,ui);else mapMission.buttonPressConfirmed(data,ui);return;}
+
   if(id.startsWith("tab:")||id.startsWith("profile:")){if(activeTab==0){rememberScroll();shipList=null;officerList=null;scrollCaptured=true;}else if(rosterView!=null)rosterView.suspend();if(id.startsWith("profile:"))openOfficer(id.substring(8));else activeTab=id.equals("tab:roster")?1:0;if(ui!=null)ui.updateUIForItem(this);return;}
   if(id.startsWith("roster:")){if(rosterView==null)rosterView=new CrewRosterView(this,rosterState());rosterView.action(id,ui);return;}
   if(id.startsWith("open:")||id.startsWith("offer:")){new DossierRecruitmentBoard().buttonPressConfirmed(id,ui);return;}

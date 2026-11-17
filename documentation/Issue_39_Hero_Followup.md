@@ -29,3 +29,17 @@ This branch is based on the latest PR #37 recruitment follow-up so one install c
 5. For missing generic recommendations, check the pending count in the Intel title and the top of the recruitment page. Recruitment checks distinguishes events, actual rolls, cooldown/no-ship exclusions and recommendations. Those values or the affected save/log are still needed if no genuine activity rolls occur. Generic activity offers are recommendations, not new hero mission cards; approved rates remain unchanged.
 
 Leave issue 39 open for owner acceptance. Project status access unavailable.
+
+## Second playtest follow-up: unique missions, native Intel map and separate lists
+
+Owner reported unique-crew Locate/Show on map buttons doing nothing and no Intel-map markers. The prior tests verified only that showOnMap received a token. They did not account for CrewBoard's full-size large description replacing the standard map, or hidden mission cards no longer publishing visible icons.
+
+All map actions in consolidated details (unique dossier missions, Yara, hero missions and reports) now route through CrewBoard.locateMission. It changes the hub to the native small-description/map layout, recreates/selects that visible Intel item, then centres the actual saved target. The visible Command Crew entry exposes the selected getMapLocation marker and getArrowData routes to all active unique/hero mission objectives. It participates in the Missions filter when active objectives exist. Back to crew restores the selected mission and existing crew view. No duplicate standalone mission cards are introduced.
+
+Unique dossier and Yara mission records are also recovered from persistent state if a filtered manager query omits their hidden cards. Completed/expired destinations do not contribute active mission routes. Map-view selection stores only the existing persistent mission record, not a renderer or UI reference, and survives serialization.
+
+The owner also requested separating missions and conversations: the shared index now has distinct Missions, Conversations and Reports headings, with the same detail/back navigation.
+
+The combined shipped JAR passes 971 checks (16 new mission-map checks, 14 hero follow-up, 120 recruitment and 821 existing). Map checks exercise the real polled inline action path, assert the native map layout is enabled before rebuilding/centring, check selected marker/active routes and Missions filtering, hidden-state fallback, expired/completed route exclusion, map-back state, serialization and split list headings. No in-game visual map test is claimed.
+
+Please update this PR's full mod/JAR, restart and use an existing unique mission: Locate should open the standard map with the objective selected. Check another unique mission and Ysabet, the active destination routes, Back to crew, split list headings and save/reload. The previous showOnMap-only implementation is superseded by this native map-view transition.
