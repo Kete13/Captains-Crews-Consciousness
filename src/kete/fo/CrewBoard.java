@@ -50,28 +50,29 @@ public class CrewBoard extends BaseIntelPlugin {
  }
 
  public void createLargeDescription(CustomPanelAPI panel,float w,float h){
-  TooltipMakerAPI tabs=panel.createUIElement(w-8,36,false);tabs.setActionListenerDelegate((id,source)->buttonPressConfirmed(id,panel.getIntelUI()));
+  final IntelUIAPI intel=panel.getIntelUI();
+  TooltipMakerAPI tabs=panel.createUIElement(w-8,36,false);tabs.setActionListenerDelegate((id,source)->buttonPressConfirmed(id,intel));
   tabs.addButton(activeTab==0?"[ Fleet & Crew ]":"Fleet & Crew","tab:fleet",Math.max(140,(w-14)/2),30,0).getPosition().inTL(0,0);
-  tabs.addButton(activeTab==1?"[ Officer Roster ]":"Officer Roster","tab:roster",Math.max(140,(w-14)/2),30,0).getPosition().inTL((w+2)/2,0);panel.addUIElement(tabs).inTL(0,0);
-  CustomPanelAPI body=Global.getSettings().createCustom(w,h-42,null);panel.addComponent(body).inTL(0,42);
+  tabs.addButton(activeTab==1?"[ Officer Roster ]":"Officer Roster","tab:roster",Math.max(140,(w-14)/2),30,0).getPosition().inTL((w+2)/2,0);panel.addUIElement(tabs).inTL(0,0);panel.updateUIElementSizeAndMakeItProcessInput(tabs);
+  CustomPanelAPI body=panel.createCustomPanel(w,h-42,null);panel.addComponent(body).inTL(0,42);
   if(!Plugin.fleetReady()||Plugin.state()==null){TooltipMakerAPI t=body.createUIElement(w-8,60,false);OfficerRow.text(t,"Command Crew is available once the campaign has loaded.",5);body.addUIElement(t).inTL(0,0);return;}
-  if(activeTab==1){generation++;Plugin.sync(false);if(rosterView==null)rosterView=new CrewRosterView(this,rosterState());rosterView.create(body,w,h-42);}else createFleetDescription(body,w,h-42);
+  if(activeTab==1){generation++;Plugin.sync(false);if(rosterView==null)rosterView=new CrewRosterView(this,rosterState());rosterView.create(body,w,h-42,intel);}else createFleetDescription(body,w,h-42,intel);
  }
- private void createFleetDescription(CustomPanelAPI panel,float w,float h){
+ private void createFleetDescription(CustomPanelAPI panel,float w,float h,final IntelUIAPI intel){
   if(!scrollCaptured)rememberScroll();scrollCaptured=false;
-  final int current=++generation;final IntelUIAPI intel=panel.getIntelUI();
+  final int current=++generation;
   final java.util.function.Consumer<String> act=id->{if(intel!=null&&generation==current)buttonPressConfirmed(id,intel);};
   TooltipMakerAPI top=panel.createUIElement(w-8,64,false);top.addSectionHeading("Crew board",Alignment.MID,0);
   if(!Plugin.fleetReady()||Plugin.state()==null){OfficerRow.text(top,"The crew board is available once the campaign has loaded.",6);panel.addUIElement(top).inTL(0,0);return;}
   Plugin.sync(false);
   Plugin.State s=Plugin.state();
-  float bx=0;TooltipMakerAPI bar=panel.createUIElement(w-8,56,false);
+  float bx=0;TooltipMakerAPI bar=panel.createUIElement(w-8,56,false);bar.setActionListenerDelegate((id,source)->act.accept(String.valueOf(id)));
   bar.addButton("Auto-assign idle officers","auto",190,24,0).getPosition().inTL(0,4);
   bar.addButton(freeOnly?"Free slots: ON":"Free slots: off","free",130,24,0).getPosition().inTL(198,4);
   bar.addButton(SIZES[sizeFilter],"size",110,24,0).getPosition().inTL(336,4);
   bar.addButton(sortBySize?"Sort: size":"Sort: name","sort",100,24,0).getPosition().inTL(454,4);
   bar.addButton("Unassign all","unassignAll",130,24,0).getPosition().inTL(0,30);
-  panel.addUIElement(top).inTL(0,0);panel.addUIElement(bar).inTL(0,24);
+  panel.addUIElement(top).inTL(0,0);panel.addUIElement(bar).inTL(0,24);panel.updateUIElementSizeAndMakeItProcessInput(bar);
   float bodyY=84,bodyH=h-bodyY-30;
   float leftW=Math.min(w-300,700),rightW=w-leftW-16;
   final Plugin.Officer sel=find(selectedOfficer);
@@ -116,7 +117,7 @@ public class CrewBoard extends BaseIntelPlugin {
   panel.addUIElement(left).inTL(0,bodyY);
 
   // ---- right: pick list or unassigned officers, plus legend ----
-  TooltipMakerAPI right=panel.createUIElement(rightW,bodyH,true);officerList=right;
+  TooltipMakerAPI right=panel.createUIElement(rightW,bodyH,true);officerList=right;right.setActionListenerDelegate((id,source)->act.accept(String.valueOf(id)));
   FleetMemberAPI summary=Plugin.member(summaryShip);
   if(summary==null&&pickedShip!=null)summary=pickedShip;
   if(summary==null&&sel!=null)summary=Plugin.member(sel.ship);

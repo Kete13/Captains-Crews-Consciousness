@@ -9,7 +9,7 @@ Service records use officer IDs and shared text/portrait snapshots, independent 
 Only durable IDs, strings, collections and scalar values are persisted. Renderer/tooltips/portrait-grid references are transient. Old saved classes remain loadable; management/index entries redirect to the hub. Pending issue-11 personal quest scheduling is not enabled by this change.
 
 ## Verification
-Built with Java 8 target against available 0.98a-RC7 API dependencies (the declared game compatibility remains 0.98.5a-RC4). The rebuilt shipped JAR passed 749 checks: CrewHubTests 59, BarSaveSerializationTests 13, DossierRecruitmentTests 298, NamedCrewTests 55, CaptainCrewTests 45 and CrewAutoAssignTests 279. Hub tests exercise API-facade rendering and real XStream round trips, migration, filtering/sorting, selection, assignment/dismissal, shared records, activity claims and battle callbacks. All packaged classes target version 52; no test classes are packaged.
+Built with Java 8 target against available 0.98a-RC7 API dependencies (the declared game compatibility remains 0.98.5a-RC4). The rebuilt shipped JAR passed 758 checks: CrewHubTests 68, BarSaveSerializationTests 13, DossierRecruitmentTests 298, NamedCrewTests 55, CaptainCrewTests 45 and CrewAutoAssignTests 279. Hub tests exercise API-facade rendering and real XStream round trips, migration, filtering/sorting, selection, assignment/dismissal, shared records, activity claims and battle callbacks. All packaged classes target version 52; no test classes are packaged.
 
 No Starsector launch or visual playtest was performed. Please test:
 1. Load an existing save: one management entry, previous roster/diaries/read flags retained, mission Intel still usable.
@@ -20,3 +20,6 @@ No Starsector launch or visual playtest was performed. Please test:
 6. Save/reload after opening all panels and dialogs; confirm biographies, records, selection and scroll remain intact.
 
 Proposed release version: 0.23.0 from 0.22.1. Metadata is unchanged pending maintainer approval. Refs #31; keep open for in-game acceptance.
+
+## Playtest follow-up: unresponsive tabs and fleet controls
+The initial in-game test showed that both tabs rendered but the roster did not open and fleet controls did not respond. The hub now passes its original IntelUIAPI explicitly into the nested fleet and roster views, creates the body through its owning panel, delegates fleet native-button actions explicitly, and registers manually positioned tab/control tooltips with updateUIElementSizeAndMakeItProcessInput. Runtime references remain transient or local. Nine additional checks exercise tab delegates, fleet and roster buttons and row callbacks with an Intel-owned root and detached children. The rebuilt JAR passes all 758 checks; this input repair still needs an in-game retest.
