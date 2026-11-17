@@ -43,3 +43,13 @@ The owner also requested separating missions and conversations: the shared index
 The combined shipped JAR passes 971 checks (16 new mission-map checks, 14 hero follow-up, 120 recruitment and 821 existing). Map checks exercise the real polled inline action path, assert the native map layout is enabled before rebuilding/centring, check selected marker/active routes and Missions filtering, hidden-state fallback, expired/completed route exclusion, map-back state, serialization and split list headings. No in-game visual map test is claimed.
 
 Please update this PR's full mod/JAR, restart and use an existing unique mission: Locate should open the standard map with the objective selected. Check another unique mission and Ysabet, the active destination routes, Back to crew, split list headings and save/reload. The previous showOnMap-only implementation is superseded by this native map-view transition.
+
+## Sector map and independent recruitment tab
+
+Owner confirmed map navigation works, then requested the sector map instead of the local system map, consistent behaviour from both map controls, and a dedicated recruitment tab.
+
+Locate and the native map marker now resolve system-local mission targets to their star system's hyperspace anchor. Hyperspace targets remain unchanged. Both explicit Locate controls and the native Intel map control use that same sector destination; the actual saved mission entity remains unchanged for interaction/objective completion. Routes use sector endpoints too.
+
+Command Crew now has three main tabs: Fleet & Crew, Officer Roster, Recruit / promote. The third tab uses the full content width for recommendations, offers, missions, conversations and reports. The former roster sub-button is removed. Notifications and mission links open the third tab, map Back returns there, and roster search/detail/scroll state remains separate. Recruitment has its own saved scroll offset. Navigation text is updated accordingly. This supersedes the original two-tab design at the owner's request.
+
+All 979 checks pass, including 24 mission-map/tab checks. Added cases exercise the hyperspace anchor for both explicit/native map paths, returning to the recruitment tab, all three main tab controls, full-width recruitment content, removal of the old embedded control and retained roster search/detail state. These revisions still need in-game UI verification.
