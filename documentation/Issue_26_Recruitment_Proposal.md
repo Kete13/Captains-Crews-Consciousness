@@ -1,6 +1,6 @@
-# Activity-driven recruitment — approval proposal for issue 26
+# Activity-driven recruitment — issue 26 implementation
 
-Status: design and source audit only. No recruitment rates, pools, settings, dialogues or live gameplay have been changed by this branch. Approval is requested for the parameters and policy below before implementation, as required by #26. Implementation will build on #35's frozen origin selection if that PR has been accepted.
+Status: implemented for review after maintainer approval on 17 November 2026. The approved shared cooldown is **1.5 campaign days**. This supersedes the earlier 1.5-day draft. Origins include merged PRs #36 and #38. Implementation is in PR #37; no game launch or in-game acceptance is claimed.
 
 ## Audited paths on main ac310ff
 
@@ -17,7 +17,7 @@ Status: design and source audit only. No recruitment rates, pools, settings, dia
 | NamedCrewBar, DossierBar and notable-captain missions | Authored unique recruitment/quest channels | Retain their separate narrative availability; report separately from generic recruitment, no generic candidate generation through them |
 | DebugRecruitment | Explicit debug switch, separate candidates | Remain separate, off by default; excluded from visit statistics |
 
-The 10% target applies to **generic Command Crew opportunities across bar, personnel-office and military-referral channels together**. Authored named/unique missions are not ordinary station personnel pools; keeping their separate availability is part of this proposal and requires approval. They must not be used to generate extra generic recruits.
+The 10% target applies to **generic Command Crew opportunities across bar, personnel-office and military-referral channels together**. Authored named/unique missions are not ordinary station personnel pools; keeping their separate availability was approved as part of this change. They must not be used to generate extra generic recruits.
 
 ## Proposed activity weights
 
@@ -25,9 +25,9 @@ All entries are percentages, every row sums to 100, and all six departments have
 
 | Activity | Command and Tactics | Engineering | Science and Intelligence | Navigation | Operations and Logistics | Medical and Personnel |
 |---|---:|---:|---:|---:|---:|---:|
-| Victorious battle | 30 | 20 | 15 | 10 | 10 | 15 |
-| Salvage | 10 | 30 | 15 | 10 | 25 | 10 |
-| Planetary survey | 10 | 15 | 35 | 15 | 15 | 10 |
+| Victorious battle | 30 | 11 | 13 | 17 | 9 | 20 |
+| Salvage | 8 | 22 | 13 | 16 | 25 | 16 |
+| Planetary survey | 8 | 16 | 35 | 14 | 15 | 12 |
 | Exploration discovery | 10 | 15 | 35 | 20 | 10 | 10 |
 
 Selection: successful activity roll → weighted department → **uniform eligible specialisation within that department**. No role rarity tier and no faction reweighting of roles inside the chosen department. Faction training/portraits and frozen origin selection remain separate. A new recruitable role automatically participates through `Role.recruitable()` and `Department.of(role)`.
@@ -57,12 +57,12 @@ PURSUIT is legacy-only and excluded by Role.recruitable(). Its category mapping 
 | Completed salvage activity, one roll per target | 25% |
 | Completed planetary survey, one roll per planet | 25% |
 | Eligible exploration discovery, one roll per entity | 20% |
-| Shared cooldown after any successful spontaneous recommendation | 3 campaign days |
+| Shared cooldown after any successful spontaneous recommendation | 1.5 campaign days |
 | Maximum new officers per activity | 1 |
 
 Failures do not consume the success cooldown. Activities occurring during cooldown are still claimed once and cannot be rerolled later. Existing advancement, trait and special-event checks are independent and must still run. Pending offers are never automatically recruited, assigned or discarded. Their accumulation is controlled by event volume, one-off claims and the shared cooldown, rather than a new hard roster/pending-offer cap.
 
-This makes early small fleets viable without large-fleet multiplication. It is an initial tuning proposal, not a measured gameplay result. At most ten successful spontaneous recommendations fit in a 30-day half-open interval under the default cooldown; actual supply depends on completed eligible activities.
+This makes early small fleets viable without large-fleet multiplication. It is an initial tuning proposal, not a measured gameplay result. At most twenty successful spontaneous recommendations fit in a 30-day half-open interval under the default cooldown; actual supply depends on completed eligible activities.
 
 ### Analytical comparison before cooldowns
 
@@ -86,7 +86,7 @@ Exploration would use 0.20 / 20%. These are mathematical estimates, not a Starse
 - Both venue types are also mirrored in the hub for review. A military contact may refer the same candidate, never generate another. Cross-channel recruitment removes/marks the shared candidate everywhere. If the bar event is not surfaced by the vanilla weighted bar scheduler, the saved offer remains accessible in the hub; no reroll or extra offer is created.
 - A market with an outstanding new-system offer does not generate another until the prior offer is hired or declined and a later qualifying visit is due. Candidates do not disappear just because the month changes.
 - Preserve all existing officers, promotions, assignments and saved pools. Legacy candidates remain available under an explicitly labelled existing-offers section during migration; do not silently delete them. They are a one-time transitional stock and can temporarily exceed the new target. New rolls use the shared tracker immediately; old independent pools are never refilled after migration.
-- Apply reduced station supply only after the new spontaneous path is implemented and tested. The design-only branch changes neither system.
+- Apply reduced station supply only after the new spontaneous path is implemented and tested. Both systems are delivered together in this implementation; the former independent generic station pools are not refilled.
 
 The API hook exists in the available 0.98a-RC7 API. Physical-access versus remote-contact filtering still requires implementation and an in-game check; no unsupported hook is assumed.
 
@@ -142,4 +142,40 @@ Do not silently reinterpret existing per-ship `promotionChance`/`nonBattleRecrui
 5. Expose and document the settings subset and migration. Test invalid values, missing keys and immediate-versus-future effects.
 6. Run seeded distribution checks for the matrix and combined 10% target, plus a gameplay sampling checklist. Compare early (1–5 ships), mid (10–15) and late (25–30) fleets over matched counts of battles, surveys, discoveries, salvage actions and station visits. Record qualifying/nonqualifying visits, actual opportunities, venue and recruitment outcomes separately. Confirm spontaneous supply dominates without large-fleet flooding.
 
-Approval requested: weights, per-fleet rates/shared three-day cooldown, 30-day per-market qualifying-visit policy, 10% shared chance with 50/50 primary venue and shared military referrals, legacy-stock transition, authored-mission exclusion, and portrait-message/queued-review treatment. No code changes activate these proposals before approval. A combined feature release would be a minor increment (proposed 0.23.0 from current main 0.22.1); metadata is unchanged.
+Approved scope: weights, per-fleet rates/shared 1.5-day cooldown, 30-day per-market qualifying-visit policy, 10% shared chance with 50/50 primary venue and shared military referrals, legacy-stock transition, authored-mission exclusion, and portrait-message/queued-review treatment. The maintainer has approved these rules, with the shared cooldown reduced to 1.5 days. A combined feature release would be a minor increment (proposed 0.23.0 from current main 0.22.1); metadata is unchanged.
+
+
+## Approved overall category balance
+
+The maintainer estimates activity frequency ratios as battle 5, salvage 7, survey 1 and exploration 2. With fixed chances 30%, 25%, 25%, 20%, the integer-score multipliers are 150, 175, 25, 40. Each department has score `150×battleWeight + 175×salvageWeight + 25×surveyWeight + 40×explorationWeight = 6,500` under the approved matrix. Total 39,000 gives equal 16⅔% expected department shares. The full original/revised tables, derivation and future rebalancing procedure are retained in issue #26.
+
+For a new activity, define its unique qualifying callback, eligible sources and observed effective frequency, add its chance and positive category-weight row, and recompute the equal target across all departments. New roles automatically inherit their category through Role.recruitable()/Department.of(). Do not change fixed activity rates merely to force category balance. Use eligible-roll counts after cooldown filtering, not raw callbacks or already-successful offers multiplied by chance again.
+
+## Delivered implementation and limitations
+
+- `Events` retains activity claims, battle survivor eligibility, progression and special events; only recruitment uses `ActivityRecruitment`'s single fleet roll. Blocked activities remain claimed and cannot reroll when cooldown expires.
+- `RecruitmentSettings` reads the new JSON recruitment block and LunaSettings overrides. All 32 recruitment rate, timing and weight controls are in the Recruitment settings tab, with positive weight normalisation. Legacy per-ship chance fields remain loadable but do not control the new fleet-level path.
+- `RecruitmentVisits` uses physical proximity/current market context, rejects person contacts/remote contexts, and observes both initial interaction dialogs and opened-market callbacks. These hooks share one saved visit decision. The exact physical docking/bar timing still requires an in-game test.
+- New offers persist in `kete_activity_recruitment_v1`, with one candidate per market decision; bar, office, contacts and hub share the same candidate list. A primary bar venue depends on vanilla bar scheduling, so the hub always mirrors the offer. Outstanding offers do not expire or get overwritten.
+- Legacy market/bar/contact pools remain intact and reviewable under Existing offers (before recruitment update). They never refill. Their one-time stock can temporarily exceed the new supply target.
+- All 24 activity/category recommendation templates are in `data/config/nc_recruitment_text.json`; safe target fallbacks and literal text rendering avoid invented loot/injuries and formatting errors. Generated stories, activity/target/source snapshots, origin and promotion queue are saved. New spontaneous offers are marked announced and use portrait campaign messages linked to the hub, so no promotion modal is forced.
+- Metrics in the persistent state's `counters` record callbacks, claimed events, duplicate callbacks, cooldown/no-ship exclusions, eligible rolls, offers and department counts per activity. `qualifyingVisits`/`stationOffers` track the shared station population. These are diagnostic data, not a claim of measured gameplay balance.
+- Rate/weight edits affect the next unclaimed activity or qualifying visit; existing candidate identities and saved decisions do not reroll. Revisit/cooldown changes use elapsed time since the saved timestamp. Old non-battle success timing is migrated into the new shared cooldown, and existing recommendations are retained.
+- Named/unique officer and captain quests remain available under their existing narrative rules. Debug recruitment remains off by default and bypasses these ordinary supply rules only when deliberately enabled.
+
+## Validation performed
+
+935 automated checks pass against the rebuilt shipped JAR: 114 new recruitment checks, 32 origin checks, 99 hub checks, 13 bar serialization checks, 298 dossier recruitment checks, 55 named-crew checks, 45 captain-transfer checks and 279 auto-assignment checks. The recruitment suite checks the 6,500 balance targets, settings safety, all category/role reachability and hull restrictions, all 24 text combinations, seeded category distributions, 1/5/30-ship maximum-one offers, shared exact 1.5-day cooldown, callback claims, queued/no-modal notifications, physical/remote contact conditions, shared channels, 30-day revisit boundary, legacy stock, cross-channel hiring and saved failed/outstanding decisions.
+
+The 10,000-visit seeded sample tests the combined 10% target and 50/50 primary venue statistically; it is not a Starsector playtest. Serializer tests isolate mocked PersonAPI instances when checking new persistent offer/story/origin state. All packaged classes target Java 8; no test classes are packaged. Built against available 0.98a-RC7 API dependencies, with declared compatibility still 0.98.5a-RC4. Proposed release 0.23.0; metadata remains unchanged pending release numbering.
+
+## In-game sampling and acceptance
+
+1. Load an existing save. Check prior roster/assignments, queued promotions, saved origins and legacy candidates. Save/reload after opening recruitment, bar and personnel screens.
+2. Test victorious deployed survivors, real salvage, completed planetary surveys and eligible discoveries. Verify one offer at most, all categories remain possible, failed/duplicate/cooldown-blocked callbacks do not reroll, and progression/special events still run.
+3. Receive an offer, then perform another activity before/after 1.5 campaign days. Confirm the shared cooldown, portrait recommendation and click-through review, with no forced dialog or automatic assignment.
+4. Visit many eligible stations physically. Compare qualifying visits and actual shared offers; reopen station/bar/contact/hub and save/reload without extra rolls. Test both primary venues, military referrals and hiring/declining through different views.
+5. Return to the same station before/after 30 days. An outstanding offer remains intact. Remote contacts and browsing the hub must not originate visits.
+6. Change recruitment settings. Future events use new values; existing offers/visit failures remain fixed. Sample early/mid/late fleets to assess actual activity mix after cooldown, including discovery followed quickly by salvage.
+
+Keep #26 open pending maintainer in-game acceptance. GitHub Project status is unavailable; no Project status change is claimed.

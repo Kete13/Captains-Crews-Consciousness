@@ -4,4 +4,37 @@ lh_barsPerMission,Offer 1 hero mission per X bars,Int,8,,"One offer out of X eli
 lh_debugMode,Enable debug mode,Boolean,false,,Shows the hero debug console in bars. Includes instant recruitment with ships and conversation testing. Off by default. Close and reopen the bar after changing this setting.,,,Debug
 lh_addMillionCredits,"Add 1,000,000 credits (toggle and save)",Boolean,false,,Enable debug mode in a loaded campaign. Change this button in either direction and save settings to add exactly 1 million credits once. Saving without changing it does nothing. No credits are granted on loading a campaign or changing settings from the main menu.,,,Debug
 kete_crewHeader,Command Crew,Header,Command Crew,,,,,Command Crew
-kete_officersPerShip,Officers per ship,Int,6,,"Maximum Command Crew that can serve on one ship (one per department). Default 6. Lowering it keeps existing assignments but only the first N assigned officers are active on each ship.",1,6,Command Crew
+kete_officersPerShip,Officers per ship,Int,6,,Maximum Command Crew that can serve on one ship (one per department). Default 6. Lowering it keeps existing assignments but only the first N assigned officers are active on each ship.,1,6,Command Crew
+kete_rec_header,Generic recruitment,Header,Generic recruitment,,One offer per fleet activity. Changes affect future unclaimed events and visits.,,,Recruitment
+kete_rec_battleChance,Battle recruitment chance (%),Double,30,,"Percentage for future decisions only. Station chance is shared across bar, office and contacts; bar share selects the primary venue.",0,100,Recruitment
+kete_rec_salvageChance,Salvage recruitment chance (%),Double,25,,"Percentage for future decisions only. Station chance is shared across bar, office and contacts; bar share selects the primary venue.",0,100,Recruitment
+kete_rec_surveyChance,Survey recruitment chance (%),Double,25,,"Percentage for future decisions only. Station chance is shared across bar, office and contacts; bar share selects the primary venue.",0,100,Recruitment
+kete_rec_explorationChance,Discovery recruitment chance (%),Double,20,,"Percentage for future decisions only. Station chance is shared across bar, office and contacts; bar share selects the primary venue.",0,100,Recruitment
+kete_rec_cooldownDays,Shared recruitment cooldown (days),Double,1.5,,Campaign days; saved offers and decisions do not reroll.,0,60,Recruitment
+kete_rec_stationChance,Combined station offer chance (%),Double,10,,"Percentage for future decisions only. Station chance is shared across bar, office and contacts; bar share selects the primary venue.",0,100,Recruitment
+kete_rec_barShare,Bar primary venue share (%),Double,50,,"Percentage for future decisions only. Station chance is shared across bar, office and contacts; bar share selects the primary venue.",0,100,Recruitment
+kete_rec_revisitDays,Same-market revisit interval (days),Double,30,,Campaign days; saved offers and decisions do not reroll.,1,365,Recruitment
+kete_rec_battle_COMMAND,Battle: Command and Tactics weight,Double,30,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_battle_ENGINEERING,Battle: Engineering weight,Double,11,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_battle_SCIENCE,Battle: Science and Intelligence weight,Double,13,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_battle_NAVIGATION,Battle: Navigation weight,Double,17,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_battle_OPERATIONS,Battle: Operations and Logistics weight,Double,9,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_battle_PERSONNEL,Battle: Medical and Personnel weight,Double,20,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_salvage_COMMAND,Salvage: Command and Tactics weight,Double,8,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_salvage_ENGINEERING,Salvage: Engineering weight,Double,22,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_salvage_SCIENCE,Salvage: Science and Intelligence weight,Double,13,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_salvage_NAVIGATION,Salvage: Navigation weight,Double,16,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_salvage_OPERATIONS,Salvage: Operations and Logistics weight,Double,25,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_salvage_PERSONNEL,Salvage: Medical and Personnel weight,Double,16,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_survey_COMMAND,Survey: Command and Tactics weight,Double,8,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_survey_ENGINEERING,Survey: Engineering weight,Double,16,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_survey_SCIENCE,Survey: Science and Intelligence weight,Double,35,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_survey_NAVIGATION,Survey: Navigation weight,Double,14,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_survey_OPERATIONS,Survey: Operations and Logistics weight,Double,15,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_survey_PERSONNEL,Survey: Medical and Personnel weight,Double,12,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_exploration_COMMAND,Exploration: Command and Tactics weight,Double,10,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_exploration_ENGINEERING,Exploration: Engineering weight,Double,15,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_exploration_SCIENCE,Exploration: Science and Intelligence weight,Double,35,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_exploration_NAVIGATION,Exploration: Navigation weight,Double,20,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_exploration_OPERATIONS,Exploration: Operations and Logistics weight,Double,10,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_exploration_PERSONNEL,Exploration: Medical and Personnel weight,Double,10,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
