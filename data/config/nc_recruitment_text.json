@@ -1,0 +1,34 @@
+{
+  "battle": {
+    "COMMAND": "Following the engagement, {name}'s approach to coordinating the crew stood out. Their colleagues recommend considering them for {role} duties.",
+    "ENGINEERING": "After the engagement, the engineering team recommended {name} for senior duties. Their practical judgement could be put to good use as {role}.",
+    "SCIENCE": "The bridge team took notice of {name}'s analytical approach during the engagement. They have been recommended for a {role} appointment.",
+    "NAVIGATION": "Following the engagement, {name} received a recommendation from the navigation watch. Their composure and spatial judgement suggest potential as {role}.",
+    "OPERATIONS": "After the engagement, {name} was recommended for their approach to shipboard organisation. The captain is considering them for {role} duties.",
+    "PERSONNEL": "Following the engagement, {name} was recommended for their attention to crew welfare and readiness. A senior appointment as {role} is worth considering."
+  },
+  "salvage": {
+    "COMMAND": "During recovery work at {target}, {name}'s talent for organising a team attracted attention. Their tactical background may have wider uses; a {role} appointment has been recommended.",
+    "ENGINEERING": "Recovery work at {target} brought {name}'s practical technical judgement to the fore. The engineering team recommends them for {role} duties.",
+    "SCIENCE": "While supporting recovery work at {target}, {name} impressed colleagues with an analytical approach. They have been recommended for a {role} appointment.",
+    "NAVIGATION": "Recovery work at {target} gave {name} an opportunity to demonstrate an eye for safe approaches. Their colleagues recommend considering them for {role} duties.",
+    "OPERATIONS": "During recovery work at {target}, {name}'s organisational instincts drew praise. The recovery team has recommended them for a senior appointment as {role}.",
+    "PERSONNEL": "During recovery work at {target}, {name} stood out for their attention to the teams involved. Their colleagues recommend a senior appointment as {role}."
+  },
+  "survey": {
+    "COMMAND": "The survey of {target} drew attention to {name}'s disciplined approach to team coordination. The expedition has recommended them for {role} duties.",
+    "ENGINEERING": "During the survey of {target}, {name}'s practical approach to technical work impressed the team. A senior appointment as {role} has been recommended.",
+    "SCIENCE": "The survey of {target} highlighted {name}'s aptitude for interpreting field observations. Their colleagues recommend considering them for {role} duties.",
+    "NAVIGATION": "During the survey of {target}, {name}'s attention to expedition movements attracted praise. They have been recommended for a {role} appointment.",
+    "OPERATIONS": "Survey work at {target} brought {name}'s organisational skills to the captain's attention. Their colleagues recommend considering them for {role} duties.",
+    "PERSONNEL": "During the survey of {target}, {name}'s attention to expedition readiness stood out. They have been recommended for senior duties as {role}."
+  },
+  "exploration": {
+    "COMMAND": "Exploration at {target} drew attention to {name}'s measured approach to coordinating a team. A {role} appointment has been recommended.",
+    "ENGINEERING": "While supporting exploration at {target}, {name} impressed colleagues with practical technical judgement. They have been recommended for {role} duties.",
+    "SCIENCE": "Exploration at {target} highlighted {name}'s curiosity and analytical judgement. The team recommends considering them for a {role} appointment.",
+    "NAVIGATION": "During exploration at {target}, {name}'s approach to working in unfamiliar surroundings stood out. They have been recommended for {role} duties.",
+    "OPERATIONS": "Exploration work at {target} drew attention to {name}'s ability to organise personnel and equipment. A senior appointment as {role} has been recommended.",
+    "PERSONNEL": "While supporting exploration at {target}, {name}'s attention to team readiness impressed colleagues. They have been recommended for a {role} appointment."
+  }
+}

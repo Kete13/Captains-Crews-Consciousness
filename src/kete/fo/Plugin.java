@@ -17,7 +17,7 @@ public class Plugin extends BaseModPlugin {
  public static boolean debugOfficerRecruitment=false;
  public static float salary=50, promotionChance=.0625f, captainSize=36, crewScale=.8f;
  // Keep original class names and fields so 0.1.0 saves can be migrated.
- public static class Officer { public boolean originResolved,originPendingPlayer;public String originFactionId,originFactionName,originMarketId,originMarketName;public PersonAPI person; public String crewCaptain,crewCaptainName,crewPlacement,crewTransferWarning; public boolean crewAssociationKnown; public String skill; public int rank; public int advancement; public String ship; public Role role; public String source,story,background,affinity,biography,biographyRole;public List<Trait> traits=new ArrayList<Trait>(); public boolean announced; public Map<String,Float> serviceDays=new HashMap<String,Float>();public int familiarityModel; }
+ public static class Officer { public boolean originResolved,originPendingPlayer;public String recruitmentActivity,recruitmentTarget,recruitmentShip;public String originFactionId,originFactionName,originMarketId,originMarketName;public PersonAPI person; public String crewCaptain,crewCaptainName,crewPlacement,crewTransferWarning; public boolean crewAssociationKnown; public String skill; public int rank; public int advancement; public String ship; public Role role; public String source,story,background,affinity,biography,biographyRole;public List<Trait> traits=new ArrayList<Trait>(); public boolean announced; public Map<String,Float> serviceDays=new HashMap<String,Float>();public int familiarityModel; }
  public static class Pool {public List<Officer> people=new ArrayList<Officer>();public int month;}
  public static class State {
   public List<Officer> roster=new ArrayList<Officer>(),candidates=new ArrayList<Officer>();public int month=-1,version;
@@ -34,6 +34,7 @@ public class Plugin extends BaseModPlugin {
   OfficerPortraits.reload();
   Affinity.load();
   JSONObject config=Global.getSettings().loadJSON("data/config/kete_bridge_crew.json","legendary_hero_hulls");
+  RecruitmentSettings.configure(config.optJSONObject("recruitment"));try{ActivityRecruitment.configure(Global.getSettings().loadJSON("data/config/nc_recruitment_text.json","legendary_hero_hulls"));}catch(Exception missing){ActivityRecruitment.configure(null);}
   EventDebug.enabled=config.optBoolean("debugEvents",false);EventDebug.screen=config.optBoolean("debugEventMessages",false);debugOfficerRecruitment=config.optBoolean("debugOfficerRecruitment",false);
   firstAdvancementChance=(float)Math.max(0,Math.min(1,config.optDouble("firstAdvancementChance",.125)));secondAdvancementChance=(float)Math.max(0,Math.min(1,config.optDouble("secondAdvancementChance",.03125)));
   nonBattleRecruitmentChance=(float)Math.max(0,Math.min(1,config.optDouble("nonBattleRecruitmentChance",.015625)));nonBattleCooldownDays=(float)Math.max(0,config.optDouble("nonBattleRecruitmentCooldownDays",7));traitChance=(float)Math.max(0,Math.min(1,config.optDouble("traitChanceOnAdvancement",1)));officerEventChance=(float)Math.max(0,Math.min(1,config.optDouble("officerEventChance",.04)));officerEventCooldownDays=(float)Math.max(0,config.optDouble("officerEventCooldownDays",15));
@@ -50,6 +51,7 @@ public class Plugin extends BaseModPlugin {
   Global.getSector().getListenerManager().removeListenerOfClass(Payroll.class);Global.getSector().getListenerManager().addListener(new Payroll(),true);
   for(CampaignEventListener listener:new ArrayList<CampaignEventListener>(Global.getSector().getAllListeners()))if(listener instanceof Events)Global.getSector().removeListener(listener);Events events=new Events();Global.getSector().addTransientListener(events);Global.getSector().getListenerManager().removeListenerOfClass(Events.class);Global.getSector().getListenerManager().addListener(events,true);
   BarEventManager b=BarEventManager.getInstance();if(b!=null&&!b.hasEventCreator(CrewBarCreator.class))b.addEventCreator(new CrewBarCreator());
+  RecruitmentVisits.install();
   RefitButton.register();
   if(!Global.getSector().hasTransientScript(RefitCrewBox.class))Global.getSector().addTransientScript(new RefitCrewBox());
   if(!Global.getSector().hasTransientScript(FleetOfficerIndicators.class))Global.getSector().addTransientScript(new FleetOfficerIndicators());
@@ -108,7 +110,7 @@ public class Plugin extends BaseModPlugin {
  public static String assign(Officer o,FleetMemberAPI m){String error=validateAssignment(o,m);if(error!=null)return error;o.ship=m.getId();CaptainCrew.bind(o,m);sync(true);return null;}
  public static Officer generate(FactionAPI faction,Random random,String source){Officer o=new Officer();o.person=faction.createRandomPerson(random);if(faction.getId()!=null)o.person.setFaction(faction.getId());OfficerPortraits.select(o,faction,random);for(MutableCharacterStatsAPI.SkillLevelAPI skill:o.person.getStats().getSkillsCopy())o.person.getStats().setSkillLevel(skill.getSkill().getId(),0);o.person.getStats().setLevel(1);o.role=Affinity.chooseRole(faction,random);Affinity.assign(o,faction,random);o.source=source.startsWith("market:")?"Port personnel office":source.startsWith("bar:")?"Bar encounter":source.startsWith("contact:")?"Military recommendation":source;o.story=o.role.background;OfficerOrigin.prepare(o,faction);OfficerOrigin.freeze(o);CrewHistory.created(o);return o;}
  public static int colonyCount(int roll){return roll<25?0:roll<75?1:2;}
- public static List<Officer> pool(String key,FactionAPI faction,int count){State s=state();Pool p=s.pools.get(key);int month=month();if(p==null||p.month!=month||(key.startsWith("market:")&&p.people.size()>2)){p=new Pool();p.month=month;Random random=new Random(977L*month+key.hashCode());if(key.startsWith("market:"))count=colonyCount(random.nextInt(100));for(int i=0;i<count;i++)p.people.add(generate(faction,random,key));s.pools.put(key,p);}return p.people;}
+ public static List<Officer> pool(String key,FactionAPI faction,int count){if(RecruitmentVisits.generic(key))return RecruitmentVisits.channelPool(key);State s=state();Pool p=s.pools.get(key);int month=month();if(p==null||p.month!=month||(key.startsWith("market:")&&p.people.size()>2)){p=new Pool();p.month=month;Random random=new Random(977L*month+key.hashCode());if(key.startsWith("market:"))count=colonyCount(random.nextInt(100));for(int i=0;i<count;i++)p.people.add(generate(faction,random,key));s.pools.put(key,p);}return p.people;}
  public static MarketAPI currentMarket(){InteractionDialogAPI d=Global.getSector().getCampaignUI().getCurrentInteractionDialog();return d==null||d.getInteractionTarget()==null?null:d.getInteractionTarget().getMarket();}
  public static boolean marketAllowed(MarketAPI m){return m!=null&&m.getSize()>=3&&!m.isHidden()&&!m.isPlanetConditionMarketOnly();}
  public static boolean military(PersonAPI p){if(p==null)return false;String post=p.getPostId();post=post==null?"":post.toLowerCase(Locale.ROOT);return p.hasTag(Tags.CONTACT_MILITARY)||post.contains("military")||post.equals("basecommander")||post.equals("stationcommander");}
@@ -133,7 +135,7 @@ public class Plugin extends BaseModPlugin {
    Sync.talentSignatures.put(m.getId(),talentSignature);
   }
   // Bound candidate caches without allowing repeated same-month rerolls.
-  if(s.pools.size()>500){Iterator<Pool> i=s.pools.values().iterator();while(i.hasNext())if(i.next().month!=month())i.remove();}
+  if(s.pools.size()>500){Iterator<Map.Entry<String,Pool>> i=s.pools.entrySet().iterator();while(i.hasNext()){Map.Entry<String,Pool> entry=i.next();if(!RecruitmentVisits.generic(entry.getKey())&&entry.getValue().month!=month())i.remove();}}
   }finally{if(previous==null)refreshFleet.remove();else refreshFleet.set(previous);}
  }
  public static class Sync implements EveryFrameScript {
