@@ -9,7 +9,7 @@ import com.fs.starfarer.api.input.InputEventAPI;
 import com.fs.starfarer.api.ui.*;
 
 /** Custom Intel panels poll native button state; they do not inherit Intel action dispatch. */
-final class CrewButtons implements CustomUIPanelPlugin {
+public final class CrewButtons implements CustomUIPanelPlugin {
  private final List<ButtonAPI> buttons=new ArrayList<ButtonAPI>();
  private final List<String> actions=new ArrayList<String>();
  private final BooleanSupplier current;
@@ -19,7 +19,8 @@ final class CrewButtons implements CustomUIPanelPlugin {
   ButtonAPI button=tooltip.addButton(label,action,width,height,pad);
   return watch(button,action);
  }
- ButtonAPI watch(ButtonAPI button,String action){buttons.add(button);actions.add(action);return button;}
+ public ButtonAPI watch(ButtonAPI button,String action){buttons.add(button);actions.add(action);return button;}
+ public static ButtonAPI add(CrewButtons registry,TooltipMakerAPI tooltip,String label,Object action,float width,float height,float pad){ButtonAPI button=tooltip.addButton(label,action,width,height,pad);return registry==null?button:registry.watch(button,String.valueOf(action));}
  void attach(CustomPanelAPI panel){panel.addComponent(panel.createCustomPanel(1,1,this)).inTL(0,0);}
  public void advance(float amount){
   if(!current.getAsBoolean())return;

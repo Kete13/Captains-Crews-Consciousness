@@ -16,6 +16,7 @@ public class CrewBoard extends BaseIntelPlugin {
  private int generation;private transient int viewGeneration;private int activeTab;private CrewRosterView.State rosterState;private transient CrewRosterView rosterView;
  CrewRosterView.State rosterState(){if(rosterState==null)rosterState=new CrewRosterView.State();return rosterState;}
  public void openRoster(){activeTab=1;}
+ public void openReport(BaseIntelPlugin report){activeTab=1;CrewRosterView.State state=rosterState();state.recruitment=true;state.fleetHistory=state.reference=state.portraits=false;state.detail=0;state.profileScroll=0;state.selectedReport=null;for(Map.Entry<String,BaseIntelPlugin> entry:CrewIntelView.records().entrySet())if(entry.getValue()==report){state.selectedReport=entry.getKey();break;}}
  public void openOfficer(String id){activeTab=1;rosterState().selected=id;rosterState().detail=0;rosterState().fleetHistory=rosterState().recruitment=rosterState().reference=false;}
  private transient TooltipMakerAPI shipList,officerList;private transient boolean scrollCaptured;
  private float shipScroll,officerScroll;
