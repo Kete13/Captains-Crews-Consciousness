@@ -16,9 +16,9 @@ public class CrewBoard extends BaseIntelPlugin {
  private boolean missionMap;private BaseIntelPlugin mapMission;
  private int generation;private transient int viewGeneration;private int activeTab;private CrewRosterView.State rosterState;private transient CrewRosterView rosterView;
  CrewRosterView.State rosterState(){if(rosterState==null)rosterState=new CrewRosterView.State();return rosterState;}
- public void openRecruitment(){missionMap=false;activeTab=2;CrewRosterView.State state=rosterState();state.recruitment=true;state.selectedReport=null;state.portraits=state.fleetHistory=state.reference=false;state.recruitmentScroll=0;}
+ public void openRecruitment(){missionMap=false;mapMission=null;activeTab=2;CrewRosterView.State state=rosterState();state.recruitment=true;state.selectedReport=null;state.portraits=state.fleetHistory=state.reference=false;state.recruitmentScroll=0;}
  public void openRoster(){missionMap=false;activeTab=1;rosterState().recruitment=false;}
- public void openReport(BaseIntelPlugin report){missionMap=false;activeTab=2;CrewRosterView.State state=rosterState();state.recruitment=true;state.fleetHistory=state.reference=state.portraits=false;state.recruitmentScroll=0;state.selectedReport=null;for(Map.Entry<String,BaseIntelPlugin> entry:CrewIntelView.records().entrySet())if(entry.getValue()==report){state.selectedReport=entry.getKey();break;}}
+ public void openReport(BaseIntelPlugin report){missionMap=false;mapMission=report;activeTab=2;CrewRosterView.State state=rosterState();state.recruitment=true;state.fleetHistory=state.reference=state.portraits=false;state.recruitmentScroll=0;state.selectedReport=null;for(Map.Entry<String,BaseIntelPlugin> entry:CrewIntelView.records().entrySet())if(entry.getValue()==report){state.selectedReport=entry.getKey();break;}}
  public void openOfficer(String id){missionMap=false;activeTab=1;rosterState().selected=id;rosterState().detail=0;rosterState().fleetHistory=rosterState().recruitment=rosterState().reference=false;}
  private transient TooltipMakerAPI shipList,officerList;private transient boolean scrollCaptured;
  private float shipScroll,officerScroll;
@@ -32,7 +32,8 @@ public class CrewBoard extends BaseIntelPlugin {
  public String getName(){return "Command Crew"+(Plugin.state()!=null&&!Plugin.state().promotions.isEmpty()?" ["+Plugin.state().promotions.size()+" recommendations]":"")+(CrewHistory.unread()>0?" [NEW conversations]":"");}
  public String getIcon(){return Global.getSettings().getSkillSpec("helmsmanship").getSpriteName();}
  public boolean hasLargeDescription(){return !missionMap;}
- public com.fs.starfarer.api.campaign.SectorEntityToken getMapLocation(SectorMapAPI map){com.fs.starfarer.api.campaign.SectorEntityToken selected=CrewMissionMap.location(mapMission);if(selected!=null)return CrewMissionMap.sector(selected);List<com.fs.starfarer.api.campaign.SectorEntityToken> targets=CrewMissionMap.objectives();return targets.isEmpty()?null:CrewMissionMap.sector(targets.get(0));}
+ public com.fs.starfarer.api.campaign.SectorEntityToken getMapLocation(SectorMapAPI map){BaseIntelPlugin card=selectedMapMission();com.fs.starfarer.api.campaign.SectorEntityToken selected=CrewMissionMap.location(card);if(card!=null||rosterState().selectedReport!=null)return CrewMissionMap.sector(selected);List<com.fs.starfarer.api.campaign.SectorEntityToken> targets=CrewMissionMap.objectives();return targets.isEmpty()?null:CrewMissionMap.sector(targets.get(0));}
+ BaseIntelPlugin selectedMapMission(){if(missionMap)return mapMission;String key=rosterState().selectedReport;return key==null?null:CrewIntelView.records().get(key);}
  public List<com.fs.starfarer.api.campaign.comm.IntelInfoPlugin.ArrowData> getArrowData(SectorMapAPI map){return CrewMissionMap.routes();}
  public void locateMission(BaseIntelPlugin card,IntelUIAPI ui){com.fs.starfarer.api.campaign.SectorEntityToken target=CrewMissionMap.location(card);if(ui==null||target==null)return;if(rosterView!=null)rosterView.suspend();generation++;missionMap=true;mapMission=card;ui.recreateIntelUI();ui.selectItem(this);ui.showOnMap(CrewMissionMap.sector(target));}
 
@@ -179,6 +180,7 @@ public class CrewBoard extends BaseIntelPlugin {
  public void buttonPressConfirmed(Object data,IntelUIAPI ui){
   String id=String.valueOf(data);
   if(id.equals("mission-map:back")){missionMap=false;if(ui!=null){ui.recreateIntelUI();ui.selectItem(this);}return;}
+  if(!missionMap&&(id.equals("map")||id.equals("nc_yara_map")||id.equals("hub:map"))){locateMission(selectedMapMission(),ui);return;}
   if(missionMap&&mapMission!=null){if(id.equals("map")||id.equals("nc_yara_map")||id.equals("hub:map"))locateMission(mapMission,ui);else{viewGeneration++;mapMission.buttonPressConfirmed(data,ui);}return;}
 
   if(id.startsWith("tab:")||id.startsWith("profile:")){if(activeTab==0){rememberScroll();shipList=null;officerList=null;scrollCaptured=true;}else if(rosterView!=null)rosterView.suspend();if(id.startsWith("profile:"))openOfficer(id.substring(8));else{activeTab=id.equals("tab:recruitment")?2:id.equals("tab:roster")?1:0;rosterState().recruitment=activeTab==2;}if(ui!=null)ui.updateUIForItem(this);return;}

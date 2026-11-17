@@ -61,3 +61,9 @@ The recruitment tab now has two independently scrolling columns: mission/convers
 The native map-view custom controls now use CrewButtons polling, matching the working main-screen controls, rather than depending on native button forwarding. This covers the first Show mission destination on map control and Back; generation invalidation prevents stale dispatch after transitions. Sector destinations remain unchanged.
 
 All 988 checks pass against the rebuilt combined JAR, including 33 mission-map/layout checks. New checks exercise the polled first map button, two separate columns, completed mission exclusion, and mission/POI LY distances. In-game verification remains pending.
+
+## Independent selected mission destinations
+
+The visible hub retained its last map mission or fell back to the first active objective while a different mission detail was selected. It now reads the selected report's saved destination outside map mode, and the explicitly located mission in map mode. Native map-button forwarding uses that same selection. Missing selected destinations never borrow another mission's marker. Existing mission records/progress are untouched; current-stage objectives are created on acceptance and preserved during restore. Multi-stage missions may move at their own stage transitions; different missions may legitimately occupy the same system but own separate objective entities.
+
+All 1,007 checks pass against the rebuilt JAR, including 52 mission-map checks. Added checks cover three concurrent acceptances with immediate separate objective entities, destination preservation on restore, three-system selection, native map button, list selection replacing a prior map target, progression isolation and no fallback on missing selected coordinates. In-game validation remains pending.
