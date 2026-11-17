@@ -19,9 +19,10 @@ public class CrewStoryDialog implements InteractionDialogPlugin {
  final int who;int line;InteractionDialogAPI dialog;private Runnable closed;public CrewStoryDialog(int i){who=i;}
  public void setClose(Runnable action){closed=action;}
  static PersonAPI speaker(int i,int line){if(line%2==0)return NamedCrew.officer(i).person;return NamedCrew.CAPTAIN[i]<0?com.fs.starfarer.api.Global.getSector().getPlayerPerson():LegendRecruitment.person(NamedCrew.CAPTAIN[i]);}
- public static void transcript(TooltipMakerAPI t,int i){for(int n=0;n<LINES[i].length;n++){t.beginImageWithText(speaker(i,n).getPortraitSprite(),36);OfficerRow.text(t,LINES[i][n],0);t.addImageWithText(4);}}
+ public static void transcript(TooltipMakerAPI t,int i){for(int n=0;n<LINES[i].length;n++){TooltipMakerAPI line=t.beginImageWithText(speaker(i,n).getPortraitSprite(),36);OfficerRow.text(line,LINES[i][n],0);t.addImageWithText(4);}}
  public void init(InteractionDialogAPI d){dialog=d;show();}
- void show(){dialog.getOptionPanel().clearOptions();if(line<LINES[who].length){dialog.getVisualPanel().showPersonInfo(speaker(who,line),true);dialog.getTextPanel().addPara(LINES[who][line]);dialog.getOptionPanel().addOption("Continue","next");dialog.getOptionPanel().addOption("Continue later","leave");}else{NamedCrew.memo().read[who]=true;dialog.getTextPanel().addPara("Conversation recorded in the Crew journal.");dialog.getOptionPanel().addOption("Return to intel","leave");}}
+ void show(){dialog.getOptionPanel().clearOptions();if(line<LINES[who].length){dialog.getVisualPanel().showPersonInfo(speaker(who,line),true);dialog.getTextPanel().addPara(LINES[who][line]);dialog.getOptionPanel().addOption("Continue","next");dialog.getOptionPanel().addOption("Continue later","leave");}else{NamedCrew.memo().read[who]=true;CrewHistory.conversation(who,true);dialog.getTextPanel().addPara("Conversation recorded in Command Crew > Officer Roster > Service Diary.");dialog.getOptionPanel().addOption("Return to intel","leave");}}
  public void optionSelected(String t,Object id){if("next".equals(id)&&NamedCrew.storyReady(who)){line++;show();}else{dialog.dismiss();if(closed!=null)closed.run();}}
  public void optionMousedOver(String s,Object d){}public void advance(float a){}public void backFromEngagement(EngagementResultAPI r){}public Object getContext(){return null;}public Map<String,MemoryAPI> getMemoryMap(){return null;}
 }
+

@@ -48,9 +48,10 @@ public final class DossierMissions {
  static String variant(String hull){List<String> ids=new ArrayList<String>(Global.getSettings().getAllVariantIds());Collections.sort(ids);String fallback=null;for(String id:ids){com.fs.starfarer.api.combat.ShipVariantAPI v=Global.getSettings().getVariant(id);if(v!=null&&hull.equals(v.getHullSpec().getBaseHullId())&&!v.getFittedWeaponSlots().isEmpty()){if(v.isStockVariant())return id;if(fallback==null)fallback=id;}}return fallback;}
  public static boolean restore(String id){DossierCrew.Record r=DossierCrew.record(id);if(!r.accepted||r.joined||r.refused||ready(id))return false;if(r.site!=null&&!r.site.isExpired())return true;return place(id,r.stage);}
  public static void install(){for(DossierCrew.Definition d:DossierCrew.DEFINITIONS){DossierCrew.Record r=DossierCrew.record(d.id);if(r.accepted&&!r.joined&&!r.refused){ensureIntel(d.id);restore(d.id);}}
-  if(Global.getSector().getIntelManager().getIntel(DossierRecruitmentBoard.class).isEmpty())Global.getSector().getIntelManager().addIntel(new DossierRecruitmentBoard(),true);
+  CrewHub.ensure();
   for(CampaignEventListener old:new ArrayList<CampaignEventListener>(Global.getSector().getAllListeners()))if(old instanceof RecruitmentEvents)Global.getSector().removeListener(old);Global.getSector().addTransientListener(new RecruitmentEvents());DossierBar.install();DossierTrial.cleanupAbandoned();
  }
  public static class RecruitmentEvents extends BaseCampaignEventListener {public RecruitmentEvents(){super(false);}public void reportPlayerEngagement(EngagementResultAPI result){BattleAPI battle=result.getBattle();if(!result.didPlayerWin()||battle==null||!battle.isPlayerInvolvedAtStart())return;for(DossierCrew.Definition d:DossierCrew.DEFINITIONS){DossierCrew.Record r=DossierCrew.record(d.id);if(r.accepted&&!r.joined&&!r.refused&&!r.battleWon&&r.opposition!=null&&(contains(battle.getNonPlayerSideSnapshot(),r.opposition)||contains(battle.getNonPlayerSide(),r.opposition))){r.battleWon=true;DossierCrew.notice(d.id,"Opposition routed. Return to the marked objective for "+d.title+". Its mission Intel has the destination.");}}}private boolean contains(List<CampaignFleetAPI> fleets,CampaignFleetAPI fleet){return fleets!=null&&fleets.contains(fleet);}}
  private DossierMissions(){}
 }
+
