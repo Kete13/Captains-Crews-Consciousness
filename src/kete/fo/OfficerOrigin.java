@@ -8,9 +8,12 @@ import com.fs.starfarer.api.campaign.econ.MarketAPI;
 public final class OfficerOrigin {
  private OfficerOrigin(){}
  static boolean player(FactionAPI faction){return faction!=null&&(faction.isPlayerFaction()||"player".equals(faction.getId())||(Global.getSector()!=null&&Global.getSector().getPlayerFaction()!=null&&Objects.equals(faction.getId(),Global.getSector().getPlayerFaction().getId())));}
+ static boolean placeholder(String value){if(value==null||value.trim().isEmpty())return true;String name=value.trim().toLowerCase(Locale.ROOT);return name.equals("player")||name.equals("player faction")||name.equals("the player faction")||name.equals("player's faction")||name.equals("your faction")||name.equals("player fleet");}
+ static String playerName(FactionAPI faction){String full=faction.getDisplayNameLong();if(!placeholder(full))return full;String shortName=faction.getDisplayName();return placeholder(shortName)?null:shortName;}
+ static boolean needsResolution(Plugin.Officer officer){return !officer.originResolved||placeholder(officer.originFactionName);}
  public static void prepare(Plugin.Officer officer,FactionAPI faction){
   if(officer==null||officer.originResolved)return;
-  if(officer.originPendingPlayer||"player".equals(officer.background)||player(faction)||Affinity.eventRecruit(officer)){
+  if(officer.originPendingPlayer||(officer.background!=null&&placeholder(officer.background))||player(faction)||Affinity.eventRecruit(officer)){
    officer.originPendingPlayer=true;officer.background="independent";
   }
  }
@@ -19,7 +22,7 @@ public final class OfficerOrigin {
   freeze(officer,new Random(Events.rollSeed(state==null?0:state.recruitmentSeed,"officer-origin:"+id)));
  }
  static void freeze(Plugin.Officer officer,Random random){
-  if(officer==null||officer.originResolved)return;
+  if(officer==null)return;if(officer.originResolved){if(!needsResolution(officer))return;FactionAPI stored=Global.getSector()==null?null:Global.getSector().getFaction(officer.originFactionId);if(player(stored)&&playerName(stored)!=null){officer.originFactionName=playerName(stored);CrewHistory.created(officer);return;}officer.originResolved=false;officer.originPendingPlayer=true;officer.background="independent";officer.originMarketId=null;officer.originMarketName=null;}
   FactionAPI original=Global.getSector()==null?null:Global.getSector().getFaction(officer.background);
   prepare(officer,original);
   if(!officer.originPendingPlayer){
@@ -49,12 +52,13 @@ public final class OfficerOrigin {
   if(independent&&!eligible.isEmpty())return random.nextInt(100)<25?"independent":eligible.get(random.nextInt(eligible.size()));
   if(independent)return "independent";return eligible.isEmpty()?null:eligible.get(random.nextInt(eligible.size()));
  }
- static String name(FactionAPI faction){if(faction==null)return "Independent";String name=faction.getDisplayNameLong();if(name==null||name.trim().isEmpty())name=faction.getDisplayName();return name==null||name.trim().isEmpty()?faction.getId():name;}
+ static String name(FactionAPI faction){if(faction==null)return "Independent";if(player(faction)){String configured=playerName(faction);return configured==null?"Independent":configured;}String name=faction.getDisplayNameLong();if(name==null||name.trim().isEmpty())name=faction.getDisplayName();return name==null||name.trim().isEmpty()?faction.getId():name;}
  static Map<String,List<MarketAPI>> markets(boolean fallback){
   Map<String,List<MarketAPI>> result=new TreeMap<String,List<MarketAPI>>();
   if(Global.getSector()==null||Global.getSector().getEconomy()==null)return result;
   for(MarketAPI market:Global.getSector().getEconomy().getMarketsCopy()){
    if(market==null||market.getFaction()==null||market.getId()==null||market.getName()==null||market.isPlanetConditionMarketOnly())continue;
+   if(player(market.getFaction())&&playerName(market.getFaction())==null)continue;
    if(!fallback&&!Plugin.marketAllowed(market))continue;
    String id=market.getFaction().getId();if(id==null||id.trim().isEmpty())continue;
    List<MarketAPI> choices=result.get(id);if(choices==null){choices=new ArrayList<MarketAPI>();result.put(id,choices);}choices.add(market);

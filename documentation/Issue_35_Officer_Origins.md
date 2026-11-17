@@ -43,3 +43,15 @@ Please test:
 5. Existing saved officers, traits, portraits and assignments remain intact. Previously frozen Independent origins intentionally do not reroll.
 
 Proposed standalone patch version 0.22.2 from main 0.22.1; coordinate with upcoming #26 minor release. Refs #35; leave open pending owner acceptance.
+
+## Follow-up regression: default Player faction labels
+
+A generic recruit can still receive `Market (Player)` when the player owns a market but has not configured a faction name. Owning a market alone previously made that placeholder faction eligible. Another case is a valid short custom name with a default `Player faction` long name, which was preferred by the original full-name formatter.
+
+The fix requires a meaningful faction name as well as a market before the player faction enters the 75% pool. Names such as Player, Player faction, the player faction, player's faction, your faction and Player fleet (case-insensitive, trimmed) are placeholders. Prefer a meaningful full name; if the full name is a placeholder, use a meaningful custom short name. Genuine named player factions remain eligible; the 25/75 split, > -20 threshold and market-first snapshot formatting remain unchanged.
+
+The existing load migration and common display path repair already-frozen placeholder origins once. Valid historical origins, including genuine player-faction snapshots, remain unchanged even if live faction names or ownership later change. Raw capitalised Player backgrounds are also recognised. Repair regenerates only the affected generated biography using the new snapshot.
+
+821 checks pass against the rebuilt JAR, including 32 origin checks. Added cases cover unnamed player-owned markets, custom short names with placeholder long names, preserved historical custom origins, one-time saved-placeholder repair and case-insensitive raw Player backgrounds. No game launch or playtest claimed. Please load the affected save, check the reported officer and new candidate previews, then save/reload to confirm stability. Also test a genuinely named player faction owning a market.
+
+Owner clarification: the notification displayed the custom faction name, while the later officer profile displayed Player. The notification can render the live Person faction while the profile uses a stored origin label and generated biography. Regression tests now reproduce a meaningful short name (Free Captains), placeholder full/stored name (Player), and a pre-existing historical market. Repair first replaces only the invalid label using the meaningful faction name, preserving the same faction ID and market ID/name. Only an unresolved placeholder with no meaningful player-faction name falls back to selecting another valid origin. Biography reads resolve this before the first profile render, so stale Player text does not survive that first display. Valid historical snapshot names are not refreshed from live faction names.
