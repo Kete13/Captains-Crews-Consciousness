@@ -1,0 +1,31 @@
+# Hero mission follow-up — issue 39
+
+Owner reported no clear next action after Sister Ysabet's encounter. Her mission, The Heretic's Mercy (index 28), deliberately has two remaining steps: return to the saved mission relay with 20 fuel to evacuate prisoners, then debrief at a port/bar or via the mission Contact control while at port. Winning the battle alone does not complete recruitment.
+
+## Changes
+
+- Hero inline mission detail now shows Current status and a Show mission destination on map button. Ysabet's evacuation stage explicitly shows Evacuate prisoners — 20 fuel required. Mission index buttons include the current status.
+- Mission records are also recovered from persistent captain mission state when an Intel-manager query omits hidden cards. Already-active/evacuation-stage saved missions remain accessible without restarting the quest.
+- Five new-captain battle objectives send portrait-bearing clickable updates including the real next action and saved destination. Repeated victory callbacks at the same stage do not duplicate the update.
+- Moving to debrief sends another update using the current persistent instructions. Contact dialogs refresh the hub after closing.
+- No objectives are skipped or completed remotely. Ysabet still consumes exactly 20 fuel at the rendezvous, once. Insufficient fuel leaves the mission active.
+
+Changed LegendIntel, FiveMissions, LegendRecruitment, CrewIntelView, new CrewMissionNotice, focused tests and rebuilt jars/HeroHulls.jar. Java 8 target, declared gameVersion 0.98.5a-RC4. Version metadata is unchanged; proposed patch maintenance within the upcoming feature release, coordinate final numbering before release.
+
+## Validation
+
+955 checks pass against the combined shipped JAR: 14 hero follow-up checks, 120 recruitment checks and 821 existing origin/hub/serialization/recruitment/assignment checks. Hero checks cover battle-to-evacuation state, one update per stage, destination/fuel instructions, hidden-record fallback, inline map control and actual target, insufficient fuel, one-time 20-fuel payment and debrief instructions. No Starsector launch or playtest is claimed.
+
+## Stacked review/test branch
+
+This branch is based on the latest PR #37 recruitment follow-up so one install can test both reports. Its PR targets PR #37's branch; merge #37 first, then retarget this PR to main before merging the hero follow-up. The source and JAR include the pending-recommendation visibility and Recruitment checks panel.
+
+## In-game checklist
+
+1. Load the existing Ysabet mission after battle; open Command Crew > Officer Roster > Recruit / promote and select The Heretic's Mercy.
+2. Check the 20-fuel evacuation status and next-action instructions. Use Show mission destination on map, travel to that saved relay and choose Fuel the evacuation shuttles.
+3. Check exact 20-fuel payment and the debrief message. Visit a port/bar or use the mission Contact control while at a port to finish recruitment.
+4. Test a different new hero mission after battle, save/reload and open its existing record. Ensure updates, map and status remain usable.
+5. For missing generic recommendations, check the pending count in the Intel title and the top of the recruitment page. Recruitment checks distinguishes events, actual rolls, cooldown/no-ship exclusions and recommendations. Those values or the affected save/log are still needed if no genuine activity rolls occur. Generic activity offers are recommendations, not new hero mission cards; approved rates remain unchanged.
+
+Leave issue 39 open for owner acceptance. Project status access unavailable.

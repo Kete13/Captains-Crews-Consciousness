@@ -18,12 +18,14 @@ final class CrewIntelView {
     result.put(key,card);
    }
   }
+  // Hidden cards may be absent from a filtered manager view; saved mission state is authoritative.
+  for(int index=0;index<legendaryhulls.CaptainRoster.NAMES.length;index++){legendaryhulls.LegendState state=legendaryhulls.LegendRecruitment.state(index);if((state.known||state.phase>legendaryhulls.LegendState.AVAILABLE)&&state.intel!=null&&!state.intel.isEnded()&&!result.containsValue(state.intel))result.put(legendaryhulls.LegendIntel.class.getName()+":"+state.intel.getName(),state.intel);}
   return result;
  }
  static void index(TooltipMakerAPI t,float w,CrewButtons buttons){
   t.addSectionHeading("Missions, reports & conversations",Alignment.MID,5);
   Map<String,BaseIntelPlugin> records=records();if(records.isEmpty())OfficerRow.text(t,"No crew missions or reports yet.",5);
-  for(Map.Entry<String,BaseIntelPlugin> entry:records.entrySet())buttons.add(t,((CrewIntelContent)entry.getValue()).getName(),"roster:report:"+entry.getKey(),Math.max(80,w-14),28,5);
+  for(Map.Entry<String,BaseIntelPlugin> entry:records.entrySet())buttons.add(t,((CrewIntelContent)entry.getValue()).getName()+(entry.getValue() instanceof legendaryhulls.LegendIntel?" — "+((legendaryhulls.LegendIntel)entry.getValue()).getStatusSummary():""),"roster:report:"+entry.getKey(),Math.max(80,w-14),28,5);
  }
  static boolean detail(String key,TooltipMakerAPI t,float w,float h,CustomPanelAPI panel,BooleanSupplier current,IntelUIAPI ui,CrewBoard board,CrewButtons navigation){
   BaseIntelPlugin card=records().get(key);if(!(card instanceof CrewIntelContent))return false;

@@ -135,7 +135,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   s.objective=beacon(sys,i,CaptainText.RELAY[i],false);s.phase=LegendState.ACTIVE;s.records=0;discover(i);return true;
  }
  public static void remove(SectorEntityToken t){if(t!=null&&t.getContainingLocation()!=null)t.getContainingLocation().removeEntity(t);}
- public static void returned(int i){i=job(i);LegendState s=state(i);if(s.phase==LegendState.RETURN)return;s.phase=LegendState.RETURN;remove(s.objective);s.objective=null;Global.getSector().getCampaignUI().addMessage(CaptainRoster.NAMES[i]+": "+CaptainText.DONE[i]+" Visit any bar and select the returning hero contact to debrief and recruit.");LegendReturnBarEvent.refresh();}
+ public static void returned(int i){i=job(i);LegendState s=state(i);if(s.phase==LegendState.RETURN)return;s.phase=LegendState.RETURN;remove(s.objective);s.objective=null;Global.getSector().getCampaignUI().addMessage(CaptainRoster.NAMES[i]+": "+CaptainText.DONE[i]+" Visit any bar and select the returning hero contact to debrief and recruit.");LegendReturnBarEvent.refresh();kete.fo.CrewMissionNotice.send(i);}
  /** Voss's damaged Unbroken fights beside the player: it joins the player's fleet for the battle under her own AI command, then is removed. */
  private static final float GUEST_CR=0.9f;
  /** Jobs where the captain fights beside the player in their own ship (Voss, Valcourt). */
