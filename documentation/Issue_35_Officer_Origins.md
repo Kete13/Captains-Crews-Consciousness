@@ -1,42 +1,45 @@
 # Fixed officer origins — issue 35
 
-Player-origin backgrounds are replaced when an officer joins Command Crew, including spontaneous promotions which previously displayed the current player faction regardless of their stored background. A pending candidate displays “Origin confirmed on recruitment”; generating/reopening their offer does not roll the replacement. Recruitment uses the current economy and diplomacy. Existing recruited officers migrate once on load; pending offers wait until accepted.
+## Revised owner criteria, 17 November 2026
 
-When both branches have eligible markets:
+When the previous logic would produce a Player background (including spontaneous promotion backgrounds), replace it using:
+
 - 25% Independent, uniform selection among its eligible markets.
-- 75% another faction at Friendly or Cooperative with the player, uniform by eligible faction, then uniform among that faction's eligible markets. Independent is excluded from this branch so its total share remains 25%. Modded factions are included automatically.
+- 75% a non-Independent faction with player relationship **strictly above -20** (API value > -0.20), uniform by eligible faction and then uniform among its eligible markets. The player's own faction is eligible if it owns an eligible market; ownership of a market establishes it as an available origin. Independent is excluded from this branch, preserving the 25/75 split when both pools exist.
 
-Eligible markets use the existing recruitment-market rules: size 3+, visible, and not a planet-condition-only market. The owner at selection time determines the faction. Player markets are excluded, including custom player faction IDs and factions flagged as player factions. Display uses `Independent (Market name)` or `Faction name (Market name)`.
+The earlier Friendly/Cooperative restriction and exclusion of player-owned markets are superseded. This broader threshold avoids excessive Independent fallbacks when few factions reach Friendly.
 
-Faction ID/name and market ID/name are saved as scalar officer fields. The officer's person faction is aligned with the selected origin, while their existing portrait, role, training and traits remain unchanged. The stored names drive backgrounds and generated biographies; they do not query current ownership/diplomacy on display. Ordinary non-player backgrounds retain their existing identity and freeze their displayed faction name when recruited; authored biographies remain authored. New origin data does not add campaign object references to the save.
+## Selection timing and display
 
-## Fallbacks
+Roll and store origins **when a candidate is generated, before the candidate list is displayed**. The final origin is visible while reviewing candidates. Existing unresolved saved candidates are resolved on load; the common background-display path also resolves any remaining legacy pending candidate before showing it. Reopening a list, hiring, ownership changes and diplomacy changes do not reroll the result. Existing frozen origins retain their historical identities; this revision does not redistribute previously frozen Independent officers.
 
-1. If only Independent or only friendly markets exist, use the available preferred pool.
-2. If neither exists, choose uniformly among non-player factions with eligible markets, then one actual market. This may yield a neutral/hostile historical origin; no claim of current friendship is made.
-3. If normal eligibility removes every candidate, allow actual non-player, non-planet-condition markets regardless of visibility/size.
-4. If the campaign contains no non-player populated market at all, store `Independent (Unrecorded port)` with no market ID. An actual market cannot be supplied in such a world; the fallback is explicit and never invents a market or uses Player.
+Store faction ID, full faction name, market ID and market name as scalar fields. Prefer FactionAPI.getDisplayNameLong, with display-name/ID fallback if unavailable. All market-backed backgrounds use **Market name (Full faction name)**, including ordinary non-player candidates where their origin faction has an eligible market. Display is assembled from stored names, never current ownership or diplomacy. Existing authored biographies remain authored; replacement-origin generated biographies use the same snapshot.
 
-## Changes
+Ordinary non-player backgrounds retain their original faction rather than being redistributed through the replacement lottery. Their faction name and a matching market, when available, are frozen at their first resolution. Player-origin replacement aligns the officer's Person faction with the selected origin, preserving portrait, role, training, traits and assignments.
 
-- `OfficerOrigin`: recruitment-time selection, scalar snapshots, fallback policy and common display.
-- `Plugin.Officer`: additive save-compatible fields; generation sanitises pending Player backgrounds; migration freezes existing officers once.
-- `Affinity`: common frozen background display replaces dynamic player-fleet event background.
-- `CrewHistory`: freezes origins before recording recruitment; biographies use the same origin display.
-- Rebuilt `jars/HeroHulls.jar`.
+## Eligibility and fallbacks
 
-## Validation
+Normal market eligibility uses the existing rules: size 3+, visible, and not planet-condition-only. Use its actual owner at selection time, including modded factions and established player factions.
 
-808 automated checks passed against the rebuilt shipped JAR: OfficerOrigin 19; CrewHub 99; bar serialization 13; dossier recruitment 298; named crew 55; captain transfer 45; auto-assignment 279. Origin checks cover exact branch boundaries, a seeded 10,000-candidate distribution, faction weighting independent of market count, recruitment callbacks, one-time migration, scalar snapshot serialization, removed/recaptured markets, renamed factions and changed diplomacy, and empty preferred/all-market pools. Serializer tests isolate the new origin data from mocked PersonAPI implementations; no game save/load is claimed.
+If just one preferred pool exists, use it. If neither has a normal eligible market, retry with actual populated markets regardless of size/visibility, retaining the same relationship threshold and Independent/player inclusion rules. If no qualifying market exists even then, store explicit **Unrecorded port (Independent)** without a market ID. Do not invent an extant market or silently bypass the relationship threshold using a hostile faction.
 
-Java 8 class target, compiled against the available 0.98a-RC7 API; declared compatibility remains 0.98.5a-RC4. No in-game launch or playtest was performed.
+The 25/75 distribution applies to replacement origins when both pools are available, not all authored officers or pre-existing Independent station candidates.
 
-## In-game verification
+## Save compatibility and changes
 
-1. Recruit several generic officers at player markets and after activities. Confirm faction-and-market origins and no Player backgrounds; pending candidates should not reroll on reopening.
-2. Compare the origin in roster profiles, personnel previews and promotion/recruitment details. Verify portrait choices still work.
-3. Save/reload, change relationships and transfer/capture an origin market; confirm the recorded names and generated biography remain unchanged.
-4. Load an older save with Player-background officers; confirm a one-time replacement and stable subsequent reloads. Existing officers, traits and assignments must remain.
-5. Sample modded factions and campaigns with missing Independent/friendly markets.
+Officer fields are additive, and no live market/faction references are stored. Existing unresolved roster officers and pending pools migrate once per officer; the persistent originResolved flag prevents subsequent rerolls. Old origins already frozen by earlier PR builds are preserved. Read-only display can resolve a legacy pending background once, but cannot change a resolved one.
 
-Proposed standalone patch version: 0.22.2 from current main 0.22.1. A later recruitment feature under #26 would warrant a minor version; coordinate release numbering. No version metadata is changed here. Refs #35; leave open for maintainer acceptance.
+Changed areas: OfficerOrigin selection/snapshot/display, Plugin generation/load migration, Affinity shared display, CrewHistory biography/recruitment integration, focused tests, rebuilt jars/HeroHulls.jar. Version metadata is unchanged. Game compatibility remains 0.98.5a-RC4; author Kete.
+
+## Verification and playtest
+
+812 automated checks pass against the shipped JAR: 23 origin checks plus 789 existing hub/recruitment/serialization/crew checks. Checks include exact -20 exclusion and above--20 inclusion, full-name/market-first formatting, established player-faction markets, preview-time resolution and repeat stability, a seeded 10,000-candidate distribution, uniform faction selection despite unequal market counts, empty-pool fallbacks, recruitment callbacks, scalar snapshot round trips and one-time migration. Serializer tests isolate origin fields from mocked PersonAPI instances. Java 8 target using available 0.98a-RC7 API dependencies; no local game launch or playtest claimed.
+
+Please test:
+1. Open a new candidate pool at a player market or receive a promotion: final origin is visible before recruitment, with no deferred-origin notice.
+2. Review factions at -20 and slightly above -20; only the latter belongs in the 75% replacement pool. Sample player-owned and modded markets.
+3. Confirm Market name (Full faction name) across profiles, personnel previews and promotion details.
+4. Reopen, hire, save/reload, change relations and capture/rename the origin market: stored origin remains fixed.
+5. Existing saved officers, traits, portraits and assignments remain intact. Previously frozen Independent origins intentionally do not reroll.
+
+Proposed standalone patch version 0.22.2 from main 0.22.1; coordinate with upcoming #26 minor release. Refs #35; leave open pending owner acceptance.
