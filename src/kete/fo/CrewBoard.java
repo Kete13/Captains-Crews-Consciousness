@@ -28,7 +28,7 @@ public class CrewBoard extends BaseIntelPlugin {
  private boolean expandedSummaries;private boolean freeOnly;private int sizeFilter;private boolean sortBySize=true;
  private static final String[] SIZES={"All sizes","Frigates","Destroyers","Cruisers","Capitals"};
 
- public String getName(){return "Command Crew"+(CrewHistory.unread()>0?" [NEW conversations]":"");}
+ public String getName(){return "Command Crew"+(Plugin.state()!=null&&!Plugin.state().promotions.isEmpty()?" ["+Plugin.state().promotions.size()+" recommendations]":"")+(CrewHistory.unread()>0?" [NEW conversations]":"");}
  public String getIcon(){return Global.getSettings().getSkillSpec("helmsmanship").getSpriteName();}
  public boolean hasLargeDescription(){return true;}
  public boolean isHidden(){return false;}

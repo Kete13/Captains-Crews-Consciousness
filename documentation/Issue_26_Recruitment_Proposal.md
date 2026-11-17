@@ -179,3 +179,11 @@ The 10,000-visit seeded sample tests the combined 10% target and 50/50 primary v
 6. Change recruitment settings. Future events use new values; existing offers/visit failures remain fixed. Sample early/mid/late fleets to assess actual activity mix after cooldown, including discovery followed quickly by salvage.
 
 Keep #26 open pending maintainer in-game acceptance. GitHub Project status is unavailable; no Project status change is claimed.
+
+## Playtest follow-up: recommendations not apparent
+
+The owner reported many battles/salvage activities without apparent recruitment. No affected save/log was supplied, so an event-roll failure is not yet established. Generic activity recruitment produces queued promotion recommendations, not new named-hero mission cards. The consolidated page previously placed all mission/report entries above those recommendations, potentially burying offers below a long list.
+
+Pending recommendations now appear first, and the main Command Crew Intel title shows their count. A Recruitment checks section shows configured chances/cooldown, distinct activities, actual eligible rolls, recommendations, cooldown/no-ship exclusions, and battle engagement/finished/rejection counts. These distinguish hooks/eligibility/cooldown/rate configuration from missed UI notifications without changing the approved chances. Source battle counters begin with this update. The follow-up adds six assertions for visible pending counts and actual-roll diagnostics; 941 checks pass in total (120 recruitment + 821 existing).
+
+Please inspect Recruit / promote > Recruitment checks if no recommendation appears after further activity, and supply those values or the affected save/log. The recorded counters are necessary to diagnose a genuine live-game trigger failure; this UI/diagnostic follow-up is not a claim that such a failure has been reproduced.
