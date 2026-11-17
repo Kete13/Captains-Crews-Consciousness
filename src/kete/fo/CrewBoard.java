@@ -39,7 +39,7 @@ public class CrewBoard extends BaseIntelPlugin {
  public boolean isHidden(){return false;}
  public Set<String> getIntelTags(SectorMapAPI map){Set<String> tags=super.getIntelTags(map);tags.add("Fleet log");tags.add("Personal");if(!CrewMissionMap.objectives().isEmpty())tags.add("Missions");return tags;}
  public void createSmallDescription(TooltipMakerAPI t,float w,float h){
-  if(missionMap){t.addButton("Back to crew","mission-map:back",Math.max(100,w-10),26,0);if(mapMission instanceof CrewIntelContent)OfficerRow.text(t,((CrewIntelContent)mapMission).getName(),6);OfficerRow.text(t,"Selected objective is marked on the map; routes show other active crew missions.",5);if(mapMission!=null)mapMission.createSmallDescription(t,w,h);return;}
+  if(missionMap){final int mapView=++viewGeneration;CrewButtons controls=new CrewButtons(()->missionMap&&viewGeneration==mapView,id->buttonPressConfirmed(id,t.getIntelUI()));CustomPanelAPI input=Global.getSettings().createCustom(1,1,controls);t.addCustom(input,0);controls.add(t,"Back to crew","mission-map:back",Math.max(100,w-10),26,0);if(mapMission instanceof CrewIntelContent)OfficerRow.text(t,((CrewIntelContent)mapMission).getName(),6);OfficerRow.text(t,"Selected objective is marked on the map; routes show other active crew missions.",5);if(mapMission instanceof CrewIntelContent)((CrewIntelContent)mapMission).describeInHub(t,w,h,controls);return;}
 
   if(!Plugin.fleetReady()||Plugin.state()==null){OfficerRow.text(t,"Crew board unavailable.",0);return;}
   int idle=0;for(Plugin.Officer o:Plugin.state().roster)if(o.ship==null||Plugin.member(o.ship)==null)idle++;
@@ -179,7 +179,7 @@ public class CrewBoard extends BaseIntelPlugin {
  public void buttonPressConfirmed(Object data,IntelUIAPI ui){
   String id=String.valueOf(data);
   if(id.equals("mission-map:back")){missionMap=false;if(ui!=null){ui.recreateIntelUI();ui.selectItem(this);}return;}
-  if(missionMap&&mapMission!=null){if(id.equals("map")||id.equals("nc_yara_map")||id.equals("hub:map"))locateMission(mapMission,ui);else mapMission.buttonPressConfirmed(data,ui);return;}
+  if(missionMap&&mapMission!=null){if(id.equals("map")||id.equals("nc_yara_map")||id.equals("hub:map"))locateMission(mapMission,ui);else{viewGeneration++;mapMission.buttonPressConfirmed(data,ui);}return;}
 
   if(id.startsWith("tab:")||id.startsWith("profile:")){if(activeTab==0){rememberScroll();shipList=null;officerList=null;scrollCaptured=true;}else if(rosterView!=null)rosterView.suspend();if(id.startsWith("profile:"))openOfficer(id.substring(8));else{activeTab=id.equals("tab:recruitment")?2:id.equals("tab:roster")?1:0;rosterState().recruitment=activeTab==2;}if(ui!=null)ui.updateUIForItem(this);return;}
   if(id.startsWith("roster:")){if(rosterView==null)rosterView=new CrewRosterView(this,rosterState());rosterView.action(id,ui);return;}

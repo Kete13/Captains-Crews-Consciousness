@@ -53,3 +53,11 @@ Locate and the native map marker now resolve system-local mission targets to the
 Command Crew now has three main tabs: Fleet & Crew, Officer Roster, Recruit / promote. The third tab uses the full content width for recommendations, offers, missions, conversations and reports. The former roster sub-button is removed. Notifications and mission links open the third tab, map Back returns there, and roster search/detail/scroll state remains separate. Recruitment has its own saved scroll offset. Navigation text is updated accordingly. This supersedes the original two-tab design at the owner's request.
 
 All 979 checks pass, including 24 mission-map/tab checks. Added cases exercise the hyperspace anchor for both explicit/native map paths, returning to the recruitment tab, all three main tab controls, full-width recruitment content, removal of the old embedded control and retained roster search/detail state. These revisions still need in-game UI verification.
+
+## Two-column recruitment and remaining map button
+
+The recruitment tab now has two independently scrolling columns: mission/conversation/report index on the left, recommendations/offers or selected details on the right. Mission and point-of-interest entries display player-to-target distance in LY; missing destinations are labelled unavailable. Completed missions are excluded from both the index and saved selected detail, retaining their persistent records.
+
+The native map-view custom controls now use CrewButtons polling, matching the working main-screen controls, rather than depending on native button forwarding. This covers the first Show mission destination on map control and Back; generation invalidation prevents stale dispatch after transitions. Sector destinations remain unchanged.
+
+All 988 checks pass against the rebuilt combined JAR, including 33 mission-map/layout checks. New checks exercise the polled first map button, two separate columns, completed mission exclusion, and mission/POI LY distances. In-game verification remains pending.
