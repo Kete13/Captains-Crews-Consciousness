@@ -36,4 +36,4 @@ On a copy of a working/repaired campaign with this JAR installed:
 3. Verify Escape/back, normal return to the bar, stable offers, and existing crew assignments/familiarity.
 4. Optionally inspect campaign.xml: DossierBar must not contain an encounter/dialog subtree or UI renderer objects through that path.
 
-Keep issue 29 open until the owner accepts this mod build. Proposed patch release: **0.22.1**, based on main 0.22.0. mod_info.json remains unchanged pending version approval. Author remains Kete. GitHub Project status access is unavailable; no Project status change claimed.
+Owner tested and approved this mod build on 2026-11-17: the named-officer dialog, generic officer bar dialog and separate main station recruitment interface each saved and loaded successfully. Approved patch release: **0.22.1**; mod_info.json is updated. Issue 29 may close after the approved merge. Author remains Kete. GitHub Project status access is unavailable; no Project status change claimed.
