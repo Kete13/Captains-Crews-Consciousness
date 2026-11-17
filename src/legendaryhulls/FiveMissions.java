@@ -21,8 +21,9 @@ public final class FiveMissions {
  /** Only this hook moves new battle jobs beyond the battle phase. */
  public static boolean won(int i){
   if(!isNew(i))return false;LegendState s=LegendRecruitment.state(i);
+  if(s.records==(i==27?4:2))return true;
   s.records=i==27?4:2;
-  Global.getSector().getCampaignUI().addMessage(CaptainRoster.NAMES[i]+": opposition defeated. Return to the marked relay to finish the objective.");LegendRecruitment.discover(i);return true;
+  LegendRecruitment.discover(i);kete.fo.CrewMissionNotice.send(i);return true;
  }
  public static String instructions(int i,LegendState s){
   if(s.records==2){if(i==24)return "Return to "+LegendRecruitment.where(i,s)+" and choose whether to publish or seal the recovered log.";if(i==25)return "Return to "+LegendRecruitment.where(i,s)+" and free the bonded crew.";if(i==26)return "Return to "+LegendRecruitment.where(i,s)+" with 30 supplies and 10 heavy machinery to finish the rescue.";if(i==28)return "Return to "+LegendRecruitment.where(i,s)+" with 20 fuel to evacuate the prisoners.";}
