@@ -13,7 +13,11 @@ import java.util.*;
 
 /** Intel page: one row per ship with a slot for each department, plus a pool of unassigned officers. */
 public class CrewBoard extends BaseIntelPlugin {
- private int generation;
+ private int generation;private transient int viewGeneration;private int activeTab;private CrewRosterView.State rosterState;private transient CrewRosterView rosterView;
+ CrewRosterView.State rosterState(){if(rosterState==null)rosterState=new CrewRosterView.State();return rosterState;}
+ public void openRoster(){activeTab=1;}
+ public void openReport(BaseIntelPlugin report){activeTab=1;CrewRosterView.State state=rosterState();state.recruitment=true;state.fleetHistory=state.reference=state.portraits=false;state.detail=0;state.profileScroll=0;state.selectedReport=null;for(Map.Entry<String,BaseIntelPlugin> entry:CrewIntelView.records().entrySet())if(entry.getValue()==report){state.selectedReport=entry.getKey();break;}}
+ public void openOfficer(String id){activeTab=1;rosterState().selected=id;rosterState().detail=0;rosterState().fleetHistory=rosterState().recruitment=rosterState().reference=false;}
  private transient TooltipMakerAPI shipList,officerList;private transient boolean scrollCaptured;
  private float shipScroll,officerScroll;
  private void rememberScroll(){scrollCaptured=true;if(shipList!=null&&shipList.getExternalScroller()!=null)shipScroll=shipList.getExternalScroller().getYOffset();if(officerList!=null&&officerList.getExternalScroller()!=null)officerScroll=officerList.getExternalScroller().getYOffset();}
@@ -23,7 +27,7 @@ public class CrewBoard extends BaseIntelPlugin {
  private boolean expandedSummaries;private boolean freeOnly;private int sizeFilter;private boolean sortBySize=true;
  private static final String[] SIZES={"All sizes","Frigates","Destroyers","Cruisers","Capitals"};
 
- public String getName(){return "Command Crew - Crew board";}
+ public String getName(){return "Command Crew"+(CrewHistory.unread()>0?" [NEW conversations]":"");}
  public String getIcon(){return Global.getSettings().getSkillSpec("helmsmanship").getSpriteName();}
  public boolean hasLargeDescription(){return true;}
  public boolean isHidden(){return false;}
@@ -47,20 +51,31 @@ public class CrewBoard extends BaseIntelPlugin {
  }
 
  public void createLargeDescription(CustomPanelAPI panel,float w,float h){
+  final IntelUIAPI intel=panel.getIntelUI();final int view=++viewGeneration;
+  CrewButtons tabButtons=new CrewButtons(()->viewGeneration==view,id->buttonPressConfirmed(id,intel));tabButtons.attach(panel);
+  TooltipMakerAPI tabs=panel.createUIElement(w-8,36,false);
+  tabButtons.add(tabs,activeTab==0?"[ Fleet & Crew ]":"Fleet & Crew","tab:fleet",Math.max(140,(w-14)/2),30,0).getPosition().inTL(0,0);
+  tabButtons.add(tabs,activeTab==1?"[ Officer Roster ]":"Officer Roster","tab:roster",Math.max(140,(w-14)/2),30,0).getPosition().inTL((w+2)/2,0);panel.addUIElement(tabs).inTL(0,0);panel.updateUIElementSizeAndMakeItProcessInput(tabs);
+  CustomPanelAPI body=panel.createCustomPanel(w,h-42,null);panel.addComponent(body).inTL(0,42);
+  if(!Plugin.fleetReady()||Plugin.state()==null){TooltipMakerAPI t=body.createUIElement(w-8,60,false);OfficerRow.text(t,"Command Crew is available once the campaign has loaded.",5);body.addUIElement(t).inTL(0,0);return;}
+  if(activeTab==1){generation++;Plugin.sync(false);if(rosterView==null)rosterView=new CrewRosterView(this,rosterState());rosterView.create(body,w,h-42,intel);}else createFleetDescription(body,w,h-42,intel);
+ }
+ private void createFleetDescription(CustomPanelAPI panel,float w,float h,final IntelUIAPI intel){
   if(!scrollCaptured)rememberScroll();scrollCaptured=false;
-  final int current=++generation;final IntelUIAPI intel=panel.getIntelUI();
+  final int current=++generation;
   final java.util.function.Consumer<String> act=id->{if(intel!=null&&generation==current)buttonPressConfirmed(id,intel);};
+  CrewButtons buttons=new CrewButtons(()->generation==current,act);buttons.attach(panel);
   TooltipMakerAPI top=panel.createUIElement(w-8,64,false);top.addSectionHeading("Crew board",Alignment.MID,0);
   if(!Plugin.fleetReady()||Plugin.state()==null){OfficerRow.text(top,"The crew board is available once the campaign has loaded.",6);panel.addUIElement(top).inTL(0,0);return;}
   Plugin.sync(false);
   Plugin.State s=Plugin.state();
   float bx=0;TooltipMakerAPI bar=panel.createUIElement(w-8,56,false);
-  bar.addButton("Auto-assign idle officers","auto",190,24,0).getPosition().inTL(0,4);
-  bar.addButton(freeOnly?"Free slots: ON":"Free slots: off","free",130,24,0).getPosition().inTL(198,4);
-  bar.addButton(SIZES[sizeFilter],"size",110,24,0).getPosition().inTL(336,4);
-  bar.addButton(sortBySize?"Sort: size":"Sort: name","sort",100,24,0).getPosition().inTL(454,4);
-  bar.addButton("Unassign all","unassignAll",130,24,0).getPosition().inTL(0,30);
-  panel.addUIElement(top).inTL(0,0);panel.addUIElement(bar).inTL(0,24);
+  buttons.add(bar,"Auto-assign idle officers","auto",190,24,0).getPosition().inTL(0,4);
+  buttons.add(bar,freeOnly?"Free slots: ON":"Free slots: off","free",130,24,0).getPosition().inTL(198,4);
+  buttons.add(bar,SIZES[sizeFilter],"size",110,24,0).getPosition().inTL(336,4);
+  buttons.add(bar,sortBySize?"Sort: size":"Sort: name","sort",100,24,0).getPosition().inTL(454,4);
+  buttons.add(bar,"Unassign all","unassignAll",130,24,0).getPosition().inTL(0,30);
+  panel.addUIElement(top).inTL(0,0);panel.addUIElement(bar).inTL(0,24);panel.updateUIElementSizeAndMakeItProcessInput(bar);
   float bodyY=84,bodyH=h-bodyY-30;
   float leftW=Math.min(w-300,700),rightW=w-leftW-16;
   final Plugin.Officer sel=find(selectedOfficer);
@@ -111,7 +126,7 @@ public class CrewBoard extends BaseIntelPlugin {
   if(summary==null&&sel!=null)summary=Plugin.member(sel.ship);
   if(summary==null&&!list.isEmpty())summary=list.get(0);
   if(summary!=null){summaryShip=summary.getId();right.addSectionHeading("Ship bonuses: "+summary.getShipName(),Alignment.MID,0);OfficerRow.text(right,"Total crew bonus (local bonus in brackets). Click a ship row to inspect.",3);summaryLines(right,CrewBonusSummary.ship(summary));for(String condition:CrewBonusSummary.conditions(summary))OfficerRow.text(right,condition,3);}
-  right.addSectionHeading("Fleet support bonuses",Alignment.MID,8);OfficerRow.text(right,"Strongest active provider per role; ship counts show scope, not stacking.",3);summaryLines(right,CrewBonusSummary.fleet());OfficerRow.text(right,"Crew modifiers only; game caps, minimums and rounding still apply. Triggered effects are listed separately.",4);right.addButton(expandedSummaries?"Compact bonuses":"Expand bonuses","bonuses",150,22,4);
+  right.addSectionHeading("Fleet support bonuses",Alignment.MID,8);OfficerRow.text(right,"Strongest active provider per role; ship counts show scope, not stacking.",3);summaryLines(right,CrewBonusSummary.fleet());OfficerRow.text(right,"Crew modifiers only; game caps, minimums and rounding still apply. Triggered effects are listed separately.",4);buttons.add(right,expandedSummaries?"Compact bonuses":"Expand bonuses","bonuses",150,22,4);
   final String initialSummary=CrewBonusSummary.signature();
   CustomPanelAPI watcher=Global.getSettings().createCustom(1,1,new CustomUIPanelPlugin(){int frames;boolean restore=true;public void advance(float a){if(generation!=current)return;if(restore){restore=false;restoreScroll();}if(++frames%30==0&&generation==current&&intel!=null&&!initialSummary.equals(CrewBonusSummary.signature())){rememberScroll();intel.updateUIForItem(CrewBoard.this);}}public void positionChanged(PositionAPI p){}public void renderBelow(float a){}public void render(float a){}public void processInput(List<InputEventAPI> e){}public void buttonPressed(Object id){}});panel.addComponent(watcher).inTL(0,0);
   if(pickedShip!=null&&pickDept!=null){
@@ -121,14 +136,15 @@ public class CrewBoard extends BaseIntelPlugin {
    Collections.sort(cand,(a,b)->(idle(b)?1:0)-(idle(a)?1:0));
    for(Plugin.Officer o:cand){n++;officerCard(right,o,rightW,idle(o)?"Assign":"Move here","assign:"+o.person.getId(),act);}
    if(n==0)OfficerRow.text(right,"No eligible officers in this department.",6);
-   right.addButton("Cancel","cancel",100,22,6);
+   buttons.add(right,"Cancel","cancel",100,22,6);
   }else{
    int idleCount=0;for(Plugin.Officer o:s.roster)if(idle(o))idleCount++;
    right.addSectionHeading("Unassigned officers ("+idleCount+")",Alignment.MID,0);
    for(Plugin.Officer o:s.roster){if(!idle(o))continue;officerCard(right,o,rightW,o==sel?"Selected":"Select","pick:"+o.person.getId(),act);}
    if(idleCount==0)OfficerRow.text(right,"All officers are assigned.",6);
-   if(sel!=null&&!idle(sel)){right.addSectionHeading("Selected: "+sel.person.getNameString(),Alignment.MID,8);OfficerRow.text(right,sel.role.title+" - on "+(Plugin.member(sel.ship)==null?"?":Plugin.member(sel.ship).getShipName()),3);right.addButton("Unassign","unassign",110,22,4);}
-   if(sel!=null)right.addButton("Deselect","cancel",110,22,4);
+   if(sel!=null&&!idle(sel)){right.addSectionHeading("Selected: "+sel.person.getNameString(),Alignment.MID,8);OfficerRow.text(right,sel.role.title+" - on "+(Plugin.member(sel.ship)==null?"?":Plugin.member(sel.ship).getShipName()),3);buttons.add(right,"Unassign","unassign",110,22,4);}
+   if(sel!=null)buttons.add(right,"View officer profile","profile:"+sel.person.getId(),Math.max(120,rightW-20),24,5);
+   if(sel!=null)buttons.add(right,"Deselect","cancel",110,22,4);
   }
   right.addSectionHeading("Departments ("+Department.values().length+")",Alignment.MID,10);
   for(Department d:Department.values()){LabelAPI l=right.addPara(d.title,d.color,3);}
@@ -151,7 +167,11 @@ public class CrewBoard extends BaseIntelPlugin {
  }
 
  public void buttonPressConfirmed(Object data,IntelUIAPI ui){
-  String id=String.valueOf(data);message="";Plugin.State s=Plugin.state();
+  String id=String.valueOf(data);
+  if(id.startsWith("tab:")||id.startsWith("profile:")){if(activeTab==0){rememberScroll();shipList=null;officerList=null;scrollCaptured=true;}else if(rosterView!=null)rosterView.suspend();if(id.startsWith("profile:"))openOfficer(id.substring(8));else activeTab=id.equals("tab:roster")?1:0;if(ui!=null)ui.updateUIForItem(this);return;}
+  if(id.startsWith("roster:")){if(rosterView==null)rosterView=new CrewRosterView(this,rosterState());rosterView.action(id,ui);return;}
+  if(id.startsWith("open:")||id.startsWith("offer:")){new DossierRecruitmentBoard().buttonPressConfirmed(id,ui);return;}
+  message="";Plugin.State s=Plugin.state();
   if(s!=null){
    if(id.equals("bonuses")){expandedSummaries=!expandedSummaries;}
    else if(id.startsWith("ship:")){summaryShip=id.substring(5);}
@@ -164,7 +184,7 @@ public class CrewBoard extends BaseIntelPlugin {
    else if(id.startsWith("pick:")){String key=id.substring(5);selectedOfficer=key.equals(selectedOfficer)?null:key;Plugin.Officer chosen=find(selectedOfficer);if(chosen!=null&&chosen.ship!=null)summaryShip=chosen.ship;pickShip=null;pickDept=null;}
    else if(id.startsWith("slot:")){String[] p=id.split(":");FleetMemberAPI m=Plugin.member(p[1]);summaryShip=p[1];Department d=Department.valueOf(p[2]);Plugin.Officer sel=find(selectedOfficer);
     if(sel!=null){String err=Plugin.validateAssignment(sel,m);if(err==null&&Department.of(sel.role)!=d)err="That officer belongs to a different department.";if(err==null){Plugin.assign(sel,m);message=sel.person.getNameString()+" assigned to "+m.getShipName()+".";selectedOfficer=null;}else message=err;}
-    else{pickShip=p[1];pickDept=d;}}
+    else if(p[1].equals(pickShip)&&pickDept==d){pickShip=null;pickDept=null;}else{pickShip=p[1];pickDept=d;}}
    else if(id.startsWith("assign:")){Plugin.Officer o=find(id.substring(7));FleetMemberAPI m=Plugin.member(pickShip);if(o!=null&&m!=null){String err=Plugin.assign(o,m);message=err==null?o.person.getNameString()+" assigned to "+m.getShipName()+".":err;}pickShip=null;pickDept=null;}
   }
   if(ui!=null){rememberScroll();ui.updateUIForItem(this);}
@@ -199,3 +219,4 @@ public class CrewBoard extends BaseIntelPlugin {
   public void processInput(List<InputEventAPI> events){if(pos==null)return;for(InputEventAPI e:events){if(e.isLMBDownEvent()&&e.getX()>=pos.getX()&&e.getX()<=pos.getX()+pos.getWidth()&&e.getY()>=pos.getY()&&e.getY()<=pos.getY()+pos.getHeight()){e.consume();click.run();break;}}}
  }
 }
+

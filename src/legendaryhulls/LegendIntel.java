@@ -1,10 +1,12 @@
 package legendaryhulls;
+import kete.fo.*;
 import java.util.*;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.impl.campaign.intel.BaseIntelPlugin;
 import com.fs.starfarer.api.ui.*;
-public class LegendIntel extends BaseIntelPlugin {
+public class LegendIntel extends BaseIntelPlugin implements CrewIntelContent {
+ public boolean isHidden(){return true;}
  private final int index;public LegendIntel(int i){index=i;}
  public String getName(){return HeroGroups.name(index)+" - "+CaptainRoster.TITLE[index];}
  public String getIcon(){LegendaryCaptains.loadPortrait(index);return LegendaryCaptains.portrait(index);}
@@ -21,14 +23,15 @@ public class LegendIntel extends BaseIntelPlugin {
   if(s.phase==LegendState.ACTIVE)return "Go to "+LegendRecruitment.where(index,s)+".";
   return LegendRecruitment.locked(index)?"Contact lost for now.":"Offer not yet accepted.";
  }
- public void createSmallDescription(TooltipMakerAPI t,float width,float height){
+ public void createSmallDescription(TooltipMakerAPI t,float width,float height){describeInHub(t,width,height,null);}
+ public void describeInHub(TooltipMakerAPI t,float width,float height,CrewButtons buttons){
   LegendState s=LegendRecruitment.state(index);
   t.addPara(CaptainRoster.INTRO[index],10f);
   t.addSectionHeading("What you need to do",Alignment.MID,10f);t.addPara(LegendRecruitment.instructions(index),5f);
   if(CaptainText.hasItem(index)&&s.dataCore)t.addPara("In your possession: "+CaptainText.itemName(index)+".",5f);
   t.addSectionHeading("Reward",Alignment.MID,10f);
   if(HeroGroups.group(index)>=0)t.addPara(HeroGroups.reward(index),5f);else t.addPara(CaptainRoster.NAMES[index]+" joins your fleet, bringing "+HeroCampaign.NAME[index]+(index==7?". Darius Holt joins separately, bringing "+HeroCampaign.NAME[8]+".":"."),5f);
-  t.addPara("There is no deadline.",10f);t.addButton("Contact "+HeroGroups.name(index),"contact",width,24f,10f);
+  t.addPara("There is no deadline.",10f);CrewButtons.add(buttons,t,"Contact "+HeroGroups.name(index),"contact",width,24f,10f);
  }
  public void buttonPressConfirmed(Object id,IntelUIAPI ui){if("contact".equals(id)){SectorEntityToken origin=LegendRecruitment.state(index).origin;ui.showDialog(origin==null?Global.getSector().getPlayerFleet():origin,new LegendDialog(index,false));}}
  public SectorEntityToken getMapLocation(SectorMapAPI map){LegendState s=LegendRecruitment.state(index);return s.phase==LegendState.ACTIVE?s.objective:s.origin;}

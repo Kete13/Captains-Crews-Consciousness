@@ -9,14 +9,14 @@ import java.util.*;
 public class Events extends BaseCampaignEventListener implements SurveyPlanetListener,DiscoverEntityListener,ShowLootListener,ExtraSalvageShownListener,CargoGainedListener {
  public Events(){super(false);}
  private static String key(BattleAPI battle){return Long.toString(battle.getSeed());}
- public void reportPlayerEngagement(EngagementResultAPI result){
+ public void reportPlayerEngagement(EngagementResultAPI result){CrewHistory.battle(result);
   EventDebug.message("Battle engagement callback: "+(result.didPlayerWin()?"victory":"defeat")+". Checking survival traits.");Plugin.state().pursuitShips.clear();escapeTraits(result);if(!result.didPlayerWin()||result.getBattle()==null){EventDebug.message("Battle advancement/recruitment: skipped; requires victory and a campaign battle.");return;}
   BattleAPI battle=result.getBattle();String key=key(battle);List<String> ids=Plugin.state().battleSurvivors.get(key);if(ids==null){ids=new ArrayList<String>();Plugin.state().battleSurvivors.put(key,ids);}
   EngagementResultForFleetAPI winner=result.getWinnerResult();for(DeployedFleetMemberAPI d:winner.getAllEverDeployedCopy()){FleetMemberAPI m=d.getMember();if(m==null||Plugin.member(m.getId())==null||winner.getDestroyed().contains(m)||winner.getDisabled().contains(m)||!Plugin.captain(m)||m.getMinCrew()<=0)continue;if(!ids.contains(m.getId()))ids.add(m.getId());}
   EventDebug.message("Battle engagement: "+ids.size()+" eligible deployed survivors recorded.");
  }
  static void escapeTraits(EngagementResultAPI result){if(result.getBattle()==null){EventDebug.message("Escape Artist: no campaign battle; skipped.");return;}Plugin.State state=Plugin.state();EngagementResultForFleetAPI player=result.didPlayerWin()?result.getWinnerResult():result.getLoserResult();if(player==null)return;int eligible=0;for(DeployedFleetMemberAPI deployed:player.getAllEverDeployedCopy()){FleetMemberAPI member=deployed.getMember();if(member==null||Plugin.member(member.getId())==null||!state.escapeDangerShips.contains(member.getId())||player.getDestroyed().contains(member)||player.getDisabled().contains(member))continue;for(Plugin.Officer o:Plugin.active(member)){eligible++;if(!state.recruitmentEvents.add("escape-danger-trait:"+key(result.getBattle())+":"+member.getId()+":"+o.person.getId())){EventDebug.message("Escape Artist / "+o.person.getNameString()+": skipped duplicate battle roll.");continue;}float roll=new Random(rollSeed(state.recruitmentSeed,"escape-trait:"+key(result.getBattle())+":"+o.person.getId())).nextFloat();EventDebug.roll("Escape Artist",o.person.getNameString()+" aboard "+member.getShipName(),roll,.0625f);if(roll<.0625f)Trait.grant(o,Trait.ESCAPE_ARTIST);}}EventDebug.message("Escape Artist: "+eligible+" active officers survived recorded overload/flameout; disabled/destroyed ships excluded.");state.escapeDangerShips.clear();}
- public void reportBattleFinished(CampaignFleetAPI primaryWinner,BattleAPI battle){
+ public void reportBattleFinished(CampaignFleetAPI primaryWinner,BattleAPI battle){CrewHistory.battleFinished(primaryWinner,battle);
   EventDebug.message("Battle finished callback received.");if(battle==null){EventDebug.message("Battle: skipped; no campaign battle.");return;}Plugin.State s=Plugin.state();s.escapeDangerShips.clear();s.pursuitShips.clear();String key=key(battle);List<String> survivors=s.battleSurvivors.remove(key);Set<String> damaged=new HashSet<String>(s.damagedShips);s.damagedShips.clear();
   if(!battle.isPlayerInvolvedAtStart()||primaryWinner==null||!battle.wasFleetVictorious(Global.getSector().getPlayerFleet(),primaryWinner)||survivors==null||survivors.isEmpty()){EventDebug.message("Battle "+key+": advancement/recruitment skipped; no eligible victorious deployed survivors or player not involved.");return;}if(!s.processedBattles.add(key)){EventDebug.message("Battle "+key+": duplicate finished callback skipped.");return;}EventDebug.message("Battle "+key+": checking "+survivors.size()+" eligible surviving ships.");
   int damageEligible=0;for(String id:survivors)if(damaged.contains(id))for(Plugin.Officer o:Plugin.active(Plugin.member(id))){damageEligible++;float roll=new Random(rollSeed(s.recruitmentSeed,"damage-trait:"+key+":"+o.person.getId())).nextFloat();EventDebug.roll("Damage Control Veteran",o.person.getNameString(),roll,.0625f);if(roll<.0625f)Trait.grant(o,Trait.DAMAGE_VETERAN);}EventDebug.message("Damage Control Veteran: "+damageEligible+" active officers on survivors that reached 35% hull or lower.");s.damagedShips.clear();
@@ -37,7 +37,7 @@ public class Events extends BaseCampaignEventListener implements SurveyPlanetLis
  static boolean claim(Plugin.State state,String key){return state.recruitmentEvents.add(key);}
  void attempt(String key,String activity,String place,List<String> sourceIds){
   Plugin.State s=Plugin.state();EventDebug.message("Activity check: "+activity+" ["+key+"]"+(place==null?"":" at "+place));if(!claim(s,key)){EventDebug.message("Activity skipped: already processed; no recruitment, advancement or special-event rerolls.");return;}
-  Progression.advance(key,activity,sourceIds);
+  CrewHistory.activity(key,activity,place,sourceIds);Progression.advance(key,activity,sourceIds);
   OfficerEvents.attempt(key,activity,sourceIds);
   boolean battle="battle".equals(activity);if(!battle&&s.nonBattleRecruitmentUsed&&Global.getSector().getClock().getElapsedDaysSince(s.lastNonBattleRecruitment)<Plugin.nonBattleCooldownDays){EventDebug.message("Recruitment skipped: non-battle cooldown; "+FleetSupport.format(Plugin.nonBattleCooldownDays-Global.getSector().getClock().getElapsedDaysSince(s.lastNonBattleRecruitment))+" days remaining. Advancement/special-event checks were separate.");return;}
   List<FleetMemberAPI> eligible=new ArrayList<FleetMemberAPI>();
@@ -47,9 +47,10 @@ public class Events extends BaseCampaignEventListener implements SurveyPlanetLis
    FactionAPI origin=source.getCaptain().getFaction();if(origin==null)origin=Global.getSector().getPlayerFaction();Plugin.Officer o=Plugin.generate(origin,random,"Promoted after "+activity);
    if(activity.equals("survey")||activity.equals("exploration")){Role[] roles={Role.SCIENCE,Role.JUMP,Role.SIGNALS,Role.SENSORS};o.role=roles[random.nextInt(roles.length)];}
    if(activity.equals("salvage")){Role[] roles={Role.SALVAGE,Role.ENGINEERING,Role.QUARTERMASTER,Role.REPAIRS,Role.CHIEF_ENGINEER,Role.CARGO};o.role=roles[random.nextInt(roles.length)];}
-   Affinity.assign(o,origin,random);o.story="Following "+activity+(place==null?"":" at "+place)+", the captain of "+source.getShipName()+" recommends this crew member for Command Crew duties. "+o.role.background;s.promotions.add(o);offered++;
+   Affinity.assign(o,origin,random);o.story="Following "+activity+(place==null?"":" at "+place)+", the captain of "+source.getShipName()+" recommends this crew member for Command Crew duties. "+o.role.background;CrewHistory.created(o);s.promotions.add(o);offered++;
   }
   EventDebug.message("Recruitment result: "+offered+" recommendations from "+eligible.size()+" ship rolls.");if(offered>0&&!battle){s.nonBattleRecruitmentUsed=true;s.lastNonBattleRecruitment=Global.getSector().getClock().getTimestamp();}
   if(offered>0)Global.getSector().getCampaignUI().addMessage("Command Crew: "+offered+" crew member"+(offered==1?" has":"s have")+" been recommended after "+activity+". See Intel > Command Crew.");
  }
 }
+
