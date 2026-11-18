@@ -11,8 +11,8 @@ import org.lwjgl.opengl.GL11;
 
 /**
  * Transient bridge-crew markers, attached only while the Fleet or Refit tab is open.
- *  - Fleet tab: small coloured squares on each captain portrait, one per assigned officer.
- *  - Refit tab: the same squares on each ship entry in the left-hand ship list.
+ *  - Fleet tab: small department shapes on each captain portrait, one per assigned officer.
+ *  - Refit tab: the same department shapes on each ship entry in the left-hand ship list.
  * Starsector forbids java.lang.reflect in mod code, so every lookup goes through RefitCrewBox.call
  * (LunaLib's ReflectionUtils). Nothing here may import or touch java.lang.reflect.
  */
@@ -28,8 +28,9 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  public FleetOfficerIndicators(){Global.getLogger(FleetOfficerIndicators.class).info("Crew markers script created (0.18.7)");}
  public boolean isDone(){return false;}public boolean runWhilePaused(){return true;}
 
- /** Colours of the assigned bridge officers, in a fixed order, at most three. */
- public static List<Color> colours(FleetMemberAPI ship){List<Color> result=new ArrayList<Color>();if(ship!=null)for(Plugin.Officer officer:Plugin.assigned(ship.getId()))if(officer.role!=null&&result.size()<Role.BOARD_SLOTS)result.add(Department.of(officer.role).color);return result;}
+ /** Department colours of the assigned command crew, up to the board limit. */
+ static List<Department> departments(FleetMemberAPI ship){List<Department> result=new ArrayList<Department>();if(ship!=null)for(Plugin.Officer officer:Plugin.assigned(ship.getId()))if(officer.role!=null&&result.size()<Role.BOARD_SLOTS){Department department=Department.of(officer.role);if(!result.contains(department))result.add(department);}return result;}
+ public static List<Color> colours(FleetMemberAPI ship){List<Color> result=new ArrayList<Color>();for(Department department:departments(ship))result.add(department.color);return result;}
 
  private void clear(){for(Attached a:attached.values())try{a.parent.removeComponent(a.panel);}catch(RuntimeException ignored){}attached.clear();}
 
@@ -208,18 +209,19 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  }
 
  static class Badges implements CustomUIPanelPlugin {
-  final FleetMemberAPI ship;PositionAPI position;List<Color> cached=new ArrayList<Color>();int tick=0;Badges(FleetMemberAPI ship){this.ship=ship;}
+  final FleetMemberAPI ship;PositionAPI position;List<Department> cached=new ArrayList<Department>();int tick=0;Badges(FleetMemberAPI ship){this.ship=ship;}
   public void positionChanged(PositionAPI p){position=p;}public void advance(float a){}public void renderBelow(float a){}public void processInput(List<com.fs.starfarer.api.input.InputEventAPI> events){}public void buttonPressed(Object id){}
   public void render(float alpha){
-   if(position==null)return;if(tick++%30==0)cached=colours(ship);List<Color> colours=cached;if(colours.isEmpty())return;
-   float size=Math.max(5,Math.min(9,position.getWidth()*.14f));
+   if(position==null)return;if(tick++%30==0)cached=departments(ship);List<Department> departments=cached;if(departments.isEmpty())return;
+   float size=Math.max(5,Math.min(9,Math.min(position.getWidth()*.14f,(position.getWidth()-4)/departments.size()-2)));
    GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
    try{
     GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glEnable(GL11.GL_BLEND);GL11.glBlendFunc(GL11.GL_SRC_ALPHA,GL11.GL_ONE_MINUS_SRC_ALPHA);
-    for(int i=0;i<colours.size();i++){
-     float x=position.getX()+position.getWidth()-2-(colours.size()-i)*(size+2),y=position.getY()+2;
-     GL11.glColor4f(0,0,0,alpha);GL11.glRectf(x-1,y-1,x+size+1,y+size+1);
-     Color c=colours.get(i);GL11.glColor4f(c.getRed()/255f,c.getGreen()/255f,c.getBlue()/255f,alpha);GL11.glRectf(x,y,x+size,y+size);
+    for(int i=0;i<departments.size();i++){
+     float x=position.getX()+position.getWidth()-2-(departments.size()-i)*(size+2),y=position.getY()+2;
+     float[] shape=CombatCrewPips.shape(departments.get(i));float cx=x+size/2,cy=y+size/2;
+     GL11.glLineWidth(3f);GL11.glColor4f(0,0,0,alpha);CombatCrewPips.outline(shape,cx,cy,size/2);
+     Color c=departments.get(i).color;GL11.glLineWidth(1.25f);GL11.glColor4f(c.getRed()/255f,c.getGreen()/255f,c.getBlue()/255f,alpha);CombatCrewPips.outline(shape,cx,cy,size/2);
     }
    }finally{GL11.glPopAttrib();}
   }
