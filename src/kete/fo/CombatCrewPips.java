@@ -11,7 +11,7 @@ public final class CombatCrewPips {
  static final float ALPHA=.55f;
  private CombatCrewPips(){}
  static Color sideColor(int owner,boolean ally){
-  return owner==0?(ally?new Color(165,150,60):new Color(75,155,55)):new Color(170,60,60);
+  return owner==0?(ally?new Color(255,225,70):new Color(115,255,65)):new Color(255,75,75);
  }
  static boolean visible(CombatEngineAPI engine,ShipAPI ship,ViewportAPI view){
   if(engine==null||ship==null||view==null||!engine.isUIShowingHUD()||engine.isUIShowingDialog()||!engine.isEntityInPlay(ship)||!ship.isAlive()||ship.isHulk()||ship.isFighter()||ship.isStationModule()||ship.getFleetMember()==null||ship.getOwner()<0||ship.getOwner()>1)return false;

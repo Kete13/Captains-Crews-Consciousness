@@ -9,7 +9,7 @@ public class CombatCrewPipTests extends BridgeCrewTests {
  public static void main(String[] args){init();
   Color own=CombatCrewPips.sideColor(0,false),ally=CombatCrewPips.sideColor(0,true),enemy=CombatCrewPips.sideColor(1,false);
   ok(own.getGreen()>own.getRed(),"player pips green");ok(ally.getRed()>ally.getBlue()&&ally.getGreen()>ally.getBlue(),"allied pips yellow");ok(enemy.getRed()>enemy.getGreen(),"enemy pips red");
-  ok(own.getGreen()<200&&ally.getRed()<200&&enemy.getRed()<200,"all sides use muted colour levels");
+  ok(own.equals(new Color(115,255,65))&&ally.equals(new Color(255,225,70))&&enemy.equals(new Color(255,75,75)),"original bright allegiance colours retained");
   close(CombatCrewPips.alpha(1),.55f,"reduced base opacity");close(CombatCrewPips.alpha(.5f),.275f,"follow viewport fade");close(CombatCrewPips.alpha(-1),0,"fade clamps below zero");
   ShipAPI anchored=proxy(ShipAPI.class,(n,t,a)->n.equals("getLocation")?new Vector2f(100,200):n.equals("getCollisionRadius")?40f:null);
   float originalSize=Plugin.captainSize;Plugin.captainSize=36;

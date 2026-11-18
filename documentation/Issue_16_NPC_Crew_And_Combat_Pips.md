@@ -23,7 +23,7 @@ One small outline mark per active crew department, in department order, to the r
 | Operations and Logistics | Hexagon |
 | Medical and Personnel | Cross |
 
-All marks on a ship share its allegiance colour: green for the player side, yellow for allied ships, red for enemies. Muted colours and 55% opacity reduce brightness; opacity also follows the viewport fade. A subdued black outline separates them from backgrounds. Neutral entities, fighters, station modules, hulks, removed ships and contacts outside player fog-of-war visibility are excluded. Hide the marks with the HUD or while an interaction dialog is showing. Paused visible battles retain the marks.
+All marks on a ship share its allegiance colour: green for the player side, yellow for allied ships, red for enemies. Original bright allegiance colours with 55% opacity reduce brightness; opacity also follows the viewport fade. A subdued black outline separates them from backgrounds. Neutral entities, fighters, station modules, hulks, removed ships and contacts outside player fog-of-war visibility are excluded. Hide the marks with the HUD or while an interaction dialog is showing. Paused visible battles retain the marks.
 
 Rendering uses the existing combat plugin and its battle-scoped crew cache. No new campaign polling, portrait loading or per-frame crew generation is added. Existing progression observation remains intact.
 
