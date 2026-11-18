@@ -8,9 +8,10 @@ import com.fs.starfarer.api.combat.*;
 /** Small screen-sized department marks; colour denotes allegiance, never specialisation. */
 public final class CombatCrewPips {
  static final float SIZE=8f,SPACING=12f;
+ static final float ALPHA=.55f;
  private CombatCrewPips(){}
  static Color sideColor(int owner,boolean ally){
-  return owner==0?(ally?new Color(255,225,70):new Color(115,255,65)):new Color(255,75,75);
+  return owner==0?(ally?new Color(165,150,60):new Color(75,155,55)):new Color(170,60,60);
  }
  static boolean visible(CombatEngineAPI engine,ShipAPI ship,ViewportAPI view){
   if(engine==null||ship==null||view==null||!engine.isUIShowingHUD()||engine.isUIShowingDialog()||!engine.isEntityInPlay(ship)||!ship.isAlive()||ship.isHulk()||ship.isFighter()||ship.isStationModule()||ship.getFleetMember()==null||ship.getOwner()<0||ship.getOwner()>1)return false;
@@ -34,17 +35,25 @@ public final class CombatCrewPips {
  static void outline(float[] shape,float x,float y,float radius){
   GL11.glBegin(GL11.GL_LINE_LOOP);for(int i=0;i<shape.length;i+=2)GL11.glVertex2f(x+shape[i]*radius,y+shape[i+1]*radius);GL11.glEnd();
  }
+ /** Match the existing upper-right captain portrait fanout; offsets are screen-sized. */
+ static float[] anchor(ShipAPI ship,ViewportAPI view){
+  float radius=ship.getCollisionRadius()*.7071f;
+  float captainX=view.convertWorldXtoScreenX(ship.getLocation().x+radius);
+  float captainY=view.convertWorldYtoScreenY(ship.getLocation().y+radius)+40;
+  return new float[]{captainX+Plugin.captainSize+8+SIZE/2,captainY+Plugin.captainSize/2};
+ }
+ static float alpha(float viewportAlpha){return ALPHA*Math.max(0,Math.min(1,viewportAlpha));}
  static void draw(CombatEngineAPI engine,ShipAPI ship,ViewportAPI view,List<Plugin.Officer> crew){
   List<Department> marks=departments(crew);if(marks.isEmpty())return;
-  float x=view.convertWorldXtoScreenX(ship.getLocation().x)-(marks.size()-1)*SPACING/2f;
-  float y=view.convertWorldYtoScreenY(ship.getLocation().y)+view.convertWorldHeightToScreenHeight(ship.getCollisionRadius())+12;
+  float[] position=anchor(ship,view);float x=position[0],y=position[1];
+  float opacity=alpha(view.getAlphaMult());if(opacity<=0)return;
   Color color=sideColor(ship.getOwner(),ship.isAlly());
   GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
   try{
    GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glEnable(GL11.GL_BLEND);GL11.glBlendFunc(GL11.GL_SRC_ALPHA,GL11.GL_ONE_MINUS_SRC_ALPHA);
    for(Department department:marks){float[] polygon=shape(department);
-    GL11.glLineWidth(3f);GL11.glColor4f(0,0,0,.85f);outline(polygon,x,y,SIZE/2);
-    GL11.glLineWidth(1.25f);GL11.glColor4f(color.getRed()/255f,color.getGreen()/255f,color.getBlue()/255f,.95f);outline(polygon,x,y,SIZE/2);
+    GL11.glLineWidth(3f);GL11.glColor4f(0,0,0,.5f*opacity);outline(polygon,x,y,SIZE/2);
+    GL11.glLineWidth(1.25f);GL11.glColor4f(color.getRed()/255f,color.getGreen()/255f,color.getBlue()/255f,opacity);outline(polygon,x,y,SIZE/2);
     x+=SPACING;
    }
   }finally{GL11.glPopAttrib();}

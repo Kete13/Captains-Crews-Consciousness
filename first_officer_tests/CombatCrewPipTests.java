@@ -9,6 +9,17 @@ public class CombatCrewPipTests extends BridgeCrewTests {
  public static void main(String[] args){init();
   Color own=CombatCrewPips.sideColor(0,false),ally=CombatCrewPips.sideColor(0,true),enemy=CombatCrewPips.sideColor(1,false);
   ok(own.getGreen()>own.getRed(),"player pips green");ok(ally.getRed()>ally.getBlue()&&ally.getGreen()>ally.getBlue(),"allied pips yellow");ok(enemy.getRed()>enemy.getGreen(),"enemy pips red");
+  ok(own.getGreen()<200&&ally.getRed()<200&&enemy.getRed()<200,"all sides use muted colour levels");
+  close(CombatCrewPips.alpha(1),.55f,"reduced base opacity");close(CombatCrewPips.alpha(.5f),.275f,"follow viewport fade");close(CombatCrewPips.alpha(-1),0,"fade clamps below zero");
+  ShipAPI anchored=proxy(ShipAPI.class,(n,t,a)->n.equals("getLocation")?new Vector2f(100,200):n.equals("getCollisionRadius")?40f:null);
+  float originalSize=Plugin.captainSize;Plugin.captainSize=36;
+  for(final float zoom:new float[]{.5f,1f,2f}){
+   ViewportAPI transform=proxy(ViewportAPI.class,(n,t,a)->n.startsWith("convertWorld")?((Float)a[0])*zoom:null);
+   float[] point=CombatCrewPips.anchor(anchored,transform);float corner=40*.7071f;
+   close(point[0]-(100+corner)*zoom,48,"pips sit eight pixels beyond captain portrait at every zoom");
+   close(point[1]-(200+corner)*zoom,58,"pips align with captain portrait centre");
+  }
+  Plugin.captainSize=originalSize;
   List<Plugin.Officer> crew=Arrays.asList(officer(Role.GUNNERY),officer(Role.HELM),officer(Role.REPAIRS),officer(Role.GUNNERY));
   List<Department> departments=CombatCrewPips.departments(crew);
   ok(departments.equals(Arrays.asList(Department.COMMAND,Department.ENGINEERING,Department.NAVIGATION)),"one pip per category in stable order");
