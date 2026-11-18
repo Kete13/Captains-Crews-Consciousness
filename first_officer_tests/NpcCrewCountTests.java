@@ -9,14 +9,10 @@ public class NpcCrewCountTests extends BridgeCrewTests {
   for(int cap=0;cap<=6;cap++){
    int[] counts=new int[cap+1];
    for(int n=0;n<sample;n++){int count=NpcCrew.officerCount(cap,random);ok(count>=0&&count<=cap,"count respects cap");counts[count]++;}
-   if(cap==0)ok(counts[0]==sample,"zero-cap ship never selected");
-   else{
-    ok(Math.abs(counts[0]/(float)sample-2f/3)<.006,"one-third prevalence retained");
-    for(int count=1;count<=cap;count++){
-     float expected=(cap+1-count)/(3f*(cap*(cap+1)/2));
-     ok(counts[count]>0&&Math.abs(counts[count]/(float)sample-expected)<.006,"all positive counts follow descending weights");
-    }
-   }
+   for(int count=0;count<=cap;count++)if(counts[count]>0)ok(count>=Math.min(cap,2)&&count<=Math.min(cap,4),"ordinary range respects cap");
+   if(cap>=4){float mean=0;for(int count=0;count<=cap;count++)mean+=count*counts[count]/(float)sample;ok(Math.abs(mean-3)<.02,"ordinary average three");}
+   int total=0;for(int n=0;n<sample;n++){int count=NpcCrew.officerCount(cap,true,random);ok(count>=Math.min(cap,4)&&count<=cap,"flagship range respects cap");total+=count;}
+   if(cap==6)ok(Math.abs(total/(float)sample-5)<.02,"flagship average five");
    System.out.println("cap="+cap+" counts="+Arrays.toString(counts));
   }
   ok(NpcCrew.officerCount(-1,random)==0,"negative cap safe");

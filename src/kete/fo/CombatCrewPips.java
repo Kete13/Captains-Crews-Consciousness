@@ -35,12 +35,12 @@ public final class CombatCrewPips {
  static void outline(float[] shape,float x,float y,float radius){
   GL11.glBegin(GL11.GL_LINE_LOOP);for(int i=0;i<shape.length;i+=2)GL11.glVertex2f(x+shape[i]*radius,y+shape[i+1]*radius);GL11.glEnd();
  }
- /** Match the existing upper-right captain portrait fanout; offsets are screen-sized. */
+ /** Match the captain portrait upper edge; the portrait extends down from this anchor. */
  static float[] anchor(ShipAPI ship,ViewportAPI view){
   float radius=ship.getCollisionRadius()*.7071f;
   float captainX=view.convertWorldXtoScreenX(ship.getLocation().x+radius);
   float captainY=view.convertWorldYtoScreenY(ship.getLocation().y+radius)+40;
-  return new float[]{captainX+Plugin.captainSize+8+SIZE/2,captainY+Plugin.captainSize/2};
+  return new float[]{captainX+Plugin.captainSize+8+SIZE/2,captainY-SIZE/2};
  }
  static float alpha(float viewportAlpha){return ALPHA*Math.max(0,Math.min(1,viewportAlpha));}
  static void draw(CombatEngineAPI engine,ShipAPI ship,ViewportAPI view,List<Plugin.Officer> crew){

@@ -17,13 +17,12 @@ public class NpcCrew extends BaseCampaignEventListener implements FleetInflation
  public static boolean navy(String faction){return "hegemony".equals(faction)||"tritachyon".equals(faction)||"persean".equals(faction)||"sindrian_diktat".equals(faction)||"luddic_church".equals(faction)||"lions_guard".equals(faction);}
  public static float initialFactor(String faction,float roll){float u=Math.max(0,Math.min(1,roll));return .5f+2.5f*(high(faction)?(float)Math.sqrt(u):navy(faction)?u*u:u);}
  public static boolean selected(float roll){return roll<1f/3f;}
- /** Keep the one-third prevalence, then favour smaller crews: weights cap, cap-1, ... 1. */
- static int officerCount(int maximum,Random random){
+ /** Ordinary ships carry 2-4 specialists; flagships carry 4-6, within the configured cap. */
+ static int officerCount(int maximum,Random random){return officerCount(maximum,false,random);}
+ static int officerCount(int maximum,boolean flagship,Random random){
   int cap=Math.max(0,Math.min(Department.values().length,maximum));
-  if(cap==0||!selected(random.nextFloat()))return 0;
-  int roll=random.nextInt(cap*(cap+1)/2);
-  for(int count=1;count<=cap;count++){int weight=cap+1-count;if(roll<weight)return count;roll-=weight;}
-  return cap;
+  if(cap==0)return 0;
+  return Math.min(cap,(flagship?4:2)+random.nextInt(3));
  }
  static boolean roleAllowed(Role role,FleetMemberAPI member){return role!=null&&(!role.phaseRole()||member.getHullSpec().isPhase())&&(!role.carrierRole()||member.getStats().getNumFighterBays().getModifiedValue()>0);}
 
@@ -37,15 +36,17 @@ public class NpcCrew extends BaseCampaignEventListener implements FleetInflation
  private static void decorate(CampaignFleetAPI fleet,boolean confirmedInflation){if(fleet==null||fleet.isPlayerFleet()||Global.getSector()==null||fleet==Global.getSector().getPlayerFleet()||(!confirmedInflation&&!fleet.isInflated()))return;for(FleetMemberAPI member:fleet.getFleetData().getMembersListCopy()){
   if(member.isFighterWing()||member.isStation()||!Plugin.captain(member)||member.getCaptain().getMemoryWithoutUpdate()==null)continue;
   originals.put(member.getId(),new java.lang.ref.WeakReference<FleetMemberAPI>(member));if(originals.size()>2048){Iterator<String> keys=originals.keySet().iterator();keys.next();keys.remove();}String key=KEY+member.getId();com.fs.starfarer.api.campaign.rules.MemoryAPI memory=member.getCaptain().getMemoryWithoutUpdate();Random random=new Random(Events.rollSeed(9135871L,fleet.getId()+":"+member.getId()+":"+Familiarity.captainKey(member.getCaptain())));
-  if(memory.contains(key)){
-   // Saved false/empty/partial/full decisions are final. Never top up or reroll on inflation/load.
-   if(memory.get(key) instanceof Plugin.Officer)memory.set(key,savedCrew(memory.get(key)));
+  String densityKey=key+"_density_v2";
+  if(memory.contains(densityKey)){
    if(!savedCrew(memory.get(key)).isEmpty())ensureLink(member);
    continue;
   }
-  int target=officerCount(Plugin.slots(member),random);
-  if(target==0){memory.set(key,Boolean.FALSE);continue;}
-  List<Plugin.Officer> crew=new ArrayList<Plugin.Officer>();fillCrew(fleet,member,crew,target,random);memory.set(key,crew);if(!crew.isEmpty())ensureLink(member);
+  // One-time upgrade: keep existing people and add missing specialists, never replace or remove them.
+  List<Plugin.Officer> crew=savedCrew(memory.get(key));
+  int target=officerCount(Plugin.slots(member),member==fleet.getFlagship(),random);
+  fillCrew(fleet,member,crew,target,random);
+  memory.set(key,crew);memory.set(densityKey,Boolean.TRUE);
+  if(!crew.isEmpty())ensureLink(member);
  }}
  public void reportFleetSpawned(CampaignFleetAPI fleet){decorate(fleet);}public void reportFleetInflated(CampaignFleetAPI fleet,FleetInflater inflater){decorate(fleet,true);}
  public boolean isDone(){return false;}public boolean runWhilePaused(){return false;}
