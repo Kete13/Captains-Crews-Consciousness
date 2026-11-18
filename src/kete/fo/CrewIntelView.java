@@ -11,7 +11,7 @@ final class CrewIntelView {
  static Map<String,BaseIntelPlugin> records(){
   Map<String,BaseIntelPlugin> result=new LinkedHashMap<String,BaseIntelPlugin>();
   if(Global.getSector()==null||Global.getSector().getIntelManager()==null)return result;
-  for(Class type:new Class[]{DossierMissionIntel.class,NamedCrewMissionIntel.class,legendaryhulls.LegendIntel.class,legendaryhulls.CaptainConversations.class,DossierDiscoveryIntel.class,OfficerSiteReport.class,OfficerFleetReport.class,DossierNotice.class,OfficerEventIntel.class}){
+  for(Class type:new Class[]{DossierQuestIntel.class,DossierMissionIntel.class,NamedCrewMissionIntel.class,legendaryhulls.LegendIntel.class,legendaryhulls.CaptainConversations.class,DossierDiscoveryIntel.class,OfficerSiteReport.class,OfficerFleetReport.class,DossierNotice.class,OfficerEventIntel.class}){
    for(IntelInfoPlugin item:Global.getSector().getIntelManager().getIntel(type)){
     BaseIntelPlugin card=(BaseIntelPlugin)item;if(card.isEnded())continue;
     String base=type.getName()+":"+((CrewIntelContent)card).getName(),key=base;int duplicate=1;while(result.containsKey(key))key=base+":"+(duplicate++);
@@ -19,12 +19,13 @@ final class CrewIntelView {
    }
   }
   for(DossierCrew.Definition definition:DossierCrew.DEFINITIONS){DossierCrew.Record record=DossierCrew.record(definition.id);if(record.accepted&&record.intel!=null&&!record.intel.isEnded()&&!result.containsValue(record.intel))result.put(DossierMissionIntel.class.getName()+":"+record.intel.getName(),record.intel);}
+  for(DossierCrew.Definition definition:DossierCrew.DEFINITIONS){DossierCrew.Record r=DossierCrew.record(definition.id);if(r.quest!=null&&r.questIntel!=null&&!result.containsValue(r.questIntel))result.put(DossierQuestIntel.class.getName()+":"+definition.id,r.questIntel);}
   if(NamedCrew.memo().yaraIntel!=null&&!NamedCrew.memo().yaraIntel.isEnded()&&!result.containsValue(NamedCrew.memo().yaraIntel))result.put(NamedCrewMissionIntel.class.getName(),NamedCrew.memo().yaraIntel);
   // Hidden cards may be absent from a filtered manager view; saved mission state is authoritative.
   for(int index=0;index<legendaryhulls.CaptainRoster.NAMES.length;index++){legendaryhulls.LegendState state=legendaryhulls.LegendRecruitment.state(index);if((state.known||state.phase>legendaryhulls.LegendState.AVAILABLE)&&state.intel!=null&&!state.intel.isEnded()&&!result.containsValue(state.intel))result.put(legendaryhulls.LegendIntel.class.getName()+":"+state.intel.getName(),state.intel);}
   return result;
  }
- static int group(BaseIntelPlugin card){return card instanceof legendaryhulls.CaptainConversations?1:card instanceof DossierMissionIntel||card instanceof NamedCrewMissionIntel||card instanceof legendaryhulls.LegendIntel?0:2;}
+ static int group(BaseIntelPlugin card){return card instanceof legendaryhulls.CaptainConversations?1:card instanceof DossierQuestIntel||card instanceof DossierMissionIntel||card instanceof NamedCrewMissionIntel||card instanceof legendaryhulls.LegendIntel?0:2;}
  static boolean completed(BaseIntelPlugin card){return group(card)==0&&card.getIntelTags(null).contains("Completed");}
  static String distance(BaseIntelPlugin card){SectorEntityToken target=CrewMissionMap.location(card);if(target==null)return group(card)==0?"Destination unavailable":"";if(Global.getSector().getPlayerFleet()==null||Global.getSector().getPlayerFleet().getLocationInHyperspace()==null||target.getLocationInHyperspace()==null)return "Distance unavailable";return String.format(java.util.Locale.ROOT,"%.1f LY",com.fs.starfarer.api.util.Misc.getDistanceLY(Global.getSector().getPlayerFleet(),target));}
  static void index(TooltipMakerAPI t,float w,CrewButtons buttons){Map<String,BaseIntelPlugin> records=records();String[] headings={"Missions","Conversations","Reports"};for(int group=0;group<headings.length;group++){t.addSectionHeading(headings[group],Alignment.MID,8);int count=0;for(Map.Entry<String,BaseIntelPlugin> entry:records.entrySet()){if(group(entry.getValue())!=group||completed(entry.getValue()))continue;count++;buttons.add(t,((CrewIntelContent)entry.getValue()).getName()+(entry.getValue() instanceof legendaryhulls.LegendIntel?" — "+((legendaryhulls.LegendIntel)entry.getValue()).getStatusSummary():""),"roster:report:"+entry.getKey(),Math.max(80,w-14),28,5);String range=distance(entry.getValue());if(!range.isEmpty())OfficerRow.text(t,range,2);}if(count==0)OfficerRow.text(t,"No "+headings[group].toLowerCase(java.util.Locale.ROOT)+" yet.",5);}}
@@ -39,3 +40,4 @@ final class CrewIntelView {
  }
  private CrewIntelView(){}
 }
+
