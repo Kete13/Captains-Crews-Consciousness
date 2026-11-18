@@ -1,0 +1,116 @@
+{
+  "issue": 16,
+  "base_commit": "5cd43b4d94d846647facd73809ecc51d56ac02b5",
+  "production_compile": "PASS Java 8 target with available Starsector API and LunaLib",
+  "tests": [
+    {
+      "test": "NpcCrewTests",
+      "exit": 0,
+      "output": "PASS: 540 NPC distribution, persistence, combat copy, variant and fleet-support isolation checks\n"
+    },
+    {
+      "test": "NpcCrewCountTests",
+      "exit": 0,
+      "output": "cap=0 counts=[120000]\ncap=1 counts=[79991, 40009]\ncap=2 counts=[79954, 26762, 13284]\ncap=3 counts=[80143, 19913, 13303, 6641]\ncap=4 counts=[80027, 15860, 12009, 8104, 4000]\ncap=5 counts=[79999, 13226, 10665, 8164, 5283, 2663]\ncap=6 counts=[80047, 11453, 9550, 7667, 5616, 3790, 1877]\nPASS: 940130 crew count and constrained faction-weight checks\n"
+    },
+    {
+      "test": "CombatCrewPipTests",
+      "exit": 0,
+      "output": "PASS: 94 pip shape, allegiance and visibility checks\n"
+    },
+    {
+      "test": "NamedCrewTests",
+      "exit": 0,
+      "output": "PASS: 55 merged-state, unique recruitment, signature cleanup, cooldown and conversation checks\n"
+    },
+    {
+      "test": "FamiliarityTests",
+      "exit": 0,
+      "output": "PASS: 27 curve, active-service, pair memory, live talent, display, fleet-support exclusion and migration checks\n"
+    },
+    {
+      "test": "CampaignSyncWorkTests",
+      "exit": 0,
+      "output": "Fleet-list copies for 30-ship forced refresh: 1\nFamiliarity-only refresh: 1 fleet-list copies, 0 full stat rebuilds\nPASS: 1716 scoped fleet snapshot and stat-refresh checks\n"
+    },
+    {
+      "test": "FamiliarityTierTests",
+      "exit": 0,
+      "output": "PASS: 274 tier boundaries, slowed service, saved progress and live bonus checks\n"
+    },
+    {
+      "test": "CaptainCrewTests",
+      "exit": 0,
+      "output": "PASS: 45 captain/crew transfer checks\n"
+    },
+    {
+      "test": "CommandCrewTerminologyTests",
+      "exit": 0,
+      "output": "PASS: 6 Command Crew terminology and compatibility checks\n"
+    }
+  ],
+  "passing_assertions": 942887,
+  "sampling": {
+    "per_capacity": 120000,
+    "capacities": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "total": 840000
+  },
+  "baseline_failure": {
+    "test": "FamiliarityCampaignTests",
+    "reproduced_on_unchanged_production_classes": true,
+    "output": "Exception in thread \"main\" java.lang.NullPointerException: Cannot invoke \"java.lang.Integer.intValue()\"\n\tat kete.fo.FamiliarityCampaignTests.lambda$setupClock$2(FamiliarityCampaignTests.java:16)\n\tat kete.fo.BridgeCrewTests.lambda$proxy$0(BridgeCrewTests.java:19)\n\tat jdk.proxy1/jdk.proxy1.$Proxy4.getTimestamp(Unknown Source)\n\tat kete.fo.CrewHistory.add(CrewHistory.java:21)\n\tat kete.fo.CrewHistory.record(CrewHistory.java:22)\n\tat kete.fo.CrewHistory.observePlacements(CrewHistory.java:23)\n\tat kete.fo.Plugin.sync(Plugin.java:121)\n\tat kete.fo.Plugin$Sync.advance(Plugin.java:152)\n\tat kete.fo.FamiliarityCampaignTests.playerService(FamiliarityCampaignTests.java:20)\n\tat kete.fo.FamiliarityCampaignTests.main(FamiliarityCampaignTests.java:30)\n"
+  },
+  "in_game_verified": false,
+  "jar_sha256": "644d14ae4a0e6bb20e1cf18c7d8d30731ab47e9ac20ee7031dee95b5b17827e6",
+  "followup": {
+    "changes": [
+      "Pips beside captain portrait in upper-right fanout",
+      "Muted side colours and 55 percent viewport-scaled opacity",
+      "Refit mosaic includes all six actual crew portraits"
+    ],
+    "tests": [
+      {
+        "test": "GroupPortraitTests",
+        "exit": 0,
+        "output": "PASS: 216 portrait geometry and all-six render checks\n"
+      },
+      {
+        "test": "CombatCrewPipTests",
+        "exit": 0,
+        "output": "PASS: 104 pip shape, allegiance and visibility checks\n"
+      },
+      {
+        "test": "ShipPortraitTests",
+        "exit": 0,
+        "output": "PASS: 2 disabled combat portrait checks\n"
+      },
+      {
+        "test": "NpcCrewTests",
+        "exit": 0,
+        "output": "PASS: 540 NPC distribution, persistence, combat copy, variant and fleet-support isolation checks\n"
+      },
+      {
+        "test": "NpcCrewCountTests",
+        "exit": 0,
+        "output": "cap=0 counts=[120000]\ncap=1 counts=[79991, 40009]\ncap=2 counts=[79954, 26762, 13284]\ncap=3 counts=[80143, 19913, 13303, 6641]\ncap=4 counts=[80027, 15860, 12009, 8104, 4000]\ncap=5 counts=[79999, 13226, 10665, 8164, 5283, 2663]\ncap=6 counts=[80047, 11453, 9550, 7667, 5616, 3790, 1877]\nPASS: 940130 crew count and constrained faction-weight checks\n"
+      }
+    ],
+    "production_compile": "PASS",
+    "in_game_verified": false
+  },
+  "brightness_adjustment": {
+    "opacity": 0.55,
+    "palette": "Original bright player green 115,255,65; ally yellow 255,225,70; enemy red 255,75,75",
+    "tests": "PASS: 104 pip shape, allegiance and visibility checks",
+    "compile": "PASS",
+    "in_game_verified": false
+  }
+}
