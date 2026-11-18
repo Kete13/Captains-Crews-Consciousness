@@ -24,7 +24,9 @@ public final class Affinity {
  public static String normalise(String id){if("lions_guard".equals(id))return "sindrian_diktat";if(id==null||id.isEmpty()||"player".equals(id)||"neutral".equals(id)||"mercenary".equals(id))return "independent";return id;}
  public static boolean present(String id){if(!conditionalFactions.contains(id))return true;if(Global.getSector()==null||Global.getSector().getAllFactions()==null)return false;for(FactionAPI faction:Global.getSector().getAllFactions())if(id.equals(faction.getId()))return true;return false;}
  public static boolean supportsTraining(String id){return labels.containsKey(id)&&present(id)&&((hulls.containsKey(id)&&!hulls.get(id).isEmpty())||(prefixes.containsKey(id)&&!prefixes.get(id).isEmpty())||(hullTags.containsKey(id)&&!hullTags.get(id).isEmpty()));}
- public static Role chooseRole(FactionAPI faction,Random random){List<Role> weighted=new ArrayList<Role>(Role.recruitable());List<Role> preferred=preferences.get(normalise(faction==null?null:faction.getId()));if(preferred!=null&&present(normalise(faction==null?null:faction.getId())))for(int i=0;i<3;i++)weighted.addAll(preferred);return weighted.get(random.nextInt(weighted.size()));}
+ public static Role chooseRole(FactionAPI faction,Random random){return chooseRole(faction,random,Role.recruitable());}
+ /** Apply the existing faction weights only to roles allowed on this ship and in unused departments. */
+ static Role chooseRole(FactionAPI faction,Random random,List<Role> eligible){List<Role> weighted=new ArrayList<Role>(eligible);String id=normalise(faction==null?null:faction.getId());List<Role> preferred=preferences.get(id);if(preferred!=null&&present(id))for(int i=0;i<3;i++)for(Role role:preferred)if(eligible.contains(role))weighted.add(role);return weighted.get(random.nextInt(weighted.size()));}
  public static void assign(Plugin.Officer o,FactionAPI faction,Random random){if(!o.originResolved){o.background=faction==null||faction.getId()==null?"independent":faction.getId();OfficerOrigin.prepare(o,faction);}o.affinity=null;if(random.nextFloat()>=chance)return;
   List<String> choices=new ArrayList<String>();String training=normalise(o.background);if(supportsTraining(training)&&!"independent".equals(training))choices.add("faction:"+training);
   if(o.role==Role.PROPULSION_ENGINEER||o.role==Role.HELM||o.role==Role.SIGNALS||o.role==Role.TACTICAL)choices.add("escort");
@@ -51,3 +53,4 @@ public final class Affinity {
  public static float factor(Plugin.Officer o,FleetMemberAPI member){return Progression.factor(o.advancement)+(matches(o,member)?bonus:0);}
  public static float factor(Plugin.Officer o,MutableShipStatsAPI stats,HullSize size){ShipHullSpecAPI hull=stats.getVariant()==null?(stats.getFleetMember()==null?null:stats.getFleetMember().getHullSpec()):stats.getVariant().getHullSpec();return Progression.factor(o.advancement)+(matches(o,hull,size,stats.getNumFighterBays().getModifiedValue())?bonus:0);}
 }
+

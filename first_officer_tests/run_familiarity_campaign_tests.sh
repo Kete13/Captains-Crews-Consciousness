@@ -11,7 +11,8 @@ javac -Xlint:-options -source 8 -target 8 -cp "$cp" -d "$test_classes" \
   first_officer_tests/BridgeCrewTests.java first_officer_tests/NamedCrewTests.java \
   first_officer_tests/FamiliarityTests.java first_officer_tests/NpcCrewTests.java \
   first_officer_tests/FamiliarityCampaignTests.java first_officer_tests/CampaignSyncWorkTests.java \
-  first_officer_tests/FamiliarityTierTests.java
-for suite in FamiliarityCampaignTests FamiliarityTests NpcCrewTests CampaignSyncWorkTests FamiliarityTierTests; do
+  first_officer_tests/FamiliarityTierTests.java \
+  first_officer_tests/NpcCrewCountTests.java first_officer_tests/CombatCrewPipTests.java
+for suite in NpcCrewCountTests CombatCrewPipTests FamiliarityCampaignTests FamiliarityTests NpcCrewTests CampaignSyncWorkTests FamiliarityTierTests; do
   java -cp "$test_classes:$cp" "kete.fo.$suite"
 done
