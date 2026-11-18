@@ -1300,5 +1300,199 @@
       "origin": "independent",
       "personality": "steady"
     }
-  ]
+  ],
+  "personalQuests": {
+    "marigold_finch": {
+      "title": "The Station That Wasn’t There",
+      "stages": [
+        {
+          "title": "The auction ledger",
+          "objective": "Recover the station purchase records from the abandoned auction archive.",
+          "supplies": 0,
+          "lines": [
+            "Marigold: Before you ask, the signature is mine. The permission was the part I did not have.",
+            "You: You bought an orbital station without telling your employers.",
+            "Marigold: I intended to tell them when it began making money. It never reached that stage.",
+            "You: What is left in the archive?",
+            "Marigold: A towing invoice. The station did not vanish. Someone moved it and sent the bill somewhere else.",
+            "You: Then we follow the invoice, without buying anything else.",
+            "Marigold: A narrowly worded restriction, Captain. I accept it."
+          ]
+        },
+        {
+          "title": "The unlisted mooring",
+          "objective": "Trace the towing logs and recover the station access manifest.",
+          "supplies": 5,
+          "lines": [
+            "The mooring beacon contains a sequence of corrections made by an increasingly tired tug captain.",
+            "Marigold: I remember him. He charged extra because the station had more mass than advertised.",
+            "You: Was the advertisement yours?",
+            "Marigold: The seller’s. Mine would have been more persuasive.",
+            "You: The logs point to an abandoned anchorage.",
+            "Marigold: And the manifest lists stores that were never unloaded. Nothing exotic, but useful.",
+            "You: We recover what we can safely carry. We leave the station where it is."
+          ]
+        },
+        {
+          "title": "A station accounted for",
+          "objective": "Inspect the station stores and close the disputed purchase account.",
+          "supplies": 5,
+          "lines": [
+            "The station hangs dark beyond the anchorage. Its stores are sealed, its habitation decks empty.",
+            "Marigold: There she is. I knew I had left her somewhere sensible.",
+            "You: We have thirty supplies and a surviving deposit certificate worth 2,500 credits.",
+            "Marigold: Less than I paid. More than I expected to see again.",
+            "You: Do you want the station?",
+            "Marigold: I want a receipt saying I no longer have to worry about it.",
+            "You: Then sign the salvage record. This time both columns balance."
+          ]
+        }
+      ],
+      "rewardSummary": "Recover 30 supplies and 2,500 credits."
+    },
+    "lyssara_venn": {
+      "title": "The Nacre Expedition",
+      "stages": [
+        {
+          "title": "The quarantine archive",
+          "objective": "Recover the old research station quarantine protocol.",
+          "supplies": 0,
+          "lines": [
+            "Lyssara: My institute called the incident an uncontrolled adaptation. That left out who lost control.",
+            "You: You want to return to the station.",
+            "Lyssara: To its archive first. The protocol tells us which cultures are still sealed.",
+            "You: And if the containment records are unreliable?",
+            "Lyssara: We turn around. Curiosity is not a licence to volunteer somebody else for an experiment.",
+            "You: That sounds more cautious than your reputation.",
+            "Lyssara: I survived my reputation. I would like the next research team to survive theirs."
+          ]
+        },
+        {
+          "title": "The sealed culture vault",
+          "objective": "Recover sealed samples using the archived containment procedure.",
+          "supplies": 10,
+          "lines": [
+            "Remote probes find the culture vault intact. Nothing outside it moves except drifting insulation.",
+            "Lyssara: No landing party. We send the collection cradle through the service lock.",
+            "You: Can you distinguish viable samples from contamination?",
+            "Lyssara: With time, clean equipment and an unexciting amount of sterilisation.",
+            "You: You sound disappointed.",
+            "Lyssara: I am enjoying a procedure that works. Please do not tell anyone.",
+            "You: Recover the sealed cultures. The station stays quarantined."
+          ]
+        },
+        {
+          "title": "The field laboratory",
+          "objective": "Validate the recovered cultures without reopening the quarantined station.",
+          "supplies": 5,
+          "lines": [
+            "The final tests run in an isolated field laboratory. Lyssara waits through every control cycle.",
+            "Lyssara: Thirty units of stable organics. Useful material, and observations we can reproduce.",
+            "You: What goes into the report?",
+            "Lyssara: What failed, why it failed, and how to collect these cultures without repeating the failure.",
+            "You: Including your part in it?",
+            "Lyssara: Especially my part. The next person deserves better than a flattering biography.",
+            "You: Archive the results and leave the quarantine warning in place."
+          ]
+        }
+      ],
+      "rewardSummary": "Recover 30 organics while keeping the station quarantined."
+    },
+    "mei_lin_tan": {
+      "title": "The Transmission That Hasn’t Happened",
+      "stages": [
+        {
+          "title": "The unmatched timestamp",
+          "objective": "Compare the anomalous transmission against a remote receiver archive.",
+          "supplies": 0,
+          "lines": [
+            "Mei: The recording names a relay that was not in our last survey. Its timestamp is still ahead of us.",
+            "You: A prediction?",
+            "Mei: A timestamp. I am trying not to let the interesting explanation become the only one.",
+            "You: What would distinguish it from a corrupted clock?",
+            "Mei: A second receiver with an independent record. There is an old maintenance archive nearby.",
+            "You: We check the record before following the message.",
+            "Mei: Thank you. That is the order I was hoping for."
+          ]
+        },
+        {
+          "title": "The echo relay",
+          "objective": "Recover the relay diagnostic record through its external service port.",
+          "supplies": 0,
+          "lines": [
+            "The relay repeats an old burst through a chain of delayed buffers. Each copy has a different clock correction.",
+            "Mei: Someone designed this network to keep a message moving after its sender disappeared.",
+            "You: Does that explain the date?",
+            "Mei: Some of it. Not the identification field that matches our ship.",
+            "You: And the warning about the second door?",
+            "Mei: A service instruction copied into the voice channel. We use the external port. Nothing needs opening.",
+            "You: Take the diagnostics. Leave the sealed compartments alone."
+          ]
+        },
+        {
+          "title": "The quiet receiver",
+          "objective": "Correlate the Echo Network records and chart a verified distant lead.",
+          "supplies": 0,
+          "lines": [
+            "At the final receiver, the overlapping recordings separate into navigational fragments and maintenance traffic.",
+            "Mei: We can map part of the relay chain. Ten points of useful topographic data, without guessing at the rest.",
+            "You: Did we hear the future?",
+            "Mei: I do not know. We found delayed messages, unreliable clocks and one identification I cannot explain.",
+            "You: That answer will do. Is there anything we can act on?",
+            "Mei: If an unrecorded salvage site remains within the verified coordinates, I can mark a distant lead. Otherwise we keep the archive.",
+            "You: Preserve the uncertainty with the recording. Someone else may recognise what we missed."
+          ]
+        }
+      ],
+      "rewardSummary": "Gain 10 topography progress and, if an eligible distant site remains, a verified lead."
+    },
+    "calder_duo": {
+      "title": "Mara’s Last Project",
+      "stages": [
+        {
+          "title": "The scrapyard records",
+          "objective": "Recover the original reactor maintenance logs from the scrapyard archive.",
+          "supplies": 0,
+          "lines": [
+            "Rhea: This is the recorder from Mum’s workbench. The index is damaged, but the job numbers survived.",
+            "Darius: I kept copies of the receipts. I never thought to compare them with the controller logs.",
+            "You: What are we looking for?",
+            "Rhea: A safety bypass logged as a routine calibration. It was entered before the salvage crew arrived.",
+            "Darius: Keep the whole record. Not just the part that makes us angry.",
+            "Rhea: I am keeping it. We do this properly, remember?",
+            "You: Copy the archive and follow the component serial number."
+          ]
+        },
+        {
+          "title": "The recovered regulator",
+          "objective": "Examine the discarded regulator and document the disabled safety interlock.",
+          "supplies": 5,
+          "lines": [
+            "The discarded regulator matches the maintenance record. Its bypass link is intact beneath a replacement inspection seal.",
+            "Rhea: There. The interlock could not have stopped the shutdown cascade. Someone had bridged it out.",
+            "Darius: A preventable failure. Not a mystery in the reactor. A decision in a workshop.",
+            "You: We have the component and the records. What comes next?",
+            "Darius: We document it. We send copies where they cannot all be quietly mislaid.",
+            "Rhea: And we finish Mum’s stabiliser. I would rather build something than spend the rest of my life hating a seal.",
+            "You: Bring it back to the bench. Both of you."
+          ]
+        },
+        {
+          "title": "Mara’s test bench",
+          "objective": "Complete the stabiliser tests and install Mara’s Safeguard.",
+          "supplies": 10,
+          "lines": [
+            "The stabiliser survives the last simulated cooling-loop failure. Darius checks the result, then hands the controls to Rhea.",
+            "Darius: Run it once more. Your settings this time.",
+            "Rhea: You have already checked them twice.",
+            "Darius: I have. I would like to watch you be right.",
+            "Rhea: Then stand back, Old Iron. Sensibly back. Inside the marked line.",
+            "Darius: Your mother would have insisted on a better label.",
+            "You: Mara’s Safeguard. The emergency repair now restores three percent of maximum hull. Put her name on the plate."
+          ]
+        }
+      ],
+      "rewardSummary": "Mara's Safeguard permanently improves their once-per-battle emergency hull repair from 2% to 3%."
+    }
+  }
 }

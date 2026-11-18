@@ -1,0 +1,191 @@
+{
+  "issue": 11,
+  "part": 3,
+  "base_commit": "1a6d0f57cb186fd32e6b64ead4ce3ef7c0d40309",
+  "production_compile": "PASS Java 8 target with available Starsector API and LunaLib",
+  "in_game_verified": false,
+  "existing_officer_definitions_unchanged": true,
+  "source_documents_read_and_images_extracted": true,
+  "portrait_mapping": [
+    {
+      "id": "iona_vey",
+      "source_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+      "portrait_sha256": "1bb9e4c61120f9ac76aff37f1ff486979e6e587b6bf91f56e9f6d99d3c313384",
+      "source_image": "media/image1.png",
+      "portrait_verified": true
+    },
+    {
+      "id": "garrick_holt",
+      "source_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+      "portrait_sha256": "9a89f8223fefc64df36f38d42c4888720ba92fa7b1a1bb9d680b711c6a843c5c",
+      "source_image": "media/image2.png",
+      "portrait_verified": true
+    },
+    {
+      "id": "nyra_sable",
+      "source_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+      "portrait_sha256": "1c49a743d9148cd1f3ebf936cff345536ae9311b822037c9ca99ce045b8416f6",
+      "source_image": "media/image3.png",
+      "portrait_verified": true
+    },
+    {
+      "id": "brother_malach",
+      "source_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+      "portrait_sha256": "e7cf7714dbfbc614899c7410146ff2d7303933da088cc1c71f797b45e2e83e39",
+      "source_image": "media/image4.png",
+      "portrait_verified": true
+    },
+    {
+      "id": "kira_voss",
+      "source_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+      "portrait_sha256": "11891afb6f8a3de77b521730e635a306dce00c551236fc21050ac4579e1377bd",
+      "source_image": "media/image5.png",
+      "portrait_verified": true
+    },
+    {
+      "id": "unit_k47_patch",
+      "source_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+      "portrait_sha256": "56146d5b6deb7ac3569ff991397893e4669c0b6119d7e6e7409d6467efa3ee44",
+      "source_image": "media/image6.png",
+      "portrait_verified": true
+    },
+    {
+      "id": "sol_renn",
+      "source_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+      "portrait_sha256": "5485085a9fbed50b50dcbd013a66a34fa4cc5ad5b21097da633b41569afaa96c",
+      "source_image": "media/image7.png",
+      "portrait_verified": true
+    },
+    {
+      "id": "tamsin_cole",
+      "source_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+      "portrait_sha256": "d7d11c10af12f823b03cb1ff1079010c07d0365a4d2fe27d946bf65ffedbe19b",
+      "source_image": "media/image8.png",
+      "portrait_verified": true
+    },
+    {
+      "id": "selka_marr",
+      "source_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+      "portrait_sha256": "5fe08fbfb6a753d7066f935418892d0b9e8c443b9fc039986f3684235d56b85f",
+      "source_image": "media/image9.png",
+      "portrait_verified": true
+    },
+    {
+      "id": "jax_moreno",
+      "source_blob_sha": "b0fa1bb0b79ba1ae0bb4967f2fd86d9822570417",
+      "portrait_sha256": "f785802b604c6dc3111bb018ae0f95cc98c12a505c492d58078d349658c190f7",
+      "source_image": "media/image10.png",
+      "portrait_verified": true
+    },
+    {
+      "id": "barnaby_wexler",
+      "source_blob_sha": "e7224535ada4b0cee788f0f2f79459ca5ef7dea9",
+      "portrait_sha256": "a2c0a71060a268de4affec6df74379117a0ab51c91e2110d409e720f3d7843a1",
+      "source_image": "media/image1.png",
+      "portrait_verified": true
+    },
+    {
+      "id": "marigold_finch",
+      "source_blob_sha": "e7224535ada4b0cee788f0f2f79459ca5ef7dea9",
+      "portrait_sha256": "70874f6ad967255afa26173e7c672a7ff85a0d9c717a492eb38abad8a18ddde4",
+      "source_image": "media/image2.png",
+      "portrait_verified": true
+    },
+    {
+      "id": "zadie_kwon",
+      "source_blob_sha": "e7224535ada4b0cee788f0f2f79459ca5ef7dea9",
+      "portrait_sha256": "8f4a4cd4ae2ae0c669c03f80b8d78d2fe119f9b10cc762d0d3e17e3a78bbdba0",
+      "source_image": "media/image3.png",
+      "portrait_verified": true
+    },
+    {
+      "id": "lyssara_venn",
+      "source_blob_sha": "e7224535ada4b0cee788f0f2f79459ca5ef7dea9",
+      "portrait_sha256": "1bb5f22fd98979750ff34ffe6f06c705b91f8b3a38407652c17af2c3993e3738",
+      "source_image": "media/image4.png",
+      "portrait_verified": true
+    },
+    {
+      "id": "mei_lin_tan",
+      "source_blob_sha": "e7224535ada4b0cee788f0f2f79459ca5ef7dea9",
+      "portrait_sha256": "c6548ec9a08d415dd3d623fdf447bb0ec23293a3bebf39ec0597bf55dbdd11a4",
+      "source_image": "media/image5.png",
+      "portrait_verified": true
+    },
+    {
+      "id": "calder_duo",
+      "source_blob_sha": "e7eeac76d3ee5360f1a435e888fce7fcd2e0b58f",
+      "portrait_sha256": "1b595175aa563b883cf582c58ebda52c340d894b37c96e0a857c58de43083ab0",
+      "source_image": "media/image1.png",
+      "portrait_verified": true
+    }
+  ],
+  "narrative": {
+    "officer_records": 16,
+    "characters": 17,
+    "events": 45,
+    "linked_scenes": 9,
+    "quests": 4,
+    "stages": 12,
+    "new_quest_lines": 84
+  },
+  "tests": [
+    {
+      "test": "DossierStoryTests",
+      "exit": 0,
+      "output": "PASS: 497 personal story, quest and save checks\n"
+    },
+    {
+      "test": "DossierCoreTests",
+      "exit": 0,
+      "output": "PASS: 333 dossier checks\n"
+    },
+    {
+      "test": "DossierRecruitmentTests",
+      "exit": 0,
+      "output": "PASS: 298 recruitment checks\n"
+    },
+    {
+      "test": "CrewHubTests",
+      "exit": 0,
+      "output": "PASS: 99 crew hub checks\n"
+    },
+    {
+      "test": "CaptainCrewTests",
+      "exit": 0,
+      "output": "PASS: 45 captain/crew transfer checks\n"
+    },
+    {
+      "test": "CrewAutoAssignTests",
+      "exit": 0,
+      "output": "30 ships / 45 officers: 132 ms; 45 officer(s) assigned across 30 ship(s). 0 affinity match(es); 45 familiar pairing(s). 0 left idle.\nPASS: 279 auto-assignment checks\n"
+    },
+    {
+      "test": "BarSaveSerializationTests",
+      "exit": 0,
+      "output": "PASS: 13 bar serialization and lifecycle checks\n"
+    },
+    {
+      "test": "NpcCrewTests",
+      "exit": 0,
+      "output": "PASS: 540 NPC distribution, persistence, combat copy, variant and fleet-support isolation checks\n"
+    },
+    {
+      "test": "NpcCrewCountTests",
+      "exit": 0,
+      "output": "cap=0 counts=[120000]\ncap=1 counts=[79991, 40009]\ncap=2 counts=[79954, 26762, 13284]\ncap=3 counts=[80143, 19913, 13303, 6641]\ncap=4 counts=[80027, 15860, 12009, 8104, 4000]\ncap=5 counts=[79999, 13226, 10665, 8164, 5283, 2663]\ncap=6 counts=[80047, 11453, 9550, 7667, 5616, 3790, 1877]\nPASS: 940130 crew count and constrained faction-weight checks\n"
+    },
+    {
+      "test": "CombatCrewPipTests",
+      "exit": 0,
+      "output": "PASS: 104 pip shape, allegiance and visibility checks\n"
+    },
+    {
+      "test": "GroupPortraitTests",
+      "exit": 0,
+      "output": "PASS: 216 portrait geometry and all-six render checks\n"
+    }
+  ],
+  "passing_assertions": 942554,
+  "jar_sha256": "31ec4fb7e089704542764c432f748bed267a12e455972661736f498f03a8aa81"
+}
