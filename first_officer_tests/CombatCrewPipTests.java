@@ -17,7 +17,7 @@ public class CombatCrewPipTests extends BridgeCrewTests {
    ViewportAPI transform=proxy(ViewportAPI.class,(n,t,a)->n.startsWith("convertWorld")?((Float)a[0])*zoom:null);
    float[] point=CombatCrewPips.anchor(anchored,transform);float corner=40*.7071f;
    close(point[0]-(100+corner)*zoom,48,"pips sit eight pixels beyond captain portrait at every zoom");
-   close(point[1]-(200+corner)*zoom,72,"pip top aligns with captain portrait top");
+   close(point[1]-(200+corner)*zoom,36,"pip top aligns with portrait anchor without adding portrait height");
   }
   Plugin.captainSize=originalSize;
   List<Plugin.Officer> crew=Arrays.asList(officer(Role.GUNNERY),officer(Role.HELM),officer(Role.REPAIRS),officer(Role.GUNNERY));
