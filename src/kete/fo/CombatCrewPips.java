@@ -40,7 +40,7 @@ public final class CombatCrewPips {
   float radius=ship.getCollisionRadius()*.7071f;
   float captainX=view.convertWorldXtoScreenX(ship.getLocation().x+radius);
   float captainY=view.convertWorldYtoScreenY(ship.getLocation().y+radius)+40;
-  return new float[]{captainX+Plugin.captainSize+8+SIZE/2,captainY+Plugin.captainSize/2};
+  return new float[]{captainX+Plugin.captainSize+8+SIZE/2,captainY+Plugin.captainSize-SIZE/2};
  }
  static float alpha(float viewportAlpha){return ALPHA*Math.max(0,Math.min(1,viewportAlpha));}
  static void draw(CombatEngineAPI engine,ShipAPI ship,ViewportAPI view,List<Plugin.Officer> crew){
