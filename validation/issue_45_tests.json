@@ -1,0 +1,62 @@
+[
+  {
+    "suite": "MissionRestartTests",
+    "exit_code": 0,
+    "output": "PASS: 41 recruitment and mission lifecycle checks\n"
+  },
+  {
+    "suite": "RecruitmentTests",
+    "exit_code": 0,
+    "output": "PASS: 120 recruitment checks\n"
+  },
+  {
+    "suite": "MissionMapTests",
+    "exit_code": 0,
+    "output": "PASS: 52 mission map checks\n"
+  },
+  {
+    "suite": "HeroFollowupTests",
+    "exit_code": 0,
+    "output": "PASS: 14 hero follow-up checks\n"
+  },
+  {
+    "suite": "OfficerOriginTests",
+    "exit_code": 0,
+    "output": "PASS: 32 origin checks\n"
+  },
+  {
+    "suite": "CrewHubTests",
+    "exit_code": 0,
+    "output": "PASS: 99 crew hub checks\n"
+  },
+  {
+    "suite": "BarSaveSerializationTests",
+    "exit_code": 0,
+    "output": "PASS: 13 bar serialization and lifecycle checks\n"
+  },
+  {
+    "suite": "DossierRecruitmentTests",
+    "exit_code": 0,
+    "output": "PASS: 298 recruitment checks\n"
+  },
+  {
+    "suite": "DossierStoryTests",
+    "exit_code": 0,
+    "output": "PASS: 497 personal story, quest and save checks\n"
+  },
+  {
+    "suite": "NamedCrewTests",
+    "exit_code": 0,
+    "output": "PASS: 55 merged-state, unique recruitment, signature cleanup, cooldown and conversation checks\n"
+  },
+  {
+    "suite": "CaptainCrewTests",
+    "exit_code": 0,
+    "output": "PASS: 45 captain/crew transfer checks\n"
+  },
+  {
+    "suite": "CrewAutoAssignTests",
+    "exit_code": 0,
+    "output": "30 ships / 45 officers: 253 ms; 45 officer(s) assigned across 30 ship(s). 0 affinity match(es); 45 familiar pairing(s). 0 left idle.\nPASS: 279 auto-assignment checks\n"
+  }
+]

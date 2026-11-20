@@ -8,6 +8,7 @@ import com.fs.starfarer.api.ui.*;
 public class LegendIntel extends BaseIntelPlugin implements CrewIntelContent {
  public boolean isHidden(){return true;}
  private final int index;public LegendIntel(int i){index=i;}
+ public int missionIndex(){return index;}
  public String getName(){return HeroGroups.name(index)+" - "+CaptainRoster.TITLE[index];}
  public String getIcon(){LegendaryCaptains.loadPortrait(index);return LegendaryCaptains.portrait(index);}
  public boolean hasSmallDescription(){return true;}
@@ -42,3 +43,4 @@ public class LegendIntel extends BaseIntelPlugin implements CrewIntelContent {
  public SectorEntityToken getMapLocation(SectorMapAPI map){LegendState s=LegendRecruitment.state(index);return s.phase==LegendState.ACTIVE?s.objective:s.origin;}
  public Set<String> getIntelTags(SectorMapAPI map){Set<String> tags=new HashSet<String>();LegendState s=LegendRecruitment.state(index);boolean finished=s.betrayed||(HeroGroups.group(index)>=0?HeroGroups.allRecruited(index):s.phase==LegendState.RECRUITED);if(index==7&&!LegendRecruitment.recruited(8))finished=false;tags.add(finished?"Completed":"Missions");if(!s.betrayed&&s.phase>=LegendState.ACTIVE&&s.phase<LegendState.RECRUITED)tags.add("Accepted");return tags;}
 }
+
