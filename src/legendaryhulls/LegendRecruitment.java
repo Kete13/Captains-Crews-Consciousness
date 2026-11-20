@@ -134,6 +134,8 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   StarSystemAPI sys=chooseSystem(i);if(sys==null)return false;s.origin=origin!=null&&origin.getMarket()!=null?origin:port();
   s.objective=beacon(sys,i,CaptainText.RELAY[i],false);s.phase=LegendState.ACTIVE;s.records=0;discover(i);return true;
  }
+ public static boolean canRestart(int i){i=job(i);LegendState s=state(i);if(s.betrayed||s.phase<LegendState.ACTIVE||s.phase>=LegendState.RECRUITED)return false;for(int n=0;n<CaptainRoster.NAMES.length;n++)if(job(n)==i&&(recruited(n)||state(n).shipGranted))return false;return true;}
+ public static boolean restart(int i){i=job(i);CampaignFleetAPI player=Global.getSector().getPlayerFleet();if(player==null||player.getBattle()!=null||!canRestart(i))return false;StarSystemAPI sys=chooseSystem(i);if(sys==null)return false;SectorEntityToken next=beacon(sys,i,CaptainText.RELAY[i],false);if(next==null)return false;LegendState s=state(i);dropGuest(s,player);GroupMissions.removeConvoy(s);if(s.opposition!=null){s.opposition.getMemoryWithoutUpdate().unset(ENEMY);s.opposition.clearAssignments();remove(s.opposition);s.opposition=null;}remove(s.objective);remove(s.escortStart);s.escortStart=null;s.objective=next;s.records=0;s.dataCore=false;s.deviceKept=false;s.convoyAlive=0;s.phase=LegendState.ACTIVE;discover(i);return true;}
  public static void remove(SectorEntityToken t){if(t!=null&&t.getContainingLocation()!=null)t.getContainingLocation().removeEntity(t);}
  public static void returned(int i){i=job(i);LegendState s=state(i);if(s.phase==LegendState.RETURN)return;s.phase=LegendState.RETURN;remove(s.objective);s.objective=null;Global.getSector().getCampaignUI().addMessage(CaptainRoster.NAMES[i]+": "+CaptainText.DONE[i]+" Visit any bar and select the returning hero contact to debrief and recruit.");LegendReturnBarEvent.refresh();kete.fo.CrewMissionNotice.send(i);}
  /** Voss's damaged Unbroken fights beside the player: it joins the player's fleet for the battle under her own AI command, then is removed. */
@@ -336,3 +338,4 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   for(FleetMemberAPI m:((CampaignFleetAPI)d.getInteractionTarget()).getFleetData().getMembersListCopy()){int i=CaptainRoster.index(m.getCaptain());if(i>=0&&!recruited(i)){LegendFleetWrapper wrapper=new LegendFleetWrapper(d.getPlugin(),i);d.setPlugin(wrapper);wrapper.bind(d);return;}}
  }
 }
+
