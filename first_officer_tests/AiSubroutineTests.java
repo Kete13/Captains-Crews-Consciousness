@@ -47,8 +47,8 @@ public class AiSubroutineTests extends BridgeCrewTests {
  static AiSub.Profile open(){AiSub.Profile p=new AiSub.Profile();p.carrier=true;p.phase=true;p.ecm=true;p.surveying=true;p.fuel=500;p.cargo=500;p.speed=130;p.armor=800;return p;}
  static boolean told(String fragment){for(String m:messages)if(m.contains(fragment))return true;return false;}
 
- public static void main(String[] args){
-  init();eligibility();serviceAndDevelopment();generation();affordability();portraits();surfaces();bindingAndLoss();storageRules();persistence();effects();npc();integration();
+ public static void main(String[] args)throws Exception{
+  init();eligibility();serviceAndDevelopment();generation();affordability();portraits();iconAssets();surfaces();bindingAndLoss();storageRules();persistence();effects();npc();integration();
   System.out.println("PASS: "+checks+" AI subroutine eligibility, development, binding, storage, save, effect, NPC and integration checks");
  }
 
@@ -168,6 +168,16 @@ public class AiSubroutineTests extends BridgeCrewTests {
  }
 
  /** What each screen decides to show, independent of drawing. */
+ static void iconAssets()throws Exception{
+  String settings=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("data/config/settings.json")),"UTF-8");
+  for(AiSub.Spec spec:AiSub.Spec.values()){
+   java.io.File f=new java.io.File(AiIcons.iconPath(spec));
+   ok(f.isFile(),spec.id()+" icon file exists");
+   javax.imageio.ImageIO.setUseCache(false);java.awt.image.BufferedImage img=javax.imageio.ImageIO.read(f);
+   ok(img!=null&&img.getWidth()==64&&img.getHeight()==64&&img.getColorModel().hasAlpha(),spec.id()+" icon is 64x64 with transparency");
+   ok(settings.contains("\"kete_ic_ai_"+spec.id()+"\": \""+AiIcons.iconPath(spec)+"\""),spec.id()+" icon is registered in settings.json under kete_icons");
+  }
+ }
  static void surfaces(){
   ok(AiIcons.distinct(),"the eight AI silhouettes are unique and none matches a Command Crew department shape");
   for(AiSub.Spec sp:AiSub.Spec.values()){float[] shape=AiIcons.shape(sp);ok(shape.length>=6&&shape.length%2==0,sp.title+" silhouette is a closed polygon");for(float v:shape)ok(v>=-1.0001f&&v<=1.0001f,sp.title+" silhouette stays inside the unit radius");}

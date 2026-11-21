@@ -126,7 +126,7 @@ public class RefitCrewBox implements EveryFrameScript {
                 GL11.glEnable(GL11.GL_TEXTURE_2D);boolean drawn=AiIcons.portrait(i<v.portraits.size()?v.portraits.get(i):null,sx,bottom,slot,alpha*(v.active?1f:.55f),tint);GL11.glDisable(GL11.GL_TEXTURE_2D);
                 AiIcons.pip(v.specs.get(i),sx+slot-5,bottom+5,3.2f,line,alpha);
                 GL11.glColor4f(line.getRed()/255f,line.getGreen()/255f,line.getBlue()/255f,alpha);GL11.glLineWidth(1.5f);GL11.glBegin(GL11.GL_LINE_LOOP);GL11.glVertex2f(sx,bottom);GL11.glVertex2f(sx+slot,bottom);GL11.glVertex2f(sx+slot,bottom+slot);GL11.glVertex2f(sx,bottom+slot);GL11.glEnd();
-                if(!drawn)AiIcons.pip(v.specs.get(i),sx+slot/2,bottom+slot/2,slot*.32f,line,alpha);
+                if(!drawn)AiIcons.glyph(v.specs.get(i),sx+slot/2,bottom+slot/2,slot*.64f,line,alpha);
             }else AiIcons.emptySlot(sx+slot/2,bottom+slot/2,slot/2,line,alpha);
         }
         AiSub.Record r=v.record;

@@ -176,7 +176,11 @@ public class CrewBoard extends BaseIntelPlugin {
    String line=lines.get(i);int slot=i-1;
    if(r!=null&&slot>=0&&slot<r.subs.size()){
     String path=AiPortraits.portrait(r,r.subs.get(slot));boolean shown=false;
-    if(path!=null)try{right.beginImageWithText(path,40);OfficerRow.text(right,line,2);right.addImageWithText(4);shown=true;}catch(RuntimeException unloadable){/* mod providing the portrait removed: text only */}
+    AiSub.Spec spec=AiSub.Spec.of(r.subs.get(slot));String icon=spec==null?null:AiIcons.iconPath(spec);
+    for(String image:new String[]{path,icon}){
+     if(shown||image==null)continue;
+     try{right.beginImageWithText(image,40);OfficerRow.text(right,line,2);right.addImageWithText(4);shown=true;}catch(RuntimeException unloadable){/* image missing (portrait mod removed): try the specialisation icon, then text only */}
+    }
     if(!shown)OfficerRow.text(right,line,2);
    }else OfficerRow.text(right,line,2);
   }

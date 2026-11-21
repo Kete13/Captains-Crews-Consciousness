@@ -36,7 +36,16 @@ public final class AiIcons {
  /** Registered icon sprite for the specialisation, or null so the silhouette is used. Looked up once. */
  public static SpriteAPI sprite(AiSub.Spec spec){
   Boolean known=hasSprite.get(spec);if(known!=null&&!known)return null;
-  try{SpriteAPI s=Global.getSettings().getSprite("kete_icons","kete_ic_ai_"+spec.id());hasSprite.put(spec,s!=null);return s;}catch(Throwable absent){hasSprite.put(spec,false);return null;}
+  try{SpriteAPI s=Global.getSettings().getSprite("kete_icons","kete_ic_ai_"+spec.id());boolean real=s!=null&&s.getWidth()>1;hasSprite.put(spec,real);return real?s:null;}catch(Throwable absent){hasSprite.put(spec,false);return null;}
+ }
+
+ /** Path of the approved 64x64 specialisation icon, registered as kete_ic_ai_<id>. */
+ public static String iconPath(AiSub.Spec spec){return "graphics/notablecrews/icons/ai_"+spec.id()+".png";}
+ /** Specialisation glyph: the registered icon tinted to the colour when present, otherwise the outline pip. Textures are left disabled. */
+ public static void glyph(AiSub.Spec spec,float cx,float cy,float size,Color color,float alpha){
+  SpriteAPI s=sprite(spec);
+  if(s!=null){GL11.glEnable(GL11.GL_TEXTURE_2D);s.setSize(size,size);s.setColor(color);s.setAlphaMult(alpha);s.renderAtCenter(cx,cy);GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glEnable(GL11.GL_BLEND);return;}
+  pip(spec,cx,cy,size*.5f,color,alpha);
  }
 
  static void outline(float[] shape,float x,float y,float radius){GL11.glBegin(GL11.GL_LINE_LOOP);for(int i=0;i<shape.length;i+=2)GL11.glVertex2f(x+shape[i]*radius,y+shape[i+1]*radius);GL11.glEnd();}
