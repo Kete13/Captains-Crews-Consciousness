@@ -16,8 +16,8 @@ javac -Xlint:-options -source 8 -target 8 -cp "$cp" -d "$test_classes" \
   first_officer_tests/FamiliarityTierTests.java \
   first_officer_tests/CaptainCrewTests.java first_officer_tests/CommandCrewTerminologyTests.java \
   first_officer_tests/ShipPortraitTests.java \
-  first_officer_tests/NpcCrewCountTests.java first_officer_tests/CombatCrewPipTests.java first_officer_tests/GroupPortraitTests.java first_officer_tests/RoleExpansionTests.java first_officer_tests/RefitIntegrationTests.java first_officer_tests/CrewBonusSummaryTests.java
-for suite in GroupPortraitTests NpcCrewCountTests CombatCrewPipTests CrewBonusSummaryTests RoleExpansionTests CaptainCrewTests CommandCrewTerminologyTests ShipPortraitTests FamiliarityCampaignTests FamiliarityTests NpcCrewTests CampaignSyncWorkTests FamiliarityTierTests; do
+  first_officer_tests/NpcCrewCountTests.java first_officer_tests/CombatCrewPipTests.java first_officer_tests/GroupPortraitTests.java first_officer_tests/RoleExpansionTests.java first_officer_tests/RefitIntegrationTests.java first_officer_tests/CrewBonusSummaryTests.java first_officer_tests/AiSubroutineTests.java
+for suite in GroupPortraitTests NpcCrewCountTests CombatCrewPipTests CrewBonusSummaryTests RoleExpansionTests CaptainCrewTests CommandCrewTerminologyTests ShipPortraitTests FamiliarityCampaignTests FamiliarityTests NpcCrewTests CampaignSyncWorkTests FamiliarityTierTests AiSubroutineTests; do
   java -cp "$test_classes:$cp" "kete.fo.$suite"
 done
 
