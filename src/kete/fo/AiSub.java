@@ -50,8 +50,13 @@ public class AiSub {
 
  public static class Dev{public int slot;public float left,total;}
  public static class Record{
+  /** {@code coreType} (stable internal id such as gamma_core) is the binding key with {@code ship}; {@code core} is legacy and unused. */
   public String core,coreType,coreName,ship,shipName;
   public List<String> subs=new ArrayList<String>();
+  /** Subroutine specialisation id to its persistent portrait sprite path, assigned once and kept across saves. */
+  public Map<String,String> portraits=new LinkedHashMap<String,String>();
+  /** Whether a core of this type was installed last time we looked; used only to announce changes once. */
+  public boolean active;
   /** Active service days toward the next proposal; resets when development is authorised. */
   public float service;
   public Dev dev;
@@ -69,7 +74,7 @@ public class AiSub {
   Object value=data.get(KEY);
   if(!(value instanceof State)){value=new State();data.put(KEY,value);}
   State s=(State)value;if(s.records==null)s.records=new ArrayList<Record>();
-  for(Record r:s.records){if(r.subs==null)r.subs=new ArrayList<String>();}
+  for(Record r:s.records){if(r.subs==null)r.subs=new ArrayList<String>();if(r.portraits==null)r.portraits=new LinkedHashMap<String,String>();}
   return s;
  }
 
@@ -87,44 +92,54 @@ public class AiSub {
 
  // ---- cores ---------------------------------------------------------------------------------
  public static boolean eligibleCore(PersonAPI p){
-  if(p==null||!p.isAICore())return false;String id=p.getAICoreId();
-  return "gamma_core".equals(id)||"beta_core".equals(id)||"alpha_core".equals(id);
+  return p!=null&&p.isAICore()&&p.getAICoreId()!=null&&!p.getAICoreId().isEmpty();
  }
  public static boolean eligibleShip(FleetMemberAPI m){return m!=null&&!m.isFighterWing()&&!m.isStation()&&eligibleCore(m.getCaptain());}
  /** Fixed bonus scale by core grade; the three-slot cap never changes. */
  public static float strength(String coreId){return "alpha_core".equals(coreId)?1.5f:"beta_core".equals(coreId)?1.25f:1f;}
- public static String coreName(String id){return "alpha_core".equals(id)?"Alpha Core":"beta_core".equals(id)?"Beta Core":"gamma_core".equals(id)?"Gamma Core":"AI core";}
+ public static String coreName(String id){
+  if("alpha_core".equals(id))return "Alpha Core";if("beta_core".equals(id))return "Beta Core";if("gamma_core".equals(id))return "Gamma Core";if(id==null)return "AI core";
+  try{if(Global.getSettings()!=null&&Global.getSettings().getCommoditySpec(id)!=null)return Global.getSettings().getCommoditySpec(id).getName();}catch(Throwable ignored){}
+  StringBuilder sb=new StringBuilder();for(String part:id.split("_")){if(part.isEmpty())continue;if(sb.length()>0)sb.append(' ');sb.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));}
+  return sb.length()==0?"AI core":sb.toString();
+ }
 
  // ---- records and binding -------------------------------------------------------------------
- /** The valid record for this exact ship and core, or null. */
+ /** The record of the core type currently installed on this ship (the only one that can be active), or null. */
  public static Record find(FleetMemberAPI m){
   State s=state();if(s==null||m==null||!eligibleShip(m))return null;
-  for(Record r:s.records)if(m.getId().equals(r.ship)&&m.getCaptain().getId().equals(r.core))return r;
+  String type=m.getCaptain().getAICoreId();
+  for(Record r:s.records)if(m.getId().equals(r.ship)&&type.equals(r.coreType))return r;
   return null;
  }
+ /** Every record kept for this ship, active or not: one per core type that has ever been developed on it. */
+ public static List<Record> recordsFor(FleetMemberAPI m){
+  List<Record> out=new ArrayList<Record>();State s=state();if(s==null||m==null)return out;
+  for(Record r:s.records)if(m.getId().equals(r.ship))out.add(r);return out;
+ }
+ /** True when this ship holds any developed subroutines or paused development, installed core or not. */
+ public static boolean hasSets(FleetMemberAPI m){for(Record r:recordsFor(m))if(!r.subs.isEmpty()||r.dev!=null)return true;return false;}
  static Record ensure(FleetMemberAPI m){
   Record r=find(m);if(r!=null)return r;State s=state();if(s==null)return null;
-  r=new Record();r.core=m.getCaptain().getId();r.coreType=m.getCaptain().getAICoreId();r.coreName=coreName(r.coreType);r.ship=m.getId();r.shipName=m.getShipName();
+  r=new Record();r.core=m.getCaptain().getId();r.coreType=m.getCaptain().getAICoreId();r.coreName=coreName(r.coreType);r.ship=m.getId();r.shipName=m.getShipName();r.active=true;
   s.records.add(r);return r;
  }
  public static int count(FleetMemberAPI m){return subsFor(m).size();}
 
  /** Storage probe results. Uncertainty must never destroy anything. */
- public static final int IN_STORAGE=0,CORE_GONE=1,NOT_FOUND=2,UNKNOWN=3;
- /** Replaceable in tests. Looks for the ship in any storage and checks that the same core is still installed. */
+ public static final int IN_STORAGE=0,NOT_FOUND=2,UNKNOWN=3;
+ /** Replaceable in tests. Looks for the ship in any storage; what is installed on it is irrelevant, sets are preserved. */
  public static java.util.function.Function<Record,Integer> storage=new java.util.function.Function<Record,Integer>(){
   public Integer apply(Record r){
    try{
     if(Global.getSector()==null||Global.getSector().getEconomy()==null)return UNKNOWN;
-    boolean seen=false;
     for(MarketAPI market:Global.getSector().getEconomy().getMarketsCopy()){
      SubmarketAPI sub=market.getSubmarket(Submarkets.SUBMARKET_STORAGE);if(sub==null||sub.getCargo()==null||sub.getCargo().getMothballedShips()==null)continue;
      for(FleetMemberAPI m:sub.getCargo().getMothballedShips().getMembersListCopy()){
-      if(!r.ship.equals(m.getId()))continue;seen=true;
-      PersonAPI c=m.getCaptain();if(c!=null&&r.core.equals(c.getId())&&eligibleCore(c))return IN_STORAGE;
+      if(r.ship.equals(m.getId()))return IN_STORAGE;
      }
     }
-    return seen?CORE_GONE:NOT_FOUND;
+    return NOT_FOUND;
    }catch(Throwable t){return UNKNOWN;}
   }
  };
@@ -133,25 +148,35 @@ public class AiSub {
   try{if(Global.getSector()!=null&&Global.getSector().getCampaignUI()!=null)Global.getSector().getCampaignUI().addMessage(text);}catch(Throwable ignored){}
  }
 
- /** Enforces the binding rules. Removing, replacing or losing either half destroys every subroutine. */
+ /**
+  * Enforces the binding rules. Losing the ship destroys its sets. Removing or replacing a core only
+  * deactivates the set for that core type and pauses development; nothing is deleted.
+  */
  public static void reconcile(){
   State s=state();if(s==null||s.records.isEmpty()||!Plugin.fleetReady())return;
   Iterator<Record> it=s.records.iterator();
   while(it.hasNext()){
-   Record r=it.next();String loss=null;FleetMemberAPI m=Plugin.member(r.ship);
-   if(m!=null){r.missing=0;PersonAPI c=m.getCaptain();if(c==null||!eligibleCore(c)||!r.core.equals(c.getId()))loss="its AI core was removed or replaced";}
-   else{int where=storage.apply(r);
-    if(where==CORE_GONE)loss="its AI core was removed";
-    else if(where==NOT_FOUND){if(++r.missing>=MISSING_LIMIT)loss="the ship was lost";}
-    else r.missing=0;}
-   if(loss==null)continue;
-   it.remove();
-   int lost=r.subs.size();boolean cancelled=r.dev!=null;
-   if(lost>0||cancelled){
-    tell("AI Subroutines: "+(r.coreName==null?"AI core":r.coreName)+" on "+(r.shipName==null?"a ship":r.shipName)+" - "+loss+". "+(lost>0?lost+" developed subroutine"+(lost==1?"":"s")+" permanently destroyed.":"")+(cancelled?" Development cancelled; invested resources are forfeited.":""));
-   }
-   Plugin.Sync.signatures.remove(r.ship);
+   Record r=it.next();FleetMemberAPI m=Plugin.member(r.ship);
+   if(m!=null){r.missing=0;transition(r,m);continue;}
+   int where=storage.apply(r);
+   if(where==NOT_FOUND){
+    if(++r.missing<MISSING_LIMIT)continue;
+    it.remove();
+    if(!r.subs.isEmpty()||r.dev!=null)tell("AI Subroutines: "+r.coreName+" set on "+(r.shipName==null?"a ship":r.shipName)+" - the ship was lost. "+r.subs.size()+" developed subroutine"+(r.subs.size()==1?"":"s")+(r.dev!=null?" and the development in progress":"")+" destroyed with it.");
+    Plugin.Sync.signatures.remove(r.ship);
+   }else r.missing=0;
   }
+ }
+
+ /** Announces, once, when a set switches between active and inactive because the installed core changed. */
+ static void transition(Record r,FleetMemberAPI m){
+  PersonAPI c=m.getCaptain();boolean now=eligibleCore(c)&&r.coreType!=null&&r.coreType.equals(c.getAICoreId());
+  if(now==r.active)return;
+  r.active=now;Plugin.Sync.signatures.remove(r.ship);
+  if(r.subs.isEmpty()&&r.dev==null)return;
+  String ship=m.getShipName();
+  if(now)tell("AI Subroutines: "+r.coreName+" reinstalled on "+ship+". "+r.subs.size()+" subroutine"+(r.subs.size()==1?"":"s")+" reactivated"+(r.dev!=null?"; development resumes with "+(int)Math.ceil(r.dev.left)+" days remaining":"")+".");
+  else tell("AI Subroutines: "+r.coreName+" removed from "+ship+". Its "+r.subs.size()+" subroutine"+(r.subs.size()==1?" is":"s are")+" inactive but preserved"+(r.dev!=null?"; development paused with "+(int)Math.ceil(r.dev.left)+" of "+(int)r.dev.total+" days remaining":"")+". Reinstall a "+r.coreName+" to reactivate.");
  }
 
  // ---- development ---------------------------------------------------------------------------
@@ -201,11 +226,12 @@ public class AiSub {
  }
 
  static void complete(Record r,FleetMemberAPI m){
-  Random random=new Random(Events_rollSeed(r.core+":"+r.ship+":"+r.subs.size()+":"+(Global.getSector()==null?0:Global.getSector().getClock().getTimestamp())));
+  Random random=new Random(Events_rollSeed(r.coreType+":"+r.ship+":"+r.subs.size()+":"+(Global.getSector()==null?0:Global.getSector().getClock().getTimestamp())));
   Spec pick=pick(profile(m),r.subs,random);
   r.dev=null;r.service=0;r.offered=false;
   if(pick==null){tell("AI Subroutines: development on "+m.getShipName()+" finished but no compatible specialisation remained.");return;}
   r.subs.add(pick.id());
+  AiPortraits.assign(r,pick,random);
   Plugin.Sync.signatures.remove(r.ship);
   tell("AI Subroutines: "+r.coreName+" on "+m.getShipName()+" developed "+pick.title+" ("+r.subs.size()+"/"+MAX_SUBS+"): "+pick.effect+".");
  }
@@ -280,7 +306,7 @@ public class AiSub {
  }
  /** Gamma 0-1, beta 1-2, alpha 2-3; flagships take the better of two rolls. */
  public static int npcCount(String coreId,boolean flagship,Random random){
-  int lo="alpha_core".equals(coreId)?2:"beta_core".equals(coreId)?1:0;
+  int lo="gamma_core".equals(coreId)?0:"beta_core".equals(coreId)?1:2;
   int n=lo+random.nextInt(2);
   if(flagship)n=Math.max(n,lo+random.nextInt(2));
   return Math.min(MAX_SUBS,n);
@@ -346,25 +372,54 @@ public class AiSub {
  }
 
  // ---- display -------------------------------------------------------------------------------
- public static final String REMOVAL_WARNING="Removing this AI core will permanently destroy its %d developed subroutines. This action cannot be undone.";
+ static String names(List<String> ids){StringBuilder sb=new StringBuilder();for(String id:ids){Spec sp=Spec.of(id);if(sb.length()>0)sb.append(", ");sb.append(sp==null?id:sp.title);}return sb.toString();}
+
+ /** Lines for the Crew Board and Refit panels: the active set, then any preserved inactive sets for other core types. */
  public static List<String> describe(FleetMemberAPI m){
-  List<String> out=new ArrayList<String>();Record r=find(m);if(r==null)return out;
-  out.add(r.coreName+" ("+r.subs.size()+"/"+MAX_SUBS+" subroutines) - bound to this ship");
-  for(int i=0;i<MAX_SUBS;i++){
-   if(i<r.subs.size()){Spec sp=Spec.of(r.subs.get(i));out.add((i+1)+". "+(sp==null?r.subs.get(i):sp.title+": "+sp.effect));}
-   else out.add((i+1)+". (empty)");
+  List<String> out=new ArrayList<String>();Record active=find(m);
+  if(active!=null){
+   Record r=active;
+   out.add(r.coreName+" ("+r.subs.size()+"/"+MAX_SUBS+" subroutines) - bound to this ship and core type");
+   for(int i=0;i<MAX_SUBS;i++){
+    if(i<r.subs.size()){Spec sp=Spec.of(r.subs.get(i));out.add((i+1)+". "+(sp==null?r.subs.get(i):sp.title+": "+sp.effect));}
+    else out.add((i+1)+". (empty)");
+   }
+   boolean auto=Misc.isAutomated(m.getVariant());
+   if(!r.subs.isEmpty()){
+    if(auto)out.add("Supply upkeep +"+(int)upkeep(r.subs.size())+"%; Automation penalty reduced by "+(int)Math.round(mitigation(r.subs.size())*100)+"%.");
+    else out.add("Upkeep and Automation effects apply only to automated hulls.");
+   }
+   if(r.dev!=null)out.add("Developing slot "+(r.dev.slot+1)+": "+(int)Math.ceil(r.dev.left)+" of "+(int)r.dev.total+" days remaining.");
+   else if(r.subs.size()>=MAX_SUBS)out.add("All subroutine slots filled.");
+   else if(r.service>=eligibleDays()){out.add("Eligible: "+credits(r.subs.size())+" credits + 1 "+coreName(coreCost(r.subs.size()))+", "+devDays(r.subs.size())+" days.");String lack=shortfall(r.subs.size());if(lack!=null)out.add("Cannot afford yet: still need "+lack+".");}
+   else out.add("Eligible in "+(int)Math.ceil(eligibleDays()-r.service)+" days of service.");
+   if(!r.subs.isEmpty()||r.dev!=null)out.add("Removing this core deactivates these subroutines and pauses development. They stay on this ship and return when a "+r.coreName+" is reinstalled.");
   }
-  boolean auto=Misc.isAutomated(m.getVariant());
-  if(!r.subs.isEmpty()){
-   if(auto)out.add("Supply upkeep +"+(int)upkeep(r.subs.size())+"%; Automation penalty reduced by "+(int)Math.round(mitigation(r.subs.size())*100)+"%.");
-   else out.add("Upkeep and Automation effects apply only to automated hulls.");
+  for(Record r:recordsFor(m)){
+   if(r==active||(r.subs.isEmpty()&&r.dev==null))continue;
+   out.add("Inactive: "+r.coreName+" set ("+r.subs.size()+"/"+MAX_SUBS+"): "+(r.subs.isEmpty()?"none developed":names(r.subs))+". Preserved; reinstall a "+r.coreName+" to reactivate."+(r.dev!=null?" Development paused with "+(int)Math.ceil(r.dev.left)+" of "+(int)r.dev.total+" days remaining.":""));
   }
-  if(r.dev!=null)out.add("Developing slot "+(r.dev.slot+1)+": "+(int)Math.ceil(r.dev.left)+" of "+(int)r.dev.total+" days remaining.");
-  else if(r.subs.size()>=MAX_SUBS)out.add("All subroutine slots filled.");
-  else if(r.service>=eligibleDays()){out.add("Eligible: "+credits(r.subs.size())+" credits + 1 "+coreName(coreCost(r.subs.size()))+", "+devDays(r.subs.size())+" days.");String lack=shortfall(r.subs.size());if(lack!=null)out.add("Cannot afford yet: still need "+lack+".");}
-  else out.add("Eligible in "+(int)Math.ceil(eligibleDays()-r.service)+" days of service.");
-  if(!r.subs.isEmpty()||r.dev!=null)out.add(String.format(REMOVAL_WARNING,r.subs.size())+(r.dev!=null?" Ongoing development would be cancelled without refund.":""));
   return out;
+ }
+
+ /** What to show for a ship on every surface: the installed set, or the preserved set when no core of that type is installed. */
+ public static class View{
+  public final List<Spec> specs;public final List<String> portraits;public final boolean active;public final Record record;
+  View(List<Spec> specs,List<String> portraits,boolean active,Record record){this.specs=specs;this.portraits=portraits;this.active=active;this.record=record;}
+ }
+ /** Null when the ship has no AI core and no preserved set. An AI-captained ship always has a view, even with no subroutines yet. */
+ public static View view(FleetMemberAPI m){
+  if(m==null)return null;
+  Record active=find(m);
+  if(active!=null||eligibleShip(m)){
+   List<Spec> specs=subsFor(m);List<String> paths=new ArrayList<String>();
+   for(Spec sp:specs)paths.add(active==null?null:AiPortraits.portrait(active,sp.id()));
+   return new View(specs,paths,true,active);
+  }
+  Record best=null;for(Record r:recordsFor(m))if(!r.subs.isEmpty()&&(best==null||r.subs.size()>best.subs.size()))best=r;
+  if(best==null)return null;
+  List<Spec> specs=specs(best.subs);List<String> paths=new ArrayList<String>();for(Spec sp:specs)paths.add(AiPortraits.portrait(best,sp.id()));
+  return new View(specs,paths,false,best);
  }
 
  // seeds (kept local so tests need no engine)

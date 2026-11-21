@@ -56,7 +56,7 @@ public final class RefitAssignments {
     }
 
     public static void align(FleetMemberAPI member, ShipVariantAPI edited) {
-        if (Plugin.assigned(member.getId()).isEmpty() && FleetSupport.leaders().isEmpty()) edited.removePermaMod(Plugin.MOD);
+        if (Plugin.assigned(member.getId()).isEmpty() && FleetSupport.leaders().isEmpty() && AiSub.count(member) == 0) edited.removePermaMod(Plugin.MOD);
         else edited.addPermaMod(Plugin.MOD);
     }
 
@@ -64,7 +64,7 @@ public final class RefitAssignments {
         if (previousId == null || previousId.equals(currentId)) return;
         FleetMemberAPI previous = Plugin.member(previousId);
         if (previous == null) return;
-        if (Plugin.assigned(previousId).isEmpty() && FleetSupport.leaders().isEmpty() && previous.getVariant().hasHullMod(Plugin.MOD)) {
+        if (Plugin.assigned(previousId).isEmpty() && FleetSupport.leaders().isEmpty() && AiSub.count(previous) == 0 && previous.getVariant().hasHullMod(Plugin.MOD)) {
             ShipVariantAPI copy = previous.getVariant().clone();
             copy.setSource(VariantSource.REFIT);
             copy.removePermaMod(Plugin.MOD);
