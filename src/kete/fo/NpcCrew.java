@@ -34,6 +34,7 @@ public class NpcCrew extends BaseCampaignEventListener implements FleetInflation
  public static void decorate(CampaignFleetAPI fleet){decorate(fleet,false);}
  private static void ensureLink(FleetMemberAPI member){if(member.getVariant().hasHullMod(Plugin.MOD))return;ShipVariantAPI variant=member.getVariant().clone();variant.setSource(VariantSource.REFIT);variant.addPermaMod(Plugin.MOD);member.setVariant(variant,false,false);member.updateStats();}
  private static void decorate(CampaignFleetAPI fleet,boolean confirmedInflation){if(fleet==null||fleet.isPlayerFleet()||Global.getSector()==null||fleet==Global.getSector().getPlayerFleet()||(!confirmedInflation&&!fleet.isInflated()))return;for(FleetMemberAPI member:fleet.getFleetData().getMembersListCopy()){
+  if(AiSub.eligibleShip(member)&&member.getCaptain().getMemoryWithoutUpdate()!=null){if(!AiSub.subsFor(member).isEmpty())ensureLink(member);continue;}
   if(member.isFighterWing()||member.isStation()||!Plugin.captain(member)||member.getCaptain().getMemoryWithoutUpdate()==null)continue;
   originals.put(member.getId(),new java.lang.ref.WeakReference<FleetMemberAPI>(member));if(originals.size()>2048){Iterator<String> keys=originals.keySet().iterator();keys.next();keys.remove();}String key=KEY+member.getId();com.fs.starfarer.api.campaign.rules.MemoryAPI memory=member.getCaptain().getMemoryWithoutUpdate();Random random=new Random(Events.rollSeed(9135871L,fleet.getId()+":"+member.getId()+":"+Familiarity.captainKey(member.getCaptain())));
   String densityKey=key+"_density_v2";

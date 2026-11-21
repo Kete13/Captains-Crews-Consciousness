@@ -122,12 +122,12 @@ public class Plugin extends BaseModPlugin {
   String supportSignature=FleetSupport.signature()+DossierCrew.supportSignature();boolean supportPresent=!supportSignature.isEmpty();
   for(FleetMemberAPI m:members()){
    List<Officer> crew=assigned(m.getId());Set<Department> occupied=new HashSet<Department>();int n=0;for(Officer o:crew){if(o.role==null||occupied.contains(Department.of(o.role))||n>=slots(m)){o.ship=null;continue;}occupied.add(Department.of(o.role));n++;}
-   boolean want=!assigned(m.getId()).isEmpty()||supportPresent,had=m.getVariant().hasHullMod(MOD);
-   String signature=(m.getCaptain()==null?"":m.getCaptain().getId())+":"+m.isMothballed()+":"+m.getHullSpec().getHullSize()+":"+supportSignature;String talentSignature="";for(Officer o:assigned(m.getId())){signature+=":"+o.person.getId()+":"+o.role+":"+o.advancement+":"+o.affinity+":"+Trait.list(o);talentSignature+=":"+Math.round(Familiarity.factor(o,m)*1000);}
+   boolean want=!assigned(m.getId()).isEmpty()||supportPresent||AiSub.count(m)>0,had=m.getVariant().hasHullMod(MOD);
+   String signature=(m.getCaptain()==null?"":m.getCaptain().getId())+":"+m.isMothballed()+":"+m.getHullSpec().getHullSize()+":"+supportSignature+":ai="+AiSub.signature(m);String talentSignature="";for(Officer o:assigned(m.getId())){signature+=":"+o.person.getId()+":"+o.role+":"+o.advancement+":"+o.affinity+":"+Trait.list(o);talentSignature+=":"+Math.round(Familiarity.factor(o,m)*1000);}
    
    // Transient map avoids storing mutable UI/cache data in variants or save memory.
    if(want!=had){com.fs.starfarer.api.combat.ShipVariantAPI variant=m.getVariant().clone();variant.setSource(com.fs.starfarer.api.loading.VariantSource.REFIT);if(want)variant.addPermaMod(MOD);else variant.removePermaMod(MOD);m.setVariant(variant,false,false);}
-   if(force||had!=want||!signature.equals(Sync.signatures.get(m.getId()))){DossierEffects.clear(m.getStats());NamedCrewEffects.clear(m.getStats());Role.clear(m.getStats());FleetSupport.clear(m.getStats());Trait.clear(m.getStats());m.updateStats();Sync.signatures.put(m.getId(),signature);}
+   if(force||had!=want||!signature.equals(Sync.signatures.get(m.getId()))){DossierEffects.clear(m.getStats());NamedCrewEffects.clear(m.getStats());Role.clear(m.getStats());FleetSupport.clear(m.getStats());Trait.clear(m.getStats());AiSub.clear(m.getStats());m.updateStats();Sync.signatures.put(m.getId(),signature);}
    else if(!talentSignature.equals(Sync.talentSignatures.get(m.getId()))){
     // Only the local role multiplier changed; avoid rerunning every installed hullmod.
     Role.clear(m.getStats());for(Officer o:active(m))o.role.applyScaled(m.getStats(),m.getHullSpec().getHullSize(),Affinity.factor(o,m.getStats(),m.getHullSpec().getHullSize())*Familiarity.factor(o,m));
@@ -146,12 +146,13 @@ public class Plugin extends BaseModPlugin {
    if(Global.getSector().isPaused()||amount<=0){
     // Core screens deliver zero campaign time. Observe placement without touching
     // variants: Refit owns an uncommitted edited variant until the screen closes.
-    if(pausedFrames++%10==0)CaptainCrew.reconcile();
+    if(pausedFrames++%10==0){CaptainCrew.reconcile();AiSub.reconcile();}
     return;
    }
-   pausedFrames=0;elapsed+=amount;if(elapsed<.5f)return;Familiarity.advance(elapsed);elapsed=0;debugOfficerRecruitment=legendaryhulls.LegendSettings.debugMode();sync(false);OfficerEvents.maintain();State s=state();
+   pausedFrames=0;elapsed+=amount;if(elapsed<.5f)return;Familiarity.advance(elapsed);AiSub.advance(elapsed);elapsed=0;debugOfficerRecruitment=legendaryhulls.LegendSettings.debugMode();sync(false);OfficerEvents.maintain();State s=state();
    if(Global.getSector().getCampaignUI().getCurrentInteractionDialog()!=null||Global.getSector().getCampaignUI().isShowingDialog()||Global.getSector().getCampaignUI().isShowingMenu())return;
-   for(Officer o:s.promotions)if(!o.announced){o.announced=true;Global.getSector().getCampaignUI().showInteractionDialog(new PromotionDialog(o),Global.getSector().getPlayerFleet());break;}
+   for(Officer o:s.promotions)if(!o.announced){o.announced=true;Global.getSector().getCampaignUI().showInteractionDialog(new PromotionDialog(o),Global.getSector().getPlayerFleet());return;}
+   AiSub.Record offer=AiSub.pendingOffer();if(offer!=null){offer.offered=true;Global.getSector().getCampaignUI().showInteractionDialog(new AiOfferDialog(offer.ship),Global.getSector().getPlayerFleet());}
   }
  }
 }

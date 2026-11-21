@@ -1,0 +1,27 @@
+package kete.fo;
+import com.fs.starfarer.api.*;
+import com.fs.starfarer.api.campaign.*;
+import com.fs.starfarer.api.campaign.rules.MemoryAPI;
+import com.fs.starfarer.api.combat.EngagementResultAPI;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import java.util.Map;
+/** Offer to develop the next AI subroutine. Declining leaves it available from Intel > Command Crew. */
+public class AiOfferDialog implements InteractionDialogPlugin {
+ private final String shipId;private InteractionDialogAPI dialog;
+ public AiOfferDialog(String shipId){this.shipId=shipId;}
+ public void init(InteractionDialogAPI d){
+  dialog=d;FleetMemberAPI m=Plugin.member(shipId);AiSub.Record r=AiSub.find(m);
+  if(m==null||r==null){d.getTextPanel().addPara("This AI core is no longer bound to a ship in your fleet.");d.getOptionPanel().addOption("Close","close");return;}
+  d.getVisualPanel().showPersonInfo(m.getCaptain(),true);
+  int slot=r.subs.size();
+  d.getTextPanel().addPara(r.coreName+" on "+m.getShipName()+" has served long enough to develop a new subroutine ("+(slot+1)+" of "+AiSub.MAX_SUBS+").");
+  d.getTextPanel().addPara("Cost: "+AiSub.credits(slot)+" credits and 1 "+AiSub.coreName(AiSub.coreCost(slot))+", paid now. Duration: "+AiSub.devDays(slot)+" days. The specialisation is chosen when development completes.");
+  d.getTextPanel().addPara("Subroutines are permanently bound to this core and this ship. Removing or replacing the core, or losing the ship, destroys them. Removing the core during development forfeits everything invested.");
+  d.getOptionPanel().addOption("Authorise development","authorise");d.getOptionPanel().addOption("Not now","close");
+ }
+ public void optionSelected(String text,Object id){
+  if("authorise".equals(id)){String error=AiSub.authorise(Plugin.member(shipId));if(error!=null){dialog.getTextPanel().addPara(error);dialog.getOptionPanel().clearOptions();dialog.getOptionPanel().addOption("Close","close");Plugin.sync(true);return;}Plugin.sync(true);}
+  dialog.dismiss();
+ }
+ public void optionMousedOver(String text,Object id){}public void advance(float a){}public void backFromEngagement(EngagementResultAPI r){}public Object getContext(){return null;}public Map<String,MemoryAPI> getMemoryMap(){return null;}
+}
