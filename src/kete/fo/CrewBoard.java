@@ -124,7 +124,7 @@ public class CrewBoard extends BaseIntelPlugin {
     if(fo!=null){cell.addComponent(DepartmentPortrait.createAligned(fo,slot)).inTL(0,0);}
     row.addComponent(cell).inTL(x,(56-slot)/2);x+=slot+4;
    }
-   TooltipMakerAPI cnt=row.createUIElement(44,24,false);cnt.setParaFontVictor14();OfficerRow.text(cnt,AiSub.eligibleShip(m)?"AI "+AiSub.count(m)+"/"+AiSub.MAX_SUBS:crew.size()+"/"+Plugin.slots(m)+(hasCaptain?"":" !"),0);row.addUIElement(cnt).inTL(x+4,18);
+   TooltipMakerAPI cnt=row.createUIElement(44,24,false);cnt.setParaFontVictor14();OfficerRow.text(cnt,AiSub.eligibleShip(m)?"AI "+AiSub.count(m)+"/"+AiSub.MAX_SUBS:AiSub.hasSets(m)&&crew.isEmpty()?"AI off":crew.size()+"/"+Plugin.slots(m)+(hasCaptain?"":" !"),0);row.addUIElement(cnt).inTL(x+4,18);
    left.addCustom(row,3);
   }
   if(list.isEmpty())OfficerRow.text(left,"No ships match the current filters.",8);
@@ -167,12 +167,19 @@ public class CrewBoard extends BaseIntelPlugin {
   panel.addUIElement(foot).inTL(0,h-26);
  }
 
- /** AI Subroutines for an AI-captained ship, shown beside Command Crew rather than on a separate screen. */
+ /** AI Subroutines beside Command Crew: a portrait row per developed subroutine, then status, cost and preserved sets. */
  private void aiPanel(TooltipMakerAPI right,FleetMemberAPI ship,CrewButtons buttons){
   List<String> lines=AiSub.describe(ship);if(lines.isEmpty())return;
   right.addSectionHeading("AI Subroutines: "+ship.getShipName(),Alignment.MID,8);
-  for(String line:lines)OfficerRow.text(right,line,2);
   AiSub.Record r=AiSub.find(ship);
+  for(int i=0;i<lines.size();i++){
+   String line=lines.get(i);int slot=i-1;
+   if(r!=null&&slot>=0&&slot<r.subs.size()){
+    String path=AiPortraits.portrait(r,r.subs.get(slot));boolean shown=false;
+    if(path!=null)try{right.beginImageWithText(path,40);OfficerRow.text(right,line,2);right.addImageWithText(4);shown=true;}catch(RuntimeException unloadable){/* mod providing the portrait removed: text only */}
+    if(!shown)OfficerRow.text(right,line,2);
+   }else OfficerRow.text(right,line,2);
+  }
   if(r!=null&&r.dev==null&&r.subs.size()<AiSub.MAX_SUBS&&r.service>=AiSub.eligibleDays())buttons.add(right,"Authorise development","ai:authorise",170,24,4);
  }
  private void summaryLines(TooltipMakerAPI t,List<String> lines){if(lines.isEmpty()){OfficerRow.text(t,"No active bonuses.",3);return;}int count=expandedSummaries?lines.size():Math.min(6,lines.size());for(int i=0;i<count;i++)OfficerRow.text(t,lines.get(i),2);if(count<lines.size())OfficerRow.text(t,(lines.size()-count)+" more effect(s); use Expand bonuses.",2);}

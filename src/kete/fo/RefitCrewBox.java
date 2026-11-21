@@ -63,7 +63,7 @@ public class RefitCrewBox implements EveryFrameScript {
         if(Plugin.member(current.getId())==null){detach();return;}
         if(member!=null&&!member.getId().equals(current.getId()))detach();
         member=current;variant=adder.getVariant();
-        boolean needsCrewLink=!Plugin.assigned(member.getId()).isEmpty()||!FleetSupport.leaders().isEmpty();
+        boolean needsCrewLink=!Plugin.assigned(member.getId()).isEmpty()||!FleetSupport.leaders().isEmpty()||AiSub.count(member)>0;
         if(variant.hasHullMod(Plugin.MOD)!=needsCrewLink)RefitAssignments.align(member,variant);
         if(picker!=null)picker.observeRefit(member,variant);
         if(closeRequested){closePopup();closeRequested=false;}
@@ -95,7 +95,7 @@ public class RefitCrewBox implements EveryFrameScript {
         label.addTooltipToPrevious(new TooltipMakerAPI.TooltipCreator(){
             public boolean isTooltipExpandable(Object data){return false;}
             public float getTooltipWidth(Object data){return 360;}
-            public void createTooltip(TooltipMakerAPI t,boolean expanded,Object data){t.addPara("Command Crew - click to select officers",0);for(Plugin.Officer o:Plugin.assigned(member.getId()))CrewRefitPanel.describe(t,o,36);}
+            public void createTooltip(TooltipMakerAPI t,boolean expanded,Object data){if(aiMode()){t.addPara("AI Subroutines",0);for(String line:AiSub.describe(member))t.addPara(line,3);return;}t.addPara("Command Crew - click to select officers",0);for(Plugin.Officer o:Plugin.assigned(member.getId()))CrewRefitPanel.describe(t,o,36);}
         },TooltipMakerAPI.TooltipLocation.RIGHT);
     }
     private void openPicker(UIPanelAPI parent){
@@ -112,16 +112,41 @@ public class RefitCrewBox implements EveryFrameScript {
     private void closePopup(){if(picker!=null)picker.dispose();if(popup!=null&&popupParent!=null)popupParent.removeComponent(popup);picker=null;popup=null;popupParent=null;}
     private void detach(){closePopup();if(box!=null&&attachedTo!=null)attachedTo.removeComponent(box);box=null;attachedTo=null;captain=null;member=null;variant=null;openRequested=false;closeRequested=false;}
 
+    /** AI-captained ships, and ships holding only a preserved AI set, show the subroutine strip instead of the human crew box. */
+    private boolean aiMode(){if(member==null)return false;AiSub.View v=AiSub.view(member);return v!=null&&(v.active||!Plugin.captain(member));}
+    private String aiLabel(){AiSub.View v=AiSub.view(member);if(v==null)return "";return "AI "+v.specs.size()+"/"+AiSub.MAX_SUBS+(v.active?"":" off");}
+    /** Three slots across the box: portrait with the specialisation silhouette for each subroutine, dim outline when empty, and a thin bar for development in progress. */
+    private void renderAi(float x,float y,float alpha){
+        AiSub.View v=AiSub.view(member);if(v==null)return;
+        float gap=3f,slot=(size-4-2*gap)/AiSub.MAX_SUBS,left=x+2,bottom=y+(size-slot)/2f;
+        java.awt.Color tint=v.active?java.awt.Color.WHITE:new java.awt.Color(110,120,125),line=v.active?AiIcons.ACTIVE:AiIcons.INACTIVE;
+        for(int i=0;i<AiSub.MAX_SUBS;i++){
+            float sx=left+i*(slot+gap);
+            if(i<v.specs.size()){
+                GL11.glEnable(GL11.GL_TEXTURE_2D);boolean drawn=AiIcons.portrait(i<v.portraits.size()?v.portraits.get(i):null,sx,bottom,slot,alpha*(v.active?1f:.55f),tint);GL11.glDisable(GL11.GL_TEXTURE_2D);
+                AiIcons.pip(v.specs.get(i),sx+slot-5,bottom+5,3.2f,line,alpha);
+                GL11.glColor4f(line.getRed()/255f,line.getGreen()/255f,line.getBlue()/255f,alpha);GL11.glLineWidth(1.5f);GL11.glBegin(GL11.GL_LINE_LOOP);GL11.glVertex2f(sx,bottom);GL11.glVertex2f(sx+slot,bottom);GL11.glVertex2f(sx+slot,bottom+slot);GL11.glVertex2f(sx,bottom+slot);GL11.glEnd();
+                if(!drawn)AiIcons.pip(v.specs.get(i),sx+slot/2,bottom+slot/2,slot*.32f,line,alpha);
+            }else AiIcons.emptySlot(sx+slot/2,bottom+slot/2,slot/2,line,alpha);
+        }
+        AiSub.Record r=v.record;
+        if(r!=null&&r.dev!=null&&r.dev.total>0){float done=Math.max(0,Math.min(1,1-r.dev.left/r.dev.total));float by=bottom-6;
+            GL11.glColor4f(.1f,.14f,.16f,alpha);GL11.glRectf(left,by,left+size-4,by+3);
+            if(v.active)GL11.glColor4f(AiIcons.ACTIVE.getRed()/255f,AiIcons.ACTIVE.getGreen()/255f,AiIcons.ACTIVE.getBlue()/255f,alpha);else GL11.glColor4f(.55f,.6f,.62f,alpha);
+            GL11.glRectf(left,by,left+(size-4)*done,by+3);}
+    }
+
     private class BoxPlugin implements CustomUIPanelPlugin {
         PositionAPI position;LabelAPI label;
         public void positionChanged(PositionAPI p){position=p;}
-        public void advance(float amount){if(label!=null&&member!=null)label.setText(""+Plugin.assigned(member.getId()).size()+"/"+Plugin.slots(member));}
+        public void advance(float amount){if(label!=null&&member!=null)label.setText(aiMode()?aiLabel():""+Plugin.assigned(member.getId()).size()+"/"+Plugin.slots(member));}
         public void renderBelow(float alpha){if(position==null||member==null)return;
             float x=position.getX(),y=position.getY()+position.getHeight()-size;
             GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
             try{
                 GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glEnable(GL11.GL_BLEND);GL11.glBlendFunc(GL11.GL_SRC_ALPHA,GL11.GL_ONE_MINUS_SRC_ALPHA);
                 GL11.glColor4f(.02f,.04f,.05f,.95f*alpha);GL11.glRectf(x,y,x+size,y+size);
+                if(aiMode()){renderAi(x,y,alpha);return;}
                 List<Plugin.Officer> crew=Plugin.assigned(member.getId());
                 if(crew.isEmpty()){
                     GL11.glColor4f(.3f,.65f,.7f,alpha);GL11.glLineWidth(4);GL11.glBegin(GL11.GL_LINES);GL11.glVertex2f(x+size*.3f,y+size*.5f);GL11.glVertex2f(x+size*.7f,y+size*.5f);GL11.glVertex2f(x+size*.5f,y+size*.3f);GL11.glVertex2f(x+size*.5f,y+size*.7f);GL11.glEnd();
@@ -133,7 +158,7 @@ public class RefitCrewBox implements EveryFrameScript {
             }finally{GL11.glPopAttrib();}
         }
         public void render(float alpha){}
-        public void processInput(List<InputEventAPI> events){if(position==null||popup!=null)return;for(InputEventAPI event:events){if(event.isConsumed())continue;if(event.isLMBDownEvent()&&position.containsEvent(event)){openRequested=true;event.consume();break;}}}
+        public void processInput(List<InputEventAPI> events){if(position==null||popup!=null)return;for(InputEventAPI event:events){if(event.isConsumed())continue;if(event.isLMBDownEvent()&&position.containsEvent(event)){if(!aiMode())openRequested=true;event.consume();break;}}}
         public void buttonPressed(Object data){}
     }
     private class PopupPlugin implements CustomUIPanelPlugin {
