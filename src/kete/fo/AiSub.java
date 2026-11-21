@@ -170,6 +170,17 @@ public class AiSub {
   tell("AI Subroutines: development authorised for "+m.getShipName()+" ("+r.coreName+"): "+price+" credits and 1 "+coreName(core)+", "+devDays(slot)+" days.");
   return null;
  }
+ /** What is still missing to pay for the next subroutine, e.g. "1200 more credits and 1 Beta Core"; null when it can be paid. */
+ public static String shortfall(int slot){
+  try{
+   CampaignFleetAPI fleet=Global.getSector()==null?null:Global.getSector().getPlayerFleet();if(fleet==null||fleet.getCargo()==null)return null;
+   CargoAPI cargo=fleet.getCargo();List<String> missing=new ArrayList<String>();
+   int price=credits(slot);float have=cargo.getCredits().get();if(have<price)missing.add((int)Math.ceil(price-have)+" more credits");
+   String core=coreCost(slot);if(cargo.getCommodityQuantity(core)<1f)missing.add("1 "+coreName(core));
+   if(missing.isEmpty())return null;
+   StringBuilder sb=new StringBuilder();for(int i=0;i<missing.size();i++){if(i>0)sb.append(" and ");sb.append(missing.get(i));}return sb.toString();
+  }catch(Throwable t){return null;}
+ }
  public static Record pendingOffer(){
   State s=state();if(s==null)return null;
   for(Record r:s.records){FleetMemberAPI m=Plugin.member(r.ship);if(m!=null&&!m.isMothballed()&&find(m)==r&&r.dev==null&&!r.offered&&r.subs.size()<MAX_SUBS&&r.service>=eligibleDays())return r;}
@@ -350,7 +361,7 @@ public class AiSub {
   }
   if(r.dev!=null)out.add("Developing slot "+(r.dev.slot+1)+": "+(int)Math.ceil(r.dev.left)+" of "+(int)r.dev.total+" days remaining.");
   else if(r.subs.size()>=MAX_SUBS)out.add("All subroutine slots filled.");
-  else if(r.service>=eligibleDays())out.add("Eligible: "+credits(r.subs.size())+" credits + 1 "+coreName(coreCost(r.subs.size()))+", "+devDays(r.subs.size())+" days.");
+  else if(r.service>=eligibleDays()){out.add("Eligible: "+credits(r.subs.size())+" credits + 1 "+coreName(coreCost(r.subs.size()))+", "+devDays(r.subs.size())+" days.");String lack=shortfall(r.subs.size());if(lack!=null)out.add("Cannot afford yet: still need "+lack+".");}
   else out.add("Eligible in "+(int)Math.ceil(eligibleDays()-r.service)+" days of service.");
   if(!r.subs.isEmpty()||r.dev!=null)out.add(String.format(REMOVAL_WARNING,r.subs.size())+(r.dev!=null?" Ongoing development would be cancelled without refund.":""));
   return out;

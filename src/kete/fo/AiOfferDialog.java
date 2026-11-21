@@ -17,7 +17,11 @@ public class AiOfferDialog implements InteractionDialogPlugin {
   d.getTextPanel().addPara(r.coreName+" on "+m.getShipName()+" has served long enough to develop a new subroutine ("+(slot+1)+" of "+AiSub.MAX_SUBS+").");
   d.getTextPanel().addPara("Cost: "+AiSub.credits(slot)+" credits and 1 "+AiSub.coreName(AiSub.coreCost(slot))+", paid now. Duration: "+AiSub.devDays(slot)+" days. The specialisation is chosen when development completes.");
   d.getTextPanel().addPara("Subroutines are permanently bound to this core and this ship. Removing or replacing the core, or losing the ship, destroys them. Removing the core during development forfeits everything invested.");
-  d.getOptionPanel().addOption("Authorise development","authorise");d.getOptionPanel().addOption("Not now","close");
+  String lack=AiSub.shortfall(slot);
+  if(lack!=null)d.getTextPanel().addPara("You cannot afford this yet. Still needed: "+lack+". You can authorise it later from Intel > Command Crew once you have the resources.",com.fs.starfarer.api.util.Misc.getNegativeHighlightColor());
+  d.getOptionPanel().addOption("Authorise development","authorise");
+  if(lack!=null){d.getOptionPanel().setEnabled("authorise",false);d.getOptionPanel().setTooltip("authorise","Still needed: "+lack+".");}
+  d.getOptionPanel().addOption("Not now","close");
  }
  public void optionSelected(String text,Object id){
   if("authorise".equals(id)){String error=AiSub.authorise(Plugin.member(shipId));if(error!=null){dialog.getTextPanel().addPara(error);dialog.getOptionPanel().clearOptions();dialog.getOptionPanel().addOption("Close","close");Plugin.sync(true);return;}Plugin.sync(true);}

@@ -48,7 +48,7 @@ public class AiSubroutineTests extends BridgeCrewTests {
  static boolean told(String fragment){for(String m:messages)if(m.contains(fragment))return true;return false;}
 
  public static void main(String[] args){
-  init();eligibility();serviceAndDevelopment();generation();bindingAndLoss();storageRules();persistence();effects();npc();integration();
+  init();eligibility();serviceAndDevelopment();generation();affordability();bindingAndLoss();storageRules();persistence();effects();npc();integration();
   System.out.println("PASS: "+checks+" AI subroutine eligibility, development, binding, storage, save, effect, NPC and integration checks");
  }
 
@@ -104,6 +104,40 @@ public class AiSubroutineTests extends BridgeCrewTests {
   AiSub.Profile phase=new AiSub.Profile();phase.phase=true;ok(AiSub.weights(phase).get(AiSub.Spec.PHASE)>0&&AiSub.weights(plain).get(AiSub.Spec.PHASE)==0,"Phase Synchronisation is phase ships only");
   // With nothing left, pick returns null instead of repeating.
   List<String> every=new ArrayList<String>();for(AiSub.Spec s:AiSub.Spec.values())every.add(s.id());ok(AiSub.pick(open(),every,random)==null,"no specialisation remains once all are used");
+ }
+
+ /** Records what an offer dialog shows, which options it adds and which of them it disables. */
+ static class Screen{
+  final List<String> paras=new ArrayList<String>(),options=new ArrayList<String>();final Set<Object> disabled=new HashSet<Object>();final Map<Object,String> tips=new HashMap<Object,String>();
+  InteractionDialogAPI api;
+  Screen(){
+   TextPanelAPI text=proxy(TextPanelAPI.class,(n,t,a)->{if(n.equals("addPara")&&a.length>0&&a[0] instanceof String)paras.add((String)a[0]);return null;});
+   OptionPanelAPI opts=proxy(OptionPanelAPI.class,(n,t,a)->{if(n.equals("addOption"))options.add(String.valueOf(a[1]));if(n.equals("setEnabled")&&!((Boolean)a[1]))disabled.add(a[0]);if(n.equals("setTooltip"))tips.put(a[0],(String)a[1]);if(n.equals("clearOptions"))options.clear();return null;});
+   VisualPanelAPI visual=proxy(VisualPanelAPI.class,(n,t,a)->null);
+   api=proxy(InteractionDialogAPI.class,(n,t,a)->n.equals("getTextPanel")?text:n.equals("getOptionPanel")?opts:n.equals("getVisualPanel")?visual:null);
+  }
+  boolean said(String f){for(String p:paras)if(p.contains(f))return true;return false;}
+ }
+ static void affordability(){
+  world();ok(AiSub.shortfall(0)==null&&AiSub.shortfall(2)==null,"nothing is missing when credits and cores cover the cost");
+  credits(14000);String s=AiSub.shortfall(0);ok(s!=null&&s.equals("1000 more credits"),"credits shortfall is the exact amount still needed: "+s);
+  credits(1000000);commodities.put("gamma_core",0f);s=AiSub.shortfall(0);ok("1 Gamma Core".equals(s),"missing gamma core is named: "+s);
+  credits(10000);s=AiSub.shortfall(1);ok("20000 more credits and 1 Gamma Core".equals(s),"both shortfalls are listed together: "+s);
+  credits(1000000);commodities.put("gamma_core",5f);commodities.put("beta_core",0f);ok(AiSub.shortfall(0)==null&&"1 Beta Core".equals(AiSub.shortfall(2)),"the third subroutine needs a beta core, gamma cores do not cover it");
+  // The dialog tells you what is missing and will not let you click.
+  world();Ship ship=aiShip("offer_ship",core("offer_core","gamma_core"));days(60);credits(5000);
+  Screen poor=new Screen();new AiOfferDialog("offer_ship").init(poor.api);
+  ok(poor.said("cannot afford")&&poor.said("10000 more credits"),"unaffordable offer states the exact shortfall");
+  ok(poor.options.contains("authorise")&&poor.disabled.contains("authorise")&&poor.tips.get("authorise").contains("10000 more credits"),"unaffordable offer disables Authorise and explains why on hover");
+  ok(poor.options.contains("close")&&!poor.disabled.contains("close"),"Not now stays available");
+  ok(poor.said("15000 credits")&&poor.said("bound to this core and this ship"),"cost, duration and the binding warning are still shown");
+  credits(1000000);Screen rich=new Screen();new AiOfferDialog("offer_ship").init(rich.api);
+  ok(rich.options.contains("authorise")&&rich.disabled.isEmpty()&&!rich.said("cannot afford"),"affordable offer is unchanged and enabled");
+  // Forcing the choice anyway still refuses safely.
+  credits(5000);float cores=commodities.get("gamma_core");AiSub.Record r=AiSub.find(ship.api);ok(AiSub.authorise(ship.api)!=null&&r.dev==null&&credits()==5000&&commodities.get("gamma_core")==cores,"a forced click while short charges nothing and starts nothing");
+  // The Crew Board description says so too, and drops the line once you can pay.
+  String all=String.join("\n",AiSub.describe(ship.api));ok(all.contains("Cannot afford yet: still need 10000 more credits."),"panel description shows the shortfall");
+  credits(1000000);ok(!String.join("\n",AiSub.describe(ship.api)).contains("Cannot afford"),"shortfall line disappears once affordable");
  }
 
  static void bindingAndLoss(){
