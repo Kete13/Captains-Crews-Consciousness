@@ -1,6 +1,6 @@
 # Issue #48 - AI Subroutines for AI-captained ships
 
-Refs #48. No version bump is included: 0.23.0 is proposed (new feature), pending approval.
+Refs #48. Version bumped 0.22.1 -> 0.23.0 (approved by the maintainer). `gameVersion` stays `0.98.5a-RC8`.
 This document follows the issue as rewritten on 2026-11-21 19:34 (preserve-on-removal model).
 
 ## What it does
@@ -43,9 +43,10 @@ All four use `AiIcons`: eight distinct pip silhouettes (octagon, slant, bracket,
 bolt), none equal to a Command Crew department shape. An optional sprite `kete_ic_ai_<id>` in the `kete_icons`
 category is used when registered; otherwise the silhouette.
 
-**Assets awaiting approval.** The issue asks for a preview sheet before final asset integration. The sheet was
-posted for review. The pip silhouettes are coded and provisional; the proposed 64x64 specialisation icons are
-**not** in the repository and will be added only once approved.
+**Assets.** The preview sheet was approved. The eight 64x64 white-on-transparent icons are
+`graphics/notablecrews/icons/ai_<id>.png`, registered as `kete_ic_ai_<id>` in `data/config/settings.json`. The pip
+silhouettes are coded in `AiIcons`. Icons are drawn tinted in place of a portrait on the Refit slots and used as the row
+image on the Crew Board when a portrait cannot be loaded.
 
 ## Specialisations
 
@@ -107,7 +108,7 @@ and effects as the player.
 
 - Built with `build.sh` against the supplied `starfarer.api.jar`, LunaLib, lwjgl, json, log4j, jinput and XStream
   1.4.10; also compiles with `javac --release 8`. Class files are Java 8 (major 52).
-- `AiSubroutineTests`: 4,019 assertions (many repeat in randomised loops) covering eligibility, service and
+- `AiSubroutineTests`: 4,043 assertions (many repeat in randomised loops) covering eligibility, service and
   development timing, resource refusal and the affordability dialog, weighting, uniqueness and cap, binding by ship
   and core type, deactivation and reactivation, paused development (including a different core type installed),
   storage, the missing-ship debounce and ship destruction, XStream save/load, portraits (pool, no reroll, legacy
@@ -122,12 +123,12 @@ and effects as the player.
 
 ## Not verified (no game engine was launched)
 
-All OpenGL drawing and UI layout (dialog, Crew Board, Refit box, Fleet marks, combat pips); whether the portrait
+All OpenGL drawing and UI layout, including how the new icons look (dialog, Crew Board, Refit box, Fleet marks, combat pips); whether the portrait
 pool resolves to real images; the real storage lookup; LunaLib settings display; real AI-core captain behaviour;
 the real Automated hullmod interaction; other mods' effects; and the unpaused Sync tick (its fixture lacks a repair
 tracker, so it is covered only by calling the pieces directly).
 
-`gameVersion` is left at `0.98.5a-RC8` as in `mod_info.json`; `AGENTS.md` says RC4, which looks stale.
+`gameVersion` is `0.98.5a-RC8` (confirmed by the maintainer); the stale RC4 in `AGENTS.md` was updated to match.
 The committed `jars/HeroHulls.jar` previously held 14 Starsector API classes that `build.sh` never produces; the
 rebuilt jar is a plain `build.sh` output without them.
 

@@ -4,7 +4,7 @@ These instructions apply to the entire repository. Follow any more specific inst
 
 ## Project and compatibility
 - This repository contains the **Notable Crews** mod for **Starsector**.
-- Use `"gameVersion": "0.98.5a-RC4"` in `mod_info.json` unless the maintainer explicitly changes the target.
+- Use `"gameVersion": "0.98.5a-RC8"` in `mod_info.json` unless the maintainer explicitly changes the target.
 - Use **Kete** as the mod author where an author field is required.
 - Preserve existing save compatibility where practical; flag save-breaking changes before implementing them.
 - Do not reintroduce the removed Bridge Crew mod as a separate folder or project.
@@ -17,7 +17,7 @@ These instructions apply to the entire repository. Follow any more specific inst
 - **Major**: reserve for substantial or breaking releases, with explicit maintainer approval. Do not automatically move from `0.x` to `1.0.0`.
 - For each implementation PR, **propose** the appropriate next version based on the current default-branch `mod_info.json` and other pending version changes. Do not silently bump versions on feature branches: confirm with the maintainer or follow an explicitly approved release plan.
 - Update `mod_info.json`'s `version` when a release version bump is approved; mention it in the PR summary. Coordinate concurrent PRs to avoid duplicate or conflicting increments.
-- `gameVersion` is **Starsector compatibility**, not the mod release version. Keep it at `0.98.5a-RC4` unless explicitly instructed otherwise.
+- `gameVersion` is **Starsector compatibility**, not the mod release version. Keep it at `0.98.5a-RC8` unless explicitly instructed otherwise.
 - Do not change the version number merely by merging a PR unless that PR includes an approved version update.
 
 ## When asked to "work on the next priority"
