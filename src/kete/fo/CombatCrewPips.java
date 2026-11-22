@@ -42,6 +42,13 @@ public final class CombatCrewPips {
   float captainY=view.convertWorldYtoScreenY(ship.getLocation().y+radius)+40;
   return new float[]{captainX+Plugin.captainSize+8+SIZE/2,captainY-SIZE/2};
  }
+ /** AI subroutine silhouettes, drawn where Command Crew pips would be; same allegiance colours, no empty slots. */
+ static void drawAi(ShipAPI ship,ViewportAPI view,List<AiSub.Spec> specs){
+  if(specs==null||specs.isEmpty())return;
+  float opacity=alpha(view.getAlphaMult());if(opacity<=0)return;
+  float[] position=anchor(ship,view);
+  AiIcons.row(specs,specs.size(),position[0],position[1],SIZE/2,SPACING,sideColor(ship.getOwner(),ship.isAlly()),opacity);
+ }
  static float alpha(float viewportAlpha){return ALPHA*Math.max(0,Math.min(1,viewportAlpha));}
  static void draw(CombatEngineAPI engine,ShipAPI ship,ViewportAPI view,List<Plugin.Officer> crew){
   List<Department> marks=departments(crew);if(marks.isEmpty())return;

@@ -124,7 +124,7 @@ public class CrewBoard extends BaseIntelPlugin {
     if(fo!=null){cell.addComponent(DepartmentPortrait.createAligned(fo,slot)).inTL(0,0);}
     row.addComponent(cell).inTL(x,(56-slot)/2);x+=slot+4;
    }
-   TooltipMakerAPI cnt=row.createUIElement(44,24,false);cnt.setParaFontVictor14();OfficerRow.text(cnt,crew.size()+"/"+Plugin.slots(m)+(hasCaptain?"":" !"),0);row.addUIElement(cnt).inTL(x+4,18);
+   TooltipMakerAPI cnt=row.createUIElement(44,24,false);cnt.setParaFontVictor14();OfficerRow.text(cnt,AiSub.eligibleShip(m)?"AI "+AiSub.count(m)+"/"+AiSub.MAX_SUBS:AiSub.hasSets(m)&&crew.isEmpty()?"AI off":crew.size()+"/"+Plugin.slots(m)+(hasCaptain?"":" !"),0);row.addUIElement(cnt).inTL(x+4,18);
    left.addCustom(row,3);
   }
   if(list.isEmpty())OfficerRow.text(left,"No ships match the current filters.",8);
@@ -136,7 +136,7 @@ public class CrewBoard extends BaseIntelPlugin {
   if(summary==null&&pickedShip!=null)summary=pickedShip;
   if(summary==null&&sel!=null)summary=Plugin.member(sel.ship);
   if(summary==null&&!list.isEmpty())summary=list.get(0);
-  if(summary!=null){summaryShip=summary.getId();right.addSectionHeading("Ship bonuses: "+summary.getShipName(),Alignment.MID,0);OfficerRow.text(right,"Total crew bonus (local bonus in brackets). Click a ship row to inspect.",3);summaryLines(right,CrewBonusSummary.ship(summary));for(String condition:CrewBonusSummary.conditions(summary))OfficerRow.text(right,condition,3);}
+  if(summary!=null){summaryShip=summary.getId();right.addSectionHeading("Ship bonuses: "+summary.getShipName(),Alignment.MID,0);OfficerRow.text(right,"Total crew bonus (local bonus in brackets). Click a ship row to inspect.",3);summaryLines(right,CrewBonusSummary.ship(summary));for(String condition:CrewBonusSummary.conditions(summary))OfficerRow.text(right,condition,3);aiPanel(right,summary,buttons);}
   right.addSectionHeading("Fleet support bonuses",Alignment.MID,8);OfficerRow.text(right,"Strongest active provider per role; ship counts show scope, not stacking.",3);summaryLines(right,CrewBonusSummary.fleet());OfficerRow.text(right,"Crew modifiers only; game caps, minimums and rounding still apply. Triggered effects are listed separately.",4);buttons.add(right,expandedSummaries?"Compact bonuses":"Expand bonuses","bonuses",150,22,4);
   final String initialSummary=CrewBonusSummary.signature();
   CustomPanelAPI watcher=Global.getSettings().createCustom(1,1,new CustomUIPanelPlugin(){int frames;boolean restore=true;public void advance(float a){if(generation!=current)return;if(restore){restore=false;restoreScroll();}if(++frames%30==0&&generation==current&&intel!=null&&!initialSummary.equals(CrewBonusSummary.signature())){rememberScroll();intel.updateUIForItem(CrewBoard.this);}}public void positionChanged(PositionAPI p){}public void renderBelow(float a){}public void render(float a){}public void processInput(List<InputEventAPI> e){}public void buttonPressed(Object id){}});panel.addComponent(watcher).inTL(0,0);
@@ -167,6 +167,25 @@ public class CrewBoard extends BaseIntelPlugin {
   panel.addUIElement(foot).inTL(0,h-26);
  }
 
+ /** AI Subroutines beside Command Crew: a portrait row per developed subroutine, then status, cost and preserved sets. */
+ private void aiPanel(TooltipMakerAPI right,FleetMemberAPI ship,CrewButtons buttons){
+  List<String> lines=AiSub.describe(ship);if(lines.isEmpty())return;
+  right.addSectionHeading("AI Subroutines: "+ship.getShipName(),Alignment.MID,8);
+  AiSub.Record r=AiSub.find(ship);
+  for(int i=0;i<lines.size();i++){
+   String line=lines.get(i);int slot=i-1;
+   if(r!=null&&slot>=0&&slot<r.subs.size()){
+    String path=AiPortraits.portrait(r,r.subs.get(slot));boolean shown=false;
+    AiSub.Spec spec=AiSub.Spec.of(r.subs.get(slot));String icon=spec==null?null:AiIcons.iconPath(spec);
+    for(String image:new String[]{path,icon}){
+     if(shown||image==null)continue;
+     try{right.beginImageWithText(image,40);OfficerRow.text(right,line,2);right.addImageWithText(4);shown=true;}catch(RuntimeException unloadable){/* image missing (portrait mod removed): try the specialisation icon, then text only */}
+    }
+    if(!shown)OfficerRow.text(right,line,2);
+   }else OfficerRow.text(right,line,2);
+  }
+  if(r!=null&&r.dev==null&&r.subs.size()<AiSub.MAX_SUBS&&r.service>=AiSub.eligibleDays())buttons.add(right,"Authorise development","ai:authorise",170,24,4);
+ }
  private void summaryLines(TooltipMakerAPI t,List<String> lines){if(lines.isEmpty()){OfficerRow.text(t,"No active bonuses.",3);return;}int count=expandedSummaries?lines.size():Math.min(6,lines.size());for(int i=0;i<count;i++)OfficerRow.text(t,lines.get(i),2);if(count<lines.size())OfficerRow.text(t,(lines.size()-count)+" more effect(s); use Expand bonuses.",2);}
 
  private void officerCard(TooltipMakerAPI t,Plugin.Officer o,float width,String label,String id,java.util.function.Consumer<String> act){
@@ -192,6 +211,7 @@ public class CrewBoard extends BaseIntelPlugin {
    else if(id.startsWith("ship:")){summaryShip=id.substring(5);}
    else if(id.equals("auto"))message=CrewAutoAssign.assignIdle();
    else if(id.equals("unassignAll")){message=CrewAutoAssign.unassignAll();selectedOfficer=null;pickShip=null;pickDept=null;}
+   else if(id.equals("ai:authorise")){String error=AiSub.authorise(Plugin.member(summaryShip));message=error==null?"AI subroutine development authorised.":error;Plugin.sync(true);}
    else if(id.equals("free"))freeOnly=!freeOnly;
    else if(id.equals("size"))sizeFilter=(sizeFilter+1)%SIZES.length;else if(id.equals("sort"))sortBySize=!sortBySize;
    else if(id.equals("cancel")){selectedOfficer=null;pickShip=null;pickDept=null;}

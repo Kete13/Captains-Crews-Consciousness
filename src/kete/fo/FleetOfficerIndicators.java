@@ -32,6 +32,8 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  static List<Department> departments(FleetMemberAPI ship){List<Department> result=new ArrayList<Department>();if(ship!=null)for(Plugin.Officer officer:Plugin.assigned(ship.getId()))if(officer.role!=null&&result.size()<Role.BOARD_SLOTS){Department department=Department.of(officer.role);if(!result.contains(department))result.add(department);}return result;}
  public static List<Color> colours(FleetMemberAPI ship){List<Color> result=new ArrayList<Color>();for(Department department:departments(ship))result.add(department.color);return result;}
 
+ /** Command Crew pips, or the distinct AI Subroutine marker for an AI-captained ship. */
+ static boolean marked(FleetMemberAPI ship){return !departments(ship).isEmpty()||AiSub.view(ship)!=null;}
  private void clear(){for(Attached a:attached.values())try{a.parent.removeComponent(a.panel);}catch(RuntimeException ignored){}attached.clear();}
 
  public void advance(float amount){
@@ -97,7 +99,7 @@ public class FleetOfficerIndicators implements EveryFrameScript {
   if(parent!=null&&node instanceof UIComponentAPI&&isFleetTile((UIComponentAPI)node)&&!node.getClass().getName().endsWith("FleetMemberView")){
    FleetMemberAPI member=memberOf(node);
    if(member!=null){
-    if(!colours(member).isEmpty()){
+    if(marked(member)){
      Object[] found=findPortrait((UIPanelAPI)node,0,seen);
      if(found!=null&&attach((UIPanelAPI)found[0],(UIComponentAPI)found[1],member,true,seen))matches[0]++;
     }
@@ -154,7 +156,7 @@ public class FleetOfficerIndicators implements EveryFrameScript {
    if(!reportedList){reportedList=true;Global.getLogger(FleetOfficerIndicators.class).warn("Refit ship list: found "+entries.size()+" entries for "+members.size()+" ships; markers skipped. List panel: "+list.getClass().getName()+" "+Math.round(lp.getWidth())+"x"+Math.round(lp.getHeight()));}
    return;
   }
-  for(int i=0;i<entries.size();i++)if(!colours(members.get(i)).isEmpty()&&attach(entries.get(i).parent,entries.get(i).comp,members.get(i),false,seen))matches[0]++;
+  for(int i=0;i<entries.size();i++)if(marked(members.get(i))&&attach(entries.get(i).parent,entries.get(i).comp,members.get(i),false,seen))matches[0]++;
  }
 
  /** Refit tab (older approach): a ship in the left-hand list is a smallish member-bearing component in the left part of the screen. */
@@ -209,10 +211,16 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  }
 
  static class Badges implements CustomUIPanelPlugin {
-  final FleetMemberAPI ship;PositionAPI position;List<Department> cached=new ArrayList<Department>();int tick=0;Badges(FleetMemberAPI ship){this.ship=ship;}
+  final FleetMemberAPI ship;PositionAPI position;List<Department> cached=new ArrayList<Department>();int tick=0;AiSub.View aiView;Badges(FleetMemberAPI ship){this.ship=ship;}
   public void positionChanged(PositionAPI p){position=p;}public void advance(float a){}public void renderBelow(float a){}public void processInput(List<com.fs.starfarer.api.input.InputEventAPI> events){}public void buttonPressed(Object id){}
+  /** Specialisation silhouettes per developed subroutine plus empty slots; dim grey when the set is preserved but inactive. */
+  void renderAi(float alpha){
+   float radius=Math.max(3f,Math.min(5f,position.getWidth()*.07f)),spacing=radius*2.6f;
+   float x=position.getX()+position.getWidth()-4-radius-(AiSub.MAX_SUBS-1)*spacing,y=position.getY()+4+radius;
+   AiIcons.row(aiView.specs,AiSub.MAX_SUBS,x,y,radius,spacing,aiView.active?AiIcons.ACTIVE:AiIcons.INACTIVE,aiView.active?alpha:alpha*.7f);
+  }
   public void render(float alpha){
-   if(position==null)return;if(tick++%30==0)cached=departments(ship);List<Department> departments=cached;if(departments.isEmpty())return;
+   if(position==null)return;if(tick++%30==0){cached=departments(ship);aiView=AiSub.view(ship);}List<Department> departments=cached;if(departments.isEmpty()){if(aiView!=null)renderAi(alpha);return;}
    float size=Math.max(5,Math.min(9,Math.min(position.getWidth()*.14f,(position.getWidth()-4)/departments.size()-2)));
    GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
    try{

@@ -54,6 +54,14 @@
       "nc_portrait_yara_sen": "graphics/portraits/notablecrews/yara_sen.png"
     },
     "kete_icons": {
+      "kete_ic_ai_tactical": "graphics/notablecrews/icons/ai_tactical.png",
+      "kete_ic_ai_navigation": "graphics/notablecrews/icons/ai_navigation.png",
+      "kete_ic_ai_repair": "graphics/notablecrews/icons/ai_repair.png",
+      "kete_ic_ai_fighters": "graphics/notablecrews/icons/ai_fighters.png",
+      "kete_ic_ai_phase": "graphics/notablecrews/icons/ai_phase.png",
+      "kete_ic_ai_resource": "graphics/notablecrews/icons/ai_resource.png",
+      "kete_ic_ai_sensors": "graphics/notablecrews/icons/ai_sensors.png",
+      "kete_ic_ai_ew": "graphics/notablecrews/icons/ai_ew.png",
       "kete_ic_dept_command": "graphics/notablecrews/icons/dept_command.png",
       "kete_ic_dept_engineering": "graphics/notablecrews/icons/dept_engineering.png",
       "kete_ic_dept_navigation": "graphics/notablecrews/icons/dept_navigation.png",

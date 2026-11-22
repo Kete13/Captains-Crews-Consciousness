@@ -1,0 +1,7 @@
+{
+  "_comment": "Pool for AI subroutine portraits (issue 48). The gamma core's own portrait is always included. Faction files here contribute every portrait they list when the mod providing them is installed. Missing files are skipped.",
+  "factionFiles": [
+    "data/world/factions/ai_all.faction"
+  ],
+  "portraits": []
+}

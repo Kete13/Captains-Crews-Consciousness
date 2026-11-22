@@ -5,6 +5,16 @@ lh_debugMode,Enable debug mode,Boolean,false,,Shows the hero debug console in ba
 lh_addMillionCredits,"Add 1,000,000 credits (toggle and save)",Boolean,false,,Enable debug mode in a loaded campaign. Change this button in either direction and save settings to add exactly 1 million credits once. Saving without changing it does nothing. No credits are granted on loading a campaign or changing settings from the main menu.,,,Debug
 kete_crewHeader,Command Crew,Header,Command Crew,,,,,Command Crew
 kete_officersPerShip,Officers per ship,Int,6,,Maximum Command Crew that can serve on one ship (one per department). Default 6. Lowering it keeps existing assignments but only the first N assigned officers are active on each ship.,1,6,Command Crew
+kete_aiHeader,AI Subroutines,Header,AI Subroutines,,,,,Command Crew
+kete_ai_eligibleDays,Service days before a subroutine can be developed,Int,60,,Active days an AI core must serve on one ship before each development can be authorised. Resets after each authorisation.,1,730,Command Crew
+kete_ai_devDays1,Development days: first subroutine,Int,30,,Days to develop the first subroutine.,1,730,Command Crew
+kete_ai_devDays2,Development days: second subroutine,Int,60,,Days to develop the second subroutine.,1,730,Command Crew
+kete_ai_devDays3,Development days: third subroutine,Int,90,,Days to develop the third subroutine.,1,730,Command Crew
+kete_ai_credits1,Credits: first subroutine,Int,15000,,Credits charged up front. Also costs 1 Gamma Core.,0,10000000,Command Crew
+kete_ai_credits2,Credits: second subroutine,Int,30000,,Credits charged up front. Also costs 1 Gamma Core.,0,10000000,Command Crew
+kete_ai_credits3,Credits: third subroutine,Int,60000,,Credits charged up front. Also costs 1 Beta Core.,0,10000000,Command Crew
+kete_ai_upkeepPct,Supply upkeep per subroutine (percent),Int,10,,Added to supply maintenance per installed subroutine on automated hulls only. Default 10.,0,50,Command Crew
+kete_ai_mitigationPct,Automation penalty reduction per subroutine (percent),Int,10,,Share of the original Automation penalty removed per subroutine. The total is capped at 30 percent.,0,30,Command Crew
 kete_rec_header,Generic recruitment,Header,Generic recruitment,,One offer per fleet activity. Changes affect future unclaimed events and visits.,,,Recruitment
 kete_rec_battleChance,Base battle recruitment chance (percent),Double,30,,"Effective recruitment chance is twice this base percentage (maximum 100 percent). Applies to existing saved settings and future rolls. Percentage for future decisions only. Station chance is shared across bar, office and contacts; bar share selects the primary venue.",0,100,Recruitment
 kete_rec_salvageChance,Base salvage recruitment chance (percent),Double,25,,"Effective recruitment chance is half this base percentage (maximum 100 percent). Applies to existing saved settings and future rolls. Percentage for future decisions only. Station chance is shared across bar, office and contacts; bar share selects the primary venue.",0,100,Recruitment
@@ -38,3 +48,4 @@ kete_rec_exploration_SCIENCE,Exploration: Science and Intelligence weight,Double
 kete_rec_exploration_NAVIGATION,Exploration: Navigation weight,Double,20,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_exploration_OPERATIONS,Exploration: Operations and Logistics weight,Double,10,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_exploration_PERSONNEL,Exploration: Medical and Personnel weight,Double,10,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_ai_selftest,AI Subroutines self-test (throwaway save only),Boolean,false,,"Testing aid. When on, pressing Ctrl+Shift+F9 on the campaign map adds one temporary ship, tests AI Subroutines against the real game and removes it again. Writes a report to starsector.log and saves/common/kete_ai_selftest.txt. Use a throwaway save. Reload the save after changing this setting.",,,Command Crew
