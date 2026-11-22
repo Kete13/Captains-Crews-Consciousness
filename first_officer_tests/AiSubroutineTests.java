@@ -59,6 +59,7 @@ public class AiSubroutineTests extends BridgeCrewTests {
   ok(AiSub.eligibleCore(core("c4","omega_core"))&&AiSub.eligibleCore(core("c4b","seraph_core")),"other AI core types are eligible, keyed by their internal id");
   ok(!AiSub.eligibleCore(core("c5",null))&&!AiSub.eligibleCore(core("c6",""))&&!AiSub.eligibleCore(null),"humans, empty ids and null are not");
   ok(AiSub.strength("alpha_core")>AiSub.strength("beta_core")&&AiSub.strength("beta_core")>AiSub.strength("gamma_core"),"core grade scales bonus strength");
+  ok(AiSub.strength("omega_core")>AiSub.strength("alpha_core")&&AiSub.strength("seraph_core")==AiSub.strength("gamma_core")&&AiSub.strength(null)==1f,"omega is stronger than alpha; other modded and unknown cores use the base strength");
   ok("Gamma Core".equals(AiSub.coreName("gamma_core"))&&"Omega Core".equals(AiSub.coreName("omega_core"))&&"Seraph Core".equals(AiSub.coreName("seraph_core"))&&"AI core".equals(AiSub.coreName(null)),"core names come from the stable type id");
   Ship human=new Ship("human",HullSize.CRUISER);ok(!AiSub.eligibleShip(human.api)&&AiSub.subsFor(human.api).isEmpty(),"human-captained ship has no subroutines");
  }
@@ -331,6 +332,10 @@ public class AiSubroutineTests extends BridgeCrewTests {
   close(plain.stats.api.getAutofireAimAccuracy().getModifiedValue(),100.15f,"Tactical Coordination improves autofire accuracy");close(plain.stats.api.getAcceleration().getModifiedValue(),110,"Predictive Navigation improves acceleration");
   // Bonus scales with core grade but never with development.
   world();Ship alpha=aiShip("alpha",core("alpha_c","alpha_core"));days(1);AiSub.find(alpha.api).subs.add("tactical");alpha.api.updateStats();close(alpha.stats.api.getAutofireAimAccuracy().getModifiedValue(),100.225f,"alpha cores strengthen fixed bonuses");
+  Ship omega=aiShip("omega",core("omega_c","omega_core"));days(1);AiSub.find(omega.api).subs.add("tactical");omega.api.updateStats();close(omega.stats.api.getAutofireAimAccuracy().getModifiedValue(),100.2625f,"omega cores strengthen fixed bonuses more than alpha");
+  Ship seraph=aiShip("seraph",core("seraph_c","seraph_core"));days(1);AiSub.find(seraph.api).subs.add("tactical");seraph.api.updateStats();close(seraph.stats.api.getAutofireAimAccuracy().getModifiedValue(),100.15f,"a modded core such as Seraph gets the base strength");
+  // Every effect stays sane at the strongest grade: no multiplier reaches zero or goes negative.
+  for(AiSub.Spec spec:AiSub.Spec.values()){Ship all=aiShip("omega_"+spec.id(),core("omega_"+spec.id(),"omega_core"));days(1);AiSub.find(all.api).subs.add(spec.id());all.api.updateStats();ok(all.stats.api.getSuppliesPerMonth().getModifiedValue()>0&&all.stats.api.getEmpDamageTakenMult().getModifiedValue()>0&&all.stats.api.getCombatEngineRepairTimeMult().getModifiedValue()>0&&all.stats.api.getFighterRefitTimeMult().getModifiedValue()>0&&all.stats.api.getPhaseCloakUpkeepCostBonus().computeEffective(1f)>0,"omega "+spec.id()+" leaves every multiplier positive");}
   // Every specialisation applies and clears fully.
   for(AiSub.Spec sp:AiSub.Spec.values()){world();Ship one=aiShip("one_"+sp.id(),core("one_c_"+sp.id(),"gamma_core"));days(1);AiSub.find(one.api).subs.add(sp.id());one.api.updateStats();
    boolean changed=false;MutableShipStatsAPI o=one.stats.api;changed|=o.getAutofireAimAccuracy().getModifiedValue()!=100||o.getAcceleration().getModifiedValue()!=100||o.getCombatEngineRepairTimeMult().getModifiedValue()!=100||o.getFighterRefitTimeMult().getModifiedValue()!=100||o.getPhaseCloakUpkeepCostBonus().computeEffective(100)!=100||o.getSuppliesPerMonth().getModifiedValue()!=100||o.getSensorStrength().getModifiedValue()!=100||o.getDynamic().getMod(Stats.ELECTRONIC_WARFARE_FLAT).computeEffective(0)!=0;

@@ -95,8 +95,8 @@ public class AiSub {
   return p!=null&&p.isAICore()&&p.getAICoreId()!=null&&!p.getAICoreId().isEmpty();
  }
  public static boolean eligibleShip(FleetMemberAPI m){return m!=null&&!m.isFighterWing()&&!m.isStation()&&eligibleCore(m.getCaptain());}
- /** Fixed bonus scale by core grade; the three-slot cap never changes. */
- public static float strength(String coreId){return "alpha_core".equals(coreId)?1.5f:"beta_core".equals(coreId)?1.25f:1f;}
+ /** Fixed bonus scale by core grade (gamma 1.0, beta 1.25, alpha 1.5, omega 1.75; other modded cores such as Seraph 1.0); the three-slot cap never changes. */
+ public static float strength(String coreId){return "omega_core".equals(coreId)?1.75f:"alpha_core".equals(coreId)?1.5f:"beta_core".equals(coreId)?1.25f:1f;}
  public static String coreName(String id){
   if("alpha_core".equals(id))return "Alpha Core";if("beta_core".equals(id))return "Beta Core";if("gamma_core".equals(id))return "Gamma Core";if(id==null)return "AI core";
   try{if(Global.getSettings()!=null&&Global.getSettings().getCommoditySpec(id)!=null)return Global.getSettings().getCommoditySpec(id).getName();}catch(Throwable ignored){}
