@@ -28,7 +28,7 @@ public class AiPersonalityTests extends AiSubroutineTests {
  static Ship ship(String id,Core c){Ship s=new Ship(id,HullSize.CRUISER);s.captain=c==null?person(false):c.api;return s;}
  static void setup()throws Exception{
   AiVarietyTests.setup(false);
-  world();AiPersonality.storage=id->where.containsKey(id)?where.get(id):AiSub.NOT_FOUND;where.clear();persistent.remove(AiPersonality.KEY);Core.n=0;
+  world();AiPersonality.storage=id->where.containsKey(id)?where.get(id):AiSub.NOT_FOUND;where.clear();AiPersonality.defaults.clear();persistent.remove(AiPersonality.KEY);Core.n=0;
  }
  static String read(String path){return AiVarietyTests.read(path);}
  static void serve(int days){for(int i=0;i<days;i++)AiPersonality.advance(1f);}
@@ -260,6 +260,62 @@ public class AiPersonalityTests extends AiSubroutineTests {
   ok(read("src/legendaryhulls/HeroPlugin.java").contains("LegendRecruitment.syncLimit();"),"existing saves get their slots on load");
   for(String f:new String[]{"LegendDialog","GroupMissions","LegendIntel","LegendDebugBarEvent"})ok(!read("src/legendaryhulls/"+f+".java").contains("command limit"),"no text still promises reserve in "+f);
  }
+ static AiSub.Record legacySet(Ship s,String... subs){AiSub.Record r=AiSub.ensure(s.api);for(String x:subs)r.subs.add(x);return r;}
+ static void boundSubroutines()throws Exception{
+  setup();AiSub.storage=r->where.containsKey(r.ship)?where.get(r.ship):AiSub.NOT_FOUND;
+  // An unbound core keeps its legacy set, exactly as before.
+  Core ca=gamma("A");Ship a=ship("shipA",ca);AiSub.Record legacy=legacySet(a,"tactical","repair");
+  ok(legacy.personality==null&&AiSub.find(a.api)==legacy&&AiSub.count(a.api)==2,"an unbound core uses the legacy set (ship + core type)");
+  int before=AiSub.state().records.size();days(3);ok(AiSub.state().records.size()==before&&AiSub.find(a.api)==legacy,"existing records are unchanged until the player acts");
+  // A personality gets its own set; the legacy one is kept, inactive.
+  AiPersonality.Person p=make("gamma_core","Verity",gp(3),"cautious"),q=make("gamma_core","Quill",gp(5),"steady");
+  ok(AiPersonality.invoke(p.id,a.api)==null,"invoke");AiSub.Record pr=AiSub.find(a.api);
+  ok(pr==null||pr!=legacy,"a personality does not use the legacy set");days(1);pr=AiSub.find(a.api);
+  ok(pr!=null&&pr!=legacy&&p.id.equals(pr.personality)&&pr.subs.isEmpty()&&AiSub.count(a.api)==0,"a personality starts with its own empty set on this ship");
+  ok(legacy.subs.size()==2&&legacy.personality==null&&AiSub.recordsFor(a.api).contains(legacy)&&!legacy.active,"the legacy set is preserved and inactive");
+  ok(AiSub.adoptionOffer(a.api)==legacy,"the personality is offered the existing set");
+  // Declining keeps it with the core and never asks this personality again.
+  AiSub.keepLegacy(a.api);ok(AiSub.adoptionOffer(a.api)==null&&legacy.asked.contains(p.id),"declining records the answer");
+  ok("There is nothing to adopt.".equals(AiSub.adopt(a.api)),"adopting after declining is refused");
+  AiSub.Record pset=pr;pset.subs.add("navigation");
+  AiPersonality.detach(a.api);ok(AiSub.find(a.api)==legacy&&AiSub.count(a.api)==2,"detached: the core's legacy set is back");
+  ok(AiPersonality.invoke(p.id,a.api)==null&&AiSub.find(a.api)==pset&&AiSub.count(a.api)==1&&AiSub.adoptionOffer(a.api)==null,"re-invoking the same personality reunites it with its set and does not ask again");
+  AiPersonality.detach(a.api);
+  // Another personality is a different owner: it is offered the set, and may adopt it once.
+  ok(AiPersonality.invoke(q.id,a.api)==null&&AiSub.adoptionOffer(a.api)==legacy,"a different personality is offered the existing set");
+  days(1);int records=AiSub.state().records.size();
+  ok(AiSub.adopt(a.api)==null&&legacy.personality.equals(q.id)&&AiSub.find(a.api)==legacy&&AiSub.count(a.api)==2&&AiSub.state().records.size()<=records,"adoption gives the personality the whole set");
+  {int mine=0;for(AiSub.Record x:AiSub.recordsFor(a.api))if(q.id.equals(x.personality))mine++;ok(mine==1,"adoption leaves exactly one set for the personality on this ship: "+mine);}
+  ok(AiSub.adoptionOffer(a.api)==null&&"There is nothing to adopt.".equals(AiSub.adopt(a.api)),"a set is adopted only once");
+  AiPersonality.detach(a.api);
+  AiSub.Record fresh=AiSub.find(a.api);ok(fresh==null||(fresh!=legacy&&fresh.personality==null&&fresh.subs.isEmpty()),"after detaching, the unbound core no longer owns the adopted set");
+  Core cr=gamma("R");Ship r=ship("shipR",cr);AiPersonality.Person third=make("gamma_core","Rook",gp(7),"aggressive");legacySet(r,"tactical");
+  AiPersonality.invoke(third.id,r.api);AiSub.adopt(r.api);AiPersonality.detach(r.api);AiPersonality.invoke(q.id,r.api);
+  ok(AiSub.adoptionOffer(r.api)==null,"a personality that already has sets elsewhere is not forced onto this ship's sets, and an adopted set is never offered twice");
+  // Moving a personality: the set stays behind; the new ship has an independent set; returning reunites.
+  AiPersonality.detach(a.api);AiPersonality.detach(r.api);
+  AiPersonality.invoke(q.id,a.api);AiSub.Record onA=AiSub.find(a.api);ok(onA==legacy,"Quill's set is on ship A");
+  AiPersonality.detach(a.api);Core cb=gamma("B");Ship b=ship("shipB",cb);AiPersonality.invoke(q.id,b.api);days(1);AiSub.Record onB=AiSub.find(b.api);
+  ok(onB!=null&&onB!=onA&&onB.subs.isEmpty()&&q.id.equals(onB.personality)&&onB.ship.equals("shipB"),"the new ship gets an independent set");
+  ok(onA.subs.size()==2&&!onA.active&&onA.ship.equals("shipA"),"the original set stays on its ship, inactive");
+  onB.subs.add("navigation");AiPersonality.detach(b.api);AiPersonality.invoke(q.id,a.api);days(1);ok(AiSub.find(a.api)==onA&&AiSub.count(a.api)==2,"returning to the original ship reunites the personality with its set");
+  ok(onB.subs.size()==1&&!onB.active&&AiSub.recordsFor(b.api).contains(onB),"the other ship's set is preserved");
+  // Removing the core never deletes a personality-bound set.
+  commodities.put("gamma_core",0f);String err=AiCores.remove(a.api);days(2);AiPersonality.reconcile();AiSub.reconcile();
+  ok(err==null&&AiSub.state().records.contains(onA)&&onA.subs.size()==2,"removing the core keeps the personality's set");
+  // Ship loss destroys that ship's sets; the personality survives.
+  where.put("shipB",AiSub.NOT_FOUND);fleet.remove(b.api);for(int i=0;i<3;i++){AiSub.reconcile();AiPersonality.reconcile();}
+  ok(!AiSub.state().records.contains(onB)&&AiSub.state().records.contains(onA)&&AiPersonality.get(q.id)!=null,"losing a ship destroys its sets only; the personality survives");
+  // A captain carried over from the standalone variety mod keeps its subroutines (not a new invocation).
+  Core old=gamma("Legacy");old.mem.put("$aiPortraitVarietyAssigned",true);old.portrait=gp(2);Ship os=ship("oldship",old);AiSub.Record oldSet=legacySet(os,"repair");
+  AiPersonality.reconcile();AiPersonality.Person carried=AiPersonality.on(os.api);
+  ok(carried!=null&&AiSub.find(os.api)==oldSet&&oldSet.personality.equals(carried.id)&&AiSub.count(os.api)==1,"a migrated captain keeps its subroutines automatically");
+  String board=read("src/kete/fo/CrewBoard.java");
+  ok(board.contains("\"aip:adopt\"")&&board.contains("\"aip:keep\"")&&board.contains("AiSub.adoptionOffer(ship)"),"the AI Ships panel asks the player to adopt or keep");
+  // Old saves: a record without the new fields behaves as a legacy set.
+  AiSub.Record oldSave=new AiSub.Record();oldSave.asked=null;oldSave.coreType="gamma_core";oldSave.ship="old";AiSub.state().records.add(oldSave);AiSub.state();
+  ok(oldSave.personality==null&&oldSave.asked!=null,"records saved before this change load as legacy sets");
+ }
  static void dialogSprite()throws Exception{
   float[] a=AiPersonalityDialog.fit(200,100,140),b=AiPersonalityDialog.fit(50,100,140),c=AiPersonalityDialog.fit(0,0,140),d=AiPersonalityDialog.fit(-1,30,140);
   ok(Math.abs(a[0]-140)<.01&&Math.abs(a[1]-70)<.01,"a wide sprite fits the box keeping its shape");
@@ -335,7 +391,7 @@ public class AiPersonalityTests extends AiSubroutineTests {
  }
 
  public static void main(String[] args)throws Exception{
-  init();classification();generating();invokeAndDetach();rules();development();enemies();named();dialogSprite();captainLimit();legacy();reconcileRules();lossAndStorage();duplicateClaims();savedState();tabs();cores();
+  init();classification();generating();invokeAndDetach();rules();development();enemies();named();dialogSprite();captainLimit();boundSubroutines();legacy();reconcileRules();lossAndStorage();duplicateClaims();savedState();tabs();cores();
   System.out.println("PASS: "+checks+" ai personality checks");
  }
 }

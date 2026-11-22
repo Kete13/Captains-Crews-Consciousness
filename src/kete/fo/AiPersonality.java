@@ -194,6 +194,7 @@ public final class AiPersonality {
   remember(core);apply(p,core);
   note(p,"Took command of "+m.getShipName()+".");
   AiSub.tell("AI Personality: "+p.name+" is now captain of "+m.getShipName()+".");
+  if(AiSub.adoptionOffer(m)!=null)AiSub.tell("AI Subroutines: "+p.name+" can adopt the existing "+AiSub.coreName(p.coreType)+" subroutines on "+m.getShipName()+". Decide in Intel > Command Crew > AI Ships.");
   Plugin.Sync.signatures.remove(m.getId());
   return null;
  }
@@ -308,6 +309,7 @@ public final class AiPersonality {
    if(original!=null)mem.set(ORIG_PERSONALITY,original);
    Person p=create(c,core.getAICoreId());p.status=ACTIVE;p.shipId=m.getId();p.shipName=m.getShipName();note(p,"Carried over from the portrait variety mod on "+m.getShipName()+".");
    apply(p,core);
+   AiSub.adopt(m);// carrying over a captain the player already had is not a new invocation: its subroutines stay with it
    AiSub.tell("AI Personality: "+p.name+" (existing "+AiSub.coreName(p.coreType)+" captain on "+m.getShipName()+") is now on your personality roster.");
   }
  }

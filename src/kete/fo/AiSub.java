@@ -64,6 +64,10 @@ public class AiSub {
   public boolean offered;
   /** Consecutive checks in which the ship was found nowhere; one missed frame must never destroy a pairing. */
   public int missing;
+  /** Personality id this set belongs to (with {@code ship} and {@code coreType}); null is the legacy set of an unbound core (#48). */
+  public String personality;
+  /** Personality ids that were already offered this legacy set, so each is asked once. */
+  public List<String> asked=new ArrayList<String>();
  }
  public static class State{public int version=1;public List<Record> records=new ArrayList<Record>();}
 
@@ -74,7 +78,7 @@ public class AiSub {
   Object value=data.get(KEY);
   if(!(value instanceof State)){value=new State();data.put(KEY,value);}
   State s=(State)value;if(s.records==null)s.records=new ArrayList<Record>();
-  for(Record r:s.records){if(r.subs==null)r.subs=new ArrayList<String>();if(r.portraits==null)r.portraits=new LinkedHashMap<String,String>();}
+  for(Record r:s.records){if(r.subs==null)r.subs=new ArrayList<String>();if(r.portraits==null)r.portraits=new LinkedHashMap<String,String>();if(r.asked==null)r.asked=new ArrayList<String>();}
   return s;
  }
 
@@ -105,12 +109,23 @@ public class AiSub {
  }
 
  // ---- records and binding -------------------------------------------------------------------
- /** The record of the core type currently installed on this ship (the only one that can be active), or null. */
+ /** Id of the personality currently on this ship's core, or null for an unbound core. */
+ static String personalityOf(FleetMemberAPI m){AiPersonality.Person p=AiPersonality.on(m);return p==null?null:p.id;}
+ static boolean same(String a,String b){return a==null?b==null:a.equals(b);}
+ /**
+  * The record of the installed core: with a personality it is that personality's set on this ship, otherwise the legacy set of the
+  * core type (the only record that can be active), or null.
+  */
  public static Record find(FleetMemberAPI m){
   State s=state();if(s==null||m==null||!eligibleShip(m))return null;
-  String type=m.getCaptain().getAICoreId();
-  for(Record r:s.records)if(m.getId().equals(r.ship)&&type.equals(r.coreType))return r;
+  String type=m.getCaptain().getAICoreId(),who=personalityOf(m);
+  for(Record r:s.records)if(m.getId().equals(r.ship)&&type.equals(r.coreType)&&same(r.personality,who))return r;
   return null;
+ }
+ /** Display name of a set's owner: the personality, or the core type for a legacy set. */
+ public static String owner(Record r){
+  if(r.personality!=null){AiPersonality.Person p=AiPersonality.get(r.personality);if(p!=null)return p.name;}
+  return r.coreName;
  }
  /** Every record kept for this ship, active or not: one per core type that has ever been developed on it. */
  public static List<Record> recordsFor(FleetMemberAPI m){
@@ -121,7 +136,7 @@ public class AiSub {
  public static boolean hasSets(FleetMemberAPI m){for(Record r:recordsFor(m))if(!r.subs.isEmpty()||r.dev!=null)return true;return false;}
  static Record ensure(FleetMemberAPI m){
   Record r=find(m);if(r!=null)return r;State s=state();if(s==null)return null;
-  r=new Record();r.core=m.getCaptain().getId();r.coreType=m.getCaptain().getAICoreId();r.coreName=coreName(r.coreType);r.ship=m.getId();r.shipName=m.getShipName();r.active=true;
+  r=new Record();r.core=m.getCaptain().getId();r.coreType=m.getCaptain().getAICoreId();r.coreName=coreName(r.coreType);r.personality=personalityOf(m);r.ship=m.getId();r.shipName=m.getShipName();r.active=true;
   s.records.add(r);return r;
  }
  public static int count(FleetMemberAPI m){return subsFor(m).size();}
@@ -162,7 +177,7 @@ public class AiSub {
    if(where==NOT_FOUND){
     if(++r.missing<MISSING_LIMIT)continue;
     it.remove();
-    if(!r.subs.isEmpty()||r.dev!=null)tell("AI Subroutines: "+r.coreName+" set on "+(r.shipName==null?"a ship":r.shipName)+" - the ship was lost. "+r.subs.size()+" developed subroutine"+(r.subs.size()==1?"":"s")+(r.dev!=null?" and the development in progress":"")+" destroyed with it.");
+    if(!r.subs.isEmpty()||r.dev!=null)tell("AI Subroutines: "+owner(r)+" set on "+(r.shipName==null?"a ship":r.shipName)+" - the ship was lost. "+r.subs.size()+" developed subroutine"+(r.subs.size()==1?"":"s")+(r.dev!=null?" and the development in progress":"")+" destroyed with it.");
     Plugin.Sync.signatures.remove(r.ship);
    }else r.missing=0;
   }
@@ -170,13 +185,46 @@ public class AiSub {
 
  /** Announces, once, when a set switches between active and inactive because the installed core changed. */
  static void transition(Record r,FleetMemberAPI m){
-  PersonAPI c=m.getCaptain();boolean now=eligibleCore(c)&&r.coreType!=null&&r.coreType.equals(c.getAICoreId());
+  PersonAPI c=m.getCaptain();boolean now=eligibleCore(c)&&r.coreType!=null&&r.coreType.equals(c.getAICoreId())&&same(r.personality,personalityOf(m));
   if(now==r.active)return;
   r.active=now;Plugin.Sync.signatures.remove(r.ship);
   if(r.subs.isEmpty()&&r.dev==null)return;
   String ship=m.getShipName();
-  if(now)tell("AI Subroutines: "+r.coreName+" reinstalled on "+ship+". "+r.subs.size()+" subroutine"+(r.subs.size()==1?"":"s")+" reactivated"+(r.dev!=null?"; development resumes with "+(int)Math.ceil(r.dev.left)+" days remaining":"")+".");
-  else tell("AI Subroutines: "+r.coreName+" removed from "+ship+". Its "+r.subs.size()+" subroutine"+(r.subs.size()==1?" is":"s are")+" inactive but preserved"+(r.dev!=null?"; development paused with "+(int)Math.ceil(r.dev.left)+" of "+(int)r.dev.total+" days remaining":"")+". Reinstall a "+r.coreName+" to reactivate.");
+  if(now)tell("AI Subroutines: "+owner(r)+(r.personality==null?" reinstalled on ":" back on ")+ship+". "+r.subs.size()+" subroutine"+(r.subs.size()==1?"":"s")+" reactivated"+(r.dev!=null?"; development resumes with "+(int)Math.ceil(r.dev.left)+" days remaining":"")+".");
+  else tell("AI Subroutines: "+owner(r)+" removed from "+ship+". Its "+r.subs.size()+" subroutine"+(r.subs.size()==1?" is":"s are")+" inactive but preserved"+(r.dev!=null?"; development paused with "+(int)Math.ceil(r.dev.left)+" of "+(int)r.dev.total+" days remaining":"")+". "+(r.personality==null?"Reinstall a "+r.coreName:"Put "+owner(r)+" back on this ship with a "+r.coreName)+" to reactivate.");
+ }
+
+ // ---- adopting a legacy set into a personality (#63) -----------------------------------------------
+ /** The legacy (unbound) set on this ship that holds something worth adopting, or null. */
+ static Record legacySet(FleetMemberAPI m){
+  State s=state();if(s==null||m==null||!eligibleShip(m))return null;String type=m.getCaptain().getAICoreId();
+  for(Record r:s.records)if(m.getId().equals(r.ship)&&type.equals(r.coreType)&&r.personality==null&&(!r.subs.isEmpty()||r.dev!=null))return r;
+  return null;
+ }
+ /**
+  * The legacy set that the personality now on this ship could adopt, or null: needs an active personality, a legacy set of the same
+  * core type with content, no earlier answer for this personality, and no set of its own on this ship yet. Never automatic.
+  */
+ public static Record adoptionOffer(FleetMemberAPI m){
+  String who=personalityOf(m);if(who==null)return null;
+  Record legacy=legacySet(m);if(legacy==null||legacy.asked.contains(who))return null;
+  for(Record r:recordsFor(m))if(who.equals(r.personality)&&r.coreType.equals(legacy.coreType)&&(!r.subs.isEmpty()||r.dev!=null))return null;
+  return legacy;
+ }
+ /** The player agrees: the legacy set becomes this personality's set (once; it is no longer a legacy set). Returns an error text, or null. */
+ public static String adopt(FleetMemberAPI m){
+  Record legacy=adoptionOffer(m);if(legacy==null)return "There is nothing to adopt.";
+  String who=personalityOf(m);State s=state();
+  Iterator<Record> it=s.records.iterator();
+  while(it.hasNext()){Record r=it.next();if(r!=legacy&&m.getId().equals(r.ship)&&who.equals(r.personality)&&r.coreType.equals(legacy.coreType)&&r.subs.isEmpty()&&r.dev==null)it.remove();}
+  legacy.personality=who;legacy.asked=new ArrayList<String>();legacy.active=true;
+  Plugin.Sync.signatures.remove(m.getId());
+  tell("AI Subroutines: "+owner(legacy)+" adopted the "+legacy.subs.size()+" subroutine"+(legacy.subs.size()==1?"":"s")+" on "+m.getShipName()+".");
+  return null;
+ }
+ /** The player declines: the legacy set stays with the unbound core and this personality is not asked again. */
+ public static void keepLegacy(FleetMemberAPI m){
+  Record legacy=adoptionOffer(m);if(legacy==null)return;legacy.asked.add(personalityOf(m));
  }
 
  // ---- development ---------------------------------------------------------------------------
@@ -192,7 +240,7 @@ public class AiSub {
   if(cargo.getCommodityQuantity(core)<1f)return "You need 1 "+coreName(core)+".";
   cargo.getCredits().subtract(price);cargo.removeCommodity(core,1f);
   Dev d=new Dev();d.slot=slot;d.total=d.left=devDays(slot);r.dev=d;r.offered=true;r.service=0;
-  tell("AI Subroutines: development authorised for "+m.getShipName()+" ("+r.coreName+"): "+price+" credits and 1 "+coreName(core)+", "+devDays(slot)+" days.");
+  tell("AI Subroutines: development authorised for "+m.getShipName()+" ("+owner(r)+"): "+price+" credits and 1 "+coreName(core)+", "+devDays(slot)+" days.");
   return null;
  }
  /** What is still missing to pay for the next subroutine, e.g. "1200 more credits and 1 Beta Core"; null when it can be paid. */
@@ -233,7 +281,7 @@ public class AiSub {
   r.subs.add(pick.id());
   AiPortraits.assign(r,pick,random);
   Plugin.Sync.signatures.remove(r.ship);
-  tell("AI Subroutines: "+r.coreName+" on "+m.getShipName()+" developed "+pick.title+" ("+r.subs.size()+"/"+MAX_SUBS+"): "+pick.effect+".");
+  tell("AI Subroutines: "+owner(r)+" on "+m.getShipName()+" developed "+pick.title+" ("+r.subs.size()+"/"+MAX_SUBS+"): "+pick.effect+".");
  }
 
  // ---- compatibility and weighting -----------------------------------------------------------
@@ -379,7 +427,7 @@ public class AiSub {
   List<String> out=new ArrayList<String>();Record active=find(m);
   if(active!=null){
    Record r=active;
-   out.add(r.coreName+" ("+r.subs.size()+"/"+MAX_SUBS+" subroutines) - bound to this ship and core type");
+   out.add(owner(r)+" ("+r.subs.size()+"/"+MAX_SUBS+" subroutines) - bound to this ship and "+(r.personality==null?"core type":"this personality"));
    for(int i=0;i<MAX_SUBS;i++){
     if(i<r.subs.size()){Spec sp=Spec.of(r.subs.get(i));out.add((i+1)+". "+(sp==null?r.subs.get(i):sp.title+": "+sp.effect));}
     else out.add((i+1)+". (empty)");
@@ -393,11 +441,11 @@ public class AiSub {
    else if(r.subs.size()>=MAX_SUBS)out.add("All subroutine slots filled.");
    else if(r.service>=eligibleDays()){out.add("Eligible: "+credits(r.subs.size())+" credits + 1 "+coreName(coreCost(r.subs.size()))+", "+devDays(r.subs.size())+" days.");String lack=shortfall(r.subs.size());if(lack!=null)out.add("Cannot afford yet: still need "+lack+".");}
    else out.add("Eligible in "+(int)Math.ceil(eligibleDays()-r.service)+" days of service.");
-   if(!r.subs.isEmpty()||r.dev!=null)out.add("Removing this core deactivates these subroutines and pauses development. They stay on this ship and return when a "+r.coreName+" is reinstalled.");
+   if(!r.subs.isEmpty()||r.dev!=null)out.add("Removing this core deactivates these subroutines and pauses development. They stay on this ship and return when "+(r.personality==null?"a "+r.coreName+" is reinstalled.":owner(r)+" returns to this ship."));
   }
   for(Record r:recordsFor(m)){
    if(r==active||(r.subs.isEmpty()&&r.dev==null))continue;
-   out.add("Inactive: "+r.coreName+" set ("+r.subs.size()+"/"+MAX_SUBS+"): "+(r.subs.isEmpty()?"none developed":names(r.subs))+". Preserved; reinstall a "+r.coreName+" to reactivate."+(r.dev!=null?" Development paused with "+(int)Math.ceil(r.dev.left)+" of "+(int)r.dev.total+" days remaining.":""));
+   out.add("Inactive: "+owner(r)+" set ("+r.subs.size()+"/"+MAX_SUBS+"): "+(r.subs.isEmpty()?"none developed":names(r.subs))+". Preserved; "+(r.personality==null?"reinstall a "+r.coreName:"return "+owner(r)+" to this ship")+" to reactivate."+(r.dev!=null?" Development paused with "+(int)Math.ceil(r.dev.left)+" of "+(int)r.dev.total+" days remaining.":""));
   }
   return out;
  }
