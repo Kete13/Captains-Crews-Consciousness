@@ -20,7 +20,7 @@ fixed subroutines for that ship and that core **type**.
 | Costs | 15,000 credits + 1 gamma core / 30,000 + 1 gamma core / 60,000 + 1 beta core, paid up front. 30 / 60 / 90 days. All tunable. |
 | Affordability | If you cannot pay, the offer dialog says exactly what is missing and disables Authorise. |
 | Generation | Chosen when development **completes**, weighted by hull and core, never repeating, never incompatible. |
-| Bonuses | Fixed, no levelling. Core grade scales strength (gamma 1.0, beta 1.25, alpha 1.5) but never the 3-slot cap. |
+| Bonuses | Fixed, no levelling. Core grade scales strength (gamma 1.0, beta 1.25, alpha 1.5, omega 1.75; other modded cores such as Seraph 1.0) but never the 3-slot cap. |
 
 ## Portraits
 
@@ -98,7 +98,7 @@ and effects as the player.
 
 ## Judgement calls to confirm
 
-1. Any AI core type with an id is eligible; strength is 1.0 unless beta (1.25) or alpha (1.5).
+1. Any AI core type with an id is eligible; strength is 1.0 unless beta (1.25), alpha (1.5) or omega (1.75, above alpha, maintainer decision).
 2. Development and service pause while a ship is mothballed (the issue is silent).
 3. A ship sold or transferred away loses its sets after 3 missing checks. This prevents duplicating sets by
    selling and rebuying; say if you would rather keep them.
