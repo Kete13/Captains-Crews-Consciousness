@@ -64,7 +64,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   List<FleetCommand.Fleet> all=FleetCommand.fleets();return all.get(all.size()-1);
  }
 
- public static void main(String[] a)throws Exception{rules();creation();orders();ticks();rejoin();reabsorb();persistence();integration();intel();wiring();funds();missions();sweep();recovery();comms();doctrine();objectives();knowledge();System.out.println("PASS: "+checks+" fleet command checks");}
+ public static void main(String[] a)throws Exception{rules();creation();orders();ticks();rejoin();reabsorb();persistence();integration();intel();wiring();funds();missions();hyper();sweep();recovery();comms();doctrine();objectives();knowledge();System.out.println("PASS: "+checks+" fleet command checks");}
 
  static void rules()throws Exception{
   setup();Man a1=add("A"),a2=add("B"),core=new Man("Core",true);player.add(core.api);Man flag=add("Flag");flagship=flag.api;
@@ -320,6 +320,13 @@ public class FleetCommandTests extends BridgeCrewTests{
   FleetCommand.mission(f.id,"sweep","sysA","Sys A");h.arrived=true;FleetCommand.advance(1);h.arrived=true;
   h.threat=new FleetDoctrine.Threat(5f,3);FleetCommand.advance(1);ok(FleetCommand.RETREATING.equals(f.status)&&"sweep".equals(f.objType),"hostile forces make a sweeping fleet fall back but keep the sweep");
  }
+ static void hyper()throws Exception{
+  setup();Man a1=add("A");FleetCommand.Fleet f=make(a1);H h=live.get(f.id);
+  h.pos=new FleetCommand.Position("hyperspace","Hyperspace",0,0);
+  FleetCommand.issue(f,"mission","salvage","gone1","Vanished Derelict","salvage Vanished Derelict",0f);
+  FleetCommand.advance(.5f);
+  ok(FleetCommand.RECALLING.equals(f.status)&&said(f,"will not wait in hyperspace"),"a fleet whose target vanished in hyperspace heads for safety instead of idling there");
+ }
  static void missions()throws Exception{
   // Salvage: travel, visit once, carry the reward.
   setup();Man a1=add("A");FleetCommand.Fleet f=make(a1);H h=live.get(f.id);
@@ -373,6 +380,9 @@ public class FleetCommandTests extends BridgeCrewTests{
   ok(guard>0&&guard<gen,"unsupported targets are scouted before any loot is generated");
   int shipMark=world.indexOf("set(DONE_KEY,true);// flagged first"),shipAdd=world.indexOf("fleet.getFleetData().addFleetMember(member);\n    o.ships.add");
   ok(shipMark>0&&shipAdd>shipMark,"a derelict is flagged done before its ships are added, so its ships can only be taken once");
+  ok(world.contains("static SectorEntityToken sweepStart")&&world.contains("Tags.GATE")&&world.contains("start.getId()"),"a sweep starts from a gate (or jump point), not the star");
+  String dlg=AiVarietyTests.read("src/kete/fo/FleetCommandDialog.java");
+  ok(dlg.contains("MissionGrid.open")&&dlg.contains("\"cat:\"+c")&&dlg.contains("catch(Throwable e)"),"missions are chosen by kind, then from a grid, with a plain list as fallback");
   ok(world.contains("never reveal story secrets")&&world.contains("storyPointRecovery"),"a sweep never reveals story-critical finds and leaves story-point recoveries to the player");
   ok(world.contains("!e.isDiscoverable()")&&world.contains("isEnteredByPlayer()"),"only targets the player has already found are offered");
   ok(world.contains("player.getCargo().addAll(fleet.getCargo())"),"the cargo comes back with the ships");
@@ -517,7 +527,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   ok(world.contains("params.durationDays=Float.MAX_VALUE")&&world.contains("e.setDiscoverable(true)")&&world.contains("lh_persistent_hero_wreck")&&world.contains("e.removeTag(Tags.EXPIRES)"),"wrecks never expire, can be discovered, and legendary ones carry the existing persistence tag");
   int mark=world.indexOf("e.getMemoryWithoutUpdate().set(DONE_KEY,true);\n   member.getRepairTracker()"),addm=world.indexOf("fleet.getFleetData().addFleetMember(member);\n   legendaryhulls.HeroOwnership.mark");
   ok(mark>0&&addm>mark,"a wreck is flagged done before its ship is added to the fleet, so it can be recovered once");
-  ok(world.contains("e.isExpired()||e.getMemoryWithoutUpdate().getBoolean(DONE_KEY))return \"gone\""),"a recovered, expired or flagged wreck counts as gone");
+  ok(world.contains("e.isExpired()||e.getMemoryWithoutUpdate().getBoolean(DONE_KEY)){gone(entityId,e);return \"gone\";}"),"a recovered, expired or flagged wreck counts as gone");
   ok(world.contains("provision(player,fleet)")&&world.contains("player.getCargo().removeSupplies")||world.contains("from.getCargo().removeSupplies(supplies)"),"a new fleet is provisioned from the player's cargo, not created from nothing");
   ok(!world.contains("getMaxCapacity()*.7f-cargo.getSupplies()")&&!world.contains("cargo.getMaxFuel()-cargo.getFuel()")&&world.contains("supplyTarget(fleet)-cargo.getSupplies()")&&world.contains("fuelTarget(fleet)-cargo.getFuel()"),"resupply tops up to a month of supplies and a quarter tank, not to full");
   ok(world.contains("people().remove(personId)")&&world.contains("getNumNonMercOfficers(player)>=Misc.getMaxOfficers(player)"),"officers are handed over once and only if there is room");

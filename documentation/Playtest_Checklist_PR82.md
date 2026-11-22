@@ -118,3 +118,8 @@ Fleet page > **Mission...**
 - [ ] A defended or special derelict is not touched.
 - [ ] Mission... > Sweep a system: the fleet visits targets in turn, finds hidden salvage, salvages unguarded ones, lists the rest under "Needs you", then surveys planets.
 - [ ] Surveyed planets show as surveyed on the map/planet info; supplies and heavy machinery were deducted.
+
+## Round 3b
+- [ ] Mission... lists kinds as separate options; each opens a tile grid with pictures; paging works; Back returns to the kinds.
+- [ ] A sweep goes to the system's gate, not the star.
+- [ ] If a derelict target is reported gone, the report and starsector.log say why (please send the log line). The fleet does not idle in hyperspace.

@@ -83,20 +83,61 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
   dialog.getOptionPanel().addOption("Confirm","confirm");dialog.getOptionPanel().addOption("Choose a different place","back");dialog.getOptionPanel().addOption("Cancel","close");
  }
  private int chosenPlace=-1;
- /** The available objectives: known salvage and scouting targets, and hunts in known systems. */
+ private static final String[][] CATEGORIES={
+  {"salvage","Salvage a derelict or cache","Takes an unguarded wreck or cache, including whole derelict ships."},
+  {"sweep","Sweep a system","Starts at the system's gate: finds and visits everything, salvages what is unguarded, surveys planets, lists the rest for you."},
+  {"scout","Scout a place","Visit and report only; nothing is touched."},
+  {"hunt","Hunt in a system","Look for hostile fleets for up to "+(int)FleetCommand.HUNT_DAYS+" days."},
+  {"recover","Recover a lost ship","Bring a lost ship back from its wreck."},
+  {"rescue","Rescue a missing captain","Pick up a captain; they come home with the fleet."}};
+ /** First step: the kinds of mission, each its own conversation option. */
  private void pickMission(){
   FleetCommand.Fleet f=FleetCommand.get(fleetId);
   if(f==null||!f.shownActive()){dialog.getTextPanel().addPara("That fleet cannot take orders.");dialog.getOptionPanel().addOption("Close","close");return;}
   missions.clear();
-  for(FleetCommand.Wreck w:FleetRecovery.knownWrecks())missions.add(new String[]{"recover",w.id,"the wreck of "+w.shipName});
-  for(FleetCommand.Captain c:FleetRecovery.knownMissing())missions.add(new String[]{"rescue",c.id,c.name});
-  int n=0;for(FleetCommand.Target t:FleetCommand.world.targets()){if(n++>=8)break;missions.add(new String[]{t.kind,t.id,t.name});}
-  n=0;for(FleetCommand.Place s:FleetCommand.world.systems()){if(n++>=4)break;missions.add(new String[]{"hunt",s.id,s.name});}
-  n=0;for(FleetCommand.Place s:FleetCommand.world.sweepSystems()){if(n++>=6)break;missions.add(new String[]{"sweep",s.id,s.name});}
-  dialog.getTextPanel().addPara("Choose an objective for "+f.name+". Recover brings back a lost ship from its wreck; rescue picks up a missing captain, who comes home with the fleet. If hostile forces are close when it arrives, the fleet withdraws and reports. Salvage recovers a target that has nothing guarding it, including whole derelict ships; anything else is only scouted and left exactly as it was. Sweep sends the fleet to a whole system to find and visit everything in it, salvage what is unguarded and survey the planets; anything defended or special is listed for you to decide. A hunt looks for hostile fleets in a system for up to "+(int)FleetCommand.HUNT_DAYS+" days. The commander's personality and the hard safety limits still decide when to fall back. "+FleetComms.describe(f.link,f.delay)+".");
-  if(missions.isEmpty())dialog.getTextPanel().addPara("There are no known targets yet. Explore systems and find derelicts first.");
-  for(int i=0;i<missions.size();i++){String[] m=missions.get(i);dialog.getOptionPanel().addOption(("salvage".equals(m[0])?"Salvage: ":"scout".equals(m[0])?"Scout: ":"recover".equals(m[0])?"Recover: ":"rescue".equals(m[0])?"Rescue: ":"sweep".equals(m[0])?"Sweep: ":"Hunt in ")+m[2],"mission:"+i);}
+  for(FleetCommand.Wreck w:FleetRecovery.knownWrecks())missions.add(new String[]{"recover",w.id,"the wreck of "+w.shipName,hullSprite(w.hull),w.locName==null?null:"Near "+w.locName});
+  for(FleetCommand.Captain c:FleetRecovery.knownMissing())missions.add(new String[]{"rescue",c.id,c.name,null,c.locName==null?null:"Near "+c.locName});
+  for(FleetCommand.Target t:FleetCommand.world.targets())missions.add(new String[]{t.kind,t.id,t.name,t.icon,null});
+  for(FleetCommand.Place s:FleetCommand.world.sweepSystems()){missions.add(new String[]{"sweep",s.id,s.name,null,null});}
+  for(FleetCommand.Place s:FleetCommand.world.systems())missions.add(new String[]{"hunt",s.id,s.name,null,null});
+  dialog.getOptionPanel().clearOptions();
+  dialog.getTextPanel().addPara("What kind of mission for "+f.name+"? If hostile forces are close when it arrives, the fleet withdraws and reports. The commander's personality and the hard safety limits still decide when to fall back. "+FleetComms.describe(f.link,f.delay)+".");
+  boolean any=false;
+  for(int c=0;c<CATEGORIES.length;c++){
+   int n=0;for(String[] m:missions)if(inCategory(m[0],CATEGORIES[c][0]))n++;
+   if(n==0)continue;any=true;
+   dialog.getOptionPanel().addOption(CATEGORIES[c][1]+" ("+n+")","cat:"+c);
+   dialog.getOptionPanel().setTooltip("cat:"+c,CATEGORIES[c][2]);
+  }
+  if(!any)dialog.getTextPanel().addPara("There are no known targets yet. Explore systems and find derelicts first.");
   dialog.getOptionPanel().addOption("Cancel","close");
+ }
+ /** Salvage and scout share a target list: a target is salvage or scout depending on what a fleet can do with it. */
+ private static boolean inCategory(String kind,String category){return kind.equals(category);}
+ private static String hullSprite(String hullId){try{return hullId==null?null:Global.getSettings().getHullSpec(hullId).getSpriteName();}catch(Throwable t){return null;}}
+ /** Second step: a grid of the choices of one kind. */
+ private void showCategory(int c){
+  final String kind=CATEGORIES[c][0];final List<String[]> subset=new ArrayList<String[]>();
+  for(String[] m:missions)if(inCategory(m[0],kind))subset.add(m);
+  List<MissionGrid.Tile> tiles=new ArrayList<MissionGrid.Tile>();
+  for(int i=0;i<subset.size();i++){String[] m=subset.get(i);tiles.add(new MissionGrid.Tile(String.valueOf(missions.indexOf(m)),m[2],m[4],m[3]));}
+  dialog.getOptionPanel().clearOptions();dialog.getTextPanel().addPara(CATEGORIES[c][1]+": choose a target in the window.");
+  try{
+   MissionGrid.open(dialog,CATEGORIES[c][1],tiles,new MissionGrid.Result(){
+    public void picked(String id){send(Integer.parseInt(id));}
+    public void cancelled(){dialog.getOptionPanel().clearOptions();pickMission();}
+   });
+  }catch(Throwable e){
+   // No grid available: fall back to plain options.
+   dialog.getOptionPanel().clearOptions();
+   for(String[] m:subset)dialog.getOptionPanel().addOption(m[2],"mission:"+missions.indexOf(m));
+   dialog.getOptionPanel().addOption("Back","missions");
+  }
+ }
+ private void send(int i){
+  if(i<0||i>=missions.size())return;String[] m=missions.get(i);
+  String error=FleetCommand.mission(fleetId,m[0],m[1],m[2]);FleetCommand.Fleet f=FleetCommand.get(fleetId);
+  done(error,"Order sent: "+m[0]+" "+m[2]+". "+(f==null?"":FleetComms.describe(f.link,f.delay)+"; see the order status in the fleet's page."));
  }
  private void done(String error,String okText){
   dialog.getOptionPanel().clearOptions();dialog.getTextPanel().addPara(error==null?okText:error);dialog.getOptionPanel().addOption("Close","close");
@@ -111,11 +152,9 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
    float budget=Float.parseFloat(s.substring(7));String name=commander.getCaptain().getName()==null?null:commander.getCaptain().getName().getLast()+"'s fleet";
    done(FleetCommand.create(name,chosen,commander,budget),"The fleet is formed and waiting beside you. Send it somewhere from Intel > Fleet Command.");return;
   }
-  if(s.startsWith("mission:")){
-   int i=Integer.parseInt(s.substring(8));if(i<0||i>=missions.size())return;String[] m=missions.get(i);
-   String error=FleetCommand.mission(fleetId,m[0],m[1],m[2]);FleetCommand.Fleet f=FleetCommand.get(fleetId);
-   done(error,"Order sent: "+m[0]+" "+m[2]+". "+(f==null?"":FleetComms.describe(f.link,f.delay)+"; see the order status in the fleet's page."));return;
-  }
+  if(s.startsWith("cat:")){showCategory(Integer.parseInt(s.substring(4)));return;}
+  if("missions".equals(s)){dialog.getOptionPanel().clearOptions();pickMission();return;}
+  if(s.startsWith("mission:")){send(Integer.parseInt(s.substring(8)));return;}
   if("reabsorb".equals(s)){String e=FleetCommand.reabsorb(fleetId);dialog.getOptionPanel().clearOptions();dialog.getTextPanel().addPara(e==null?"The ships rejoin your fleet. What is left of the budget is returned to you.":e);dialog.getOptionPanel().addOption("Done","close");return;}
   if("prev".equals(s)){page--;pickPlace();return;}
   if("next".equals(s)){page++;pickPlace();return;}

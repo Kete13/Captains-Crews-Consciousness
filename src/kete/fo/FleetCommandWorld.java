@@ -172,7 +172,7 @@ final class FleetCommandWorld implements FleetCommand.World{
  }
  public String wreckStatus(String entityId){
   SectorEntityToken e=entityId==null?null:Global.getSector().getEntityById(entityId);
-  if(e==null||e.isExpired()||e.getMemoryWithoutUpdate().getBoolean(DONE_KEY))return "gone";
+  if(e==null||e.isExpired()||e.getMemoryWithoutUpdate().getBoolean(DONE_KEY)){gone(entityId,e);return "gone";}
   return e.isDiscoverable()?"present":"found";
  }
  public List<FleetCommand.Target> targets(){
@@ -186,11 +186,26 @@ final class FleetCommandWorld implements FleetCommand.World{
   List<FleetCommand.Target> out=new ArrayList<FleetCommand.Target>();
   for(SectorEntityToken e:found){
    if(e.getMemoryWithoutUpdate().getBoolean(DONE_KEY))continue;
-   out.add(new FleetCommand.Target(recoverable(e)?"salvage":"scout",e.getId(),e.getName()+(e.getContainingLocation().getName()==null?"":" ("+e.getContainingLocation().getName()+")")));
+   FleetCommand.Target tg=new FleetCommand.Target(recoverable(e)?"salvage":"scout",e.getId(),e.getName()+(e.getContainingLocation().getName()==null?"":" ("+e.getContainingLocation().getName()+")"));tg.icon=iconOf(e);out.add(tg);
   }
   return out;
  }
  /** Only things the player has already found: nothing hidden is ever offered. */
+ /** Records in the game log why a target no longer exists, so a vanished derelict can be traced. */
+ static String gone(String id,SectorEntityToken e){
+  String why=e==null?"no entity with id "+id+" is registered":e.isExpired()?"entity "+id+" has expired":"entity "+id+" was already dealt with";
+  try{Global.getLogger(FleetCommandWorld.class).warn("Fleet Command: target gone: "+why);}catch(Throwable ignored){}
+  return why;
+ }
+ /** A picture for a target tile: the derelict's hull sprite, or the entity's own, or none. */
+ static String iconOf(SectorEntityToken e){
+  try{
+   List<ShipRecoverySpecial.PerShipData> hulls=shipData(e);
+   if(!hulls.isEmpty())return hulls.get(0).getVariant().getHullSpec().getSpriteName();
+   if(e instanceof CustomCampaignEntityAPI)return ((CustomCampaignEntityAPI)e).getCustomEntitySpec().getSpriteName();
+  }catch(Throwable ignored){}
+  return null;
+ }
  static boolean known(SectorEntityToken e){return e!=null&&!e.isExpired()&&e.getId()!=null&&!e.isDiscoverable()&&e.getContainingLocation()!=null;}
  public List<FleetCommand.Place> systems(){
   final CampaignFleetAPI player=Global.getSector().getPlayerFleet();Map<String,MarketAPI> first=new LinkedHashMap<String,MarketAPI>();
@@ -213,9 +228,19 @@ final class FleetCommandWorld implements FleetCommand.World{
   List<FleetCommand.Place> out=new ArrayList<FleetCommand.Place>();for(StarSystemAPI s:all)out.add(new FleetCommand.Place(s.getId(),s.getName()+" ("+Math.round(Misc.getDistanceLY(player,s.getHyperspaceAnchor()))+" LY)"));
   return out;
  }
+ /** Where a sweep starts: an active gate if the system has one, otherwise any gate, otherwise the jump point nearest the edge; the system centre only as a last resort. */
+ static SectorEntityToken sweepStart(StarSystemAPI s){
+  SectorEntityToken any=null,jump=null;
+  for(SectorEntityToken e:s.getEntitiesWithTag(Tags.GATE)){if(e.isExpired())continue;if(!Entities.INACTIVE_GATE.equals(e.getCustomEntityType()))return e;if(any==null)any=e;}
+  if(any!=null)return any;
+  for(Object o:s.getEntities(com.fs.starfarer.api.campaign.JumpPointAPI.class)){SectorEntityToken e=(SectorEntityToken)o;if(!e.isExpired()&&(jump==null||e.getLocation().length()>jump.getLocation().length()))jump=e;}
+  return jump;
+ }
  public FleetCommand.Place sweepPlace(String systemId){
-  StarSystemAPI s=systemId==null?null:Global.getSector().getStarSystem(systemId);
-  return s==null?null:new FleetCommand.Place("pos:"+s.getId()+":0:0",s.getName());
+  StarSystemAPI s=systemId==null?null:Global.getSector().getStarSystem(systemId);if(s==null)return null;
+  SectorEntityToken start=sweepStart(s);
+  if(start!=null&&start.getId()!=null)return new FleetCommand.Place(start.getId(),(start.getName()==null?"the gate":start.getName())+" ("+s.getName()+")");
+  return new FleetCommand.Place("pos:"+s.getId()+":0:0",s.getName());
  }
  /** Everything in a system a fleet could look at, nearest the centre first; hidden things are included because the fleet finds them by going there. */
  public List<String> sweepTargets(String systemId){
@@ -223,7 +248,8 @@ final class FleetCommandWorld implements FleetCommand.World{
   List<SectorEntityToken> found=new ArrayList<SectorEntityToken>();
   for(SectorEntityToken e:s.getEntitiesWithTag(Tags.SALVAGEABLE))if(sweepable(e))found.add(e);
   for(SectorEntityToken e:s.getEntitiesWithTag(Tags.STATION))if(sweepable(e)&&e.getMarket()==null&&!found.contains(e))found.add(e);
-  Collections.sort(found,new Comparator<SectorEntityToken>(){public int compare(SectorEntityToken a,SectorEntityToken b){return Float.compare(a.getLocation().length(),b.getLocation().length());}});
+  SectorEntityToken start=sweepStart(s);final org.lwjgl.util.vector.Vector2f from=start==null?new org.lwjgl.util.vector.Vector2f(0,0):start.getLocation();
+  Collections.sort(found,new Comparator<SectorEntityToken>(){public int compare(SectorEntityToken a,SectorEntityToken b){return Float.compare(org.lwjgl.util.vector.Vector2f.sub(a.getLocation(),from,null).length(),org.lwjgl.util.vector.Vector2f.sub(b.getLocation(),from,null).length());}});
   for(SectorEntityToken e:found)out.add(e.getId());
   return out;
  }
@@ -383,7 +409,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   /** Visits a target once. Recovery only for plain salvage entities the fleet can work; everything else is only scouted. */
   public FleetCommand.Outcome visit(String kind,String targetId){
    SectorEntityToken e=Global.getSector().getEntityById(targetId);
-   if(e==null||e.isExpired())return new FleetCommand.Outcome(false,"The target is gone.",null);
+   if(e==null||e.isExpired()){String why=gone(targetId,e);return new FleetCommand.Outcome(false,"The target is gone ("+why+").",null);}
    String name=e.getName();com.fs.starfarer.api.campaign.rules.MemoryAPI m=e.getMemoryWithoutUpdate();
    if(m.getBoolean(DONE_KEY))return new FleetCommand.Outcome(false,name+" has already been dealt with; nothing left to do.",null);
    if("recover".equals(kind))return recoverWreck(e);

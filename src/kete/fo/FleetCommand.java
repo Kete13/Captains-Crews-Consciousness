@@ -81,7 +81,7 @@ public final class FleetCommand {
 
  /** A known target a fleet can be sent to: kind "salvage" (can be recovered) or "scout" (visit and report only). */
  public static final class Target{
-  public final String kind,id,name;public Target(String kind,String id,String name){this.kind=kind;this.id=id;this.name=name;}
+  public final String kind,id,name;public String icon;public Target(String kind,String id,String name){this.kind=kind;this.id=id;this.name=name;}
  }
  /** What a visit achieved: done = the target was resolved (and cannot be again); carried = what the fleet now carries. */
  public static final class Outcome{
@@ -379,21 +379,21 @@ public final class FleetCommand {
  static void execute(Fleet f,Handle h,Order o){
   f.missing=0;
   if("go".equals(o.type)){
-   Place p=world.place(o.a);if(p==null){report(f,"Order not carried out: "+o.b+" is no longer a known destination.");return;}
+   Place p=world.place(o.a);if(p==null){settle(f,h,"Order not carried out: "+o.b+" is no longer a known destination.");return;}
    f.objType="go";f.objId=p.id;f.objName=p.name;f.patrolIndex=0;f.dwell=0;head(f,h,p,TRAVELLING);report(f,"Order received. Heading to "+p.name+".");
   }else if("patrol".equals(o.type)){
    List<Place> stops=world.stops(o.a);if(stops==null||stops.isEmpty()){report(f,"Order not carried out: no safe route to patrol in "+o.b+".");return;}
    f.objType="patrol";f.objId=o.a;f.objName=o.b;f.patrolIndex=0;f.dwell=0;head(f,h,stops.get(0),PATROLLING);report(f,"Order received. Patrolling "+o.b+".");
   }else if("mission".equals(o.type)){
    if("hunt".equals(o.a)){
-    List<Place> stops=world.stops(o.b);if(stops==null||stops.isEmpty()){report(f,"Order not carried out: no safe route to hunt in "+o.c+".");return;}
+    List<Place> stops=world.stops(o.b);if(stops==null||stops.isEmpty()){settle(f,h,"Order not carried out: no safe route to hunt in "+o.c+".");return;}
     f.objType="hunt";f.objId=o.b;f.objName=o.c;f.patrolIndex=0;f.dwell=0;f.huntDays=0;head(f,h,stops.get(0),PATROLLING);report(f,"Order received. Hunting hostile fleets in "+o.c+" for up to "+(int)HUNT_DAYS+" days.");
    }else if("sweep".equals(o.a)){
-    Place p=world.sweepPlace(o.b);if(p==null){report(f,"Order not carried out: "+o.c+" cannot be swept.");return;}
+    Place p=world.sweepPlace(o.b);if(p==null){settle(f,h,"Order not carried out: "+o.c+" cannot be swept.");return;}
     f.objType="sweep";f.objId=o.b;f.objName=o.c;f.queue=null;f.legId=null;f.requests=new ArrayList<String>();f.swept=0;f.shipsTaken=0;head(f,h,p,TRAVELLING);
     report(f,"Order received. Heading to "+o.c+" to sweep it: scout, salvage what is unguarded, and survey. Anything complicated is left for you.");
    }else{
-    Place p=objectivePlace(o.a,o.b);if(p==null){report(f,"Order not carried out: "+o.c+" is no longer a known target.");return;}
+    Place p=objectivePlace(o.a,o.b);if(p==null){settle(f,h,"Order not carried out: "+o.c+" is no longer a known target.");return;}
     f.objType=o.a;f.objId=o.b;f.objName=o.c;f.patrolIndex=0;f.dwell=0;head(f,h,p,TRAVELLING);report(f,"Order received. Heading to "+o.c+" to "+("salvage".equals(o.a)?"salvage it.":"recover".equals(o.a)?"recover the wreck.":"rescue".equals(o.a)?"search for the captain.":"scout it."));
    }
   }else if("recall".equals(o.type)){
@@ -660,7 +660,13 @@ public final class FleetCommand {
  static void finish(Fleet f,Handle h,String text){
   f.objType=null;f.objId=null;f.objName=null;f.huntDays=0;h.seek(false);report(f,text);
   if("home".equals(f.standing))startRecall(f,h,"Standing order: return home.");
-  else{f.status=HOLDING;f.destId=null;f.destName=null;h.hold();report(f,"Standing order: holding position"+(h.position()==null?"":" at "+h.position().locName)+".");}
+  else settle(f,h,"Standing order: hold position.");
+ }
+ /** Stops the fleet for good reason: in hyperspace it heads for the nearest safe place instead, because nobody should idle out there. */
+ static void settle(Fleet f,Handle h,String why){
+  Position p=h.position();
+  if(p!=null&&"hyperspace".equals(p.locId)){startRecall(f,h,why+" It will not wait in hyperspace.");return;}
+  f.status=HOLDING;f.destId=null;f.destName=null;h.hold();report(f,why+(p==null?"":" Holding position at "+p.locName+"."));
  }
  /** Moves the objective along: arrivals, patrol legs and standing orders. */
  static void progress(Fleet f,Handle h,float days){
