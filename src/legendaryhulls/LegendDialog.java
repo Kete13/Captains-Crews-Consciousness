@@ -95,7 +95,7 @@ public class LegendDialog implements InteractionDialogPlugin {
   if("recruit".equals(id)||"recruit_pair".equals(id)){int who="recruit_pair".equals(id)?8:index;
    if(index==7&&who==7&&!LegendRecruitment.recruited(7)&&!LegendRecruitment.recruited(8)){
     boolean a=LegendRecruitment.recruit(7),b=LegendRecruitment.recruit(8);
-    if(a||b){String both="Esme Kade and Darius Holt have joined with Bloodhound and Headsman. Captains beyond your command limit remain unassigned in reserve.";say(both);say("Signature abilities: "+CaptainRoster.SIGNATURE[7]+" and "+CaptainRoster.SIGNATURE[8]+".");Global.getSector().getCampaignUI().addMessage(both);dialog.getOptionPanel().clearOptions();option("Continue","leave");return;}
+    if(a||b){String both="Esme Kade and Darius Holt have joined with Bloodhound and Headsman.";say(both);say("Signature abilities: "+CaptainRoster.SIGNATURE[7]+" and "+CaptainRoster.SIGNATURE[8]+".");Global.getSector().getCampaignUI().addMessage(both);dialog.getOptionPanel().clearOptions();option("Continue","leave");return;}
     say("They cannot join right now.");show();return;
    }
    boolean ok=LegendRecruitment.recruit(who);

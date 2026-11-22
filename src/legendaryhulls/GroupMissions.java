@@ -25,7 +25,7 @@ public final class GroupMissions {
    MissionDifficulty.show(d.getTextPanel(),i);d.getTextPanel().addPara(HeroGroups.reward(i));opt(d,"Accept the shared commission (no deadline)","accept");
   }else if(s.phase>=LegendState.READY){
    if(HeroGroups.allRecruited(i))d.getTextPanel().addPara("Every surviving member of "+HeroGroups.name(i)+" has joined your fleet.");
-   else{d.getTextPanel().addPara("The shared commission is complete. Each captain can join now; captains beyond your command limit remain unassigned in reserve. No additional mission is required.");for(int member:HeroGroups.members(i))if(!LegendRecruitment.recruited(member)&&!(i==41&&LegendRecruitment.state(member).betrayed))opt(d,"Recruit "+CaptainRoster.NAMES[member]+" with "+HeroCampaign.NAME[member],"group_recruit_"+member);}
+   else{d.getTextPanel().addPara("The shared commission is complete. Each captain can join now whatever your officer limit. No additional mission is required.");for(int member:HeroGroups.members(i))if(!LegendRecruitment.recruited(member)&&!(i==41&&LegendRecruitment.state(member).betrayed))opt(d,"Recruit "+CaptainRoster.NAMES[member]+" with "+HeroCampaign.NAME[member],"group_recruit_"+member);}
   }else d.getTextPanel().addPara(LegendRecruitment.instructions(i));
   opt(d,"Leave; keep the group contact available","leave");return true;
  }

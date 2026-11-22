@@ -25,13 +25,12 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
  private static boolean recruit(int i,boolean debug){
   LegendState s=state(i);if(((i==14||i==17)&&!s.archiveResolved)||s.betrayed||recruited(i)||state(job(i)).phase<LegendState.READY)return false;
   CampaignFleetAPI player=Global.getSector().getPlayerFleet();FleetDataAPI data=player.getFleetData();
-  int limit=(int)Global.getSector().getPlayerPerson().getStats().getOfficerNumber().getModifiedValue();
-  boolean reserve=data.getOfficersCopy().size()>=limit;
+  // No officer-count limit: a notable captain always joins active and takes their ship (the vanilla cap is not applied).
   for(OfficerDataAPI o:data.getOfficersCopy())if(CaptainRoster.index(o.getPerson())==i){s.phase=LegendState.RECRUITED;return false;}
   PersonAPI p=person(i);p.setFaction(player.getFaction().getId());p.setFleet(player);data.addOfficer(p);s.phase=LegendState.RECRUITED;remove(s.contact);s.contact=null;
   for(LocationAPI loc:Global.getSector().getAllLocations())for(CampaignFleetAPI f:loc.getFleets())if(f!=player&&!f.isPlayerFleet())
    for(FleetMemberAPI m:f.getFleetData().getMembersListCopy())if(CaptainRoster.index(m.getCaptain())==i){m.setCaptain(null);CaptainTransfer.update(m);}
-  dropGuest(state(job(i)),player);s.joinedUnassigned=reserve;s.shipGranted=grantShip(i,reserve?null:p);s.dataCore=false;kete.fo.NamedCrew.recruitedWith(i);
+  dropGuest(state(job(i)),player);s.joinedUnassigned=false;s.shipGranted=grantShip(i,p);s.dataCore=false;kete.fo.NamedCrew.recruitedWith(i);
   return true;
  }
  /** Explicit debug action: skips the commission and officer cap, but retains unique reward checks. */
@@ -192,11 +191,6 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   if(g.guest!=null){ready(g.guest,player);if(i==13)g.guest.getRepairTracker().setCR(0.45f);}if(g.guest2!=null)ready(g.guest2,player);
   if(g.guest!=null)Global.getLogger(LegendRecruitment.class).info("Guest ship "+HeroCampaign.NAME[i]+" at battle start: CR "+g.guest.getRepairTracker().getCR()+", crew "+g.guest.getCrewComposition().getCrew()+"/"+g.guest.getMaxCrew());
  }
- /** Free officer slots in the player's fleet. */
- public static int freeSlots(){
-  int limit=(int)Global.getSector().getPlayerPerson().getStats().getOfficerNumber().getModifiedValue();
-  return Math.max(0,limit-Global.getSector().getPlayerFleet().getFleetData().getOfficersCopy().size());
- }
  private static void releaseGuest(CampaignFleetAPI player){
   for(int i=0;i<CaptainRoster.NAMES.length;i++){
    LegendState g=state(i);if(g.guest==null&&g.groupGuests==null)continue;
@@ -282,9 +276,9 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   return (i==6?"the abandoned test facility \"":"the comm relay \"")+s.objective.getName()+"\" in the "+sys;
  }
  public static String instructions(int i){i=job(i);LegendState s=state(i);String who=CaptainRoster.NAMES[i];
-  if(i==7&&recruited(7)&&!recruited(8))return "Esme and Bloodhound are yours. Darius and Headsman can be recruited at any bar, including into reserve.";
+  if(i==7&&recruited(7)&&!recruited(8))return "Esme and Bloodhound are yours. Darius and Headsman can be recruited at any bar.";
   if(s.betrayed)return i==17?"You accepted Sol's salvage payment instead of recruitment. The agreement is settled.":"Thorne was surrendered to the punitive expedition. His recruitment is permanently closed.";
-  if(HeroGroups.group(i)>=0&&s.phase>=LegendState.READY)return HeroGroups.allRecruited(i)?"Every group member is serving in your fleet.":"The shared commission is complete. Recruit remaining group members at any bar; overflow captains join unassigned in reserve.";
+  if(HeroGroups.group(i)>=0&&s.phase>=LegendState.READY)return HeroGroups.allRecruited(i)?"Every group member is serving in your fleet.":"The shared commission is complete. Recruit remaining group members at any bar.";
   if(s.phase==LegendState.RECRUITED)return who+" is serving in your fleet.";
   if(s.phase==LegendState.READY)return CaptainText.hasItem(i)&&s.dataCore?CaptainText.readyHint(i):"The job is done. Speak with "+who+" at an Independent or pirate bar, or through this intel entry, and they will join you with "+HeroCampaign.NAME[i]+".";
   if(s.phase==LegendState.RETURN)return CaptainText.DONE[i]+" Now go to any port and speak with "+who+" at the bar, or through this intel entry."+(CaptainText.hasItem(i)&&s.dataCore?CaptainText.itemHint(i):"");

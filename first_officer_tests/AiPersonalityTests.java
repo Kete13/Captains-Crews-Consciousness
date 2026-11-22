@@ -246,6 +246,11 @@ public class AiPersonalityTests extends AiSubroutineTests {
   ok(board.contains("FACE_MAIN")&&board.contains("FACE_LIST")&&board.contains("FACE_MAIN=140"),"large faces on the AI Ships tab");
  }
 
+ static void captainLimit()throws Exception{
+  String src=read("src/legendaryhulls/LegendRecruitment.java");
+  ok(!src.contains("getOfficerNumber")&&src.contains("s.joinedUnassigned=false;s.shipGranted=grantShip(i,p);"),"notable captains join active and take their ship whatever the officer limit (no cap, never sent to reserve)");
+  for(String f:new String[]{"LegendDialog","GroupMissions","LegendIntel","LegendDebugBarEvent"})ok(!read("src/legendaryhulls/"+f+".java").contains("command limit"),"no text promises an officer limit in "+f);
+ }
  static void dialogSprite()throws Exception{
   float[] a=AiPersonalityDialog.fit(200,100,140),b=AiPersonalityDialog.fit(50,100,140),c=AiPersonalityDialog.fit(0,0,140),d=AiPersonalityDialog.fit(-1,30,140);
   ok(Math.abs(a[0]-140)<.01&&Math.abs(a[1]-70)<.01,"a wide sprite fits the box keeping its shape");
@@ -321,7 +326,7 @@ public class AiPersonalityTests extends AiSubroutineTests {
  }
 
  public static void main(String[] args)throws Exception{
-  init();classification();generating();invokeAndDetach();rules();development();enemies();named();dialogSprite();legacy();reconcileRules();lossAndStorage();duplicateClaims();savedState();tabs();cores();
+  init();classification();generating();invokeAndDetach();rules();development();enemies();named();dialogSprite();captainLimit();legacy();reconcileRules();lossAndStorage();duplicateClaims();savedState();tabs();cores();
   System.out.println("PASS: "+checks+" ai personality checks");
  }
 }
