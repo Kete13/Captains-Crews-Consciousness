@@ -66,7 +66,7 @@ public class AiSub {
   public int missing;
   /** Personality id this set belongs to (with {@code ship} and {@code coreType}); null is the legacy set of an unbound core (#48). */
   public String personality;
-  /** Personality ids that were already offered this legacy set, so each is asked once. */
+  /** Unused since adoption became automatic; kept so older saves still load. */
   public List<String> asked=new ArrayList<String>();
  }
  public static class State{public int version=1;public List<Record> records=new ArrayList<Record>();}
@@ -203,15 +203,15 @@ public class AiSub {
  }
  /**
   * The legacy set that the personality now on this ship could adopt, or null: needs an active personality, a legacy set of the same
-  * core type with content, no earlier answer for this personality, and no set of its own on this ship yet. Never automatic.
+  * core type with content and no set of its own on this ship yet. Applied automatically when the personality takes command.
   */
  public static Record adoptionOffer(FleetMemberAPI m){
   String who=personalityOf(m);if(who==null)return null;
-  Record legacy=legacySet(m);if(legacy==null||legacy.asked.contains(who))return null;
+  Record legacy=legacySet(m);if(legacy==null)return null;
   for(Record r:recordsFor(m))if(who.equals(r.personality)&&r.coreType.equals(legacy.coreType)&&(!r.subs.isEmpty()||r.dev!=null))return null;
   return legacy;
  }
- /** The player agrees: the legacy set becomes this personality's set (once; it is no longer a legacy set). Returns an error text, or null. */
+ /** The legacy set becomes this personality's set (once; it is no longer a legacy set). Automatic, not a choice. Returns an error text, or null. */
  public static String adopt(FleetMemberAPI m){
   Record legacy=adoptionOffer(m);if(legacy==null)return "There is nothing to adopt.";
   String who=personalityOf(m);State s=state();
@@ -221,10 +221,6 @@ public class AiSub {
   Plugin.Sync.signatures.remove(m.getId());
   tell("AI Subroutines: "+owner(legacy)+" adopted the "+legacy.subs.size()+" subroutine"+(legacy.subs.size()==1?"":"s")+" on "+m.getShipName()+".");
   return null;
- }
- /** The player declines: the legacy set stays with the unbound core and this personality is not asked again. */
- public static void keepLegacy(FleetMemberAPI m){
-  Record legacy=adoptionOffer(m);if(legacy==null)return;legacy.asked.add(personalityOf(m));
  }
 
  // ---- development ---------------------------------------------------------------------------
