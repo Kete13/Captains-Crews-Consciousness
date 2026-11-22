@@ -55,3 +55,5 @@ kete_aipv_personality,Personality temperaments,Boolean,true,,"A personality appl
 kete_aipv_combat,Personality temperament in combat,Boolean,true,,"Ship AI follows the personality temperament (player and enemy). Needs personality temperaments.",,,Command Crew
 kete_aipc_mode,AI personality chatter,Int,0,,"Combat chatter from your AI personalities: 0 off (default), 1 sparse, 2 normal. Short text lines on the combat message area, player-side personalities only.",0,2,Command Crew
 kete_aipv_debug,AI personality debug log,Boolean,false,,"Write combat personality lines to starsector.log.",,,Command Crew
+kete_fc_enabled,Fleet Command,Boolean,false,,"Optional module (in development, phase 1): create autonomous fleets from Intel > Fleet Command. Off by default. Turning it off stops fleet simulation and hides the page; existing fleets and records are kept.",,,Command Crew
+kete_fc_minBudget,Fleet Command minimum budget,Int,10000,,"Smallest prepaid operating budget (credits) for a new fleet.",0,10000000,Command Crew

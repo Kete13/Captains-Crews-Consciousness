@@ -147,6 +147,7 @@ public class AiSub {
  public static java.util.function.Function<Record,Integer> storage=new java.util.function.Function<Record,Integer>(){
   public Integer apply(Record r){
    try{
+    if(FleetCommand.holds(r.ship))return IN_STORAGE;// away in a Fleet Command fleet: not lost
     if(Global.getSector()==null||Global.getSector().getEconomy()==null)return UNKNOWN;
     for(MarketAPI market:Global.getSector().getEconomy().getMarketsCopy()){
      SubmarketAPI sub=market.getSubmarket(Submarkets.SUBMARKET_STORAGE);if(sub==null||sub.getCargo()==null||sub.getCargo().getMothballedShips()==null)continue;
