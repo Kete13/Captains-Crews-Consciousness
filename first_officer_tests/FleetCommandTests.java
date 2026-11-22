@@ -17,18 +17,18 @@ public class FleetCommandTests extends BridgeCrewTests{
   void newCaptain(){final String cid="c"+(ids++);final String nm="Cap "+name;captain=proxy(PersonAPI.class,(n,t,a)->{if(n.equals("getId"))return cid;if(n.equals("getNameString"))return nm;if(n.equals("isAICore"))return ai;if(n.equals("isPlayer"))return player;if(n.equals("isDefault"))return def;if(n.equals("getPortraitSprite"))return "graphics/portraits/"+nm+".png";return null;});}
  }
  static class H implements FleetCommand.Handle{
-  com.fs.starfarer.api.campaign.SectorEntityToken token;boolean alive=true,arrived,near,docked,engage=true;FleetComms.Link link=FleetComms.UP;FleetDoctrine.Threat threat=FleetDoctrine.Threat.NONE;FleetDoctrine.Condition cond=FleetDoctrine.Condition.FINE;String personality="steady";FleetCommand.Place fallback=new FleetCommand.Place("home","Home Port");float resupplyCost=1000;boolean seeking;float lastMax;int visits;String lastKind,lastTarget;FleetCommand.Outcome outcome=new FleetCommand.Outcome(true,"Salvaged Wreck: 3 supplies.","3 supplies");FleetCommand.Position pos=new FleetCommand.Position("sys","Test system",10f,20f);List<FleetMemberAPI> members=new ArrayList<FleetMemberAPI>();FleetCommand.Place dest;int holds;String where="Test system";
+  com.fs.starfarer.api.campaign.SectorEntityToken token;Map<String,FleetCommand.Outcome> outcomes=new HashMap<String,FleetCommand.Outcome>();int surveys;boolean alive=true,arrived,near,docked,engage=true;FleetComms.Link link=FleetComms.UP;FleetDoctrine.Threat threat=FleetDoctrine.Threat.NONE;FleetDoctrine.Condition cond=FleetDoctrine.Condition.FINE;String personality="steady";FleetCommand.Place fallback=new FleetCommand.Place("home","Home Port");float resupplyCost=1000;boolean seeking;float lastMax;int visits;String lastKind,lastTarget;FleetCommand.Outcome outcome=new FleetCommand.Outcome(true,"Salvaged Wreck: 3 supplies.","3 supplies");FleetCommand.Position pos=new FleetCommand.Position("sys","Test system",10f,20f);List<FleetMemberAPI> members=new ArrayList<FleetMemberAPI>();FleetCommand.Place dest;int holds;String where="Test system";
   public boolean alive(){return alive;}public List<FleetMemberAPI> members(){return new ArrayList<FleetMemberAPI>(members);}public boolean arrived(){return arrived;}
   public void sendTo(FleetCommand.Place p){dest=p;arrived=false;}public void hold(){holds++;dest=null;}public boolean nearPlayer(){return near;}public String where(){return where;}public com.fs.starfarer.api.campaign.SectorEntityToken token(){return token;}
   public FleetComms.Link link(){return link;}public FleetDoctrine.Threat threat(){return threat;}public FleetDoctrine.Condition condition(){return cond;}public String personality(){return personality;}
   public FleetCommand.Place fallback(){return fallback;}public boolean docked(){return docked;}public void posture(boolean e){engage=e;}public void seek(boolean on){seeking=on;}
-  public FleetCommand.Outcome visit(String kind,String id){visits++;lastKind=kind;lastTarget=id;return outcome;}public FleetCommand.Position position(){return pos;}
+  public FleetCommand.Outcome visit(String kind,String id){visits++;lastKind=kind;lastTarget=id;FleetCommand.Outcome per=outcomes.get(id);return per!=null?per:outcome;}public String survey(String id){surveys++;return "Surveyed 2 planets.";}public FleetCommand.Position position(){return pos;}
   public float resupply(float max){lastMax=max;float spent=Math.min(max,resupplyCost);cond=FleetDoctrine.Condition.FINE;return spent;}
   public boolean returnToPlayer(){player.addAll(members);members.clear();alive=false;return true;}
  }
  static List<FleetMemberAPI> player;static FleetMemberAPI flagship;static float credits;static boolean enabled,spawnFails,spawnThrows;static long clock;
  static final Map<String,H> live=new HashMap<String,H>();static final Set<String> hidden=new HashSet<String>();static List<String> told=new ArrayList<String>();
- static List<FleetCommand.Place> places,systemList,stopList;static int spawned;static String marked;
+ static List<FleetCommand.Place> places,systemList,stopList;static int spawned;static String marked;static List<String> sweepList=new ArrayList<String>();
  static final FleetCommand.World fake=new FleetCommand.World(){
   public boolean enabled(){return enabled;}public long timestamp(){return clock;}public String date(){return "day "+clock;}public float days(float s){return s;}
   public float credits(){return credits;}public void charge(float c){credits-=c;}public void refund(float c){credits+=c;}
@@ -42,6 +42,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   public float journeyDays(String loc,float x,float y){return 10f;}public boolean protectedShip(FleetMemberAPI m){return protectedIds.contains(m.getId());}
   public FleetCommand.Place place(String id){if(id!=null&&id.startsWith("ent"))return new FleetCommand.Place(id,"Wreck site");if(id!=null&&id.startsWith("pos:"))return new FleetCommand.Place(id,"a last known position");for(FleetCommand.Place p:places)if(p.id.equals(id))return p;return null;}
   public List<FleetCommand.Target> targets(){return new ArrayList<FleetCommand.Target>();}
+  public List<FleetCommand.Place> sweepSystems(){return systemList;}public FleetCommand.Place sweepPlace(String id){return "bad".equals(id)?null:new FleetCommand.Place("pos:"+id+":0:0",id);}public List<String> sweepTargets(String id){return new ArrayList<String>(sweepList);}
   public List<FleetCommand.Place> systems(){return systemList;}public List<FleetCommand.Place> stops(String id){return stopList;}
   public com.fs.starfarer.api.campaign.SectorEntityToken markerAt(String loc,float x,float y){marked=loc+":"+x+","+y;return null;}
   public FleetCommand.Handle spawn(String id,String name,List<FleetMemberAPI> ships,PersonAPI commander){
@@ -63,7 +64,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   List<FleetCommand.Fleet> all=FleetCommand.fleets();return all.get(all.size()-1);
  }
 
- public static void main(String[] a)throws Exception{rules();creation();orders();ticks();rejoin();reabsorb();persistence();integration();intel();wiring();funds();missions();recovery();comms();doctrine();objectives();knowledge();System.out.println("PASS: "+checks+" fleet command checks");}
+ public static void main(String[] a)throws Exception{rules();creation();orders();ticks();rejoin();reabsorb();persistence();integration();intel();wiring();funds();missions();sweep();recovery();comms();doctrine();objectives();knowledge();System.out.println("PASS: "+checks+" fleet command checks");}
 
  static void rules()throws Exception{
   setup();Man a1=add("A"),a2=add("B"),core=new Man("Core",true);player.add(core.api);Man flag=add("Flag");flagship=flag.api;
@@ -298,6 +299,27 @@ public class FleetCommandTests extends BridgeCrewTests{
   gh.link=FleetComms.UP;FleetCommand.advance(1);ok(said(g,"budget is spent"),"the news arrives when contact returns");
  }
 
+ static void sweep()throws Exception{
+  setup();Man a1=add("A");FleetCommand.Fleet f=make(a1);H h=live.get(f.id);
+  sweepList=new ArrayList<String>(Arrays.asList("ent1","ent2","ent3"));
+  FleetCommand.Outcome guarded=new FleetCommand.Outcome(false,"Scouted Fortress.",null);guarded.request="Fortress (guarded by defenders)";
+  FleetCommand.Outcome ship=new FleetCommand.Outcome(true,"Recovered Wanderer from Hulk.",null);ship.ships.add(new String[]{"newship","Wanderer"});
+  h.outcomes.put("ent2",guarded);h.outcomes.put("ent3",ship);h.outcome=new FleetCommand.Outcome(true,"Salvaged Crate: 3 supplies.","3 supplies");
+  ok(FleetCommand.mission(f.id,"sweep","bad","Nowhere")!=null,"a system that cannot be swept is refused");
+  ok(FleetCommand.mission(f.id,"sweep","sysA","Sys A")==null&&"sweep".equals(f.objType)&&"sweep Sys A".equals(FleetCommand.objective(f)),"a sweep order is accepted");
+  h.arrived=true;FleetCommand.advance(1);
+  ok("ent1".equals(f.legId)&&h.dest!=null&&"ent1".equals(h.dest.id)&&h.visits==0,"at the system the fleet heads for the first target");
+  h.arrived=true;FleetCommand.advance(1);ok(h.visits==1&&"sweep".equals(h.lastKind)&&"ent2".equals(f.legId),"it visits a target then moves on to the next");
+  h.arrived=true;FleetCommand.advance(1);ok(f.requests.size()==1&&said(f,"Needs you: Fortress (guarded by defenders)"),"a guarded target becomes a request for the player");
+  h.arrived=true;FleetCommand.advance(1);
+  ok(h.surveys==1&&f.objType==null&&f.shipIds.contains("newship")&&"Wanderer".equals(f.shipNames.get("newship"))&&f.shipsTaken==1,"a recovered ship joins the fleet and the sweep ends with a survey");
+  ok(said(f,"Sweep of Sys A complete")&&said(f,"1 needs your decision")&&"3 supplies".equals(f.carried),"the report lists what was done and what needs the player");
+  ok(FleetCommand.holds("newship"),"the new ship counts as held by the fleet");
+  // retreat in the middle of a sweep: resumes the same leg
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);sweepList=new ArrayList<String>(Arrays.asList("ent1","ent2"));h.outcome=new FleetCommand.Outcome(true,"Salvaged.","1 fuel");
+  FleetCommand.mission(f.id,"sweep","sysA","Sys A");h.arrived=true;FleetCommand.advance(1);h.arrived=true;
+  h.threat=new FleetDoctrine.Threat(5f,3);FleetCommand.advance(1);ok(FleetCommand.RETREATING.equals(f.status)&&"sweep".equals(f.objType),"hostile forces make a sweeping fleet fall back but keep the sweep");
+ }
  static void missions()throws Exception{
   // Salvage: travel, visit once, carry the reward.
   setup();Man a1=add("A");FleetCommand.Fleet f=make(a1);H h=live.get(f.id);
@@ -344,11 +366,14 @@ public class FleetCommandTests extends BridgeCrewTests{
   ok("9 supplies".equals(FleetCommand.get(f.id).carried),"what the fleet carries survives saving");
   // The game side: resolved once, supported targets only, nothing hidden.
   String world=AiVarietyTests.read("src/kete/fo/FleetCommandWorld.java");
-  int mark=world.indexOf("m.set(DONE_KEY,true)"),add=world.indexOf("fleet.getCargo().addAll(loot)"),gen=world.indexOf("generateSalvage("),guard=world.indexOf("if(!\"salvage\".equals(kind)||!recoverable(e))");
+  int mark=world.indexOf("m.set(DONE_KEY,true)"),add=world.indexOf("fleet.getCargo().addAll(loot)"),gen=world.indexOf("generateSalvage("),guard=world.indexOf("||!recoverable(e)){");
   ok(mark>0&&add>mark&&gen>0&&gen<mark,"the target is marked done before any reward is added, so it can never pay out twice");
   ok(world.contains("if(m.getBoolean(DONE_KEY))return new FleetCommand.Outcome(false")&&world.contains("getBoolean(DONE_KEY))continue"),"a done target is neither visited again nor offered again");
   ok(world.contains("Tags.STORY_CRITICAL")&&world.contains("isStoryCritical")&&world.contains("$hasDefenders")&&world.contains("$defenderFleet")&&world.contains("SALVAGE_SPECIAL_DATA")&&world.contains("SALVAGE_DEFENDER_OVERRIDE"),"story-critical, defended and special targets are never recovered");
   ok(guard>0&&guard<gen,"unsupported targets are scouted before any loot is generated");
+  int shipMark=world.indexOf("set(DONE_KEY,true);// flagged first"),shipAdd=world.indexOf("fleet.getFleetData().addFleetMember(member);\n    o.ships.add");
+  ok(shipMark>0&&shipAdd>shipMark,"a derelict is flagged done before its ships are added, so its ships can only be taken once");
+  ok(world.contains("never reveal story secrets")&&world.contains("storyPointRecovery"),"a sweep never reveals story-critical finds and leaves story-point recoveries to the player");
   ok(world.contains("!e.isDiscoverable()")&&world.contains("isEnteredByPlayer()"),"only targets the player has already found are offered");
   ok(world.contains("player.getCargo().addAll(fleet.getCargo())"),"the cargo comes back with the ships");
   ok(world.contains("Tags.SALVAGE_ENTITY_NO_REMOVE"),"vanilla's no-remove rule is respected");

@@ -112,3 +112,9 @@ Fleet page > **Mission...**
 - [ ] Comms delay is about 0.25 day per light year.
 - [ ] A new fleet takes crew and some heavy machinery from your cargo; a salvage mission on an eligible derelict completes.
 - [ ] The commander's portrait shows on the flagship in battle (new fleets).
+
+## Round 3: ships and sweeps
+- [ ] Salvage an unguarded derelict ship: the ship joins the fleet with D-mods, shows in the fleet's ship list, and comes back on rejoin.
+- [ ] A defended or special derelict is not touched.
+- [ ] Mission... > Sweep a system: the fleet visits targets in turn, finds hidden salvage, salvages unguarded ones, lists the rest under "Needs you", then surveys planets.
+- [ ] Surveyed planets show as surveyed on the map/planet info; supplies and heavy machinery were deducted.

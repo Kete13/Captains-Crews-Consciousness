@@ -117,6 +117,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
    }
    String obj=up?FleetCommand.objective(f):f.known.objective;
    t.addPara("Objective: "+(obj==null?"none":obj)+". When done: "+("home".equals(f.standing)?"return home":"hold position")+".",3f);
+   if(f.requests!=null&&!f.requests.isEmpty())for(String r:f.requests)t.addPara("Needs you: "+r+".",Misc.getNegativeHighlightColor(),2f);
    if(up&&f.carried!=null&&!f.carried.isEmpty())t.addPara("Carrying recovered cargo: "+f.carried+". It comes back with the fleet when it rejoins you.",Misc.getPositiveHighlightColor(),3f);
    List<FleetCommand.Order> waiting=FleetCommand.pending(f);
    for(FleetCommand.Order o:waiting)t.addPara("Order on its way: "+o.text+" (sent "+o.sentWhen+(o.deliverDay<0?", waiting for contact":", arrives in "+String.format("%.1f",Math.max(0f,o.deliverDay-FleetCommand.now()))+" days")+").",Misc.getHighlightColor(),1f);
