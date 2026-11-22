@@ -38,7 +38,7 @@ public class AiVarietyTests extends BridgeCrewTests {
    if(n.equals("createDefaultShipAI")){shipAiCalls++;lastConfig=(ShipAIConfig)a[1];return proxy(ShipAIPlugin.class,(x,y,z)->null);}
    return null;}));
   AiVariety.textureLoader=path->{if(failedTextures.contains(path))return false;return new File(path).isFile();};
-  AiVariety.standalone=()->standalone;AiVariety.master=true;AiVariety.personalityOn=true;AiVariety.combatOn=true;AiVariety.loaded.clear();failedTextures.clear();AiVariety.rng=new Random(7);
+  AiVariety.standalone=()->standalone;AiVariety.master=true;AiVariety.personalityOn=true;AiVariety.combatOn=true;AiVariety.loaded.clear();failedTextures.clear();
   AiVariety.load();AiVariety.master=true;AiVariety.personalityOn=true;AiVariety.combatOn=true;
  }
 
@@ -76,76 +76,80 @@ public class AiVarietyTests extends BridgeCrewTests {
   AiVariety.load();ok(AiVariety.personalities.isEmpty(),"one invalid personality rejects the whole table");
   Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("loadJSON")?json(real.replace("\"gamma_core\": \"gamma\"","\"gamma_core\": \"zeta\"")):null));
   AiVariety.load();ok(AiVariety.personalities.isEmpty()&&"gamma".equals(AiVariety.tier("gamma_core")),"unknown tier rejects the table and keeps vanilla tiers");
-  Core c=new Core("gamma_core");AiVariety.assign(c.api);ok(c.portrait.startsWith(AiVariety.PREFIX+"gamma/")&&"steady".equals(c.personality),"portrait still assigned, personality untouched");
- }
-
- static void selection()throws Exception{
-  setup(false);
-  for(String tier:TIERS){
-   Set<String> seen=new HashSet<String>();
-   for(int i=0;i<400;i++){Core c=new Core(tier+"_core");AiVariety.assign(c.api);ok(c.portrait.startsWith(AiVariety.PREFIX+tier+"/"+tier+"_"),"stays in tier "+c.portrait);seen.add(c.portrait);
-    ok(AiVariety.personalities.get(c.portrait.substring((AiVariety.PREFIX+tier+"/").length())).equals(c.personality),"personality follows portrait");ok(Boolean.TRUE.equals(c.mem.get("$aiPortraitVarietyAssigned"))&&tier.equals(c.mem.get("$aiPortraitVarietyTier"))&&Integer.valueOf(5).equals(c.mem.get("$aiPortraitVarietyVersion")),"standalone-compatible memory keys");}
-   ok(seen.size()==20,"all twenty portraits reachable for "+tier+": "+seen.size());
-  }
-  Core c=new Core("gamma_core");AiVariety.assign(c.api);String first=c.portrait;for(int i=0;i<50;i++)AiVariety.assign(c.api);ok(first.equals(c.portrait),"assignment is stable");
-  // Saved portrait from the standalone mod is kept; its texture is loaded in this session.
-  Core saved=new Core("beta_core");saved.portrait=AiVariety.path("beta",9);AiVariety.loaded.clear();AiVariety.assign(saved.api);ok(saved.portrait.equals(AiVariety.path("beta",9))&&AiVariety.loaded.contains(saved.portrait)&&"cautious".equals(saved.personality)==(AiVariety.personalities.get("beta_09.png").equals("cautious")),"existing in-tier portrait kept, texture reloaded, personality linked");
-  Core wrong=new Core("alpha_core");wrong.portrait=AiVariety.path("gamma",3);AiVariety.assign(wrong.api);ok(wrong.portrait.startsWith(AiVariety.PREFIX+"alpha/"),"wrong-tier portrait replaced");
-  Core human=new Core("omega_core");AiVariety.assign(human.api);ok(human.portrait.equals("graphics/portraits/portrait_generic.png")&&human.mem.isEmpty(),"unsupported core untouched");
-  Core none=new Core(null);AiVariety.assign(none.api);ok(none.mem.isEmpty(),"non-core untouched");
-  // Texture failure: nothing assigned, retried later.
-  Core bad=new Core("gamma_core");for(int i=1;i<=20;i++)failedTextures.add(AiVariety.path("gamma",i));AiVariety.loaded.clear();AiVariety.assign(bad.api);ok(bad.portrait.equals("graphics/portraits/portrait_generic.png")&&bad.mem.isEmpty(),"texture failure leaves no blank portrait or flags");
-  failedTextures.clear();AiVariety.assign(bad.api);ok(bad.portrait.startsWith(AiVariety.PREFIX+"gamma/"),"retried successfully");
-  // Data-driven tiers for a modded core.
-  AiVariety.coreTiers.put("fractured_gamma_core","gamma");Core mod=new Core("fractured_gamma_core");AiVariety.assign(mod.api);ok(mod.portrait.startsWith(AiVariety.PREFIX+"gamma/"),"modded core id can be mapped to a tier");
-  AiVariety.master=false;Core off=new Core("gamma_core");AiVariety.assign(off.api);ok(off.mem.isEmpty(),"master switch off assigns nothing");AiVariety.master=true;
- }
-
- static void personality()throws Exception{
-  setup(false);
-  Core c=new Core("gamma_core");c.personality="cautious";c.portrait=AiVariety.path("gamma",19);AiVariety.assign(c.api);
-  ok("reckless".equals(c.personality)&&"cautious".equals(c.mem.get("$aipvOriginalPersonality")),"original remembered, feral portrait is reckless");
-  AiVariety.personalityOn=false;AiVariety.applyPersonality(c.api);ok("cautious".equals(c.personality)&&!c.mem.containsKey("$aipvOriginalPersonality"),"switch off restores the original");
-  AiVariety.personalityOn=true;AiVariety.applyPersonality(c.api);c.personality="timid";AiVariety.personalityOn=false;AiVariety.applyPersonality(c.api);ok("timid".equals(c.personality),"a personality changed by someone else is not overwritten");
-  AiVariety.personalityOn=true;
+  Core c=new Core("gamma_core");ok(AiVariety.supported("gamma_core")&&"steady".equals(c.personality),"a bad temperament table leaves portraits and the core's own temperament alone");
  }
 
  static void combatAi()throws Exception{
   setup(false);
-  Core c=new Core("gamma_core");c.portrait=AiVariety.path("gamma",19);
+  Core c=new Core("gamma_core");c.mem.put(AiPersonality.NPC_DONE,true);c.mem.put(AiPersonality.NPC_TEMP,"reckless");
   ShipAPI plain=ship(c.api,false,false,false,"none");int before=shipAiCalls;
-  PluginPick<ShipAIPlugin> pick=AiVariety.pickShipAI(null,plain);ok(pick!=null&&pick.priority==PickPriority.MOD_SET&&shipAiCalls==before+1&&"reckless".equals(lastConfig.personalityOverride),"supported captain gets portrait personality at MOD_SET");
+  PluginPick<ShipAIPlugin> pick=AiVariety.pickShipAI(null,plain);ok(pick!=null&&pick.priority==PickPriority.MOD_SET&&shipAiCalls==before+1&&"reckless".equals(lastConfig.personalityOverride),"a personality's temperament drives the combat AI at MOD_SET");
+  Core plainCore=new Core("gamma_core");ok(AiVariety.pickShipAI(null,ship(plainCore.api,false,false,false,"none"))==null,"an unbound core keeps vanilla combat AI");
+  Core modded=new Core("rat_chronos_core");modded.mem.put(AiPersonality.NPC_TEMP,"reckless");ok(AiVariety.pickShipAI(null,ship(modded.api,false,false,false,"none"))!=null&&"reckless".equals(lastConfig.personalityOverride),"modded core personalities drive combat too");
   ok(AiVariety.pickShipAI(null,ship(c.api,true,false,false,"none"))==null,"fighters excluded");
   ok(AiVariety.pickShipAI(null,ship(c.api,false,true,false,"none"))==null,"stations excluded");
   ok(AiVariety.pickShipAI(null,ship(c.api,false,false,true,"none"))==null,"modules excluded");
   ok(AiVariety.pickShipAI(null,ship(c.api,false,false,false,"threat"))==null&&AiVariety.pickShipAI(null,ship(c.api,false,false,false,"dweller"))==null,"Threat and Dweller excluded");
-  ok(AiVariety.pickShipAI(null,ship(new Core("omega_core").api,false,false,false,"none"))==null&&AiVariety.pickShipAI(null,ship(null,false,false,false,"none"))==null,"unsupported or absent captain excluded");
+  ok(AiVariety.pickShipAI(null,ship(null,false,false,false,"none"))==null,"absent captain excluded");
   AiVariety.combatOn=false;ok(AiVariety.pickShipAI(null,plain)==null,"combat switch off");AiVariety.combatOn=true;
-  AiVariety.personalityOn=false;ok(AiVariety.pickShipAI(null,plain)==null,"personality switch off also stops combat override");AiVariety.personalityOn=true;
+  AiVariety.personalityOn=false;ok(AiVariety.pickShipAI(null,plain)==null,"temperament switch off also stops the combat override");AiVariety.personalityOn=true;
   AiVariety.master=false;ok(AiVariety.pickShipAI(null,plain)==null,"master off");AiVariety.master=true;
  }
 
  static void coexistence()throws Exception{
   setup(true);
-  ok(!AiVariety.active(),"standalone enabled: built-in handling stands down");
-  Core c=new Core("gamma_core");c.portrait=AiVariety.path("gamma",19);int before=shipAiCalls;
+  ok(!AiVariety.active(),"standalone enabled: the combat override stands down");
+  Core c=new Core("gamma_core");c.mem.put(AiPersonality.NPC_TEMP,"reckless");int before=shipAiCalls;
   ok(AiVariety.pickShipAI(null,ship(c.api,false,false,false,"none"))==null&&shipAiCalls==before,"no second combat override");
-  AiVariety.install();ok(AiVariety.loaded.isEmpty(),"install does nothing while the standalone mod is enabled");
-  Global.setSector(null);setup(false);ok(AiVariety.active(),"active again once the standalone is gone");
+  setup(false);ok(AiVariety.active(),"active again once the standalone is gone");
+ }
+
+ static void moddedPools()throws Exception{
+  setup(false);
+  JSONObject cfg=new JSONObject(read(AiVariety.MODDED));JSONObject pools=cfg.getJSONObject("pools"),cores=cfg.getJSONObject("corePools");
+  JSONObject settings=new JSONObject(read("data/config/settings.json")).getJSONObject("graphics").getJSONObject("characters");
+  Set<String> registeredPaths=new HashSet<String>();for(Iterator<?> it=settings.keys();it.hasNext();){String k=(String)it.next();registeredPaths.add(settings.getString(k));}
+  Set<String> hashes=new HashSet<String>();int total=0;
+  for(Iterator<?> it=pools.keys();it.hasNext();){String pool=(String)it.next();org.json.JSONArray list=pools.getJSONArray(pool);
+   ok(list.length()>=10,"pool has portraits: "+pool);
+   for(int i=0;i<list.length();i++){String path=list.getString(i);File f=new File(path);ok(f.isFile(),"modded portrait exists "+path);
+    java.awt.image.BufferedImage img=javax.imageio.ImageIO.read(f);ok(img.getWidth()==256&&img.getHeight()==256,"256x256 "+path);
+    ok(hashes.add(hex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(f.toPath())))),"distinct artwork "+path);
+    ok(settings.has("kcp_"+pool+"_"+(i<9?"0":"")+(i+1))&&settings.getString("kcp_"+pool+"_"+(i<9?"0":"")+(i+1)).equals(path),"registered kcp id for "+path);total++;}
+  }
+  ok(total==152&&pools.length()==14,"152 modded AI portraits in 14 pools: "+total);
+  for(Iterator<?> it=cores.keys();it.hasNext();){String core=(String)it.next();ok(pools.has(cores.getString(core)),"core maps to an existing pool: "+core);}
+  ok("chronos".equals(cores.getString("rat_chronos_core"))&&"sliver".equals(cores.getString("sotf_ichip_sliver"))&&"daemon".equals(cores.getString("tahlan_daemoncore")),"core ids route to their pools");
+  ok(AiVariety.poolFor("rat_chronos_core").size()==12&&AiVariety.poolFor("gamma_core").size()==20&&AiVariety.poolFor("unknown_core").isEmpty()&&AiVariety.poolFor(null).isEmpty(),"poolFor covers tiers, modded pools and unknown cores");
+  Set<String> seenTemps=new HashSet<String>();
+  for(Iterator<?> it=pools.keys();it.hasNext();){String pool=(String)it.next();boolean hot=false,calm=false;
+   for(String p:AiVariety.pools.get(pool)){String t=AiVariety.temperamentOf(p);ok(t!=null&&AiVariety.validPersonality(t),"modded portrait has a valid temperament: "+p);seenTemps.add(t);hot|=t.equals("aggressive")||t.equals("reckless");calm|=t.equals("steady")||t.equals("cautious");}
+   ok(hot&&calm,"pool offers both an aggressive/reckless and a steady/cautious portrait: "+pool);}
+  ok(seenTemps.size()==4&&!seenTemps.contains("timid")&&AiVariety.moddedTemperaments.size()==152,"all five temperaments used; 152 modded portraits assigned");
+  ok("steady".equals(AiVariety.temperamentOf("graphics/portraits/rat_core_variety/chronos/chronos_01.png"))&&"reckless".equals(AiVariety.temperamentOf("graphics/portraits/rat_core_variety/chronos/chronos_10.png"))&&AiVariety.temperamentOf("graphics/portraits/other.png")==null,"spot checks of the table");
+  // A modded file without a full temperament table disables the modded pools.
+  JSONObject cut=new JSONObject(read(AiVariety.MODDED));cut.getJSONObject("temperaments").remove("graphics/portraits/mpv/annex/annex_10.png");final String cutText=cut.toString();
+  Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("loadJSON")?((String)a[0]).equals(AiVariety.MODDED)?json(cutText):json(read((String)a[0])):null));
+  AiVariety.load();ok(AiVariety.pools.isEmpty()&&AiVariety.moddedTemperaments.isEmpty()&&AiVariety.personalities.size()==60,"an incomplete temperament table disables the modded pools only");
+  // A broken modded config disables only the modded pools.
+  Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("loadJSON")?((String)a[0]).equals(AiVariety.MODDED)?json("{\"pools\":{\"x\":[]},\"corePools\":{}}"):json(read((String)a[0])):null));
+  AiVariety.load();ok(AiVariety.pools.isEmpty()&&AiVariety.corePools.isEmpty()&&AiVariety.personalities.size()==60,"a bad modded pool file disables the modded pools only");
+  ok(AiVariety.named("sierra_core")&&!AiVariety.named("gamma_core")&&!AiVariety.named("rat_seraph_core"),"named cores fall back to the default list when the modded file is bad");
+  ok(AiVariety.TEMPERAMENTS.length==4&&!Arrays.asList(AiVariety.TEMPERAMENTS).contains("timid")&&!AiVariety.validPersonality("timid"),"timid is not a valid temperament");
+  // The modded portraits are only for AI: nowhere in the human portrait sources.
+  for(Iterator<?> it=pools.keys();it.hasNext();){String pool=(String)it.next();for(String src:new String[]{"data/config/kete_portrait_sources.json"})if(new File(src).isFile())ok(!read(src).contains("portraits/mpv/"+pool+"/")&&!read(src).contains("rat_core_variety"),"human sources never name AI pool "+pool);}
  }
 
  static void isolation()throws Exception{
-  // No variety portrait may reach a human pool or an existing data source.
-  for(String f:new String[]{"data/config/kete_portrait_sources.json"}){if(new File(f).isFile())ok(!read(f).contains("ai_variety"),"human portrait sources do not mention variety portraits: "+f);}
-  File[] dirs={new File("data/world/factions")};for(File d:dirs)if(d.isDirectory())for(File f:d.listFiles())ok(!read(f.getPath()).contains("ai_variety"),"faction file free of variety portraits: "+f);
-  ok(!read("data/config/settings.json").contains("ai_variety/ ")&&true,"settings sane");
-  String src=read("src/kete/fo/OfficerPortraits.java");ok(!src.contains("ai_variety")&&!src.contains("AiVariety"),"human pool code never consults the variety pool");
-  ok(!read("mod_info.json").contains("ai_officer_portrait_variety"),"no dependency on the standalone mod");
-  String luna=read("data/config/LunaSettings.csv");for(String key:new String[]{"kete_aipv_enabled","kete_aipv_personality","kete_aipv_combat","kete_aipv_debug"})ok(luna.contains(key+","),"Luna setting "+key);
-  for(String line:luna.split("\r\n"))if(line.startsWith("kete_aipv")){int cols=csvColumns(line);ok(cols==9,"nine columns in "+line.substring(0,20));}
+  File[] dirs={new File("data/world/factions")};for(File d:dirs)if(d.isDirectory())for(File f:d.listFiles())ok(!read(f.getPath()).contains("ai_variety")&&!read(f.getPath()).contains("rat_core_variety"),"faction file free of AI portraits: "+f);
+  String src=read("src/kete/fo/OfficerPortraits.java");ok(!src.contains("ai_variety")&&!src.contains("AiVariety")&&!src.contains("AiPersonality"),"human pool code never consults the AI pools");
+  ok(!read("mod_info.json").contains("ai_officer_portrait_variety")&&!read("mod_info.json").contains("rat_core_portrait_variety"),"no dependency on either standalone mod");
+  String luna=read("data/config/LunaSettings.csv");for(String key:new String[]{"kete_aipv_enabled","kete_aipv_personality","kete_aipv_combat","kete_aipv_debug","kete_aip_developDays"})ok(luna.contains(key+","),"Luna setting "+key);
+  for(String line:luna.split("\r\n"))if(line.startsWith("kete_aip")){ok(csvColumns(line)==9,"nine columns in "+line.substring(0,20));}
   ok(!AiVariety.debug,"debug logging off by default");
+  String v=read("src/kete/fo/AiVariety.java");ok(!v.contains("setPortraitSprite"),"AI variety no longer hands out portraits by itself: unbound cores keep the default captain portrait");
  }
  static int csvColumns(String line){int n=1;boolean q=false;for(char ch:line.toCharArray()){if(ch=='"')q=!q;else if(ch==','&&!q)n++;}return n;}
 
- public static void main(String[] args)throws Exception{assets();config();selection();personality();combatAi();coexistence();isolation();System.out.println("PASS: "+checks+" ai portrait variety checks");}
+ public static void main(String[] args)throws Exception{assets();config();combatAi();coexistence();moddedPools();isolation();System.out.println("PASS: "+checks+" ai portrait variety checks");}
 }

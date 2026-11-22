@@ -16,7 +16,7 @@ public class LegendIntel extends BaseIntelPlugin implements CrewIntelContent {
  public String getStatusSummary(){return status();}
  private String status(){
   LegendState s=LegendRecruitment.state(index);
-  if(index==7&&LegendRecruitment.recruited(7)&&!LegendRecruitment.recruited(8))return "Esme has joined. Darius can be recruited at any bar, including into reserve.";
+  if(index==7&&LegendRecruitment.recruited(7)&&!LegendRecruitment.recruited(8))return "Esme has joined. Darius can be recruited at any bar.";
   if(s.betrayed)return "Recruitment permanently forfeited.";
   if(HeroGroups.group(index)>=0&&s.phase>=LegendState.READY)return HeroGroups.allRecruited(index)?"All available group members recruited.":"Commission complete. Remaining group members await recruitment at any bar.";
   if(s.phase==LegendState.RECRUITED)return "Recruited.";

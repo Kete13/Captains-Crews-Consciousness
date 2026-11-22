@@ -57,7 +57,7 @@ Sensor Analysis (sensor strength), Electronic Warfare (ECM rating).
 
 Weights come from the hull and the core: civilian hulls never roll Tactical; Fighter needs bays; Phase needs a
 phase hull; Electronic Warfare needs an ECM hullmod; Sensors and Resource need survey, fuel or cargo capacity;
-aggressive/reckless cores favour Tactical; cautious/steady/timid cores favour Repair; fast hulls favour Navigation.
+aggressive/reckless cores favour Tactical; cautious/steady cores favour Repair; fast hulls favour Navigation.
 
 ## Automation trade-off
 

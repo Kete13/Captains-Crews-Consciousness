@@ -28,7 +28,7 @@ public class AiSubroutineTests extends BridgeCrewTests {
   return proxy(PersonAPI.class,(n,t,a)->{if(n.equals("getId")||n.equals("getNameString"))return id;if(n.equals("isAICore"))return grade!=null;if(n.equals("getAICoreId"))return grade;if(n.equals("getMemoryWithoutUpdate"))return mem;return null;});
  }
  static CargoAPI cargo(){
-  return proxy(CargoAPI.class,(n,t,a)->{if(n.equals("getCredits"))return wallet;if(n.equals("getCommodityQuantity"))return commodities.containsKey(a[0])?commodities.get(a[0]):0f;if(n.equals("removeCommodity")){commodities.put((String)a[0],commodities.get(a[0])-((Number)a[1]).floatValue());return null;}return null;});
+  return proxy(CargoAPI.class,(n,t,a)->{if(n.equals("getCredits"))return wallet;if(n.equals("getCommodityQuantity"))return commodities.containsKey(a[0])?commodities.get(a[0]):0f;if(n.equals("addCommodity")){commodities.put((String)a[0],(commodities.containsKey(a[0])?commodities.get(a[0]):0f)+((Number)a[1]).floatValue());return null;}if(n.equals("removeCommodity")){commodities.put((String)a[0],commodities.get(a[0])-((Number)a[1]).floatValue());return null;}return null;});
  }
  /** Sector whose clock treats 1 unit of campaign time as 1 day and whose UI records messages. */
  static void world(){
@@ -57,6 +57,7 @@ public class AiSubroutineTests extends BridgeCrewTests {
   world();
   ok(AiSub.eligibleCore(core("c1","gamma_core"))&&AiSub.eligibleCore(core("c2","beta_core"))&&AiSub.eligibleCore(core("c3","alpha_core")),"gamma, beta and alpha cores are eligible");
   ok(AiSub.eligibleCore(core("c4","omega_core"))&&AiSub.eligibleCore(core("c4b","seraph_core")),"other AI core types are eligible, keyed by their internal id");
+  ok(AiSub.eligibleCore(core("c4c","sierra_core"))&&AiSub.eligibleCore(core("c4d","rat_seraph_core")),"named cores (Sierra) and the Seraph Core still develop subroutines");
   ok(!AiSub.eligibleCore(core("c5",null))&&!AiSub.eligibleCore(core("c6",""))&&!AiSub.eligibleCore(null),"humans, empty ids and null are not");
   ok(AiSub.strength("alpha_core")>AiSub.strength("beta_core")&&AiSub.strength("beta_core")>AiSub.strength("gamma_core"),"core grade scales bonus strength");
   ok(AiSub.strength("omega_core")>AiSub.strength("alpha_core")&&AiSub.strength("seraph_core")==AiSub.strength("gamma_core")&&AiSub.strength(null)==1f,"omega is stronger than alpha; other modded and unknown cores use the base strength");
