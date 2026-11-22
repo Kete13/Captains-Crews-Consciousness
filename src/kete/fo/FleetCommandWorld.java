@@ -13,11 +13,13 @@ import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.ids.FleetTypes;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
+import com.fs.starfarer.api.impl.campaign.procgen.SalvageEntityGenDataSpec;
+import com.fs.starfarer.api.impl.campaign.rulecmd.salvage.SalvageEntity;
 import com.fs.starfarer.api.util.Misc;
 
 /** The real game behind {@link FleetCommand.World}. Everything the game does for Fleet Command happens here. */
 final class FleetCommandWorld implements FleetCommand.World{
- static final String ID_KEY="$kete_fc_id",DEST_KEY="$kete_fc_dest";
+ static final String ID_KEY="$kete_fc_id",DEST_KEY="$kete_fc_dest",DONE_KEY="$kete_fc_done",SCOUTED_KEY="$kete_fc_scouted";
  /** Close enough to count as arrived or as "near the player". */
  static final float ARRIVED=300f,NEAR_PLAYER=600f;
  private static final Map<String,WeakReference<CampaignFleetAPI>> cache=new HashMap<String,WeakReference<CampaignFleetAPI>>();
@@ -60,8 +62,39 @@ final class FleetCommandWorld implements FleetCommand.World{
   return m!=null&&!m.isHidden()&&m.getPrimaryEntity()!=null&&m.getPrimaryEntity().getContainingLocation()!=null&&m.getFaction()!=null&&!m.getFaction().isHostileTo(Factions.PLAYER);
  }
  public FleetCommand.Place place(String id){
-  if(id==null)return null;MarketAPI m=Global.getSector().getEconomy().getMarket(id);return friendly(m)?placeOf(m):null;
+  if(id==null)return null;MarketAPI m=Global.getSector().getEconomy().getMarket(id);if(m!=null)return friendly(m)?placeOf(m):null;
+  SectorEntityToken e=Global.getSector().getEntityById(id);
+  return e==null||e.isExpired()||e.getContainingLocation()==null?null:new FleetCommand.Place(id,e.getName()+(e.getContainingLocation().getName()==null?"":" ("+e.getContainingLocation().getName()+")"));
  }
+ // ---- mission targets -------------------------------------------------------------------------------
+ /** What the mod can do with an entity. Anything else is scouted and left exactly as it was. */
+ static boolean recoverable(SectorEntityToken e){
+  if(e==null||e.isExpired()||e.getCustomEntityType()==null||!e.hasTag(Tags.SALVAGEABLE))return false;
+  if(e.hasTag(Tags.STORY_CRITICAL)||Misc.isStoryCritical(e.getMemoryWithoutUpdate()))return false;
+  com.fs.starfarer.api.campaign.rules.MemoryAPI m=e.getMemoryWithoutUpdate();
+  if(m.getBoolean(DONE_KEY)||m.getBoolean("$hasDefenders")||m.contains("$defenderFleet")||m.contains(MemFlags.SALVAGE_SPECIAL_DATA)||m.contains(MemFlags.SALVAGE_DEFENDER_OVERRIDE))return false;
+  return spec(e)!=null;
+ }
+ static SalvageEntityGenDataSpec spec(SectorEntityToken e){
+  try{return (SalvageEntityGenDataSpec)Global.getSettings().getSpec(SalvageEntityGenDataSpec.class,e.getCustomEntityType(),true);}catch(Throwable t){return null;}
+ }
+ public List<FleetCommand.Target> targets(){
+  final CampaignFleetAPI player=Global.getSector().getPlayerFleet();List<SectorEntityToken> found=new ArrayList<SectorEntityToken>();
+  for(LocationAPI loc:Global.getSector().getAllLocations()){
+   if(!(loc instanceof StarSystemAPI)||!((StarSystemAPI)loc).isEnteredByPlayer())continue;
+   for(SectorEntityToken e:loc.getEntitiesWithTag(Tags.SALVAGEABLE))if(known(e))found.add(e);
+   for(SectorEntityToken e:loc.getEntitiesWithTag(Tags.STATION))if(known(e)&&e.getMarket()==null&&!found.contains(e))found.add(e);
+  }
+  Collections.sort(found,new Comparator<SectorEntityToken>(){public int compare(SectorEntityToken a,SectorEntityToken b){return Float.compare(distance(player,a),distance(player,b));}});
+  List<FleetCommand.Target> out=new ArrayList<FleetCommand.Target>();
+  for(SectorEntityToken e:found){
+   if(e.getMemoryWithoutUpdate().getBoolean(DONE_KEY))continue;
+   out.add(new FleetCommand.Target(recoverable(e)?"salvage":"scout",e.getId(),e.getName()+(e.getContainingLocation().getName()==null?"":" ("+e.getContainingLocation().getName()+")")));
+  }
+  return out;
+ }
+ /** Only things the player has already found: nothing hidden is ever offered. */
+ static boolean known(SectorEntityToken e){return e!=null&&!e.isExpired()&&e.getId()!=null&&!e.isDiscoverable()&&e.getContainingLocation()!=null;}
  public List<FleetCommand.Place> systems(){
   final CampaignFleetAPI player=Global.getSector().getPlayerFleet();Map<String,MarketAPI> first=new LinkedHashMap<String,MarketAPI>();
   for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
@@ -97,7 +130,8 @@ final class FleetCommandWorld implements FleetCommand.World{
   return Misc.getDistance(a,b);
  }
  static SectorEntityToken entityOf(String marketId){
-  if(marketId==null)return null;MarketAPI m=Global.getSector().getEconomy().getMarket(marketId);return m==null?null:m.getPrimaryEntity();
+  if(marketId==null)return null;MarketAPI m=Global.getSector().getEconomy().getMarket(marketId);
+  return m!=null?m.getPrimaryEntity():Global.getSector().getEntityById(marketId);
  }
 
  // ---- fleets ----------------------------------------------------------------------------------------
@@ -194,6 +228,37 @@ final class FleetCommandWorld implements FleetCommand.World{
    }
    return total*share;
   }
+  public void seek(boolean on){
+   Misc.setFlagWithReason(fleet.getMemoryWithoutUpdate(),MemFlags.MEMORY_KEY_MAKE_AGGRESSIVE,"kete_fc",on,-1f);
+  }
+  /** Visits a target once. Recovery only for plain salvage entities the fleet can work; everything else is only scouted. */
+  public FleetCommand.Outcome visit(String kind,String targetId){
+   SectorEntityToken e=Global.getSector().getEntityById(targetId);
+   if(e==null||e.isExpired())return new FleetCommand.Outcome(false,"The target is gone.",null);
+   String name=e.getName();com.fs.starfarer.api.campaign.rules.MemoryAPI m=e.getMemoryWithoutUpdate();
+   if(m.getBoolean(DONE_KEY))return new FleetCommand.Outcome(false,name+" has already been dealt with; nothing left to do.",null);
+   if(!"salvage".equals(kind)||!recoverable(e)){
+    m.set(SCOUTED_KEY,true);
+    return new FleetCommand.Outcome(false,"Scouted "+name+". "+("salvage".equals(kind)?"It cannot be recovered by a fleet on its own, so it was left as it was.":"It was left as it was."),null);
+   }
+   Map<String,Integer> need;try{need=SalvageEntity.computeRequiredToSalvage(e);}catch(Throwable t){need=null;}
+   if(need!=null)for(Map.Entry<String,Integer> r:need.entrySet())
+    if(fleet.getCargo().getCommodityQuantity(r.getKey())<r.getValue())
+     return new FleetCommand.Outcome(false,"Scouted "+name+". Salvaging it needs "+r.getValue()+" "+r.getKey().replace('_',' ')+" and the fleet has too little, so it was left as it was.",null);
+   SalvageEntityGenDataSpec spec=spec(e);
+   long seed=m.contains(MemFlags.SALVAGE_SEED)?m.getLong(MemFlags.SALVAGE_SEED):name.hashCode()*31L+e.getId().hashCode();
+   CargoAPI loot=SalvageEntity.generateSalvage(new Random(seed),1f,1f,1f,spec.getDropValue(),spec.getDropRandom());
+   // Mark first: whatever happens next, this target can never pay out twice.
+   m.set(DONE_KEY,true);
+   String what=describe(loot);fleet.getCargo().addAll(loot);
+   if(!e.hasTag(Tags.SALVAGE_ENTITY_NO_REMOVE))Misc.fadeAndExpire(e);
+   return new FleetCommand.Outcome(true,"Salvaged "+name+": "+what+". The fleet carries it until it rejoins you.",what);
+  }
+  static String describe(CargoAPI loot){
+   int stacks=0;StringBuilder sb=new StringBuilder();
+   for(CargoStackAPI s:loot.getStacksCopy()){stacks++;if(sb.length()<80)sb.append(sb.length()==0?"":", ").append((int)s.getSize()).append(" ").append(s.getDisplayName());}
+   return stacks==0?"nothing of value":sb.toString()+(stacks>4?" and more":"");
+  }
   public void posture(boolean engage){
    Misc.setFlagWithReason(fleet.getMemoryWithoutUpdate(),MemFlags.MEMORY_KEY_MAKE_NON_AGGRESSIVE,"kete_fc",!engage,-1f);
   }
@@ -229,6 +294,7 @@ final class FleetCommandWorld implements FleetCommand.World{
    CampaignFleetAPI player=Global.getSector().getPlayerFleet();
    List<FleetMemberAPI> ships=new ArrayList<FleetMemberAPI>(members());
    move(fleet,player,ships);
+   player.getCargo().addAll(fleet.getCargo());fleet.getCargo().clear();
    fleet.clearAssignments();fleet.despawn();
    cache.remove(fleet.getMemoryWithoutUpdate().getString(ID_KEY));
    return true;

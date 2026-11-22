@@ -9,17 +9,17 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 
 /** Fleet Command dialogs: create a fleet (ships, commander, budget), or choose a destination to send or recall one. */
 public class FleetCommandDialog implements InteractionDialogPlugin{
- public static final int CREATE=0,SEND=1,RECALL=2,PATROL=3;
+ public static final int CREATE=0,SEND=1,RECALL=2,PATROL=3,MISSION=4;
  static final int[] BUDGETS={10000,25000,50000,100000,250000};
  private final int mode;private final String fleetId;private final com.fs.starfarer.api.ui.IntelUIAPI ui;private InteractionDialogAPI dialog;
- private List<FleetMemberAPI> chosen=new ArrayList<FleetMemberAPI>();private FleetMemberAPI commander;private List<FleetCommand.Place> places=new ArrayList<FleetCommand.Place>();
+ private List<FleetMemberAPI> chosen=new ArrayList<FleetMemberAPI>();private FleetMemberAPI commander;private List<FleetCommand.Place> places=new ArrayList<FleetCommand.Place>();private List<String[]> missions=new ArrayList<String[]>();
  public FleetCommandDialog(int mode,String fleetId,com.fs.starfarer.api.ui.IntelUIAPI ui){this.mode=mode;this.fleetId=fleetId;this.ui=ui;}
  public FleetCommandDialog(int mode,String fleetId){this(mode,fleetId,null);}
 
  public void init(InteractionDialogAPI d){
   dialog=d;
   if(!FleetCommand.enabled()){d.getTextPanel().addPara("Fleet Command is switched off in the mod settings.");d.getOptionPanel().addOption("Close","close");return;}
-  if(mode==CREATE)pickShips();else pickPlace();
+  if(mode==CREATE)pickShips();else if(mode==MISSION)pickMission();else pickPlace();
  }
  private void pickShips(){
   final List<FleetMemberAPI> pool=FleetCommand.available();
@@ -57,6 +57,18 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
   for(int i=0;i<places.size();i++)dialog.getOptionPanel().addOption(places.get(i).name,"place:"+i);
   dialog.getOptionPanel().addOption("Cancel","close");
  }
+ /** The available objectives: known salvage and scouting targets, and hunts in known systems. */
+ private void pickMission(){
+  FleetCommand.Fleet f=FleetCommand.get(fleetId);
+  if(f==null||!f.shownActive()){dialog.getTextPanel().addPara("That fleet cannot take orders.");dialog.getOptionPanel().addOption("Close","close");return;}
+  missions.clear();
+  int n=0;for(FleetCommand.Target t:FleetCommand.world.targets()){if(n++>=8)break;missions.add(new String[]{t.kind,t.id,t.name});}
+  n=0;for(FleetCommand.Place s:FleetCommand.world.systems()){if(n++>=4)break;missions.add(new String[]{"hunt",s.id,s.name});}
+  dialog.getTextPanel().addPara("Choose an objective for "+f.name+". Salvage recovers a target that has nothing guarding it and needs no special handling; anything else is only scouted and left exactly as it was. A hunt looks for hostile fleets in a system for up to "+(int)FleetCommand.HUNT_DAYS+" days. The commander's personality and the hard safety limits still decide when to fall back. "+FleetComms.describe(f.link,f.delay)+".");
+  if(missions.isEmpty())dialog.getTextPanel().addPara("There are no known targets yet. Explore systems and find derelicts first.");
+  for(int i=0;i<missions.size();i++){String[] m=missions.get(i);dialog.getOptionPanel().addOption(("salvage".equals(m[0])?"Salvage: ":"scout".equals(m[0])?"Scout: ":"Hunt in ")+m[2],"mission:"+i);}
+  dialog.getOptionPanel().addOption("Cancel","close");
+ }
  private void done(String error,String okText){
   dialog.getOptionPanel().clearOptions();dialog.getTextPanel().addPara(error==null?okText:error);dialog.getOptionPanel().addOption("Close","close");
   FleetCommandIntel.refresh(ui);// show the change in Intel without leaving it
@@ -69,6 +81,11 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
   if(s.startsWith("budget:")){
    float budget=Float.parseFloat(s.substring(7));String name=commander.getCaptain().getName()==null?null:commander.getCaptain().getName().getLast()+"'s fleet";
    done(FleetCommand.create(name,chosen,commander,budget),"The fleet is formed and waiting beside you. Send it somewhere from Intel > Fleet Command.");return;
+  }
+  if(s.startsWith("mission:")){
+   int i=Integer.parseInt(s.substring(8));if(i<0||i>=missions.size())return;String[] m=missions.get(i);
+   String error=FleetCommand.mission(fleetId,m[0],m[1],m[2]);FleetCommand.Fleet f=FleetCommand.get(fleetId);
+   done(error,"Order sent: "+m[0]+" "+m[2]+". "+(f==null?"":FleetComms.describe(f.link,f.delay)+"; see the order status in the fleet's page."));return;
   }
   if(s.startsWith("place:")){
    int i=Integer.parseInt(s.substring(6));if(i<0||i>=places.size())return;FleetCommand.Place p=places.get(i);

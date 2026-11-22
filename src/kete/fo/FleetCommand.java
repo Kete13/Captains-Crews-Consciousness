@@ -27,11 +27,13 @@ public final class FleetCommand {
  /** Days of silence before the player concludes a fleet that stopped reporting is lost. */
  public static final float SILENCE_DAYS=10f;
  public static final int ORDER_LIMIT=30;
+ /** A hunt ends after this many days in the target system. */
+ public static final float HUNT_DAYS=10f;
 
  /** A history line: when it happened and, if it was reported late, when the player received it. */
  public static class Event{public long ts;public String when,text,received;}
  /** A player order on its way to a fleet. deliverDay is -1 while there is no contact. */
- public static class Order{public String id,type,a,b,text,status="pending",sentWhen,deliveredWhen;public float amount,sentDay,deliverDay=-1;}
+ public static class Order{public String id,type,a,b,c,text,status="pending",sentWhen,deliveredWhen;public float amount,sentDay,deliverDay=-1;}
  /** A report on its way from a fleet: an event, or a snapshot of where it is and how it stands. */
  public static class Msg{
   public String kind,text,when,locId,locName,status,objective;public long ts;public float day,deliverDay=-1,x,y,budget,rate;public int ships;
@@ -48,7 +50,7 @@ public final class FleetCommand {
   public int missing;
   public List<Event> history=new ArrayList<Event>();
   /** The standing objective ("go" or "patrol") and what to do when it is done ("hold" or "home"). */
-  public String objType,objId,objName,standing="hold";
+  public String objType,objId,objName,standing="hold",carried;public float huntDays;
   public int patrolIndex;public float dwell,clearDays,lastSnap=-100f;public boolean engaged;
   public List<Order> orders=new ArrayList<Order>();public List<Msg> outbox=new ArrayList<Msg>();public Known known=new Known();
   /** Link to the player as last assessed: connected, delayed or disconnected, and the one-way delay in days. */
@@ -61,6 +63,15 @@ public final class FleetCommand {
  }
  public static class State{public int version=2,next=1,nextOrder=1;public float day;public List<Fleet> fleets=new ArrayList<Fleet>();}
 
+ /** A known target a fleet can be sent to: kind "salvage" (can be recovered) or "scout" (visit and report only). */
+ public static final class Target{
+  public final String kind,id,name;public Target(String kind,String id,String name){this.kind=kind;this.id=id;this.name=name;}
+ }
+ /** What a visit achieved: done = the target was resolved (and cannot be again); carried = what the fleet now carries. */
+ public static final class Outcome{
+  public final boolean done;public final String text,carried;
+  public Outcome(boolean done,String text,String carried){this.done=done;this.text=text;this.carried=carried;}
+ }
  /** A place a fleet can be sent. */
  public static final class Place{
   public final String id,name;public Place(String id,String name){this.id=id;this.name=name;}
@@ -87,6 +98,10 @@ public final class FleetCommand {
   float resupply(float maxCredits);
   /** Engage opportunistically (true) or avoid combat (false). */
   void posture(boolean engage);
+  /** Actively look for hostile fleets (true) or not. */
+  void seek(boolean on);
+  /** Visits a mission target at the fleet's position: "salvage" recovers it if supported, otherwise (and for "scout") it is only scouted and left intact. */
+  Outcome visit(String kind,String targetId);
   Position position();
   boolean alive();
   List<FleetMemberAPI> members();
@@ -118,6 +133,8 @@ public final class FleetCommand {
   Place place(String id);
   /** Star systems with a friendly market, for patrol orders. */
   List<Place> systems();
+  /** Known targets the player may send fleets to, nearest first. */
+  List<Target> targets();
   /** The places to visit on a patrol of a system, in order. */
   List<Place> stops(String systemId);
   /** A map token at the given spot, for the last-known marker. */
@@ -281,6 +298,9 @@ public final class FleetCommand {
  public static String objective(Fleet f){
   if("go".equals(f.objType))return "go to "+(f.objName==null?"?":f.objName);
   if("patrol".equals(f.objType))return "patrol "+(f.objName==null?"?":f.objName);
+  if("hunt".equals(f.objType))return "hunt in "+(f.objName==null?"?":f.objName);
+  if("salvage".equals(f.objType))return "salvage "+(f.objName==null?"?":f.objName);
+  if("scout".equals(f.objType))return "scout "+(f.objName==null?"?":f.objName);
   return null;
  }
  /** Pending orders, oldest first. */
@@ -294,10 +314,11 @@ public final class FleetCommand {
   return null;
  }
  /** Queues an order. It reaches the fleet at once when connected, after the delay when delayed, and only when contact returns otherwise. */
- static String issue(Fleet f,String type,String a,String b,String text,float amount){
+ static String issue(Fleet f,String type,String a,String b,String text,float amount){return issue(f,type,a,b,null,text,amount);}
+ static String issue(Fleet f,String type,String a,String b,String c,String text,float amount){
   Handle h=world.find(f.id);if(h!=null&&h.alive())refreshLink(f,h);
   State s=state();
-  Order o=new Order();o.id="o"+s.nextOrder++;o.type=type;o.a=a;o.b=b;o.text=text;o.amount=amount;o.sentDay=now();o.sentWhen=world.date();o.deliverDay=due(f);
+  Order o=new Order();o.id="o"+s.nextOrder++;o.type=type;o.a=a;o.b=b;o.c=c;o.text=text;o.amount=amount;o.sentDay=now();o.sentWhen=world.date();o.deliverDay=due(f);
   f.orders.add(o);
   int done=0;for(int i=f.orders.size()-1;i>=0;i--)if(!"pending".equals(f.orders.get(i).status)&&++done>ORDER_LIMIT)f.orders.remove(i);
   log(f,"Order sent: "+text+(o.deliverDay<0?" (no contact; it waits)":o.deliverDay>now()+1e-4f?" (arrives in "+String.format("%.1f",o.deliverDay-now())+" days)":"."));
@@ -319,6 +340,14 @@ public final class FleetCommand {
   }else if("patrol".equals(o.type)){
    List<Place> stops=world.stops(o.a);if(stops==null||stops.isEmpty()){report(f,"Order not carried out: no safe route to patrol in "+o.b+".");return;}
    f.objType="patrol";f.objId=o.a;f.objName=o.b;f.patrolIndex=0;f.dwell=0;head(f,h,stops.get(0),PATROLLING);report(f,"Order received. Patrolling "+o.b+".");
+  }else if("mission".equals(o.type)){
+   if("hunt".equals(o.a)){
+    List<Place> stops=world.stops(o.b);if(stops==null||stops.isEmpty()){report(f,"Order not carried out: no safe route to hunt in "+o.c+".");return;}
+    f.objType="hunt";f.objId=o.b;f.objName=o.c;f.patrolIndex=0;f.dwell=0;f.huntDays=0;head(f,h,stops.get(0),PATROLLING);report(f,"Order received. Hunting hostile fleets in "+o.c+" for up to "+(int)HUNT_DAYS+" days.");
+   }else{
+    Place p=world.place(o.b);if(p==null){report(f,"Order not carried out: "+o.c+" is no longer a known target.");return;}
+    f.objType=o.a;f.objId=o.b;f.objName=o.c;f.patrolIndex=0;f.dwell=0;head(f,h,p,TRAVELLING);report(f,"Order received. Heading to "+o.c+" to "+("salvage".equals(o.a)?"salvage it.":"scout it."));
+   }
   }else if("recall".equals(o.type)){
    f.objType=null;f.objId=null;f.objName=null;startRecall(f,h,"Recall received.");
   }else if("standing".equals(o.type)){
@@ -338,6 +367,16 @@ public final class FleetCommand {
   Fleet f=get(fleetId);String e=gate(f);if(e!=null)return e;
   if(place==null)return "Choose a destination.";
   return issue(f,"go",place.id,place.name,"go to "+place.name,0f);
+ }
+ /** Sends the fleet on a mission: "salvage" or "scout" a known target, or "hunt" hostile fleets in a system. */
+ public static String mission(String fleetId,String kind,String id,String name){
+  Fleet f=get(fleetId);String e=gate(f);if(e!=null)return e;
+  if(!"salvage".equals(kind)&&!"scout".equals(kind)&&!"hunt".equals(kind))return "Unknown mission.";
+  if(id==null)return "Choose a target.";
+  if("hunt".equals(kind)){List<Place> stops=world.stops(id);if(stops==null||stops.isEmpty())return "There is nowhere safe to hunt from in "+name+".";}
+  else if(world.place(id)==null)return "That target is no longer known.";
+  String n=name==null?id:name;
+  return issue(f,"mission",kind,id,n,("hunt".equals(kind)?"hunt in ":"salvage".equals(kind)?"salvage ":"scout ")+n,0f);
  }
  /** Orders a patrol of a system's friendly places, looping until told otherwise. */
  public static String patrol(String fleetId,Place system){
@@ -374,11 +413,11 @@ public final class FleetCommand {
   if(!canRejoin(f))return "The fleet must be holding position near you to rejoin.";
   Handle h=world.find(f.id);
   if(!h.returnToPlayer())return "The ships could not rejoin your fleet.";
-  float left=Math.max(0,f.budget);if(left>0)world.refund(left);
+  float left=Math.max(0,f.budget);if(left>0)world.refund(left);String carriedWas=f.carried;
   for(Order o:f.orders)if("pending".equals(o.status)){o.status="void";if("fund".equals(o.type)&&o.amount>0)world.refund(o.amount);}
-  f.status=DISBANDED;f.budget=0;f.destId=null;f.destName=null;f.objType=null;f.outbox.clear();
+  f.carried=null;f.status=DISBANDED;f.budget=0;f.destId=null;f.destName=null;f.objType=null;f.outbox.clear();
   FleetCommandIntel.sync();
-  log(f,"Rejoined your fleet. "+(int)left+" credits of the budget were returned.");
+  log(f,"Rejoined your fleet. "+(int)left+" credits of the budget were returned."+(carriedWas==null||carriedWas.isEmpty()?"":" Recovered cargo delivered: "+carriedWas+"."));
   world.tell("Fleet Command: "+f.name+" rejoined your fleet.");return null;
  }
 
@@ -490,7 +529,8 @@ public final class FleetCommand {
    }
    return;
   }
-  h.posture(d.engage);
+  boolean hunting="hunt".equals(f.objType)&&PATROLLING.equals(f.status);
+  h.posture(hunting?t.ratio<FleetDoctrine.retreatRatio(p):d.engage);h.seek(hunting&&d.action==FleetDoctrine.CONTINUE);
   if(d.action==FleetDoctrine.RETREAT)beginRetreat(f,h,d);
   else if(d.action==FleetDoctrine.RESUPPLY)beginResupply(f,h,d);
  }
@@ -507,9 +547,16 @@ public final class FleetCommand {
  }
  static void resume(Fleet f,Handle h,String text){
   h.posture(true);
-  if("go".equals(f.objType)){Place p=world.place(f.objId);if(p!=null){head(f,h,p,TRAVELLING);report(f,text+" Back to "+p.name+".");return;}}
-  if("patrol".equals(f.objType)){List<Place> st=world.stops(f.objId);if(st!=null&&!st.isEmpty()){Place p=st.get(Math.min(f.patrolIndex,st.size()-1));head(f,h,p,PATROLLING);report(f,text+" Patrol continues.");return;}}
+  if("go".equals(f.objType)||target(f.objType)){Place p=world.place(f.objId);if(p!=null){head(f,h,p,TRAVELLING);report(f,text+" Back to "+p.name+".");return;}}
+  if("patrol".equals(f.objType)||"hunt".equals(f.objType)){List<Place> st=world.stops(f.objId);if(st!=null&&!st.isEmpty()){Place p=st.get(Math.min(f.patrolIndex,st.size()-1));head(f,h,p,PATROLLING);report(f,text+" Patrol continues.");return;}}
   f.status=HOLDING;f.destId=null;f.destName=null;h.hold();report(f,text+" Holding position.");
+ }
+ static boolean target(String type){return "salvage".equals(type)||"scout".equals(type);}
+ /** An objective is complete: clear it and follow the standing order. */
+ static void finish(Fleet f,Handle h,String text){
+  f.objType=null;f.objId=null;f.objName=null;f.huntDays=0;h.seek(false);report(f,text);
+  if("home".equals(f.standing))startRecall(f,h,"Standing order: return home.");
+  else{f.status=HOLDING;f.destId=null;f.destName=null;h.hold();report(f,"Standing order: holding position"+(h.position()==null?"":" at "+h.position().locName)+".");}
  }
  /** Moves the objective along: arrivals, patrol legs and standing orders. */
  static void progress(Fleet f,Handle h,float days){
@@ -519,6 +566,7 @@ public final class FleetCommand {
   if(PATROLLING.equals(f.status)){
    List<Place> stops=world.stops(f.objId);
    if(stops==null||stops.isEmpty()){f.objType=null;f.status=HOLDING;h.hold();report(f,"Patrol ended: nothing left to patrol.");return;}
+   if("hunt".equals(f.objType)){f.huntDays+=days;if(f.huntDays>=HUNT_DAYS){finish(f,h,"Hunt complete after "+(int)HUNT_DAYS+" days in "+f.objName+".");return;}}
    if(h.arrived()){
     f.dwell+=days;
     if(f.dwell>=1f){f.dwell=0;f.patrolIndex=(f.patrolIndex+1)%stops.size();Place p=stops.get(f.patrolIndex);head(f,h,p,PATROLLING);}
@@ -528,6 +576,11 @@ public final class FleetCommand {
   if((TRAVELLING.equals(f.status)||RECALLING.equals(f.status))&&h.arrived()){
    String at=f.destName==null?h.where():f.destName;boolean recalled=RECALLING.equals(f.status);
    f.status=HOLDING;f.destId=null;f.destName=null;h.hold();
+   if(!recalled&&target(f.objType)){
+    String kind=f.objType,name=f.objName==null?at:f.objName;Outcome o=h.visit(kind,f.objId);
+    if(o!=null&&o.carried!=null&&!o.carried.isEmpty())f.carried=(f.carried==null||f.carried.isEmpty()?"":f.carried+"; ")+o.carried;
+    f.status=HOLDING;finish(f,h,"Arrived at "+name+". "+(o==null?"Nothing could be done.":o.text));return;
+   }
    if(!recalled&&"go".equals(f.objType)){
     f.objType=null;f.objId=null;f.objName=null;report(f,"Arrived at "+at+". Objective complete.");
     if("home".equals(f.standing))startRecall(f,h,"Standing order: return home.");

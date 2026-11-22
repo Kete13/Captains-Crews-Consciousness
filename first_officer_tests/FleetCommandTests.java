@@ -17,11 +17,12 @@ public class FleetCommandTests extends BridgeCrewTests{
   void newCaptain(){final String cid="c"+(ids++);final String nm="Cap "+name;captain=proxy(PersonAPI.class,(n,t,a)->{if(n.equals("getId"))return cid;if(n.equals("getNameString"))return nm;if(n.equals("isAICore"))return ai;if(n.equals("isPlayer"))return player;if(n.equals("isDefault"))return def;if(n.equals("getPortraitSprite"))return "graphics/portraits/"+nm+".png";return null;});}
  }
  static class H implements FleetCommand.Handle{
-  com.fs.starfarer.api.campaign.SectorEntityToken token;boolean alive=true,arrived,near,docked,engage=true;FleetComms.Link link=FleetComms.UP;FleetDoctrine.Threat threat=FleetDoctrine.Threat.NONE;FleetDoctrine.Condition cond=FleetDoctrine.Condition.FINE;String personality="steady";FleetCommand.Place fallback=new FleetCommand.Place("home","Home Port");float resupplyCost=1000;FleetCommand.Position pos=new FleetCommand.Position("sys","Test system",10f,20f);List<FleetMemberAPI> members=new ArrayList<FleetMemberAPI>();FleetCommand.Place dest;int holds;String where="Test system";
+  com.fs.starfarer.api.campaign.SectorEntityToken token;boolean alive=true,arrived,near,docked,engage=true;FleetComms.Link link=FleetComms.UP;FleetDoctrine.Threat threat=FleetDoctrine.Threat.NONE;FleetDoctrine.Condition cond=FleetDoctrine.Condition.FINE;String personality="steady";FleetCommand.Place fallback=new FleetCommand.Place("home","Home Port");float resupplyCost=1000;boolean seeking;int visits;String lastKind,lastTarget;FleetCommand.Outcome outcome=new FleetCommand.Outcome(true,"Salvaged Wreck: 3 supplies.","3 supplies");FleetCommand.Position pos=new FleetCommand.Position("sys","Test system",10f,20f);List<FleetMemberAPI> members=new ArrayList<FleetMemberAPI>();FleetCommand.Place dest;int holds;String where="Test system";
   public boolean alive(){return alive;}public List<FleetMemberAPI> members(){return new ArrayList<FleetMemberAPI>(members);}public boolean arrived(){return arrived;}
   public void sendTo(FleetCommand.Place p){dest=p;arrived=false;}public void hold(){holds++;dest=null;}public boolean nearPlayer(){return near;}public String where(){return where;}public com.fs.starfarer.api.campaign.SectorEntityToken token(){return token;}
   public FleetComms.Link link(){return link;}public FleetDoctrine.Threat threat(){return threat;}public FleetDoctrine.Condition condition(){return cond;}public String personality(){return personality;}
-  public FleetCommand.Place fallback(){return fallback;}public boolean docked(){return docked;}public void posture(boolean e){engage=e;}public FleetCommand.Position position(){return pos;}
+  public FleetCommand.Place fallback(){return fallback;}public boolean docked(){return docked;}public void posture(boolean e){engage=e;}public void seek(boolean on){seeking=on;}
+  public FleetCommand.Outcome visit(String kind,String id){visits++;lastKind=kind;lastTarget=id;return outcome;}public FleetCommand.Position position(){return pos;}
   public float resupply(float max){float spent=Math.min(max,resupplyCost);cond=FleetDoctrine.Condition.FINE;return spent;}
   public boolean returnToPlayer(){player.addAll(members);members.clear();alive=false;return true;}
  }
@@ -34,6 +35,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   public List<FleetMemberAPI> playerShips(){return player;}public FleetMemberAPI flagship(){return flagship;}
   public List<FleetCommand.Place> places(){return places;}public FleetCommand.Place nearestPlace(){return places.isEmpty()?null:places.get(0);}
   public FleetCommand.Place place(String id){for(FleetCommand.Place p:places)if(p.id.equals(id))return p;return null;}
+  public List<FleetCommand.Target> targets(){return new ArrayList<FleetCommand.Target>();}
   public List<FleetCommand.Place> systems(){return systemList;}public List<FleetCommand.Place> stops(String id){return stopList;}
   public com.fs.starfarer.api.campaign.SectorEntityToken markerAt(String loc,float x,float y){marked=loc+":"+x+","+y;return null;}
   public FleetCommand.Handle spawn(String id,String name,List<FleetMemberAPI> ships,PersonAPI commander){
@@ -46,7 +48,7 @@ public class FleetCommandTests extends BridgeCrewTests{
  static void setup(){
   init();persistent.remove(FleetCommand.KEY);FleetCommand.world=fake;FleetCommand.upkeep=m->300f;// 10 credits a day per ship
   player=new ArrayList<FleetMemberAPI>();flagship=null;credits=200000;enabled=true;spawnFails=spawnThrows=false;clock=1;live.clear();hidden.clear();told.clear();spawned=0;marked=null;systemList=new ArrayList<FleetCommand.Place>(Arrays.asList(new FleetCommand.Place("sysA","Alpha")));stopList=new ArrayList<FleetCommand.Place>(Arrays.asList(new FleetCommand.Place("s1","Stop One"),new FleetCommand.Place("s2","Stop Two"),new FleetCommand.Place("s3","Stop Three")));
-  places=new ArrayList<FleetCommand.Place>(Arrays.asList(new FleetCommand.Place("home","Home Port"),new FleetCommand.Place("far","Far Station")));
+  places=new ArrayList<FleetCommand.Place>(Arrays.asList(new FleetCommand.Place("home","Home Port"),new FleetCommand.Place("far","Far Station"),new FleetCommand.Place("wreck1","Old Wreck")));
  }
  static Man add(String name){Man m=new Man(name,false);player.add(m.api);return m;}
  static List<FleetMemberAPI> list(Man... ms){List<FleetMemberAPI> l=new ArrayList<FleetMemberAPI>();for(Man m:ms)l.add(m.api);return l;}
@@ -55,7 +57,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   List<FleetCommand.Fleet> all=FleetCommand.fleets();return all.get(all.size()-1);
  }
 
- public static void main(String[] a)throws Exception{rules();creation();orders();ticks();rejoin();persistence();integration();intel();wiring();funds();comms();doctrine();objectives();knowledge();System.out.println("PASS: "+checks+" fleet command checks");}
+ public static void main(String[] a)throws Exception{rules();creation();orders();ticks();rejoin();persistence();integration();intel();wiring();funds();missions();comms();doctrine();objectives();knowledge();System.out.println("PASS: "+checks+" fleet command checks");}
 
  static void rules()throws Exception{
   setup();Man a1=add("A"),a2=add("B"),core=new Man("Core",true);player.add(core.api);Man flag=add("Flag");flagship=flag.api;
@@ -281,6 +283,62 @@ public class FleetCommandTests extends BridgeCrewTests{
   ok(!said(g,"budget is spent")&&FleetCommand.AWAITING.equals(g.status),"cut off: the player is not told yet");
   ok(!FleetCommand.fundsText(g).contains("recall in"),"and the countdown is not shown from live data");
   gh.link=FleetComms.UP;FleetCommand.advance(1);ok(said(g,"budget is spent"),"the news arrives when contact returns");
+ }
+
+ static void missions()throws Exception{
+  // Salvage: travel, visit once, carry the reward.
+  setup();Man a1=add("A");FleetCommand.Fleet f=make(a1);H h=live.get(f.id);
+  ok(FleetCommand.mission(f.id,"salvage","wreck1","Old Wreck")==null&&"salvage".equals(f.objType)&&FleetCommand.TRAVELLING.equals(f.status)&&h.dest!=null&&"wreck1".equals(h.dest.id),"a salvage order sends the fleet to the target");
+  ok("salvage Old Wreck".equals(FleetCommand.objective(f)),"the objective reads as a salvage job");
+  FleetCommand.advance(1);ok(h.visits==0,"nothing is visited before it arrives");
+  h.arrived=true;FleetCommand.advance(1);
+  ok(h.visits==1&&"salvage".equals(h.lastKind)&&"wreck1".equals(h.lastTarget),"on arrival the target is visited");
+  ok("3 supplies".equals(f.carried)&&said(f,"Salvaged Wreck")&&f.objType==null&&FleetCommand.HOLDING.equals(f.status),"the reward is carried and the objective is complete");
+  for(int i=0;i<4;i++)FleetCommand.advance(1);ok(h.visits==1,"the target is visited exactly once");
+  h.outcome=new FleetCommand.Outcome(true,"Salvaged Other: 5 fuel.","5 fuel");FleetCommand.mission(f.id,"salvage","wreck1","Old Wreck");h.arrived=true;FleetCommand.advance(1);FleetCommand.advance(1);
+  ok(f.carried.equals("3 supplies; 5 fuel"),"later finds are added to what is carried: "+f.carried);
+  h.near=true;FleetCommand.advance(1);ok(FleetCommand.rejoin(f.id)==null&&f.carried==null&&said(f,"Recovered cargo delivered: 3 supplies; 5 fuel"),"on rejoining the cargo is handed over and logged");
+  // Scout only.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);h.outcome=new FleetCommand.Outcome(false,"Scouted Old Wreck. It was left as it was.",null);
+  FleetCommand.mission(f.id,"scout","wreck1","Old Wreck");h.arrived=true;FleetCommand.advance(1);
+  ok("scout".equals(h.lastKind)&&f.carried==null&&said(f,"left as it was")&&f.objType==null,"scouting takes nothing and ends the objective");
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);h.outcome=new FleetCommand.Outcome(false,"Scouted Old Wreck. It cannot be recovered by a fleet on its own, so it was left as it was.",null);
+  FleetCommand.mission(f.id,"salvage","wreck1","Old Wreck");h.arrived=true;FleetCommand.advance(1);FleetCommand.advance(1);
+  ok(h.visits==1&&f.carried==null&&f.objType==null,"a target that cannot be salvaged is not retried or carried");
+  // Standing order applies.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);FleetCommand.standing(f.id,"home");FleetCommand.mission(f.id,"salvage","wreck1","Old Wreck");h.arrived=true;FleetCommand.advance(1);
+  ok(FleetCommand.RECALLING.equals(f.status)&&h.dest==places.get(0),"after the mission the fleet follows its standing order");
+  // Refusals.
+  setup();a1=add("A");f=make(a1);
+  ok(FleetCommand.mission(f.id,"dance","x","X")!=null&&FleetCommand.mission(f.id,"salvage",null,"X")!=null&&FleetCommand.mission(f.id,"salvage","gone","Gone")!=null,"unknown missions, missing targets and unknown targets are refused");
+  stopList.clear();ok(FleetCommand.mission(f.id,"hunt","sysA","Alpha")!=null,"a hunt with nowhere safe to base is refused");
+  // Hunt.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);h.personality="steady";ok(FleetCommand.mission(f.id,"hunt","sysA","Alpha")==null&&FleetCommand.PATROLLING.equals(f.status)&&"hunt".equals(f.objType),"a hunt patrols the system");
+  FleetCommand.advance(1);ok(h.seeking&&h.engage,"it looks for hostile fleets");
+  h.threat=new FleetDoctrine.Threat(.9f,2);FleetCommand.advance(.5f);ok(h.engage&&h.seeking&&FleetCommand.PATROLLING.equals(f.status),"a hunter takes a fight a patrol would not seek (0.9 is under the steady limit)");
+  h.threat=new FleetDoctrine.Threat(1.2f,3);FleetCommand.advance(.5f);ok(FleetCommand.RETREATING.equals(f.status)&&!h.seeking&&!h.engage,"but the safety rules still send it back when outmatched");
+  h.threat=FleetDoctrine.Threat.NONE;FleetCommand.advance(1);FleetCommand.advance(1);ok(FleetCommand.PATROLLING.equals(f.status)&&"hunt".equals(f.objType),"and it resumes the hunt afterwards");
+  FleetCommand.advance(FleetCommand.HUNT_DAYS);ok(f.objType==null&&said(f,"Hunt complete")&&FleetCommand.HOLDING.equals(f.status)&&!h.seeking,"a hunt ends after its time and stops seeking combat");
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);h.personality="reckless";FleetCommand.mission(f.id,"hunt","sysA","Alpha");h.threat=new FleetDoctrine.Threat(1.9f,4);FleetCommand.advance(1);
+  ok(FleetCommand.RETREATING.equals(f.status)&&said(f,"Survival override"),"a reckless hunter is still forced back by the hard limit");
+  // Out of contact.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);h.link=CUT;FleetCommand.advance(1);FleetCommand.mission(f.id,"salvage","wreck1","Old Wreck");
+  ok(FleetCommand.pending(f).size()==1&&f.objType==null&&h.dest==null,"cut off: a mission order waits for contact");
+  h.link=FleetComms.UP;FleetCommand.advance(1);ok("salvage".equals(f.objType),"it is carried out once contact returns");
+  // Saves.
+  setup();a1=add("A");f=make(a1);f.carried="9 supplies";
+  XStream x=new XStream(new DomDriver());x.allowTypesByWildcard(new String[]{"kete.fo.**","java.**"});FleetCommand.State back=(FleetCommand.State)x.fromXML(x.toXML(FleetCommand.state()));persistent.put(FleetCommand.KEY,back);
+  ok("9 supplies".equals(FleetCommand.get(f.id).carried),"what the fleet carries survives saving");
+  // The game side: resolved once, supported targets only, nothing hidden.
+  String world=AiVarietyTests.read("src/kete/fo/FleetCommandWorld.java");
+  int mark=world.indexOf("m.set(DONE_KEY,true)"),add=world.indexOf("fleet.getCargo().addAll(loot)"),gen=world.indexOf("generateSalvage("),guard=world.indexOf("if(!\"salvage\".equals(kind)||!recoverable(e))");
+  ok(mark>0&&add>mark&&gen>0&&gen<mark,"the target is marked done before any reward is added, so it can never pay out twice");
+  ok(world.contains("if(m.getBoolean(DONE_KEY))return new FleetCommand.Outcome(false")&&world.contains("getBoolean(DONE_KEY))continue"),"a done target is neither visited again nor offered again");
+  ok(world.contains("Tags.STORY_CRITICAL")&&world.contains("isStoryCritical")&&world.contains("$hasDefenders")&&world.contains("$defenderFleet")&&world.contains("SALVAGE_SPECIAL_DATA")&&world.contains("SALVAGE_DEFENDER_OVERRIDE"),"story-critical, defended and special targets are never recovered");
+  ok(guard>0&&guard<gen,"unsupported targets are scouted before any loot is generated");
+  ok(world.contains("!e.isDiscoverable()")&&world.contains("isEnteredByPlayer()"),"only targets the player has already found are offered");
+  ok(world.contains("player.getCargo().addAll(fleet.getCargo())"),"the cargo comes back with the ships");
+  ok(world.contains("Tags.SALVAGE_ENTITY_NO_REMOVE"),"vanilla's no-remove rule is respected");
  }
 
  // ---- phase 2 (issue #68) -------------------------------------------------------------------------

@@ -1,6 +1,6 @@
-# Issue 68 – Fleet Command phase 2: guided autonomy and communications
+# Issues 68 and 69 – Fleet Command phases 2 and 3: guided autonomy, communications and missions
 
-Part of the Fleet Command epic (#66). Builds on phase 1 (#67). Recovery, missions and the later phases (#69–#71) are not in this change.
+Part of the Fleet Command epic (#66). Builds on phase 1 (#67). Phase 3 (#69, missions) is in the same change; its section is at the end. Rescue/recovery and the later phases (#70, #71) are not.
 
 ## What changed for the player
 Intel > Fleet management > Fleet Command (and each fleet's own entry):
@@ -56,3 +56,41 @@ State version 2 (`nc_fleet_command_v1`): adds orders in flight, held reports, la
 8. Save/load mid-order: orders in flight, last-known data and objective survive.
 9. Use a small budget: Intel shows days of funds left; a low-funds warning appears at ~10 days; at zero the fleet goes to a market and waits, reminders arrive, a top-up resumes it, 30 days of nothing recalls it.
 10. Let a fleet be destroyed while out of contact: it keeps showing for a while, then is reported lost after a silence.
+
+
+# Issue 69 – Fleet Command phase 3: missions
+
+## What you can do
+Fleet page > **Mission...** lists the available objectives:
+- **Salvage: <target>** – a known derelict, cache or similar. The fleet travels there and recovers it only if it is plain and unguarded (see below). The rewards are carried **in the fleet's own cargo until it rejoins you**, then handed over (logged). A lost fleet loses its cargo.
+- **Scout: <target>** – known probes, caches, stations and anything that cannot be salvaged. The fleet visits, reports and leaves it exactly as it was.
+- **Hunt in <system>** – patrols the system for up to 10 days actively looking for hostile fleets, taking fights a plain patrol would not seek (it engages below the personality's retreat threshold instead of 60% of it). The safety rules still win: retreat, survival overrides, resupply and the budget grace period all apply. It then follows the standing order.
+After a salvage or scout visit the fleet follows the standing order (hold or return home). Patrol is unchanged (#68).
+
+## Targets and the one-time rule
+- Only targets in systems you have entered and that are no longer undiscovered are offered; nothing hidden is revealed.
+- **Salvaged** only if the entity is a vanilla salvage entity with a salvage spec, not story-critical, with no defenders (`$hasDefenders`, `$defenderFleet`, defender override) and no salvage special data, and the fleet carries the machinery and crew vanilla requires. Rewards are generated with vanilla's own `SalvageEntity.generateSalvage` from the entity's drop tables and seed.
+- The target is flagged done (`$kete_fc_done`) *before* any reward is added, so it can never pay out twice, is never offered again, and is removed the way vanilla removes salvaged entities (unless vanilla marks it "no remove").
+- Everything else (story-critical, defended, special, unknown or unsupported) is **scouted only**: flagged as scouted, nothing taken, nothing changed.
+- Orders and reports follow the same comm link rules as #68 (delay, held while out of contact).
+- Risk and engagement policy is the commander's personality plus the hard limits; the mission budget is the fleet's budget; completion rule is arrival (salvage/scout) or 10 days (hunt).
+
+## Not in this change
+Ship wrecks as recoverable ships (that is rescue/recovery, #70), debris fields, multiple queued objectives, dispatch buttons on vanilla Intel entries (the Mission list on the fleet page is the companion action), modded target adapters.
+
+## Known limits / unverified
+- Salvaging does not consume machinery or crew and skips vanilla's salvage hazards; the fleet only needs to carry what vanilla requires.
+- Vanilla Intel entries for a salvaged entity are expected to expire with the entity; this has not been checked in game.
+- "Known" uses `isDiscoverable()` and `isEnteredByPlayer()`; edge cases (e.g. entities revealed by other means) are not tested.
+- Cargo transferred on rejoin follows `CargoAPI.addAll`; capacity is not checked.
+
+## Verified
+`FleetCommandTests` now 298 checks (the phase 3 tests: salvage visit once, reward carried and handed over, scout only, unsupported salvage degrades to scouting, standing orders, refusals, hunt posture/seek/retreat/override/expiry, order held out of contact, save round-trip, plus source checks that the done flag precedes rewards, unsupported targets are guarded before loot generation, hidden and story-critical targets are excluded). Mutation-checked (9 mutants caught). Full sweep: same 18 baseline failures as main. `--release 8` clean.
+
+## Playtest checklist (phase 3)
+1. Fleet page > Mission...: known derelicts/caches are listed as Salvage or Scout; unexplored systems offer nothing.
+2. Send a fleet to salvage a plain derelict/cache: it arrives, the report lists the haul, the entity disappears, the fleet page shows "Carrying ...". Rejoin: the items appear in your cargo, once.
+3. Send another fleet to the same (gone) target: it is not offered.
+4. Scout a defended or special target: it is visited and left exactly as it was (still salvageable by you in person).
+5. Hunt in a system with hostiles: it seeks them for up to 10 days, falls back when outmatched.
+6. Out of contact: the mission order waits; the haul is reported late.

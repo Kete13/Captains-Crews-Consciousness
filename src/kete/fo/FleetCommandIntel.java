@@ -67,6 +67,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
  static String statusWords(String status,String dest,String objective){
   if(FleetCommand.TRAVELLING.equals(status))return "travelling to "+(dest==null?"its destination":dest);
   if(FleetCommand.PATROLLING.equals(status))return objective==null?"patrolling":objective;
+  if(FleetCommand.TRAVELLING.equals(status)&&objective!=null&&(objective.startsWith("salvage ")||objective.startsWith("scout ")))return "on its way to "+objective;
   if(FleetCommand.RETREATING.equals(status))return "falling back"+(dest==null?"":" to "+dest);
   if(FleetCommand.RESUPPLYING.equals(status))return "resupplying"+(dest==null?"":" at "+dest);
   if(FleetCommand.AWAITING.equals(status))return "waiting for funds"+(dest==null?"":" at "+dest);
@@ -109,10 +110,12 @@ public class FleetCommandIntel extends BaseIntelPlugin{
    }
    String obj=up?FleetCommand.objective(f):f.known.objective;
    t.addPara("Objective: "+(obj==null?"none":obj)+". When done: "+("home".equals(f.standing)?"return home":"hold position")+".",3f);
+   if(up&&f.carried!=null&&!f.carried.isEmpty())t.addPara("Carrying recovered cargo: "+f.carried+". It comes back with the fleet when it rejoins you.",Misc.getPositiveHighlightColor(),3f);
    List<FleetCommand.Order> waiting=FleetCommand.pending(f);
    for(FleetCommand.Order o:waiting)t.addPara("Order on its way: "+o.text+" (sent "+o.sentWhen+(o.deliverDay<0?", waiting for contact":", arrives in "+String.format("%.1f",Math.max(0f,o.deliverDay-FleetCommand.now()))+" days")+").",Misc.getHighlightColor(),1f);
    t.addButton("Go to...","fc:send:"+f.id,140,22,4);
    t.addButton("Patrol a system...","fc:patrol:"+f.id,140,22,2);
+   t.addButton("Mission...","fc:mission:"+f.id,140,22,2);
    t.addButton("Recall","fc:recall:"+f.id,140,22,2);
    t.addButton("When done: "+("home".equals(f.standing)?"return home":"hold")+" (change)","fc:standing:"+f.id,220,22,2);
    t.addButton("Send 10,000 credits","fc:fund:"+f.id,170,22,2);
@@ -139,6 +142,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   if("fc:past".equals(s)){if(togglePast!=null)togglePast.run();return true;}
   String[] p=s.split(":",3);if(p.length<3)return false;String fleet=p[2];
   if("send".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.SEND,fleet,ui));return false;}
+  if("mission".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.MISSION,fleet,ui));return false;}
   if("patrol".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.PATROL,fleet,ui));return false;}
   if("recall".equals(p[1])){String error=FleetCommand.recall(fleet,null);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
   else if("standing".equals(p[1])){FleetCommand.Fleet f=FleetCommand.get(fleet);String error=FleetCommand.standing(fleet,f!=null&&"home".equals(f.standing)?"hold":"home");if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
