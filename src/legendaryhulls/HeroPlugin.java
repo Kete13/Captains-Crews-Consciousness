@@ -23,6 +23,7 @@ public class HeroPlugin extends BaseModPlugin {
             if (old instanceof HeroOwnership || old instanceof LegendRecruitment || old instanceof SixSalvage || old instanceof GroupCampaign || old instanceof ConversationCampaign) Global.getSector().removeListener(old);
         Global.getSector().getListenerManager().removeListenerOfClass(HeroOwnership.class);
         Global.getSector().removeTransientScriptsOfClass(LegendRecruitment.class);
+        LegendRecruitment.syncLimit();
         LegendRecruitment recruitment=new LegendRecruitment();
         Global.getSector().addTransientScript(recruitment);
         Global.getSector().addTransientListener(recruitment);

@@ -53,7 +53,7 @@ public class LegendDebugBarEvent extends BaseBarEvent {
    options.addOption(HeroGroups.name(i)+" - "+status+(CaptainRoster.signedOff(i)?" [signed off]":""),"lh_debug_choose_"+i);
   }options.addOption("Return to the bar","lh_debug_leave");options.setShortcut("lh_debug_leave",org.lwjgl.input.Keyboard.KEY_ESCAPE,false,false,false,true);
  }
- private void instantMenu(){options.clearOptions();text.addPara("Instantly recruits a captain and grants their unique ship if you do not already own it. Skips their shared mission. Captains join active whatever your officer limit. Group partners remain available. Repeated recruitment does not duplicate rewards.");
+ private void instantMenu(){options.clearOptions();text.addPara("Instantly recruits a captain and grants their unique ship if you do not already own it. Skips their shared mission. Each captain adds one officer slot. Group partners remain available. Repeated recruitment does not duplicate rewards.");
   options.addOption("Recruit Murder of Crows (all five ships and captains)","lh_debug_crows");
   options.addOption("Recruit all seven conversation-test captains","lh_debug_testcast");
   for(int i=0;i<CaptainRoster.NAMES.length;i++)if(!LegendRecruitment.recruited(i))options.addOption(CaptainRoster.NAMES[i]+" - "+HeroCampaign.NAME[i],"lh_debug_recruit_"+i);

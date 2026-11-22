@@ -247,9 +247,18 @@ public class AiPersonalityTests extends AiSubroutineTests {
  }
 
  static void captainLimit()throws Exception{
+  com.fs.starfarer.api.combat.MutableStat stat=new com.fs.starfarer.api.combat.MutableStat(10f);
+  legendaryhulls.LegendRecruitment.raiseLimit(stat,3,"Esme");ok(stat.getModifiedValue()==11f,"a recruited notable captain adds one officer slot");
+  legendaryhulls.LegendRecruitment.raiseLimit(stat,3,"Esme");ok(stat.getModifiedValue()==11f,"the same captain never adds it twice");
+  legendaryhulls.LegendRecruitment.raiseLimit(stat,5,"Darius");ok(stat.getModifiedValue()==12f,"each further captain adds one more");
+  legendaryhulls.LegendRecruitment.fitLimit(stat,12);ok(stat.getModifiedValue()==12f,"no catch-up when the officers fit");
+  legendaryhulls.LegendRecruitment.fitLimit(stat,15);ok(stat.getModifiedValue()==15f,"officers beyond the limit are covered so none is locked out of reassignment");
+  legendaryhulls.LegendRecruitment.fitLimit(stat,15);ok(stat.getModifiedValue()==15f,"the catch-up is recomputed, not stacked");
+  legendaryhulls.LegendRecruitment.fitLimit(stat,11);ok(stat.getModifiedValue()==12f,"the catch-up shrinks when officers leave");
   String src=read("src/legendaryhulls/LegendRecruitment.java");
-  ok(!src.contains("getOfficerNumber")&&src.contains("s.joinedUnassigned=false;s.shipGranted=grantShip(i,p);"),"notable captains join active and take their ship whatever the officer limit (no cap, never sent to reserve)");
-  for(String f:new String[]{"LegendDialog","GroupMissions","LegendIntel","LegendDebugBarEvent"})ok(!read("src/legendaryhulls/"+f+".java").contains("command limit"),"no text promises an officer limit in "+f);
+  ok(src.contains("syncLimit();")&&src.contains("s.joinedUnassigned=false;"),"recruiting applies the limit; notable captains join active");
+  ok(read("src/legendaryhulls/HeroPlugin.java").contains("LegendRecruitment.syncLimit();"),"existing saves get their slots on load");
+  for(String f:new String[]{"LegendDialog","GroupMissions","LegendIntel","LegendDebugBarEvent"})ok(!read("src/legendaryhulls/"+f+".java").contains("command limit"),"no text still promises reserve in "+f);
  }
  static void dialogSprite()throws Exception{
   float[] a=AiPersonalityDialog.fit(200,100,140),b=AiPersonalityDialog.fit(50,100,140),c=AiPersonalityDialog.fit(0,0,140),d=AiPersonalityDialog.fit(-1,30,140);
