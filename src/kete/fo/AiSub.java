@@ -409,6 +409,51 @@ public class AiSub {
   }
  }
 
+ // ---- bonus summary (shown in Intel) ------------------------------------------------------------
+ /** How a stat changes: a percentage rise, a percentage cut, or points added to a rating. */
+ static final int UP=0,CUT=1,PTS=2;
+ /** One stat a specialisation changes, at base (gamma) strength. Must match {@link #effect}; a test checks that it does. */
+ static final class Bonus{
+  final String label;final int kind;final float base;
+  Bonus(String label,int kind,float base){this.label=label;this.kind=kind;this.base=base;}
+ }
+ static Bonus b(String label,int kind,float base){return new Bonus(label,kind,base);}
+ /** The stats each specialisation changes, with their base amounts (percent for UP and CUT, points for PTS). */
+ static List<Bonus> bonuses(Spec sp){
+  switch(sp){
+   case TACTICAL:return Arrays.asList(b("Autofire accuracy",UP,15f),b("Weapon turn rate",UP,10f));
+   case NAVIGATION:return Arrays.asList(b("Acceleration",UP,10f),b("Deceleration",UP,10f),b("Turn acceleration",UP,10f),b("Maximum turn rate",UP,10f));
+   case REPAIR:return Arrays.asList(b("Engine repair time",CUT,15f),b("Weapon repair time",CUT,15f),b("Campaign hull repair rate",UP,10f),b("EMP damage taken",CUT,8f));
+   case FIGHTERS:return Arrays.asList(b("Fighter replacement time",CUT,15f));
+   case PHASE:return Arrays.asList(b("Phase cloak upkeep",CUT,10f));
+   case RESOURCE:return Arrays.asList(b("Supply consumption",CUT,8f),b("Fuel consumption",CUT,8f));
+   case SENSORS:return Arrays.asList(b("Sensor strength",UP,15f));
+   case EW:return Arrays.asList(b("ECM rating",PTS,5f));
+  }
+  return new ArrayList<Bonus>();
+ }
+ static String number(float v){float r=Math.round(v*10f)/10f;return r==(int)r?String.valueOf((int)r):String.valueOf(r);}
+ /** Display text of a bonus at a given core strength, e.g. "+10%", "-15%", "+5". */
+ static String value(int kind,float base,float k){
+  float v=base*k;
+  return kind==CUT?"-"+number(v)+"%":kind==PTS?"+"+number(v):"+"+number(v)+"%";
+ }
+ /**
+  * The combined bonuses of this ship's active subroutines as display lines, one per stat, scaled by the core grade (gamma 1.0 up to omega 1.75), followed by
+  * the upkeep and Automation effects. Empty when the ship has no active subroutines.
+  */
+ public static List<String> bonusSummary(FleetMemberAPI m){
+  List<String> out=new ArrayList<String>();List<Spec> subs=subsFor(m);if(subs.isEmpty())return out;
+  float k=strength(m.getCaptain().getAICoreId());
+  // Each specialisation changes its own stats, so no stat appears twice.
+  for(Spec sp:subs)for(Bonus x:bonuses(sp))out.add(x.label+" "+value(x.kind,x.base,k));
+  if(Misc.isAutomated(m.getVariant())){
+   out.add("Supply upkeep +"+(int)upkeep(subs.size())+"%");
+   out.add("Automation penalty reduced by "+(int)Math.round(mitigation(subs.size())*100)+"% (automated hulls with a penalty)");
+  }
+  return out;
+ }
+
  /** Part of the per-ship sync signature so a change re-applies stats. */
  public static String signature(FleetMemberAPI m){
   StringBuilder sb=new StringBuilder();for(Spec s:subsFor(m))sb.append(s.id()).append(',');
