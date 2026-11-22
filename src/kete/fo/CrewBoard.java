@@ -250,6 +250,12 @@ public class CrewBoard extends BaseIntelPlugin {
   if(p!=null){
    face(right,p.portrait!=null?p.portrait:ship.getCaptain().getPortraitSprite(),FACE_MAIN,p.name,core+" | "+(p.temperament==null?"own temperament":p.temperament)+" | "+AiPersonality.flavour(p.temperament));
    buttons.add(right,"Detach personality","aip:detach",160,24,4);
+   AiSub.Record offer=AiSub.adoptionOffer(ship);
+   if(offer!=null){
+    OfficerRow.text(right,"This "+core+" already has "+offer.subs.size()+" subroutine"+(offer.subs.size()==1?"":"s")+(offer.dev!=null?" and a development in progress":"")+" from before "+p.name+" took command. Give them to "+p.name+"? You are only asked once; the choice cannot be undone.",3);
+    buttons.add(right,"Give them to "+p.name,"aip:adopt",Math.min(rightW-20,240),24,3);
+    buttons.add(right,"Keep them for the unbound core","aip:keep",Math.min(rightW-20,240),22,3);
+   }
   }else if(AiPersonality.named(ship)){
    face(right,ship.getCaptain().getPortraitSprite(),FACE_MAIN,ship.getCaptain().getNameString(),core+" | named character: keeps its own personality. Subroutines develop as for any AI core.");
   }else{
@@ -333,6 +339,8 @@ public class CrewBoard extends BaseIntelPlugin {
    else if(id.startsWith("aip:pick:")){int i=Integer.parseInt(id.substring(9));String error=aiCandidates!=null&&i>=0&&i<aiCandidates.size()?AiPersonality.develop(aiCandidates.get(i),Plugin.member(aiShip)):"Choose a direction first.";message=error==null?"A personality has developed and taken command.":error;if(error==null){aiMode=0;aiCandidates=null;}Plugin.sync(true);}
    else if(id.startsWith("aic:install:")){String error=AiCores.install(Plugin.member(aiShip),id.substring(12));message=error==null?"AI core installed.":error;if(error==null){aiMode=0;aiCandidates=null;}Plugin.sync(true);}
    else if(id.equals("aic:remove")){String error=AiCores.remove(Plugin.member(aiShip));message=error==null?"AI core returned to cargo.":error;aiMode=0;aiCandidates=null;Plugin.sync(true);}
+   else if(id.equals("aip:adopt")){String error=AiSub.adopt(Plugin.member(aiShip));message=error==null?"Subroutines adopted.":error;Plugin.sync(true);}
+   else if(id.equals("aip:keep")){AiSub.keepLegacy(Plugin.member(aiShip));message="The subroutines stay with the unbound core.";}
    else if(id.equals("aip:detach")){String error=AiPersonality.detach(Plugin.member(aiShip));message=error==null?"Personality returned to the roster.":error;aiMode=0;Plugin.sync(true);}
    else if(id.equals("ai:authorise")){String error=AiSub.authorise(Plugin.member(activeTab==3?aiShip:summaryShip));message=error==null?"AI subroutine development authorised.":error;Plugin.sync(true);}
    else if(id.equals("free"))freeOnly=!freeOnly;
