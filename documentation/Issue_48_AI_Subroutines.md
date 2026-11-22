@@ -108,7 +108,7 @@ and effects as the player.
 
 - Built with `build.sh` against the supplied `starfarer.api.jar`, LunaLib, lwjgl, json, log4j, jinput and XStream
   1.4.10; also compiles with `javac --release 8`. Class files are Java 8 (major 52).
-- `AiSubroutineTests`: 4,049 assertions (many repeat in randomised loops) covering eligibility, service and
+- `AiSubroutineTests`: the AI subroutine suite (many repeat in randomised loops) covering eligibility, service and
   development timing, resource refusal and the affordability dialog, weighting, uniqueness and cap, binding by ship
   and core type, deactivation and reactivation, paused development (including a different core type installed),
   storage, the missing-ship debounce and ship destruction, XStream save/load, portraits (pool, no reroll, legacy
@@ -131,23 +131,6 @@ tracker, so it is covered only by calling the pieces directly).
 `gameVersion` is `0.98.5a-RC8` (confirmed by the maintainer); the stale RC4 in `AGENTS.md` was updated to match.
 The committed `jars/HeroHulls.jar` previously held 14 Starsector API classes that `build.sh` never produces; the
 rebuilt jar is a plain `build.sh` output without them.
-
-## In-game self-test (optional testing aid)
-
-`AiSelfTest` runs the checks that could not be made without the game. It is **off by default**.
-
-1. Use a **throwaway save**. Enable Luna setting *AI Subroutines self-test* (Command Crew tab) and reload the save.
-2. On the campaign map with no dialog open, press **Ctrl+Shift+F9**.
-3. It adds one temporary "Self-Test Hound", grants itself credits and Gamma cores, runs the checks, then removes the
-   ship and its records and restores credits and cores (it reports whether the restore matched).
-4. Read the report in `starsector.log` (lines starting `[AiSelfTest]`) or `saves/common/kete_ai_selftest.txt`. A
-   short summary also appears in the message log.
-
-It checks: portrait pool resolves and every portrait loads; the eight icons load; the real unpaused Sync tick; authorise
-charging exactly; development completing; effects reaching real ship stats; the Automated hullmod (vanilla penalty kept,
-AI offset and upkeep only on automated hulls); core swap deactivate/preserve/reactivate; real storage lookup; ship loss.
-It does **not** test any drawing or layout; those still need eyes (checklist below). Outside the game, a smoke test only
-proves it does not throw and cleans up when no engine is present, so the checks themselves are untested until run.
 
 ## In-game test checklist
 
