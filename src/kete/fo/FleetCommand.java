@@ -55,7 +55,7 @@ public final class FleetCommand {
   public String objType,objId,objName,standing="hold",carried;public float huntDays;
   public int patrolIndex;public float dwell,clearDays,lastSnap=-100f;public boolean engaged;
   /** Sweep mission: targets still to visit, the one being travelled to, things that need the player, and what was done. */
-  public List<String> queue,requests=new ArrayList<String>();public String legId;public int swept,shipsTaken;
+  public List<String> queue,requests=new ArrayList<String>(),requestIds=new ArrayList<String>();public String legId;public int swept,shipsTaken;
   public List<Order> orders=new ArrayList<Order>();public List<Msg> outbox=new ArrayList<Msg>();public Known known=new Known();
   /** Link to the player as last assessed: connected, delayed or disconnected, and the one-way delay in days. */
   public String link=FleetComms.CONNECTED;public float delay,lastContact;
@@ -85,7 +85,7 @@ public final class FleetCommand {
  }
  /** What a visit achieved: done = the target was resolved (and cannot be again); carried = what the fleet now carries. */
  public static final class Outcome{
-  public final boolean done;public final String text,carried;public String shipId,shipName,request;public List<String[]> ships=new ArrayList<String[]>();
+  public final boolean done;public final String text,carried;public String shipId,shipName,request,requestId;public List<String[]> ships=new ArrayList<String[]>();
   public Outcome(boolean done,String text,String carried){this.done=done;this.text=text;this.carried=carried;}
  }
  /** A place a fleet can be sent. */
@@ -390,7 +390,7 @@ public final class FleetCommand {
     f.objType="hunt";f.objId=o.b;f.objName=o.c;f.patrolIndex=0;f.dwell=0;f.huntDays=0;head(f,h,stops.get(0),PATROLLING);report(f,"Order received. Hunting hostile fleets in "+o.c+" for up to "+(int)HUNT_DAYS+" days.");
    }else if("sweep".equals(o.a)){
     Place p=world.sweepPlace(o.b);if(p==null){settle(f,h,"Order not carried out: "+o.c+" cannot be swept.");return;}
-    f.objType="sweep";f.objId=o.b;f.objName=o.c;f.queue=null;f.legId=null;f.requests=new ArrayList<String>();f.swept=0;f.shipsTaken=0;head(f,h,p,TRAVELLING);
+    f.objType="sweep";f.objId=o.b;f.objName=o.c;f.queue=null;f.legId=null;f.requests=new ArrayList<String>();f.requestIds=new ArrayList<String>();f.swept=0;f.shipsTaken=0;head(f,h,p,TRAVELLING);
     report(f,"Order received. Heading to "+o.c+" to sweep it: scout, salvage what is unguarded, and survey. Anything complicated is left for you.");
    }else{
     Place p=objectivePlace(o.a,o.b);if(p==null){settle(f,h,"Order not carried out: "+o.c+" is no longer a known target.");return;}
@@ -638,7 +638,7 @@ public final class FleetCommand {
   if(h.threat().ratio>FleetDoctrine.retreatRatio(h.personality())){sweepEnd(f,h,"Withdrew from "+f.objName+": hostile forces are too close.");return;}
   if(f.legId!=null){
    Outcome o=h.visit("sweep",f.legId);f.legId=null;f.swept++;
-   if(o!=null){absorb(f,o);report(f,o.text);if(o.request!=null){f.requests.add(o.request);report(f,"Needs you: "+o.request);}}
+   if(o!=null){absorb(f,o);report(f,o.text);if(o.request!=null){f.requests.add(o.request);if(f.requestIds==null)f.requestIds=new ArrayList<String>();while(f.requestIds.size()<f.requests.size()-1)f.requestIds.add(null);f.requestIds.add(o.requestId);report(f,"Needs you: "+o.request);}}
   }
   while(!f.queue.isEmpty()){
    String next=f.queue.remove(0);Place p=world.place(next);

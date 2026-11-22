@@ -123,3 +123,8 @@ Fleet page > **Mission...**
 - [ ] Mission... lists kinds as separate options; each opens a tile grid with pictures; paging works; Back returns to the kinds.
 - [ ] A sweep goes to a jump point of the system, not the star.
 - [ ] If a derelict target is reported gone, the report and starsector.log say why (please send the log line). The fleet does not idle in hyperspace.
+
+## Round 4
+- [ ] History reads latest first.
+- [ ] Mission picker shows three compact columns; paging works.
+- [ ] "Needs you" items and wrecks have a Show on map button that opens the map at the right place.

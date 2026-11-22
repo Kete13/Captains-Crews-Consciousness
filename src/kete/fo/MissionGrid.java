@@ -7,7 +7,7 @@ import com.fs.starfarer.api.input.InputEventAPI;
 import com.fs.starfarer.api.ui.*;
 import com.fs.starfarer.api.util.Misc;
 
-/** A paged grid of mission tiles (picture, name, a line of detail, a Choose button), in the style of the portrait pickers. */
+/** A compact, paged choice list in three columns, one line per mission. */
 final class MissionGrid implements CustomDialogDelegate,CustomUIPanelPlugin{
  /** One choice. The icon is an optional sprite path. */
  static final class Tile{
@@ -15,7 +15,7 @@ final class MissionGrid implements CustomDialogDelegate,CustomUIPanelPlugin{
   Tile(String id,String title,String detail,String icon){this.id=id;this.title=title;this.detail=detail;this.icon=icon;}
  }
  interface Result{void picked(String id);void cancelled();}
- static final int COLUMNS=3,ROWS=3,PER_PAGE=COLUMNS*ROWS;
+ static final int COLUMNS=3;static final float ROW=28f;
  private final String heading;private final List<Tile> tiles;private final Result result;
  private CustomPanelAPI panel;private CustomDialogCallback callback;private CrewButtons buttons;
  private final List<UIComponentAPI> shown=new ArrayList<UIComponentAPI>();
@@ -30,25 +30,23 @@ final class MissionGrid implements CustomDialogDelegate,CustomUIPanelPlugin{
   buttons=new CrewButtons(new java.util.function.BooleanSupplier(){public boolean getAsBoolean(){return !closed;}},new java.util.function.Consumer<String>(){public void accept(String id){pending=id;}});
   buttons.attach(panel);draw();
  }
+ private int perPage(float height){return COLUMNS*Math.max(4,(int)((height-110f)/ROW));}
  private void draw(){
   for(UIComponentAPI c:shown)panel.removeComponent(c);shown.clear();
   float width=panel.getPosition().getWidth(),height=panel.getPosition().getHeight();
-  int pages=Math.max(1,(tiles.size()+PER_PAGE-1)/PER_PAGE);page=Math.max(0,Math.min(page,pages-1));
+  int per=perPage(height),rows=per/COLUMNS;
+  int pages=Math.max(1,(tiles.size()+per-1)/per);page=Math.max(0,Math.min(page,pages-1));
   TooltipMakerAPI head=panel.createUIElement(width-24,40,false);head.addSectionHeading(heading+(pages>1?" (page "+(page+1)+" of "+pages+")":""),Alignment.MID,0);
   panel.addUIElement(head).inTL(12,4);shown.add(head);
-  float gap=10,tileW=(width-24-gap*(COLUMNS-1))/COLUMNS,tileH=(height-110-gap*(ROWS-1))/ROWS,top=48;
-  int start=page*PER_PAGE;
-  for(int i=start;i<Math.min(tiles.size(),start+PER_PAGE);i++){
-   int slot=i-start,col=slot%COLUMNS,row=slot/COLUMNS;Tile tile=tiles.get(i);
-   TooltipMakerAPI el=panel.createUIElement(tileW,tileH,false);
-   boolean drawn=false;
-   if(tile.icon!=null){try{el.beginImageWithText(tile.icon,Math.min(56f,tileH-50f));el.addPara(tile.title,Misc.getHighlightColor(),0);el.addImageWithText(2);drawn=true;}catch(Throwable ignored){drawn=false;}}
-   if(!drawn)el.addPara(tile.title,Misc.getHighlightColor(),4);
-   if(tile.detail!=null)el.addPara(tile.detail,Misc.getGrayColor(),3);
-   buttons.add(el,"Choose","pick:"+i,tileW-14,24,6);
-   panel.addUIElement(el).inTL(12+col*(tileW+gap),top+row*(tileH+gap));shown.add(el);
+  float gap=10,colW=(width-24-gap*(COLUMNS-1))/COLUMNS;int start=page*per;
+  // Compact lists: three columns filled top to bottom, one line per mission.
+  for(int col=0;col<COLUMNS;col++){
+   int from=start+col*rows,to=Math.min(tiles.size(),from+rows);if(from>=to)break;
+   TooltipMakerAPI list=panel.createUIElement(colW,rows*ROW+6,false);
+   for(int i=from;i<to;i++){Tile tile=tiles.get(i);buttons.add(list,tile.detail==null?tile.title:tile.title+" - "+tile.detail,"pick:"+i,colW-6,ROW-4,4);}
+   panel.addUIElement(list).inTL(12+col*(colW+gap),48);shown.add(list);
   }
-  if(tiles.isEmpty()){TooltipMakerAPI none=panel.createUIElement(width-24,40,false);none.addPara("Nothing here yet.",Misc.getGrayColor(),4);panel.addUIElement(none).inTL(12,top);shown.add(none);}
+  if(tiles.isEmpty()){TooltipMakerAPI none=panel.createUIElement(width-24,40,false);none.addPara("Nothing here yet.",Misc.getGrayColor(),4);panel.addUIElement(none).inTL(12,48);shown.add(none);}
   if(pages>1){
    TooltipMakerAPI nav=panel.createUIElement(width-24,30,false);
    if(page>0)buttons.add(nav,"Previous page","prev",150,24,0);

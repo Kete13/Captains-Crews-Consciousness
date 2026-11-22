@@ -86,7 +86,8 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   List<FleetCommand.Wreck> wrecks=FleetRecovery.knownWrecks();List<FleetCommand.Captain> missing=FleetRecovery.knownMissing();
   if(!wrecks.isEmpty()||!missing.isEmpty()){
    t.addSectionHeading("Lost ships and missing captains",Alignment.MID,10f);
-   for(FleetCommand.Wreck wr:wrecks)t.addPara("Wreck of "+wr.shipName+" near "+(wr.locName==null?"an unknown place":wr.locName)+" (lost by "+wr.fleetName+"). Can be recovered.",Misc.getNegativeHighlightColor(),2f);
+   for(FleetCommand.Wreck wr:wrecks){t.addPara("Wreck of "+wr.shipName+" near "+(wr.locName==null?"an unknown place":wr.locName)+" (lost by "+wr.fleetName+"). Can be recovered.",Misc.getNegativeHighlightColor(),2f);
+    if(wr.entityId!=null)t.addButton("Show on map","fc:ent:"+wr.entityId,120,20,1);}
    for(FleetCommand.Captain mc:missing)t.addPara(mc.name+" ("+mc.shipName+") is missing near "+(mc.locName==null?"an unknown place":mc.locName)+". Can be rescued.",Misc.getNegativeHighlightColor(),2f);
   }
   List<FleetCommand.Fleet> active=new ArrayList<FleetCommand.Fleet>(),past=new ArrayList<FleetCommand.Fleet>();
@@ -117,7 +118,10 @@ public class FleetCommandIntel extends BaseIntelPlugin{
    }
    String obj=up?FleetCommand.objective(f):f.known.objective;
    t.addPara("Objective: "+(obj==null?"none":obj)+". When done: "+("home".equals(f.standing)?"return home":"hold position")+".",3f);
-   if(f.requests!=null&&!f.requests.isEmpty())for(String r:f.requests)t.addPara("Needs you: "+r+".",Misc.getNegativeHighlightColor(),2f);
+   if(f.requests!=null)for(int q=0;q<f.requests.size();q++){
+    t.addPara("Needs you: "+f.requests.get(q)+".",Misc.getNegativeHighlightColor(),2f);
+    if(f.requestIds!=null&&q<f.requestIds.size()&&f.requestIds.get(q)!=null)t.addButton("Show on map","fc:loc:"+f.id+":"+q,120,20,1);
+   }
    if(up&&f.carried!=null&&!f.carried.isEmpty())t.addPara("Carrying recovered cargo: "+f.carried+". It comes back with the fleet when it rejoins you.",Misc.getPositiveHighlightColor(),3f);
    List<FleetCommand.Order> waiting=FleetCommand.pending(f);
    for(FleetCommand.Order o:waiting)t.addPara("Order on its way: "+o.text+" (sent "+o.sentWhen+(o.deliverDay<0?", waiting for contact":", arrives in "+String.format("%.1f",Math.max(0f,o.deliverDay-FleetCommand.now()))+" days")+").",Misc.getHighlightColor(),1f);
@@ -133,7 +137,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   }
   boolean full=fullHistory.contains(f.id);int n=f.history.size(),from=full?0:Math.max(0,n-8);
   t.addPara("History"+(n>8?(full?" (all "+n+" entries)":" (latest 8 of "+n+")"):"")+":",hl,6f);
-  for(int i=from;i<n;i++){FleetCommand.Event e=f.history.get(i);t.addPara(e.when+": "+e.text+(e.received==null?"":" (received "+e.received+")"),gray,1f);}
+  for(int i=n-1;i>=from;i--){FleetCommand.Event e=f.history.get(i);t.addPara(e.when+": "+e.text+(e.received==null?"":" (received "+e.received+")"),gray,1f);}
   if(n>8)t.addButton(full?"Show latest only":"Show full history","fc:hist:"+f.id,170,20,4);
  }
  static String join(Map<String,String> names,List<String> ids){
@@ -153,6 +157,14 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   if("send".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.SEND,fleet,ui));return false;}
   if("mission".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.MISSION,fleet,ui));return false;}
   if("patrol".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.PATROL,fleet,ui));return false;}
+  if("ent".equals(p[1])){SectorEntityToken target=FleetCommandWorld.entityOf(p[2]);if(target!=null&&!target.isExpired())ui.showOnMap(target);else FleetCommand.world.tell("Fleet Command: that place can no longer be found.");return false;}
+  if("loc".equals(p[1])){
+   int c=p[2].lastIndexOf(':');FleetCommand.Fleet lf=c<0?null:FleetCommand.get(p[2].substring(0,c));
+   try{int q=Integer.parseInt(p[2].substring(c+1));String eid=lf==null||lf.requestIds==null||q<0||q>=lf.requestIds.size()?null:lf.requestIds.get(q);
+    SectorEntityToken target=eid==null?null:FleetCommandWorld.entityOf(eid);
+    if(target!=null&&!target.isExpired())ui.showOnMap(target);else FleetCommand.world.tell("Fleet Command: that place can no longer be found.");}catch(RuntimeException ignored){}
+   return false;
+  }
   if("home".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.HOME,fleet,ui));return false;}
   if("recall".equals(p[1])){String error=FleetCommand.recall(fleet,null);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
   else if("standing".equals(p[1])){FleetCommand.Fleet f=FleetCommand.get(fleet);String error=FleetCommand.standing(fleet,f!=null&&"home".equals(f.standing)?"hold":"home");if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}

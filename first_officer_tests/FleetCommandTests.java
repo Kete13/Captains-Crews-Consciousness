@@ -302,7 +302,7 @@ public class FleetCommandTests extends BridgeCrewTests{
  static void sweep()throws Exception{
   setup();Man a1=add("A");FleetCommand.Fleet f=make(a1);H h=live.get(f.id);
   sweepList=new ArrayList<String>(Arrays.asList("ent1","ent2","ent3"));
-  FleetCommand.Outcome guarded=new FleetCommand.Outcome(false,"Scouted Fortress.",null);guarded.request="Fortress (guarded by defenders)";
+  FleetCommand.Outcome guarded=new FleetCommand.Outcome(false,"Scouted Fortress.",null);guarded.request="Fortress (guarded by defenders)";guarded.requestId="ent2";
   FleetCommand.Outcome ship=new FleetCommand.Outcome(true,"Recovered Wanderer from Hulk.",null);ship.ships.add(new String[]{"newship","Wanderer"});
   h.outcomes.put("ent2",guarded);h.outcomes.put("ent3",ship);h.outcome=new FleetCommand.Outcome(true,"Salvaged Crate: 3 supplies.","3 supplies");
   ok(FleetCommand.mission(f.id,"sweep","bad","Nowhere")!=null,"a system that cannot be swept is refused");
@@ -310,7 +310,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   h.arrived=true;FleetCommand.advance(1);
   ok("ent1".equals(f.legId)&&h.dest!=null&&"ent1".equals(h.dest.id)&&h.visits==0,"at the system the fleet heads for the first target");
   h.arrived=true;FleetCommand.advance(1);ok(h.visits==1&&"sweep".equals(h.lastKind)&&"ent2".equals(f.legId),"it visits a target then moves on to the next");
-  h.arrived=true;FleetCommand.advance(1);ok(f.requests.size()==1&&said(f,"Needs you: Fortress (guarded by defenders)"),"a guarded target becomes a request for the player");
+  h.arrived=true;FleetCommand.advance(1);ok(f.requests.size()==1&&said(f,"Needs you: Fortress (guarded by defenders)")&&"ent2".equals(f.requestIds.get(0)),"a guarded target becomes a request for the player, with where to find it");
   h.arrived=true;FleetCommand.advance(1);
   ok(h.surveys==1&&f.objType==null&&f.shipIds.contains("newship")&&"Wanderer".equals(f.shipNames.get("newship"))&&f.shipsTaken==1,"a recovered ship joins the fleet and the sweep ends with a survey");
   ok(said(f,"Sweep of Sys A complete")&&said(f,"1 needs your decision")&&"3 supplies".equals(f.carried),"the report lists what was done and what needs the player");

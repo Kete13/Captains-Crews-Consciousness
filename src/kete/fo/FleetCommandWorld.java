@@ -420,7 +420,7 @@ final class FleetCommandWorld implements FleetCommand.World{
    if(e.isDiscoverable()){e.setDiscoverable(false);Global.getSector().getCampaignUI().addMessage("Fleet Command: "+fleet.getName()+" found "+name+" in "+(e.getContainingLocation().getName()==null?"deep space":e.getContainingLocation().getName())+".");}
    if("sweep".equals(kind)&&!recoverable(e)){
     m.set(SCOUTED_KEY,true);
-    FleetCommand.Outcome o=new FleetCommand.Outcome(false,"Scouted "+name+".",null);o.request=name+" ("+reason(e)+")";return o;
+    FleetCommand.Outcome o=new FleetCommand.Outcome(false,"Scouted "+name+".",null);o.request=name+" in "+(e.getContainingLocation().getName()==null?"deep space":e.getContainingLocation().getName())+" ("+reason(e)+")";o.requestId=e.getId();return o;
    }
    List<ShipRecoverySpecial.PerShipData> hulls=recoverable(e)?shipData(e):new ArrayList<ShipRecoverySpecial.PerShipData>();
    if(!hulls.isEmpty())return recoverShips(e,hulls);
