@@ -55,6 +55,7 @@ public class Plugin extends BaseModPlugin {
   RefitButton.register();
   if(!Global.getSector().hasTransientScript(RefitCrewBox.class))Global.getSector().addTransientScript(new RefitCrewBox());
   if(!Global.getSector().hasTransientScript(FleetOfficerIndicators.class))Global.getSector().addTransientScript(new FleetOfficerIndicators());
+  FleetCommand.onLoad();FleetCommandIntel.ensure();
   Sync.signatures.clear();Sync.talentSignatures.clear();sync(true);
  }
  public static void migrate(State s){
@@ -149,7 +150,7 @@ public class Plugin extends BaseModPlugin {
     if(pausedFrames++%10==0){CaptainCrew.reconcile();AiSub.reconcile();AiPersonality.reconcile();}
     return;
    }
-   pausedFrames=0;elapsed+=amount;if(elapsed<.5f)return;Familiarity.advance(elapsed);AiSub.advance(elapsed);AiPersonality.advance(elapsed);AiPersonality.reconcile();elapsed=0;debugOfficerRecruitment=legendaryhulls.LegendSettings.debugMode();sync(false);OfficerEvents.maintain();State s=state();
+   pausedFrames=0;elapsed+=amount;if(elapsed<.5f)return;Familiarity.advance(elapsed);AiSub.advance(elapsed);FleetCommand.advance(elapsed);AiPersonality.advance(elapsed);AiPersonality.reconcile();elapsed=0;debugOfficerRecruitment=legendaryhulls.LegendSettings.debugMode();sync(false);OfficerEvents.maintain();State s=state();
    if(Global.getSector().getCampaignUI().getCurrentInteractionDialog()!=null||Global.getSector().getCampaignUI().isShowingDialog()||Global.getSector().getCampaignUI().isShowingMenu())return;
    for(Officer o:s.promotions)if(!o.announced){o.announced=true;Global.getSector().getCampaignUI().showInteractionDialog(new PromotionDialog(o),Global.getSector().getPlayerFleet());return;}
    AiSub.Record offer=AiSub.pendingOffer();if(offer!=null){offer.offered=true;Global.getSector().getCampaignUI().showInteractionDialog(new AiOfferDialog(offer.ship),Global.getSector().getPlayerFleet());}

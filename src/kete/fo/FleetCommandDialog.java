@@ -1,0 +1,78 @@
+package kete.fo;
+
+import java.util.*;
+import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.campaign.*;
+import com.fs.starfarer.api.campaign.rules.MemoryAPI;
+import com.fs.starfarer.api.combat.EngagementResultAPI;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
+
+/** Fleet Command dialogs: create a fleet (ships, commander, budget), or choose a destination to send or recall one. */
+public class FleetCommandDialog implements InteractionDialogPlugin{
+ public static final int CREATE=0,SEND=1,RECALL=2;
+ static final int[] BUDGETS={10000,25000,50000,100000,250000};
+ private final int mode;private final String fleetId;private InteractionDialogAPI dialog;
+ private List<FleetMemberAPI> chosen=new ArrayList<FleetMemberAPI>();private FleetMemberAPI commander;private List<FleetCommand.Place> places=new ArrayList<FleetCommand.Place>();
+ public FleetCommandDialog(int mode,String fleetId){this.mode=mode;this.fleetId=fleetId;}
+
+ public void init(InteractionDialogAPI d){
+  dialog=d;
+  if(!FleetCommand.enabled()){d.getTextPanel().addPara("Fleet Command is switched off in the mod settings.");d.getOptionPanel().addOption("Close","close");return;}
+  if(mode==CREATE)pickShips();else pickPlace();
+ }
+ private void pickShips(){
+  final List<FleetMemberAPI> pool=FleetCommand.available();
+  if(pool.isEmpty()){dialog.getTextPanel().addPara("You have no ships that can be sent away. The flagship, fighter wings and ships already in a fleet are not available.");dialog.getOptionPanel().addOption("Close","close");return;}
+  dialog.getTextPanel().addPara("Choose the ships for the new fleet. They leave your fleet and keep their captains, Command Crew assignments and AI records. A commander (a human officer on one of these ships) is required.");
+  dialog.showFleetMemberPickerDialog("Choose fleet ships","Choose","Cancel",6,4,64f,false,true,pool,new FleetMemberPickerListener(){
+   public void pickedFleetMembers(List<FleetMemberAPI> members){chosen=new ArrayList<FleetMemberAPI>(members==null?new ArrayList<FleetMemberAPI>():members);pickCommander();}
+   public void cancelledFleetMemberPicking(){dialog.dismiss();}
+  });
+ }
+ private void pickCommander(){
+  dialog.getOptionPanel().clearOptions();
+  if(chosen.isEmpty()){dialog.getTextPanel().addPara("No ships chosen.");dialog.getOptionPanel().addOption("Close","close");return;}
+  List<FleetMemberAPI> who=FleetCommand.commanders(chosen);
+  if(who.isEmpty()){dialog.getTextPanel().addPara("None of those ships has a human officer to command the fleet. Assign an officer to one of them, or choose different ships.");dialog.getOptionPanel().addOption("Choose again","again");dialog.getOptionPanel().addOption("Cancel","close");return;}
+  dialog.getTextPanel().addPara("Chosen: "+chosen.size()+" ship"+(chosen.size()==1?"":"s")+". Who commands the fleet?");
+  for(int i=0;i<who.size();i++)dialog.getOptionPanel().addOption(who.get(i).getCaptain().getNameString()+" ("+who.get(i).getShipName()+")","cmd:"+i);
+  dialog.getOptionPanel().addOption("Cancel","close");
+ }
+ private void pickBudget(){
+  dialog.getOptionPanel().clearOptions();
+  float daily=FleetCommand.dailyCost(chosen);
+  dialog.getTextPanel().addPara("Commander: "+commander.getCaptain().getNameString()+". The fleet's running cost is about "+(int)daily+" credits a day, paid from a prepaid operating budget. When the budget is spent the fleet is recalled. Unspent budget is returned when the fleet rejoins you.");
+  boolean any=false;
+  for(int b:BUDGETS){if(b<FleetCommand.minBudget()||b>FleetCommand.world.credits())continue;any=true;dialog.getOptionPanel().addOption("Budget "+b+" credits"+(daily>0?" (about "+(int)(b/daily)+" days)":""),"budget:"+b);}
+  if(!any)dialog.getTextPanel().addPara("You cannot afford the minimum budget of "+FleetCommand.minBudget()+" credits.");
+  dialog.getOptionPanel().addOption("Cancel","close");
+ }
+ private void pickPlace(){
+  FleetCommand.Fleet f=FleetCommand.get(fleetId);
+  if(f==null||!f.active()){dialog.getTextPanel().addPara("That fleet cannot take orders.");dialog.getOptionPanel().addOption("Close","close");return;}
+  places=FleetCommand.world.places();if(places.size()>12)places=new ArrayList<FleetCommand.Place>(places.subList(0,12));
+  dialog.getTextPanel().addPara(mode==RECALL?"Where should "+f.name+" wait for you?":"Where should "+f.name+" go? It holds position there until you give new orders.");
+  if(places.isEmpty())dialog.getTextPanel().addPara("There is no friendly market to send it to.");
+  for(int i=0;i<places.size();i++)dialog.getOptionPanel().addOption(places.get(i).name,"place:"+i);
+  dialog.getOptionPanel().addOption("Cancel","close");
+ }
+ private void done(String error,String okText){
+  dialog.getOptionPanel().clearOptions();dialog.getTextPanel().addPara(error==null?okText:error);dialog.getOptionPanel().addOption("Close","close");
+ }
+ public void optionSelected(String text,Object id){
+  String s=String.valueOf(id);
+  if("close".equals(s)){dialog.dismiss();return;}
+  if("again".equals(s)){dialog.getOptionPanel().clearOptions();pickShips();return;}
+  if(s.startsWith("cmd:")){List<FleetMemberAPI> who=FleetCommand.commanders(chosen);int i=Integer.parseInt(s.substring(4));if(i>=0&&i<who.size()){commander=who.get(i);pickBudget();}return;}
+  if(s.startsWith("budget:")){
+   float budget=Float.parseFloat(s.substring(7));String name=commander.getCaptain().getName()==null?null:commander.getCaptain().getName().getLast()+"'s fleet";
+   done(FleetCommand.create(name,chosen,commander,budget),"The fleet is formed and waiting beside you. Send it somewhere from Intel > Fleet Command.");return;
+  }
+  if(s.startsWith("place:")){
+   int i=Integer.parseInt(s.substring(6));if(i<0||i>=places.size())return;FleetCommand.Place p=places.get(i);
+   String error=mode==RECALL?FleetCommand.recall(fleetId,p):FleetCommand.sendTo(fleetId,p);
+   done(error,mode==RECALL?"Recall ordered to "+p.name+".":"Orders sent. The fleet is on its way to "+p.name+".");
+  }
+ }
+ public void optionMousedOver(String text,Object id){}public void advance(float a){}public void backFromEngagement(EngagementResultAPI r){}public Object getContext(){return null;}public Map<String,MemoryAPI> getMemoryMap(){return null;}
+}
