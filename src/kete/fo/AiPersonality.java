@@ -97,20 +97,36 @@ public final class AiPersonality {
   List<String> src=fresh.isEmpty()?from:fresh;return src.isEmpty()?null:src.get(random.nextInt(src.size()));
  }
  /**
-  * Three directions to steer a developing personality. Each has a different temperament; the portrait comes from the core's pool
-  * (Gamma/Beta/Alpha portraits are chosen to match the temperament, as approved; modded pools have no table, so any portrait),
-  * unused portraits first. Core types without a pool keep the core's own portrait.
+  * Three directions to steer a developing personality, each with a different temperament: option 1 is aggressive or reckless,
+  * option 2 is steady, cautious or timid, option 3 is anything else. The portrait comes from the core's pool and always matches
+  * the temperament (every Gamma/Beta/Alpha and modded portrait has a fixed temperament), unused portraits first (a temperament with an unused portrait is preferred). A temperament
+  * no portrait in the pool wears is not offered. Core types without a pool keep the core's own portrait.
   */
  public static List<Candidate> candidates(String coreType,Random random){
   List<Candidate> out=new ArrayList<Candidate>();Set<String> names=new HashSet<String>(),usedPortraits=new HashSet<String>();
   for(Person p:all()){names.add(p.name);if(p.portrait!=null)usedPortraits.add(p.portrait);}
-  List<String> temperaments=new ArrayList<String>(Arrays.asList(AiVariety.TEMPERAMENTS));Collections.shuffle(temperaments,random);
-  List<String> pool=AiVariety.poolFor(coreType);boolean tiered=AiVariety.tier(coreType)!=null;
+  List<String> pool=AiVariety.poolFor(coreType);
+  Set<String> offered=new HashSet<String>();
+  if(pool.isEmpty())offered.addAll(Arrays.asList(AiVariety.TEMPERAMENTS));else for(String path:pool){String t=AiVariety.temperamentOf(path);if(t!=null)offered.add(t);}
+  if(offered.isEmpty())offered.addAll(Arrays.asList(AiVariety.TEMPERAMENTS));
+  Set<String> fresh=new HashSet<String>();for(String path:pool)if(!usedPortraits.contains(path)&&AiVariety.temperamentOf(path)!=null)fresh.add(AiVariety.temperamentOf(path));
+  List<String> first=new ArrayList<String>(),second=new ArrayList<String>(),firstFresh=new ArrayList<String>(),secondFresh=new ArrayList<String>();
+  for(String t:AiVariety.TEMPERAMENTS)if(offered.contains(t)){boolean hot="aggressive".equals(t)||"reckless".equals(t);(hot?first:second).add(t);if(fresh.contains(t))(hot?firstFresh:secondFresh).add(t);}
+  if(!firstFresh.isEmpty())first=firstFresh;if(!secondFresh.isEmpty())second=secondFresh;
+  List<String> chosen=new ArrayList<String>();
+  if(!first.isEmpty())chosen.add(first.get(random.nextInt(first.size())));
+  if(!second.isEmpty())chosen.add(second.get(random.nextInt(second.size())));
+  List<String> rest=new ArrayList<String>(),restFresh=new ArrayList<String>();for(String t:AiVariety.TEMPERAMENTS)if(!chosen.contains(t)&&offered.contains(t)){rest.add(t);if(fresh.contains(t))restFresh.add(t);}
+  if(!restFresh.isEmpty())rest=restFresh;
+  Collections.shuffle(rest,random);
+  List<String> all=new ArrayList<String>(Arrays.asList(AiVariety.TEMPERAMENTS));Collections.shuffle(all,random);
+  for(String t:rest)if(chosen.size()<CANDIDATES)chosen.add(t);
+  for(String t:all)if(chosen.size()<CANDIDATES&&!chosen.contains(t))chosen.add(t);
   for(int i=0;i<CANDIDATES;i++){
-   Candidate c=new Candidate();c.temperament=temperaments.get(i);c.description=flavour(c.temperament);c.name=freshName(random,names);names.add(c.name);
+   Candidate c=new Candidate();c.temperament=chosen.get(i);c.description=flavour(c.temperament);c.name=freshName(random,names);names.add(c.name);
    if(!pool.isEmpty()){
     List<String> match=new ArrayList<String>();
-    if(tiered)for(String path:pool)if(c.temperament.equals(AiVariety.temperamentOf(path)))match.add(path);
+    for(String path:pool)if(c.temperament.equals(AiVariety.temperamentOf(path)))match.add(path);
     c.portrait=pickUnused(match.isEmpty()?pool:match,usedPortraits,random);usedPortraits.add(c.portrait);
    }
    out.add(c);

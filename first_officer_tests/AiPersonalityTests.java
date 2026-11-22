@@ -51,6 +51,12 @@ public class AiPersonalityTests extends AiSubroutineTests {
  }
  static Object invoke(Object o,String name)throws Exception{java.lang.reflect.Method m=o.getClass().getDeclaredMethod(name);m.setAccessible(true);return m.invoke(o);}
 
+ static void slots(List<AiPersonality.Candidate> c,String label){
+  String a=c.get(0).temperament,b=c.get(1).temperament;
+  ok("aggressive".equals(a)||"reckless".equals(a),"option 1 is aggressive or reckless ("+label+"): "+a);
+  ok("steady".equals(b)||"cautious".equals(b)||"timid".equals(b),"option 2 is steady, cautious or timid ("+label+"): "+b);
+  ok(!a.equals(c.get(2).temperament)&&!b.equals(c.get(2).temperament),"option 3 differs from the others ("+label+")");
+ }
  static void generating()throws Exception{
   setup();Random r=new Random(3);
   for(int run=0;run<40;run++){
@@ -58,7 +64,10 @@ public class AiPersonalityTests extends AiSubroutineTests {
    ok(c.size()==3,"three directions");Set<String> names=new HashSet<String>(),ports=new HashSet<String>(),temps=new HashSet<String>();
    for(AiPersonality.Candidate k:c){names.add(k.name);ports.add(k.portrait);temps.add(k.temperament);ok(k.portrait.startsWith(AiVariety.PREFIX+"gamma/"),"gamma directions use gamma portraits");ok(k.temperament.equals(AiVariety.temperamentOf(k.portrait)),"the portrait matches the temperament chosen (approved table): "+k.portrait);ok(k.description!=null&&!k.description.isEmpty(),"each direction is described");}
    ok(names.size()==3&&ports.size()==3&&temps.size()==3,"directions differ in name, face and temperament");
+   slots(c,"gamma");
   }
+  for(String core:new String[]{"beta_core","alpha_core","rat_chronos_core","rat_seraph_core","rat_exo_processor","tahlan_daemoncore","tahlan_archdaemoncore","zea_dawn_boss_core","zea_dusk_boss_core","zea_elysia_boss_core","sotf_ichip_sliver","sotf_ichip_echo","sotf_ichip_annex","rat_neuro_core","rat_primordial_core","rat_cosmos_core"})for(int run=0;run<40;run++){List<AiPersonality.Candidate> c=AiPersonality.candidates(core,r);ok(c.size()==3,"three directions "+core);slots(c,core);for(AiPersonality.Candidate k:c)ok(k.temperament.equals(AiVariety.temperamentOf(k.portrait)),"portrait matches temperament for "+core+": "+k.portrait);}
+  {Set<String> seen1=new HashSet<String>(),seen2=new HashSet<String>();for(int run=0;run<200;run++){List<AiPersonality.Candidate> c=AiPersonality.candidates("rat_chronos_core",r);seen1.add(c.get(0).temperament);seen2.add(c.get(1).temperament);}ok(seen1.size()==2&&seen2.size()==3,"every allowed temperament turns up in its slot over many draws: "+seen1+" "+seen2);}
   for(AiPersonality.Candidate k:AiPersonality.candidates("alpha_core",r))ok(k.portrait.startsWith(AiVariety.PREFIX+"alpha/")&&k.temperament.equals(AiVariety.temperamentOf(k.portrait)),"alpha uses alpha portraits");
   for(AiPersonality.Candidate k:AiPersonality.candidates("rat_chronos_core",r))ok(AiVariety.poolFor("rat_chronos_core").contains(k.portrait)&&k.temperament!=null,"a modded core draws from its own pool: "+k.portrait);
   for(AiPersonality.Candidate k:AiPersonality.candidates("omega_core",r))ok(k.portrait==null&&k.temperament!=null&&k.name!=null,"a core with no pool keeps its default portrait (name and temperament only)");

@@ -121,7 +121,16 @@ public class AiVarietyTests extends BridgeCrewTests {
   for(Iterator<?> it=cores.keys();it.hasNext();){String core=(String)it.next();ok(pools.has(cores.getString(core)),"core maps to an existing pool: "+core);}
   ok("chronos".equals(cores.getString("rat_chronos_core"))&&"sliver".equals(cores.getString("sotf_ichip_sliver"))&&"daemon".equals(cores.getString("tahlan_daemoncore")),"core ids route to their pools");
   ok(AiVariety.poolFor("rat_chronos_core").size()==12&&AiVariety.poolFor("gamma_core").size()==20&&AiVariety.poolFor("unknown_core").isEmpty()&&AiVariety.poolFor(null).isEmpty(),"poolFor covers tiers, modded pools and unknown cores");
-  for(String p:AiVariety.poolFor("rat_chronos_core"))ok(AiVariety.temperamentOf(p)==null,"modded portraits have no fixed temperament table");
+  Set<String> seenTemps=new HashSet<String>();
+  for(Iterator<?> it=pools.keys();it.hasNext();){String pool=(String)it.next();boolean hot=false,calm=false;
+   for(String p:AiVariety.pools.get(pool)){String t=AiVariety.temperamentOf(p);ok(t!=null&&AiVariety.validPersonality(t),"modded portrait has a valid temperament: "+p);seenTemps.add(t);hot|=t.equals("aggressive")||t.equals("reckless");calm|=t.equals("steady")||t.equals("cautious")||t.equals("timid");}
+   ok(hot&&calm,"pool offers both an aggressive/reckless and a steady/cautious/timid portrait: "+pool);}
+  ok(seenTemps.size()==5&&AiVariety.moddedTemperaments.size()==152,"all five temperaments used; 152 modded portraits assigned");
+  ok("steady".equals(AiVariety.temperamentOf("graphics/portraits/rat_core_variety/chronos/chronos_01.png"))&&"reckless".equals(AiVariety.temperamentOf("graphics/portraits/rat_core_variety/chronos/chronos_10.png"))&&AiVariety.temperamentOf("graphics/portraits/other.png")==null,"spot checks of the table");
+  // A modded file without a full temperament table disables the modded pools.
+  JSONObject cut=new JSONObject(read(AiVariety.MODDED));cut.getJSONObject("temperaments").remove("graphics/portraits/mpv/annex/annex_10.png");final String cutText=cut.toString();
+  Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("loadJSON")?((String)a[0]).equals(AiVariety.MODDED)?json(cutText):json(read((String)a[0])):null));
+  AiVariety.load();ok(AiVariety.pools.isEmpty()&&AiVariety.moddedTemperaments.isEmpty()&&AiVariety.personalities.size()==60,"an incomplete temperament table disables the modded pools only");
   // A broken modded config disables only the modded pools.
   Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("loadJSON")?((String)a[0]).equals(AiVariety.MODDED)?json("{\"pools\":{\"x\":[]},\"corePools\":{}}"):json(read((String)a[0])):null));
   AiVariety.load();ok(AiVariety.pools.isEmpty()&&AiVariety.corePools.isEmpty()&&AiVariety.personalities.size()==60,"a bad modded pool file disables the modded pools only");

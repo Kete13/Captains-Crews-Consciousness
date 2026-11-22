@@ -38,6 +38,7 @@ public final class AiVariety {
  static final Map<String,String> coreTiers=new LinkedHashMap<String,String>();
  static final Map<String,String> corePools=new LinkedHashMap<String,String>();
  static final Map<String,List<String>> pools=new LinkedHashMap<String,List<String>>();
+ static final Map<String,String> moddedTemperaments=new HashMap<String,String>();
  static final Set<String> loaded=new HashSet<String>();
  static boolean master=true,personalityOn=true,combatOn=true,debug=false;
  static boolean standaloneReported;
@@ -46,7 +47,7 @@ public final class AiVariety {
  static java.util.function.Supplier<Boolean> standalone=new java.util.function.Supplier<Boolean>(){public Boolean get(){try{return Global.getSettings().getModManager().isModEnabled(STANDALONE);}catch(Throwable t){return false;}}};
 
  // ---- configuration -----------------------------------------------------------------------------
- static void defaults(){personalities.clear();coreTiers.clear();corePools.clear();pools.clear();coreTiers.put("gamma_core","gamma");coreTiers.put("beta_core","beta");coreTiers.put("alpha_core","alpha");}
+ static void defaults(){personalities.clear();coreTiers.clear();corePools.clear();pools.clear();moddedTemperaments.clear();coreTiers.put("gamma_core","gamma");coreTiers.put("beta_core","beta");coreTiers.put("alpha_core","alpha");}
  /**
   * Reads the temperament table, tier map and the modded pools. A bad temperament table disables temperaments only; a bad modded
   * pool file disables only the modded pools. Portraits and everything else keep working.
@@ -73,8 +74,11 @@ public final class AiVariety {
    for(Iterator<?> keys=p.keys();keys.hasNext();){String pool=(String)keys.next();JSONArray list=p.getJSONArray(pool);List<String> paths=new ArrayList<String>();for(int i=0;i<list.length();i++)paths.add(list.getString(i));if(paths.isEmpty())throw new IllegalArgumentException("Empty pool: "+pool);readPools.put(pool,paths);}
    JSONObject c=config.getJSONObject("corePools");Map<String,String> readCores=new LinkedHashMap<String,String>();
    for(Iterator<?> keys=c.keys();keys.hasNext();){String core=(String)keys.next();String pool=c.getString(core);if(!readPools.containsKey(pool))throw new IllegalArgumentException("Unknown pool: "+pool);readCores.put(core,pool);}
-   pools.putAll(readPools);corePools.putAll(readCores);
-  }catch(Exception ex){pools.clear();corePools.clear();Global.getLogger(AiVariety.class).error("Modded AI core portraits disabled: invalid config",ex);}
+   JSONObject t=config.getJSONObject("temperaments");Map<String,String> readTemps=new HashMap<String,String>();
+   for(Iterator<?> keys=t.keys();keys.hasNext();){String path=(String)keys.next();String value=t.getString(path);if(!validPersonality(value))throw new IllegalArgumentException("Invalid personality: "+value);readTemps.put(path,value);}
+   for(List<String> list:readPools.values())for(String path:list)if(!readTemps.containsKey(path))throw new IllegalArgumentException("Missing temperament: "+path);
+   pools.putAll(readPools);corePools.putAll(readCores);moddedTemperaments.putAll(readTemps);
+  }catch(Exception ex){pools.clear();corePools.clear();moddedTemperaments.clear();Global.getLogger(AiVariety.class).error("Modded AI core portraits disabled: invalid config",ex);}
   readSettings();
  }
  static void readSettings(){master=flag("kete_aipv_enabled",true);personalityOn=flag("kete_aipv_personality",true);combatOn=flag("kete_aipv_combat",true);debug=flag("kete_aipv_debug",false);}
@@ -94,9 +98,10 @@ public final class AiVariety {
   String pool=corePools.get(coreId);List<String> list=pool==null?null:pools.get(pool);
   return list==null?new ArrayList<String>():new ArrayList<String>(list);
  }
- /** The approved temperament of a tier portrait, or null for modded portraits (no table). */
+ /** The fixed temperament of a tier or modded portrait, or null for any other portrait. */
  public static String temperamentOf(String portraitPath){
-  if(portraitPath==null||!portraitPath.startsWith(PREFIX))return null;
+  if(portraitPath==null)return null;
+  if(!portraitPath.startsWith(PREFIX))return moddedTemperaments.get(portraitPath);
   return personalities.get(portraitPath.substring(portraitPath.lastIndexOf('/')+1));
  }
  /** True when this class is running the combat override (not switched off, and the standalone mod is not already doing it). */
