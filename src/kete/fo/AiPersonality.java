@@ -140,7 +140,7 @@ public final class AiPersonality {
  static Watch watch(String personId){State s=state();if(s==null||personId==null)return null;for(Watch w:s.watches)if(personId.equals(w.person))return w;return null;}
  /** Whole days of service still needed before a personality can develop on this ship's core; 0 when ready; -1 when not applicable. */
  /** True when the ship's AI core is a named character (Sierra, Seraph...): no personality, subroutines as normal. */
- public static boolean named(FleetMemberAPI m){return m!=null&&m.getCaptain()!=null&&AiVariety.named(m.getCaptain().getAICoreId());}
+ public static boolean named(FleetMemberAPI m){return m!=null&&m.getCaptain()!=null&&AiVariety.named(m.getCaptain());}
  public static int daysLeft(FleetMemberAPI m){
   if(m==null||!AiSub.eligibleShip(m)||named(m)||on(m)!=null)return -1;
   Watch w=watch(m.getCaptain().getId());float left=developDays()-(w==null?0:w.days);return Math.max(0,(int)Math.ceil(left));
@@ -259,7 +259,7 @@ public final class AiPersonality {
   * portrait and get a name and temperament only. A portrait already given by the standalone variety mod is kept.
   */
  public static void npc(PersonAPI person){
-  if(person==null||!AiVariety.master||!AiSub.eligibleCore(person)||AiVariety.named(person.getAICoreId())||person.getMemoryWithoutUpdate()==null)return;
+  if(person==null||!AiVariety.master||!AiSub.eligibleCore(person)||AiVariety.named(person)||person.getMemoryWithoutUpdate()==null)return;
   MemoryAPI mem=person.getMemoryWithoutUpdate();
   if(mem.contains(MEMO))return;
   if(mem.contains(NPC_DONE)){String done=person.getPortraitSprite();if(done!=null&&mem.contains(NPC_TEMP)&&done.startsWith("graphics/portraits/"))AiVariety.ensureTexture(done);return;}
@@ -292,7 +292,7 @@ public final class AiPersonality {
  static void migrateLegacy(){
   State s=state();if(s==null||!AiVariety.master)return;
   for(FleetMemberAPI m:Plugin.members()){
-   PersonAPI core=m.getCaptain();if(!AiSub.eligibleCore(core)||AiVariety.named(core.getAICoreId())||core.getMemoryWithoutUpdate()==null)continue;
+   PersonAPI core=m.getCaptain();if(!AiSub.eligibleCore(core)||AiVariety.named(core)||core.getMemoryWithoutUpdate()==null)continue;
    MemoryAPI mem=core.getMemoryWithoutUpdate();
    if(mem.contains(MEMO)||mem.contains(NPC_DONE)||!mem.contains("$aiPortraitVarietyAssigned"))continue;
    String portrait=core.getPortraitSprite();if(portrait==null)continue;

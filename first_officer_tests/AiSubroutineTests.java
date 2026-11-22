@@ -57,7 +57,7 @@ public class AiSubroutineTests extends BridgeCrewTests {
   world();
   ok(AiSub.eligibleCore(core("c1","gamma_core"))&&AiSub.eligibleCore(core("c2","beta_core"))&&AiSub.eligibleCore(core("c3","alpha_core")),"gamma, beta and alpha cores are eligible");
   ok(AiSub.eligibleCore(core("c4","omega_core"))&&AiSub.eligibleCore(core("c4b","seraph_core")),"other AI core types are eligible, keyed by their internal id");
-  ok(AiSub.eligibleCore(core("c4c","sierra_core"))&&AiSub.eligibleCore(core("c4d","rat_seraph_core")),"named cores (Sierra, Seraph) still develop subroutines");
+  ok(AiSub.eligibleCore(core("c4c","sierra_core"))&&AiSub.eligibleCore(core("c4d","rat_seraph_core")),"named cores (Sierra) and the Seraph Core still develop subroutines");
   ok(!AiSub.eligibleCore(core("c5",null))&&!AiSub.eligibleCore(core("c6",""))&&!AiSub.eligibleCore(null),"humans, empty ids and null are not");
   ok(AiSub.strength("alpha_core")>AiSub.strength("beta_core")&&AiSub.strength("beta_core")>AiSub.strength("gamma_core"),"core grade scales bonus strength");
   ok(AiSub.strength("omega_core")>AiSub.strength("alpha_core")&&AiSub.strength("seraph_core")==AiSub.strength("gamma_core")&&AiSub.strength(null)==1f,"omega is stronger than alpha; other modded and unknown cores use the base strength");

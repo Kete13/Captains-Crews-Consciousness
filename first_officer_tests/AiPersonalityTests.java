@@ -67,7 +67,7 @@ public class AiPersonalityTests extends AiSubroutineTests {
    ok(names.size()==3&&ports.size()==3&&temps.size()==3,"directions differ in name, face and temperament");
    slots(c,"gamma");
   }
-  for(String core:new String[]{"beta_core","alpha_core","rat_chronos_core","rat_exo_processor","tahlan_daemoncore","tahlan_archdaemoncore","zea_dawn_boss_core","zea_dusk_boss_core","zea_elysia_boss_core","sotf_ichip_sliver","sotf_ichip_echo","sotf_ichip_annex","rat_neuro_core","rat_primordial_core","rat_cosmos_core"})for(int run=0;run<40;run++){List<AiPersonality.Candidate> c=AiPersonality.candidates(core,r);ok(c.size()==3,"three directions "+core);slots(c,core);for(AiPersonality.Candidate k:c)ok(k.temperament.equals(AiVariety.temperamentOf(k.portrait)),"portrait matches temperament for "+core+": "+k.portrait);}
+  for(String core:new String[]{"beta_core","alpha_core","rat_chronos_core","rat_seraph_core","rat_exo_processor","tahlan_daemoncore","tahlan_archdaemoncore","zea_dawn_boss_core","zea_dusk_boss_core","zea_elysia_boss_core","sotf_ichip_sliver","sotf_ichip_echo","sotf_ichip_annex","rat_neuro_core","rat_primordial_core","rat_cosmos_core"})for(int run=0;run<40;run++){List<AiPersonality.Candidate> c=AiPersonality.candidates(core,r);ok(c.size()==3,"three directions "+core);slots(c,core);for(AiPersonality.Candidate k:c)ok(k.temperament.equals(AiVariety.temperamentOf(k.portrait)),"portrait matches temperament for "+core+": "+k.portrait);}
   {Set<String> seen1=new HashSet<String>(),seen2=new HashSet<String>();for(int run=0;run<200;run++){List<AiPersonality.Candidate> c=AiPersonality.candidates("rat_chronos_core",r);seen1.add(c.get(0).temperament);seen2.add(c.get(1).temperament);}ok(seen1.size()==2&&seen2.size()==2,"every allowed temperament turns up in its slot over many draws: "+seen1+" "+seen2);}
   for(AiPersonality.Candidate k:AiPersonality.candidates("alpha_core",r))ok(k.portrait.startsWith(AiVariety.PREFIX+"alpha/")&&k.temperament.equals(AiVariety.temperamentOf(k.portrait)),"alpha uses alpha portraits");
   for(AiPersonality.Candidate k:AiPersonality.candidates("rat_chronos_core",r))ok(AiVariety.poolFor("rat_chronos_core").contains(k.portrait)&&k.temperament!=null,"a modded core draws from its own pool: "+k.portrait);
@@ -248,7 +248,7 @@ public class AiPersonalityTests extends AiSubroutineTests {
 
  static void named()throws Exception{
   setup();
-  ok(AiVariety.named("sierra_core")&&AiVariety.named("seraph_core")&&AiVariety.named("rat_seraph_core")&&AiVariety.named("SIERRA_core")&&!AiVariety.named("gamma_core")&&!AiVariety.named("rat_chronos_core")&&!AiVariety.named(null),"named cores are matched by id token: Sierra and Seraph, not ordinary cores");
+  ok(AiVariety.named("sierra_core")&&AiVariety.named("SIERRA_core")&&!AiVariety.named("gamma_core")&&!AiVariety.named("rat_chronos_core")&&!AiVariety.named("rat_seraph_core")&&!AiVariety.named("seraph_core")&&!AiVariety.named((String)null),"named cores are matched by id token (Sierra); the Seraph Core item is an ordinary core");
   Core core=new Core("sierra_core","Sierra","graphics/portraits/sierra.png","steady");Ship s=ship("named",core);
   ok(AiSub.eligibleShip(s.api)&&AiPersonality.isAiShip(s.api),"a named core is still an AI ship with subroutines");
   ok(AiPersonality.named(s.api)&&AiPersonality.daysLeft(s.api)==-1&&!AiPersonality.ready(s.api),"a named core is never waiting to develop a personality");
@@ -258,8 +258,9 @@ public class AiPersonalityTests extends AiSubroutineTests {
   AiPersonality.npc(core.api);ok("Sierra".equals(core.api.getNameString())&&"graphics/portraits/sierra.png".equals(core.portrait)&&"steady".equals(core.personality)&&!core.mem.containsKey(AiPersonality.NPC_DONE),"an enemy named core keeps its name, portrait and temperament");
   ok(AiPersonality.temperamentOf(core.api)==null,"no personality temperament overrides a named core's combat AI");
   for(int i=0;i<3;i++)AiSub.advance(1f);AiSub.Record r=AiSub.find(s.api);ok(r!=null||AiSub.eligibleShip(s.api),"subroutine tracking still applies to a named core: "+(r==null?"eligible, no record in this harness":"record kept"));
-  Core seraph=new Core("rat_seraph_core","Seraph","graphics/portraits/seraph.png","aggressive");Ship t=ship("named2",seraph);AiPersonality.npc(seraph.api);ok("Seraph".equals(seraph.api.getNameString())&&AiPersonality.daysLeft(t.api)==-1,"Seraph is excluded too");
-  ok(AiVariety.poolFor("rat_seraph_core").isEmpty(),"no portrait pool is mapped to a named core");
+  Core seraph=new Core("sotf_unknown_core","Seraph","graphics/portraits/seraph.png","aggressive");Ship t=ship("named2",seraph);AiPersonality.npc(seraph.api);ok("Seraph".equals(seraph.api.getNameString())&&AiPersonality.named(t.api)&&AiPersonality.daysLeft(t.api)==-1&&!seraph.mem.containsKey(AiPersonality.NPC_DONE),"the Dustkeeper Seraph is excluded by name");
+  Core item=new Core("rat_seraph_core","Seraph Core","graphics/portraits/core_generic.png","steady");Ship u=ship("ordinary",item);ok(!AiPersonality.named(u.api)&&AiPersonality.daysLeft(u.api)==AiPersonality.developDays(),"the Seraph Core item is an ordinary core that develops a personality");
+  AiPersonality.npc(item.api);ok(item.mem.containsKey(AiPersonality.NPC_DONE)&&AiVariety.poolFor("rat_seraph_core").contains(item.portrait),"an enemy Seraph Core gets a personality and a Seraph portrait");
   // timid is gone: stored and legacy values read as cautious.
   AiPersonality.Person old=make("gamma_core","Old",null,"timid");ok("cautious".equals(AiPersonality.get(old.id).temperament),"a stored timid personality reads as cautious");
   ok(!Arrays.asList(AiVariety.TEMPERAMENTS).contains("timid")&&"cautious".equals(AiVariety.normalise("timid"))&&"steady".equals(AiVariety.normalise("steady"))&&AiVariety.normalise(null)==null,"timid is not a temperament");

@@ -41,7 +41,7 @@ public final class AiVariety {
  static final Map<String,String> corePools=new LinkedHashMap<String,String>();
  static final Map<String,List<String>> pools=new LinkedHashMap<String,List<String>>();
  static final Map<String,String> moddedTemperaments=new HashMap<String,String>();
- static final Set<String> namedIds=new HashSet<String>(),namedTokens=new HashSet<String>();
+ static final Set<String> namedIds=new HashSet<String>(),namedTokens=new HashSet<String>(),namedNames=new HashSet<String>();
  static final Set<String> loaded=new HashSet<String>();
  static boolean master=true,personalityOn=true,combatOn=true,debug=false;
  static boolean standaloneReported;
@@ -50,7 +50,7 @@ public final class AiVariety {
  static java.util.function.Supplier<Boolean> standalone=new java.util.function.Supplier<Boolean>(){public Boolean get(){try{return Global.getSettings().getModManager().isModEnabled(STANDALONE);}catch(Throwable t){return false;}}};
 
  // ---- configuration -----------------------------------------------------------------------------
- static void defaults(){personalities.clear();coreTiers.clear();corePools.clear();pools.clear();moddedTemperaments.clear();namedIds.clear();namedTokens.clear();namedTokens.add("sierra");namedTokens.add("seraph");coreTiers.put("gamma_core","gamma");coreTiers.put("beta_core","beta");coreTiers.put("alpha_core","alpha");}
+ static void defaults(){personalities.clear();coreTiers.clear();corePools.clear();pools.clear();moddedTemperaments.clear();namedIds.clear();namedTokens.clear();namedNames.clear();namedTokens.add("sierra");namedNames.add("sierra");namedNames.add("seraph");namedNames.add("sierra-nought-bravo");namedNames.add("ardent-annex-seraph");coreTiers.put("gamma_core","gamma");coreTiers.put("beta_core","beta");coreTiers.put("alpha_core","alpha");}
  /**
   * Reads the temperament table, tier map and the modded pools. A bad temperament table disables temperaments only; a bad modded
   * pool file disables only the modded pools. Portraits and everything else keep working.
@@ -84,10 +84,11 @@ public final class AiVariety {
   }catch(Exception ex){pools.clear();corePools.clear();moddedTemperaments.clear();Global.getLogger(AiVariety.class).error("Modded AI core portraits disabled: invalid config",ex);}
   try{
    JSONObject config=Global.getSettings().loadJSON(MODDED,MOD);
-   Set<String> ids=new HashSet<String>(),tokens=new HashSet<String>();
+   Set<String> ids=new HashSet<String>(),tokens=new HashSet<String>(),names=new HashSet<String>();
    JSONArray a=config.optJSONArray("namedCoreIds");if(a!=null)for(int i=0;i<a.length();i++)ids.add(a.getString(i));
    JSONArray b=config.optJSONArray("namedCoreTokens");if(b!=null)for(int i=0;i<b.length();i++)tokens.add(b.getString(i).toLowerCase());
-   if(b!=null||a!=null){namedIds.clear();namedTokens.clear();namedIds.addAll(ids);namedTokens.addAll(tokens);}
+   JSONArray n=config.optJSONArray("namedCoreNames");if(n!=null)for(int i=0;i<n.length();i++)names.add(n.getString(i).toLowerCase());
+   if(b!=null||a!=null||n!=null){namedIds.clear();namedTokens.clear();namedNames.clear();namedIds.addAll(ids);namedTokens.addAll(tokens);namedNames.addAll(names);}
   }catch(Exception ex){Global.getLogger(AiVariety.class).error("Named AI cores list unreadable, using the default (Sierra, Seraph)",ex);}
   readSettings();
  }
@@ -109,6 +110,11 @@ public final class AiVariety {
   if(namedIds.contains(coreId))return true;
   for(String token:namedTokens)if(!token.isEmpty()&&id.contains(token))return true;
   return false;
+ }
+ /** As {@link #named(String)}, and also true when the captain is called exactly one of the configured names (Seraph, Sierra). */
+ public static boolean named(PersonAPI person){
+  if(person==null)return false;if(named(person.getAICoreId()))return true;
+  String name=person.getNameString();return name!=null&&namedNames.contains(name.trim().toLowerCase());
  }
  public static boolean supported(String coreId){return tier(coreId)!=null;}
  /** Portraits a personality on this core type may wear: its tier, or its modded pool; empty keeps the core's default portrait. */

@@ -134,7 +134,7 @@ public class AiVarietyTests extends BridgeCrewTests {
   // A broken modded config disables only the modded pools.
   Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("loadJSON")?((String)a[0]).equals(AiVariety.MODDED)?json("{\"pools\":{\"x\":[]},\"corePools\":{}}"):json(read((String)a[0])):null));
   AiVariety.load();ok(AiVariety.pools.isEmpty()&&AiVariety.corePools.isEmpty()&&AiVariety.personalities.size()==60,"a bad modded pool file disables the modded pools only");
-  ok(AiVariety.named("sierra_core")&&AiVariety.named("seraph_core")&&!AiVariety.named("gamma_core"),"named cores fall back to the default list when the modded file is bad");
+  ok(AiVariety.named("sierra_core")&&!AiVariety.named("gamma_core")&&!AiVariety.named("rat_seraph_core"),"named cores fall back to the default list when the modded file is bad");
   ok(AiVariety.TEMPERAMENTS.length==4&&!Arrays.asList(AiVariety.TEMPERAMENTS).contains("timid")&&!AiVariety.validPersonality("timid"),"timid is not a valid temperament");
   // The modded portraits are only for AI: nowhere in the human portrait sources.
   for(Iterator<?> it=pools.keys();it.hasNext();){String pool=(String)it.next();for(String src:new String[]{"data/config/kete_portrait_sources.json"})if(new File(src).isFile())ok(!read(src).contains("portraits/mpv/"+pool+"/")&&!read(src).contains("rat_core_variety"),"human sources never name AI pool "+pool);}

@@ -1,11 +1,13 @@
 {
- "_comment": "namedCoreTokens/namedCoreIds: named-character cores (matched by id or a token inside the id) never develop a personality or wear these portraits; their subroutines are unaffected. AI core portrait pools moved from the Modded Portrait Variety pack (rat_core_portrait_variety 0.4.3, author Kete). corePools maps a core commodity id to a pool; pools list portrait files. Paths are identical to the standalone pack so both can be installed safely. temperaments: fixed temperament of every modded portrait, assigned by how each looks (issue #62).",
- "namedCoreTokens": ["sierra", "seraph"],
+ "_comment": "namedCoreTokens/namedCoreIds/namedCoreNames: named-character cores (matched by core id, a token inside the id, or a captain called exactly one of the names; Sierra and Seraph of the Dustkeepers; the RAT Seraph Core is an ordinary core) never develop a personality or wear these portraits; their subroutines are unaffected. AI core portrait pools moved from the Modded Portrait Variety pack (rat_core_portrait_variety 0.4.3, author Kete). corePools maps a core commodity id to a pool; pools list portrait files. Paths are identical to the standalone pack so both can be installed safely. temperaments: fixed temperament of every modded portrait, assigned by how each looks (issue #62).",
+ "namedCoreTokens": ["sierra"],
+ "namedCoreNames": ["sierra", "seraph", "sierra-nought-bravo", "ardent-annex-seraph"],
  "namedCoreIds": [],
  "corePools": {
   "rat_chronos_core": "chronos",
   "rat_cosmos_core": "cosmos",
-  "rat_primordial_core": "primordial",
+  "rat_seraph_core": "seraph",
+ "rat_primordial_core": "primordial",
   "rat_neuro_core": "neuro",
   "rat_exo_processor": "exo",
   "tahlan_daemoncore": "daemon",
