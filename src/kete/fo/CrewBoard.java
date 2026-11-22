@@ -26,7 +26,7 @@ public class CrewBoard extends BaseIntelPlugin {
  private void restoreScroll(){if(shipList!=null&&shipList.getExternalScroller()!=null)shipList.getExternalScroller().setYOffset(shipScroll);if(officerList!=null&&officerList.getExternalScroller()!=null)officerList.getExternalScroller().setYOffset(officerScroll);}
 
  private String message="",selectedOfficer,pickShip,summaryShip;private Department pickDept;
- private boolean expandedSummaries;private boolean freeOnly;private int sizeFilter;private boolean sortBySize=true;
+ private String aiShip;private int aiMode;private transient List<AiPersonality.Candidate> aiCandidates;private boolean expandedSummaries;private boolean freeOnly;private int sizeFilter;private boolean sortBySize=true;
  private static final String[] SIZES={"All sizes","Frigates","Destroyers","Cruisers","Capitals"};
 
  public String getName(){return "Command Crew"+(Plugin.state()!=null&&!Plugin.state().promotions.isEmpty()?" ["+Plugin.state().promotions.size()+" recommendations]":"")+(CrewHistory.unread()>0?" [NEW conversations]":"");}
@@ -52,7 +52,7 @@ public class CrewBoard extends BaseIntelPlugin {
  private List<FleetMemberAPI> allShips(){List<FleetMemberAPI> l=new ArrayList<FleetMemberAPI>();for(FleetMemberAPI m:Plugin.members())if(!m.isFighterWing()&&Role.hullScale(m.getHullSpec().getHullSize())>0)l.add(m);Collections.sort(l,(a,b)->{int c=Role.hullScale(b.getHullSpec().getHullSize())-Role.hullScale(a.getHullSpec().getHullSize());return c!=0?c:a.getShipName().compareToIgnoreCase(b.getShipName());});return l;}
  private List<FleetMemberAPI> ships(){
   List<FleetMemberAPI> list=new ArrayList<FleetMemberAPI>();
-  for(FleetMemberAPI m:Plugin.members()){if(m.isFighterWing())continue;int scale=Role.hullScale(m.getHullSpec().getHullSize());if(scale==0)continue;if(sizeFilter>0&&scale!=sizeFilter)continue;
+  for(FleetMemberAPI m:Plugin.members()){if(m.isFighterWing())continue;int scale=Role.hullScale(m.getHullSpec().getHullSize());if(scale==0||AiPersonality.isAiShip(m))continue;if(sizeFilter>0&&scale!=sizeFilter)continue;
    if(freeOnly&&Plugin.assigned(m.getId()).size()>=Plugin.slots(m))continue;list.add(m);}
   if(sortBySize)Collections.sort(list,(a,b)->{int c=Role.hullScale(b.getHullSpec().getHullSize())-Role.hullScale(a.getHullSpec().getHullSize());return c!=0?c:a.getShipName().compareToIgnoreCase(b.getShipName());});
   else Collections.sort(list,(a,b)->a.getShipName().compareToIgnoreCase(b.getShipName()));
@@ -64,12 +64,12 @@ public class CrewBoard extends BaseIntelPlugin {
   CrewButtons tabButtons=new CrewButtons(()->viewGeneration==view,id->buttonPressConfirmed(id,intel));tabButtons.attach(panel);
   TooltipMakerAPI tabs=panel.createUIElement(w-8,36,false);
   if(activeTab==1&&rosterState().recruitment)activeTab=2;
-  String[] titles={"Fleet & Crew","Officer Roster","Recruit / promote"};String[] ids={"tab:fleet","tab:roster","tab:recruitment"};float tabWidth=(w-24)/3;
-  for(int i=0;i<titles.length;i++)tabButtons.add(tabs,activeTab==i?"[ "+titles[i]+" ]":titles[i],ids[i],tabWidth,30,0).getPosition().inTL(i*(tabWidth+8),0);
+  String[] titles={"Fleet & Crew","AI Ships","Officer Roster","Recruit / promote"};String[] ids={"tab:fleet","tab:ai","tab:roster","tab:recruitment"};int[] tabIndex={0,3,1,2};float tabWidth=(w-32)/4;
+  for(int i=0;i<titles.length;i++)tabButtons.add(tabs,activeTab==tabIndex[i]?"[ "+titles[i]+" ]":titles[i],ids[i],tabWidth,30,0).getPosition().inTL(i*(tabWidth+8),0);
   panel.addUIElement(tabs).inTL(0,0);panel.updateUIElementSizeAndMakeItProcessInput(tabs);
   CustomPanelAPI body=panel.createCustomPanel(w,h-42,null);panel.addComponent(body).inTL(0,42);
   if(!Plugin.fleetReady()||Plugin.state()==null){TooltipMakerAPI t=body.createUIElement(w-8,60,false);OfficerRow.text(t,"Command Crew is available once the campaign has loaded.",5);body.addUIElement(t).inTL(0,0);return;}
-  if(activeTab==1||activeTab==2){generation++;Plugin.sync(false);if(rosterView==null)rosterView=new CrewRosterView(this,rosterState());if(activeTab==2)rosterView.createRecruitment(body,w,h-42,intel);else rosterView.create(body,w,h-42,intel);}else createFleetDescription(body,w,h-42,intel);
+  if(activeTab==1||activeTab==2){generation++;Plugin.sync(false);if(rosterView==null)rosterView=new CrewRosterView(this,rosterState());if(activeTab==2)rosterView.createRecruitment(body,w,h-42,intel);else rosterView.create(body,w,h-42,intel);}else if(activeTab==3)createAiDescription(body,w,h-42,intel);else createFleetDescription(body,w,h-42,intel);
  }
  private void createFleetDescription(CustomPanelAPI panel,float w,float h,final IntelUIAPI intel){
   if(!scrollCaptured)rememberScroll();scrollCaptured=false;
@@ -102,7 +102,7 @@ public class CrewBoard extends BaseIntelPlugin {
    for(int i=0;i<names.length;i++){TooltipMakerAPI hl=head.createUIElement(150,20,false);hl.setParaFontVictor14();hl.addPara(names[i],Misc.getGrayColor(),0);head.addUIElement(hl).inTL(xs[i],2);}
    left.addCustom(head,2);}
   List<FleetMemberAPI> list=ships();int fleetShips=0,filled=0,total=0;
-  for(FleetMemberAPI m:Plugin.members()){if(m.isFighterWing()||Role.hullScale(m.getHullSpec().getHullSize())==0)continue;fleetShips++;}
+  for(FleetMemberAPI m:Plugin.members()){if(m.isFighterWing()||Role.hullScale(m.getHullSpec().getHullSize())==0||AiPersonality.isAiShip(m))continue;fleetShips++;}
   if(Plugin.member(summaryShip)==null){if(pickedShip!=null)summaryShip=pickedShip.getId();else if(sel!=null&&Plugin.member(sel.ship)!=null)summaryShip=sel.ship;else if(!list.isEmpty())summaryShip=list.get(0).getId();}
   for(FleetMemberAPI m:list){
    List<Plugin.Officer> crew=Plugin.assigned(m.getId());filled+=crew.size();total+=Plugin.slots(m);
@@ -136,7 +136,7 @@ public class CrewBoard extends BaseIntelPlugin {
   if(summary==null&&pickedShip!=null)summary=pickedShip;
   if(summary==null&&sel!=null)summary=Plugin.member(sel.ship);
   if(summary==null&&!list.isEmpty())summary=list.get(0);
-  if(summary!=null){summaryShip=summary.getId();right.addSectionHeading("Ship bonuses: "+summary.getShipName(),Alignment.MID,0);OfficerRow.text(right,"Total crew bonus (local bonus in brackets). Click a ship row to inspect.",3);summaryLines(right,CrewBonusSummary.ship(summary));for(String condition:CrewBonusSummary.conditions(summary))OfficerRow.text(right,condition,3);aiPanel(right,summary,buttons);}
+  if(summary!=null){summaryShip=summary.getId();right.addSectionHeading("Ship bonuses: "+summary.getShipName(),Alignment.MID,0);OfficerRow.text(right,"Total crew bonus (local bonus in brackets). Click a ship row to inspect.",3);summaryLines(right,CrewBonusSummary.ship(summary));for(String condition:CrewBonusSummary.conditions(summary))OfficerRow.text(right,condition,3);}
   right.addSectionHeading("Fleet support bonuses",Alignment.MID,8);OfficerRow.text(right,"Strongest active provider per role; ship counts show scope, not stacking.",3);summaryLines(right,CrewBonusSummary.fleet());OfficerRow.text(right,"Crew modifiers only; game caps, minimums and rounding still apply. Triggered effects are listed separately.",4);buttons.add(right,expandedSummaries?"Compact bonuses":"Expand bonuses","bonuses",150,22,4);
   final String initialSummary=CrewBonusSummary.signature();
   CustomPanelAPI watcher=Global.getSettings().createCustom(1,1,new CustomUIPanelPlugin(){int frames;boolean restore=true;public void advance(float a){if(generation!=current)return;if(restore){restore=false;restoreScroll();}if(++frames%30==0&&generation==current&&intel!=null&&!initialSummary.equals(CrewBonusSummary.signature())){rememberScroll();intel.updateUIForItem(CrewBoard.this);}}public void positionChanged(PositionAPI p){}public void renderBelow(float a){}public void render(float a){}public void processInput(List<InputEventAPI> e){}public void buttonPressed(Object id){}});panel.addComponent(watcher).inTL(0,0);
@@ -165,6 +165,90 @@ public class CrewBoard extends BaseIntelPlugin {
   int idleAll=0;for(Plugin.Officer o:s.roster)if(idle(o))idleAll++;
   OfficerRow.text(foot,"Fleet ships: "+fleetShips+"   |   Assigned: "+filled+"/"+total+" positions (shown ships)   |   Unassigned officers: "+idleAll+"   |   Each ship has one slot per department; limit: "+Role.maxOfficers()+" officers per ship (mod settings).",0);
   panel.addUIElement(foot).inTL(0,h-26);
+ }
+
+
+ private List<FleetMemberAPI> aiShips(){
+  List<FleetMemberAPI> list=new ArrayList<FleetMemberAPI>();
+  for(FleetMemberAPI m:Plugin.members())if(AiPersonality.isAiShip(m))list.add(m);
+  Collections.sort(list,(a,b)->a.getShipName().compareToIgnoreCase(b.getShipName()));
+  return list;
+ }
+ /** AI Ships tab: the same layout as Fleet & Crew for automated ships and AI core captains. */
+ private void createAiDescription(CustomPanelAPI panel,float w,float h,final IntelUIAPI intel){
+  final int current=++generation;
+  final java.util.function.Consumer<String> act=id->{if(intel!=null&&generation==current)buttonPressConfirmed(id,intel);};
+  CrewButtons buttons=new CrewButtons(()->generation==current,act);buttons.attach(panel);
+  Plugin.sync(false);
+  TooltipMakerAPI top=panel.createUIElement(w-8,28,false);top.addSectionHeading("AI ships",Alignment.MID,0);panel.addUIElement(top).inTL(0,0);
+  float bodyY=30,bodyH=h-bodyY-30;float leftW=Math.min(w-300,700),rightW=w-leftW-16;
+  List<FleetMemberAPI> list=aiShips();
+  if(Plugin.member(aiShip)==null||!list.contains(Plugin.member(aiShip)))aiShip=list.isEmpty()?null:list.get(0).getId();
+  TooltipMakerAPI left=panel.createUIElement(leftW,bodyH,true);
+  if(message!=null&&!message.isEmpty())OfficerRow.text(left,message,2);
+  OfficerRow.text(left,"Automated ships and ships captained by an AI core. Select a ship to manage its personality and subroutines.",2);
+  for(FleetMemberAPI m:list){
+   CustomPanelAPI row=Global.getSettings().createCustom(leftW-14,56,new ShipRow(m.getId().equals(aiShip),100000,0,()->act.accept("aship:"+m.getId())));
+   TooltipMakerAPI pic=row.createUIElement(52,52,false);String path=m.getHullSpec().getSpriteName();
+   if(path!=null){com.fs.starfarer.api.graphics.SpriteAPI sp=Global.getSettings().getSprite(path);float sw=sp==null?48:sp.getWidth(),sh=sp==null?48:sp.getHeight();float k=48/Math.max(1,Math.max(sw,sh));pic.addImage(path,sw*k,sh*k,0);}
+   row.addUIElement(pic).inTL(2,4);
+   TooltipMakerAPI txt=row.createUIElement(leftW-190,52,false);txt.setParaFontVictor14();OfficerRow.text(txt,m.getShipName(),0);OfficerRow.text(txt,m.getHullSpec().getHullNameWithDashClass(),1);row.addUIElement(txt).inTL(58,2);
+   AiPersonality.Person pers=AiPersonality.on(m);boolean core=AiSub.eligibleShip(m);
+   TooltipMakerAPI who=row.createUIElement(120,52,false);who.setParaFontVictor14();OfficerRow.text(who,pers!=null?pers.name:core?"Unbound core":"No core",0);OfficerRow.text(who,core?"AI "+AiSub.count(m)+"/"+AiSub.MAX_SUBS:AiSub.hasSets(m)?"AI off":"",1);row.addUIElement(who).inTL(leftW-190+60,2);
+   left.addCustom(row,3);
+  }
+  if(list.isEmpty())OfficerRow.text(left,"No automated ships or AI core captains in your fleet.",8);
+  panel.addUIElement(left).inTL(0,bodyY);
+
+  TooltipMakerAPI right=panel.createUIElement(rightW,bodyH,true);
+  FleetMemberAPI ship=Plugin.member(aiShip);
+  if(ship!=null)personalityPanel(right,ship,rightW,buttons);
+  right.addSectionHeading("Personality roster ("+AiPersonality.all().size()+")",Alignment.MID,10);
+  if(AiPersonality.all().isEmpty())OfficerRow.text(right,"No personalities yet. Invoke one on an AI core to create it.",3);
+  for(AiPersonality.Person p:AiPersonality.all()){
+   FleetMemberAPI at=AiPersonality.ACTIVE.equals(p.status)?Plugin.member(p.shipId):null;
+   String where=AiPersonality.ACTIVE.equals(p.status)?"Active on "+(at==null?(p.shipName==null?"a ship":p.shipName):at.getShipName()):"Available"+(p.shipName==null?"":" (last: "+p.shipName+")");
+   personalityLine(right,p,where+" | "+AiSub.coreName(p.coreType)+(p.temperament==null?"":" | "+p.temperament));
+  }
+  panel.addUIElement(right).inTL(leftW+8,bodyY);
+  TooltipMakerAPI foot=panel.createUIElement(w-8,26,false);foot.setParaFontVictor14();
+  OfficerRow.text(foot,"AI ships: "+list.size()+"   |   Personalities: "+AiPersonality.all().size()+" (a personality can be active on one ship at a time; no inventory item).",0);
+  panel.addUIElement(foot).inTL(0,h-26);
+ }
+ private void personalityLine(TooltipMakerAPI t,AiPersonality.Person p,String text){
+  boolean shown=false;
+  if(p.portrait!=null){try{t.beginImageWithText(p.portrait,40);OfficerRow.text(t,p.name,1);OfficerRow.text(t,text,2);t.addImageWithText(4);shown=true;}catch(RuntimeException unloadable){/* portrait missing: text only */}}
+  if(!shown){OfficerRow.text(t,p.name,2);OfficerRow.text(t,text,2);}
+ }
+ private void personalityPanel(TooltipMakerAPI right,FleetMemberAPI ship,float rightW,CrewButtons buttons){
+  right.addSectionHeading("AI captain: "+ship.getShipName(),Alignment.MID,0);
+  AiPersonality.Person p=AiPersonality.on(ship);
+  if(!AiSub.eligibleShip(ship)){OfficerRow.text(right,"No AI core is installed. Install a core to invoke a personality.",3);aiPanel(right,ship,buttons);return;}
+  String core=AiSub.coreName(ship.getCaptain().getAICoreId());
+  if(p!=null){
+   personalityLine(right,p,core+" | "+(p.temperament==null?"own temperament":p.temperament));
+   buttons.add(right,"Detach personality","aip:detach",160,24,4);
+  }else if(aiMode==1||aiMode==2){
+   right.addSectionHeading("Invoke a personality ("+core+")",Alignment.MID,6);
+   boolean any=false;
+   for(AiPersonality.Person c:AiPersonality.compatible(ship.getCaptain().getAICoreId())){
+    any=true;boolean free=AiPersonality.ROSTER.equals(c.status);FleetMemberAPI at=free?null:Plugin.member(c.shipId);
+    personalityLine(right,c,free?"Available":"Active on "+(at==null?"another ship":at.getShipName()));
+    if(free)buttons.add(right,"Invoke "+c.name,"aip:invoke:"+c.id,Math.min(rightW-20,200),22,3);
+   }
+   if(!any)OfficerRow.text(right,"No personality of this core type exists yet.",3);
+   if(aiMode==2&&aiCandidates!=null){
+    right.addSectionHeading("New personality - choose one",Alignment.MID,6);
+    for(int i=0;i<aiCandidates.size();i++){AiPersonality.Candidate c=aiCandidates.get(i);AiPersonality.Person preview=new AiPersonality.Person();preview.name=c.name;preview.portrait=c.portrait;
+     personalityLine(right,preview,c.temperament==null?"Keeps the core's own temperament":c.temperament);buttons.add(right,"Choose "+c.name,"aip:new:"+i,Math.min(rightW-20,200),22,3);}
+   }
+   buttons.add(right,"Generate new personality","aip:gen",200,24,6);
+   buttons.add(right,"Cancel","aip:cancel",100,22,4);
+  }else{
+   OfficerRow.text(right,"Unbound "+core+". It acts as an ordinary core until a personality is invoked.",3);
+   buttons.add(right,"Invoke personality...","aip:choose",190,24,4);
+  }
+  aiPanel(right,ship,buttons);
  }
 
  /** AI Subroutines beside Command Crew: a portrait row per developed subroutine, then status, cost and preserved sets. */
@@ -202,7 +286,7 @@ public class CrewBoard extends BaseIntelPlugin {
   if(!missionMap&&(id.equals("map")||id.equals("nc_yara_map")||id.equals("hub:map"))){locateMission(selectedMapMission(),ui);return;}
   if(missionMap&&mapMission!=null){if(id.equals("map")||id.equals("nc_yara_map")||id.equals("hub:map"))locateMission(mapMission,ui);else{viewGeneration++;mapMission.buttonPressConfirmed(data,ui);}return;}
 
-  if(id.startsWith("tab:")||id.startsWith("profile:")){if(activeTab==0){rememberScroll();shipList=null;officerList=null;scrollCaptured=true;}else if(rosterView!=null)rosterView.suspend();if(id.startsWith("profile:"))openOfficer(id.substring(8));else{activeTab=id.equals("tab:recruitment")?2:id.equals("tab:roster")?1:0;rosterState().recruitment=activeTab==2;}if(ui!=null)ui.updateUIForItem(this);return;}
+  if(id.startsWith("tab:")||id.startsWith("profile:")){if(activeTab==0){rememberScroll();shipList=null;officerList=null;scrollCaptured=true;}else if(rosterView!=null)rosterView.suspend();if(id.startsWith("profile:"))openOfficer(id.substring(8));else{activeTab=id.equals("tab:recruitment")?2:id.equals("tab:roster")?1:id.equals("tab:ai")?3:0;rosterState().recruitment=activeTab==2;}if(ui!=null)ui.updateUIForItem(this);return;}
   if(id.startsWith("roster:")){if(rosterView==null)rosterView=new CrewRosterView(this,rosterState());rosterView.action(id,ui);return;}
   if(id.startsWith("open:")||id.startsWith("offer:")){new DossierRecruitmentBoard().buttonPressConfirmed(id,ui);return;}
   message="";Plugin.State s=Plugin.state();
@@ -211,7 +295,14 @@ public class CrewBoard extends BaseIntelPlugin {
    else if(id.startsWith("ship:")){summaryShip=id.substring(5);}
    else if(id.equals("auto"))message=CrewAutoAssign.assignIdle();
    else if(id.equals("unassignAll")){message=CrewAutoAssign.unassignAll();selectedOfficer=null;pickShip=null;pickDept=null;}
-   else if(id.equals("ai:authorise")){String error=AiSub.authorise(Plugin.member(summaryShip));message=error==null?"AI subroutine development authorised.":error;Plugin.sync(true);}
+   else if(id.startsWith("aship:")){aiShip=id.substring(6);aiMode=0;aiCandidates=null;}
+   else if(id.equals("aip:choose"))aiMode=1;
+   else if(id.equals("aip:cancel")){aiMode=0;aiCandidates=null;}
+   else if(id.equals("aip:gen")){FleetMemberAPI m=Plugin.member(aiShip);if(m!=null&&m.getCaptain()!=null)aiCandidates=AiPersonality.candidates(m.getCaptain().getAICoreId(),new Random());aiMode=2;}
+   else if(id.startsWith("aip:invoke:")){String error=AiPersonality.invoke(id.substring(11),Plugin.member(aiShip));message=error==null?"Personality invoked.":error;if(error==null){aiMode=0;aiCandidates=null;}Plugin.sync(true);}
+   else if(id.startsWith("aip:new:")){int i=Integer.parseInt(id.substring(8));String error=aiCandidates!=null&&i>=0&&i<aiCandidates.size()?AiPersonality.generate(aiCandidates.get(i),Plugin.member(aiShip)):"Generate a personality first.";message=error==null?"New personality created and invoked.":error;if(error==null){aiMode=0;aiCandidates=null;}Plugin.sync(true);}
+   else if(id.equals("aip:detach")){String error=AiPersonality.detach(Plugin.member(aiShip));message=error==null?"Personality returned to the roster.":error;aiMode=0;Plugin.sync(true);}
+   else if(id.equals("ai:authorise")){String error=AiSub.authorise(Plugin.member(activeTab==3?aiShip:summaryShip));message=error==null?"AI subroutine development authorised.":error;Plugin.sync(true);}
    else if(id.equals("free"))freeOnly=!freeOnly;
    else if(id.equals("size"))sizeFilter=(sizeFilter+1)%SIZES.length;else if(id.equals("sort"))sortBySize=!sortBySize;
    else if(id.equals("cancel")){selectedOfficer=null;pickShip=null;pickDept=null;}
