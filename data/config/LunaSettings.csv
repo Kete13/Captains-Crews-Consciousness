@@ -53,4 +53,5 @@ kete_aipv_enabled,AI personalities,Boolean,true,,"Personalities develop on AI co
 kete_aip_developDays,Service days before a personality develops,Int,30,,Days an AI core must serve on one ship without a personality before you can steer one into being.,1,365,Command Crew
 kete_aipv_personality,Personality temperaments,Boolean,true,,"A personality applies its temperament to the core. Turn off to leave the core's own temperament.",,,Command Crew
 kete_aipv_combat,Personality temperament in combat,Boolean,true,,"Ship AI follows the personality temperament (player and enemy). Needs personality temperaments.",,,Command Crew
+kete_aipc_mode,AI personality chatter,Int,0,,"Combat chatter from your AI personalities: 0 off (default), 1 sparse, 2 normal. Short text lines on the combat message area, player-side personalities only.",0,2,Command Crew
 kete_aipv_debug,AI personality debug log,Boolean,false,,"Write combat personality lines to starsector.log.",,,Command Crew

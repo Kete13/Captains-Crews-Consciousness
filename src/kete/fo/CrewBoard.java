@@ -233,7 +233,7 @@ public class CrewBoard extends BaseIntelPlugin {
   if(portrait!=null){try{t.beginImageWithText(portrait,size);OfficerRow.text(t,title,1);OfficerRow.text(t,text,2);t.addImageWithText(6);shown=true;}catch(RuntimeException unloadable){/* portrait missing: text only */}}
   if(!shown){OfficerRow.text(t,title,2);OfficerRow.text(t,text,2);}
  }
- private void personalityLine(TooltipMakerAPI t,AiPersonality.Person p,String text){face(t,p.portrait,FACE_LIST,p.name,text);}
+ private void personalityLine(TooltipMakerAPI t,AiPersonality.Person p,String text){String quirks=AiChatter.traitNames(AiPersonality.traitsOf(p));face(t,p.portrait,FACE_LIST,p.name,quirks.isEmpty()?text:text+" | "+quirks);}
  private void personalityPanel(TooltipMakerAPI right,FleetMemberAPI ship,float rightW,CrewButtons buttons){
   right.addSectionHeading("AI captain: "+ship.getShipName(),Alignment.MID,0);
   AiPersonality.Person p=AiPersonality.on(ship);
@@ -249,6 +249,7 @@ public class CrewBoard extends BaseIntelPlugin {
   String type=ship.getCaptain().getAICoreId(),core=AiSub.coreName(type);
   if(p!=null){
    face(right,p.portrait!=null?p.portrait:ship.getCaptain().getPortraitSprite(),FACE_MAIN,p.name,core+" | "+(p.temperament==null?"own temperament":p.temperament)+" | "+AiPersonality.flavour(p.temperament));
+   for(String line:AiChatter.traitLines(AiPersonality.traitsOf(p)))OfficerRow.text(right,line,2);
    buttons.add(right,"Detach personality","aip:detach",160,24,4);
    AiSub.Record offer=AiSub.adoptionOffer(ship);
    if(offer!=null){
