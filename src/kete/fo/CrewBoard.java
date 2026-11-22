@@ -299,6 +299,11 @@ public class CrewBoard extends BaseIntelPlugin {
     if(!shown)OfficerRow.text(right,line,2);
    }else OfficerRow.text(right,line,2);
   }
+  List<String> bonus=AiSub.bonusSummary(ship);
+  if(!bonus.isEmpty()){
+   right.addSectionHeading("Combined bonuses: "+ship.getShipName(),Alignment.MID,8);
+   for(String line:bonus)OfficerRow.text(right,line,1);
+  }
   if(r!=null&&r.dev==null&&r.subs.size()<AiSub.MAX_SUBS&&r.service>=AiSub.eligibleDays())buttons.add(right,"Authorise development","ai:authorise",170,24,4);
  }
  private void summaryLines(TooltipMakerAPI t,List<String> lines){if(lines.isEmpty()){OfficerRow.text(t,"No active bonuses.",3);return;}int count=expandedSummaries?lines.size():Math.min(6,lines.size());for(int i=0;i<count;i++)OfficerRow.text(t,lines.get(i),2);if(count<lines.size())OfficerRow.text(t,(lines.size()-count)+" more effect(s); use Expand bonuses.",2);}
