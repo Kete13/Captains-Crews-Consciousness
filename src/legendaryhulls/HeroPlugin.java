@@ -2,9 +2,13 @@ package legendaryhulls;
 
 import com.fs.starfarer.api.BaseModPlugin;
 import com.fs.starfarer.api.Global;
+import com.fs.starfarer.api.PluginPick;
+import com.fs.starfarer.api.combat.ShipAIPlugin;
+import com.fs.starfarer.api.combat.ShipAPI;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
 
 public class HeroPlugin extends BaseModPlugin {
-    public void onApplicationLoad() throws Exception {LegendaryCaptains.preloadPortraits();kete.fo.DossierCrew.load();new kete.fo.Plugin().onApplicationLoad();FiveVariants.install();}
+    public void onApplicationLoad() throws Exception {LegendaryCaptains.preloadPortraits();kete.fo.DossierCrew.load();kete.fo.AiVariety.load();new kete.fo.Plugin().onApplicationLoad();FiveVariants.install();}
     public void onGameLoad(boolean newGame) {
         MissionMarkers.migrateLegacyHyperspaceRelays();
         LegendaryCaptains.preloadPortraits();
@@ -12,6 +16,7 @@ public class HeroPlugin extends BaseModPlugin {
         kete.fo.NamedCrew.install();
         kete.fo.DossierCrew.install();
         kete.fo.NpcCrew.install();
+        kete.fo.AiVariety.install();
         Global.getSector().removeTransientScriptsOfClass(HeroCampaign.class);
         Global.getSector().addTransientScript(new HeroCampaign());
         for (com.fs.starfarer.api.campaign.CampaignEventListener old : new java.util.ArrayList<com.fs.starfarer.api.campaign.CampaignEventListener>(Global.getSector().getAllListeners()))
@@ -40,5 +45,5 @@ public class HeroPlugin extends BaseModPlugin {
         Global.getSector().addTransientListener(ownership);
         Global.getSector().getListenerManager().addListener(ownership,true);
     }
+    public PluginPick<ShipAIPlugin> pickShipAI(FleetMemberAPI member, ShipAPI ship){return kete.fo.AiVariety.pickShipAI(member,ship);}
 }
-
