@@ -21,7 +21,9 @@ public final class FleetCommand {
  public static final int MISSING_LIMIT=3,HISTORY_LIMIT=500;
  /** Statuses are stored as text in saves: never rename them. */
  public static final String HOLDING="holding",TRAVELLING="travelling",RECALLING="recalling",LOST="lost",DISBANDED="disbanded",
-  PATROLLING="patrolling",RETREATING="retreating",RESUPPLYING="resupplying";
+  PATROLLING="patrolling",RETREATING="retreating",RESUPPLYING="resupplying",AWAITING="awaiting_funds";
+ /** Days a fleet waits at a safe place after its budget is spent before it is recalled; reminders every REMIND_DAYS; early warning at LOW_DAYS. */
+ public static final float GRACE_DAYS=30f,REMIND_DAYS=5f,LOW_DAYS=10f,MIN_RESUME_DAYS=5f;
  /** Days of silence before the player concludes a fleet that stopped reporting is lost. */
  public static final float SILENCE_DAYS=10f;
  public static final int ORDER_LIMIT=30;
@@ -32,17 +34,17 @@ public final class FleetCommand {
  public static class Order{public String id,type,a,b,text,status="pending",sentWhen,deliveredWhen;public float amount,sentDay,deliverDay=-1;}
  /** A report on its way from a fleet: an event, or a snapshot of where it is and how it stands. */
  public static class Msg{
-  public String kind,text,when,locId,locName,status,objective;public long ts;public float day,deliverDay=-1,x,y,budget;public int ships;
+  public String kind,text,when,locId,locName,status,objective;public long ts;public float day,deliverDay=-1,x,y,budget,rate;public int ships;
  }
  /** What the player last heard about the fleet. Never live information. */
- public static class Known{public boolean any;public float day,x,y,budget;public int ships;public String when,locId,locName,status,objective;}
+ public static class Known{public boolean any;public float day,x,y,budget,rate;public int ships;public String when,locId,locName,status,objective;}
  public static class Fleet{
   public String id,name,commanderId,commanderName,commanderPortrait,status=HOLDING,homeId,homeName,destId,destName;
   public List<String> shipIds=new ArrayList<String>();
   public Map<String,String> shipNames=new LinkedHashMap<String,String>();
   /** Ships that left this fleet other than by rejoining (for the later recovery phase); ids and names only. */
   public Map<String,String> lostShips=new LinkedHashMap<String,String>();
-  public float budget,spent;public long created;
+  public float budget,spent,rate,graceDay=-1,lastRemind;public boolean lowWarned;public long created;
   public int missing;
   public List<Event> history=new ArrayList<Event>();
   /** The standing objective ("go" or "patrol") and what to do when it is done ("hold" or "home"). */
@@ -244,7 +246,7 @@ public final class FleetCommand {
  static void snapshot(Fleet f,Handle h){
   Msg m=new Msg();m.kind="snap";m.ts=world.timestamp();m.when=world.date();m.day=now();m.deliverDay=due(f);
   Position p=h.position();if(p!=null){m.locId=p.locId;m.locName=p.locName;m.x=p.x;m.y=p.y;}
-  m.status=f.status;m.objective=objective(f);m.budget=f.budget;m.ships=f.shipIds.size();f.outbox.add(m);f.lastSnap=now();
+  m.status=f.status;m.objective=objective(f);m.budget=f.budget;m.rate=f.rate;m.ships=f.shipIds.size();f.outbox.add(m);f.lastSnap=now();
  }
  /** Reads the link, notes transitions and releases held messages and orders when contact returns. */
  public static void refreshLink(Fleet f,Handle h){
@@ -266,7 +268,7 @@ public final class FleetCommand {
    f.outbox.remove(m);
    if("snap".equals(m.kind)){
     if(f.known.any&&m.day<f.known.day)continue;
-    Known k=f.known;k.any=true;k.day=m.day;k.when=m.when;k.x=m.x;k.y=m.y;k.locId=m.locId;k.locName=m.locName;k.status=m.status;k.objective=m.objective;k.budget=m.budget;k.ships=m.ships;
+    Known k=f.known;k.any=true;k.day=m.day;k.when=m.when;k.x=m.x;k.y=m.y;k.locId=m.locId;k.locName=m.locName;k.status=m.status;k.objective=m.objective;k.budget=m.budget;k.rate=m.rate;k.ships=m.ships;
     continue;
    }
    Event e=new Event();e.ts=m.ts;e.when=m.when;e.text=m.text;
@@ -364,7 +366,7 @@ public final class FleetCommand {
  /** True when the fleet can rejoin the player right now. */
  public static boolean canRejoin(Fleet f){
   if(f==null||!f.active()||!enabled())return false;Handle h=world.find(f.id);
-  return h!=null&&h.alive()&&h.nearPlayer()&&HOLDING.equals(f.status);
+  return h!=null&&h.alive()&&h.nearPlayer()&&(HOLDING.equals(f.status)||AWAITING.equals(f.status));
  }
  /** Returns the ships to the player's fleet and refunds what is left of the budget. */
  public static String rejoin(String fleetId){
@@ -423,12 +425,45 @@ public final class FleetCommand {
   if(f.shipIds.isEmpty()){markLost(f,"No ships remain. The fleet is lost.");return;}
   deliverOrders(f,h);
   // Budget: never below zero; the journey home after it is spent is not charged.
-  float cost=Math.min(f.budget,dailyCost(h.members())*days);f.budget-=cost;f.spent+=cost;
-  if(f.budget<=0&&!RECALLING.equals(f.status)){f.budget=0;f.objType=null;f.objId=null;f.objName=null;startRecall(f,h,"The operating budget is spent.");}
-  doctrine(f,h,days);
+  f.rate=dailyCost(h.members());
+  if(AWAITING.equals(f.status))graceTick(f,h);
+  else{
+   float cost=Math.min(f.budget,f.rate*days);f.budget-=cost;f.spent+=cost;
+   if(f.budget<=0&&!RECALLING.equals(f.status))enterGrace(f,h);
+   else if(f.rate>0&&f.budget/f.rate<=LOW_DAYS){if(!f.lowWarned){f.lowWarned=true;report(f,"Funds are low: about "+Math.max(1,Math.round(f.budget/f.rate))+" days of running costs left. Please send funds.");}}
+   else if(f.rate>0)f.lowWarned=false;
+  }
+  if(!AWAITING.equals(f.status))doctrine(f,h,days);
   progress(f,h,days);
   if(f.lastSnap<0||now()-f.lastSnap>=1f)snapshot(f,h);
   deliverMessages(f);
+ }
+
+ /** The budget is spent: stop at the nearest safe place and wait for funds. The objective is kept so it can resume. */
+ static void enterGrace(Fleet f,Handle h){
+  f.budget=0;f.graceDay=now();f.lastRemind=now();f.lowWarned=true;h.posture(false);
+  Place fb=h.fallback();
+  if(fb==null){h.hold();f.status=AWAITING;f.destId=null;f.destName=null;}else head(f,h,fb,AWAITING);
+  report(f,"The operating budget is spent. Holding"+(fb==null?" position":" at "+fb.name)+" for up to "+(int)GRACE_DAYS+" days; send funds to continue, or it will be recalled.");
+ }
+ static void graceTick(Fleet f,Handle h){
+  if(f.budget>0&&f.budget>=f.rate*MIN_RESUME_DAYS){
+   f.graceDay=-1;f.lowWarned=false;resume(f,h,"Funds received.");return;
+  }
+  float left=GRACE_DAYS-(now()-f.graceDay);
+  if(left<=0){f.graceDay=-1;f.objType=null;f.objId=null;f.objName=null;startRecall(f,h,"No funds arrived within "+(int)GRACE_DAYS+" days.");return;}
+  if(now()-f.lastRemind>=REMIND_DAYS){f.lastRemind=now();report(f,"Reminder: still waiting for funds. "+Math.max(1,(int)Math.ceil(left))+" days left before it is recalled. Please send funds.");}
+ }
+ /** Whole days of running costs a budget covers, or -1 when there is no running cost. */
+ public static float daysLeft(float budget,float rate){return rate<=0?-1f:budget/rate;}
+ /** Funds estimate as the player may know it: live when in contact, otherwise from the last report. */
+ public static String fundsText(Fleet f){
+  boolean live=FleetComms.CONNECTED.equals(f.link)||!f.known.any;
+  float budget=live?f.budget:f.known.budget,rate=live?f.rate:f.known.rate;
+  if(live&&AWAITING.equals(f.status)&&f.graceDay>=0)return "funds spent; recall in "+Math.max(0,(int)Math.ceil(GRACE_DAYS-(now()-f.graceDay)))+" days unless you send funds";
+  float d=daysLeft(budget,rate);
+  String text=(int)budget+" credits"+(d<0?"":", about "+Math.round(d)+" days of running costs");
+  return live?text:text+" at last report";
  }
  /** Risk, retreat and resupply. The same rules apply whatever the link state: being cut off never raises the risk taken. */
  static void doctrine(Fleet f,Handle h,float days){
@@ -478,7 +513,7 @@ public final class FleetCommand {
  }
  /** Moves the objective along: arrivals, patrol legs and standing orders. */
  static void progress(Fleet f,Handle h,float days){
-  if(RETREATING.equals(f.status)||RESUPPLYING.equals(f.status)){
+  if(RETREATING.equals(f.status)||RESUPPLYING.equals(f.status)||AWAITING.equals(f.status)){
    if(f.destId!=null&&h.arrived()){h.hold();f.destId=null;}return;
   }
   if(PATROLLING.equals(f.status)){

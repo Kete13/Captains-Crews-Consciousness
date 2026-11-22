@@ -25,7 +25,8 @@ Every day the fleet compares hostile strength nearby (within 2,500 units, summed
 - Retreat: fall back to the nearest friendly market and avoid combat. It resumes after a full day with the threat below 70% of the retreat threshold (so it does not flap), or goes to resupply if hulls are low.
 - Resupply: go to the nearest friendly market, buy supplies and fuel and repair there using the fleet's own budget (price = base price x 1.3; repairs cost a share of ship value), then resume the objective.
 - Being out of contact never changes any of this: the same inputs give the same decisions.
-- When the budget runs out the fleet is recalled once (as in phase 1).
+- **Funds.** Intel shows an estimate of how long the funds last (budget / daily running cost; from the last report when out of contact). At 10 days left the fleet sends a one-off low-funds warning.
+- **When the budget runs out** there is a **30-day grace period**: the fleet goes to the nearest friendly market (its safe place), keeps its objective, stops spending and sends a message that it needs funds, repeated every 5 days with the days left. Funds that cover at least 5 days of running costs make it resume its objective. If none arrive within 30 days it is recalled home (the trip is free) and the objective ends. You can also meet it and rejoin while it waits. Messages and top-ups follow the normal comm delays.
 
 ## Settings
 No new settings. Fleet Command stays off by default (`kete_fc_enabled`).
@@ -42,7 +43,7 @@ State version 2 (`nc_fleet_command_v1`): adds orders in flight, held reports, la
 - Resupply is abstract (credits for stock and repairs at a friendly market; no cargo trade).
 
 ## Verified
-`FleetCommandTests` (234 checks, game replaced by a fake): link classification; connected/delayed/disconnected orders and reports with both timestamps; a recall sent into silence is not applied early and is applied after contact returns; reports held while cut off are synchronised; last-known status and map marker never show live data when not connected; personality thresholds, hard-limit overrides and their logging; identical decisions connected and disconnected; hysteresis; resupply from budget; patrol loop; standing orders; loss discovery by link; refunds; save round-trip and phase 1 save upgrade. Mutation-checked (key mutants of delivery, delay, release, received time, override flag, hard limits, marker and status omniscience all caught). Full sweep: 37 pass, same 18 baseline failures as main. `--release 8` clean.
+`FleetCommandTests` (259 checks, game replaced by a fake): link classification; connected/delayed/disconnected orders and reports with both timestamps; a recall sent into silence is not applied early and is applied after contact returns; reports held while cut off are synchronised; last-known status and map marker never show live data when not connected; personality thresholds, hard-limit overrides and their logging; identical decisions connected and disconnected; hysteresis; resupply from budget; patrol loop; standing orders; loss discovery by link; refunds; save round-trip and phase 1 save upgrade. Mutation-checked (key mutants of delivery, delay, release, received time, override flag, hard limits, marker and status omniscience all caught). Full sweep: 37 pass, same 18 baseline failures as main. `--release 8` clean.
 
 ## Not verified in game – playtest checklist
 1. Enable Fleet Command, create a fleet, keep it beside you: "in contact"; orders act at once.
@@ -53,4 +54,5 @@ State version 2 (`nc_fleet_command_v1`): adds orders in flight, held reports, la
 6. Put the fleet near a much stronger hostile fleet: it falls back; a reckless commander still falls back past ratio 1.75 and the history says "Survival override".
 7. Let supplies drop low (or hurt the ships): it goes to a market, resupplies, repairs and returns to its objective.
 8. Save/load mid-order: orders in flight, last-known data and objective survive.
-9. Let a fleet be destroyed while out of contact: it keeps showing for a while, then is reported lost after a silence.
+9. Use a small budget: Intel shows days of funds left; a low-funds warning appears at ~10 days; at zero the fleet goes to a market and waits, reminders arrive, a top-up resumes it, 30 days of nothing recalls it.
+10. Let a fleet be destroyed while out of contact: it keeps showing for a while, then is reported lost after a silence.

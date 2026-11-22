@@ -69,6 +69,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   if(FleetCommand.PATROLLING.equals(status))return objective==null?"patrolling":objective;
   if(FleetCommand.RETREATING.equals(status))return "falling back"+(dest==null?"":" to "+dest);
   if(FleetCommand.RESUPPLYING.equals(status))return "resupplying"+(dest==null?"":" at "+dest);
+  if(FleetCommand.AWAITING.equals(status))return "waiting for funds"+(dest==null?"":" at "+dest);
   if(FleetCommand.RECALLING.equals(status))return "returning to "+(dest==null?"its home":dest);
   return "holding position";
  }
@@ -83,7 +84,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   List<FleetCommand.Fleet> active=new ArrayList<FleetCommand.Fleet>(),past=new ArrayList<FleetCommand.Fleet>();
   for(FleetCommand.Fleet f:FleetCommand.fleets())(f.shownActive()?active:past).add(f);
   if(active.isEmpty())t.addPara("No active fleets.",gray,10f);
-  for(FleetCommand.Fleet f:active)t.addPara(f.name+": "+statusText(f)+", commanded by "+f.commanderName+", "+f.shipIds.size()+" ship"+(f.shipIds.size()==1?"":"s")+", "+(int)f.budget+" credits left.",4f);
+  for(FleetCommand.Fleet f:active)t.addPara(f.name+": "+statusText(f)+", commanded by "+f.commanderName+", "+f.shipIds.size()+" ship"+(f.shipIds.size()==1?"":"s")+", "+FleetCommand.fundsText(f)+".",4f);
   if(!past.isEmpty()){
    t.addButton((showPast?"Hide":"Show")+" past fleets ("+past.size()+")","fc:past",220,22,10);
    if(showPast)for(FleetCommand.Fleet f:past)describe(t,f,false,fullHistory);
@@ -101,10 +102,10 @@ public class FleetCommandIntel extends BaseIntelPlugin{
    if(up){
     FleetCommand.Handle handle=null;try{handle=FleetCommand.world.find(f.id);}catch(Throwable ignored){}
     String where=handle==null||!handle.alive()?"unknown":handle.where();
-    t.addPara("Location: "+where+". Budget: "+(int)f.budget+" credits ("+(int)f.spent+" spent). Home: "+(f.homeName==null?"none":f.homeName)+".",3f);
+    t.addPara("Location: "+where+". Funds: "+FleetCommand.fundsText(f)+" ("+(int)f.spent+" spent). Home: "+(f.homeName==null?"none":f.homeName)+".",3f);
    }else{
     FleetCommand.Known k=f.known;
-    t.addPara("Last report ("+age(FleetCommand.now()-k.day)+", "+k.when+"): "+(k.locName==null?"location unknown":k.locName)+", "+k.ships+" ship"+(k.ships==1?"":"s")+", about "+(int)k.budget+" credits left. The fleet may have changed since; this is what you were last told.",3f);
+    t.addPara("Last report ("+age(FleetCommand.now()-k.day)+", "+k.when+"): "+(k.locName==null?"location unknown":k.locName)+", "+k.ships+" ship"+(k.ships==1?"":"s")+", about "+(int)k.budget+" credits left"+(k.rate>0?" (roughly "+Math.round(k.budget/k.rate)+" days)":"")+". The fleet may have changed since; this is what you were last told.",3f);
    }
    String obj=up?FleetCommand.objective(f):f.known.objective;
    t.addPara("Objective: "+(obj==null?"none":obj)+". When done: "+("home".equals(f.standing)?"return home":"hold position")+".",3f);

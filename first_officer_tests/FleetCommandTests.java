@@ -55,7 +55,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   List<FleetCommand.Fleet> all=FleetCommand.fleets();return all.get(all.size()-1);
  }
 
- public static void main(String[] a)throws Exception{rules();creation();orders();ticks();rejoin();persistence();integration();intel();wiring();comms();doctrine();objectives();knowledge();System.out.println("PASS: "+checks+" fleet command checks");}
+ public static void main(String[] a)throws Exception{rules();creation();orders();ticks();rejoin();persistence();integration();intel();wiring();funds();comms();doctrine();objectives();knowledge();System.out.println("PASS: "+checks+" fleet command checks");}
 
  static void rules()throws Exception{
   setup();Man a1=add("A"),a2=add("B"),core=new Man("Core",true);player.add(core.api);Man flag=add("Flag");flagship=flag.api;
@@ -125,8 +125,8 @@ public class FleetCommandTests extends BridgeCrewTests{
   h.arrived=true;int calm=f.history.size();FleetCommand.advance(1);FleetCommand.advance(1);ok(f.history.size()==calm&&FleetCommand.HOLDING.equals(f.status),"a holding fleet does not announce arrival again and again");
   // Budget runs out.
   f.budget=15;h.arrived=false;FleetCommand.advance(1);
-  ok(f.budget==0&&FleetCommand.RECALLING.equals(f.status)&&h.dest==places.get(0),"an empty budget recalls the fleet home");
-  int n=f.history.size();FleetCommand.advance(1);ok(f.budget==0&&f.history.size()==n&&FleetCommand.RECALLING.equals(f.status),"it is recalled once, not every tick");
+  ok(f.budget==0&&FleetCommand.AWAITING.equals(f.status)&&h.dest==h.fallback,"an empty budget sends the fleet to the nearest safe place to wait");
+  int n=f.history.size();FleetCommand.advance(1);ok(f.budget==0&&f.history.size()==n&&FleetCommand.AWAITING.equals(f.status),"it enters the grace period once, not every tick");
   // Disabled: nothing runs.
   enabled=false;float b=f.budget;f.budget=500;FleetCommand.advance(10);ok(f.budget==500,"the module off: no simulation");enabled=true;f.budget=b;
   // Ships lost.
@@ -245,6 +245,42 @@ public class FleetCommandTests extends BridgeCrewTests{
   ok(csv.contains("kete_fc_enabled,Fleet Command,Boolean,false")&&csv.contains("kete_fc_minBudget"),"the module toggle is off by default and the budget setting exists");
   ok(world.contains("move(player,fleet,ships)")&&world.contains("move(fleet,player,ships)")&&world.contains("removeFleetMember")&&world.contains("addOfficer"),"ships and officers are moved between fleets, not copied");
   ok(world.contains("setNoAutoDespawn(true)")&&world.contains("ID_KEY"),"the campaign fleet is tagged with its id and kept from auto-despawning");
+ }
+
+ static void funds()throws Exception{
+  setup();Man a1=add("A"),a2=add("B");FleetCommand.Fleet f=make(a1,a2);H h=live.get(f.id);FleetCommand.sendTo(f.id,places.get(1));FleetCommand.advance(1);
+  ok(FleetCommand.daysLeft(f.budget,f.rate)==f.budget/20f&&FleetCommand.fundsText(f).contains("about 2")&&FleetCommand.fundsText(f).contains("days of running costs"),"the funds estimate is budget over daily cost: "+FleetCommand.fundsText(f));
+  ok(FleetCommand.daysLeft(100,0)<0,"no running cost: no estimate");
+  // Early warning, once.
+  f.budget=20*FleetCommand.LOW_DAYS-1;FleetCommand.advance(1);int n=f.history.size();ok(said(f,"Funds are low")&&f.lowWarned,"a low-funds warning is sent");
+  FleetCommand.advance(1);ok(f.history.size()==n&&!FleetCommand.AWAITING.equals(f.status),"it is sent once");
+  // Out of funds.
+  f.budget=5;FleetCommand.advance(1);
+  ok(FleetCommand.AWAITING.equals(f.status)&&f.budget==0&&h.dest==h.fallback&&!h.engage&&"go".equals(f.objType),"funds spent: it goes to the nearest safe place and waits, keeping its objective");
+  ok(said(f,"30 days")&&said(f,"send funds"),"the fleet tells the player, mentioning the 30 days");
+  ok(FleetCommand.fundsText(f).contains("recall in 30 days"),"the player sees the countdown: "+FleetCommand.fundsText(f));
+  float c=credits;float b=f.budget;for(int i=0;i<4;i++)FleetCommand.advance(1);ok(f.budget==0&&f.spent>0&&credits==c,"no running costs are charged while it waits");
+  h.arrived=true;FleetCommand.advance(1);ok(FleetCommand.AWAITING.equals(f.status)&&f.destId==null,"it holds where it is once it arrives");
+  // Reminders.
+  int before=0;for(FleetCommand.Event e:f.history)if(e.text.startsWith("Reminder"))before++;
+  for(int i=0;i<6;i++)FleetCommand.advance(1);int after=0;for(FleetCommand.Event e:f.history)if(e.text.startsWith("Reminder"))after++;
+  ok(after>before,"reminders to top up are sent every few days");
+  ok(FleetCommand.canRejoin(f)==false,"far from you it cannot rejoin yet");h.near=true;ok(FleetCommand.canRejoin(f),"but you can meet it and rejoin while it waits");h.near=false;
+  // Funds arrive during the grace period.
+  FleetCommand.fund(f.id,10000);ok(FleetCommand.TRAVELLING.equals(f.status)||FleetCommand.AWAITING.equals(f.status),"funding order sent");FleetCommand.advance(1);
+  ok(FleetCommand.TRAVELLING.equals(f.status)&&h.dest==places.get(1)&&f.budget>9000&&said(f,"Funds received"),"funds during the grace period resume the mission");
+  // Too little to carry on.
+  FleetCommand.Fleet g;setup();a1=add("A");g=make(a1);H gh=live.get(g.id);g.budget=1;FleetCommand.advance(1);ok(FleetCommand.AWAITING.equals(g.status),"waiting");
+  FleetCommand.fund(g.id,15);FleetCommand.advance(1);ok(FleetCommand.AWAITING.equals(g.status),"a token top-up that covers under 5 days does not restart it");
+  // Grace runs out.
+  setup();a1=add("A");g=make(a1);gh=live.get(g.id);FleetCommand.sendTo(g.id,places.get(1));g.budget=1;FleetCommand.advance(1);
+  FleetCommand.advance(FleetCommand.GRACE_DAYS-1);ok(FleetCommand.AWAITING.equals(g.status),"still waiting just before 30 days");
+  FleetCommand.advance(2);ok(FleetCommand.RECALLING.equals(g.status)&&g.objType==null&&gh.dest==places.get(0)&&said(g,"No funds arrived"),"after 30 days with no funds it is recalled home");
+  // Out of contact: the reminder and the countdown reach the player late; no live data leaks.
+  setup();a1=add("A");g=make(a1);gh=live.get(g.id);gh.link=CUT;FleetCommand.advance(1);g.budget=1;FleetCommand.advance(1);
+  ok(!said(g,"budget is spent")&&FleetCommand.AWAITING.equals(g.status),"cut off: the player is not told yet");
+  ok(!FleetCommand.fundsText(g).contains("recall in"),"and the countdown is not shown from live data");
+  gh.link=FleetComms.UP;FleetCommand.advance(1);ok(said(g,"budget is spent"),"the news arrives when contact returns");
  }
 
  // ---- phase 2 (issue #68) -------------------------------------------------------------------------
