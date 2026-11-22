@@ -1,0 +1,56 @@
+# Issue 68 – Fleet Command phase 2: guided autonomy and communications
+
+Part of the Fleet Command epic (#66). Builds on phase 1 (#67). Recovery, missions and the later phases (#69–#71) are not in this change.
+
+## What changed for the player
+Intel > Fleet management > Fleet Command (and each fleet's own entry):
+- **Go to…** a friendly market: travel there, then follow the standing order.
+- **Patrol a system…**: visits the friendly markets in that system in turn (inner to outer), dwelling a day at each, looping until you give another order or the budget runs out.
+- **Recall**: ends the current objective and returns the fleet to its home place.
+- **When done: hold / return home (change)**: the standing order for when a "go to" objective is complete.
+- **Send 10,000 credits**: the money leaves you now and joins the fleet's budget when the order is delivered.
+- Each fleet page shows the **comm link**, the **objective**, **orders on their way** (with arrival time or "waiting for contact"), and **history lines that show both when something happened and when you received the report**.
+
+## Communications (existing game mechanics only)
+- **Connected** (instant): the fleet is beside you, or in a system that has a comm relay of a non-hostile faction (yours or anyone else's).
+- **Delayed**: otherwise within 18 light years of you; one-way delay = distance in LY x 0.5 days (minimum 0.25 day). Orders and reports each take that long.
+- **Disconnected**: beyond 18 LY with no relay. Orders and reports wait. When contact returns they travel with the usual delay and "Contact restored" is noted.
+- The player sees only what was reported: when not connected the Intel page and the map marker show the **last-known** position, status, budget and ship count, labelled with how old it is ("last reported ...").
+- A fleet that is lost is only *known* to be lost when the news arrives: at once in contact, after the delay when delayed, after 10 days of silence when disconnected. Until then it is still listed and still accepts orders; funding sent to it is refunded when the loss is found out.
+
+## Commander decisions (same whatever the link)
+Every day the fleet compares hostile strength nearby (within 2,500 units, summed fleet points) with its own, and checks hull, combat readiness, supplies and fuel.
+- Personality sets the retreat threshold (hostile/own strength): cautious 0.6, steady 1.0, aggressive 1.4, reckless 2.0 (timid counts as cautious, unknown as steady), soft hull limits (0.6 / 0.45 / 0.3 / 0.2) and when to resupply (supplies or fuel below 0.45 / 0.3 / 0.2 / 0.05 of capacity).
+- **Hard limits always win**: ratio 1.75, hulls under 35%, combat readiness under 30%, supplies or fuel under 10%. When a hard limit forces something the personality would not choose, it is reported as **"Survival override: ..."**.
+- Retreat: fall back to the nearest friendly market and avoid combat. It resumes after a full day with the threat below 70% of the retreat threshold (so it does not flap), or goes to resupply if hulls are low.
+- Resupply: go to the nearest friendly market, buy supplies and fuel and repair there using the fleet's own budget (price = base price x 1.3; repairs cost a share of ship value), then resume the objective.
+- Being out of contact never changes any of this: the same inputs give the same decisions.
+- When the budget runs out the fleet is recalled once (as in phase 1).
+
+## Settings
+No new settings. Fleet Command stays off by default (`kete_fc_enabled`).
+
+## Saves
+State version 2 (`nc_fleet_command_v1`): adds orders in flight, held reports, last-known snapshot, objective, standing order and a day counter. Phase 1 saves load with defaults. Still ids, names and numbers only.
+
+## Known limits
+- "Connected" needs a relay in the fleet's system; the player's own position is not checked for a relay.
+- Threat uses fleet points of hostile fleets near the fleet, including ones that may not be heading for it; it is a judgement, not a prediction.
+- Patrol loops until changed; it does not end after a set number of laps.
+- Orders already delivered cannot be cancelled except by sending a newer order. Pending orders are applied in the order they arrive.
+- The game's own fleet AI still handles actual combat. Posture only sets the "avoid combat" flag.
+- Resupply is abstract (credits for stock and repairs at a friendly market; no cargo trade).
+
+## Verified
+`FleetCommandTests` (234 checks, game replaced by a fake): link classification; connected/delayed/disconnected orders and reports with both timestamps; a recall sent into silence is not applied early and is applied after contact returns; reports held while cut off are synchronised; last-known status and map marker never show live data when not connected; personality thresholds, hard-limit overrides and their logging; identical decisions connected and disconnected; hysteresis; resupply from budget; patrol loop; standing orders; loss discovery by link; refunds; save round-trip and phase 1 save upgrade. Mutation-checked (key mutants of delivery, delay, release, received time, override flag, hard limits, marker and status omniscience all caught). Full sweep: 37 pass, same 18 baseline failures as main. `--release 8` clean.
+
+## Not verified in game – playtest checklist
+1. Enable Fleet Command, create a fleet, keep it beside you: "in contact"; orders act at once.
+2. Send it to a system 5+ LY away with no relay: link shows delayed; the order shows "on its way" with days; the acknowledgement appears later with a "(received ...)" date.
+3. Send it beyond ~18 LY: "no contact"; order waits; the fleet page and map marker show last-known, not live, data. Travel back in range: "Contact restored", the held order and held reports arrive.
+4. Build or find a comm relay in the fleet's system: link becomes in contact there.
+5. Patrol a system with 2-3 markets: it visits each, dwells, loops.
+6. Put the fleet near a much stronger hostile fleet: it falls back; a reckless commander still falls back past ratio 1.75 and the history says "Survival override".
+7. Let supplies drop low (or hurt the ships): it goes to a market, resupplies, repairs and returns to its objective.
+8. Save/load mid-order: orders in flight, last-known data and objective survive.
+9. Let a fleet be destroyed while out of contact: it keeps showing for a while, then is reported lost after a silence.

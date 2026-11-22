@@ -9,7 +9,7 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 
 /** Fleet Command dialogs: create a fleet (ships, commander, budget), or choose a destination to send or recall one. */
 public class FleetCommandDialog implements InteractionDialogPlugin{
- public static final int CREATE=0,SEND=1,RECALL=2;
+ public static final int CREATE=0,SEND=1,RECALL=2,PATROL=3;
  static final int[] BUDGETS={10000,25000,50000,100000,250000};
  private final int mode;private final String fleetId;private final com.fs.starfarer.api.ui.IntelUIAPI ui;private InteractionDialogAPI dialog;
  private List<FleetMemberAPI> chosen=new ArrayList<FleetMemberAPI>();private FleetMemberAPI commander;private List<FleetCommand.Place> places=new ArrayList<FleetCommand.Place>();
@@ -51,9 +51,9 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
  private void pickPlace(){
   FleetCommand.Fleet f=FleetCommand.get(fleetId);
   if(f==null||!f.active()){dialog.getTextPanel().addPara("That fleet cannot take orders.");dialog.getOptionPanel().addOption("Close","close");return;}
-  places=FleetCommand.world.places();if(places.size()>12)places=new ArrayList<FleetCommand.Place>(places.subList(0,12));
-  dialog.getTextPanel().addPara(mode==RECALL?"Where should "+f.name+" wait for you?":"Where should "+f.name+" go? It holds position there until you give new orders.");
-  if(places.isEmpty())dialog.getTextPanel().addPara("There is no friendly market to send it to.");
+  places=mode==PATROL?FleetCommand.world.systems():FleetCommand.world.places();if(places.size()>12)places=new ArrayList<FleetCommand.Place>(places.subList(0,12));
+  dialog.getTextPanel().addPara(mode==PATROL?"Which system should "+f.name+" patrol? It visits the friendly places there in turn until you give new orders.":mode==RECALL?"Where should "+f.name+" wait for you?":"Where should "+f.name+" go? It holds position there until its standing order says otherwise. "+FleetComms.describe(f.link,f.delay)+".");
+  if(places.isEmpty())dialog.getTextPanel().addPara(mode==PATROL?"There is no friendly system to patrol.":"There is no friendly market to send it to.");
   for(int i=0;i<places.size();i++)dialog.getOptionPanel().addOption(places.get(i).name,"place:"+i);
   dialog.getOptionPanel().addOption("Cancel","close");
  }
@@ -72,8 +72,9 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
   }
   if(s.startsWith("place:")){
    int i=Integer.parseInt(s.substring(6));if(i<0||i>=places.size())return;FleetCommand.Place p=places.get(i);
-   String error=mode==RECALL?FleetCommand.recall(fleetId,p):FleetCommand.sendTo(fleetId,p);
-   done(error,mode==RECALL?"Recall ordered to "+p.name+".":"Orders sent. The fleet is on its way to "+p.name+".");
+   String error=mode==PATROL?FleetCommand.patrol(fleetId,p):mode==RECALL?FleetCommand.recall(fleetId,p):FleetCommand.sendTo(fleetId,p);
+   FleetCommand.Fleet f=FleetCommand.get(fleetId);
+   done(error,"Order sent: "+(mode==PATROL?"patrol ":"go to ")+p.name+". "+(f==null?"":FleetComms.describe(f.link,f.delay)+"; see the order status in the fleet's page."));
   }
  }
  public void optionMousedOver(String text,Object id){}public void advance(float a){}public void backFromEngagement(EngagementResultAPI r){}public Object getContext(){return null;}public Map<String,MemoryAPI> getMemoryMap(){return null;}

@@ -17,19 +17,25 @@ public class FleetCommandTests extends BridgeCrewTests{
   void newCaptain(){final String cid="c"+(ids++);final String nm="Cap "+name;captain=proxy(PersonAPI.class,(n,t,a)->{if(n.equals("getId"))return cid;if(n.equals("getNameString"))return nm;if(n.equals("isAICore"))return ai;if(n.equals("isPlayer"))return player;if(n.equals("isDefault"))return def;if(n.equals("getPortraitSprite"))return "graphics/portraits/"+nm+".png";return null;});}
  }
  static class H implements FleetCommand.Handle{
-  com.fs.starfarer.api.campaign.SectorEntityToken token;boolean alive=true,arrived,near;List<FleetMemberAPI> members=new ArrayList<FleetMemberAPI>();FleetCommand.Place dest;int holds;String where="Test system";
+  com.fs.starfarer.api.campaign.SectorEntityToken token;boolean alive=true,arrived,near,docked,engage=true;FleetComms.Link link=FleetComms.UP;FleetDoctrine.Threat threat=FleetDoctrine.Threat.NONE;FleetDoctrine.Condition cond=FleetDoctrine.Condition.FINE;String personality="steady";FleetCommand.Place fallback=new FleetCommand.Place("home","Home Port");float resupplyCost=1000;FleetCommand.Position pos=new FleetCommand.Position("sys","Test system",10f,20f);List<FleetMemberAPI> members=new ArrayList<FleetMemberAPI>();FleetCommand.Place dest;int holds;String where="Test system";
   public boolean alive(){return alive;}public List<FleetMemberAPI> members(){return new ArrayList<FleetMemberAPI>(members);}public boolean arrived(){return arrived;}
   public void sendTo(FleetCommand.Place p){dest=p;arrived=false;}public void hold(){holds++;dest=null;}public boolean nearPlayer(){return near;}public String where(){return where;}public com.fs.starfarer.api.campaign.SectorEntityToken token(){return token;}
+  public FleetComms.Link link(){return link;}public FleetDoctrine.Threat threat(){return threat;}public FleetDoctrine.Condition condition(){return cond;}public String personality(){return personality;}
+  public FleetCommand.Place fallback(){return fallback;}public boolean docked(){return docked;}public void posture(boolean e){engage=e;}public FleetCommand.Position position(){return pos;}
+  public float resupply(float max){float spent=Math.min(max,resupplyCost);cond=FleetDoctrine.Condition.FINE;return spent;}
   public boolean returnToPlayer(){player.addAll(members);members.clear();alive=false;return true;}
  }
  static List<FleetMemberAPI> player;static FleetMemberAPI flagship;static float credits;static boolean enabled,spawnFails,spawnThrows;static long clock;
  static final Map<String,H> live=new HashMap<String,H>();static final Set<String> hidden=new HashSet<String>();static List<String> told=new ArrayList<String>();
- static List<FleetCommand.Place> places;static int spawned;
+ static List<FleetCommand.Place> places,systemList,stopList;static int spawned;static String marked;
  static final FleetCommand.World fake=new FleetCommand.World(){
   public boolean enabled(){return enabled;}public long timestamp(){return clock;}public String date(){return "day "+clock;}public float days(float s){return s;}
   public float credits(){return credits;}public void charge(float c){credits-=c;}public void refund(float c){credits+=c;}
   public List<FleetMemberAPI> playerShips(){return player;}public FleetMemberAPI flagship(){return flagship;}
   public List<FleetCommand.Place> places(){return places;}public FleetCommand.Place nearestPlace(){return places.isEmpty()?null:places.get(0);}
+  public FleetCommand.Place place(String id){for(FleetCommand.Place p:places)if(p.id.equals(id))return p;return null;}
+  public List<FleetCommand.Place> systems(){return systemList;}public List<FleetCommand.Place> stops(String id){return stopList;}
+  public com.fs.starfarer.api.campaign.SectorEntityToken markerAt(String loc,float x,float y){marked=loc+":"+x+","+y;return null;}
   public FleetCommand.Handle spawn(String id,String name,List<FleetMemberAPI> ships,PersonAPI commander){
    if(spawnThrows)throw new RuntimeException("boom");if(spawnFails)return null;
    H h=new H();for(FleetMemberAPI m:ships){player.remove(m);h.members.add(m);}live.put(id,h);spawned++;return h;
@@ -39,7 +45,7 @@ public class FleetCommandTests extends BridgeCrewTests{
  };
  static void setup(){
   init();persistent.remove(FleetCommand.KEY);FleetCommand.world=fake;FleetCommand.upkeep=m->300f;// 10 credits a day per ship
-  player=new ArrayList<FleetMemberAPI>();flagship=null;credits=200000;enabled=true;spawnFails=spawnThrows=false;clock=1;live.clear();hidden.clear();told.clear();spawned=0;
+  player=new ArrayList<FleetMemberAPI>();flagship=null;credits=200000;enabled=true;spawnFails=spawnThrows=false;clock=1;live.clear();hidden.clear();told.clear();spawned=0;marked=null;systemList=new ArrayList<FleetCommand.Place>(Arrays.asList(new FleetCommand.Place("sysA","Alpha")));stopList=new ArrayList<FleetCommand.Place>(Arrays.asList(new FleetCommand.Place("s1","Stop One"),new FleetCommand.Place("s2","Stop Two"),new FleetCommand.Place("s3","Stop Three")));
   places=new ArrayList<FleetCommand.Place>(Arrays.asList(new FleetCommand.Place("home","Home Port"),new FleetCommand.Place("far","Far Station")));
  }
  static Man add(String name){Man m=new Man(name,false);player.add(m.api);return m;}
@@ -49,7 +55,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   List<FleetCommand.Fleet> all=FleetCommand.fleets();return all.get(all.size()-1);
  }
 
- public static void main(String[] a)throws Exception{rules();creation();orders();ticks();rejoin();persistence();integration();intel();wiring();System.out.println("PASS: "+checks+" fleet command checks");}
+ public static void main(String[] a)throws Exception{rules();creation();orders();ticks();rejoin();persistence();integration();intel();wiring();comms();doctrine();objectives();knowledge();System.out.println("PASS: "+checks+" fleet command checks");}
 
  static void rules()throws Exception{
   setup();Man a1=add("A"),a2=add("B"),core=new Man("Core",true);player.add(core.api);Man flag=add("Flag");flagship=flag.api;
@@ -96,15 +102,15 @@ public class FleetCommandTests extends BridgeCrewTests{
   setup();Man a1=add("A");FleetCommand.Fleet f=make(a1);H h=live.get(f.id);FleetCommand.Place far=places.get(1);
   ok(FleetCommand.sendTo(f.id,far)==null&&h.dest==far&&FleetCommand.TRAVELLING.equals(f.status)&&"far".equals(f.destId),"send: the fleet is ordered and marked travelling");
   ok(FleetCommand.recall(f.id,null)==null&&h.dest==places.get(0)&&FleetCommand.RECALLING.equals(f.status),"recall goes home by default");
-  ok(FleetCommand.recall(f.id,far)==null&&h.dest==far,"recall can name another place");
+  ok(FleetCommand.recall(f.id,far)==null&&h.dest==places.get(0),"recall always goes home");
   ok(FleetCommand.sendTo(f.id,null)!=null,"a missing destination is refused");
   ok(FleetCommand.sendTo("nope",far)!=null&&FleetCommand.recall("nope",far)!=null,"unknown fleets are refused");
-  hidden.add(f.id);ok(FleetCommand.sendTo(f.id,far)!=null,"a fleet that cannot be reached takes no orders");hidden.clear();
+  hidden.add(f.id);ok(FleetCommand.sendTo(f.id,far)==null&&FleetCommand.pending(f).size()==1&&FleetCommand.RECALLING.equals(f.status),"a fleet that cannot be found yet is queued an order, not given it");hidden.clear();FleetCommand.advance(1);ok(FleetCommand.pending(f).isEmpty()&&FleetCommand.TRAVELLING.equals(f.status),"the order is carried out once the fleet is found");FleetCommand.recall(f.id,null);
   enabled=false;ok(FleetCommand.sendTo(f.id,far)!=null&&FleetCommand.recall(f.id,far)!=null,"orders are refused while the module is off");enabled=true;
   places.clear();int holds=h.holds;ok(FleetCommand.recall(f.id,null)==null&&FleetCommand.HOLDING.equals(f.status)&&h.holds==holds+1,"recall with nowhere to go holds position");
-  float c=credits;ok(FleetCommand.fund(f.id,5000)==null&&f.budget==55000&&credits==c-5000,"funding adds to the budget and charges you");
-  ok(FleetCommand.fund(f.id,0)!=null&&FleetCommand.fund(f.id,credits+1)!=null&&f.budget==55000,"bad or unaffordable funding changes nothing");
-  f.status=FleetCommand.LOST;ok(FleetCommand.sendTo(f.id,far)!=null&&FleetCommand.fund(f.id,1000)!=null,"a lost fleet takes no orders or money");
+  float c=credits,fb=f.budget;ok(FleetCommand.fund(f.id,5000)==null&&f.budget==fb+5000&&credits==c-5000,"funding adds to the budget and charges you");
+  ok(FleetCommand.fund(f.id,0)!=null&&FleetCommand.fund(f.id,credits+1)!=null&&f.budget==fb+5000,"bad or unaffordable funding changes nothing");
+  f.status=FleetCommand.LOST;f.lostAnnounced=true;ok(FleetCommand.sendTo(f.id,far)!=null&&FleetCommand.fund(f.id,1000)!=null,"a lost fleet takes no orders or money");
  }
 
  static void ticks()throws Exception{
@@ -226,7 +232,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   FleetCommandIntel.refresh(ui);ok(count(FleetIntel.class)==2&&rebuilt[0]==1,"a new fleet is in the list the moment Intel is rebuilt");
   String dialog=AiVarietyTests.read("src/kete/fo/FleetCommandDialog.java"),intel=AiVarietyTests.read("src/kete/fo/FleetCommandIntel.java");
   ok(dialog.contains("FleetCommandIntel.refresh(ui);// show the change")&&dialog.contains("if(\"close\".equals(s)){FleetCommandIntel.refresh(ui);"),"the dialog refreshes Intel when a change is made and when it closes");
-  ok(intel.contains("new FleetCommandDialog(FleetCommandDialog.CREATE,null,ui)")&&intel.contains("FleetCommandDialog.SEND,fleet,ui")&&intel.contains("FleetCommandDialog.RECALL,fleet,ui")&&intel.contains("else{refresh(ui);return false;}"),"every action that changes fleets passes Intel to refresh");
+  ok(intel.contains("new FleetCommandDialog(FleetCommandDialog.CREATE,null,ui)")&&intel.contains("FleetCommandDialog.SEND,fleet,ui")&&intel.contains("FleetCommandDialog.PATROL,fleet,ui")&&intel.contains("else{refresh(ui);return false;}"),"every action that changes fleets passes Intel to refresh");
   ok(AiVarietyTests.read("src/kete/fo/FleetIntel.java").contains("return h!=null&&h.alive()?h.token():null"),"the map marker is the live fleet");
  }
 
@@ -240,4 +246,178 @@ public class FleetCommandTests extends BridgeCrewTests{
   ok(world.contains("move(player,fleet,ships)")&&world.contains("move(fleet,player,ships)")&&world.contains("removeFleetMember")&&world.contains("addOfficer"),"ships and officers are moved between fleets, not copied");
   ok(world.contains("setNoAutoDespawn(true)")&&world.contains("ID_KEY"),"the campaign fleet is tagged with its id and kept from auto-despawning");
  }
+
+ // ---- phase 2 (issue #68) -------------------------------------------------------------------------
+ static FleetComms.Link delayed(float d){return new FleetComms.Link(FleetComms.DELAYED,d);}
+ static final FleetComms.Link CUT=new FleetComms.Link(FleetComms.DISCONNECTED,0f);
+ static boolean said(FleetCommand.Fleet f,String part){for(FleetCommand.Event e:f.history)if(e.text.contains(part))return true;return false;}
+ static FleetCommand.Event event(FleetCommand.Fleet f,String part){for(FleetCommand.Event e:f.history)if(e.text.contains(part))return e;return null;}
+
+ static void comms()throws Exception{
+  // The rules for the link itself.
+  ok(FleetComms.classify(true,false,50f).connected()&&FleetComms.classify(false,true,50f).connected(),"beside the player, or in a system with a comm relay: connected whatever the distance");
+  FleetComms.Link d=FleetComms.classify(false,false,10f);
+  ok(FleetComms.DELAYED.equals(d.state)&&d.delay==5f,"within range but with no relay: delayed by distance (10 LY = 5 days)");
+  ok(FleetComms.classify(false,false,0.1f).delay==FleetComms.MIN_DELAY,"the delay never drops below the minimum");
+  ok(FleetComms.classify(false,false,FleetComms.RANGE_LY+1f).disconnected(),"beyond range with no relay: disconnected");
+  ok(FleetComms.classify(false,false,FleetComms.RANGE_LY).delay>0&&!FleetComms.classify(false,false,FleetComms.RANGE_LY).disconnected(),"exactly at range is still reachable");
+  // Connected: orders arrive at once.
+  setup();Man a1=add("A");FleetCommand.Fleet f=make(a1);H h=live.get(f.id);
+  ok(FleetCommand.sendTo(f.id,places.get(1))==null&&h.dest==places.get(1)&&FleetCommand.pending(f).isEmpty()&&FleetCommand.TRAVELLING.equals(f.status),"connected: the order is carried out at once");
+  // Delayed: the order and the reply both take time, and the reply carries both times.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);h.link=delayed(2f);FleetCommand.advance(1);
+  ok(FleetCommand.sendTo(f.id,places.get(1))==null,"delayed: an order can be sent");
+  ok(h.dest==null&&FleetCommand.pending(f).size()==1&&FleetCommand.HOLDING.equals(f.status),"delayed: the fleet has not heard yet");
+  FleetCommand.advance(1);ok(h.dest==null&&FleetCommand.pending(f).size()==1,"one day on, still in flight");
+  FleetCommand.advance(1);ok(h.dest==places.get(1)&&FleetCommand.pending(f).isEmpty()&&FleetCommand.TRAVELLING.equals(f.status),"two days on, the fleet gets the order and acts on it");
+  ok(!said(f,"Order received"),"its acknowledgement is still on the way back");
+  clock=7;FleetCommand.advance(1);FleetCommand.advance(1);
+  FleetCommand.Event ack=event(f,"Order received");
+  ok(ack!=null&&ack.received!=null&&ack.when!=null&&!ack.when.equals(ack.received),"the acknowledgement arrives later and records both when it happened and when it was received");
+  // A report made while connected is received at once and has no separate received time.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);FleetCommand.sendTo(f.id,places.get(1));h.arrived=true;FleetCommand.advance(1);
+  FleetCommand.Event arrived=event(f,"Arrived");ok(arrived!=null&&arrived.received==null,"in contact: reports arrive at once, with no delay recorded");
+ }
+
+ static void doctrine()throws Exception{
+  String[] who={"cautious","steady","aggressive","reckless"};float[] limit={.6f,1.0f,1.4f,2.0f};
+  for(int i=0;i<who.length;i++){
+   ok(FleetDoctrine.retreatRatio(who[i])==limit[i],who[i]+" retreats above "+limit[i]);
+   ok(FleetDoctrine.decide(who[i],limit[i]-.05f,FleetDoctrine.Condition.FINE).action==FleetDoctrine.CONTINUE||limit[i]-.05f>=FleetDoctrine.HARD_RATIO,who[i]+" holds just below its limit");
+  }
+  ok(FleetDoctrine.retreatRatio("timid")==.6f&&FleetDoctrine.retreatRatio("weird")==1.0f&&FleetDoctrine.retreatRatio(null)==1.0f,"timid counts as cautious; unknown personalities as steady");
+  ok(FleetDoctrine.decide("cautious",.7f,FleetDoctrine.Condition.FINE).action==FleetDoctrine.RETREAT&&!FleetDoctrine.decide("cautious",.7f,FleetDoctrine.Condition.FINE).override,"personality retreat is not an override");
+  FleetDoctrine.Decision hard=FleetDoctrine.decide("reckless",1.8f,FleetDoctrine.Condition.FINE);
+  ok(hard.action==FleetDoctrine.RETREAT&&hard.override,"a reckless commander is still forced back by the hard limit, and it is flagged as an override");
+  ok(FleetDoctrine.decide("reckless",1.5f,FleetDoctrine.Condition.FINE).action==FleetDoctrine.CONTINUE,"below the hard limit a reckless commander presses on");
+  ok(FleetDoctrine.decide("reckless",0f,new FleetDoctrine.Condition(.3f,1f,1f,1f)).override,"hulls under the hard floor force a retreat even from a reckless commander");
+  ok(FleetDoctrine.decide("steady",0f,new FleetDoctrine.Condition(1f,1f,.05f,1f)).action==FleetDoctrine.RESUPPLY,"nearly out of supplies: resupply");
+  ok(FleetDoctrine.decide("cautious",0f,new FleetDoctrine.Condition(1f,1f,.4f,1f)).action==FleetDoctrine.RESUPPLY&&FleetDoctrine.decide("reckless",0f,new FleetDoctrine.Condition(1f,1f,.4f,1f)).action==FleetDoctrine.CONTINUE,"personality moves the resupply threshold");
+  ok(FleetDoctrine.resumeRatio("steady")<FleetDoctrine.retreatRatio("steady"),"resuming needs a clearly lower threat than retreating (no flapping)");
+  // In the simulation.
+  setup();Man a1=add("A");FleetCommand.Fleet f=make(a1);H h=live.get(f.id);h.personality="cautious";FleetCommand.sendTo(f.id,places.get(1));
+  h.threat=new FleetDoctrine.Threat(.8f,2);FleetCommand.advance(1);
+  ok(FleetCommand.RETREATING.equals(f.status)&&h.dest==h.fallback&&!h.engage,"a cautious commander falls back from a strong enemy and stops seeking combat");
+  ok(said(f,"Retreating")&&!said(f,"Survival override"),"the retreat is logged as a personal decision");
+  h.threat=new FleetDoctrine.Threat(.5f,1);FleetCommand.advance(1);FleetCommand.advance(1);ok(FleetCommand.RETREATING.equals(f.status),"between the two thresholds it does not resume (hysteresis)");
+  h.threat=FleetDoctrine.Threat.NONE;h.arrived=true;FleetCommand.advance(.5f);ok(FleetCommand.RETREATING.equals(f.status),"it waits a day of calm before resuming");
+  FleetCommand.advance(.6f);ok(FleetCommand.TRAVELLING.equals(f.status)&&h.dest==places.get(1)&&h.engage,"once clear it resumes its objective");
+  // Survival override.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);h.personality="reckless";FleetCommand.sendTo(f.id,places.get(1));h.threat=new FleetDoctrine.Threat(1.9f,4);FleetCommand.advance(1);
+  ok(FleetCommand.RETREATING.equals(f.status)&&said(f,"Survival override"),"a hard limit overrides a reckless personality and the override is logged");
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);h.personality="reckless";FleetCommand.sendTo(f.id,places.get(1));h.threat=new FleetDoctrine.Threat(1.5f,2);FleetCommand.advance(1);
+  ok(FleetCommand.TRAVELLING.equals(f.status),"the same threat does not turn a reckless commander back");
+  // Being cut off never changes the decision.
+  String[] seen=new String[2];
+  for(int k=0;k<2;k++){
+   setup();a1=add("A");f=make(a1);h=live.get(f.id);h.personality="steady";h.link=k==0?FleetComms.UP:CUT;FleetCommand.sendTo(f.id,places.get(1));
+   if(k==1){FleetCommand.advance(1);h.link=CUT;}
+   h.threat=new FleetDoctrine.Threat(1.2f,2);FleetCommand.advance(1);seen[k]=f.status+"/"+h.engage+"/"+(h.dest==h.fallback);
+  }
+  ok(seen[0].equals(seen[1]),"a disconnected commander decides exactly as a connected one: "+seen[0]+" vs "+seen[1]);
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);h.personality="steady";h.link=CUT;FleetCommand.advance(1);h.threat=new FleetDoctrine.Threat(1.0f,2);FleetCommand.advance(1);
+  ok(!FleetCommand.RETREATING.equals(f.status),"being cut off does not make a steady commander retreat from a threat it would accept");
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);h.personality="aggressive";h.link=CUT;h.threat=new FleetDoctrine.Threat(1.5f,2);FleetCommand.advance(1);
+  ok(FleetCommand.RETREATING.equals(f.status),"nor does it make an aggressive commander take a fight it would decline");
+  // Resupply.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);FleetCommand.sendTo(f.id,places.get(1));h.cond=new FleetDoctrine.Condition(1f,1f,.05f,1f);FleetCommand.advance(1);
+  ok(FleetCommand.RESUPPLYING.equals(f.status)&&h.dest==h.fallback,"short of supplies the fleet heads for a friendly market");
+  float before=f.budget;h.arrived=true;h.docked=true;FleetCommand.advance(1);
+  ok(h.cond==FleetDoctrine.Condition.FINE&&f.budget<before-10&&said(f,"Resupplied"),"it buys supplies at the market, paid from its own budget");
+  ok(FleetCommand.TRAVELLING.equals(f.status)&&h.dest==places.get(1),"and returns to its objective when restocked");
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);h.cond=new FleetDoctrine.Condition(1f,1f,.05f,1f);FleetCommand.advance(1);f.budget=500;h.resupplyCost=1000;h.arrived=true;h.docked=true;
+  h.cond=new FleetDoctrine.Condition(1f,1f,.05f,1f);FleetCommand.advance(1);ok(f.budget>=0,"resupply never spends more than the budget");
+ }
+
+ static void objectives()throws Exception{
+  // Go and hold, then the standing order.
+  setup();Man a1=add("A");FleetCommand.Fleet f=make(a1);H h=live.get(f.id);
+  FleetCommand.sendTo(f.id,places.get(1));ok("go".equals(f.objType)&&"Far Station".equals(f.objName),"the objective is recorded");
+  h.arrived=true;FleetCommand.advance(1);ok(FleetCommand.HOLDING.equals(f.status)&&f.objType==null&&said(f,"Objective complete")&&said(f,"holding position"),"default standing order: hold where the objective ended");
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);ok(FleetCommand.standing(f.id,"home")==null&&"home".equals(f.standing),"the standing order can be changed");
+  FleetCommand.sendTo(f.id,places.get(1));h.arrived=true;FleetCommand.advance(1);
+  ok(FleetCommand.RECALLING.equals(f.status)&&h.dest==places.get(0),"standing order 'home': it returns by itself when the objective is done");
+  ok(FleetCommand.standing(f.id,"nonsense")==null&&"hold".equals(f.standing),"anything else means hold position");
+  // Patrol.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);ok(FleetCommand.patrol(f.id,systemList.get(0))==null,"patrol order accepted");
+  ok(FleetCommand.PATROLLING.equals(f.status)&&h.dest==stopList.get(0)&&"patrol".equals(f.objType),"a patrol starts at the first stop");
+  FleetCommand.advance(1);ok(h.dest==stopList.get(0),"it does not move on before reaching the stop");
+  h.arrived=true;FleetCommand.advance(.5f);ok(h.dest==stopList.get(0),"it dwells at a stop");
+  FleetCommand.advance(.6f);ok(h.dest==stopList.get(1)&&f.patrolIndex==1,"then goes to the next");
+  h.arrived=true;FleetCommand.advance(1);FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);ok(h.dest==stopList.get(0)&&f.patrolIndex==0,"the patrol loops");
+  stopList.clear();FleetCommand.advance(1);ok(FleetCommand.HOLDING.equals(f.status)&&f.objType==null&&said(f,"Patrol ended"),"a patrol with nothing left to visit ends and holds");
+  setup();a1=add("A");f=make(a1);stopList.clear();ok(FleetCommand.patrol(f.id,systemList.get(0))!=null&&FleetCommand.patrol(f.id,null)!=null,"nothing to patrol, or no system: refused");
+  // Recall ends the objective.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);FleetCommand.patrol(f.id,systemList.get(0));FleetCommand.recall(f.id,null);
+  ok(FleetCommand.RECALLING.equals(f.status)&&f.objType==null,"a recall ends the objective");
+  h.arrived=true;FleetCommand.advance(1);ok(FleetCommand.HOLDING.equals(f.status),"and the fleet waits at home");
+  // Money arrives with the order.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);h.link=delayed(2f);FleetCommand.advance(1);float fb=f.budget,c=credits;
+  FleetCommand.fund(f.id,5000);ok(credits==c-5000&&f.budget<=fb,"funding leaves your account at once but is not in the fleet's budget yet");
+  FleetCommand.advance(2);ok(f.budget>fb+4000,"it reaches the budget when the order is delivered");
+  // Rejoining returns money still in flight.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);h.link=delayed(5f);FleetCommand.advance(1);c=credits;FleetCommand.fund(f.id,5000);h.near=true;h.link=FleetComms.UP;
+  FleetCommand.refreshLink(f,h);f.orders.get(0).deliverDay=999f;float left=f.budget;FleetCommand.rejoin(f.id);ok(credits==c-5000+5000+left,"rejoining refunds the budget and any funding still in flight");
+ }
+
+ static void knowledge()throws Exception{
+  // Unreachable commander: continues the mission sensibly.
+  setup();Man a1=add("A");FleetCommand.Fleet f=make(a1);H h=live.get(f.id);FleetCommand.standing(f.id,"home");FleetCommand.sendTo(f.id,places.get(1));
+  h.link=CUT;FleetCommand.advance(1);ok(said(f,"Out of contact"),"the player is told contact was lost");
+  h.arrived=true;FleetCommand.advance(1);
+  ok(FleetCommand.RECALLING.equals(f.status)&&h.dest==places.get(0),"cut off, the commander finishes the objective and follows the standing order");
+  ok(!said(f,"Arrived"),"but the player has not been told yet: no instant remote knowledge");
+  ok(f.known.day<FleetCommand.now()&&!FleetCommand.RECALLING.equals(f.known.status),"the last-known state is old, not live");
+  String shown=FleetCommandIntel.statusText(f);ok(shown.startsWith("last reported"),"the Intel page says it is the last report: "+shown);
+  ok(!shown.contains("returning"),"and shows the stale state, not what is really happening");
+  // Pending recall is not applied early.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);FleetCommand.sendTo(f.id,places.get(1));h.link=CUT;FleetCommand.advance(1);
+  FleetCommand.recall(f.id,null);for(int i=0;i<5;i++)FleetCommand.advance(1);
+  ok(FleetCommand.pending(f).size()==1&&FleetCommand.TRAVELLING.equals(f.status)&&h.dest==places.get(1),"a recall sent into silence waits; the fleet carries on with its mission");
+  ok(f.orders.get(f.orders.size()-1).deliverDay<0,"it has no delivery time until contact returns");
+  // Contact returns: held orders flow, reports synchronise.
+  h.arrived=true;FleetCommand.advance(1);h.near=false;h.members.clear();h.members.add(a1.api);
+  h.link=delayed(1f);FleetCommand.advance(1);
+  ok(said(f,"Contact restored")&&FleetCommand.pending(f).size()==1&&f.orders.get(f.orders.size()-1).deliverDay>0,"contact restored: the held order now has a delivery time");
+  ok(!FleetCommand.RECALLING.equals(f.status),"still not applied before it arrives");
+  FleetCommand.advance(1);ok(FleetCommand.RECALLING.equals(f.status)&&FleetCommand.pending(f).isEmpty(),"it is applied once delivered");
+  FleetCommand.advance(1);FleetCommand.advance(1);
+  FleetCommand.Event e=event(f,"Arrived at Far Station");
+  ok(e!=null&&e.received!=null&&e.when!=null,"reports made while cut off arrive after contact returns, with the event time and the received time");
+  ok(f.outbox.stream().noneMatch(m->"event".equals(m.kind)),"no report is left behind");
+  ok(f.known.any&&f.known.day>0&&"Test system".equals(f.known.locName),"the last-known state is synchronised");
+  // Held reports wait for contact; the player cannot see the fleet's real position.
+  setup();withIntel();a1=add("A");f=make(a1);h=live.get(f.id);FleetCommand.advance(1);h.pos=new FleetCommand.Position("sysOld","Old Place",1f,2f);FleetCommand.advance(2);
+  h.link=CUT;h.pos=new FleetCommand.Position("sysNew","New Place",50f,60f);FleetCommand.advance(3);
+  FleetIntel item=null;for(Object i:intelItems)if(i instanceof FleetIntel)item=(FleetIntel)i;
+  item.getMapLocation(null);ok("sysOld:1.0,2.0".equals(marked),"cut off, the map marks where the fleet was last reported, not where it is: "+marked);
+  h.token=proxy(com.fs.starfarer.api.campaign.SectorEntityToken.class,(n,t,x)->null);ok(item.getMapLocation(null)==null,"it never returns the live entity while out of contact");
+  h.link=FleetComms.UP;FleetCommand.advance(1);ok(item.getMapLocation(null)==h.token,"in contact again, the marker follows the fleet");
+  // Fleet lost while out of contact: the player finds out after a silence.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);for(int i=0;i<15;i++)FleetCommand.advance(1);h.link=CUT;FleetCommand.advance(1);h.alive=false;
+  for(int i=0;i<FleetCommand.MISSING_LIMIT;i++)FleetCommand.advance(1);
+  ok(FleetCommand.LOST.equals(f.status)&&!f.lostAnnounced&&f.shownActive(),"a fleet lost out of contact is still shown as active: the player does not know");
+  ok(FleetCommand.sendTo(f.id,places.get(1))==null,"so orders can still be sent to it");
+  c0();FleetCommand.advance(FleetCommand.SILENCE_DAYS);ok(f.lostAnnounced&&!f.shownActive()&&said(f,"Contact lost"),"after a long silence the player concludes it is lost");
+  ok(event(f,"Contact lost").received!=null,"the loss is recorded with when it was discovered");
+  // Fleet lost while in contact: reported at once.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);h.alive=false;for(int i=0;i<FleetCommand.MISSING_LIMIT;i++)FleetCommand.advance(1);
+  ok(f.lostAnnounced&&!f.shownActive(),"in contact, a lost fleet is reported straight away");
+  // Delayed: after the delay.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);h.link=delayed(3f);FleetCommand.advance(1);h.alive=false;
+  for(int i=0;i<FleetCommand.MISSING_LIMIT;i++)FleetCommand.advance(1);ok(!f.lostAnnounced,"delayed: the news of a loss is still travelling");
+  FleetCommand.advance(3);ok(f.lostAnnounced,"and arrives after the delay");
+  // Funding in flight is returned when a loss is discovered.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);h.link=CUT;FleetCommand.advance(1);float c=credits;FleetCommand.fund(f.id,4000);h.alive=false;
+  for(int i=0;i<FleetCommand.MISSING_LIMIT;i++)FleetCommand.advance(1);FleetCommand.advance(FleetCommand.SILENCE_DAYS);
+  ok(credits==c,"money sent to a fleet that turns out to be lost is returned");
+  // Saves.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);h.link=delayed(2f);FleetCommand.advance(1);FleetCommand.sendTo(f.id,places.get(1));FleetCommand.advance(1);
+  XStream x=new XStream(new DomDriver());x.allowTypesByWildcard(new String[]{"kete.fo.**","java.**"});
+  FleetCommand.State back=(FleetCommand.State)x.fromXML(x.toXML(FleetCommand.state()));persistent.put(FleetCommand.KEY,back);FleetCommand.Fleet g=FleetCommand.get(f.id);
+  ok(g.orders.size()==f.orders.size()&&g.outbox.size()==f.outbox.size()&&g.known.any==f.known.any&&back.day==FleetCommand.now()&&g.link.equals(FleetComms.DELAYED),"orders in flight, held reports and last-known state survive saving");
+  FleetCommand.State old=new FleetCommand.State();old.version=1;FleetCommand.Fleet o=new FleetCommand.Fleet();o.id="fcOld";o.orders=null;o.outbox=null;o.known=null;o.standing=null;o.link=null;old.fleets.add(o);persistent.put(FleetCommand.KEY,old);
+  FleetCommand.State up=FleetCommand.state();ok(up.version==2&&up.fleets.get(0).orders!=null&&up.fleets.get(0).known!=null&&"hold".equals(up.fleets.get(0).standing)&&FleetComms.CONNECTED.equals(up.fleets.get(0).link),"a phase 1 save loads with sensible defaults");
+ }
+ static void c0(){}
 }

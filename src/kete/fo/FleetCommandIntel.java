@@ -32,7 +32,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   try{
    if(Global.getSector()==null||Global.getSector().getIntelManager()==null)return;
    com.fs.starfarer.api.campaign.comm.IntelManagerAPI manager=Global.getSector().getIntelManager();
-   Set<String> wanted=new HashSet<String>();for(FleetCommand.Fleet f:FleetCommand.fleets())if(f.active())wanted.add(f.id);
+   Set<String> wanted=new HashSet<String>();for(FleetCommand.Fleet f:FleetCommand.fleets())if(f.shownActive())wanted.add(f.id);
    Set<String> have=new HashSet<String>();
    for(IntelInfoPlugin i:new ArrayList<IntelInfoPlugin>(manager.getIntel(FleetIntel.class))){
     FleetIntel item=(FleetIntel)i;
@@ -52,22 +52,36 @@ public class FleetCommandIntel extends BaseIntelPlugin{
  public Set<String> getIntelTags(SectorMapAPI map){Set<String> tags=super.getIntelTags(map);tags.add(SECTION);return tags;}
  public void createIntelInfo(TooltipMakerAPI info,ListInfoMode mode){
   info.addPara(getName(),Misc.getBasePlayerColor(),0f);
-  int active=0;for(FleetCommand.Fleet f:FleetCommand.fleets())if(f.active())active++;
+  int active=0;for(FleetCommand.Fleet f:FleetCommand.fleets())if(f.shownActive())active++;
   info.addPara(active+" active fleet"+(active==1?"":"s"),Misc.getGrayColor(),2f);
  }
  static String statusText(FleetCommand.Fleet f){
-  if(FleetCommand.TRAVELLING.equals(f.status))return "travelling to "+(f.destName==null?"its destination":f.destName);
-  if(FleetCommand.RECALLING.equals(f.status))return "returning to "+(f.destName==null?"its home":f.destName);
-  if(FleetCommand.LOST.equals(f.status))return "lost";
   if(FleetCommand.DISBANDED.equals(f.status))return "disbanded";
+  if(FleetCommand.LOST.equals(f.status)&&f.lostAnnounced)return "lost";
+  // What the player is allowed to know: live while in contact, otherwise what was last reported.
+  boolean live=FleetComms.CONNECTED.equals(f.link)||!f.known.any;
+  String status=live?(FleetCommand.LOST.equals(f.status)?FleetCommand.HOLDING:f.status):f.known.status;
+  String text=statusWords(status,live?f.destName:null,live?FleetCommand.objective(f):f.known.objective);
+  return live?text:"last reported "+text;
+ }
+ static String statusWords(String status,String dest,String objective){
+  if(FleetCommand.TRAVELLING.equals(status))return "travelling to "+(dest==null?"its destination":dest);
+  if(FleetCommand.PATROLLING.equals(status))return objective==null?"patrolling":objective;
+  if(FleetCommand.RETREATING.equals(status))return "falling back"+(dest==null?"":" to "+dest);
+  if(FleetCommand.RESUPPLYING.equals(status))return "resupplying"+(dest==null?"":" at "+dest);
+  if(FleetCommand.RECALLING.equals(status))return "returning to "+(dest==null?"its home":dest);
   return "holding position";
+ }
+ /** "3 days ago" style age of a report. */
+ static String age(float days){
+  if(days<0.05f)return "just now";if(days<1.5f)return "1 day ago";return (int)Math.round(days)+" days ago";
  }
  public void createSmallDescription(TooltipMakerAPI t,float w,float h){
   Color gray=Misc.getGrayColor();
-  t.addPara("Autonomous fleets (module in development: phase 1). A fleet is a real fleet that keeps operating while you are elsewhere, commanded by one of its officers and paid from a prepaid budget. Each active fleet has its own entry in this section and is marked on the map with its commander's portrait. Orders are carried out at once; communication delays arrive in a later phase.",gray,6f);
+  t.addPara("Autonomous fleets (module in development: phase 2). A fleet is a real fleet that keeps operating while you are elsewhere, commanded by one of its officers and paid from a prepaid budget. Each active fleet has its own entry in this section and is marked on the map with its commander's portrait. Orders travel by comm link: instant beside you or in a system with a friendly comm relay, delayed within about 18 light years, and held until contact returns beyond that. Fleets decide risk, retreat and resupply by themselves, and you only ever see what they last reported.",gray,6f);
   t.addButton("Create a fleet...","fc:new",220,26,8);
   List<FleetCommand.Fleet> active=new ArrayList<FleetCommand.Fleet>(),past=new ArrayList<FleetCommand.Fleet>();
-  for(FleetCommand.Fleet f:FleetCommand.fleets())(f.active()?active:past).add(f);
+  for(FleetCommand.Fleet f:FleetCommand.fleets())(f.shownActive()?active:past).add(f);
   if(active.isEmpty())t.addPara("No active fleets.",gray,10f);
   for(FleetCommand.Fleet f:active)t.addPara(f.name+": "+statusText(f)+", commanded by "+f.commanderName+", "+f.shipIds.size()+" ship"+(f.shipIds.size()==1?"":"s")+", "+(int)f.budget+" credits left.",4f);
   if(!past.isEmpty()){
@@ -82,18 +96,31 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   t.addPara("Commander: "+f.commanderName+". Ships: "+join(f.shipNames,f.shipIds)+".",3f);
   if(!f.lostShips.isEmpty())t.addPara("Lost: "+join(f.lostShips,new ArrayList<String>(f.lostShips.keySet()))+".",Misc.getNegativeHighlightColor(),3f);
   if(live){
-   FleetCommand.Handle handle=null;try{handle=FleetCommand.world.find(f.id);}catch(Throwable ignored){}
-   String where=handle==null||!handle.alive()?"unknown":handle.where();
-   t.addPara("Location: "+where+". Budget: "+(int)f.budget+" credits ("+(int)f.spent+" spent). Home: "+(f.homeName==null?"none":f.homeName)+".",3f);
-   t.addButton("Send to...","fc:send:"+f.id,140,22,4);
-   t.addButton("Recall...","fc:recall:"+f.id,140,22,2);
-   t.addButton("Add 10,000 credits","fc:fund:"+f.id,170,22,2);
+   boolean up=FleetComms.CONNECTED.equals(f.link)||!f.known.any;
+   t.addPara("Link: "+FleetComms.describe(f.link,f.delay)+".",FleetComms.CONNECTED.equals(f.link)?hl:Misc.getNegativeHighlightColor(),3f);
+   if(up){
+    FleetCommand.Handle handle=null;try{handle=FleetCommand.world.find(f.id);}catch(Throwable ignored){}
+    String where=handle==null||!handle.alive()?"unknown":handle.where();
+    t.addPara("Location: "+where+". Budget: "+(int)f.budget+" credits ("+(int)f.spent+" spent). Home: "+(f.homeName==null?"none":f.homeName)+".",3f);
+   }else{
+    FleetCommand.Known k=f.known;
+    t.addPara("Last report ("+age(FleetCommand.now()-k.day)+", "+k.when+"): "+(k.locName==null?"location unknown":k.locName)+", "+k.ships+" ship"+(k.ships==1?"":"s")+", about "+(int)k.budget+" credits left. The fleet may have changed since; this is what you were last told.",3f);
+   }
+   String obj=up?FleetCommand.objective(f):f.known.objective;
+   t.addPara("Objective: "+(obj==null?"none":obj)+". When done: "+("home".equals(f.standing)?"return home":"hold position")+".",3f);
+   List<FleetCommand.Order> waiting=FleetCommand.pending(f);
+   for(FleetCommand.Order o:waiting)t.addPara("Order on its way: "+o.text+" (sent "+o.sentWhen+(o.deliverDay<0?", waiting for contact":", arrives in "+String.format("%.1f",Math.max(0f,o.deliverDay-FleetCommand.now()))+" days")+").",Misc.getHighlightColor(),1f);
+   t.addButton("Go to...","fc:send:"+f.id,140,22,4);
+   t.addButton("Patrol a system...","fc:patrol:"+f.id,140,22,2);
+   t.addButton("Recall","fc:recall:"+f.id,140,22,2);
+   t.addButton("When done: "+("home".equals(f.standing)?"return home":"hold")+" (change)","fc:standing:"+f.id,220,22,2);
+   t.addButton("Send 10,000 credits","fc:fund:"+f.id,170,22,2);
    if(FleetCommand.canRejoin(f))t.addButton("Rejoin my fleet","fc:rejoin:"+f.id,170,22,2);
    else t.addPara("To rejoin your fleet, bring yours next to it once it is holding position.",gray,2f);
   }
   boolean full=fullHistory.contains(f.id);int n=f.history.size(),from=full?0:Math.max(0,n-8);
   t.addPara("History"+(n>8?(full?" (all "+n+" entries)":" (latest 8 of "+n+")"):"")+":",hl,6f);
-  for(int i=from;i<n;i++){FleetCommand.Event e=f.history.get(i);t.addPara(e.when+": "+e.text,gray,1f);}
+  for(int i=from;i<n;i++){FleetCommand.Event e=f.history.get(i);t.addPara(e.when+": "+e.text+(e.received==null?"":" (received "+e.received+")"),gray,1f);}
   if(n>8)t.addButton(full?"Show latest only":"Show full history","fc:hist:"+f.id,170,20,4);
  }
  static String join(Map<String,String> names,List<String> ids){
@@ -111,8 +138,10 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   if("fc:past".equals(s)){if(togglePast!=null)togglePast.run();return true;}
   String[] p=s.split(":",3);if(p.length<3)return false;String fleet=p[2];
   if("send".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.SEND,fleet,ui));return false;}
-  if("recall".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.RECALL,fleet,ui));return false;}
-  if("fund".equals(p[1])){String error=FleetCommand.fund(fleet,10000);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
+  if("patrol".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.PATROL,fleet,ui));return false;}
+  if("recall".equals(p[1])){String error=FleetCommand.recall(fleet,null);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
+  else if("standing".equals(p[1])){FleetCommand.Fleet f=FleetCommand.get(fleet);String error=FleetCommand.standing(fleet,f!=null&&"home".equals(f.standing)?"hold":"home");if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
+  else if("fund".equals(p[1])){String error=FleetCommand.fund(fleet,10000);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
   else if("rejoin".equals(p[1])){String error=FleetCommand.rejoin(fleet);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);else{refresh(ui);return false;}}
   else if("hist".equals(p[1])){if(!fullHistory.remove(fleet))fullHistory.add(fleet);}
   return true;

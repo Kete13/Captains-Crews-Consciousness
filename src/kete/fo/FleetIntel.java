@@ -12,7 +12,7 @@ public class FleetIntel extends BaseIntelPlugin{
  final String fleetId;private final Set<String> fullHistory=new HashSet<String>();
  FleetIntel(String fleetId){this.fleetId=fleetId;}
  FleetCommand.Fleet fleet(){return FleetCommand.get(fleetId);}
- public boolean isHidden(){return !FleetCommand.enabled()||fleet()==null||!fleet().active();}
+ public boolean isHidden(){return !FleetCommand.enabled()||fleet()==null||!fleet().shownActive();}
  public boolean hasSmallDescription(){return true;}
  public boolean hasLargeDescription(){return false;}
  public boolean isEnded(){return false;}
@@ -23,7 +23,12 @@ public class FleetIntel extends BaseIntelPlugin{
  public Set<String> getIntelTags(SectorMapAPI map){Set<String> tags=super.getIntelTags(map);tags.add(FleetCommandIntel.SECTION);return tags;}
  /** Where the fleet is right now; the map marks this. */
  public SectorEntityToken getMapLocation(SectorMapAPI map){
-  try{FleetCommand.Handle h=FleetCommand.world.find(fleetId);return h!=null&&h.alive()?h.token():null;}catch(RuntimeException e){return null;}
+  try{
+   FleetCommand.Fleet f=fleet();if(f==null)return null;
+   // In contact the marker follows the fleet; otherwise it sits where the fleet was last reported, never at its real position.
+   if(FleetComms.CONNECTED.equals(f.link)||!f.known.any){FleetCommand.Handle h=FleetCommand.world.find(fleetId);return h!=null&&h.alive()?h.token():null;}
+   return f.known.locId==null?null:FleetCommand.world.markerAt(f.known.locId,f.known.x,f.known.y);
+  }catch(RuntimeException e){return null;}
  }
  public void createIntelInfo(TooltipMakerAPI info,ListInfoMode mode){
   FleetCommand.Fleet f=fleet();info.addPara(getName(),Misc.getBasePlayerColor(),0f);
@@ -31,7 +36,7 @@ public class FleetIntel extends BaseIntelPlugin{
  }
  public void createSmallDescription(TooltipMakerAPI t,float w,float h){
   FleetCommand.Fleet f=fleet();if(f==null){t.addPara("This fleet no longer exists.",Misc.getGrayColor(),6f);return;}
-  FleetCommandIntel.describe(t,f,f.active(),fullHistory);
+  FleetCommandIntel.describe(t,f,f.shownActive(),fullHistory);
  }
  public void buttonPressConfirmed(Object id,IntelUIAPI ui){
   if(FleetCommandIntel.press(id,ui,this,fullHistory,null))ui.updateUIForItem(this);

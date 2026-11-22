@@ -12,6 +12,7 @@ import com.fs.starfarer.api.impl.campaign.fleets.FleetFactoryV3;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.ids.FleetTypes;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
+import com.fs.starfarer.api.impl.campaign.ids.Tags;
 import com.fs.starfarer.api.util.Misc;
 
 /** The real game behind {@link FleetCommand.World}. Everything the game does for Fleet Command happens here. */
@@ -50,6 +51,44 @@ final class FleetCommandWorld implements FleetCommand.World{
    out.add(new FleetCommand.Place(m.getId(),m.getName()+(system==null?"":" ("+system+")")));
   }
   return out;
+ }
+ static FleetCommand.Place placeOf(MarketAPI m){
+  String system=m.getPrimaryEntity()==null||m.getPrimaryEntity().getContainingLocation()==null?null:m.getPrimaryEntity().getContainingLocation().getName();
+  return new FleetCommand.Place(m.getId(),m.getName()+(system==null?"":" ("+system+")"));
+ }
+ static boolean friendly(MarketAPI m){
+  return m!=null&&!m.isHidden()&&m.getPrimaryEntity()!=null&&m.getPrimaryEntity().getContainingLocation()!=null&&m.getFaction()!=null&&!m.getFaction().isHostileTo(Factions.PLAYER);
+ }
+ public FleetCommand.Place place(String id){
+  if(id==null)return null;MarketAPI m=Global.getSector().getEconomy().getMarket(id);return friendly(m)?placeOf(m):null;
+ }
+ public List<FleetCommand.Place> systems(){
+  final CampaignFleetAPI player=Global.getSector().getPlayerFleet();Map<String,MarketAPI> first=new LinkedHashMap<String,MarketAPI>();
+  for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
+   if(!friendly(m)||m.getStarSystem()==null)continue;
+   MarketAPI have=first.get(m.getStarSystem().getId());
+   if(have==null||distance(player,m.getPrimaryEntity())<distance(player,have.getPrimaryEntity()))first.put(m.getStarSystem().getId(),m);
+  }
+  List<MarketAPI> reps=new ArrayList<MarketAPI>(first.values());
+  Collections.sort(reps,new Comparator<MarketAPI>(){public int compare(MarketAPI a,MarketAPI b){return Float.compare(distance(player,a.getPrimaryEntity()),distance(player,b.getPrimaryEntity()));}});
+  List<FleetCommand.Place> out=new ArrayList<FleetCommand.Place>();
+  for(MarketAPI m:reps)out.add(new FleetCommand.Place(m.getStarSystem().getId(),m.getStarSystem().getName()));
+  return out;
+ }
+ public List<FleetCommand.Place> stops(String systemId){
+  List<MarketAPI> in=new ArrayList<MarketAPI>();
+  for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy())if(friendly(m)&&m.getStarSystem()!=null&&m.getStarSystem().getId().equals(systemId))in.add(m);
+  Collections.sort(in,new Comparator<MarketAPI>(){public int compare(MarketAPI a,MarketAPI b){
+   return Float.compare(a.getPrimaryEntity().getLocation().length(),b.getPrimaryEntity().getLocation().length());}});
+  List<FleetCommand.Place> out=new ArrayList<FleetCommand.Place>();for(MarketAPI m:in)out.add(placeOf(m));return out;
+ }
+ static LocationAPI location(String id){
+  if(id==null)return null;
+  if(Global.getSector().getHyperspace().getId().equals(id))return Global.getSector().getHyperspace();
+  return Global.getSector().getStarSystem(id);
+ }
+ public SectorEntityToken markerAt(String locId,float x,float y){
+  LocationAPI loc=location(locId);return loc==null?null:loc.createToken(x,y);
  }
  public FleetCommand.Place nearestPlace(){List<FleetCommand.Place> all=places();return all.isEmpty()?null:all.get(0);}
  /** Distance that puts other star systems far away rather than comparing unrelated coordinates. */
@@ -100,6 +139,68 @@ final class FleetCommandWorld implements FleetCommand.World{
 
  static final class Handle implements FleetCommand.Handle{
   final CampaignFleetAPI fleet;Handle(CampaignFleetAPI fleet){this.fleet=fleet;}
+  static final float THREAT_RANGE=2500f;
+  public FleetComms.Link link(){
+   CampaignFleetAPI player=Global.getSector().getPlayerFleet();if(player==null||fleet.getContainingLocation()==null)return new FleetComms.Link(FleetComms.DISCONNECTED,0f);
+   boolean relay=false;
+   for(SectorEntityToken e:fleet.getContainingLocation().getEntitiesWithTag(Tags.COMM_RELAY))
+    if(e.getFaction()!=null&&!e.getFaction().isHostileTo(Factions.PLAYER)){relay=true;break;}
+   return FleetComms.classify(nearPlayer(),relay,Misc.getDistanceLY(player,fleet));
+  }
+  public FleetDoctrine.Threat threat(){
+   float mine=Math.max(1f,fleet.getFleetPoints()),hostile=0;int n=0;
+   for(CampaignFleetAPI other:Misc.getNearbyFleets(fleet,THREAT_RANGE)){
+    if(other==fleet||other.isPlayerFleet()||!other.isHostileTo(fleet)||other.getBattle()!=null&&other.getBattle().isPlayerInvolved())continue;
+    hostile+=other.getFleetPoints();n++;
+   }
+   return new FleetDoctrine.Threat(hostile/mine,n);
+  }
+  public FleetDoctrine.Condition condition(){
+   List<FleetMemberAPI> ms=members();if(ms.isEmpty())return FleetDoctrine.Condition.FINE;
+   float hull=0,cr=0;for(FleetMemberAPI m:ms){hull+=m.getStatus().getHullFraction();cr+=m.getRepairTracker().getCR();}
+   CargoAPI cargo=fleet.getCargo();
+   float supplies=cargo.getMaxCapacity()<=0?1f:cargo.getSupplies()/cargo.getMaxCapacity(),fuel=cargo.getMaxFuel()<=0?1f:cargo.getFuel()/cargo.getMaxFuel();
+   return new FleetDoctrine.Condition(hull/ms.size(),cr/ms.size(),supplies,fuel);
+  }
+  public String personality(){
+   PersonAPI c=fleet.getCommander();
+   try{return c==null||c.getPersonalityAPI()==null?"steady":c.getPersonalityAPI().getId();}catch(RuntimeException e){return "steady";}
+  }
+  public FleetCommand.Place fallback(){
+   MarketAPI best=null;float bestD=Float.MAX_VALUE;
+   for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
+    if(!friendly(m))continue;float d=distance(fleet,m.getPrimaryEntity());if(d<bestD){bestD=d;best=m;}
+   }
+   return best==null?null:placeOf(best);
+  }
+  private MarketAPI dockedMarket(){
+   for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy())
+    if(friendly(m)&&m.getPrimaryEntity().getContainingLocation()==fleet.getContainingLocation()&&Misc.getDistance(fleet,m.getPrimaryEntity())<ARRIVED+m.getPrimaryEntity().getRadius())return m;
+   return null;
+  }
+  public boolean docked(){return dockedMarket()!=null;}
+  public float resupply(float maxCredits){
+   if(dockedMarket()==null||maxCredits<=0)return 0f;
+   CargoAPI cargo=fleet.getCargo();
+   float supplyPrice=Global.getSettings().getCommoditySpec("supplies").getBasePrice()*1.3f,fuelPrice=Global.getSettings().getCommoditySpec("fuel").getBasePrice()*1.3f;
+   float wantSupplies=Math.max(0,cargo.getMaxCapacity()*.7f-cargo.getSupplies()),wantFuel=Math.max(0,cargo.getMaxFuel()-cargo.getFuel());
+   float repair=0;for(FleetMemberAPI m:members())repair+=(1f-m.getStatus().getHullFraction())*m.getBaseValue()*.1f+(m.getRepairTracker().getMaxCR()-m.getRepairTracker().getCR())*m.getBaseValue()*.05f;
+   float total=wantSupplies*supplyPrice+wantFuel*fuelPrice+repair;if(total<=0)return 0f;
+   float share=Math.min(1f,maxCredits/total);
+   cargo.addSupplies(wantSupplies*share);cargo.addFuel(wantFuel*share);
+   for(FleetMemberAPI m:members()){
+    m.getStatus().repairFraction(share);
+    float max=m.getRepairTracker().getMaxCR(),cr=m.getRepairTracker().getCR();m.getRepairTracker().setCR(cr+(max-cr)*share);
+   }
+   return total*share;
+  }
+  public void posture(boolean engage){
+   Misc.setFlagWithReason(fleet.getMemoryWithoutUpdate(),MemFlags.MEMORY_KEY_MAKE_NON_AGGRESSIVE,"kete_fc",!engage,-1f);
+  }
+  public FleetCommand.Position position(){
+   LocationAPI loc=fleet.getContainingLocation();if(loc==null)return null;
+   return new FleetCommand.Position(loc instanceof StarSystemAPI?((StarSystemAPI)loc).getId():loc.getId(),loc.getName(),fleet.getLocation().x,fleet.getLocation().y);
+  }
   public boolean alive(){return fleet.isAlive()&&!fleet.isDespawning()&&fleet.getContainingLocation()!=null&&!fleet.getFleetData().getMembersListCopy().isEmpty();}
   public List<FleetMemberAPI> members(){return fleet.getFleetData().getMembersListCopy();}
   public boolean arrived(){
