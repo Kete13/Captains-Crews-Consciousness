@@ -10,6 +10,8 @@ import com.fs.starfarer.api.util.Misc;
 
 /** Intel > Fleet Command: overview of every autonomous fleet with its commander, ships, budget, orders and full history. */
 public class FleetCommandIntel extends BaseIntelPlugin{
+ /** The Intel section (filter) that holds Command Crew and Fleet Command. */
+ public static final String SECTION="Fleet management";
  private final Set<String> fullHistory=new HashSet<String>();
  private boolean showPast;
 
@@ -26,7 +28,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
  public boolean isEnding(){return false;}
  public String getName(){return "Fleet Command";}
  public String getIcon(){try{String s=Global.getSettings().getSpriteName("intel","fleet_log");if(s!=null)return s;}catch(Throwable ignored){}return Global.getSettings().getSkillSpec("helmsmanship").getSpriteName();}
- public Set<String> getIntelTags(SectorMapAPI map){Set<String> tags=super.getIntelTags(map);tags.add("Fleet log");return tags;}
+ public Set<String> getIntelTags(SectorMapAPI map){Set<String> tags=super.getIntelTags(map);tags.add(SECTION);return tags;}
  public void createIntelInfo(TooltipMakerAPI info,ListInfoMode mode){
   info.addPara(getName(),Misc.getBasePlayerColor(),0f);
   int active=0;for(FleetCommand.Fleet f:FleetCommand.fleets())if(f.active())active++;

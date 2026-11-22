@@ -38,7 +38,7 @@ public class CrewBoard extends BaseIntelPlugin {
  public void locateMission(BaseIntelPlugin card,IntelUIAPI ui){com.fs.starfarer.api.campaign.SectorEntityToken target=CrewMissionMap.location(card);if(ui==null||target==null)return;if(rosterView!=null)rosterView.suspend();generation++;missionMap=true;mapMission=card;ui.recreateIntelUI();ui.selectItem(this);ui.showOnMap(CrewMissionMap.sector(target));}
 
  public boolean isHidden(){return false;}
- public Set<String> getIntelTags(SectorMapAPI map){Set<String> tags=super.getIntelTags(map);tags.add("Fleet log");tags.add("Personal");if(!CrewMissionMap.objectives().isEmpty())tags.add("Missions");return tags;}
+ public Set<String> getIntelTags(SectorMapAPI map){Set<String> tags=super.getIntelTags(map);tags.add(FleetCommandIntel.SECTION);if(!CrewMissionMap.objectives().isEmpty())tags.add("Missions");return tags;}
  public void createSmallDescription(TooltipMakerAPI t,float w,float h){
   if(missionMap){final int mapView=++viewGeneration;CrewButtons controls=new CrewButtons(()->missionMap&&viewGeneration==mapView,id->buttonPressConfirmed(id,t.getIntelUI()));CustomPanelAPI input=Global.getSettings().createCustom(1,1,controls);t.addCustom(input,0);controls.add(t,"Back to crew","mission-map:back",Math.max(100,w-10),26,0);if(mapMission instanceof CrewIntelContent)OfficerRow.text(t,((CrewIntelContent)mapMission).getName(),6);OfficerRow.text(t,"Selected objective is marked on the map; routes show other active crew missions.",5);if(mapMission instanceof CrewIntelContent)((CrewIntelContent)mapMission).describeInHub(t,w,h,controls);return;}
 

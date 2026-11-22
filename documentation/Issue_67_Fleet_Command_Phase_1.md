@@ -5,7 +5,10 @@ Part of the Fleet Command epic (#66). This phase builds the foundation only: no 
 ## Switching it on
 LunaLib, tab **Command Crew**: `kete_fc_enabled` (default **off**) and `kete_fc_minBudget` (default 10,000 credits). Off hides the Intel page and stops all simulation, orders and spending. Nothing is deleted: fleets and records are kept and resume if it is switched back on.
 
-## What you can do (Intel > Fleet Command)
+## Where it lives
+A new Intel section (filter) called **Fleet management** holds both **Command Crew** and **Fleet Command**. Command Crew no longer appears under "Fleet log" or "Personal"; it keeps "Missions" while mission objectives exist. Other mod items are unchanged.
+
+## What you can do (Intel > Fleet management > Fleet Command)
 - **Create a fleet:** pick ships from your fleet (not the flagship, fighter wings or ships already in a fleet), pick a commander, pick a prepaid budget. A commander must be a human officer captaining one of the chosen ships (not an AI core, not you). The ships and their officers *move* into a real campaign fleet next to you; nothing is copied.
 - **Send to…** any friendly (non-hostile, non-hidden) market, nearest first (12 shown). The fleet travels, then holds position there.
 - **Recall…** to its home place (nearest friendly market at creation) or another, then holds there.
