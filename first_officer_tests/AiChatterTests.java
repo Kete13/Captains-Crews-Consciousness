@@ -145,7 +145,7 @@ public class AiChatterTests extends AiPersonalityTests {
   // Victory once enemies are gone.
   f1.owner=0;f2.fighter=false;f1.hull=1f;f1.retreating=false;f2.overloaded=false;AiChatter.Plugin win=new AiChatter.Plugin(AiChatter.Limits.of(AiChatter.NORMAL));said.clear();
   win.scan(engine,3f);foe.hulk=false;win.fought=true;big.hulk=true;foe.hulk=true;foe2.hulk=true;win.scan(engine,60f);if(!win.won)win.scan(engine,70f);
-  boolean victory=false;for(String[] l:said)for(String line:AiChatter.voices.get("edge").get("victory"))if(l[1].equals(line))victory=true;for(String[] l:said)for(String line:AiChatter.voices.get("ledger").get("victory"))if(l[1].equals(line))victory=true;
+  boolean victory=false;for(String[] l:said)for(String line:AiChatter.voices.get("edge").get("victory"))if(l[1].equals(line))victory=true;for(String[] l:said)for(String line:AiChatter.voices.get("ledger").get("victory"))if(l[1].equals(line))victory=true;for(String[] l:said)for(AiChatter.Trait tr:AiChatter.traits.values()){List<String> qs=tr.quirks.get("victory");if(qs!=null&&qs.contains(l[1]))victory=true;}
   ok(win.won&&victory,"victory is announced once the enemy is gone: won="+win.won+" said="+Arrays.deepToString(said.toArray()));
   // Voices follow temperament.
   boolean edgeInEdge=false;for(String[] l:said)if(l[0].equals("Edge")){for(List<String> bank:AiChatter.voices.get("edge").values())if(bank.contains(l[1]))edgeInEdge=true;}

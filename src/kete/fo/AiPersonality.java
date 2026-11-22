@@ -202,7 +202,7 @@ public final class AiPersonality {
   remember(core);apply(p,core);
   note(p,"Took command of "+m.getShipName()+".");
   AiSub.tell("AI Personality: "+p.name+" is now captain of "+m.getShipName()+".");
-  if(AiSub.adoptionOffer(m)!=null)AiSub.tell("AI Subroutines: "+p.name+" can adopt the existing "+AiSub.coreName(p.coreType)+" subroutines on "+m.getShipName()+". Decide in Intel > Command Crew > AI Ships.");
+  AiSub.adopt(m);// existing subroutines on this ship simply go with the personality; no choice, no reroll
   Plugin.Sync.signatures.remove(m.getId());
   return null;
  }
