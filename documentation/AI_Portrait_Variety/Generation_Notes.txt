@@ -1,0 +1,27 @@
+v0.4.0 artwork: eight prior Alpha portraits edited with the built-in image generation tool to replace biological skin with visibly synthetic face panels, seams, artificial eyes and mechanical necks, preserving identity and elaborate cranial hardware. Eight new Beta portraits and eight new Alpha portraits generated individually with the same tool. Shared direction: gritty painted science fiction, square head and shoulders, black background, no border or lettering. New Alphas have elaborate neural hardware and unmistakably artificial faces.
+
+New subjects:
+alpha: existing portrait revision
+alpha: existing portrait revision
+alpha: existing portrait revision
+alpha: existing portrait revision
+alpha: existing portrait revision
+alpha: existing portrait revision
+alpha: existing portrait revision
+alpha: existing portrait revision
+beta: angular titanium-faced male android with amber eyes
+beta: dark ceramic female automaton with exposed temple cables
+beta: androgynous copper plated face with segmented jaw
+beta: blue holographic mature male machine intelligence
+beta: ivory synthetic female officer with black mechanical neck
+beta: gunmetal humanoid AI with a horizontal luminous visor
+beta: weathered brass android head with articulated cheek plates
+beta: translucent violet synthetic face with visible inner components
+alpha: obsidian synthetic male commander with intricate gold neural halo
+alpha: ivory porcelain female machine intelligence with exposed luminous face seams
+alpha: crystal-faced androgynous AI with nested neural rings
+alpha: silver plated elderly male artificial strategist
+alpha: dark blue ceramic female intelligence with platinum circuitry
+alpha: gold and graphite humanoid face with transparent cranial panels
+alpha: faceted translucent purple AI face with complex neural lattice
+alpha: platinum feminine artificial sovereign with illuminated mechanical jaw
