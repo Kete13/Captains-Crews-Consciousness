@@ -159,6 +159,44 @@ public class AiPersonalityTests extends AiSubroutineTests {
   for(int i=0;i<30;i++)AiPersonality.note(p,"e"+i);ok(p.history.size()==20&&p.history.get(19).equals("e29"),"history is capped at 20");
  }
 
+ static Ship autoShip(String id){Ship s=new Ship(id,HullSize.CRUISER);s.automated=true;s.captain=person(true);return s;}
+ static void cores()throws Exception{
+  setup();
+  AiCores.factory=id->new Core(id,"Fresh "+id,"graphics/portraits/core_generic.png","steady").api;
+  AiCores.knownIds=()->new ArrayList<String>(Arrays.asList("gamma_core","beta_core","alpha_core","omega_core","seraph_core"));
+  ok(AiCores.available().size()==2&&AiCores.count("gamma_core")==5&&AiCores.count("omega_core")==0,"cargo cores are listed with counts, empty types are not");
+  commodities.put("seraph_core",2f);ok(AiCores.available().size()==3&&"Seraph Core".equals(AiCores.available().get(2).name),"modded core types in cargo are listed");
+  Ship s=autoShip("auto1");
+  ok(AiCores.install(s.api,"gamma_core")==null,"install on an automated ship succeeds");
+  ok(AiSub.eligibleShip(s.api)&&"gamma_core".equals(s.captain.getAICoreId())&&commodities.get("gamma_core")==4f,"the core becomes captain and one is taken from cargo");ok(told("installed"),"player is told");
+  float gammas=commodities.get("gamma_core");
+  ok(AiCores.install(s.api,"beta_core").contains("Remove the installed")&&commodities.get("beta_core")==5f&&commodities.get("gamma_core")==gammas,"a ship with a core must have it removed first; nothing consumed");
+  Ship human=new Ship("human",HullSize.CRUISER);human.captain=person(true);
+  ok(AiCores.install(human.api,"gamma_core")!=null&&commodities.get("gamma_core")==gammas,"human-crewed ships cannot take a core");
+  Ship officer=autoShip("officer");officer.captain=person(false);
+  ok(AiCores.install(officer.api,"gamma_core").contains("officer")&&officer.captain.getAICoreId()==null,"an officer is never replaced by a core");
+  Ship other=autoShip("other");
+  commodities.put("junk",4f);ok(AiCores.install(other.api,"junk").contains("not an AI core")&&AiCores.install(other.api,"not_a_core")!=null&&AiCores.install(null,"gamma_core")!=null,"non-cores and no ship are refused");
+  ok(AiCores.install(other.api,"omega_core").contains("no Omega Core")&&AiCores.install(other.api,"gamma_core")==null,"a core you do not have is refused; one you have works");
+  commodities.put("beta_core",0f);ok(AiCores.install(autoShip("o2").api,"beta_core")!=null,"zero in cargo refused");
+  AiCores.factory=id->{throw new RuntimeException("boom");};float before=commodities.get("gamma_core");
+  ok(AiCores.install(other.api,"gamma_core")!=null&&commodities.get("gamma_core")==before,"a failing factory consumes nothing");
+  AiCores.factory=id->person(false);ok(AiCores.install(autoShip("o3").api,"gamma_core")!=null&&commodities.get("gamma_core")==before,"a captain that is not a core is rejected, nothing consumed");
+  AiCores.factory=id->new Core(id,"Fresh","graphics/portraits/core_generic.png","steady").api;
+  // Remove: returns the core, detaches the personality, keeps subroutines.
+  AiPersonality.Person p=make("gamma_core","Verity",gp(4),"steady");days(3);int sets=AiSub.state().records.size();
+  ok(AiPersonality.invoke(p.id,s.api)==null&&"Verity".equals(s.captain.getNameString()),"personality invoked on the installed core");
+  float stock=commodities.get("gamma_core");
+  ok(AiCores.remove(s.api)==null&&commodities.get("gamma_core")==stock+1,"removing returns the core to cargo");
+  ok(s.captain==null&&!AiSub.eligibleShip(s.api)&&p.status.equals(AiPersonality.ROSTER)&&AiPersonality.get(p.id)==p,"the ship has no captain and the personality is back on the roster");
+  ok(AiSub.state().records.size()==sets,"subroutine records are preserved when the core is removed");
+  ok(AiCores.remove(s.api)!=null&&AiCores.remove(null)!=null,"nothing to remove is refused");
+  commodities.put("alpha_core",1f);ok(AiCores.install(s.api,"alpha_core")==null&&"alpha_core".equals(s.captain.getAICoreId()),"a different core type can then be installed");
+  Ship cargoLess=autoShip("nocargo");persistent.remove("x");
+  String src=new String(java.nio.file.Files.readAllBytes(new java.io.File("src/kete/fo/CrewBoard.java").toPath()),"UTF-8");
+  ok(src.contains("aic:install:")&&src.contains("aic:remove")&&src.contains("Invoked personalities")&&src.contains("Available personalities")&&src.contains("AI cores in cargo"),"Intel screen shows core install/remove and both personality lists");
+ }
+
  static void tabs()throws Exception{
   String src=new String(java.nio.file.Files.readAllBytes(new java.io.File("src/kete/fo/CrewBoard.java").toPath()),"UTF-8");
   ok(src.contains("\"tab:ai\"")&&src.contains("\"AI Ships\"")&&src.contains("createAiDescription"),"AI Ships tab is wired");
@@ -168,7 +206,7 @@ public class AiPersonalityTests extends AiSubroutineTests {
  }
 
  public static void main(String[] args)throws Exception{
-  init();classification();generating();invokeAndDetach();rules();reconcileRules();lossAndStorage();duplicateClaims();savedState();tabs();
+  init();classification();generating();invokeAndDetach();rules();reconcileRules();lossAndStorage();duplicateClaims();savedState();tabs();cores();
   System.out.println("PASS: "+checks+" ai personality checks");
  }
 }

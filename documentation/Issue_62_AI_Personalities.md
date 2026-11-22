@@ -24,6 +24,16 @@ Refs #62 (child of #55; design in `Issue_55_AI_Personalities_Design.md`). No ver
 - **Copies and orphans:** a captain carrying an id it does not own (a duplicate claim, or a deleted record) is cleaned; the owner keeps the personality.
 - Save data: `nc_ai_personalities_v1` in the sector persistent data (plain XStream-safe fields, versioned, repaired on load, history capped at 20 entries each).
 
+## Cores from the Intel screen (added after review)
+
+The AI Ships tab also manages the **physical cores**, not just personalities.
+
+- The right pane shows "AI cores in cargo" (counts per type, including modded cores).
+- A ship with no core shows **Install <core>** buttons, one per type you hold. Installing takes one core from cargo and makes a core captain through the game's own core plugin, so portrait variety and modded cores apply. It is refused if the ship is not an automated hull (AI cores cannot captain human-crewed ships), if an officer is already captain (never replaced), if a core is already installed (remove it first) or if you hold none.
+- A ship with a core shows **Remove <core> (return to cargo)**. The core goes back to cargo, any personality on it returns to the roster, and Subroutine sets are preserved and go inactive (as before).
+- **Invoked personalities** is a list of every active personality with its ship, core type and temperament, with a button that selects that ship. **Available personalities** lists the rest.
+- Core detection: the four vanilla ids, any commodity tagged `ai_core`, and any commodity whose id ends `_core`. The `ai_core` tag is an assumption (no game data here); the id rule covers modded cores such as Seraph either way.
+
 ## Not in this issue
 
 - Subroutines are **not** re-bound yet (#63): they stay keyed by ship + core type, and a test confirms invoking and detaching leave Subroutine records untouched.
@@ -36,15 +46,17 @@ Portraits and temperaments come from the #49 tier pools and personality table, s
 
 ## Verification performed
 
-- `AiPersonalityTests` (139 checks): classification and the two tab lists (no ship in both); candidates (three distinct, tier portraits, table temperaments, modded types, uniqueness, unused first); invoke/detach (overlay, restore, no cargo or credit change); single assignment, compatibility, refusals; reconcile (core replaced, type changed, core removed, overlay reapplied); ship loss with the 3-check debounce, storage and unknown storage; Subroutine records untouched; duplicate and orphaned claims; save round trip and repair; tab wiring.
-- Mutation-checked (each makes the suite fail): automated or AI-core classification dropped, double assignment, core type ignored, no restore on detach, detach deleting, no debounce, storage or unknown treated as loss, loss leaving it active, replaced core keeping the lock, duplicate claims kept, overlay name not applied, precheck dropped, history uncapped, temperament not from the table, tab split not applied.
+- `AiPersonalityTests` (159 checks): classification and the two tab lists (no ship in both); candidates (three distinct, tier portraits, table temperaments, modded types, uniqueness, unused first); invoke/detach (overlay, restore, no cargo or credit change); single assignment, compatibility, refusals; reconcile (core replaced, type changed, core removed, overlay reapplied); ship loss with the 3-check debounce, storage and unknown storage; Subroutine records untouched; duplicate and orphaned claims; save round trip and repair; tab wiring; core install/remove (cargo accounting, refusals, failing factory consumes nothing, personality and subroutines on removal, Intel wiring).
+- Mutation-checked (each makes the suite fail): automated or AI-core classification dropped, double assignment, core type ignored, no restore on detach, detach deleting, no debounce, storage or unknown treated as loss, loss leaving it active, replaced core keeping the lock, duplicate claims kept, overlay name not applied, precheck dropped, history uncapped, temperament not from the table, tab split not applied; core not consumed or not returned, human ships taking cores, officer replaced, double core, no cargo check, consume-before-success, non-core captain accepted, unknown id accepted, personality kept on removal, empty types listed.
 - Full sweep: same 18 pre-existing failures as `main`. Compiles with `--release 8`. Jar rebuilt with `build.sh`.
 
 ## Not verified (no game engine launched)
 
-How the AI Ships tab and the personality panel draw and lay out; the clickability of the new buttons and rows; whether the vanilla core captain accepts a new name and portrait and keeps them across save/load, Refit and the fleet screen; whether removing and reinstalling a core makes a new person object (the design does not depend on it); the real storage lookup; behaviour with other mods touching AI captains.
+How the AI Ships tab and the personality panel draw and lay out; the clickability of the new buttons and rows; whether the vanilla core captain accepts a new name and portrait and keeps them across save/load, Refit and the fleet screen; whether installing through the core plugin and `setCaptain` behaves like the vanilla assign dialog (fleet sync, CR), the `ai_core` commodity tag, whether removing and reinstalling a core makes a new person object (the design does not depend on it); the real storage lookup; behaviour with other mods touching AI captains.
 
 ## In-game checklist
+
+0. Carry a Gamma and a Beta core. AI Ships > an automated ship with no core: Install buttons list them; installing takes one from cargo and the ship shows the core. Remove returns it to cargo. A human-crewed ship never appears there.
 
 1. Open Intel > Command Crew: four tabs. Fleet & Crew lists only human-crewed ships; AI Ships lists automated ships and AI-captained ships, none in both.
 2. AI Ships > select an AI-captained ship > Invoke personality... > Generate new: three choices with portraits; Choose one. The captain's name and portrait change everywhere (fleet screen, Refit, tooltip, combat) and stay after save/load.

@@ -28,7 +28,7 @@ public class AiSubroutineTests extends BridgeCrewTests {
   return proxy(PersonAPI.class,(n,t,a)->{if(n.equals("getId")||n.equals("getNameString"))return id;if(n.equals("isAICore"))return grade!=null;if(n.equals("getAICoreId"))return grade;if(n.equals("getMemoryWithoutUpdate"))return mem;return null;});
  }
  static CargoAPI cargo(){
-  return proxy(CargoAPI.class,(n,t,a)->{if(n.equals("getCredits"))return wallet;if(n.equals("getCommodityQuantity"))return commodities.containsKey(a[0])?commodities.get(a[0]):0f;if(n.equals("removeCommodity")){commodities.put((String)a[0],commodities.get(a[0])-((Number)a[1]).floatValue());return null;}return null;});
+  return proxy(CargoAPI.class,(n,t,a)->{if(n.equals("getCredits"))return wallet;if(n.equals("getCommodityQuantity"))return commodities.containsKey(a[0])?commodities.get(a[0]):0f;if(n.equals("addCommodity")){commodities.put((String)a[0],(commodities.containsKey(a[0])?commodities.get(a[0]):0f)+((Number)a[1]).floatValue());return null;}if(n.equals("removeCommodity")){commodities.put((String)a[0],commodities.get(a[0])-((Number)a[1]).floatValue());return null;}return null;});
  }
  /** Sector whose clock treats 1 unit of campaign time as 1 day and whose UI records messages. */
  static void world(){
