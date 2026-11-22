@@ -195,10 +195,10 @@ public class CrewBoard extends BaseIntelPlugin {
    if(face!=null){try{TooltipMakerAPI cp=row.createUIElement(FACE_LIST,FACE_LIST,false);cp.addImage(face,FACE_LIST,FACE_LIST,0);row.addUIElement(cp).inTL(4,6);}catch(RuntimeException unloadable){/* no portrait: row still works */}}
    float textX=FACE_LIST+14;
    TooltipMakerAPI txt=row.createUIElement(leftW-textX-90,rowH-8,false);txt.setParaFontVictor14();
-   OfficerRow.text(txt,pers!=null?pers.name:core?"Unbound "+AiSub.coreName(m.getCaptain().getAICoreId()):"No core",0);
+   OfficerRow.text(txt,pers!=null?pers.name:core?(AiPersonality.named(m)?m.getCaptain().getNameString():"Unbound "+AiSub.coreName(m.getCaptain().getAICoreId())):"No core",0);
    OfficerRow.text(txt,m.getShipName()+" - "+m.getHullSpec().getHullNameWithDashClass(),1);
    int wait=AiPersonality.daysLeft(m);
-   OfficerRow.text(txt,pers!=null?(pers.temperament==null?"":pers.temperament):wait>0?"Personality in "+wait+" d":wait==0?"Personality ready":"",1);
+   OfficerRow.text(txt,pers!=null?(pers.temperament==null?"":pers.temperament):wait>0?"Personality in "+wait+" d":wait==0?"Personality ready":AiPersonality.named(m)?"Named character":"",1);
    row.addUIElement(txt).inTL(textX,4);
    TooltipMakerAPI cnt=row.createUIElement(80,24,false);cnt.setParaFontVictor14();OfficerRow.text(cnt,core?"AI "+AiSub.count(m)+"/"+AiSub.MAX_SUBS:AiSub.hasSets(m)?"AI off":"",0);row.addUIElement(cnt).inTL(leftW-100,rowH/2-10);
    left.addCustom(row,3);
@@ -250,6 +250,8 @@ public class CrewBoard extends BaseIntelPlugin {
   if(p!=null){
    face(right,p.portrait!=null?p.portrait:ship.getCaptain().getPortraitSprite(),FACE_MAIN,p.name,core+" | "+(p.temperament==null?"own temperament":p.temperament)+" | "+AiPersonality.flavour(p.temperament));
    buttons.add(right,"Detach personality","aip:detach",160,24,4);
+  }else if(AiPersonality.named(ship)){
+   face(right,ship.getCaptain().getPortraitSprite(),FACE_MAIN,ship.getCaptain().getNameString(),core+" | named character: keeps its own personality. Subroutines develop as for any AI core.");
   }else{
    face(right,ship.getCaptain().getPortraitSprite(),FACE_MAIN,"Unbound "+core,"This core wears its default captain portrait until a personality is invoked or develops.");
    int left=AiPersonality.daysLeft(ship);

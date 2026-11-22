@@ -85,7 +85,7 @@ public class AiVarietyTests extends BridgeCrewTests {
   ShipAPI plain=ship(c.api,false,false,false,"none");int before=shipAiCalls;
   PluginPick<ShipAIPlugin> pick=AiVariety.pickShipAI(null,plain);ok(pick!=null&&pick.priority==PickPriority.MOD_SET&&shipAiCalls==before+1&&"reckless".equals(lastConfig.personalityOverride),"a personality's temperament drives the combat AI at MOD_SET");
   Core plainCore=new Core("gamma_core");ok(AiVariety.pickShipAI(null,ship(plainCore.api,false,false,false,"none"))==null,"an unbound core keeps vanilla combat AI");
-  Core modded=new Core("rat_chronos_core");modded.mem.put(AiPersonality.NPC_TEMP,"timid");ok(AiVariety.pickShipAI(null,ship(modded.api,false,false,false,"none"))!=null&&"timid".equals(lastConfig.personalityOverride),"modded core personalities drive combat too");
+  Core modded=new Core("rat_chronos_core");modded.mem.put(AiPersonality.NPC_TEMP,"reckless");ok(AiVariety.pickShipAI(null,ship(modded.api,false,false,false,"none"))!=null&&"reckless".equals(lastConfig.personalityOverride),"modded core personalities drive combat too");
   ok(AiVariety.pickShipAI(null,ship(c.api,true,false,false,"none"))==null,"fighters excluded");
   ok(AiVariety.pickShipAI(null,ship(c.api,false,true,false,"none"))==null,"stations excluded");
   ok(AiVariety.pickShipAI(null,ship(c.api,false,false,true,"none"))==null,"modules excluded");
@@ -123,9 +123,9 @@ public class AiVarietyTests extends BridgeCrewTests {
   ok(AiVariety.poolFor("rat_chronos_core").size()==12&&AiVariety.poolFor("gamma_core").size()==20&&AiVariety.poolFor("unknown_core").isEmpty()&&AiVariety.poolFor(null).isEmpty(),"poolFor covers tiers, modded pools and unknown cores");
   Set<String> seenTemps=new HashSet<String>();
   for(Iterator<?> it=pools.keys();it.hasNext();){String pool=(String)it.next();boolean hot=false,calm=false;
-   for(String p:AiVariety.pools.get(pool)){String t=AiVariety.temperamentOf(p);ok(t!=null&&AiVariety.validPersonality(t),"modded portrait has a valid temperament: "+p);seenTemps.add(t);hot|=t.equals("aggressive")||t.equals("reckless");calm|=t.equals("steady")||t.equals("cautious")||t.equals("timid");}
-   ok(hot&&calm,"pool offers both an aggressive/reckless and a steady/cautious/timid portrait: "+pool);}
-  ok(seenTemps.size()==5&&AiVariety.moddedTemperaments.size()==152,"all five temperaments used; 152 modded portraits assigned");
+   for(String p:AiVariety.pools.get(pool)){String t=AiVariety.temperamentOf(p);ok(t!=null&&AiVariety.validPersonality(t),"modded portrait has a valid temperament: "+p);seenTemps.add(t);hot|=t.equals("aggressive")||t.equals("reckless");calm|=t.equals("steady")||t.equals("cautious");}
+   ok(hot&&calm,"pool offers both an aggressive/reckless and a steady/cautious portrait: "+pool);}
+  ok(seenTemps.size()==4&&!seenTemps.contains("timid")&&AiVariety.moddedTemperaments.size()==152,"all five temperaments used; 152 modded portraits assigned");
   ok("steady".equals(AiVariety.temperamentOf("graphics/portraits/rat_core_variety/chronos/chronos_01.png"))&&"reckless".equals(AiVariety.temperamentOf("graphics/portraits/rat_core_variety/chronos/chronos_10.png"))&&AiVariety.temperamentOf("graphics/portraits/other.png")==null,"spot checks of the table");
   // A modded file without a full temperament table disables the modded pools.
   JSONObject cut=new JSONObject(read(AiVariety.MODDED));cut.getJSONObject("temperaments").remove("graphics/portraits/mpv/annex/annex_10.png");final String cutText=cut.toString();
@@ -134,6 +134,8 @@ public class AiVarietyTests extends BridgeCrewTests {
   // A broken modded config disables only the modded pools.
   Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("loadJSON")?((String)a[0]).equals(AiVariety.MODDED)?json("{\"pools\":{\"x\":[]},\"corePools\":{}}"):json(read((String)a[0])):null));
   AiVariety.load();ok(AiVariety.pools.isEmpty()&&AiVariety.corePools.isEmpty()&&AiVariety.personalities.size()==60,"a bad modded pool file disables the modded pools only");
+  ok(AiVariety.named("sierra_core")&&AiVariety.named("seraph_core")&&!AiVariety.named("gamma_core"),"named cores fall back to the default list when the modded file is bad");
+  ok(AiVariety.TEMPERAMENTS.length==4&&!Arrays.asList(AiVariety.TEMPERAMENTS).contains("timid")&&!AiVariety.validPersonality("timid"),"timid is not a valid temperament");
   // The modded portraits are only for AI: nowhere in the human portrait sources.
   for(Iterator<?> it=pools.keys();it.hasNext();){String pool=(String)it.next();for(String src:new String[]{"data/config/kete_portrait_sources.json"})if(new File(src).isFile())ok(!read(src).contains("portraits/mpv/"+pool+"/")&&!read(src).contains("rat_core_variety"),"human sources never name AI pool "+pool);}
  }

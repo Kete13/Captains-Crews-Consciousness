@@ -255,7 +255,7 @@ public class AiSub {
  /** Weight 0 means incompatible. Tactical, Navigation and Repair/Resource always leave three options. */
  public static Map<Spec,Float> weights(Profile p){
   Map<Spec,Float> w=new EnumMap<Spec,Float>(Spec.class);
-  boolean bold="aggressive".equals(p.personality)||"reckless".equals(p.personality),careful="cautious".equals(p.personality)||"steady".equals(p.personality)||"timid".equals(p.personality);
+  boolean bold="aggressive".equals(p.personality)||"reckless".equals(p.personality),careful="cautious".equals(p.personality)||"steady".equals(p.personality);
   float tactical=p.civilian?0:10f*(bold?1.6f:1f);
   float nav=6f*(p.speed>=120?2f:p.speed>0&&p.speed<60?.5f:1f);
   float repair=6f*(p.armor>=700?1.5f:1f)*(careful?1.5f:1f);

@@ -30,7 +30,9 @@ public final class AiVariety {
  public static final String STANDALONE="ai_officer_portrait_variety",MOD="legendary_hero_hulls";
  public static final String PREFIX="graphics/portraits/ai_variety/",CONFIG="data/config/kete_ai_portrait_personalities.json",MODDED="data/config/kete_ai_core_portraits.json";
  public static final String[] TIERS={"gamma","beta","alpha"};
- public static final String[] TEMPERAMENTS={"timid","cautious","steady","aggressive","reckless"};
+ public static final String[] TEMPERAMENTS={"cautious","steady","aggressive","reckless"};
+ /** Timid was removed: older saves and tables that still say timid read as cautious. */
+ public static String normalise(String temperament){return "timid".equals(temperament)?"cautious":temperament;}
  public static final int PER_TIER=20;
 
  // ---- state (reset on every load) ---------------------------------------------------------------
@@ -39,6 +41,7 @@ public final class AiVariety {
  static final Map<String,String> corePools=new LinkedHashMap<String,String>();
  static final Map<String,List<String>> pools=new LinkedHashMap<String,List<String>>();
  static final Map<String,String> moddedTemperaments=new HashMap<String,String>();
+ static final Set<String> namedIds=new HashSet<String>(),namedTokens=new HashSet<String>();
  static final Set<String> loaded=new HashSet<String>();
  static boolean master=true,personalityOn=true,combatOn=true,debug=false;
  static boolean standaloneReported;
@@ -47,7 +50,7 @@ public final class AiVariety {
  static java.util.function.Supplier<Boolean> standalone=new java.util.function.Supplier<Boolean>(){public Boolean get(){try{return Global.getSettings().getModManager().isModEnabled(STANDALONE);}catch(Throwable t){return false;}}};
 
  // ---- configuration -----------------------------------------------------------------------------
- static void defaults(){personalities.clear();coreTiers.clear();corePools.clear();pools.clear();moddedTemperaments.clear();coreTiers.put("gamma_core","gamma");coreTiers.put("beta_core","beta");coreTiers.put("alpha_core","alpha");}
+ static void defaults(){personalities.clear();coreTiers.clear();corePools.clear();pools.clear();moddedTemperaments.clear();namedIds.clear();namedTokens.clear();namedTokens.add("sierra");namedTokens.add("seraph");coreTiers.put("gamma_core","gamma");coreTiers.put("beta_core","beta");coreTiers.put("alpha_core","alpha");}
  /**
   * Reads the temperament table, tier map and the modded pools. A bad temperament table disables temperaments only; a bad modded
   * pool file disables only the modded pools. Portraits and everything else keep working.
@@ -79,6 +82,13 @@ public final class AiVariety {
    for(List<String> list:readPools.values())for(String path:list)if(!readTemps.containsKey(path))throw new IllegalArgumentException("Missing temperament: "+path);
    pools.putAll(readPools);corePools.putAll(readCores);moddedTemperaments.putAll(readTemps);
   }catch(Exception ex){pools.clear();corePools.clear();moddedTemperaments.clear();Global.getLogger(AiVariety.class).error("Modded AI core portraits disabled: invalid config",ex);}
+  try{
+   JSONObject config=Global.getSettings().loadJSON(MODDED,MOD);
+   Set<String> ids=new HashSet<String>(),tokens=new HashSet<String>();
+   JSONArray a=config.optJSONArray("namedCoreIds");if(a!=null)for(int i=0;i<a.length();i++)ids.add(a.getString(i));
+   JSONArray b=config.optJSONArray("namedCoreTokens");if(b!=null)for(int i=0;i<b.length();i++)tokens.add(b.getString(i).toLowerCase());
+   if(b!=null||a!=null){namedIds.clear();namedTokens.clear();namedIds.addAll(ids);namedTokens.addAll(tokens);}
+  }catch(Exception ex){Global.getLogger(AiVariety.class).error("Named AI cores list unreadable, using the default (Sierra, Seraph)",ex);}
   readSettings();
  }
  static void readSettings(){master=flag("kete_aipv_enabled",true);personalityOn=flag("kete_aipv_personality",true);combatOn=flag("kete_aipv_combat",true);debug=flag("kete_aipv_debug",false);}
@@ -90,6 +100,16 @@ public final class AiVariety {
  /** All 20 portrait paths of a vanilla tier, in order. */
  public static List<String> tierPortraits(String tier){List<String> out=new ArrayList<String>();if(Arrays.asList(TIERS).contains(tier))for(int i=1;i<=PER_TIER;i++)out.add(path(tier,i));return out;}
  public static String tier(String coreId){return coreId==null?null:coreTiers.get(coreId);}
+ /**
+  * Named characters (for example Sierra and Seraph) are people in their own right: they keep their own name, portrait and
+  * temperament and never develop a personality. Subroutines are unaffected. Matched by core id or by a token inside the id.
+  */
+ public static boolean named(String coreId){
+  if(coreId==null)return false;String id=coreId.toLowerCase();
+  if(namedIds.contains(coreId))return true;
+  for(String token:namedTokens)if(!token.isEmpty()&&id.contains(token))return true;
+  return false;
+ }
  public static boolean supported(String coreId){return tier(coreId)!=null;}
  /** Portraits a personality on this core type may wear: its tier, or its modded pool; empty keeps the core's default portrait. */
  public static List<String> poolFor(String coreId){
