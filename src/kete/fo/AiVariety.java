@@ -33,6 +33,7 @@ public final class AiVariety {
  public static final String[] TEMPERAMENTS={"cautious","steady","aggressive","reckless"};
  /** Timid was removed: older saves and tables that still say timid read as cautious. */
  public static String normalise(String temperament){return "timid".equals(temperament)?"cautious":temperament;}
+ /** The original pack had this many portraits per tier; later additions continue the numbering, so a tier may hold more. */
  public static final int PER_TIER=20;
 
  // ---- state (reset on every load) ---------------------------------------------------------------
@@ -41,6 +42,7 @@ public final class AiVariety {
  static final Map<String,String> corePools=new LinkedHashMap<String,String>();
  static final Map<String,List<String>> pools=new LinkedHashMap<String,List<String>>();
  static final Map<String,String> moddedTemperaments=new HashMap<String,String>();
+ static final Map<String,Integer> tierSizes=new HashMap<String,Integer>();
  static final Set<String> namedIds=new HashSet<String>(),namedTokens=new HashSet<String>(),namedNames=new HashSet<String>();
  static final Set<String> loaded=new HashSet<String>();
  static boolean master=true,personalityOn=true,combatOn=true,debug=false;
@@ -50,7 +52,7 @@ public final class AiVariety {
  static java.util.function.Supplier<Boolean> standalone=new java.util.function.Supplier<Boolean>(){public Boolean get(){try{return Global.getSettings().getModManager().isModEnabled(STANDALONE);}catch(Throwable t){return false;}}};
 
  // ---- configuration -----------------------------------------------------------------------------
- static void defaults(){personalities.clear();coreTiers.clear();corePools.clear();pools.clear();moddedTemperaments.clear();namedIds.clear();namedTokens.clear();namedNames.clear();namedTokens.add("sierra");namedNames.add("sierra");namedNames.add("seraph");namedNames.add("sierra-nought-bravo");namedNames.add("ardent-annex-seraph");coreTiers.put("gamma_core","gamma");coreTiers.put("beta_core","beta");coreTiers.put("alpha_core","alpha");}
+ static void defaults(){personalities.clear();coreTiers.clear();corePools.clear();pools.clear();moddedTemperaments.clear();tierSizes.clear();namedIds.clear();namedTokens.clear();namedNames.clear();namedTokens.add("sierra");namedNames.add("sierra");namedNames.add("seraph");namedNames.add("sierra-nought-bravo");namedNames.add("ardent-annex-seraph");coreTiers.put("gamma_core","gamma");coreTiers.put("beta_core","beta");coreTiers.put("alpha_core","alpha");}
  /**
   * Reads the temperament table, tier map and the modded pools. A bad temperament table disables temperaments only; a bad modded
   * pool file disables only the modded pools. Portraits and everything else keep working.
@@ -66,9 +68,11 @@ public final class AiVariety {
    JSONObject tiers=config.optJSONObject("coreTiers");
    Map<String,String> readTiers=new LinkedHashMap<String,String>();
    if(tiers!=null)for(Iterator<?> keys=tiers.keys();keys.hasNext();){String core=(String)keys.next();String tier=tiers.getString(core);if(!Arrays.asList(TIERS).contains(tier))throw new IllegalArgumentException("Unknown portrait tier: "+tier);readTiers.put(core,tier);}
-   personalities.putAll(read);coreTiers.putAll(readTiers);
+   Map<String,Integer> sizes=new HashMap<String,Integer>();
+   for(String tier:TIERS){int n=PER_TIER;while(read.containsKey(fileName(tier,n+1)))n++;sizes.put(tier,n);}
+   personalities.putAll(read);coreTiers.putAll(readTiers);tierSizes.putAll(sizes);
   }catch(Exception ex){
-   personalities.clear();coreTiers.clear();coreTiers.put("gamma_core","gamma");coreTiers.put("beta_core","beta");coreTiers.put("alpha_core","alpha");
+   personalities.clear();coreTiers.clear();tierSizes.clear();coreTiers.put("gamma_core","gamma");coreTiers.put("beta_core","beta");coreTiers.put("alpha_core","alpha");
    Global.getLogger(AiVariety.class).error("AI portrait temperaments disabled: invalid config",ex);
   }
   try{
@@ -98,8 +102,10 @@ public final class AiVariety {
 
  public static String fileName(String tier,int index){return tier+"_"+(index<10?"0":"")+index+".png";}
  public static String path(String tier,int index){return PREFIX+tier+"/"+fileName(tier,index);}
- /** All 20 portrait paths of a vanilla tier, in order. */
- public static List<String> tierPortraits(String tier){List<String> out=new ArrayList<String>();if(Arrays.asList(TIERS).contains(tier))for(int i=1;i<=PER_TIER;i++)out.add(path(tier,i));return out;}
+ /** Size of a tier: the original 20 plus every contiguous addition listed in the temperament table. */
+ public static int tierSize(String tier){Integer n=tierSizes.get(tier);return n==null?PER_TIER:n;}
+ /** Every portrait path of a vanilla tier, in order. */
+ public static List<String> tierPortraits(String tier){List<String> out=new ArrayList<String>();if(Arrays.asList(TIERS).contains(tier))for(int i=1;i<=tierSize(tier);i++)out.add(path(tier,i));return out;}
  public static String tier(String coreId){return coreId==null?null:coreTiers.get(coreId);}
  /**
   * Named characters (for example Sierra and Seraph) are people in their own right: they keep their own name, portrait and
