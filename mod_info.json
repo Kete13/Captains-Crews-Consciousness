@@ -1,9 +1,9 @@
 {
   "id": "legendary_hero_hulls",
-  "name": "Notable Crews",
+  "name": "Captains, Crews & Consciousness",
   "author": "Kete",
   "version": "0.23.0",
-  "description": "Notable captains, ships and missions; first officers with remembered captain familiarity; NPC shipboard crews; named senior specialists and personal conversations.",
+  "description": "Notable and junior captains, unique ships and recruitment missions; command crews with specialisations, familiarity, conversations and personal histories; AI personalities and subroutines.",
   "gameVersion": "0.98.5a-RC8",
   "modPlugin": "legendaryhulls.HeroPlugin",
   "jars": [
@@ -16,4 +16,3 @@
     }
   ]
 }
-
