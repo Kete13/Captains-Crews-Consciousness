@@ -17,13 +17,13 @@ public class FleetCommandTests extends BridgeCrewTests{
   void newCaptain(){final String cid="c"+(ids++);final String nm="Cap "+name;captain=proxy(PersonAPI.class,(n,t,a)->{if(n.equals("getId"))return cid;if(n.equals("getNameString"))return nm;if(n.equals("isAICore"))return ai;if(n.equals("isPlayer"))return player;if(n.equals("isDefault"))return def;if(n.equals("getPortraitSprite"))return "graphics/portraits/"+nm+".png";return null;});}
  }
  static class H implements FleetCommand.Handle{
-  com.fs.starfarer.api.campaign.SectorEntityToken token;boolean alive=true,arrived,near,docked,engage=true;FleetComms.Link link=FleetComms.UP;FleetDoctrine.Threat threat=FleetDoctrine.Threat.NONE;FleetDoctrine.Condition cond=FleetDoctrine.Condition.FINE;String personality="steady";FleetCommand.Place fallback=new FleetCommand.Place("home","Home Port");float resupplyCost=1000;boolean seeking;int visits;String lastKind,lastTarget;FleetCommand.Outcome outcome=new FleetCommand.Outcome(true,"Salvaged Wreck: 3 supplies.","3 supplies");FleetCommand.Position pos=new FleetCommand.Position("sys","Test system",10f,20f);List<FleetMemberAPI> members=new ArrayList<FleetMemberAPI>();FleetCommand.Place dest;int holds;String where="Test system";
+  com.fs.starfarer.api.campaign.SectorEntityToken token;boolean alive=true,arrived,near,docked,engage=true;FleetComms.Link link=FleetComms.UP;FleetDoctrine.Threat threat=FleetDoctrine.Threat.NONE;FleetDoctrine.Condition cond=FleetDoctrine.Condition.FINE;String personality="steady";FleetCommand.Place fallback=new FleetCommand.Place("home","Home Port");float resupplyCost=1000;boolean seeking;float lastMax;int visits;String lastKind,lastTarget;FleetCommand.Outcome outcome=new FleetCommand.Outcome(true,"Salvaged Wreck: 3 supplies.","3 supplies");FleetCommand.Position pos=new FleetCommand.Position("sys","Test system",10f,20f);List<FleetMemberAPI> members=new ArrayList<FleetMemberAPI>();FleetCommand.Place dest;int holds;String where="Test system";
   public boolean alive(){return alive;}public List<FleetMemberAPI> members(){return new ArrayList<FleetMemberAPI>(members);}public boolean arrived(){return arrived;}
   public void sendTo(FleetCommand.Place p){dest=p;arrived=false;}public void hold(){holds++;dest=null;}public boolean nearPlayer(){return near;}public String where(){return where;}public com.fs.starfarer.api.campaign.SectorEntityToken token(){return token;}
   public FleetComms.Link link(){return link;}public FleetDoctrine.Threat threat(){return threat;}public FleetDoctrine.Condition condition(){return cond;}public String personality(){return personality;}
   public FleetCommand.Place fallback(){return fallback;}public boolean docked(){return docked;}public void posture(boolean e){engage=e;}public void seek(boolean on){seeking=on;}
   public FleetCommand.Outcome visit(String kind,String id){visits++;lastKind=kind;lastTarget=id;return outcome;}public FleetCommand.Position position(){return pos;}
-  public float resupply(float max){float spent=Math.min(max,resupplyCost);cond=FleetDoctrine.Condition.FINE;return spent;}
+  public float resupply(float max){lastMax=max;float spent=Math.min(max,resupplyCost);cond=FleetDoctrine.Condition.FINE;return spent;}
   public boolean returnToPlayer(){player.addAll(members);members.clear();alive=false;return true;}
  }
  static List<FleetMemberAPI> player;static FleetMemberAPI flagship;static float credits;static boolean enabled,spawnFails,spawnThrows;static long clock;
@@ -486,6 +486,8 @@ public class FleetCommandTests extends BridgeCrewTests{
   int mark=world.indexOf("e.getMemoryWithoutUpdate().set(DONE_KEY,true);\n   member.getRepairTracker()"),addm=world.indexOf("fleet.getFleetData().addFleetMember(member);\n   legendaryhulls.HeroOwnership.mark");
   ok(mark>0&&addm>mark,"a wreck is flagged done before its ship is added to the fleet, so it can be recovered once");
   ok(world.contains("e.isExpired()||e.getMemoryWithoutUpdate().getBoolean(DONE_KEY))return \"gone\""),"a recovered, expired or flagged wreck counts as gone");
+  ok(world.contains("provision(player,fleet)")&&world.contains("player.getCargo().removeSupplies")||world.contains("from.getCargo().removeSupplies(supplies)"),"a new fleet is provisioned from the player's cargo, not created from nothing");
+  ok(!world.contains("getMaxCapacity()*.7f-cargo.getSupplies()")&&!world.contains("cargo.getMaxFuel()-cargo.getFuel()")&&world.contains("supplyTarget(fleet)-cargo.getSupplies()")&&world.contains("fuelTarget(fleet)-cargo.getFuel()"),"resupply tops up to a month of supplies and a quarter tank, not to full");
   ok(world.contains("people().remove(personId)")&&world.contains("getNumNonMercOfficers(player)>=Misc.getMaxOfficers(player)"),"officers are handed over once and only if there is room");
  }
 
@@ -567,6 +569,14 @@ public class FleetCommandTests extends BridgeCrewTests{
   float before=f.budget;h.arrived=true;h.docked=true;FleetCommand.advance(1);
   ok(h.cond==FleetDoctrine.Condition.FINE&&f.budget<before-10&&said(f,"Resupplied"),"it buys supplies at the market, paid from its own budget");
   ok(FleetCommand.TRAVELLING.equals(f.status)&&h.dest==places.get(1),"and returns to its objective when restocked");
+  // A stop is capped and not repeated.
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);f.budget=100000;h.cond=new FleetDoctrine.Condition(1f,1f,.05f,1f);h.resupplyCost=1e9f;FleetCommand.advance(1);h.arrived=true;h.docked=true;float b0=f.budget;
+  h.cond=new FleetDoctrine.Condition(1f,1f,.05f,1f);FleetCommand.advance(1);
+  ok(h.lastMax<=b0*FleetCommand.RESUPPLY_SHARE&&h.lastMax>=(b0-100)*FleetCommand.RESUPPLY_SHARE&&f.budget>=b0*(1-FleetCommand.RESUPPLY_SHARE)-100,"one resupply stop spends at most a quarter of the budget: asked for "+h.lastMax);
+  ok(!FleetCommand.RESUPPLYING.equals(f.status),"it carries on afterwards even if it could not afford everything");
+  h.cond=new FleetDoctrine.Condition(1f,1f,.05f,1f);float b1=f.budget;h.lastMax=-1;for(int i=0;i<5;i++)FleetCommand.advance(1);
+  ok(h.lastMax==-1&&f.budget>b1-100,"it does not go straight back for more: there is a cooldown ("+h.lastMax+")");
+  for(int i=0;i<6;i++)FleetCommand.advance(1);ok(FleetCommand.RESUPPLYING.equals(f.status)||h.lastMax>0,"after the cooldown it can resupply again");
   setup();a1=add("A");f=make(a1);h=live.get(f.id);h.cond=new FleetDoctrine.Condition(1f,1f,.05f,1f);FleetCommand.advance(1);f.budget=500;h.resupplyCost=1000;h.arrived=true;h.docked=true;
   h.cond=new FleetDoctrine.Condition(1f,1f,.05f,1f);FleetCommand.advance(1);ok(f.budget>=0,"resupply never spends more than the budget");
  }

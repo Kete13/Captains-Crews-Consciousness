@@ -35,6 +35,8 @@ Test each personality if you can (cautious, steady, aggressive, reckless officer
 - [ ] A **reckless** commander facing a much stronger enemy (about 1.75x) is still forced back, and the history says **"Survival override"**.
 - [ ] Heavily damaged ships (hulls under about 35%) force a retreat or repair trip regardless of personality, logged as a survival override.
 - [ ] After a retreat the fleet waits about a day of calm, then resumes its objective. It does not flap back and forth.
+- [ ] A new fleet is provisioned from your cargo (a message says how much). With plenty of supplies and fuel in your cargo, its first days cost only the running cost: the budget does **not** drop sharply.
+- [ ] A fleet with an empty cargo stops at a market once, buys about a month of supplies and a quarter tank, spends at most a quarter of its budget, and does not go back for 10 days.
 - [ ] Low supplies or fuel: the fleet heads to a friendly market, buys supplies and fuel and repairs there (paid from its budget), then returns to its objective.
 - [ ] Behaviour is the same in contact and out of contact (the same enemy gives the same decision).
 

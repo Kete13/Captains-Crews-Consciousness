@@ -24,6 +24,8 @@ public final class FleetCommand {
   PATROLLING="patrolling",RETREATING="retreating",RESUPPLYING="resupplying",AWAITING="awaiting_funds";
  /** Days a fleet waits at a safe place after its budget is spent before it is recalled; reminders every REMIND_DAYS; early warning at LOW_DAYS. */
  public static final float GRACE_DAYS=30f,REMIND_DAYS=5f,LOW_DAYS=10f,MIN_RESUME_DAYS=5f;
+ /** One resupply stop may spend at most this share of the remaining budget, and a fleet waits this many days before it will stop again. */
+ public static final float RESUPPLY_SHARE=.25f,RESUPPLY_COOLDOWN=10f;
  /** Days of silence before the player concludes a fleet that stopped reporting is lost. */
  public static final float SILENCE_DAYS=10f;
  public static final int ORDER_LIMIT=30;
@@ -46,7 +48,7 @@ public final class FleetCommand {
   public Map<String,String> shipNames=new LinkedHashMap<String,String>();
   /** Ships that left this fleet other than by rejoining (for the later recovery phase); ids and names only. */
   public Map<String,String> lostShips=new LinkedHashMap<String,String>();
-  public float budget,spent,rate,graceDay=-1,lastRemind;public boolean lowWarned;public long created;
+  public float budget,spent,rate,graceDay=-1,lastRemind,nextResupply;public boolean lowWarned;public long created;
   public int missing;
   public List<Event> history=new ArrayList<Event>();
   /** The standing objective ("go" or "patrol") and what to do when it is done ("hold" or "home"). */
@@ -556,17 +558,18 @@ public final class FleetCommand {
   if(RESUPPLYING.equals(f.status)){
    if(threatened&&d.action==FleetDoctrine.RETREAT){beginRetreat(f,h,d);return;}
    if(h.docked()){
-    float spent=h.resupply(f.budget);f.budget=Math.max(0,f.budget-spent);f.spent+=spent;
+    float spent=h.resupply(f.budget*RESUPPLY_SHARE);f.budget=Math.max(0,f.budget-spent);f.spent+=spent;f.nextResupply=now()+RESUPPLY_COOLDOWN;
     if(spent>0)report(f,"Resupplied and repaired for "+(int)spent+" credits.");
     FleetDoctrine.Condition after=h.condition();
-    if(FleetDoctrine.restocked(p,after)&&after.hull>=FleetDoctrine.softHull(p))resume(f,h,"Resupply complete. Resuming.");
+    boolean full=FleetDoctrine.restocked(p,after)&&after.hull>=FleetDoctrine.softHull(p);
+    resume(f,h,full?"Resupply complete. Resuming.":"Resupplied as far as the budget allows. Resuming.");
    }
    return;
   }
   boolean hunting="hunt".equals(f.objType)&&PATROLLING.equals(f.status);
   h.posture(hunting?t.ratio<FleetDoctrine.retreatRatio(p):d.engage);h.seek(hunting&&d.action==FleetDoctrine.CONTINUE);
   if(d.action==FleetDoctrine.RETREAT)beginRetreat(f,h,d);
-  else if(d.action==FleetDoctrine.RESUPPLY)beginResupply(f,h,d);
+  else if(d.action==FleetDoctrine.RESUPPLY&&now()>=f.nextResupply)beginResupply(f,h,d);
  }
  static void beginRetreat(Fleet f,Handle h,FleetDoctrine.Decision d){
   Place fb=h.fallback();f.clearDays=0;

@@ -222,7 +222,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   fleet.setNoAutoDespawn(true);
   where.spawnFleet(player,60f,60f,fleet);
   Misc.setFlagWithReason(fleet.getMemoryWithoutUpdate(),MemFlags.FLEET_DO_NOT_IGNORE_PLAYER,"kete_fc",false,-1f);
-  move(player,fleet,ships);
+  move(player,fleet,ships);provision(player,fleet);
   FleetMemberAPI lead=null;for(FleetMemberAPI m:ships)if(m.getCaptain()==commander)lead=m;
   fleet.setCommander(commander);if(lead!=null)fleet.getFleetData().setFlagship(lead);
   fleet.getFleetData().sort();fleet.forceSync();
@@ -248,6 +248,19 @@ final class FleetCommandWorld implements FleetCommand.World{
   return null;
  }
 
+ /** What a fleet should keep aboard: about a month of its supply upkeep (never more than 70% of its capacity), and a quarter of its fuel tanks. */
+ static float supplyTarget(CampaignFleetAPI fleet){
+  float monthly=0;for(FleetMemberAPI m:fleet.getFleetData().getMembersListCopy()){try{monthly+=m.getStats().getSuppliesPerMonth().getModifiedValue();}catch(RuntimeException ignored){}}
+  return Math.max(1f,Math.min(fleet.getCargo().getMaxCapacity()*.7f,monthly));
+ }
+ static float fuelTarget(CampaignFleetAPI fleet){return Math.max(1f,fleet.getCargo().getMaxFuel()*.25f);}
+ /** A new fleet is provisioned from the player's own cargo, up to what it should keep aboard. Nothing is created from nothing. */
+ static void provision(CampaignFleetAPI from,CampaignFleetAPI to){
+  float supplies=Math.min(from.getCargo().getSupplies(),supplyTarget(to)),fuel=Math.min(from.getCargo().getFuel(),fuelTarget(to));
+  if(supplies>0){from.getCargo().removeSupplies(supplies);to.getCargo().addSupplies(supplies);}
+  if(fuel>0){from.getCargo().removeFuel(fuel);to.getCargo().addFuel(fuel);}
+  if(supplies>0||fuel>0)Global.getSector().getCampaignUI().addMessage("Fleet Command: "+to.getName()+" was provisioned from your cargo with "+(int)supplies+" supplies and "+(int)fuel+" fuel.");
+ }
  static final class Handle implements FleetCommand.Handle{
   final CampaignFleetAPI fleet;Handle(CampaignFleetAPI fleet){this.fleet=fleet;}
   static final float THREAT_RANGE=2500f;
@@ -270,7 +283,7 @@ final class FleetCommandWorld implements FleetCommand.World{
    List<FleetMemberAPI> ms=members();if(ms.isEmpty())return FleetDoctrine.Condition.FINE;
    float hull=0,cr=0;for(FleetMemberAPI m:ms){hull+=m.getStatus().getHullFraction();cr+=m.getRepairTracker().getCR();}
    CargoAPI cargo=fleet.getCargo();
-   float supplies=cargo.getMaxCapacity()<=0?1f:cargo.getSupplies()/cargo.getMaxCapacity(),fuel=cargo.getMaxFuel()<=0?1f:cargo.getFuel()/cargo.getMaxFuel();
+   float supplies=cargo.getSupplies()/supplyTarget(fleet),fuel=cargo.getFuel()/fuelTarget(fleet);
    return new FleetDoctrine.Condition(hull/ms.size(),cr/ms.size(),supplies,fuel);
   }
   public String personality(){
@@ -294,7 +307,7 @@ final class FleetCommandWorld implements FleetCommand.World{
    if(dockedMarket()==null||maxCredits<=0)return 0f;
    CargoAPI cargo=fleet.getCargo();
    float supplyPrice=Global.getSettings().getCommoditySpec("supplies").getBasePrice()*1.3f,fuelPrice=Global.getSettings().getCommoditySpec("fuel").getBasePrice()*1.3f;
-   float wantSupplies=Math.max(0,cargo.getMaxCapacity()*.7f-cargo.getSupplies()),wantFuel=Math.max(0,cargo.getMaxFuel()-cargo.getFuel());
+   float wantSupplies=Math.max(0,supplyTarget(fleet)-cargo.getSupplies()),wantFuel=Math.max(0,fuelTarget(fleet)-cargo.getFuel());
    float repair=0;for(FleetMemberAPI m:members())repair+=(1f-m.getStatus().getHullFraction())*m.getBaseValue()*.1f+(m.getRepairTracker().getMaxCR()-m.getRepairTracker().getCR())*m.getBaseValue()*.05f;
    float total=wantSupplies*supplyPrice+wantFuel*fuelPrice+repair;if(total<=0)return 0f;
    float share=Math.min(1f,maxCredits/total);
