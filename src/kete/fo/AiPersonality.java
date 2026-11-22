@@ -34,6 +34,8 @@ public final class AiPersonality {
   public int missing;
   public long created;
   public List<String> history=new ArrayList<String>();
+  /** Flavour traits (text and chatter only), assigned once; null in saves from before they existed. */
+  public List<String> traits;
  }
  /** Service of one core person on one ship without a personality. The core person id is the key, so a new core starts again. */
  public static class Watch{public String person,ship;public float days;public boolean offered;}
@@ -56,6 +58,12 @@ public final class AiPersonality {
   for(Person p:s.people){if(p.history==null)p.history=new ArrayList<String>();if(p.status==null)p.status=ROSTER;p.temperament=AiVariety.normalise(p.temperament);}
   if(s.watches==null)s.watches=new ArrayList<Watch>();
   return s;
+ }
+ /** The personality's flavour traits, assigned on first use and kept (deterministic for its id, so a reload never changes them). */
+ public static List<String> traitsOf(Person p){
+  if(p==null)return new ArrayList<String>();
+  if(p.traits==null){List<String> picked=AiChatter.pickTraits(p.id);if(AiChatter.traits.isEmpty())return picked;p.traits=picked;}
+  return p.traits;
  }
  public static Person get(String id){State s=state();if(s==null||id==null)return null;for(Person p:s.people)if(id.equals(p.id))return p;return null;}
  public static List<Person> all(){State s=state();return s==null?new ArrayList<Person>():new ArrayList<Person>(s.people);}
@@ -133,7 +141,7 @@ public final class AiPersonality {
   return out;
  }
  static Person create(Candidate c,String coreType){
-  State s=state();Person p=new Person();p.id="aip_"+(s.next++);p.name=c.name;p.portrait=c.portrait;p.temperament=c.temperament;p.coreType=coreType;p.created=Global.getSector().getClock().getTimestamp();s.people.add(p);return p;
+  State s=state();Person p=new Person();p.id="aip_"+(s.next++);p.name=c.name;p.portrait=c.portrait;p.temperament=c.temperament;p.coreType=coreType;p.created=Global.getSector().getClock().getTimestamp();s.people.add(p);traitsOf(p);return p;
  }
 
  // ---- service and the development event ----------------------------------------------------------

@@ -8,7 +8,7 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 
 public class HeroPlugin extends BaseModPlugin {
-    public void onApplicationLoad() throws Exception {LegendaryCaptains.preloadPortraits();kete.fo.DossierCrew.load();kete.fo.AiVariety.load();new kete.fo.Plugin().onApplicationLoad();FiveVariants.install();}
+    public void onApplicationLoad() throws Exception {LegendaryCaptains.preloadPortraits();kete.fo.DossierCrew.load();kete.fo.AiVariety.load();kete.fo.AiChatter.load();new kete.fo.Plugin().onApplicationLoad();FiveVariants.install();}
     public void onGameLoad(boolean newGame) {
         MissionMarkers.migrateLegacyHyperspaceRelays();
         LegendaryCaptains.preloadPortraits();
@@ -46,5 +46,5 @@ public class HeroPlugin extends BaseModPlugin {
         Global.getSector().addTransientListener(ownership);
         Global.getSector().getListenerManager().addListener(ownership,true);
     }
-    public PluginPick<ShipAIPlugin> pickShipAI(FleetMemberAPI member, ShipAPI ship){return kete.fo.AiVariety.pickShipAI(member,ship);}
+    public PluginPick<ShipAIPlugin> pickShipAI(FleetMemberAPI member, ShipAPI ship){kete.fo.AiChatter.ensure();return kete.fo.AiVariety.pickShipAI(member,ship);}
 }
