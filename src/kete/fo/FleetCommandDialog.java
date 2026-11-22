@@ -85,7 +85,7 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
  private int chosenPlace=-1;
  private static final String[][] CATEGORIES={
   {"salvage","Salvage a derelict or cache","Takes an unguarded wreck or cache, including whole derelict ships."},
-  {"sweep","Sweep a system","Starts at the system's gate: finds and visits everything, salvages what is unguarded, surveys planets, lists the rest for you."},
+  {"sweep","Sweep a system","Starts at the system's jump point: finds and visits everything, salvages what is unguarded, surveys planets, lists the rest for you."},
   {"scout","Scout a place","Visit and report only; nothing is touched."},
   {"hunt","Hunt in a system","Look for hostile fleets for up to "+(int)FleetCommand.HUNT_DAYS+" days."},
   {"recover","Recover a lost ship","Bring a lost ship back from its wreck."},

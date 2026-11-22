@@ -228,18 +228,22 @@ final class FleetCommandWorld implements FleetCommand.World{
   List<FleetCommand.Place> out=new ArrayList<FleetCommand.Place>();for(StarSystemAPI s:all)out.add(new FleetCommand.Place(s.getId(),s.getName()+" ("+Math.round(Misc.getDistanceLY(player,s.getHyperspaceAnchor()))+" LY)"));
   return out;
  }
- /** Where a sweep starts: an active gate if the system has one, otherwise any gate, otherwise the jump point nearest the edge; the system centre only as a last resort. */
+ /** Where a sweep starts: the system's jump point nearest the player in hyperspace (where a fleet arriving from outside comes in); any gate, then the star, only if there is none. */
  static SectorEntityToken sweepStart(StarSystemAPI s){
-  SectorEntityToken any=null,jump=null;
-  for(SectorEntityToken e:s.getEntitiesWithTag(Tags.GATE)){if(e.isExpired())continue;if(!Entities.INACTIVE_GATE.equals(e.getCustomEntityType()))return e;if(any==null)any=e;}
-  if(any!=null)return any;
-  for(Object o:s.getEntities(com.fs.starfarer.api.campaign.JumpPointAPI.class)){SectorEntityToken e=(SectorEntityToken)o;if(!e.isExpired()&&(jump==null||e.getLocation().length()>jump.getLocation().length()))jump=e;}
-  return jump;
+  CampaignFleetAPI player=Global.getSector().getPlayerFleet();SectorEntityToken best=null;float bestD=Float.MAX_VALUE;
+  for(Object o:s.getEntities(com.fs.starfarer.api.campaign.JumpPointAPI.class)){
+   SectorEntityToken e=(SectorEntityToken)o;if(e.isExpired())continue;
+   float d=player==null?0f:Misc.getDistance(player.getLocationInHyperspace(),e.getLocationInHyperspace());
+   if(best==null||d<bestD){best=e;bestD=d;}
+  }
+  if(best!=null)return best;
+  for(SectorEntityToken e:s.getEntitiesWithTag(Tags.GATE))if(!e.isExpired())return e;
+  return null;
  }
  public FleetCommand.Place sweepPlace(String systemId){
   StarSystemAPI s=systemId==null?null:Global.getSector().getStarSystem(systemId);if(s==null)return null;
   SectorEntityToken start=sweepStart(s);
-  if(start!=null&&start.getId()!=null)return new FleetCommand.Place(start.getId(),(start.getName()==null?"the gate":start.getName())+" ("+s.getName()+")");
+  if(start!=null&&start.getId()!=null)return new FleetCommand.Place(start.getId(),(start.getName()==null?"the jump point":start.getName())+" ("+s.getName()+")");
   return new FleetCommand.Place("pos:"+s.getId()+":0:0",s.getName());
  }
  /** Everything in a system a fleet could look at, nearest the centre first; hidden things are included because the fleet finds them by going there. */

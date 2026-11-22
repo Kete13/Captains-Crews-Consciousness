@@ -121,5 +121,5 @@ Fleet page > **Mission...**
 
 ## Round 3b
 - [ ] Mission... lists kinds as separate options; each opens a tile grid with pictures; paging works; Back returns to the kinds.
-- [ ] A sweep goes to the system's gate, not the star.
+- [ ] A sweep goes to a jump point of the system, not the star.
 - [ ] If a derelict target is reported gone, the report and starsector.log say why (please send the log line). The fleet does not idle in hyperspace.

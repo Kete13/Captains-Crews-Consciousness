@@ -380,7 +380,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   ok(guard>0&&guard<gen,"unsupported targets are scouted before any loot is generated");
   int shipMark=world.indexOf("set(DONE_KEY,true);// flagged first"),shipAdd=world.indexOf("fleet.getFleetData().addFleetMember(member);\n    o.ships.add");
   ok(shipMark>0&&shipAdd>shipMark,"a derelict is flagged done before its ships are added, so its ships can only be taken once");
-  ok(world.contains("static SectorEntityToken sweepStart")&&world.contains("Tags.GATE")&&world.contains("start.getId()"),"a sweep starts from a gate (or jump point), not the star");
+  ok(world.contains("static SectorEntityToken sweepStart")&&world.contains("JumpPointAPI.class")&&world.contains("start.getId()"),"a sweep starts from a jump point, not the star");
   String dlg=AiVarietyTests.read("src/kete/fo/FleetCommandDialog.java");
   ok(dlg.contains("MissionGrid.open")&&dlg.contains("\"cat:\"+c")&&dlg.contains("catch(Throwable e)"),"missions are chosen by kind, then from a grid, with a plain list as fallback");
   ok(world.contains("never reveal story secrets")&&world.contains("storyPointRecovery"),"a sweep never reveals story-critical finds and leaves story-point recoveries to the player");

@@ -153,5 +153,5 @@ State version 3 adds wrecks, captains, per-ship records (hull, variant, captain,
 
 ## Playtest round 3 changes
 - **Missions are chosen by kind**: Mission... first lists the kinds (Salvage, Sweep, Scout, Hunt, Recover, Rescue, with counts); picking one opens a 3x3 tile grid (picture, name, detail, Choose; paged). If the grid cannot open, a plain list is used. The grid is unverified in game.
-- **Sweeps start at the system's gate** (an active gate, else any gate, else the outermost jump point; the star only if there is none). Targets are visited nearest the gate first.
+- **Sweeps start at a jump point** (the system's jump point nearest you in hyperspace, i.e. where a fleet arrives from outside; a gate, then the star, only if there is none). Targets are visited nearest that point first.
 - **Vanished targets**: when a target no longer exists, the report and the game log (starsector.log, "Fleet Command: target gone") now say why (no entity registered / expired / already dealt with). A fleet whose order fails while in hyperspace now heads for the nearest safe place instead of idling there. The cause of the vanishing derelicts is not yet known; the log line should identify it.
