@@ -186,7 +186,7 @@ public class FleetCommandTests extends BridgeCrewTests{
 
  static void wiring()throws Exception{
   String plugin=AiVarietyTests.read("src/kete/fo/Plugin.java"),world=AiVarietyTests.read("src/kete/fo/FleetCommandWorld.java"),csv=AiVarietyTests.read("data/config/LunaSettings.csv");
-  ok(plugin.contains("FleetCommand.advance(elapsed)")&&plugin.contains("FleetCommandIntel.ensure()")&&plugin.contains("FleetCommand.onLoad()"),"the tick, Intel page and load hook are wired in");
+  ok(plugin.contains("FleetCommand.advance(elapsed)")&&plugin.contains("FleetCommandIntel.ensure()")&&plugin.contains("FleetCommand.onLoad()")&&AiVarietyTests.read("src/kete/fo/FleetCommand.java").contains("FleetCommandIntel.ensure()"),"the tick, Intel page and load hook are wired in");
   ok(csv.contains("kete_fc_enabled,Fleet Command,Boolean,false")&&csv.contains("kete_fc_minBudget"),"the module toggle is off by default and the budget setting exists");
   ok(world.contains("move(player,fleet,ships)")&&world.contains("move(fleet,player,ships)")&&world.contains("removeFleetMember")&&world.contains("addOfficer"),"ships and officers are moved between fleets, not copied");
   ok(world.contains("setNoAutoDespawn(true)")&&world.contains("ID_KEY"),"the campaign fleet is tagged with its id and kept from auto-despawning");

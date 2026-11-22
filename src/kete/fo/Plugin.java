@@ -55,7 +55,7 @@ public class Plugin extends BaseModPlugin {
   RefitButton.register();
   if(!Global.getSector().hasTransientScript(RefitCrewBox.class))Global.getSector().addTransientScript(new RefitCrewBox());
   if(!Global.getSector().hasTransientScript(FleetOfficerIndicators.class))Global.getSector().addTransientScript(new FleetOfficerIndicators());
-  FleetCommand.onLoad();FleetCommandIntel.ensure();
+  FleetCommand.reset();FleetCommand.onLoad();FleetCommandIntel.ensure();
   Sync.signatures.clear();Sync.talentSignatures.clear();sync(true);
  }
  public static void migrate(State s){

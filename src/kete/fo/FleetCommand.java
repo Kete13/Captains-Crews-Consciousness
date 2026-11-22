@@ -221,9 +221,11 @@ public final class FleetCommand {
  }
 
  // ---- simulation ----------------------------------------------------------------------------------
+ static boolean intelChecked;
  /** Called from the Command Crew tick with raw campaign seconds. */
  public static void advance(float seconds){
   if(!enabled())return;
+  if(!intelChecked){intelChecked=true;try{FleetCommandIntel.ensure();}catch(Throwable ignored){}}// the setting may have been switched on after loading
   float days=world.days(seconds);if(days<=0)return;
   State s=state();if(s==null)return;
   for(Fleet f:new ArrayList<Fleet>(s.fleets))if(f.active())tick(f,days);
@@ -260,4 +262,6 @@ public final class FleetCommand {
   State s=state();if(s==null||!enabled())return;
   for(Fleet f:s.fleets)if(f.active())f.missing=0;
  }
+ /** Forgets that the Intel page was checked, so a newly loaded campaign checks again. */
+ static void reset(){intelChecked=false;}
 }
