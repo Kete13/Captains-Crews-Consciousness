@@ -440,10 +440,30 @@ public final class FleetCommand {
   if(f==null||!f.active()||!enabled())return false;Handle h=world.find(f.id);
   return h!=null&&h.alive()&&h.nearPlayer()&&(HOLDING.equals(f.status)||AWAITING.equals(f.status));
  }
+ /** True when the fleet is beside the player, whatever it is doing: the player may take it back at once. */
+ public static boolean canReabsorb(Fleet f){
+  if(f==null||!f.active()||!enabled())return false;Handle h=world.find(f.id);
+  return h!=null&&h.alive()&&h.nearPlayer();
+ }
+ /** Takes a fleet back whatever it is doing, cancelling its objective. Needs it beside the player. */
+ public static String reabsorb(String fleetId){
+  Fleet f=get(fleetId);if(f==null||!f.active())return "That fleet cannot rejoin.";
+  if(!canReabsorb(f))return "The fleet must be next to your fleet to be reabsorbed.";
+  return takeBack(f);
+ }
+ /** Where the fleet returns to when recalled or when its standing order is to go home. */
+ public static String setHome(String fleetId,Place place){
+  Fleet f=get(fleetId);if(f==null||!f.active())return "That fleet cannot take orders.";
+  if(place==null)return "Choose a place.";
+  f.homeId=place.id;f.homeName=place.name;log(f,"Home set to "+place.name+".");FleetCommandIntel.sync();return null;
+ }
  /** Returns the ships to the player's fleet and refunds what is left of the budget. */
  public static String rejoin(String fleetId){
   Fleet f=get(fleetId);if(f==null||!f.active())return "That fleet cannot rejoin.";
   if(!canRejoin(f))return "The fleet must be holding position near you to rejoin.";
+  return takeBack(f);
+ }
+ private static String takeBack(Fleet f){
   Handle h=world.find(f.id);
   if(!h.returnToPlayer())return "The ships could not rejoin your fleet.";
   float left=Math.max(0,f.budget);if(left>0)world.refund(left);String carriedWas=f.carried;String rescuedWas=FleetRecovery.handOver(f);

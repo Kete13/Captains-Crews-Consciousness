@@ -124,10 +124,11 @@ public class FleetCommandIntel extends BaseIntelPlugin{
    t.addButton("Patrol a system...","fc:patrol:"+f.id,140,22,2);
    t.addButton("Mission...","fc:mission:"+f.id,140,22,2);
    t.addButton("Recall","fc:recall:"+f.id,140,22,2);
+   t.addButton("Set home... ("+(f.homeName==null?"none":f.homeName)+")","fc:home:"+f.id,220,22,2);
    t.addButton("When done: "+("home".equals(f.standing)?"return home":"hold")+" (change)","fc:standing:"+f.id,220,22,2);
    t.addButton("Send 10,000 credits","fc:fund:"+f.id,170,22,2);
-   if(FleetCommand.canRejoin(f))t.addButton("Rejoin my fleet","fc:rejoin:"+f.id,170,22,2);
-   else t.addPara("To rejoin your fleet, bring yours next to it once it is holding position.",gray,2f);
+   if(FleetCommand.canReabsorb(f))t.addButton("Rejoin my fleet","fc:rejoin:"+f.id,170,22,2);
+   else t.addPara("To take it back into your fleet, bring yours next to it.",gray,2f);
   }
   boolean full=fullHistory.contains(f.id);int n=f.history.size(),from=full?0:Math.max(0,n-8);
   t.addPara("History"+(n>8?(full?" (all "+n+" entries)":" (latest 8 of "+n+")"):"")+":",hl,6f);
@@ -151,10 +152,11 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   if("send".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.SEND,fleet,ui));return false;}
   if("mission".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.MISSION,fleet,ui));return false;}
   if("patrol".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.PATROL,fleet,ui));return false;}
+  if("home".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.HOME,fleet,ui));return false;}
   if("recall".equals(p[1])){String error=FleetCommand.recall(fleet,null);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
   else if("standing".equals(p[1])){FleetCommand.Fleet f=FleetCommand.get(fleet);String error=FleetCommand.standing(fleet,f!=null&&"home".equals(f.standing)?"hold":"home");if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
   else if("fund".equals(p[1])){String error=FleetCommand.fund(fleet,10000);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
-  else if("rejoin".equals(p[1])){String error=FleetCommand.rejoin(fleet);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);else{refresh(ui);return false;}}
+  else if("rejoin".equals(p[1])){String error=FleetCommand.reabsorb(fleet);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);else{refresh(ui);return false;}}
   else if("hist".equals(p[1])){if(!fullHistory.remove(fleet))fullHistory.add(fleet);}
   return true;
  }

@@ -10,6 +10,7 @@ import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.fleets.FleetFactoryV3;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
+import com.fs.starfarer.api.impl.campaign.ids.Commodities;
 import com.fs.starfarer.api.impl.campaign.ids.FleetTypes;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
 import com.fs.starfarer.api.impl.campaign.ids.Tags;
@@ -224,7 +225,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   Misc.setFlagWithReason(fleet.getMemoryWithoutUpdate(),MemFlags.FLEET_DO_NOT_IGNORE_PLAYER,"kete_fc",false,-1f);
   move(player,fleet,ships);provision(player,fleet);
   FleetMemberAPI lead=null;for(FleetMemberAPI m:ships)if(m.getCaptain()==commander)lead=m;
-  fleet.setCommander(commander);if(lead!=null)fleet.getFleetData().setFlagship(lead);
+  if(lead!=null)fleet.getFleetData().setFlagship(lead);fleet.setCommander(commander);if(lead!=null)lead.setCaptain(commander);
   fleet.getFleetData().sort();fleet.forceSync();
   cache.put(fleetId,new WeakReference<CampaignFleetAPI>(fleet));
   Handle h=new Handle(fleet);h.hold();return h;
@@ -259,6 +260,11 @@ final class FleetCommandWorld implements FleetCommand.World{
   float supplies=Math.min(from.getCargo().getSupplies(),supplyTarget(to)),fuel=Math.min(from.getCargo().getFuel(),fuelTarget(to));
   if(supplies>0){from.getCargo().removeSupplies(supplies);to.getCargo().addSupplies(supplies);}
   if(fuel>0){from.getCargo().removeFuel(fuel);to.getCargo().addFuel(fuel);}
+  // Crew and machinery for the salvage work: a fleet cannot work a wreck without them.
+  float crew=0;for(FleetMemberAPI m:to.getFleetData().getMembersListCopy())crew+=m.getMinCrew();
+  int people=(int)Math.min(crew,from.getCargo().getCrew());if(people>0){from.getCargo().removeCrew(people);to.getCargo().addCrew(people);}
+  float tools=Math.min(20f,from.getCargo().getCommodityQuantity(Commodities.HEAVY_MACHINERY));
+  if(tools>0){from.getCargo().removeCommodity(Commodities.HEAVY_MACHINERY,tools);to.getCargo().addCommodity(Commodities.HEAVY_MACHINERY,tools);}
   if(supplies>0||fuel>0)Global.getSector().getCampaignUI().addMessage("Fleet Command: "+to.getName()+" was provisioned from your cargo with "+(int)supplies+" supplies and "+(int)fuel+" fuel.");
  }
  static final class Handle implements FleetCommand.Handle{

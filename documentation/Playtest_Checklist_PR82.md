@@ -103,3 +103,12 @@ Fleet page > **Mission...**
 - Salvaging does not consume machinery or crew and skips vanilla's salvage hazards.
 - Patrols loop until changed; other fleets only do search and rescue when sent.
 - The game's own fleet AI still handles real combat.
+
+## Round 2
+- [ ] Go to / Patrol / Recall / Set home list all places in pages, nearest first; choosing one shows it on the map, then Confirm.
+- [ ] Set home changes the home shown on the fleet page; Recall goes there.
+- [ ] Meeting a fleet in space and opening comms offers "Reabsorb the fleet into mine"; it works mid-journey.
+- [ ] "Rejoin my fleet" in Intel is available whenever the fleet is beside you.
+- [ ] Comms delay is about 0.25 day per light year.
+- [ ] A new fleet takes crew and some heavy machinery from your cargo; a salvage mission on an eligible derelict completes.
+- [ ] The commander's portrait shows on the flagship in battle (new fleets).

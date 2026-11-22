@@ -63,7 +63,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   List<FleetCommand.Fleet> all=FleetCommand.fleets();return all.get(all.size()-1);
  }
 
- public static void main(String[] a)throws Exception{rules();creation();orders();ticks();rejoin();persistence();integration();intel();wiring();funds();missions();recovery();comms();doctrine();objectives();knowledge();System.out.println("PASS: "+checks+" fleet command checks");}
+ public static void main(String[] a)throws Exception{rules();creation();orders();ticks();rejoin();reabsorb();persistence();integration();intel();wiring();funds();missions();recovery();comms();doctrine();objectives();knowledge();System.out.println("PASS: "+checks+" fleet command checks");}
 
  static void rules()throws Exception{
   setup();Man a1=add("A"),a2=add("B"),core=new Man("Core",true);player.add(core.api);Man flag=add("Flag");flagship=flag.api;
@@ -153,6 +153,13 @@ public class FleetCommandTests extends BridgeCrewTests{
   ok(FleetCommand.LOST.equals(k.status)&&k.shipIds.contains(d1.id),"repeated misses mark it lost but keep its ship list for recovery");
  }
 
+ static void reabsorb()throws Exception{
+  setup();Man a1=add("A");FleetCommand.Fleet f=make(a1);H h=live.get(f.id);
+  ok(!FleetCommand.canReabsorb(f)&&FleetCommand.reabsorb(f.id)!=null,"far away it cannot be reabsorbed either");
+  h.near=true;FleetCommand.sendTo(f.id,places.get(1));FleetCommand.advance(.5f);ok(FleetCommand.canReabsorb(f)&&FleetCommand.reabsorb(f.id)==null&&FleetCommand.DISBANDED.equals(f.status),"met in space mid-journey, it can be reabsorbed at once");
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);ok(FleetCommand.setHome(f.id,places.get(1))==null&&places.get(1).id.equals(f.homeId)&&FleetCommand.setHome(f.id,null)!=null,"home can be changed and needs a place");
+  FleetCommand.recall(f.id,null);ok(places.get(1).id.equals(f.destId),"recall now goes to the new home");
+ }
  static void rejoin()throws Exception{
   setup();Man a1=add("A"),a2=add("B");FleetCommand.Fleet f=make(a1,a2);H h=live.get(f.id);
   ok(!FleetCommand.canRejoin(f)&&FleetCommand.rejoin(f.id)!=null,"a fleet far from you cannot rejoin");
@@ -501,7 +508,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   // The rules for the link itself.
   ok(FleetComms.classify(true,false,50f).connected()&&FleetComms.classify(false,true,50f).connected(),"beside the player, or in a system with a comm relay: connected whatever the distance");
   FleetComms.Link d=FleetComms.classify(false,false,10f);
-  ok(FleetComms.DELAYED.equals(d.state)&&d.delay==5f,"within range but with no relay: delayed by distance (10 LY = 5 days)");
+  ok(FleetComms.DELAYED.equals(d.state)&&d.delay==2.5f,"within range but with no relay: delayed by distance (10 LY = 2.5 days)");
   ok(FleetComms.classify(false,false,0.1f).delay==FleetComms.MIN_DELAY,"the delay never drops below the minimum");
   ok(FleetComms.classify(false,false,FleetComms.RANGE_LY+1f).disconnected(),"beyond range with no relay: disconnected");
   ok(FleetComms.classify(false,false,FleetComms.RANGE_LY).delay>0&&!FleetComms.classify(false,false,FleetComms.RANGE_LY).disconnected(),"exactly at range is still reachable");

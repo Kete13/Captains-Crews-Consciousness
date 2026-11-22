@@ -10,7 +10,7 @@ package kete.fo;
 public final class FleetComms{
  private FleetComms(){}
  public static final String CONNECTED="connected",DELAYED="delayed",DISCONNECTED="disconnected";
- public static final float RANGE_LY=18f,DAYS_PER_LY=.5f,MIN_DELAY=.25f;
+ public static final float RANGE_LY=18f,DAYS_PER_LY=.25f,MIN_DELAY=.25f;
  public static final class Link{
   public final String state;public final float delay;
   public Link(String state,float delay){this.state=state;this.delay=delay;}

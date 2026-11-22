@@ -137,3 +137,11 @@ State version 3 adds wrecks, captains, per-ship records (hull, variant, captain,
 4. Instead, wait: after several days the captain rejoins your fleet with tracking codes and the wreck shows up in Intel with its position.
 5. Send a second fleet from Mission... > Recover or Rescue: it recovers or picks up once; sending two fleets to the same target gives one result.
 6. Save and load at each step: wreck, captain and Intel items stay consistent, no duplicate ship or officer.
+
+## Playtest round 2 changes
+- **Destinations**: the Go/Patrol/Recall/Set home dialogs page through every place, nearest first, and show the chosen place on the map before you confirm. (The game offers no click-to-pick map to dialogs.)
+- **Home** is the nearest friendly market to you when the fleet was created. It is shown on the fleet page and can be changed with "Set home...". Recall and the "when done: return home" order use it.
+- **Reabsorb**: "Rejoin my fleet" works whenever the fleet is beside you, whatever it is doing (its objective is cancelled). Interacting with a fleet in space opens a dialog with a "Reabsorb the fleet into mine" option.
+- **Comms delay** halved: 0.25 day per light year (range limit unchanged at 18 LY).
+- **Salvage**: new fleets are provisioned with crew (their ships' minimum) and up to 20 heavy machinery from your cargo, which salvage needs. Salvage pays out cargo only (supplies, fuel, commodities, items); it never yields ships. Ships come back only from the Recover mission for your own lost ships.
+- **Flagship portrait**: the flagship is set before the commander, and its captain is assigned explicitly. Unverified in game; applies to newly created fleets.
