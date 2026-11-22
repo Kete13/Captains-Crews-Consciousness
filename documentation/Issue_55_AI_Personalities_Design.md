@@ -8,7 +8,7 @@ An **AI Personality** is a persistent record (id, name, portrait, temperament, v
 
 Recommended shape: **opt-in overlay**. A core with no personality behaves exactly as today (Subroutines bound to ship + core type, #48; portraits and temperaments from #49). Invoking a personality on an installed core re-skins the core's captain and re-binds Subroutines to ship + personality id. This keeps #48/#49 intact, adds no new commodity, and is reversible.
 
-Recommended order if approved: (1) personality records + roster + invoke/detach, with no chatter; (2) Subroutine re-binding and migration; (3) chatter, off by default. Each as its own issue and PR.
+Recommended order if approved: (0, optional and safe on its own) the AI Ships tab split; (1) personality records + roster + invoke/detach, with no chatter; (2) Subroutine re-binding and migration; (3) chatter, off by default. Each as its own issue and PR.
 
 ## 2. Data model
 
@@ -62,17 +62,22 @@ Temperament is stored on the record (not looked up live) so later table edits ne
 Per the approved conditional design: once personalities exist, a Subroutine set is keyed by **ship + personality id**; until then ship + core type stays.
 
 - `AiSub.Record` gains `personalityId` (null = legacy, core-type bound). Lookup: if the captain has a personality, find (ship, personalityId); else (ship, coreType, personalityId==null).
-- Moving a personality to another ship leaves its sets on the original ship, inactive; the new ship gets an empty set for that personality. Returning reunites them. Other personalities on a ship have independent sets.
+- Sets are linked to the personality **and** the ship (maintainer decision). Moving a personality to another ship leaves its sets on the original ship, inactive; the new ship gets an empty set for that personality. Returning reunites them. Other personalities on a ship have independent sets.
 - Removing/swapping cores never deletes personality-bound sets; they follow the existing preserve-on-removal and storage rules.
 - **Migration.** First time a personality is invoked on a ship that has a legacy set for that core type, offer once: "Give this personality the existing subroutines?" Yes adopts the set (sets `personalityId`, one-way); No leaves the legacy set preserved for unbound cores. Only one personality can adopt a given set, so nothing is duplicated; no automatic change, so the existing saves are unaffected until the player acts.
 - Stacking: personality adds no stat bonus in v1, so there is nothing to stack with Subroutines or the Automated penalty. Balance note: any future personality bonus should be small and not scale with Subroutine count.
 
 ## 7. UI proposal (wireframes, not built)
 
-- **Intel > Command Crew > AI panel (per ship):** current personality (portrait, name, temperament) or "Unbound core". Buttons: *Invoke...*, *Detach*. Invoke opens a list: roster personalities compatible with this core (name, portrait, temperament, "Active on <ship>" greyed), plus *Generate new* (shows 3 candidate portraits+names, pick one).
-- **Refit:** the existing AI slot box gains the personality portrait and name; click opens the same invoke list. No change to human crew picking.
-- **Roster page:** all personalities, status, last ship, history. No inventory representation anywhere.
-- Rough effort: roster + invoke UI is the bulk of the work, similar in size to the #48 surfaces.
+**Maintainer direction: separate automated ships from human-crewed ships.** Human-pilotable ships stay in the current "Fleet & Crew" tab. A new **"AI Ships"** tab (shown after it) works the same way for AI cores and automated ships. `CrewBoard` already has tab ids (`tab:fleet`, `tab:roster`, `tab:recruitment`), and the current fleet rows already carry the "AI n/3" marker, so this is a fourth tab id plus a filtered ship list.
+
+Split rule (proposal): a ship is listed in AI Ships if it is automated (Automated hullmod / no human crew slots) **or** currently has an AI core captain; every other ship stays in Fleet & Crew. A ship that changes class moves tabs. A human-crewed ship with an AI core captain appears in AI Ships only, so it is never listed twice; to be confirmed.
+
+- **AI Ships tab:** same layout as Fleet & Crew (ship list left, detail right). Per ship: personality (portrait, name, temperament) or "Unbound core"; Subroutine slots and development; buttons *Invoke...* and *Detach*. Invoke opens the roster list of compatible personalities (name, portrait, temperament, "Active on <ship>" greyed) plus *Generate new* (three candidate portraits and names). Search, sort and size filters behave as on the first tab; Command Crew assignment controls are hidden here because they do not apply.
+- **Fleet & Crew tab:** loses its AI rows and the AI panel; Command Crew behaviour is otherwise unchanged. This also removes the current AI/human mixing in one list.
+- **Personality roster:** a section of the AI Ships tab (or a sub-view) listing every personality, status, last ship and history. No inventory representation anywhere.
+- **Refit:** the AI slot box shows the personality portrait and name; clicking opens the same invoke list. No change to human crew picking.
+- Rough effort: tab split is small; roster and invoke UI is the bulk, similar in size to the #48 surfaces.
 
 ## 8. Combat chatter
 
@@ -111,14 +116,17 @@ Core removed in the Refit screen then reinstalled; same personality invoked whil
 - Free re-invocation makes personalities a pure cosmetic layer; if you want a cost, a small credit fee per invoke is the lightest option.
 - Chatter is the most subjective part; it ships off by default.
 
-## 11. Decisions needed from you
+## 11. Decisions (confirmed by the maintainer)
 
-1. Overlay (A) as recommended?
-2. Personality fate on ship loss: survives (recommended) or can die?
-3. Invoke cost: free, or a small fee?
-4. Can a personality move between ships freely (recommended, with Subroutines staying behind)?
-5. Chatter default off, and the sparse limits above acceptable?
-6. Happy to split into three issues (records/UI, Subroutine binding, chatter)?
+1. **Overlay** approach (A).
+2. A personality **survives** its ship being lost and returns to the roster.
+3. Invoking is **free**.
+4. A personality may move between ships; Subroutines are linked to personality **and** ship and stay behind.
+5. Chatter **off by default**, with the sparse limits above.
+6. **Split into three issues**: (a) records, roster, invoke/detach and the AI Ships tab; (b) Subroutine re-binding and migration; (c) combat chatter.
+7. UI: **AI Ships tab** separate from Fleet & Crew (section 7).
+
+Still open for the child issues: the exact AI Ships split rule for human-crewed ships with an AI captain, and whether the AI Ships tab can be built before personalities exist (it could ship first as a pure split, which is a safe first step).
 
 ## 12. Not done
 
