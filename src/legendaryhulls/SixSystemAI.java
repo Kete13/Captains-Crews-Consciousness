@@ -13,6 +13,7 @@ public class SixSystemAI implements ShipSystemAIScript {
   if(hull.equals("lh_saint_elmo")&&close){ship.useSystem();return;}
   if(hull.equals("lh_carrion_saint")){if(enemyNear)for(FighterLaunchBayAPI bay:ship.getLaunchBaysCopy())if(bay.getCurrRate()<0.75f){ship.useSystem();return;}return;}
   if(hull.equals("lh_hollow_crown")){if(enemyNear)ship.useSystem();return;}
+  if(hull.equals("lh_iron_testament")){if(enemyNear)ship.useSystem();return;}
   if(nearest==null)return;
   if(hull.equals("lh_last_laugh")){ShipAPI chosen=ship.getShipTarget();if(chosen!=null&&chosen.isAlive()&&chosen.getOwner()!=ship.getOwner()&&SixAuras.near(ship,chosen,1200))ship.useSystem();return;}
   if(hull.equals("lh_undertow")&&best<1400){ship.useSystem();return;}
