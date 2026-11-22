@@ -1,6 +1,6 @@
-# Issues 68 and 69 – Fleet Command phases 2 and 3: guided autonomy, communications and missions
+# Issues 68, 69 and 70 – Fleet Command phases 2, 3 and 4: autonomy, communications, missions, loss and rescue
 
-Part of the Fleet Command epic (#66). Builds on phase 1 (#67). Phase 3 (#69, missions) is in the same change; its section is at the end. Rescue/recovery and the later phases (#70, #71) are not.
+Part of the Fleet Command epic (#66). Builds on phase 1 (#67). Phase 3 (#69, missions) and phase 4 (#70, loss and rescue) are in the same change; their sections are at the end. Phase 5 (#71) is not.
 
 ## What changed for the player
 Intel > Fleet management > Fleet Command (and each fleet's own entry):
@@ -94,3 +94,46 @@ Ship wrecks as recoverable ships (that is rescue/recovery, #70), debris fields, 
 4. Scout a defended or special target: it is visited and left exactly as it was (still salvageable by you in person).
 5. Hunt in a system with hostiles: it seeks them for up to 10 days, falls back when outmatched.
 6. Out of contact: the mission order waits; the haul is reported late.
+
+
+# Issue 70 – Fleet Command phase 4: losses, wrecks, missing captains, search and rescue
+
+## What happens when a fleet loses a ship
+- **Protected ships** (carrying the engine's always-recoverable flag, or one of the legendary hulls) are never lost for good. At the defeat site they become a **persistent, discoverable derelict** built the same way the legendary hull wrecks already are (never expires, vanilla recovery dialog, `lh_persistent_hero_wreck` tag for legendary hulls). The real variant is used when known; after a reload the stored variant id is used.
+- **Every other ship** is lost as the game decides (no wreck), respecting normal hull recoverability.
+- **Captains** of lost ships go **missing** where the ship fell: an escape pod (most likely), a planetary shelter (not in hyperspace) or a drifting damaged vessel. Ordinary captains survive 80% of the time; the captain of a protected ship always survives. The loss report says only that the captain is unaccounted for, and gives no position.
+- The wreck and the captain exist in the world immediately, before the player knows anything. Each is one record with one state, so it can be recovered or rescued **exactly once**, by the player or by one of the player's fleets, whichever gets there first.
+
+## How the player finds out (any order)
+- **Finding the wreck** by flying to it: noted in the fleet's history and Intel.
+- **Distress call**: a missing captain transmits for a short while. Passing within 2,500 units of an escape pod, 4,000 of a damaged vessel or 6,000 of a planetary shelter gives a distress call (once) and an Intel marker at that spot. Flying within 300 units rescues them: the captain joins your fleet as an officer.
+- **Captain returns**: after 3 to 6 days the captain sets off for friendly space on their own (about 4 days per light year, minimum 3). On arrival they rejoin your fleet and bring the **tracking codes** for every unrecovered ship of their fleet; those wrecks become known, with their positions. A wreck already recovered or gone is not listed. If your fleet has no officer berth, the captain waits and joins when there is room.
+- Captains speak differently by personality (cautious, steady, aggressive, reckless) and by circumstance (pod, shelter, damaged vessel).
+
+## Recovery by your own fleets
+Fleet page > **Mission...** now offers **Recover: the wreck of X** and **Rescue: <captain>** for what you know about. The fleet travels to the wreck, or to the captain's last known position, and does the job once on arrival: a recovered ship joins that fleet (flagged so it can never be recovered again); a rescued captain is carried and handed over when the fleet rejoins you. If hostile forces are close, the fleet falls back like any other and tries again when it is safe. If a fleet is lost while carrying a rescued captain, the captain is missing again at the fleet's last position. A second fleet arriving after the job is done finds nothing and does not duplicate anything.
+
+## Intel
+New map-marked items for each known wreck and each known missing captain (in Fleet management), and a "Lost ships and missing captains" list on the Fleet Command overview. Items disappear once resolved.
+
+## Saves
+State version 3 adds wrecks, captains, per-ship records (hull, variant, captain, protected) and the last seen position of each fleet. Captains are kept as real people in their own persistent map (`nc_fleet_people_v1`) so they can be handed back; they are not added to Important People, so no vanilla mission or bar can pick them. Older saves load with defaults.
+
+## Known limits / unverified
+- A recovered ship is a new fleet member (new id), so per-ship records keyed to the old id (AI subroutines, personalities) do not follow it; the legendary hull ownership record does.
+- Wrecks are built from the stored variant; damage state and d-mods are not kept (recovered ships come back at average condition and low combat readiness).
+- Distress detection uses simple ranges, not the game's sensor model; there is no transmitter equipment check.
+- Search by "last known route" is the last reported position of the fleet's marker (phase 2) and each captain's marker once known; there is no separate route line.
+- Other fleets only do search and rescue when you send them; none do it on their own.
+- Not run in game: placing a derelict by code, vanilla recovery of the wreck, the officer hand-over, and the `Intel` markers all need a playtest.
+
+## Verified (phase 4)
+`FleetCommandTests`: 380 checks in total. The phase 4 tests cover wreck creation for protected ships only, failed wreck placement, no leak of positions or survival in the loss report, the captain's lie-low and return with tracking codes (including the codes excluding recovered wrecks and a captain waiting for a berth), finding the wreck first, distress calls and rescue by the player (ranges, once only, wrong system, already returning), recovery and rescue by fleets (once only, second fleet finds nothing, withdrawal when unsafe, hand-over on rejoin, fleet lost with captain aboard), survival odds, dialogue, Intel items and markers, saves and upgrades, and source checks that the game side flags a wreck done before adding its ship. Mutation-checked (14 mutants, all caught after adding the missing tests). Full sweep: same 18 baseline failures as main. `--release 8` clean.
+
+## Playtest checklist (phase 4)
+1. Enable Fleet Command, send a fleet with a legendary hull ship under a human captain somewhere hostile and let it be destroyed. The report says the ship was lost and the captain unaccounted for, nothing more.
+2. Fly to where the fleet was last reported: a wreck of the hull is there (discoverable) and a vanilla recovery dialog works. After recovering, nothing is left and the registry marks it recovered.
+3. Pass near the captain (within a few thousand units): a distress call appears; fly close and they join you.
+4. Instead, wait: after several days the captain rejoins your fleet with tracking codes and the wreck shows up in Intel with its position.
+5. Send a second fleet from Mission... > Recover or Rescue: it recovers or picks up once; sending two fleets to the same target gives one result.
+6. Save and load at each step: wreck, captain and Intel items stay consistent, no duplicate ship or officer.

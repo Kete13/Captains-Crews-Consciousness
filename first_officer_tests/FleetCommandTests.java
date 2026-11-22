@@ -34,7 +34,13 @@ public class FleetCommandTests extends BridgeCrewTests{
   public float credits(){return credits;}public void charge(float c){credits-=c;}public void refund(float c){credits+=c;}
   public List<FleetMemberAPI> playerShips(){return player;}public FleetMemberAPI flagship(){return flagship;}
   public List<FleetCommand.Place> places(){return places;}public FleetCommand.Place nearestPlace(){return places.isEmpty()?null:places.get(0);}
-  public FleetCommand.Place place(String id){for(FleetCommand.Place p:places)if(p.id.equals(id))return p;return null;}
+  public String spawnWreck(FleetCommand.Wreck w,FleetMemberAPI liveShip){if(wreckFails)return null;spawnedWrecks.add(w);lastLive=liveShip;String id="ent"+spawnedWrecks.size();wreckStates.put(id,"present");return id;}
+  public String wreckStatus(String id){String s=wreckStates.get(id);return s==null?"gone":s;}
+  public PersonAPI person(String id){return kept.get(id);}public void keepPerson(PersonAPI p){kept.put(p.getId(),p);}
+  public boolean giveOfficer(String id){if(!berth)return false;given.add(id);return true;}
+  public boolean playerNear(String loc,float x,float y,float range){if(loc==null||!loc.equals(playerLoc))return false;float dx=playerX-x,dy=playerY-y;return dx*dx+dy*dy<=range*range;}
+  public float journeyDays(String loc,float x,float y){return 10f;}public boolean protectedShip(FleetMemberAPI m){return protectedIds.contains(m.getId());}
+  public FleetCommand.Place place(String id){if(id!=null&&id.startsWith("ent"))return new FleetCommand.Place(id,"Wreck site");if(id!=null&&id.startsWith("pos:"))return new FleetCommand.Place(id,"a last known position");for(FleetCommand.Place p:places)if(p.id.equals(id))return p;return null;}
   public List<FleetCommand.Target> targets(){return new ArrayList<FleetCommand.Target>();}
   public List<FleetCommand.Place> systems(){return systemList;}public List<FleetCommand.Place> stops(String id){return stopList;}
   public com.fs.starfarer.api.campaign.SectorEntityToken markerAt(String loc,float x,float y){marked=loc+":"+x+","+y;return null;}
@@ -57,7 +63,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   List<FleetCommand.Fleet> all=FleetCommand.fleets();return all.get(all.size()-1);
  }
 
- public static void main(String[] a)throws Exception{rules();creation();orders();ticks();rejoin();persistence();integration();intel();wiring();funds();missions();comms();doctrine();objectives();knowledge();System.out.println("PASS: "+checks+" fleet command checks");}
+ public static void main(String[] a)throws Exception{rules();creation();orders();ticks();rejoin();persistence();integration();intel();wiring();funds();missions();recovery();comms();doctrine();objectives();knowledge();System.out.println("PASS: "+checks+" fleet command checks");}
 
  static void rules()throws Exception{
   setup();Man a1=add("A"),a2=add("B"),core=new Man("Core",true);player.add(core.api);Man flag=add("Flag");flagship=flag.api;
@@ -341,6 +347,148 @@ public class FleetCommandTests extends BridgeCrewTests{
   ok(world.contains("Tags.SALVAGE_ENTITY_NO_REMOVE"),"vanilla's no-remove rule is respected");
  }
 
+ // ---- phase 4 (issue #70) -------------------------------------------------------------------------
+ static final Map<String,PersonAPI> kept=new HashMap<String,PersonAPI>();static final Set<String> protectedIds=new HashSet<String>();
+ static final Map<String,String> wreckStates=new HashMap<String,String>();static final List<FleetCommand.Wreck> spawnedWrecks=new ArrayList<FleetCommand.Wreck>();
+ static final List<String> given=new ArrayList<String>();static boolean berth=true,wreckFails;static String playerLoc="elsewhere";static float playerX,playerY;static FleetMemberAPI lastLive;
+ static void rsetup(){
+  setup();kept.clear();protectedIds.clear();wreckStates.clear();spawnedWrecks.clear();given.clear();berth=true;wreckFails=false;playerLoc="elsewhere";playerX=playerY=0;lastLive=null;
+ }
+ static FleetCommand.Fleet loseShip(Man ship,boolean prot,FleetCommand.Fleet f,H h){
+  if(prot)protectedIds.add(ship.id);FleetCommand.advance(1);h.members.remove(ship.api);FleetCommand.advance(1);return f;
+ }
+ static void recovery()throws Exception{
+  // A protected ship is lost: wreck and captain exist, the player knows nothing yet.
+  rsetup();Man a1=add("Hero"),a2=add("Plain");FleetCommand.Fleet f=make(a1,a2);H h=live.get(f.id);
+  loseShip(a1,true,f,h);
+  FleetCommand.State s=FleetCommand.state();
+  ok(s.wrecks.size()==1&&FleetRecovery.WRECK.equals(s.wrecks.get(0).state)&&s.wrecks.get(0).entityId!=null,"a lost protected ship leaves a wreck");
+  FleetCommand.Wreck w=s.wrecks.get(0);
+  ok("sys".equals(w.locId)&&w.x==10f&&w.y==20f&&w.shipId.equals(a1.id)&&"Hero".equals(w.shipName)&&w.fleetId.equals(f.id),"at the defeat site, with the ship and fleet recorded");
+  ok(spawnedWrecks.size()==1&&lastLive==a1.api,"the real ship is used for the wreck while it is known");
+  ok(w.knownDay<0&&FleetRecovery.knownWrecks().isEmpty(),"the player has not heard of it");
+  ok(said(f,"was lost")&&said(f,"is unaccounted for")&&!said(f,"Tracking")&&!said(f,"sys")&&!said(f,"Test system"),"the loss report names no position and no codes");
+  ok(s.captains.size()==1&&FleetRecovery.MISSING.equals(s.captains.get(0).state)&&s.captains.get(0).knownDay<0,"the captain is missing, not yet known to be alive");
+  FleetCommand.Captain c=s.captains.get(0);
+  ok(c.hideUntil>=c.day+FleetRecovery.HIDE_MIN&&c.hideUntil<=c.day+FleetRecovery.HIDE_MAX&&Arrays.asList("pod","damaged","shelter").contains(c.circumstance),"it lies low for a few days in a plausible circumstance");
+  // An ordinary ship: no wreck, as the game decides. Its captain still may be missing.
+  rsetup();a1=add("Plain");Man a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,false,f,h);
+  ok(FleetCommand.state().wrecks.isEmpty(),"an ordinary ship leaves no wreck");
+  // A failed wreck is recorded as lost and never offered.
+  rsetup();wreckFails=true;a1=add("Hero");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,true,f,h);
+  ok(FleetCommand.state().wrecks.get(0).state.equals(FleetRecovery.LOST)&&FleetRecovery.knownWrecks().isEmpty(),"if the game cannot place the wreck it is recorded as lost, not left half-made");
+  // Captain's own journey home with tracking codes.
+  rsetup();a1=add("Hero");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,true,f,h);c=FleetCommand.state().captains.get(0);w=FleetCommand.state().wrecks.get(0);
+  for(int i=0;i<7;i++)FleetCommand.advance(1);
+  ok(FleetRecovery.RETURNING.equals(c.state)&&c.eta>FleetCommand.now()&&c.eta-FleetCommand.now()<=10.5f,"after lying low the captain sets off for friendly space");
+  ok(w.knownDay<0&&!said(f,"Tracking codes"),"still no tracking codes while on the way");
+  for(int i=0;i<11;i++)FleetCommand.advance(1);
+  ok(FleetRecovery.HOME.equals(c.state)&&c.returnedDay>0,"the captain arrives on their own, however far");
+  ok(w.knownDay>=0&&said(f,"Tracking codes for 1 unrecovered ship")&&said(f,"Hero at Test system"),"the tracking codes arrive with them and name the wreck and its place");
+  ok(FleetRecovery.knownWrecks().size()==1,"the wreck is now known");
+  ok(given.contains(c.personId)&&!c.waiting&&said(f,"has rejoined your fleet"),"the captain rejoins the fleet");
+  // No berth: waits, then joins.
+  rsetup();berth=false;a1=add("Hero");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,true,f,h);c=FleetCommand.state().captains.get(0);
+  for(int i=0;i<30;i++)FleetCommand.advance(1);
+  ok(c.waiting&&given.isEmpty()&&said(f,"as soon as there is a berth"),"with no berth the captain waits");
+  berth=true;FleetCommand.advance(1);ok(!c.waiting&&given.contains(c.personId)&&said(f,"has joined your fleet"),"and joins when there is room");
+  // Find the wreck first.
+  rsetup();a1=add("Hero");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,true,f,h);w=FleetCommand.state().wrecks.get(0);c=FleetCommand.state().captains.get(0);
+  wreckStates.put(w.entityId,"found");FleetCommand.advance(1);
+  ok(w.knownDay>=0&&said(f,"Found the wreck of Hero")&&c.knownDay<0,"finding the wreck first tells the player about the ship only");
+  float seen=w.knownDay;for(int i=0;i<25;i++)FleetCommand.advance(1);ok(w.knownDay==seen&&FleetRecovery.HOME.equals(c.state),"the captain's return later changes nothing about the wreck's discovery");
+  // A recovered wreck is not listed in later tracking codes.
+  rsetup();a1=add("Hero");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,true,f,h);w=FleetCommand.state().wrecks.get(0);c=FleetCommand.state().captains.get(0);
+  wreckStates.put(w.entityId,"gone");for(int i=0;i<25;i++)FleetCommand.advance(1);
+  ok(FleetRecovery.RECOVERED.equals(w.state)&&FleetRecovery.HOME.equals(c.state)&&!said(f,"Tracking codes"),"a wreck that is already gone is not reported as a recovery target");
+  // Distress call and rescue by the player.
+  rsetup();a1=add("Hero");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,true,f,h);c=FleetCommand.state().captains.get(0);c.circumstance="pod";c.hideUntil=999f;
+  playerLoc="sys";playerX=10f;playerY=20f+FleetRecovery.DETECT_POD+500f;FleetCommand.advance(1);ok(c.knownDay<0,"too far to hear a pod's distress call");
+  playerY=20f+FleetRecovery.DETECT_POD-100f;FleetCommand.advance(1);ok(c.knownDay>=0&&FleetRecovery.MISSING.equals(c.state)&&said(f,"Distress call"),"close enough to hear it: a distress call, not yet a rescue");
+  int n=f.history.size();FleetCommand.advance(1);ok(f.history.size()==n,"the call is announced once");
+  c.circumstance="shelter";c.knownDay=-1;playerY=20f+FleetRecovery.DETECT_SHELTER-100f;FleetCommand.advance(1);ok(c.knownDay>=0,"a planetary shelter can be heard from further away");
+  playerY=20f+100f;FleetCommand.advance(1);
+  ok(FleetRecovery.RESCUED.equals(c.state)&&given.contains(c.personId)&&said(f,"was picked up"),"flying up to them rescues them");
+  int once=given.size();for(int i=0;i<3;i++)FleetCommand.advance(1);ok(given.size()==once&&FleetRecovery.RESCUED.equals(c.state),"rescued exactly once");
+  playerLoc="other";rsetup();a1=add("Hero");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,true,f,h);c=FleetCommand.state().captains.get(0);playerLoc="other";playerX=10f;playerY=20f;FleetCommand.advance(1);ok(c.knownDay<0&&FleetRecovery.MISSING.equals(c.state),"another system does not count as near");
+  c.state=FleetRecovery.RETURNING;c.eta=999f;playerLoc="sys";FleetCommand.advance(1);ok(FleetRecovery.RETURNING.equals(c.state),"a captain already on the way home cannot be picked up where they were");
+  // Recover by one of the player's fleets, once.
+  rsetup();a1=add("Hero");a2b=add("Other");Man r1=add("Rec");f=make(a1,a2b);H h1=live.get(f.id);loseShip(a1,true,f,h1);w=FleetCommand.state().wrecks.get(0);
+  FleetCommand.Fleet g=make(r1);H h2=live.get(g.id);
+  ok(FleetCommand.mission(g.id,"recover",w.id,"the wreck of Hero")!=null,"an unknown wreck cannot be targeted");
+  w.knownDay=FleetCommand.now();
+  ok(FleetCommand.mission(g.id,"recover",w.id,"the wreck of Hero")==null&&"recover".equals(g.objType)&&h2.dest!=null&&w.entityId.equals(h2.dest.id),"a known wreck can be sent for");
+  h2.outcome=new FleetCommand.Outcome(true,"Recovered Hero.",null);h2.outcome.shipId="newship";h2.outcome.shipName="Hero";
+  h2.arrived=true;FleetCommand.advance(1);
+  ok(h2.visits==1&&"recover".equals(h2.lastKind)&&w.entityId.equals(h2.lastTarget)&&FleetRecovery.RECOVERED.equals(w.state),"on arrival the wreck is recovered");
+  ok(g.shipIds.contains("newship")&&"Hero".equals(g.shipNames.get("newship"))&&g.objType==null&&FleetRecovery.knownWrecks().isEmpty(),"the ship joins that fleet and the wreck is no longer offered");
+  // A second fleet sent to the same place finds nothing: no second ship.
+  Man r2=add("Rec2");FleetCommand.Fleet g2=make(r2);H h3=live.get(g2.id);w.state=FleetRecovery.WRECK;FleetCommand.mission(g2.id,"recover",w.id,"x");w.state=FleetRecovery.RECOVERED;
+  h3.arrived=true;FleetCommand.advance(1);ok(h3.visits==0&&said(g2,"nothing left to recover"),"a second fleet arriving later recovers nothing");
+  // Withdraw when it is unsafe.
+  rsetup();a1=add("Hero");a2b=add("Other");r1=add("Rec");f=make(a1,a2b);h1=live.get(f.id);loseShip(a1,true,f,h1);w=FleetCommand.state().wrecks.get(0);w.knownDay=1;
+  g=make(r1);h2=live.get(g.id);h2.personality="steady";FleetCommand.mission(g.id,"recover",w.id,"x");h2.arrived=true;h2.threat=new FleetDoctrine.Threat(1.5f,3);
+  FleetCommand.advance(1);
+  ok(h2.visits==0&&FleetRecovery.WRECK.equals(w.state)&&FleetCommand.RETREATING.equals(g.status)&&said(g,"Retreating")&&"recover".equals(g.objType),"with hostile forces at the wreck the fleet withdraws and reports, leaving it untouched and keeping the job");
+  h2.threat=FleetDoctrine.Threat.NONE;h2.outcome=new FleetCommand.Outcome(true,"Recovered Hero.",null);h2.outcome.shipId="n2";h2.outcome.shipName="Hero";FleetCommand.advance(1);FleetCommand.advance(1);h2.arrived=true;FleetCommand.advance(1);
+  ok(h2.visits==1&&FleetRecovery.RECOVERED.equals(w.state),"once it is safe the fleet goes back and does the job");
+  // Rescue by a fleet; the captain comes home with it, once.
+  rsetup();a1=add("Hero");a2b=add("Other");r1=add("Rec");f=make(a1,a2b);h1=live.get(f.id);loseShip(a1,true,f,h1);c=FleetCommand.state().captains.get(0);c.hideUntil=999f;
+  g=make(r1);h2=live.get(g.id);
+  ok(FleetCommand.mission(g.id,"rescue",c.id,c.name)!=null,"an unknown captain cannot be targeted");
+  c.knownDay=FleetCommand.now();
+  Man r3=add("Rec3");FleetCommand.Fleet g3=make(r3);H h4=live.get(g3.id);FleetCommand.mission(g3.id,"rescue",c.id,c.name);
+  ok(FleetCommand.mission(g.id,"rescue",c.id,c.name)==null&&h2.dest!=null&&h2.dest.id.startsWith("pos:sys:"),"a known captain can be sent for, to the last known position");
+  h2.arrived=true;FleetCommand.advance(1);
+  ok(FleetRecovery.ABOARD.equals(c.state)&&g.id.equals(c.aboard)&&said(g,"is aboard"),"the fleet picks the captain up");
+  playerLoc="sys";playerX=10f;playerY=20f;FleetCommand.advance(1);ok(FleetRecovery.ABOARD.equals(c.state),"nobody else can pick up a captain who is aboard");
+  h4.arrived=true;FleetCommand.advance(1);ok(g.id.equals(c.aboard)&&said(g3,"nobody left to rescue")&&g3.objType==null,"a second fleet that arrives too late rescues nobody and the captain stays with the first");
+  playerLoc="elsewhere";h2.near=true;FleetCommand.advance(1);ok(given.isEmpty(),"not handed over until the fleet returns");
+  ok(FleetCommand.rejoin(g.id)==null&&FleetRecovery.RESCUED.equals(c.state)&&given.size()==1&&said(g,"Rescued captains handed over"),"when the fleet rejoins the captain is handed over, once");
+  // Fleet lost with a captain aboard: missing again where it was last seen.
+  rsetup();a1=add("Hero");a2b=add("Other");r1=add("Rec");f=make(a1,a2b);h1=live.get(f.id);loseShip(a1,true,f,h1);c=FleetCommand.state().captains.get(0);c.hideUntil=999f;c.knownDay=1;
+  g=make(r1);h2=live.get(g.id);FleetCommand.mission(g.id,"rescue",c.id,c.name);h2.arrived=true;FleetCommand.advance(1);h2.pos=new FleetCommand.Position("sysZ","Far Place",5f,6f);FleetCommand.advance(1);
+  h2.alive=false;for(int i=0;i<FleetCommand.MISSING_LIMIT;i++)FleetCommand.advance(1);
+  ok(FleetCommand.LOST.equals(g.status)&&FleetRecovery.MISSING.equals(c.state)&&"sysZ".equals(c.locId)&&c.aboard==null,"a fleet lost with a rescued captain aboard leaves them missing at the fleet's last position");
+  // Survival odds.
+  rsetup();FleetCommand.Fleet dummy=new FleetCommand.Fleet();dummy.id="d";dummy.name="D";dummy.lastLoc="sys";dummy.lastLocName="Sys";
+  int dead=0,alive=0;
+  for(int i=0;i<200;i++){FleetCommand.ShipInfo si=new FleetCommand.ShipInfo();si.captainId="p"+i;si.captainName="P"+i;si.name="S"+i;dummy.info.put("s"+i,si);FleetRecovery.shipLost(dummy,"s"+i,"S"+i);}
+  for(FleetCommand.Captain k:FleetCommand.state().captains)if(FleetRecovery.DEAD.equals(k.state))dead++;else alive++;
+  ok(dead>10&&dead<80&&alive>dead,"ordinary captains usually survive, sometimes not: "+dead+" of 200 died");
+  FleetCommand.state().captains.clear();for(int i=0;i<100;i++){FleetCommand.ShipInfo si=new FleetCommand.ShipInfo();si.captainId="q"+i;si.captainName="Q"+i;si.name="T"+i;si.prot=true;dummy.info.put("t"+i,si);FleetRecovery.shipLost(dummy,"t"+i,"T"+i);}
+  boolean anyDead=false;for(FleetCommand.Captain k:FleetCommand.state().captains)if(FleetRecovery.DEAD.equals(k.state))anyDead=true;ok(!anyDead,"the captain of a protected ship always survives");
+  // Dialogue.
+  Set<String> lines=new HashSet<String>();for(String p:new String[]{"cautious","steady","aggressive","reckless"})lines.add(FleetRecovery.Text.line("home",p,"pod","Ana","Vigil"));
+  ok(lines.size()==4,"a captain's words depend on their personality");
+  ok(FleetRecovery.Text.line("distress","steady","pod","Ana","Vigil").contains("escape pod")&&FleetRecovery.Text.line("distress","steady","shelter","Ana","Vigil").contains("shelter")&&FleetRecovery.Text.line("distress","steady","damaged","Ana","Vigil").contains("damaged vessel"),"and on the circumstances");
+  ok(FleetRecovery.Text.line("home",null,"pod","Ana","Vigil").contains("Ana"),"a captain with no known personality is handled");
+  // Intel items.
+  rsetup();withIntel();a1=add("Hero");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,true,f,h);w=FleetCommand.state().wrecks.get(0);c=FleetCommand.state().captains.get(0);c.hideUntil=999f;
+  FleetCommandIntel.sync();ok(count(RecoveryIntel.class)==0,"nothing is listed in Intel while the player knows nothing");
+  w.knownDay=1;c.knownDay=1;FleetCommandIntel.sync();ok(count(RecoveryIntel.class)==2,"a known wreck and a known missing captain each get an Intel item");
+  RecoveryIntel ci=null;for(Object i:intelItems)if(i instanceof RecoveryIntel&&((RecoveryIntel)i).captain()!=null)ci=(RecoveryIntel)i;
+  ci.getMapLocation(null);ok(marked!=null&&marked.startsWith("sys:10.0,20.0"),"the captain's marker is where they were last heard from: "+marked);
+  w.state=FleetRecovery.RECOVERED;c.state=FleetRecovery.RESCUED;FleetCommandIntel.sync();ok(count(RecoveryIntel.class)==0&&ci.isHidden(),"resolved items disappear");
+  // Saves.
+  rsetup();a1=add("Hero");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,true,f,h);
+  XStream x=new XStream(new DomDriver());x.allowTypesByWildcard(new String[]{"kete.fo.**","java.**"});FleetCommand.State back=(FleetCommand.State)x.fromXML(x.toXML(FleetCommand.state()));persistent.put(FleetCommand.KEY,back);
+  ok(back.wrecks.size()==1&&back.captains.size()==1&&back.nextWreck==2&&back.nextCaptain==2&&back.wrecks.get(0).entityId!=null&&FleetCommand.get(f.id).info.containsKey(a2b.id),"wrecks, captains and ship records survive saving");
+  FleetRecovery.reset();FleetCommand.State old=new FleetCommand.State();old.version=2;old.wrecks=null;old.captains=null;FleetCommand.Fleet o=new FleetCommand.Fleet();o.id="fcO";o.info=null;old.fleets.add(o);persistent.put(FleetCommand.KEY,old);
+  FleetCommand.State up=FleetCommand.state();ok(up.version==3&&up.wrecks!=null&&up.captains!=null&&up.fleets.get(0).info!=null,"a phase 2 or 3 save loads with sensible defaults");
+  // After a reload the stored variant is used (no live ship).
+  rsetup();a1=add("Hero");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);protectedIds.add(a1.id);FleetCommand.advance(1);FleetRecovery.reset();h.members.remove(a1.api);FleetCommand.advance(1);
+  ok(spawnedWrecks.size()==1&&lastLive==null,"after a reload the wreck is built from the stored record");
+  // Game side wiring.
+  String world=AiVarietyTests.read("src/kete/fo/FleetCommandWorld.java");
+  ok(world.contains("Tags.VARIANT_ALWAYS_RECOVERABLE")&&world.contains("HeroCampaign.heroIndex"),"protected means the engine's always-recoverable flag or a legendary hull");
+  ok(world.contains("params.durationDays=Float.MAX_VALUE")&&world.contains("e.setDiscoverable(true)")&&world.contains("lh_persistent_hero_wreck")&&world.contains("e.removeTag(Tags.EXPIRES)"),"wrecks never expire, can be discovered, and legendary ones carry the existing persistence tag");
+  int mark=world.indexOf("e.getMemoryWithoutUpdate().set(DONE_KEY,true);\n   member.getRepairTracker()"),addm=world.indexOf("fleet.getFleetData().addFleetMember(member);\n   legendaryhulls.HeroOwnership.mark");
+  ok(mark>0&&addm>mark,"a wreck is flagged done before its ship is added to the fleet, so it can be recovered once");
+  ok(world.contains("e.isExpired()||e.getMemoryWithoutUpdate().getBoolean(DONE_KEY))return \"gone\""),"a recovered, expired or flagged wreck counts as gone");
+  ok(world.contains("people().remove(personId)")&&world.contains("getNumNonMercOfficers(player)>=Misc.getMaxOfficers(player)"),"officers are handed over once and only if there is room");
+ }
+
  // ---- phase 2 (issue #68) -------------------------------------------------------------------------
  static FleetComms.Link delayed(float d){return new FleetComms.Link(FleetComms.DELAYED,d);}
  static final FleetComms.Link CUT=new FleetComms.Link(FleetComms.DISCONNECTED,0f);
@@ -511,7 +659,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   FleetCommand.State back=(FleetCommand.State)x.fromXML(x.toXML(FleetCommand.state()));persistent.put(FleetCommand.KEY,back);FleetCommand.Fleet g=FleetCommand.get(f.id);
   ok(g.orders.size()==f.orders.size()&&g.outbox.size()==f.outbox.size()&&g.known.any==f.known.any&&back.day==FleetCommand.now()&&g.link.equals(FleetComms.DELAYED),"orders in flight, held reports and last-known state survive saving");
   FleetCommand.State old=new FleetCommand.State();old.version=1;FleetCommand.Fleet o=new FleetCommand.Fleet();o.id="fcOld";o.orders=null;o.outbox=null;o.known=null;o.standing=null;o.link=null;old.fleets.add(o);persistent.put(FleetCommand.KEY,old);
-  FleetCommand.State up=FleetCommand.state();ok(up.version==2&&up.fleets.get(0).orders!=null&&up.fleets.get(0).known!=null&&"hold".equals(up.fleets.get(0).standing)&&FleetComms.CONNECTED.equals(up.fleets.get(0).link),"a phase 1 save loads with sensible defaults");
+  FleetCommand.State up=FleetCommand.state();ok(up.version==3&&up.fleets.get(0).orders!=null&&up.fleets.get(0).known!=null&&"hold".equals(up.fleets.get(0).standing)&&FleetComms.CONNECTED.equals(up.fleets.get(0).link),"a phase 1 save loads with sensible defaults");
  }
  static void c0(){}
 }

@@ -39,6 +39,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
     if(!wanted.contains(item.fleetId)||!have.add(item.fleetId))manager.removeIntel(item);
    }
    for(String id:wanted)if(!have.contains(id))manager.addIntel(new FleetIntel(id),true);
+   RecoveryIntel.sync(manager);
   }catch(RuntimeException ignored){/* Intel is a convenience; the fleets work without it */}
  }
  public boolean isHidden(){return !FleetCommand.enabled();}
@@ -82,6 +83,12 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   Color gray=Misc.getGrayColor();
   t.addPara("Autonomous fleets (module in development: phase 2). A fleet is a real fleet that keeps operating while you are elsewhere, commanded by one of its officers and paid from a prepaid budget. Each active fleet has its own entry in this section and is marked on the map with its commander's portrait. Orders travel by comm link: instant beside you or in a system with a friendly comm relay, delayed within about 18 light years, and held until contact returns beyond that. Fleets decide risk, retreat and resupply by themselves, and you only ever see what they last reported.",gray,6f);
   t.addButton("Create a fleet...","fc:new",220,26,8);
+  List<FleetCommand.Wreck> wrecks=FleetRecovery.knownWrecks();List<FleetCommand.Captain> missing=FleetRecovery.knownMissing();
+  if(!wrecks.isEmpty()||!missing.isEmpty()){
+   t.addSectionHeading("Lost ships and missing captains",Alignment.MID,10f);
+   for(FleetCommand.Wreck wr:wrecks)t.addPara("Wreck of "+wr.shipName+" near "+(wr.locName==null?"an unknown place":wr.locName)+" (lost by "+wr.fleetName+"). Can be recovered.",Misc.getNegativeHighlightColor(),2f);
+   for(FleetCommand.Captain mc:missing)t.addPara(mc.name+" ("+mc.shipName+") is missing near "+(mc.locName==null?"an unknown place":mc.locName)+". Can be rescued.",Misc.getNegativeHighlightColor(),2f);
+  }
   List<FleetCommand.Fleet> active=new ArrayList<FleetCommand.Fleet>(),past=new ArrayList<FleetCommand.Fleet>();
   for(FleetCommand.Fleet f:FleetCommand.fleets())(f.shownActive()?active:past).add(f);
   if(active.isEmpty())t.addPara("No active fleets.",gray,10f);

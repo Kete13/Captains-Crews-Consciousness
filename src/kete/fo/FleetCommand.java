@@ -57,11 +57,23 @@ public final class FleetCommand {
   public String link=FleetComms.CONNECTED;public float delay,lastContact;
   /** The registry knows a fleet is lost at lostDay; the player learns at lostKnownDay (at once in contact, otherwise after a silence). */
   public float lostDay=-1,lostKnownDay=-1;public boolean lostAnnounced;public String lostText;
+  public Map<String,ShipInfo> info=new LinkedHashMap<String,ShipInfo>();public String lastLoc,lastLocName;public float lastX,lastY;
   public boolean active(){return !LOST.equals(status)&&!DISBANDED.equals(status);}
   /** What the player may still believe is active: a fleet the registry has lost, but the player has not yet been told about. */
   public boolean shownActive(){return active()||(LOST.equals(status)&&!lostAnnounced);}
  }
- public static class State{public int version=2,next=1,nextOrder=1;public float day;public List<Fleet> fleets=new ArrayList<Fleet>();}
+ /** What the registry remembers about a ship in a fleet, so a loss can be handled even after a reload. */
+ public static class ShipInfo{public String hull,variant,captainId,captainName,name;public boolean prot;}
+ /** A protected ship lost by a fleet and left as a persistent derelict. state: wreck, recovered or lost. knownDay is -1 until the player learns of it. */
+ public static class Wreck{
+  public String id,shipId,shipName,hull,variant,fleetId,fleetName,state="wreck",entityId,locId,locName,how;public float x,y,day=-1,knownDay=-1;public boolean prot;
+ }
+ /** A captain left behind by a lost ship. state: missing, returning, home, aboard, rescued, dead; waiting = no berth in the player's fleet yet. */
+ public static class Captain{
+  public String id,personId,name,portrait,shipName,fleetId,fleetName,personality,state="missing",circumstance,locId,locName,aboard,homeName;
+  public float x,y,day,hideUntil,eta,knownDay=-1,returnedDay=-1;public boolean waiting,prot;
+ }
+ public static class State{public int version=3,next=1,nextOrder=1,nextWreck=1,nextCaptain=1;public float day;public List<Fleet> fleets=new ArrayList<Fleet>();public List<Wreck> wrecks=new ArrayList<Wreck>();public List<Captain> captains=new ArrayList<Captain>();}
 
  /** A known target a fleet can be sent to: kind "salvage" (can be recovered) or "scout" (visit and report only). */
  public static final class Target{
@@ -69,7 +81,7 @@ public final class FleetCommand {
  }
  /** What a visit achieved: done = the target was resolved (and cannot be again); carried = what the fleet now carries. */
  public static final class Outcome{
-  public final boolean done;public final String text,carried;
+  public final boolean done;public final String text,carried;public String shipId,shipName;
   public Outcome(boolean done,String text,String carried){this.done=done;this.text=text;this.carried=carried;}
  }
  /** A place a fleet can be sent. */
@@ -135,6 +147,21 @@ public final class FleetCommand {
   List<Place> systems();
   /** Known targets the player may send fleets to, nearest first. */
   List<Target> targets();
+  /** Leaves a persistent, discoverable derelict for a lost protected ship at the wreck's position. The live ship is used when known, otherwise its stored variant. Returns the entity id, or null. */
+  String spawnWreck(Wreck w,FleetMemberAPI live);
+  /** "present", "found" (present and the player has found it) or "gone". */
+  String wreckStatus(String entityId);
+  /** The person behind a captain id, kept across saves, or null. */
+  PersonAPI person(String id);
+  void keepPerson(PersonAPI p);
+  /** Gives the officer to the player's fleet if there is room. */
+  boolean giveOfficer(String personId);
+  /** True when the player's fleet is within range of the spot (same location only). */
+  boolean playerNear(String locId,float x,float y,float range);
+  /** Days a lone captain needs to reach friendly space from the spot. */
+  float journeyDays(String locId,float x,float y);
+  /** True for ships that must never be lost for good. */
+  boolean protectedShip(FleetMemberAPI m);
   /** The places to visit on a patrol of a system, in order. */
   List<Place> stops(String systemId);
   /** A map token at the given spot, for the last-known marker. */
@@ -171,7 +198,9 @@ public final class FleetCommand {
    if(f.lostShips==null)f.lostShips=new LinkedHashMap<String,String>();if(f.history==null)f.history=new ArrayList<Event>();if(f.status==null)f.status=HOLDING;
    if(f.orders==null)f.orders=new ArrayList<Order>();if(f.outbox==null)f.outbox=new ArrayList<Msg>();if(f.known==null)f.known=new Known();if(f.standing==null)f.standing="hold";if(f.link==null)f.link=FleetComms.CONNECTED;
   }
-  if(s.version<2)s.version=2;
+  if(s.wrecks==null)s.wrecks=new ArrayList<Wreck>();if(s.captains==null)s.captains=new ArrayList<Captain>();
+  for(Fleet f:s.fleets)if(f.info==null)f.info=new LinkedHashMap<String,ShipInfo>();
+  if(s.version<3)s.version=3;
   return s;
  }
  public static Fleet get(String id){State s=state();if(s==null||id==null)return null;for(Fleet f:s.fleets)if(id.equals(f.id))return f;return null;}
@@ -301,6 +330,8 @@ public final class FleetCommand {
   if("hunt".equals(f.objType))return "hunt in "+(f.objName==null?"?":f.objName);
   if("salvage".equals(f.objType))return "salvage "+(f.objName==null?"?":f.objName);
   if("scout".equals(f.objType))return "scout "+(f.objName==null?"?":f.objName);
+  if("recover".equals(f.objType))return "recover "+(f.objName==null?"?":f.objName);
+  if("rescue".equals(f.objType))return "rescue "+(f.objName==null?"?":f.objName);
   return null;
  }
  /** Pending orders, oldest first. */
@@ -345,8 +376,8 @@ public final class FleetCommand {
     List<Place> stops=world.stops(o.b);if(stops==null||stops.isEmpty()){report(f,"Order not carried out: no safe route to hunt in "+o.c+".");return;}
     f.objType="hunt";f.objId=o.b;f.objName=o.c;f.patrolIndex=0;f.dwell=0;f.huntDays=0;head(f,h,stops.get(0),PATROLLING);report(f,"Order received. Hunting hostile fleets in "+o.c+" for up to "+(int)HUNT_DAYS+" days.");
    }else{
-    Place p=world.place(o.b);if(p==null){report(f,"Order not carried out: "+o.c+" is no longer a known target.");return;}
-    f.objType=o.a;f.objId=o.b;f.objName=o.c;f.patrolIndex=0;f.dwell=0;head(f,h,p,TRAVELLING);report(f,"Order received. Heading to "+o.c+" to "+("salvage".equals(o.a)?"salvage it.":"scout it."));
+    Place p=objectivePlace(o.a,o.b);if(p==null){report(f,"Order not carried out: "+o.c+" is no longer a known target.");return;}
+    f.objType=o.a;f.objId=o.b;f.objName=o.c;f.patrolIndex=0;f.dwell=0;head(f,h,p,TRAVELLING);report(f,"Order received. Heading to "+o.c+" to "+("salvage".equals(o.a)?"salvage it.":"recover".equals(o.a)?"recover the wreck.":"rescue".equals(o.a)?"search for the captain.":"scout it."));
    }
   }else if("recall".equals(o.type)){
    f.objType=null;f.objId=null;f.objName=null;startRecall(f,h,"Recall received.");
@@ -371,12 +402,12 @@ public final class FleetCommand {
  /** Sends the fleet on a mission: "salvage" or "scout" a known target, or "hunt" hostile fleets in a system. */
  public static String mission(String fleetId,String kind,String id,String name){
   Fleet f=get(fleetId);String e=gate(f);if(e!=null)return e;
-  if(!"salvage".equals(kind)&&!"scout".equals(kind)&&!"hunt".equals(kind))return "Unknown mission.";
+  if(!"salvage".equals(kind)&&!"scout".equals(kind)&&!"hunt".equals(kind)&&!"recover".equals(kind)&&!"rescue".equals(kind))return "Unknown mission.";
   if(id==null)return "Choose a target.";
   if("hunt".equals(kind)){List<Place> stops=world.stops(id);if(stops==null||stops.isEmpty())return "There is nowhere safe to hunt from in "+name+".";}
-  else if(world.place(id)==null)return "That target is no longer known.";
+  else if(objectivePlace(kind,id)==null)return "That target is no longer known.";
   String n=name==null?id:name;
-  return issue(f,"mission",kind,id,n,("hunt".equals(kind)?"hunt in ":"salvage".equals(kind)?"salvage ":"scout ")+n,0f);
+  return issue(f,"mission",kind,id,n,("hunt".equals(kind)?"hunt in ":"salvage".equals(kind)?"salvage ":"recover".equals(kind)?"recover ":"rescue".equals(kind)?"rescue ":"scout ")+n,0f);
  }
  /** Orders a patrol of a system's friendly places, looping until told otherwise. */
  public static String patrol(String fleetId,Place system){
@@ -413,11 +444,11 @@ public final class FleetCommand {
   if(!canRejoin(f))return "The fleet must be holding position near you to rejoin.";
   Handle h=world.find(f.id);
   if(!h.returnToPlayer())return "The ships could not rejoin your fleet.";
-  float left=Math.max(0,f.budget);if(left>0)world.refund(left);String carriedWas=f.carried;
+  float left=Math.max(0,f.budget);if(left>0)world.refund(left);String carriedWas=f.carried;String rescuedWas=FleetRecovery.handOver(f);
   for(Order o:f.orders)if("pending".equals(o.status)){o.status="void";if("fund".equals(o.type)&&o.amount>0)world.refund(o.amount);}
   f.carried=null;f.status=DISBANDED;f.budget=0;f.destId=null;f.destName=null;f.objType=null;f.outbox.clear();
   FleetCommandIntel.sync();
-  log(f,"Rejoined your fleet. "+(int)left+" credits of the budget were returned."+(carriedWas==null||carriedWas.isEmpty()?"":" Recovered cargo delivered: "+carriedWas+"."));
+  log(f,"Rejoined your fleet. "+(int)left+" credits of the budget were returned."+(carriedWas==null||carriedWas.isEmpty()?"":" Recovered cargo delivered: "+carriedWas+".")+(rescuedWas.isEmpty()?"":" Rescued captains handed over: "+rescuedWas+"."));
   world.tell("Fleet Command: "+f.name+" rejoined your fleet.");return null;
  }
 
@@ -439,10 +470,11 @@ public final class FleetCommand {
     e.received=world.date();f.history.add(e);world.tell("Fleet Command: "+f.name+" - "+e.text);
    }
   }
+  FleetRecovery.advance();
   FleetCommandIntel.sync();
  }
  static void markLost(Fleet f,String why){
-  f.status=LOST;f.lostDay=now();f.lostText=why;
+  f.status=LOST;f.lostDay=now();f.lostText=why;FleetRecovery.fleetLost(f);
   f.lostKnownDay=FleetComms.CONNECTED.equals(f.link)?now():FleetComms.DELAYED.equals(f.link)?now()+f.delay:Math.max(now(),f.lastContact+SILENCE_DAYS);
  }
  static void tick(Fleet f,float days){
@@ -454,12 +486,14 @@ public final class FleetCommand {
   }
   f.missing=0;
   refreshLink(f,h);
+  FleetRecovery.observe(f,h);
   // Ships that are gone from the fleet are recorded, never silently forgotten.
   Set<String> present=new HashSet<String>();for(FleetMemberAPI m:h.members())present.add(m.getId());
   for(String id:new ArrayList<String>(f.shipIds)){
    if(present.contains(id))continue;
    f.shipIds.remove(id);String name=f.shipNames.get(id);f.lostShips.put(id,name==null?"a ship":name);
-   report(f,(name==null?"A ship":name)+" was lost.");
+   String note=FleetRecovery.shipLost(f,id,name);
+   report(f,(name==null?"A ship":name)+" was lost."+(note.isEmpty()?"":" "+note));
   }
   if(f.shipIds.isEmpty()){markLost(f,"No ships remain. The fleet is lost.");return;}
   deliverOrders(f,h);
@@ -547,10 +581,12 @@ public final class FleetCommand {
  }
  static void resume(Fleet f,Handle h,String text){
   h.posture(true);
-  if("go".equals(f.objType)||target(f.objType)){Place p=world.place(f.objId);if(p!=null){head(f,h,p,TRAVELLING);report(f,text+" Back to "+p.name+".");return;}}
+  if("go".equals(f.objType)||target(f.objType)||search(f.objType)){Place p=objectivePlace(f.objType,f.objId);if(p!=null){head(f,h,p,TRAVELLING);report(f,text+" Back to "+p.name+".");return;}}
   if("patrol".equals(f.objType)||"hunt".equals(f.objType)){List<Place> st=world.stops(f.objId);if(st!=null&&!st.isEmpty()){Place p=st.get(Math.min(f.patrolIndex,st.size()-1));head(f,h,p,PATROLLING);report(f,text+" Patrol continues.");return;}}
   f.status=HOLDING;f.destId=null;f.destName=null;h.hold();report(f,text+" Holding position.");
  }
+ static boolean search(String type){return "recover".equals(type)||"rescue".equals(type);}
+ static Place objectivePlace(String type,String id){return search(type)?FleetRecovery.place(type,id):world.place(id);}
  static boolean target(String type){return "salvage".equals(type)||"scout".equals(type);}
  /** An objective is complete: clear it and follow the standing order. */
  static void finish(Fleet f,Handle h,String text){
@@ -576,6 +612,11 @@ public final class FleetCommand {
   if((TRAVELLING.equals(f.status)||RECALLING.equals(f.status))&&h.arrived()){
    String at=f.destName==null?h.where():f.destName;boolean recalled=RECALLING.equals(f.status);
    f.status=HOLDING;f.destId=null;f.destName=null;h.hold();
+   if(!recalled&&search(f.objType)){
+    String kind=f.objType,id=f.objId,name=f.objName==null?at:f.objName;f.status=HOLDING;
+    if(h.threat().ratio>FleetDoctrine.retreatRatio(h.personality())){finish(f,h,"Withdrew from "+name+": hostile forces are too close. The target is untouched and can be tried again.");return;}
+    finish(f,h,"Arrived at "+name+". "+FleetRecovery.carryOut(f,h,kind,id));return;
+   }
    if(!recalled&&target(f.objType)){
     String kind=f.objType,name=f.objName==null?at:f.objName;Outcome o=h.visit(kind,f.objId);
     if(o!=null&&o.carried!=null&&!o.carried.isEmpty())f.carried=(f.carried==null||f.carried.isEmpty()?"":f.carried+"; ")+o.carried;
@@ -595,5 +636,5 @@ public final class FleetCommand {
   for(Fleet f:s.fleets)if(f.active())f.missing=0;
  }
  /** Forgets that the Intel page was checked, so a newly loaded campaign checks again. */
- static void reset(){intelChecked=false;}
+ static void reset(){intelChecked=false;FleetRecovery.reset();}
 }
