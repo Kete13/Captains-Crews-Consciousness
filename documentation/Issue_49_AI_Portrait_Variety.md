@@ -1,5 +1,7 @@
 # Issue #49 - AI Officer Portrait Variety built into Notable Crews
 
+> **Superseded in part by #62:** cores no longer receive a variety portrait automatically; portraits are worn by personalities (player and enemy). The art, sprite ids and temperament table below are unchanged. See `Issue_62_AI_Personalities.md`.
+
 Refs #49. No version bump applied; **0.24.0 is proposed** (new feature). `gameVersion` stays `0.98.5a-RC8`.
 
 ## What was integrated

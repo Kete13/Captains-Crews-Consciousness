@@ -30,6 +30,8 @@ public class AiPersonalityTests extends AiSubroutineTests {
   AiVarietyTests.setup(false);
   world();AiPersonality.storage=id->where.containsKey(id)?where.get(id):AiSub.NOT_FOUND;where.clear();persistent.remove(AiPersonality.KEY);Core.n=0;
  }
+ static String read(String path){return AiVarietyTests.read(path);}
+ static void serve(int days){for(int i=0;i<days;i++)AiPersonality.advance(1f);}
  static AiPersonality.Person make(String coreType,String name,String portrait,String temperament){AiPersonality.Candidate c=new AiPersonality.Candidate();c.name=name;c.portrait=portrait;c.temperament=temperament;return AiPersonality.create(c,coreType);}
  static String gp(int i){return AiVariety.path("gamma",i);}
 
@@ -51,18 +53,22 @@ public class AiPersonalityTests extends AiSubroutineTests {
 
  static void generating()throws Exception{
   setup();Random r=new Random(3);
-  List<AiPersonality.Candidate> c=AiPersonality.candidates("gamma_core",r);
-  ok(c.size()==3,"three candidates");Set<String> names=new HashSet<String>(),ports=new HashSet<String>();
-  for(AiPersonality.Candidate k:c){names.add(k.name);ports.add(k.portrait);ok(k.portrait.startsWith(AiVariety.PREFIX+"gamma/"),"gamma candidates use gamma portraits");ok(k.temperament!=null&&k.temperament.equals(AiVariety.personalities.get(k.portrait.substring(k.portrait.lastIndexOf('/')+1))),"temperament comes from the approved portrait table");}
-  ok(names.size()==3&&ports.size()==3,"candidates are distinct");
-  for(AiPersonality.Candidate k:AiPersonality.candidates("alpha_core",r))ok(k.portrait.startsWith(AiVariety.PREFIX+"alpha/"),"alpha uses alpha portraits");
-  for(AiPersonality.Candidate k:AiPersonality.candidates("seraph_core",r))ok(k.portrait==null&&k.temperament==null&&k.name!=null,"modded core type: a name only, own portrait and temperament kept");
-  // Unused portraits and names come first, names never repeat while any remain.
-  Set<String> used=new HashSet<String>();for(int i=1;i<=17;i++){AiPersonality.Person p=make("gamma_core","N"+i,gp(i),"steady");used.add(p.portrait);}
-  for(AiPersonality.Candidate k:AiPersonality.candidates("gamma_core",r))ok(!used.contains(k.portrait),"unused portraits are offered while they remain");
-  for(int i=0;i<NAMES_COUNT();i++)make("seraph_core",AiPersonality.NAMES[i],null,null);
-  for(AiPersonality.Candidate k:AiPersonality.candidates("seraph_core",r))ok(!Arrays.asList(AiPersonality.NAMES).contains(k.name)&&k.name.endsWith(" 2"),"names stay unique after the pool is used up: "+k.name);
+  for(int run=0;run<40;run++){
+   List<AiPersonality.Candidate> c=AiPersonality.candidates("gamma_core",r);
+   ok(c.size()==3,"three directions");Set<String> names=new HashSet<String>(),ports=new HashSet<String>(),temps=new HashSet<String>();
+   for(AiPersonality.Candidate k:c){names.add(k.name);ports.add(k.portrait);temps.add(k.temperament);ok(k.portrait.startsWith(AiVariety.PREFIX+"gamma/"),"gamma directions use gamma portraits");ok(k.temperament.equals(AiVariety.temperamentOf(k.portrait)),"the portrait matches the temperament chosen (approved table): "+k.portrait);ok(k.description!=null&&!k.description.isEmpty(),"each direction is described");}
+   ok(names.size()==3&&ports.size()==3&&temps.size()==3,"directions differ in name, face and temperament");
+  }
+  for(AiPersonality.Candidate k:AiPersonality.candidates("alpha_core",r))ok(k.portrait.startsWith(AiVariety.PREFIX+"alpha/")&&k.temperament.equals(AiVariety.temperamentOf(k.portrait)),"alpha uses alpha portraits");
+  for(AiPersonality.Candidate k:AiPersonality.candidates("rat_chronos_core",r))ok(AiVariety.poolFor("rat_chronos_core").contains(k.portrait)&&k.temperament!=null,"a modded core draws from its own pool: "+k.portrait);
+  for(AiPersonality.Candidate k:AiPersonality.candidates("omega_core",r))ok(k.portrait==null&&k.temperament!=null&&k.name!=null,"a core with no pool keeps its default portrait (name and temperament only)");
+  // Unused portraits are preferred.
+  List<String> chronos=AiVariety.poolFor("rat_chronos_core");Set<String> used=new HashSet<String>();for(int i=0;i<9;i++){make("rat_chronos_core","C"+i,chronos.get(i),"steady");used.add(chronos.get(i));}
+  for(int run=0;run<20;run++)for(AiPersonality.Candidate k:AiPersonality.candidates("rat_chronos_core",r))ok(!used.contains(k.portrait),"unused portraits come first");
+  for(int i=0;i<AiPersonality.NAMES.length;i++)make("omega_core",AiPersonality.NAMES[i],null,null);
+  for(AiPersonality.Candidate k:AiPersonality.candidates("omega_core",r))ok(!Arrays.asList(AiPersonality.NAMES).contains(k.name)&&k.name.endsWith(" 2"),"names stay unique after the pool is used up: "+k.name);
   Set<String> ids=new HashSet<String>();for(AiPersonality.Person p:AiPersonality.all())ok(ids.add(p.id),"ids are unique");
+  ok("Keeps the core's own temperament.".equals(AiPersonality.flavour(null))&&!AiPersonality.flavour("reckless").equals(AiPersonality.flavour("timid")),"flavour text per temperament");
  }
  static int NAMES_COUNT(){return AiPersonality.NAMES.length;}
 
@@ -95,12 +101,14 @@ public class AiPersonalityTests extends AiSubroutineTests {
   ok(AiPersonality.invoke("nope",sa.api)!=null,"unknown id refused");
   ok(AiPersonality.invoke(p.id,sb.api)==null&&p.shipId.equals("sb"),"after detaching, another gamma ship can take it");
   ok(AiPersonality.compatible("gamma_core").contains(p)&&AiPersonality.compatible("beta_core").isEmpty()&&AiPersonality.compatible(null).isEmpty(),"roster lists personalities by core type");
-  // Generate creates and invokes; a failed invoke leaves no stray record.
+  // Development creates and invokes, but only after service, and consumes the counter.
   AiPersonality.Candidate c=AiPersonality.candidates("gamma_core",new Random(1)).get(0);int before=AiPersonality.all().size();
-  ok(AiPersonality.generate(c,sa.api)==null&&AiPersonality.all().size()==before+1&&AiPersonality.on(sa.api)!=null,"generate creates and invokes");
-  ok(AiPersonality.generate(c,sa.api)!=null&&AiPersonality.all().size()==before+1,"refused generate (ship already has one) creates nothing");
-  ok(AiPersonality.generate(c,none.api)!=null&&AiPersonality.all().size()==before+1,"generate on a ship without a core creates nothing");
-  ok(AiPersonality.generate(null,sc.api)!=null,"no choice, no personality");
+  ok(AiPersonality.develop(c,sa.api)!=null&&AiPersonality.all().size()==before,"a fresh core cannot develop yet");
+  serve(AiPersonality.developDays());
+  ok(AiPersonality.develop(c,sa.api)==null&&AiPersonality.all().size()==before+1&&AiPersonality.on(sa.api)!=null,"develop creates and invokes after service");
+  ok(AiPersonality.develop(c,sa.api)!=null&&AiPersonality.all().size()==before+1,"refused develop (ship already has one) creates nothing");
+  ok(AiPersonality.develop(c,none.api)!=null&&AiPersonality.all().size()==before+1,"develop on a ship without a core creates nothing");
+  ok(AiPersonality.develop(null,sc.api)!=null,"no choice, no personality");
  }
 
  static void reconcileRules()throws Exception{
@@ -197,6 +205,72 @@ public class AiPersonalityTests extends AiSubroutineTests {
   ok(src.contains("aic:install:")&&src.contains("aic:remove")&&src.contains("Invoked personalities")&&src.contains("Available personalities")&&src.contains("AI cores in cargo"),"Intel screen shows core install/remove and both personality lists");
  }
 
+ static void development()throws Exception{
+  setup();
+  Core core=gamma("Plain");Ship s=ship("dev",core);
+  ok(AiPersonality.daysLeft(s.api)==AiPersonality.developDays()&&!AiPersonality.ready(s.api)&&AiPersonality.pendingOffer()==null,"a new core must serve the full period");
+  serve(AiPersonality.developDays()-1);ok(AiPersonality.daysLeft(s.api)==1&&AiPersonality.pendingOffer()==null,"one day short: no event");
+  AiPersonality.Candidate pick=AiPersonality.candidates("gamma_core",new Random(2)).get(1);
+  String error=AiPersonality.develop(pick,s.api);ok(error!=null&&error.contains("1 more day")&&AiPersonality.on(s.api)==null,"development is refused until the period is served: "+error);
+  serve(1);ok(AiPersonality.ready(s.api)&&AiPersonality.pendingOffer()==s.api,"after the period the event is offered");
+  AiPersonality.markOffered(s.api);ok(AiPersonality.pendingOffer()==null&&AiPersonality.ready(s.api),"offered once; declining leaves it available from the Intel screen");
+  ok("graphics/portraits/core_generic.png".equals(core.portrait)&&"Plain".equals(core.api.getNameString()),"until then the core keeps its default captain portrait and name");
+  ok(AiPersonality.develop(pick,s.api)==null,"the player's choice develops the personality");
+  AiPersonality.Person p=AiPersonality.on(s.api);ok(p!=null&&p.name.equals(pick.name)&&p.portrait.equals(pick.portrait)&&p.temperament.equals(pick.temperament)&&core.portrait.equals(pick.portrait)&&core.personality.equals(pick.temperament),"the chosen name, face and temperament are worn");
+  ok(AiPersonality.daysLeft(s.api)==-1&&AiPersonality.state().watches.isEmpty(),"the service counter is consumed");
+  serve(100);ok(AiPersonality.state().watches.isEmpty(),"a core wearing a personality accrues no service");
+  // Detached: the core starts a new period.
+  AiPersonality.detach(s.api);serve(5);ok(AiPersonality.daysLeft(s.api)==AiPersonality.developDays()-5,"after detaching, the same core starts a new period");
+  // Removing and installing another core starts again; a mothballed ship does not serve.
+  Core other=gamma("Other");s.captain=other.api;AiPersonality.reconcile();serve(3);ok(AiPersonality.daysLeft(s.api)==AiPersonality.developDays()-3,"a replacement core starts from zero");
+  s.mothballed=true;serve(10);ok(AiPersonality.daysLeft(s.api)==AiPersonality.developDays()-3,"no service while mothballed");s.mothballed=false;
+  s.captain=person(true);AiPersonality.reconcile();ok(AiPersonality.state().watches.isEmpty(),"removing the core clears its counter");
+  // Existing personalities can be assigned straight away, with no waiting.
+  Core fresh=gamma("Fresh");Ship quick=ship("quick",fresh);ok(AiPersonality.daysLeft(quick.api)>0&&AiPersonality.invoke(p.id,quick.api)==null&&AiPersonality.on(quick.api)==p,"a roster personality is invoked at once on a fresh core");
+  ok(AiPersonality.daysLeft(quick.api)==-1,"and the fresh core stops waiting");
+  AiVariety.master=false;AiPersonality.detach(quick.api);serve(500);ok(AiPersonality.pendingOffer()==null,"the master switch stops development");AiVariety.master=true;
+  // Source wiring: the event and the Intel flow exist, and nothing generates personalities on demand any more.
+  String board=read("src/kete/fo/CrewBoard.java"),plugin=read("src/kete/fo/Plugin.java");
+  ok(plugin.contains("AiPersonalityDialog")&&plugin.contains("AiPersonality.advance"),"the event is shown from the campaign tick");
+  ok(board.contains("aip:develop")&&board.contains("aip:pick:")&&!board.contains("Generate new personality")&&!board.contains("aip:gen"),"Intel offers Develop, not Generate");
+  ok(board.contains("FACE_MAIN")&&board.contains("FACE_LIST")&&board.contains("FACE_MAIN=140"),"large faces on the AI Ships tab");
+ }
+
+ static void enemies()throws Exception{
+  setup();
+  Core a=new Core("gamma_core","Remnant","graphics/portraits/core_generic.png","steady");
+  AiPersonality.npc(a.api);
+  ok(a.portrait.startsWith(AiVariety.PREFIX+"gamma/")&&!a.api.getNameString().equals("Remnant")&&a.mem.containsKey(AiPersonality.NPC_DONE),"an enemy gamma core wears a personality");
+  ok(AiVariety.temperamentOf(a.portrait).equals(a.personality)&&a.personality.equals(a.mem.get(AiPersonality.NPC_TEMP))&&a.personality.equals(AiPersonality.temperamentOf(a.api)),"its temperament matches the portrait and drives combat");
+  String name=a.api.getNameString(),portrait=a.portrait;AiPersonality.npc(a.api);ok(name.equals(a.api.getNameString())&&portrait.equals(a.portrait),"given once, stable");a.first="Renamed";AiPersonality.npc(a.api);ok("Renamed".equals(a.api.getNameString()),"an enemy personality is applied once and not rewritten on every pass");
+  ok(AiPersonality.all().isEmpty(),"enemy personalities are never on the player's roster");
+  // Stable per person: the same core id always gets the same identity.
+  Core b1=new Core("alpha_core","X","graphics/portraits/core_generic.png","steady"),b2=new Core("alpha_core","X","graphics/portraits/core_generic.png","steady");b1.api.getId();
+  Core.n=500;Core c1=new Core("beta_core","X","p","steady");Core.n=500;Core c2=new Core("beta_core","X","p","steady");AiPersonality.npc(c1.api);AiPersonality.npc(c2.api);ok(c1.api.getNameString().equals(c2.api.getNameString())&&c1.portrait.equals(c2.portrait),"identity is seeded by the person, so it survives reloads");
+  Core m=new Core("rat_chronos_core","Chronos","graphics/portraits/chronos_default.png","steady");AiPersonality.npc(m.api);ok(AiVariety.poolFor("rat_chronos_core").contains(m.portrait)&&m.personality!=null,"modded cores draw from their own pool");
+  Core o=new Core("omega_core","Omega","graphics/portraits/omega_default.png","steady");AiPersonality.npc(o.api);ok("graphics/portraits/omega_default.png".equals(o.portrait)&&!"Omega".equals(o.api.getNameString())&&o.mem.containsKey(AiPersonality.NPC_TEMP),"a core with no pool keeps its portrait but gets a name and temperament");
+  Core legacy=new Core("gamma_core","L",AiVariety.path("gamma",19),"steady");legacy.mem.put("$aiPortraitVarietyAssigned",true);AiPersonality.npc(legacy.api);ok(AiVariety.path("gamma",19).equals(legacy.portrait)&&"reckless".equals(legacy.personality),"a portrait already given by the standalone mod is kept");
+  Core human=new Core(null,"Human","graphics/portraits/h.png","steady");AiPersonality.npc(human.api);ok(human.mem.isEmpty()&&"Human".equals(human.api.getNameString()),"non-core captains are untouched");
+  Core bound=gamma("Bound");AiPersonality.Person p=make("gamma_core","Verity",gp(2),"steady");AiPersonality.invoke(p.id,ship("bs",bound).api);AiPersonality.npc(bound.api);ok("Verity".equals(bound.api.getNameString())&&!bound.mem.containsKey(AiPersonality.NPC_DONE),"a player's personality is never replaced by an enemy one");
+  AiVariety.master=false;Core off=new Core("gamma_core","Off","p","steady");AiPersonality.npc(off.api);ok(off.mem.isEmpty(),"master switch off: nothing happens");AiVariety.master=true;
+  AiVariety.personalityOn=false;Core calm=new Core("gamma_core","Calm","p","steady");AiPersonality.npc(calm.api);ok("steady".equals(calm.personality)&&calm.mem.containsKey(AiPersonality.NPC_TEMP),"temperaments off: the core keeps its own temperament");AiVariety.personalityOn=true;
+  // Enemy AI is covered by the same scripts the game runs.
+  String v=read("src/kete/fo/AiVariety.java");ok(v.contains("AiPersonality.npc(member.getCaptain())"),"the updater personalises non-player AI captains");
+ }
+
+ static void legacy()throws Exception{
+  setup();
+  AiCores.factory=id->new Core(id,"Fresh","graphics/portraits/core_generic.png","steady").api;
+  // A save where the standalone mod (or the earlier built-in version) already gave a core a variety portrait.
+  Core old=new Core("gamma_core","Gamma Core",AiVariety.path("gamma",19),"reckless");old.mem.put("$aiPortraitVarietyAssigned",true);old.mem.put("$aipvOriginalPersonality","cautious");old.mem.put("$aipvAppliedPersonality","reckless");
+  Ship s=ship("old",old);AiPersonality.reconcile();
+  AiPersonality.Person p=AiPersonality.on(s.api);ok(p!=null&&AiVariety.path("gamma",19).equals(p.portrait)&&"reckless".equals(p.temperament)&&AiPersonality.all().size()==1,"an existing variety portrait becomes a personality, so saved captains keep their look");
+  ok(AiVariety.path("gamma",19).equals(old.portrait)&&"reckless".equals(old.personality)&&!"Gamma Core".equals(old.api.getNameString()),"nothing visible is lost; the personality gets a name");
+  AiPersonality.reconcile();AiPersonality.reconcile();ok(AiPersonality.all().size()==1,"migration happens once");
+  ok(AiPersonality.detach(s.api)==null&&"graphics/portraits/core_generic.png".equals(old.portrait)&&"cautious".equals(old.personality)&&"Gamma Core".equals(old.api.getNameString()),"detaching returns the core to its default captain portrait, name and original temperament");
+  Core plain=gamma("Plain");Ship q=ship("plain",plain);AiPersonality.reconcile();ok(AiPersonality.on(q.api)==null&&AiPersonality.all().size()==1&&"graphics/portraits/core_generic.png".equals(plain.portrait),"cores without a personality are left with the default portrait");
+ }
+
  static void tabs()throws Exception{
   String src=new String(java.nio.file.Files.readAllBytes(new java.io.File("src/kete/fo/CrewBoard.java").toPath()),"UTF-8");
   ok(src.contains("\"tab:ai\"")&&src.contains("\"AI Ships\"")&&src.contains("createAiDescription"),"AI Ships tab is wired");
@@ -206,7 +280,7 @@ public class AiPersonalityTests extends AiSubroutineTests {
  }
 
  public static void main(String[] args)throws Exception{
-  init();classification();generating();invokeAndDetach();rules();reconcileRules();lossAndStorage();duplicateClaims();savedState();tabs();cores();
+  init();classification();generating();invokeAndDetach();rules();development();enemies();legacy();reconcileRules();lossAndStorage();duplicateClaims();savedState();tabs();cores();
   System.out.println("PASS: "+checks+" ai personality checks");
  }
 }

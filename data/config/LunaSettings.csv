@@ -49,7 +49,8 @@ kete_rec_exploration_NAVIGATION,Exploration: Navigation weight,Double,20,,Positi
 kete_rec_exploration_OPERATIONS,Exploration: Operations and Logistics weight,Double,10,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_exploration_PERSONNEL,Exploration: Medical and Personnel weight,Double,10,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_aipvHeader,AI Portrait Variety,Header,AI Portrait Variety,,,,,Command Crew
-kete_aipv_enabled,Varied AI core portraits,Boolean,true,,"Gamma, Beta and Alpha cores draw a portrait from their own tier. Ignored while the standalone AI Officer Portrait Variety mod is enabled. Applies on next load.",,,Command Crew
-kete_aipv_personality,Portrait-linked personalities,Boolean,true,,"Each portrait carries a fixed personality. Turn off to restore the original personality.",,,Command Crew
-kete_aipv_combat,Portrait personality in combat,Boolean,true,,"Ship AI follows the portrait personality. Needs portrait-linked personalities.",,,Command Crew
-kete_aipv_debug,AI portrait debug log,Boolean,false,,"Write portrait assignment and combat personality lines to starsector.log.",,,Command Crew
+kete_aipv_enabled,AI personalities,Boolean,true,,"Personalities develop on AI cores after service and enemy AI captains receive one. Turn off to stop new personalities; existing ones stay.",,,Command Crew
+kete_aip_developDays,Service days before a personality develops,Int,30,,Days an AI core must serve on one ship without a personality before you can steer one into being.,1,365,Command Crew
+kete_aipv_personality,Personality temperaments,Boolean,true,,"A personality applies its temperament to the core. Turn off to leave the core's own temperament.",,,Command Crew
+kete_aipv_combat,Personality temperament in combat,Boolean,true,,"Ship AI follows the personality temperament (player and enemy). Needs personality temperaments.",,,Command Crew
+kete_aipv_debug,AI personality debug log,Boolean,false,,"Write combat personality lines to starsector.log.",,,Command Crew

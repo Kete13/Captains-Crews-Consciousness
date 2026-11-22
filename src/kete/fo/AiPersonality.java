@@ -15,6 +15,11 @@ import java.util.*;
  * written from the record and the captain carries the record id in memory. Removing the core, or swapping to another core type,
  * detaches the personality and restores the core's own look. Nothing is ever deleted; a lost ship returns its personality to the
  * roster. A personality is active on one ship at a time.
+ *
+ * <p>Personalities are not generated on demand. A core that has served {@link #developDays()} days on a ship without a personality
+ * triggers a development event: the player chooses between three directions (temperament, portrait, name). Personalities already
+ * on the roster can be invoked on any ship with a compatible core immediately. Unbound cores keep their default captain
+ * portrait. Enemy AI captains receive a personality on sight (see {@link #npc}).
  */
 public final class AiPersonality {
  private AiPersonality(){}
@@ -30,9 +35,13 @@ public final class AiPersonality {
   public long created;
   public List<String> history=new ArrayList<String>();
  }
- public static class State{public int version=1;public int next=1;public List<Person> people=new ArrayList<Person>();}
- /** A not-yet-saved choice offered by Generate. */
- public static class Candidate{public String name,portrait,temperament;}
+ /** Service of one core person on one ship without a personality. The core person id is the key, so a new core starts again. */
+ public static class Watch{public String person,ship;public float days;public boolean offered;}
+ public static class State{public int version=2;public int next=1;public List<Person> people=new ArrayList<Person>();public List<Watch> watches=new ArrayList<Watch>();}
+ /** A not-yet-saved direction offered by the development event. */
+ public static class Candidate{public String name,portrait,temperament,description;}
+ public static final String NPC_DONE="$kete_aip_npc",NPC_TEMP="$kete_aip_temp";
+ public static int developDays(){return AiSub.setting("kete_aip_developDays",30,1,365);}
 
  /** Names for generated personalities. A number is appended when every name is taken. */
  static final String[] NAMES={"Verity","Halcyon","Ledger","Marrow","Cinder","Tallis","Orrin","Sable","Quill","Vesper","Argent","Brindle","Corvid","Dunmore","Ember","Fathom","Gantry","Harrow","Ibis","Juniper","Kestrel","Lumen","Mercer","Nimbus","Onyx","Pallas","Quarry","Rook","Solace","Thrane","Umber","Vigil","Wren","Xanthe","Yarrow","Zephyr","Anvil","Bastion","Cobalt","Dirge","Echo","Flint","Gale","Hearth","Indigo","Jasper","Keel","Lantern"};
@@ -45,6 +54,7 @@ public final class AiPersonality {
   if(!(value instanceof State)){value=new State();data.put(KEY,value);}
   State s=(State)value;if(s.people==null)s.people=new ArrayList<Person>();
   for(Person p:s.people){if(p.history==null)p.history=new ArrayList<String>();if(p.status==null)p.status=ROSTER;}
+  if(s.watches==null)s.watches=new ArrayList<Watch>();
   return s;
  }
  public static Person get(String id){State s=state();if(s==null||id==null)return null;for(Person p:s.people)if(id.equals(p.id))return p;return null;}
@@ -66,29 +76,43 @@ public final class AiPersonality {
   return p!=null&&ACTIVE.equals(p.status)&&m.getId().equals(p.shipId)?p:null;
  }
 
- // ---- generating ---------------------------------------------------------------------------------
- static String temperamentFor(String portrait){
-  if(portrait==null)return null;
-  int slash=portrait.lastIndexOf('/');return AiVariety.personalities.get(slash<0?portrait:portrait.substring(slash+1));
+// ---- developing ---------------------------------------------------------------------------------
+ static final Random SEEDS=new Random();
+ /** One line per temperament, shown with the choices. */
+ public static String flavour(String temperament){
+  if("timid".equals(temperament))return "Avoids risk and keeps its distance; it values its own survival.";
+  if("cautious".equals(temperament))return "Careful and measured; it commits when the odds are good.";
+  if("steady".equals(temperament))return "Balanced and dependable; it follows orders without drama.";
+  if("aggressive".equals(temperament))return "Presses the attack and seeks the fight.";
+  if("reckless".equals(temperament))return "Throws itself at the enemy: brilliant or fatal.";
+  return "Keeps the core's own temperament.";
  }
  static String freshName(Random random,Set<String> taken){
   List<String> free=new ArrayList<String>();for(String n:NAMES)if(!taken.contains(n))free.add(n);
   if(!free.isEmpty())return free.get(random.nextInt(free.size()));
   for(int round=2;;round++)for(String n:NAMES)if(!taken.contains(n+" "+round))return n+" "+round;
  }
+ static String pickUnused(List<String> from,Set<String> used,Random random){
+  List<String> fresh=new ArrayList<String>();for(String path:from)if(!used.contains(path))fresh.add(path);
+  List<String> src=fresh.isEmpty()?from:fresh;return src.isEmpty()?null:src.get(random.nextInt(src.size()));
+ }
  /**
-  * Three distinct choices for a core type. Gamma/Beta/Alpha draw portraits from their tier (unused ones first) and take the
-  * approved portrait temperament; other core types keep their own portrait and temperament (a name only).
+  * Three directions to steer a developing personality. Each has a different temperament; the portrait comes from the core's pool
+  * (Gamma/Beta/Alpha portraits are chosen to match the temperament, as approved; modded pools have no table, so any portrait),
+  * unused portraits first. Core types without a pool keep the core's own portrait.
   */
  public static List<Candidate> candidates(String coreType,Random random){
   List<Candidate> out=new ArrayList<Candidate>();Set<String> names=new HashSet<String>(),usedPortraits=new HashSet<String>();
   for(Person p:all()){names.add(p.name);if(p.portrait!=null)usedPortraits.add(p.portrait);}
-  String tier=AiVariety.tier(coreType);List<String> pool=tier==null?new ArrayList<String>():AiVariety.tierPortraits(tier);
-  List<String> fresh=new ArrayList<String>(),rest=new ArrayList<String>();for(String path:pool)(usedPortraits.contains(path)?rest:fresh).add(path);
-  Collections.shuffle(fresh,random);Collections.shuffle(rest,random);fresh.addAll(rest);
+  List<String> temperaments=new ArrayList<String>(Arrays.asList(AiVariety.TEMPERAMENTS));Collections.shuffle(temperaments,random);
+  List<String> pool=AiVariety.poolFor(coreType);boolean tiered=AiVariety.tier(coreType)!=null;
   for(int i=0;i<CANDIDATES;i++){
-   Candidate c=new Candidate();c.name=freshName(random,names);names.add(c.name);
-   if(i<fresh.size()){c.portrait=fresh.get(i);c.temperament=temperamentFor(c.portrait);}
+   Candidate c=new Candidate();c.temperament=temperaments.get(i);c.description=flavour(c.temperament);c.name=freshName(random,names);names.add(c.name);
+   if(!pool.isEmpty()){
+    List<String> match=new ArrayList<String>();
+    if(tiered)for(String path:pool)if(c.temperament.equals(AiVariety.temperamentOf(path)))match.add(path);
+    c.portrait=pickUnused(match.isEmpty()?pool:match,usedPortraits,random);usedPortraits.add(c.portrait);
+   }
    out.add(c);
   }
   return out;
@@ -97,14 +121,45 @@ public final class AiPersonality {
   State s=state();Person p=new Person();p.id="aip_"+(s.next++);p.name=c.name;p.portrait=c.portrait;p.temperament=c.temperament;p.coreType=coreType;p.created=Global.getSector().getClock().getTimestamp();s.people.add(p);return p;
  }
 
- // ---- invoking and detaching -----------------------------------------------------------------------
- /** Creates the chosen candidate and puts it on the ship. Returns an error text, or null. */
- public static String generate(Candidate c,FleetMemberAPI m){
-  String error=precheck(m);if(error!=null)return error;
-  if(c==null)return "Choose a personality.";
-  Person p=create(c,m.getCaptain().getAICoreId());
-  return invoke(p.id,m);
+ // ---- service and the development event ----------------------------------------------------------
+ static Watch watch(String personId){State s=state();if(s==null||personId==null)return null;for(Watch w:s.watches)if(personId.equals(w.person))return w;return null;}
+ /** Whole days of service still needed before a personality can develop on this ship's core; 0 when ready; -1 when not applicable. */
+ public static int daysLeft(FleetMemberAPI m){
+  if(m==null||!AiSub.eligibleShip(m)||on(m)!=null)return -1;
+  Watch w=watch(m.getCaptain().getId());float left=developDays()-(w==null?0:w.days);return Math.max(0,(int)Math.ceil(left));
  }
+ public static boolean ready(FleetMemberAPI m){return daysLeft(m)==0;}
+ /** Adds service days for every core on a ship without a personality (not while mothballed). */
+ public static void advance(float seconds){
+  State s=state();if(s==null||Global.getSector()==null||Global.getSector().getClock()==null||!Plugin.fleetReady())return;
+  float days=Global.getSector().getClock().convertToDays(seconds);if(days<=0||!AiVariety.master)return;
+  for(FleetMemberAPI m:Plugin.members()){
+   if(!AiSub.eligibleShip(m)||m.isMothballed()||on(m)!=null)continue;
+   PersonAPI core=m.getCaptain();if(memo(core,NPC_DONE)!=null)continue;
+   Watch w=watch(core.getId());if(w==null){w=new Watch();w.person=core.getId();s.watches.add(w);}
+   w.ship=m.getId();w.days+=days;
+  }
+ }
+ /** The ship whose core has just finished developing and has not been offered yet, or null. */
+ public static FleetMemberAPI pendingOffer(){
+  State s=state();if(s==null||!AiVariety.master)return null;
+  for(Watch w:s.watches){if(w.offered)continue;FleetMemberAPI m=Plugin.member(w.ship);if(m!=null&&ready(m)&&w.person.equals(m.getCaptain().getId()))return m;}
+  return null;
+ }
+ static void markOffered(FleetMemberAPI m){Watch w=watch(m.getCaptain().getId());if(w!=null)w.offered=true;}
+ /** The player's choice: creates the personality from the chosen direction and puts it on the ship. Returns an error text, or null. */
+ public static String develop(Candidate c,FleetMemberAPI m){
+  String error=precheck(m);if(error!=null)return error;
+  int left=daysLeft(m);if(left>0)return "This core needs "+left+" more day"+(left==1?"":"s")+" of service before a personality can develop.";
+  if(c==null)return "Choose a direction.";
+  String corePerson=m.getCaptain().getId();
+  Person p=create(c,m.getCaptain().getAICoreId());
+  error=invoke(p.id,m);
+  if(error==null){Watch w=watch(corePerson);if(w!=null)state().watches.remove(w);}
+  return error;
+ }
+
+ // ---- invoking and detaching -----------------------------------------------------------------------
  static String precheck(FleetMemberAPI m){
   if(m==null||!AiSub.eligibleShip(m))return "This ship has no AI core captain.";
   if(on(m)!=null)return "Detach the current personality first.";
@@ -157,7 +212,8 @@ public final class AiPersonality {
   if(!p.id.equals(memo(core,MEMO)))mem.set(MEMO,p.id);
   if(!p.name.equals(core.getNameString()))core.setName(new FullName(p.name,"",FullName.Gender.ANY));
   if(p.portrait!=null&&!p.portrait.equals(core.getPortraitSprite())&&AiVariety.ensureTexture(p.portrait))core.setPortraitSprite(p.portrait);
-  if(p.temperament!=null&&(core.getPersonalityAPI()==null||!p.temperament.equals(core.getPersonalityAPI().getId())))core.setPersonality(p.temperament);
+  String want=AiVariety.personalityOn?p.temperament:mem.contains(ORIG_PERSONALITY)?mem.getString(ORIG_PERSONALITY):null;
+  if(want!=null&&(core.getPersonalityAPI()==null||!want.equals(core.getPersonalityAPI().getId())))core.setPersonality(want);
  }
  static void restore(PersonAPI core){
   MemoryAPI mem=core.getMemoryWithoutUpdate();
@@ -165,7 +221,77 @@ public final class AiPersonality {
   if(name!=null){String[] parts=name.split("\t",-1);core.setName(new FullName(parts[0],parts.length>1?parts[1]:"",FullName.Gender.ANY));}
   if(mem.contains(ORIG_PORTRAIT))core.setPortraitSprite(mem.getString(ORIG_PORTRAIT));
   if(mem.contains(ORIG_PERSONALITY)&&mem.getString(ORIG_PERSONALITY)!=null)core.setPersonality(mem.getString(ORIG_PERSONALITY));
-  for(String key:new String[]{MEMO,ORIG_NAME,ORIG_PORTRAIT,ORIG_PERSONALITY})mem.unset(key);
+  for(String key:new String[]{MEMO,ORIG_NAME,ORIG_PORTRAIT,ORIG_PERSONALITY,"$aiPortraitVarietyAssigned","$aiPortraitVarietyVersion","$aiPortraitVarietyTier","$aipvOriginalPersonality","$aipvAppliedPersonality"})mem.unset(key);
+ }
+
+// ---- temperament in combat ------------------------------------------------------------------------
+ /** The temperament that should drive this captain in combat: a worn personality's, or an enemy AI personality's; otherwise null. */
+ public static String temperamentOf(PersonAPI person){
+  if(person==null||person.getMemoryWithoutUpdate()==null)return null;
+  String id=memo(person,MEMO);
+  if(id!=null){Person p=get(id);if(p!=null&&ACTIVE.equals(p.status)&&p.temperament!=null)return p.temperament;}
+  return memo(person,NPC_TEMP);
+ }
+
+ // ---- enemy and other non-player AI captains -------------------------------------------------------------
+ static int seed(String text){int h=17;for(int i=0;i<text.length();i++)h=h*31+text.charAt(i);return h;}
+ /**
+  * Gives a non-player AI core captain a personality, once. Stable per person (seeded by its id), not on the player's roster, never
+  * spent or listed. Cores of the three vanilla tiers and the modded pools wear a portrait from their pool; other cores keep their
+  * portrait and get a name and temperament only. A portrait already given by the standalone variety mod is kept.
+  */
+ public static void npc(PersonAPI person){
+  if(person==null||!AiVariety.master||!AiSub.eligibleCore(person)||person.getMemoryWithoutUpdate()==null)return;
+  MemoryAPI mem=person.getMemoryWithoutUpdate();
+  if(mem.contains(MEMO))return;
+  if(mem.contains(NPC_DONE)){String done=person.getPortraitSprite();if(done!=null&&mem.contains(NPC_TEMP)&&done.startsWith("graphics/portraits/"))AiVariety.ensureTexture(done);return;}
+  Random random=new Random(seed(person.getId()==null?person.getNameString():person.getId()));
+  List<String> pool=AiVariety.poolFor(person.getAICoreId());
+  String portrait=null,temperament;
+  String current=person.getPortraitSprite();
+  if(mem.contains("$aiPortraitVarietyAssigned")&&AiVariety.temperamentOf(current)!=null){portrait=current;temperament=AiVariety.temperamentOf(current);}
+  else if(!pool.isEmpty()){portrait=pool.get(random.nextInt(pool.size()));String t=AiVariety.temperamentOf(portrait);temperament=t!=null?t:AiVariety.TEMPERAMENTS[random.nextInt(AiVariety.TEMPERAMENTS.length)];}
+  else temperament=AiVariety.TEMPERAMENTS[random.nextInt(AiVariety.TEMPERAMENTS.length)];
+  Set<String> taken=new HashSet<String>();for(Person p:all())taken.add(p.name);
+  person.setName(new FullName(freshName(random,taken),"",FullName.Gender.ANY));
+  if(portrait!=null&&!portrait.equals(current)&&AiVariety.ensureTexture(portrait))person.setPortraitSprite(portrait);
+  if(AiVariety.personalityOn)person.setPersonality(temperament);
+  mem.set(NPC_DONE,true);mem.set(NPC_TEMP,temperament);
+ }
+
+ // ---- cores that already carry a portrait from the standalone variety mod -----------------------------------
+ static final Map<String,String> defaults=new HashMap<String,String>();
+ /** The portrait a freshly made core of this type wears (cached). */
+ static String defaultPortrait(String coreType){
+  if(defaults.containsKey(coreType))return defaults.get(coreType);
+  String portrait=null;try{PersonAPI fresh=AiCores.factory.apply(coreType);if(fresh!=null)portrait=fresh.getPortraitSprite();}catch(RuntimeException ignored){}
+  defaults.put(coreType,portrait);return portrait;
+ }
+ /**
+  * Player cores that earlier versions (or the standalone mod) already gave a variety portrait become personalities, so saved
+  * captains keep their look. The core's own default portrait, name and temperament are restored if the personality is detached.
+  */
+ static void migrateLegacy(){
+  State s=state();if(s==null||!AiVariety.master)return;
+  for(FleetMemberAPI m:Plugin.members()){
+   PersonAPI core=m.getCaptain();if(!AiSub.eligibleCore(core)||core.getMemoryWithoutUpdate()==null)continue;
+   MemoryAPI mem=core.getMemoryWithoutUpdate();
+   if(mem.contains(MEMO)||mem.contains(NPC_DONE)||!mem.contains("$aiPortraitVarietyAssigned"))continue;
+   String portrait=core.getPortraitSprite();if(portrait==null)continue;
+   Candidate c=new Candidate();Set<String> taken=new HashSet<String>();for(Person p:all())taken.add(p.name);
+   c.name=freshName(SEEDS,taken);c.portrait=portrait;
+   String applied=mem.contains("$aipvAppliedPersonality")?mem.getString("$aipvAppliedPersonality"):null;
+   c.temperament=applied!=null?applied:AiVariety.temperamentOf(portrait);
+   if(c.temperament==null&&core.getPersonalityAPI()!=null)c.temperament=core.getPersonalityAPI().getId();
+   // Originals first, so a later detach returns the core to its default look.
+   FullName n=core.getName();mem.set(ORIG_NAME,(n==null?"":n.getFirst())+"\t"+(n==null?"":n.getLast()));
+   String def=defaultPortrait(core.getAICoreId());if(def!=null)mem.set(ORIG_PORTRAIT,def);else mem.set(ORIG_PORTRAIT,portrait);
+   String original=mem.contains("$aipvOriginalPersonality")?mem.getString("$aipvOriginalPersonality"):core.getPersonalityAPI()==null?null:core.getPersonalityAPI().getId();
+   if(original!=null)mem.set(ORIG_PERSONALITY,original);
+   Person p=create(c,core.getAICoreId());p.status=ACTIVE;p.shipId=m.getId();p.shipName=m.getShipName();note(p,"Carried over from the portrait variety mod on "+m.getShipName()+".");
+   apply(p,core);
+   AiSub.tell("AI Personality: "+p.name+" (existing "+AiSub.coreName(p.coreType)+" captain on "+m.getShipName()+") is now on your personality roster.");
+  }
  }
 
  // ---- keeping the rules ----------------------------------------------------------------------------
@@ -179,6 +305,10 @@ public final class AiPersonality {
   */
  public static void reconcile(){
   State s=state();if(s==null||!Plugin.fleetReady())return;
+  migrateLegacy();
+  // 0. Service counters of cores that are gone, or that now wear a personality.
+  Set<String> present=new HashSet<String>();for(FleetMemberAPI m:Plugin.members())if(AiSub.eligibleShip(m)&&on(m)==null)present.add(m.getCaptain().getId());
+  Iterator<Watch> wit=s.watches.iterator();while(wit.hasNext())if(!present.contains(wit.next().person))wit.remove();
   // 1. Active personalities.
   for(Person p:s.people){
    if(!ACTIVE.equals(p.status))continue;

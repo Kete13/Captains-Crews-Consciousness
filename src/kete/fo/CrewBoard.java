@@ -188,13 +188,19 @@ public class CrewBoard extends BaseIntelPlugin {
   if(message!=null&&!message.isEmpty())OfficerRow.text(left,message,2);
   OfficerRow.text(left,"Automated ships and ships captained by an AI core. Select a ship to manage its personality and subroutines.",2);
   for(FleetMemberAPI m:list){
-   CustomPanelAPI row=Global.getSettings().createCustom(leftW-14,56,new ShipRow(m.getId().equals(aiShip),100000,0,()->act.accept("aship:"+m.getId())));
-   TooltipMakerAPI pic=row.createUIElement(52,52,false);String path=m.getHullSpec().getSpriteName();
-   if(path!=null){com.fs.starfarer.api.graphics.SpriteAPI sp=Global.getSettings().getSprite(path);float sw=sp==null?48:sp.getWidth(),sh=sp==null?48:sp.getHeight();float k=48/Math.max(1,Math.max(sw,sh));pic.addImage(path,sw*k,sh*k,0);}
-   row.addUIElement(pic).inTL(2,4);
-   TooltipMakerAPI txt=row.createUIElement(leftW-190,52,false);txt.setParaFontVictor14();OfficerRow.text(txt,m.getShipName(),0);OfficerRow.text(txt,m.getHullSpec().getHullNameWithDashClass(),1);row.addUIElement(txt).inTL(58,2);
+   final float rowH=FACE_LIST+12;
+   CustomPanelAPI row=Global.getSettings().createCustom(leftW-14,rowH,new ShipRow(m.getId().equals(aiShip),100000,0,()->act.accept("aship:"+m.getId())));
    AiPersonality.Person pers=AiPersonality.on(m);boolean core=AiSub.eligibleShip(m);
-   TooltipMakerAPI who=row.createUIElement(120,52,false);who.setParaFontVictor14();OfficerRow.text(who,pers!=null?pers.name:core?"Unbound core":"No core",0);OfficerRow.text(who,core?"AI "+AiSub.count(m)+"/"+AiSub.MAX_SUBS:AiSub.hasSets(m)?"AI off":"",1);row.addUIElement(who).inTL(leftW-190+60,2);
+   String face=core?(pers!=null&&pers.portrait!=null?pers.portrait:m.getCaptain().getPortraitSprite()):null;
+   if(face!=null){try{TooltipMakerAPI cp=row.createUIElement(FACE_LIST,FACE_LIST,false);cp.addImage(face,FACE_LIST,FACE_LIST,0);row.addUIElement(cp).inTL(4,6);}catch(RuntimeException unloadable){/* no portrait: row still works */}}
+   float textX=FACE_LIST+14;
+   TooltipMakerAPI txt=row.createUIElement(leftW-textX-90,rowH-8,false);txt.setParaFontVictor14();
+   OfficerRow.text(txt,pers!=null?pers.name:core?"Unbound "+AiSub.coreName(m.getCaptain().getAICoreId()):"No core",0);
+   OfficerRow.text(txt,m.getShipName()+" - "+m.getHullSpec().getHullNameWithDashClass(),1);
+   int wait=AiPersonality.daysLeft(m);
+   OfficerRow.text(txt,pers!=null?(pers.temperament==null?"":pers.temperament):wait>0?"Personality in "+wait+" d":wait==0?"Personality ready":"",1);
+   row.addUIElement(txt).inTL(textX,4);
+   TooltipMakerAPI cnt=row.createUIElement(80,24,false);cnt.setParaFontVictor14();OfficerRow.text(cnt,core?"AI "+AiSub.count(m)+"/"+AiSub.MAX_SUBS:AiSub.hasSets(m)?"AI off":"",0);row.addUIElement(cnt).inTL(leftW-100,rowH/2-10);
    left.addCustom(row,3);
   }
   if(list.isEmpty())OfficerRow.text(left,"No automated ships or AI core captains in your fleet.",8);
@@ -220,11 +226,14 @@ public class CrewBoard extends BaseIntelPlugin {
   OfficerRow.text(foot,"AI ships: "+list.size()+"   |   Personalities: "+AiPersonality.all().size()+" (a personality can be active on one ship at a time; no inventory item).",0);
   panel.addUIElement(foot).inTL(0,h-26);
  }
- private void personalityLine(TooltipMakerAPI t,AiPersonality.Person p,String text){
+ /** Faces are the point of these pages, so portraits are large. */
+ static final int FACE_LIST=96,FACE_MAIN=140;
+ private void face(TooltipMakerAPI t,String portrait,int size,String title,String text){
   boolean shown=false;
-  if(p.portrait!=null){try{t.beginImageWithText(p.portrait,40);OfficerRow.text(t,p.name,1);OfficerRow.text(t,text,2);t.addImageWithText(4);shown=true;}catch(RuntimeException unloadable){/* portrait missing: text only */}}
-  if(!shown){OfficerRow.text(t,p.name,2);OfficerRow.text(t,text,2);}
+  if(portrait!=null){try{t.beginImageWithText(portrait,size);OfficerRow.text(t,title,1);OfficerRow.text(t,text,2);t.addImageWithText(6);shown=true;}catch(RuntimeException unloadable){/* portrait missing: text only */}}
+  if(!shown){OfficerRow.text(t,title,2);OfficerRow.text(t,text,2);}
  }
+ private void personalityLine(TooltipMakerAPI t,AiPersonality.Person p,String text){face(t,p.portrait,FACE_LIST,p.name,text);}
  private void personalityPanel(TooltipMakerAPI right,FleetMemberAPI ship,float rightW,CrewButtons buttons){
   right.addSectionHeading("AI captain: "+ship.getShipName(),Alignment.MID,0);
   AiPersonality.Person p=AiPersonality.on(ship);
@@ -232,34 +241,39 @@ public class CrewBoard extends BaseIntelPlugin {
   StringBuilder cargoLine=new StringBuilder("AI cores in cargo: ");for(int i=0;i<cores.size();i++)cargoLine.append(i>0?", ":"").append(cores.get(i).name).append(" x").append(cores.get(i).count);if(cores.isEmpty())cargoLine.append("none");
   OfficerRow.text(right,cargoLine.toString(),3);
   if(!AiSub.eligibleShip(ship)){
-   OfficerRow.text(right,"No AI core is installed. Install one from cargo, then invoke a personality.",3);
+   OfficerRow.text(right,"No AI core is installed. Install one from cargo; after "+AiPersonality.developDays()+" days of service a personality can develop, or invoke one you already have.",3);
    if(cores.isEmpty())OfficerRow.text(right,"You have no AI cores to install.",3);
    for(AiCores.Core c:cores)buttons.add(right,"Install "+c.name+" (x"+c.count+")","aic:install:"+c.id,Math.min(rightW-20,240),24,3);
    aiPanel(right,ship,buttons);return;
   }
-  String core=AiSub.coreName(ship.getCaptain().getAICoreId());
+  String type=ship.getCaptain().getAICoreId(),core=AiSub.coreName(type);
   if(p!=null){
-   personalityLine(right,p,core+" | "+(p.temperament==null?"own temperament":p.temperament));
+   face(right,p.portrait!=null?p.portrait:ship.getCaptain().getPortraitSprite(),FACE_MAIN,p.name,core+" | "+(p.temperament==null?"own temperament":p.temperament)+" | "+AiPersonality.flavour(p.temperament));
    buttons.add(right,"Detach personality","aip:detach",160,24,4);
-  }else if(aiMode==1||aiMode==2){
+  }else{
+   face(right,ship.getCaptain().getPortraitSprite(),FACE_MAIN,"Unbound "+core,"This core wears its default captain portrait until a personality is invoked or develops.");
+   int left=AiPersonality.daysLeft(ship);
+   if(left>0)OfficerRow.text(right,"A personality is developing: "+left+" more day"+(left==1?"":"s")+" of service.",3);
+   if(left==0)buttons.add(right,"Develop a personality...","aip:develop",220,26,4);
+   if(!AiPersonality.compatible(type).isEmpty())buttons.add(right,"Invoke an existing personality...","aip:choose",260,24,4);
+   else if(left>0)OfficerRow.text(right,"No personality of this core type exists yet to invoke.",3);
+  }
+  if(p==null&&aiMode==1){
    right.addSectionHeading("Invoke a personality ("+core+")",Alignment.MID,6);
-   boolean any=false;
-   for(AiPersonality.Person c:AiPersonality.compatible(ship.getCaptain().getAICoreId())){
-    any=true;boolean free=AiPersonality.ROSTER.equals(c.status);FleetMemberAPI at=free?null:Plugin.member(c.shipId);
-    personalityLine(right,c,free?"Available":"Active on "+(at==null?"another ship":at.getShipName()));
+   for(AiPersonality.Person c:AiPersonality.compatible(type)){
+    boolean free=AiPersonality.ROSTER.equals(c.status);FleetMemberAPI at=free?null:Plugin.member(c.shipId);
+    personalityLine(right,c,(free?"Available":"Active on "+(at==null?"another ship":at.getShipName()))+(c.temperament==null?"":" | "+c.temperament));
     if(free)buttons.add(right,"Invoke "+c.name,"aip:invoke:"+c.id,Math.min(rightW-20,200),22,3);
    }
-   if(!any)OfficerRow.text(right,"No personality of this core type exists yet.",3);
-   if(aiMode==2&&aiCandidates!=null){
-    right.addSectionHeading("New personality - choose one",Alignment.MID,6);
-    for(int i=0;i<aiCandidates.size();i++){AiPersonality.Candidate c=aiCandidates.get(i);AiPersonality.Person preview=new AiPersonality.Person();preview.name=c.name;preview.portrait=c.portrait;
-     personalityLine(right,preview,c.temperament==null?"Keeps the core's own temperament":c.temperament);buttons.add(right,"Choose "+c.name,"aip:new:"+i,Math.min(rightW-20,200),22,3);}
-   }
-   buttons.add(right,"Generate new personality","aip:gen",200,24,6);
    buttons.add(right,"Cancel","aip:cancel",100,22,4);
-  }else{
-   OfficerRow.text(right,"Unbound "+core+". It acts as an ordinary core until a personality is invoked.",3);
-   buttons.add(right,"Invoke personality...","aip:choose",190,24,4);
+  }
+  if(p==null&&aiMode==2&&AiPersonality.ready(ship)){
+   if(aiCandidates==null)aiCandidates=AiPersonality.candidates(type,new Random());
+   right.addSectionHeading("Steer its development - choose a direction",Alignment.MID,6);
+   OfficerRow.text(right,"The "+core+" has served long enough for a personality to emerge. Each direction gives a different temperament and face; the choice is permanent for that personality.",3);
+   for(int i=0;i<aiCandidates.size();i++){AiPersonality.Candidate c=aiCandidates.get(i);
+    face(right,c.portrait,FACE_MAIN,c.name+" - "+c.temperament,c.description);buttons.add(right,"Choose "+c.name,"aip:pick:"+i,Math.min(rightW-20,200),24,3);}
+   buttons.add(right,"Decide later","aip:cancel",120,22,4);
   }
   buttons.add(right,"Remove "+core+" (return to cargo)","aic:remove",Math.min(rightW-20,260),22,4);
   aiPanel(right,ship,buttons);
@@ -312,9 +326,9 @@ public class CrewBoard extends BaseIntelPlugin {
    else if(id.startsWith("aship:")){aiShip=id.substring(6);aiMode=0;aiCandidates=null;}
    else if(id.equals("aip:choose"))aiMode=1;
    else if(id.equals("aip:cancel")){aiMode=0;aiCandidates=null;}
-   else if(id.equals("aip:gen")){FleetMemberAPI m=Plugin.member(aiShip);if(m!=null&&m.getCaptain()!=null)aiCandidates=AiPersonality.candidates(m.getCaptain().getAICoreId(),new Random());aiMode=2;}
+   else if(id.equals("aip:develop")){aiCandidates=null;aiMode=2;}
    else if(id.startsWith("aip:invoke:")){String error=AiPersonality.invoke(id.substring(11),Plugin.member(aiShip));message=error==null?"Personality invoked.":error;if(error==null){aiMode=0;aiCandidates=null;}Plugin.sync(true);}
-   else if(id.startsWith("aip:new:")){int i=Integer.parseInt(id.substring(8));String error=aiCandidates!=null&&i>=0&&i<aiCandidates.size()?AiPersonality.generate(aiCandidates.get(i),Plugin.member(aiShip)):"Generate a personality first.";message=error==null?"New personality created and invoked.":error;if(error==null){aiMode=0;aiCandidates=null;}Plugin.sync(true);}
+   else if(id.startsWith("aip:pick:")){int i=Integer.parseInt(id.substring(9));String error=aiCandidates!=null&&i>=0&&i<aiCandidates.size()?AiPersonality.develop(aiCandidates.get(i),Plugin.member(aiShip)):"Choose a direction first.";message=error==null?"A personality has developed and taken command.":error;if(error==null){aiMode=0;aiCandidates=null;}Plugin.sync(true);}
    else if(id.startsWith("aic:install:")){String error=AiCores.install(Plugin.member(aiShip),id.substring(12));message=error==null?"AI core installed.":error;if(error==null){aiMode=0;aiCandidates=null;}Plugin.sync(true);}
    else if(id.equals("aic:remove")){String error=AiCores.remove(Plugin.member(aiShip));message=error==null?"AI core returned to cargo.":error;aiMode=0;aiCandidates=null;Plugin.sync(true);}
    else if(id.equals("aip:detach")){String error=AiPersonality.detach(Plugin.member(aiShip));message=error==null?"Personality returned to the roster.":error;aiMode=0;Plugin.sync(true);}
