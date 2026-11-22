@@ -48,7 +48,7 @@ public class AiSubroutineTests extends BridgeCrewTests {
  static boolean told(String fragment){for(String m:messages)if(m.contains(fragment))return true;return false;}
 
  public static void main(String[] args)throws Exception{
-  init();eligibility();serviceAndDevelopment();generation();affordability();portraits();iconAssets();surfaces();bindingAndLoss();storageRules();persistence();effects();npc();integration();selfTest();
+  init();eligibility();serviceAndDevelopment();generation();affordability();portraits();iconAssets();surfaces();bindingAndLoss();storageRules();persistence();effects();npc();integration();csvRows();
   System.out.println("PASS: "+checks+" AI subroutine eligibility, development, binding, storage, save, effect, NPC and integration checks");
  }
 
@@ -178,18 +178,11 @@ public class AiSubroutineTests extends BridgeCrewTests {
    ok(settings.contains("\"kete_ic_ai_"+spec.id()+"\": \""+AiIcons.iconPath(spec)+"\""),spec.id()+" icon is registered in settings.json under kete_icons");
   }
  }
- static void selfTest(){
-  // The in-game self-test needs the real engine. Here it must stay off by default, never throw, and say what failed.
-  ok(!AiSelfTest.enabled(),"the self-test is off unless the Luna setting is enabled");
-  world();int before=AiSub.state().records.size();String report=null;
-  try{report=AiSelfTest.run();}catch(Throwable t){report=null;}
-  ok(report!=null,"running the self-test without a real engine does not throw");
-  ok(report!=null&&report.contains("FAIL")&&report.contains("Result:"),"a missing engine is reported as a failure with a result line");
-  ok(AiSub.state().records.size()==before,"a failed self-test leaves no records behind");
+ static void csvRows(){
   String csv="";try{csv=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("data/config/LunaSettings.csv")),"UTF-8");}catch(Exception e){}
   int bad=0;for(String line:csv.split("\r?\n")){if(line.isEmpty())continue;int cols=1;boolean q=false;for(char ch:line.toCharArray()){if(ch=='"')q=!q;else if(ch==','&&!q)cols++;}if(cols!=9)bad++;}
   ok(bad==0,"every LunaSettings row has exactly 9 columns (unquoted commas would break the file)");
-  ok(csv.contains("kete_ai_selftest,")&&csv.contains("kete_ai_selftest,AI Subroutines self-test (throwaway save only),Boolean,false,"),"the self-test setting exists and defaults to off");
+  ok(!csv.contains("selftest"),"no self-test setting remains");
  }
  static void surfaces(){
   ok(AiIcons.distinct(),"the eight AI silhouettes are unique and none matches a Command Crew department shape");
