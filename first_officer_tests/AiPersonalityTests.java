@@ -246,6 +246,15 @@ public class AiPersonalityTests extends AiSubroutineTests {
   ok(board.contains("FACE_MAIN")&&board.contains("FACE_LIST")&&board.contains("FACE_MAIN=140"),"large faces on the AI Ships tab");
  }
 
+ static void dialogSprite()throws Exception{
+  float[] a=AiPersonalityDialog.fit(200,100,140),b=AiPersonalityDialog.fit(50,100,140),c=AiPersonalityDialog.fit(0,0,140),d=AiPersonalityDialog.fit(-1,30,140);
+  ok(Math.abs(a[0]-140)<.01&&Math.abs(a[1]-70)<.01,"a wide sprite fits the box keeping its shape");
+  ok(Math.abs(b[0]-70)<.01&&Math.abs(b[1]-140)<.01,"a tall sprite fits the box keeping its shape");
+  ok(c[0]==140&&c[1]==140&&d[0]==140&&d[1]==140,"unknown sprite size falls back to a square box");
+  String src=read("src/kete/fo/AiPersonalityDialog.java");
+  ok(src.contains("shipSprite(d,m)")&&src.contains("getHullSpec().getSpriteName()"),"the development dialog shows the ship's sprite");
+ }
+
  static void named()throws Exception{
   setup();
   ok(AiVariety.named("sierra_core")&&AiVariety.named("SIERRA_core")&&!AiVariety.named("gamma_core")&&!AiVariety.named("rat_chronos_core")&&!AiVariety.named("rat_seraph_core")&&!AiVariety.named("seraph_core")&&!AiVariety.named((String)null),"named cores are matched by id token (Sierra); the Seraph Core item is an ordinary core");
@@ -312,7 +321,7 @@ public class AiPersonalityTests extends AiSubroutineTests {
  }
 
  public static void main(String[] args)throws Exception{
-  init();classification();generating();invokeAndDetach();rules();development();enemies();named();legacy();reconcileRules();lossAndStorage();duplicateClaims();savedState();tabs();cores();
+  init();classification();generating();invokeAndDetach();rules();development();enemies();named();dialogSprite();legacy();reconcileRules();lossAndStorage();duplicateClaims();savedState();tabs();cores();
   System.out.println("PASS: "+checks+" ai personality checks");
  }
 }
