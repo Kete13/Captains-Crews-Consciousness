@@ -24,7 +24,7 @@ public final class FleetCommand {
 
  public static class Event{public long ts;public String when,text;}
  public static class Fleet{
-  public String id,name,commanderId,commanderName,status=HOLDING,homeId,homeName,destId,destName;
+  public String id,name,commanderId,commanderName,commanderPortrait,status=HOLDING,homeId,homeName,destId,destName;
   public List<String> shipIds=new ArrayList<String>();
   public Map<String,String> shipNames=new LinkedHashMap<String,String>();
   /** Ships that left this fleet other than by rejoining (for the later recovery phase); ids and names only. */
@@ -50,6 +50,8 @@ public final class FleetCommand {
   void hold();
   boolean nearPlayer();
   String where();
+  /** The campaign entity to mark on the map, or null when there is none. */
+  com.fs.starfarer.api.campaign.SectorEntityToken token();
   /** Moves every ship back into the player's fleet and removes the campaign fleet. */
   boolean returnToPlayer();
  }
@@ -164,7 +166,7 @@ public final class FleetCommand {
   Fleet f=new Fleet();f.id="fc"+s.next;
   PersonAPI commander=commanderShip.getCaptain();
   f.name=name==null||name.trim().isEmpty()?"Fleet "+s.next:name.trim();
-  f.commanderId=commander.getId();f.commanderName=commander.getNameString();f.budget=budget;f.created=world.timestamp();
+  f.commanderId=commander.getId();f.commanderName=commander.getNameString();try{f.commanderPortrait=commander.getPortraitSprite();}catch(RuntimeException ignored){}f.budget=budget;f.created=world.timestamp();
   for(FleetMemberAPI m:ships){f.shipIds.add(m.getId());f.shipNames.put(m.getId(),m.getShipName());}
   Place home=world.nearestPlace();if(home!=null){f.homeId=home.id;f.homeName=home.name;}
   // Register first so the ships count as held while they move; undo cleanly if the game refuses.
@@ -172,6 +174,7 @@ public final class FleetCommand {
   Handle h;try{h=world.spawn(f.id,f.name,new ArrayList<FleetMemberAPI>(ships),commander);}catch(RuntimeException e){h=null;}
   if(h==null){s.fleets.remove(f);return "The fleet could not be created.";}
   world.charge(budget);
+  FleetCommandIntel.sync();
   log(f,"Fleet formed with "+ships.size()+" ship"+(ships.size()==1?"":"s")+" under "+f.commanderName+". Operating budget "+(int)budget+" credits.");
   return null;
  }
@@ -216,6 +219,7 @@ public final class FleetCommand {
   if(!h.returnToPlayer())return "The ships could not rejoin your fleet.";
   float left=Math.max(0,f.budget);if(left>0)world.refund(left);
   f.status=DISBANDED;f.budget=0;f.destId=null;f.destName=null;
+  FleetCommandIntel.sync();
   log(f,"Rejoined your fleet. "+(int)left+" credits of the budget were returned.");
   world.tell("Fleet Command: "+f.name+" rejoined your fleet.");return null;
  }
@@ -229,6 +233,7 @@ public final class FleetCommand {
   float days=world.days(seconds);if(days<=0)return;
   State s=state();if(s==null)return;
   for(Fleet f:new ArrayList<Fleet>(s.fleets))if(f.active())tick(f,days);
+  FleetCommandIntel.sync();
  }
  static void tick(Fleet f,float days){
   Handle h=world.find(f.id);

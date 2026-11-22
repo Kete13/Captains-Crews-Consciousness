@@ -14,6 +14,7 @@ A new Intel section (filter) called **Fleet management** holds both **Command Cr
 - **Recall…** to its home place (nearest friendly market at creation) or another, then holds there.
 - **Add 10,000 credits** to the budget.
 - **Rejoin my fleet:** when the fleet is holding position and you are next to it, all ships return to you and unspent budget is refunded.
+- **Per-fleet entries and map markers:** each active fleet has its own entry in the Fleet management section, with its commander's portrait as the icon and a marker at the fleet's position on the sector map. Selecting an entry shows its details and orders. The Fleet Command overview lists all fleets and holds the Create button and past fleets.
 - **History:** every event with its in-game date, latest 8 or the full list; past fleets (rejoined or lost) stay listed.
 
 ## Rules
@@ -30,7 +31,7 @@ A new Intel section (filter) called **Fleet management** holds both **Command Cr
 - Creating happens beside you, not at a remote market.
 
 ## Verified
-`FleetCommandTests` (94 checks, game replaced by a fake): creation rules, rollback, orders, budget, arrival, loss tracking, rejoin, save round-trip, switching off, AI record safety, wiring. Mutation-checked (16 mutants, all caught). Full sweep: 36 pass, same 18 baseline failures as main. `--release 8` clean.
+`FleetCommandTests` (118 checks, game replaced by a fake): creation rules, rollback, orders, budget, arrival, loss tracking, rejoin, save round-trip, switching off, AI record safety, wiring. Mutation-checked (16 mutants, all caught). Full sweep: 36 pass, same 18 baseline failures as main. `--release 8` clean.
 
 ## Not verified in game – playtest checklist
 1. Enable `kete_fc_enabled`; Intel shows **Fleet Command**. Disabled: it is hidden.
@@ -42,4 +43,6 @@ A new Intel section (filter) called **Fleet management** holds both **Command Cr
 7. Rejoin: ships return, the budget remainder is refunded, no duplicates.
 8. Let it meet hostiles: any lost ship appears in the history as lost.
 9. AI-core ships in a fleet keep their subroutines and personality after save/load.
-10. Switch the module off mid-campaign and load: no errors, fleets keep existing as normal fleets.
+10. Create a fleet: its entry appears in Intel straight away, without leaving and reopening Intel. Send, recall and rejoin also update the list at once.
+11. With two fleets out, the map shows each at its position with the commander's portrait; selecting an entry highlights that one. (If the portraits show on the list but not the map, tell me.)
+12. Switch the module off mid-campaign and load: no errors, fleets keep existing as normal fleets.

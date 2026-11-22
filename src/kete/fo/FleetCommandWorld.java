@@ -123,6 +123,7 @@ final class FleetCommandWorld implements FleetCommand.World{
    return player!=null&&player.getContainingLocation()==fleet.getContainingLocation()&&Misc.getDistance(player,fleet)<NEAR_PLAYER;
   }
   public String where(){return fleet.getContainingLocation()==null?"unknown":fleet.getContainingLocation().getName();}
+  public SectorEntityToken token(){return fleet;}
   public boolean returnToPlayer(){
    CampaignFleetAPI player=Global.getSector().getPlayerFleet();
    List<FleetMemberAPI> ships=new ArrayList<FleetMemberAPI>(members());

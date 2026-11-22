@@ -11,9 +11,10 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 public class FleetCommandDialog implements InteractionDialogPlugin{
  public static final int CREATE=0,SEND=1,RECALL=2;
  static final int[] BUDGETS={10000,25000,50000,100000,250000};
- private final int mode;private final String fleetId;private InteractionDialogAPI dialog;
+ private final int mode;private final String fleetId;private final com.fs.starfarer.api.ui.IntelUIAPI ui;private InteractionDialogAPI dialog;
  private List<FleetMemberAPI> chosen=new ArrayList<FleetMemberAPI>();private FleetMemberAPI commander;private List<FleetCommand.Place> places=new ArrayList<FleetCommand.Place>();
- public FleetCommandDialog(int mode,String fleetId){this.mode=mode;this.fleetId=fleetId;}
+ public FleetCommandDialog(int mode,String fleetId,com.fs.starfarer.api.ui.IntelUIAPI ui){this.mode=mode;this.fleetId=fleetId;this.ui=ui;}
+ public FleetCommandDialog(int mode,String fleetId){this(mode,fleetId,null);}
 
  public void init(InteractionDialogAPI d){
   dialog=d;
@@ -58,10 +59,11 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
  }
  private void done(String error,String okText){
   dialog.getOptionPanel().clearOptions();dialog.getTextPanel().addPara(error==null?okText:error);dialog.getOptionPanel().addOption("Close","close");
+  FleetCommandIntel.refresh(ui);// show the change in Intel without leaving it
  }
  public void optionSelected(String text,Object id){
   String s=String.valueOf(id);
-  if("close".equals(s)){dialog.dismiss();return;}
+  if("close".equals(s)){FleetCommandIntel.refresh(ui);dialog.dismiss();return;}
   if("again".equals(s)){dialog.getOptionPanel().clearOptions();pickShips();return;}
   if(s.startsWith("cmd:")){List<FleetMemberAPI> who=FleetCommand.commanders(chosen);int i=Integer.parseInt(s.substring(4));if(i>=0&&i<who.size()){commander=who.get(i);pickBudget();}return;}
   if(s.startsWith("budget:")){

@@ -14,12 +14,12 @@ public class FleetCommandTests extends BridgeCrewTests{
   final String id,name;boolean ai,player,def;PersonAPI captain;FleetMemberAPI api;
   Man(String name,boolean ai){this.id="m"+(ids++);this.name=name;this.ai=ai;newCaptain();
    api=proxy(FleetMemberAPI.class,(n,t,a)->{if(n.equals("getId"))return id;if(n.equals("getShipName"))return this.name;if(n.equals("getCaptain"))return captain;return null;});}
-  void newCaptain(){final String cid="c"+(ids++);final String nm="Cap "+name;captain=proxy(PersonAPI.class,(n,t,a)->{if(n.equals("getId"))return cid;if(n.equals("getNameString"))return nm;if(n.equals("isAICore"))return ai;if(n.equals("isPlayer"))return player;if(n.equals("isDefault"))return def;return null;});}
+  void newCaptain(){final String cid="c"+(ids++);final String nm="Cap "+name;captain=proxy(PersonAPI.class,(n,t,a)->{if(n.equals("getId"))return cid;if(n.equals("getNameString"))return nm;if(n.equals("isAICore"))return ai;if(n.equals("isPlayer"))return player;if(n.equals("isDefault"))return def;if(n.equals("getPortraitSprite"))return "graphics/portraits/"+nm+".png";return null;});}
  }
  static class H implements FleetCommand.Handle{
-  boolean alive=true,arrived,near;List<FleetMemberAPI> members=new ArrayList<FleetMemberAPI>();FleetCommand.Place dest;int holds;String where="Test system";
+  com.fs.starfarer.api.campaign.SectorEntityToken token;boolean alive=true,arrived,near;List<FleetMemberAPI> members=new ArrayList<FleetMemberAPI>();FleetCommand.Place dest;int holds;String where="Test system";
   public boolean alive(){return alive;}public List<FleetMemberAPI> members(){return new ArrayList<FleetMemberAPI>(members);}public boolean arrived(){return arrived;}
-  public void sendTo(FleetCommand.Place p){dest=p;arrived=false;}public void hold(){holds++;dest=null;}public boolean nearPlayer(){return near;}public String where(){return where;}
+  public void sendTo(FleetCommand.Place p){dest=p;arrived=false;}public void hold(){holds++;dest=null;}public boolean nearPlayer(){return near;}public String where(){return where;}public com.fs.starfarer.api.campaign.SectorEntityToken token(){return token;}
   public boolean returnToPlayer(){player.addAll(members);members.clear();alive=false;return true;}
  }
  static List<FleetMemberAPI> player;static FleetMemberAPI flagship;static float credits;static boolean enabled,spawnFails,spawnThrows;static long clock;
@@ -49,7 +49,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   List<FleetCommand.Fleet> all=FleetCommand.fleets();return all.get(all.size()-1);
  }
 
- public static void main(String[] a)throws Exception{rules();creation();orders();ticks();rejoin();persistence();integration();wiring();System.out.println("PASS: "+checks+" fleet command checks");}
+ public static void main(String[] a)throws Exception{rules();creation();orders();ticks();rejoin();persistence();integration();intel();wiring();System.out.println("PASS: "+checks+" fleet command checks");}
 
  static void rules()throws Exception{
   setup();Man a1=add("A"),a2=add("B"),core=new Man("Core",true);player.add(core.api);Man flag=add("Flag");flagship=flag.api;
@@ -182,6 +182,52 @@ public class FleetCommandTests extends BridgeCrewTests{
   AiSub.Record other=new AiSub.Record();other.ship="elsewhere";ok(AiSub.storage.apply(other)!=AiSub.IN_STORAGE,"other missing ships are judged as before");
   ok(AiPersonality.storage.apply(a1.id)==AiSub.IN_STORAGE,"AI personalities treat it the same way");
   f.status=FleetCommand.LOST;ok(AiSub.storage.apply(r)!=AiSub.IN_STORAGE,"a lost fleet's ships are judged as lost again");
+ }
+
+
+ static final List<com.fs.starfarer.api.campaign.comm.IntelInfoPlugin> intelItems=new ArrayList<com.fs.starfarer.api.campaign.comm.IntelInfoPlugin>();
+ static void withIntel(){
+  intelItems.clear();
+  final com.fs.starfarer.api.campaign.comm.IntelManagerAPI manager=proxy(com.fs.starfarer.api.campaign.comm.IntelManagerAPI.class,(n,t,a)->{
+   if(n.equals("addIntel")){intelItems.add((com.fs.starfarer.api.campaign.comm.IntelInfoPlugin)a[0]);return null;}
+   if(n.equals("removeIntel")){intelItems.remove(a[0]);return null;}
+   if(n.equals("getIntel")&&a.length==1){List<com.fs.starfarer.api.campaign.comm.IntelInfoPlugin> out=new ArrayList<com.fs.starfarer.api.campaign.comm.IntelInfoPlugin>();for(com.fs.starfarer.api.campaign.comm.IntelInfoPlugin i:intelItems)if(((Class<?>)a[0]).isInstance(i))out.add(i);return out;}
+   return null;});
+  final com.fs.starfarer.api.campaign.SectorAPI base=Global.getSector();
+  Global.setSector(proxy(com.fs.starfarer.api.campaign.SectorAPI.class,(n,t,a)->{if(n.equals("getIntelManager"))return manager;try{return base.getClass().getMethod(n,paramTypes(a)).invoke(base,a);}catch(Exception e){return n.equals("getPersistentData")?persistent:null;}}));
+ }
+ static Class<?>[] paramTypes(Object[] a){Class<?>[] c=new Class<?>[a.length];for(int i=0;i<a.length;i++)c[i]=a[i].getClass();return c;}
+ static int count(Class<?> type){int n=0;for(Object i:intelItems)if(type.isInstance(i))n++;return n;}
+
+ static void intel()throws Exception{
+  setup();withIntel();
+  Man a1=add("A"),a2=add("B"),a3=add("C");
+  FleetCommand.Fleet f=make(a1);
+  ok(count(FleetIntel.class)==1,"creating a fleet adds its Intel item straight away");
+  FleetIntel item=null;for(Object i:intelItems)if(i instanceof FleetIntel)item=(FleetIntel)i;
+  ok(item.getName().equals("Test")&&item.getIcon().equals("graphics/portraits/Cap A.png")&&f.commanderPortrait.equals(item.getIcon()),"the item is named for the fleet and its icon is the commander's portrait");
+  ok(item.getIntelTags(null).contains(FleetCommandIntel.SECTION)&&!item.isHidden(),"the fleet item sits in the Fleet management section");
+  ok(item.getMapLocation(null)==null,"no map marker is offered while the fleet has no entity");
+  H marked=live.get(f.id);marked.token=proxy(com.fs.starfarer.api.campaign.SectorEntityToken.class,(n,t,x)->null);ok(item.getMapLocation(null)==marked.token,"the map marker is the fleet's own entity");
+  marked.alive=false;ok(item.getMapLocation(null)==null,"a fleet that cannot be found has no marker");marked.alive=true;hidden.add(f.id);ok(item.getMapLocation(null)==null,"nor one that is not found at all");hidden.clear();
+  FleetCommand.create("Two",list(a2),a2.api,20000);ok(count(FleetIntel.class)==2,"each active fleet has exactly one item");
+  FleetCommand.advance(1);FleetCommand.advance(1);ok(count(FleetIntel.class)==2,"ticking does not add duplicates");
+  intelItems.add(new FleetIntel(f.id));FleetCommandIntel.sync();ok(count(FleetIntel.class)==2,"a duplicate item is removed");
+  H h=live.get(f.id);h.near=true;ok(FleetCommand.rejoin(f.id)==null,"rejoin");
+  ok(count(FleetIntel.class)==1,"a finished fleet's item is removed; it stays listed in the overview");
+  FleetIntel gone=new FleetIntel(f.id);ok(gone.isHidden(),"an item for a finished fleet is hidden");
+  enabled=false;for(Object i:intelItems)if(i instanceof FleetIntel)ok(((FleetIntel)i).isHidden(),"switched off: fleet items are hidden");enabled=true;
+  // The overview is created once and refreshes Intel after a change.
+  FleetCommandIntel.ensure();FleetCommandIntel.ensure();ok(count(FleetCommandIntel.class)==1,"one overview item however often it is ensured");
+  final int[] rebuilt={0};com.fs.starfarer.api.ui.IntelUIAPI ui=proxy(com.fs.starfarer.api.ui.IntelUIAPI.class,(n,t,x)->{if(n.equals("recreateIntelUI"))rebuilt[0]++;return null;});
+  FleetCommandIntel.refresh(ui);ok(rebuilt[0]==1,"after a change Intel is rebuilt without leaving it");
+  FleetCommandIntel.refresh(null);ok(rebuilt[0]==1,"no Intel window: nothing to rebuild, no error");
+  Man a4=add("D");FleetCommand.create("Three",list(a4),a4.api,20000);rebuilt[0]=0;
+  FleetCommandIntel.refresh(ui);ok(count(FleetIntel.class)==2&&rebuilt[0]==1,"a new fleet is in the list the moment Intel is rebuilt");
+  String dialog=AiVarietyTests.read("src/kete/fo/FleetCommandDialog.java"),intel=AiVarietyTests.read("src/kete/fo/FleetCommandIntel.java");
+  ok(dialog.contains("FleetCommandIntel.refresh(ui);// show the change")&&dialog.contains("if(\"close\".equals(s)){FleetCommandIntel.refresh(ui);"),"the dialog refreshes Intel when a change is made and when it closes");
+  ok(intel.contains("new FleetCommandDialog(FleetCommandDialog.CREATE,null,ui)")&&intel.contains("FleetCommandDialog.SEND,fleet,ui")&&intel.contains("FleetCommandDialog.RECALL,fleet,ui")&&intel.contains("else{refresh(ui);return false;}"),"every action that changes fleets passes Intel to refresh");
+  ok(AiVarietyTests.read("src/kete/fo/FleetIntel.java").contains("return h!=null&&h.alive()?h.token():null"),"the map marker is the live fleet");
  }
 
  static void wiring()throws Exception{
