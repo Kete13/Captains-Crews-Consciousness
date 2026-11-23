@@ -225,20 +225,46 @@ public class AiSub {
  }
 
  // ---- development ---------------------------------------------------------------------------
- public static String authorise(FleetMemberAPI m){
+ /** Why development cannot start on this ship right now, or null when it can. The one rule set behind both the button state and {@link #authorise}. */
+ public static String initiationBlock(FleetMemberAPI m){
   Record r=find(m);if(r==null)return "No AI core is installed on this ship.";
   if(m.isMothballed())return "Reactivate this ship first.";
   if(r.dev!=null)return "Development is already in progress.";
   if(r.subs.size()>=MAX_SUBS)return "All "+MAX_SUBS+" subroutine slots are filled.";
   if(r.service<eligibleDays())return "Not yet eligible: "+(int)Math.ceil(eligibleDays()-r.service)+" more days of service.";
-  CampaignFleetAPI fleet=Global.getSector().getPlayerFleet();if(fleet==null)return "No fleet.";CargoAPI cargo=fleet.getCargo();
+  CampaignFleetAPI fleet=Global.getSector()==null?null:Global.getSector().getPlayerFleet();if(fleet==null)return "No fleet.";CargoAPI cargo=fleet.getCargo();
   int slot=r.subs.size(),price=credits(slot);String core=coreCost(slot);
   if(cargo.getCredits().get()<price)return "You need "+price+" credits.";
   if(cargo.getCommodityQuantity(core)<1f)return "You need 1 "+coreName(core)+".";
+  return null;
+ }
+ public static String authorise(FleetMemberAPI m){
+  String block=initiationBlock(m);if(block!=null)return block;
+  Record r=find(m);CargoAPI cargo=Global.getSector().getPlayerFleet().getCargo();
+  int slot=r.subs.size(),price=credits(slot);String core=coreCost(slot);
   cargo.getCredits().subtract(price);cargo.removeCommodity(core,1f);
   Dev d=new Dev();d.slot=slot;d.total=d.left=devDays(slot);r.dev=d;r.offered=true;r.service=0;
   tell("AI Subroutines: development authorised for "+m.getShipName()+" ("+owner(r)+"): "+price+" credits and 1 "+coreName(core)+", "+devDays(slot)+" days.");
   return null;
+ }
+ public static final String DEVELOPED="Developed",DEVELOPING="Developing",AVAILABLE="Available",LOCKED="Locked";
+ /** One of the {@link #MAX_SUBS} slots as the player sees it. {@code state} is one of the four labels above. */
+ public static final class Slot{public int index;public String state,title,detail;}
+ /**
+  * Every slot with a state: Developed (its specialisation), Developing (days left), Available (the next one, with cost and
+  * whether it can start), Locked (later slots, waiting for the one before). Empty when no core set applies.
+  */
+ public static List<Slot> slots(FleetMemberAPI m){
+  List<Slot> out=new ArrayList<Slot>();Record r=find(m);if(r==null)return out;
+  for(int i=0;i<MAX_SUBS;i++){
+   Slot s=new Slot();s.index=i+1;
+   if(i<r.subs.size()){Spec sp=Spec.of(r.subs.get(i));s.state=DEVELOPED;s.title=sp==null?r.subs.get(i):sp.title;s.detail=sp==null?"":sp.effect;}
+   else if(r.dev!=null&&r.dev.slot==i){s.state=DEVELOPING;s.title="In development";s.detail=(int)Math.ceil(r.dev.left)+" of "+(int)r.dev.total+" days remaining. Its specialisation is decided when it finishes.";}
+   else if(i==r.subs.size()&&r.dev==null){s.state=AVAILABLE;s.title="Next subroutine";s.detail=credits(i)+" credits + 1 "+coreName(coreCost(i))+", "+devDays(i)+" days.";}
+   else{s.state=LOCKED;s.title="Locked";s.detail="Opens after slot "+i+" is developed.";}
+   out.add(s);
+  }
+  return out;
  }
  /** What is still missing to pay for the next subroutine, e.g. "1200 more credits and 1 Beta Core"; null when it can be paid. */
  public static String shortfall(int slot){
