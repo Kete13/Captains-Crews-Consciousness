@@ -1,9 +1,0 @@
-{
-  "version": "0.9.3",
-  "distinct_bar_commissions": 23,
-  "newly_eligible_commissions": 14,
-  "playtest_flags_unchanged": true,
-  "quest_state_logic_unchanged": true,
-  "offer_chance_and_weighting_unchanged": true,
-  "runtime_verified": false
-}

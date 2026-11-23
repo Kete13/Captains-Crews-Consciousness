@@ -1,2 +1,0 @@
-0.18.3
-- Crew markers: the previous version could not find the Fleet tab's UI at all (it relied on a method that does not exist there; only the Refit tab had a working route), so it silently did nothing. The UI is now located by several routes (the game's current state object, UI-panel fields on the campaign UI, the interaction dialog and the Refit helper), and what is found is logged ("Crew markers running on FLEET tab; UI roots found: N"). If nothing is recognised after a few seconds a "Notable Crews UI dump" is written to starsector.log.

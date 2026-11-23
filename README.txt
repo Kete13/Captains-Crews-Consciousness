@@ -1,26 +1,6 @@
-Version 0.11.0 adds four shared group commissions, twelve ships/captains, multi-speaker scenes, group support and delayed call-and-response combat chatter. Kade and Holt keep one shared campaign mission and one joint combat test. See NEW_GROUPS_0.11.0.md and documentation/Current_Roster_0.11.0.json.
-
-Version 0.10.2 fixes startup failure from incompatible copied loadouts and retains the 0.10.1 glow fix. See HOTFIX_0.10.2.md.
-
-Version 0.10.1 fixes missing Last Witness glow textures. See HOTFIX_0.10.1.md.
-
-Version 0.10.0 adds The Last Witness, Widowmaker, The Carrion King, The Quietus and Saint of Ashes: five captains, ships, recruitment commissions and asymmetrical combat tests. See NEW_HEROES_0.10.0.md and documentation/Current_Roster_0.10.0.json for the current 29-captain roster. Earlier version notes below are historical.
-
-Version 0.9.6 adds coloured estimated difficulty to mission introductions before acceptance. See DIFFICULTY_0.9.6.md.
-
-Version 0.9.5: LunaLib setting "Offer 1 hero mission per X bars", default 8. New offers use a single explicit chance; completed-mission contacts remain guaranteed. See FREQUENCY_0.9.5.md.
-
-Version 0.9.4 makes completed-mission follow-up contacts persistently available in ordinary bars, including for already completed commissions in existing saves. See BAR_RETURN_FIX_0.9.4.md.
-
-Version 0.9.2 corrects Pulse Laser weapon IDs in Needle and Saint Elmo, and includes the 0.9.1 system AI hotfix. See HOTFIX_0.9.2.md.
-
-Version 0.9.1 fixes missing required aiType in all eight custom-AI system definitions. See HOTFIX_0.9.1.md.
-
-Version 0.9.0: adds Paper Tiger, Needle and Wretched, completing the detailed written catalogue. See NEW_HEROES_0.9.0.md for installation, abilities, escort behaviour and testing status.
-
-Version 0.8.0: fixes the system/description types using the user-supplied working files and adds six heroes. See NEW_HEROES_0.8.0.md for installation, abilities, recruitment and test status.
-
-Update 0.7.0: adds Iron Testament, Pale Equation and Gilded Lie. See NEW_HEROES_0.7.0.md for additions, numerical balance, recruitment choices and test instructions.
+CAPTAINS, CREWS & CONSCIOUSNESS (mod id legendary_hero_hulls) 0.23.3
+Version history: documentation/CHANGELOG.txt. Build and test notes: documentation/BUILDING.txt.
+The sections below were written for the first test build (0.4.1) and are historical: they still describe the original twelve heroes, and the rare campaign encounters they mention were removed in 0.23.0. A rewrite is tracked in issue #90.
 
 LEGENDS OF THE SECTOR - HERO HULLS 0.4.1
 First test build for Starsector 0.98a-RC8. No other mods required.
@@ -172,7 +152,7 @@ and always-recoverable rules. Legendary captains appear aboard NPC heroes and
 in test missions; derelicts remain uncrewed. Recruitment encounters added in 0.4.0; see documentation/Recruitment_Guide.md.
 Replace the previous HeroHulls folder with this one; do not install both.
 Existing player-owned captains and recovered ships remain untouched.
-Full in-game runtime testing remains necessary; see Validation_0.3.0.txt.
+Full in-game runtime testing remains necessary; see documentation/Validation.txt.
 
 0.3.1: Added required mission_text.txt briefings to all three new missions.
 Every registered mission was audited directly inside the finished ZIP.

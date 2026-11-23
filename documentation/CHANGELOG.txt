@@ -1,14 +1,95 @@
-Unreleased
-- Removed the random hero spawns (hero hulls in Independent/pirate fleets, and hero derelicts) and the world census that supported them. Heroes now come only from recruitment. The player's hero ships are still marked as owned, and hero battle wrecks stay recoverable. The fleetChance and derelictChancePerDay settings are gone.
-- This also fixes hero captains being stripped from Fleet Command fleets by that census.
+0.23.3 - Portrait Randomise and recruit layout
 - Portrait picker: new Randomise button picks a random portrait of the officer's own gender from the list the picker shows (so it follows the "New crew portraits" setting).
 - Recruit / promote tab: the Recruit and Dismiss buttons (and Promote and Decline) now sit side by side at the top of each offer, so they stay in the same place as you work through the list.
-- Portrait packs can add Command Crew-only portraits by shipping their own data/config/kete_command_crew_portraits.json. Every enabled mod's copy is now read and combined (merged JSON would have replaced the list), and flagged textures are loaded on demand.
+
+0.23.2 - Portrait packs
+- Portrait packs can add Command Crew-only portraits by shipping their own data/config/kete_command_crew_portraits.json. Every enabled mod's copy is read and combined, and flagged textures are loaded on demand.
 - Reads the separate "CCC: Command Crew Portraits" pack format (data/config/ccc_crew_portraits.json from every enabled mod): packs with enabled/weight, and per-portrait gender, faction, department, role and weight filters. New Command Crew first get a faction portrait, then once the role is known the pack portraits that match are drawn together with the faction's own (weighted), subject to the "New crew portraits" setting. Missing images are logged and skipped.
-- The portrait picker now respects the "New crew portraits" setting (crew only / captain only), lists crew portraits first, and the 67 shipped crew portraits are always flagged even if the flag file cannot be read.
+- The portrait picker now respects the "New crew portraits" setting (crew only / captain only), lists crew portraits first, and the 67 shipped crew portraits are always flagged even if the flag file cannot be read. It also offers the player faction's portrait pool.
+
+0.23.1 - Command Crew-only portraits
 - The selected officer's portrait in the Crew tab is now large (up to 176px) with the name, role and Profile/Service Diary buttons beside it.
-- Portraits can be flagged Command Crew only (data/config/kete_command_crew_portraits.json, merged across mods, optional gender and faction limits). Flagged portraits are offered to Command Crew recruitment and the portrait picker, and are removed from regular faction pools so vanilla captains and officers never roll them. Existing assigned portraits are untouched. The list ships with 67 new painted Command Crew portraits (graphics/portraits/commandcrew).
-- New mod menu setting "New crew portraits" (Command Crew tab): crew portraits only, crew and captain portraits (default), or captain portraits only. It applies to newly generated crew; existing crew and the manual portrait picker are unchanged.
+- Portraits can be flagged Command Crew only (data/config/kete_command_crew_portraits.json). Flagged portraits are offered to Command Crew recruitment and the portrait picker, and are removed from regular faction pools so vanilla captains and officers never roll them. Existing assigned portraits are untouched. Ships with 67 new painted Command Crew portraits (graphics/portraits/commandcrew).
+- New mod menu setting "New crew portraits" (Command Crew tab): crew portraits only, crew and captain portraits (default), or captain portraits only. It applies to newly generated crew; existing crew are unchanged.
+
+0.21.0 to 0.23.0 - AI Subroutines and Fleet Command (per-version notes were not kept)
+- Fleet Command phases 1-4 (#67-#70): fleet registry, delayed comms, doctrine, missions, sweeps, loss and rescue. See documentation/Issue_67_Fleet_Command_Phase_1.md and documentation/Issue_68_69_70_Fleet_Command_Phases_2_4.md.
+- AI subroutines, personalities, bound subroutines and combat chatter (#48, #55, #62-#64). See the matching documentation/Issue_*.md notes.
+- Removed the random hero spawns (hero hulls in Independent/pirate fleets, and hero derelicts) and the world census. This also fixes hero captains being stripped from Fleet Command fleets by that census.
+
+0.20.0
+- Crew board:
+- Column headers (Ship / Captain / Officer slots / Crew) now line up with the rows.
+- Department and role icons (from the supplied composite): empty slots show the department icon, filled slots show a small role badge.
+- Auto-assign now considers every ship, ignoring the board filters.
+- Officers per ship: default 6; slider 1-6 under Mod settings > First officers.
+- Removed the crew-marker module from the Refit screen (Fleet screen squares remain; up to 6 squares).
+
+0.19.1
+- Fix compile error in the crew board (wrong SectorMapAPI import).
+
+0.19.0
+- New: Intel > "First officers - Crew board".
+- One row per ship: icon, name, hull, captain portrait, six department slots (empty slots shown as "+"), and a count.
+- Assign either way: select an unassigned officer then click a highlighted slot, or click an empty slot and pick from the eligible officers listed on the right.
+- Click a filled slot to select that officer (then Unassign, or click another slot to move them).
+- Unassigned officers list, department legend, footer summary.
+- Filters: free slots only, hull size, sort by size/name. "Auto-assign idle officers" button.
+- Layout is ready for 6 officers per ship; the enforced limit is Role.MAX_OFFICERS (currently 3).
+
+0.18.7
+- Performance on the Fleet and Refit tabs. The marker scan used to walk up to 6000 UI components every quarter-second, making several reflective calls on each. Now: ship tiles are recognised by size first and only those are asked for their ship; tiles are not searched inside beyond finding the portrait; the UI roots are cached; full scans run every 20 frames until markers are found and then once a second; and the Refit tab only runs its (cheap) list check. Markers are kept aligned with their portraits every frame without any scanning, and badge colours are cached instead of rebuilt each frame.
+
+0.18.6
+- Crew markers, using the real UI structure from your log. Fleet tab: each ship is a tile (about 250x320) that exposes its ship; the captain portrait inside it is the ~66px square child, so the squares are now drawn on it (also on ships with no captain, where the silhouette portrait is shown). Refit tab: the left-hand ship list is found as a tall narrow panel on the left, its entries are taken in fleet order and matched to ships by position; if the entry count does not equal the ship count the markers are skipped and a "Refit ship list: found N entries for M ships" warning is logged.
+- If the Refit list is still not recognised, the UI dump now also lists the list panel's children to a depth of 5.
+
+0.18.5
+- Fixed a crash when opening the Fleet or Refit tab: 0.18.3/0.18.4 used java.lang.reflect directly, which Starsector forbids in mod code ("File access and reflection are not allowed to scripts"). All lookups now go through the existing LunaLib reflection helper only, and any failure is caught and logged once instead of reaching the game loop.
+- Because members and people can no longer be discovered by return type, they are found by a list of likely method names (getMember/getFleetMember/getShip, getPerson/getOfficer/getCaptain). On the Fleet tab, if a ship tile has no identifiable portrait component, the roughly 70-120px square child is used as the captain portrait.
+- The "Notable Crews UI dump" (written if nothing is recognised) now lists which of those method names each component has.
+
+0.18.4
+- Crew markers: the Fleet/Refit scan was timed with the frame time passed to the script, which is zero while the campaign is paused (as it is with the Fleet or Refit tab open), so after its first pass it never ran again. It now counts frames instead. A line "Crew markers script created (0.18.4)" is logged when a game loads, so the log shows that the new jar is the one in use.
+- The scan no longer bails out when a combat engine object exists, matching the refit box (campaign scripts do not run during combat anyway).
+
+0.18.3
+- Crew markers: the previous version could not find the Fleet tab's UI at all (it relied on a method that does not exist there; only the Refit tab had a working route), so it silently did nothing. The UI is now located by several routes (the game's current state object, UI-panel fields on the campaign UI, the interaction dialog and the Refit helper), and what is found is logged ("Crew markers running on FLEET tab; UI roots found: N"). If nothing is recognised after a few seconds a "Notable Crews UI dump" is written to starsector.log.
+
+0.18.2
+- Fleet tab: bridge-crew markers rewritten. The old version looked for UI components by method name (getMember/getPerson), which the real, obfuscated fleet screen does not use, so no markers appeared. Components are now recognised by what they return (a ship or a person), whatever the method is called.
+- Refit tab: each ship in the left-hand ship list now shows the same coloured squares, one per occupied crew position.
+- Diagnostic: if no ships are recognised on the Fleet or Refit tab after a few seconds, a one-off description of the UI tree is written to starsector.log under "Notable Crews UI dump". If markers still do not appear, please send that block.
+
+0.18.1
+- Portraits: all legend portraits are now preloaded at game start and again on every game load, and registered in data/config/settings.json. Previously they loaded only when a legend was created or their intel/conversation was shown, so after loading a save the officer, fleet and combat portraits could be blank. A missing portrait file is now logged rather than crashing.
+
+0.18.0
+- Three officer positions per ship; one per CATEGORY/border colour, for player and NPC crews. Existing player category conflicts move to reserve without losing identity, traits, advancement or familiarity. Existing NPC crews are normalised to distinct categories.
+- Fleet screen: small coloured squares at the bottom right of captain portraits, one per assigned officer; no empty-slot boxes. Transient overlays follow portrait positions and detach on leaving the Fleet tab.
+- Completed captain missions move from Missions to Completed Intel history. Active missions and outstanding group recruitment remain under Missions. Completed Yara missions also leave Missions.
+- Colony recruitment: 0, 1 or 2 candidates, with probabilities 25%, 50%, 25% (average one). Monthly stability retained; existing oversized colony pools refresh once. Military contact recommendations and bar recruitment remain separate.
+- Special officer contributions now produce an Intel notification with that officer's portrait, name and reward text, plus a readable Fleet log entry. Existing text journal remains intact.
+- Combat performance: shipboard crew lookups cached per battle rather than repeatedly enumerating the campaign fleet during portrait rendering. Campaign crew synchronization and NPC population work defer during combat. Fleet-support scans are consolidated during campaign synchronization. Frame-time improvement requires in-game confirmation.
+- Save-load null-player-fleet fix retained. Basilio remains signed off.
+
+0.17.0
+- Three officer positions on every eligible player and NPC ship, one per specialisation. Named officers share the same three positions. Player assignments are preserved. Previously staffed NPC ships retain their original officer and gain two different specialists; the one-in-three crew chance remains unchanged. Combat renders all three portraits; refit and Intel show the expanded crew.
+- Fix retained: first-officer hullmods defer campaign effects until the player fleet has loaded. Prevents the confirmed FleetMember.readResolve null-player-fleet crash. Existing crew assignments are preserved.
+- Basilio Quill remains marked complete in the mission review tracker.
+- First-officer combat portraits use side colours: green player, blue allies, orange enemies, grey neutral.
+- Yara Sen recruitment now has a dedicated Missions Intel entry with destination and map button. Previously accepted missions gain the entry when the save loads. Completed recruitment archives it after seven days.
+
+0.16.2
+- Fix: first-officer hullmods defer campaign effects until the player fleet has loaded. Prevents the confirmed FleetMember.readResolve null-player-fleet crash. Existing crew assignments are preserved.
+- Basilio Quill remains marked complete in the mission review tracker.
+- First-officer combat portraits use side colours: green player, blue allies, orange enemies, grey neutral.
+- Yara Sen recruitment now has a dedicated Missions Intel entry with destination and map button. Previously accepted missions gain the entry when the save loads. Completed recruitment archives it after seven days.
+
+0.16.1
+- Basilio Quill is now marked complete in the mission review tracker.
+- First-officer combat portraits use side colours: green player, blue allies, orange enemies, grey neutral.
+- Yara Sen recruitment now has a dedicated Missions Intel entry with destination and map button. Previously accepted missions gain the entry when the save loads. Completed recruitment archives it after seven days.
 
 0.14.0 - Murder of Crows and conversation journal
 - New scenes stay flagged NEW in intel until completed.
@@ -48,6 +129,55 @@ Unreleased
 - Added 29 approved personal crests to signature hullmods and matching captain skills.
 - Original twelve captain crests retained.
 - Group members share heraldic motifs with individual symbols.
+
+0.11.0 - Shared group commissions
+- This build contains 41 named captains/ships, 32 campaign commissions and 32 standalone combat tests. Replace the existing HeroHulls folder, restart the game and load your save. Existing indexes 0–28, mission state and approval flags are retained. All four new group commissions are in the ordinary bar pool, at half the offer weight of a single-captain mission with the same difficulty. The overall default remains one new offer per eight eligible bars, configurable through LunaLib.
+- Each group has one lead job, one offer, one intel entry and one persistent return-bar contact. Member ship discoveries also lead to that shared entry. The initial scenes name several speakers and switch the displayed portrait as they speak; members also contribute to objective scenes. After completion, recruit individual captains as officer slots permit. Recruiting the lead does not remove the other members' contact, and each captain grants only their own ship under the existing ownership check.
+- The Ghost Convoy's checkpoints require player and convoy to be in the same location and within 1000 units of the marker. Patrol evasion costs 20 fuel; customs uses a scripted 30000-credit inspection bond rather than altering vanilla customs inspections. Retaining the experimental device brings a heavier final fleet. The convoy stays out of that engagement. This is an escort/encounter storyline, not a global change to patrol behaviour.
+
+0.10.2 - Hotfix
+- Fixed startup aborts from incompatible stock-template weapons, reported on Venture WS 002. Candidate fittings are now checked before selection. Fully compatible templates win over partial templates; fitted goal variants are accepted and outdated/obsolete templates are deprioritized. If only a partial template is available, rejected mounts are left empty for refit and logged instead of aborting startup. If no compatible source exists, the current fitting is retained and a warning is logged. Weapon groups omit skipped mounts. Harbinger glow assets from 0.10.1 are retained.
+- Validation: full production compilation passed; 39 fitting assertions (including the reported Venture slot, goal-template acceptance, partial fallback and no-template handling), 90 mission/combat assertions, 118 bar-frequency assertions, and 153 parsed data definitions. No live Starsector launch performed.
+
+0.10.1 - Hotfix
+- Fixed startup failure caused by missing inherited Harbinger glow textures. Added lh_last_witness_glow1.png and lh_last_witness_glow2.png from the supplied vanilla archive, unchanged and at the original 134x152 dimensions. The other four new hulls have no corresponding glow textures in that archive. Existing Doom and Afflictor glow pairs are present. Gameplay, mission progress and prior approval flags are unchanged. No live game launch performed.
+
+0.10.0 - Five new heroes
+- Replace the existing HeroHulls folder, restart Starsector and load your save. Existing captain indexes and saved commissions are preserved. New heroes are available in existing campaigns; a new game is not required by this implementation. The five new recruitment commissions are in the normal bar pool but remain marked as awaiting in-game playtesting. Their standalone combat missions do not complete campaign commissions.
+- All five reward the named captain and their ship, subject to free officer space and the existing single-ship ownership check. They have no deadlines. A retreat does not satisfy a combat objective. Completed contacts use the persistent return-bar event, independent of the normal offer roll. New-offer frequency remains 1 in 8 eligible bars by default, configurable through LunaLib. Difficulty appears before acceptance in the existing green / amber / red scheme.
+
+0.9.7 - Hotfix
+- Fixed a LunaLib settings-menu crash caused by a literal percent sign in the mission frequency description. The description now spells out percent. Default frequency remains one offer per eight eligible bars. Coloured mission difficulty and all gameplay settings are unchanged.
+
+0.9.6 - Mission difficulty line
+- Adds a coloured estimated difficulty line to the opening mission description, after the introduction and before the reward and acceptance options. Applies to ordinary bar offers, the debug terminal, intel contacts and hero fleet conversations through their shared dialogue. Mateo Rook's special accept/betray introduction also shows it.
+- Labels use the existing mission difficulty ratings: Easy (up to 3, green), Moderate (up to 4, amber), Hard (below 6, red), Very hard (below 7, stronger red), Extreme (7 and above, stronger red). The hunting duo shares the same estimate. These are fixed mission estimates, not scaling predictions based on the player's current fleet.
+
+0.9.5 - Mission frequency setting
+- LunaLib menu: Mod Settings -> Legends of the Sector - Hero Hulls -> Hero missions -> Offer 1 hero mission per X bars.
+- Default X: 8. This means one mission offer out of eight eligible bars on average (12.5%). Set 4 for one in four, 16 for one in sixteen, or 1 for every eligible bar. Integer range: 1–1000. The setting controls random new recruitment offers; completed-mission debrief/recruitment contacts remain guaranteed. Playtest approval flags and saved mission progress are unchanged.
+
+0.9.4 - Post-battle bar encounters fix
+- Fixes missing post-battle bar encounters, including Mateo Rook's Outstanding Balance commission.
+- Previously, completed commissions were prioritised only after a normal LegendBarEvent was chosen. That random/managed event could be absent from the bar list or its cached selection, so the instruction to return to any bar was unreliable.
+
+0.9.3 - Bar pool
+- All implemented recruitment missions are now eligible for normal bar offers, independently of playtest sign-off. This adds the remaining fourteen commissions to the existing pool, for 23 distinct commissions covering 24 captains (Kade and Holt share one).
+
+0.9.2 - Hotfix
+- Fixes startup error: Weapon spec [pulse] not found, encountered while loading lh_needle_Standard.variant.
+
+0.9.1 - Hotfix
+- Fixes startup failure: `java.lang.RuntimeException: Key [aiType] is required`, first reported while loading lh_anchored_barrage.system.
+
+0.9.0 - Twelve additions complete
+- Completes the twelve additions in the detailed written catalogue. The mod now contains 24 captains and named ships, with 25 standalone test missions (the existing hunting duo has an additional combined test).
+
+0.8.0 - Six new heroes
+- Adds six approved ships and captains to 0.7.0: Mara Venn / Penitent (Retribution), Elias Corven / Hollow Crown (Executor), Dr. Nadiya Sol / Carrion Saint (Legion), Juno Rask / Last Laugh (Afflictor), Elias Finch / Saint Elmo (Tempest), and Petra Korr / Undertow (Manticore). Includes the approved enhanced navy/gold Hollow Crown design and all six black-background portraits.
+
+0.7.0 - New heroes
+- Built on the supplied HeroHulls (2).zip / 0.6.0, preserving the existing twelve heroes and their expanded missions.
 
 0.6.0
 - Battle chatter: each notable captain now comments in combat, in their own voice, on deployment, kills, big kills, hull damage, low hull, overloads, lost allies and victory. Lines show in the combat message feed and briefly above the ship. Text only; there is a short cooldown between lines so it does not spam. Chatter is attached by the captain's signature skill (CaptainChatter.java), so it only applies to the twelve notable captains, not to enemy officers.

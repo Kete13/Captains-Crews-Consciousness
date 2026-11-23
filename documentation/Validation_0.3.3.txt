@@ -1,3 +1,0 @@
-Compilation passed. 134 behavioural API-proxy checks passed, including mission flagship assignment, portrait texture loading, mission default commander identity and campaign player-captain protection.
-Packaged ZIP audit passed for all 13 missions, all 12 portraits and both phase-glow files.
-Full Starsector runtime is not available; portrait display requires in-game verification.

@@ -1,4 +1,0 @@
-0.18.2
-- Fleet tab: bridge-crew markers rewritten. The old version looked for UI components by method name (getMember/getPerson), which the real, obfuscated fleet screen does not use, so no markers appeared. Components are now recognised by what they return (a ship or a person), whatever the method is called.
-- Refit tab: each ship in the left-hand ship list now shows the same coloured squares, one per occupied crew position.
-- Diagnostic: if no ships are recognised on the Fleet or Refit tab after a few seconds, a one-off description of the UI tree is written to starsector.log under "Notable Crews UI dump". If markers still do not appear, please send that block.
