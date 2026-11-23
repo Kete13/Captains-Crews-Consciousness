@@ -35,5 +35,12 @@ public final class OfficerPortraits {
   Map<Gender,Set<String>> extra=overlays.get(faction.getId());if(extra!=null&&extra.get(g)!=null)paths.addAll(extra.get(g));
   for(Flag f:flagged){boolean eligible=(f.gender==null||f.gender==g)&&(f.factions.isEmpty()||f.factions.contains(faction.getId()));if(eligible)paths.add(f.path);else if(f.gender==null||f.gender==g)paths.remove(f.path);}
  }return new ArrayList<String>(paths);}
- public static void select(Plugin.Officer o,FactionAPI faction,Random random){List<String> portraits=available(faction,o.person.getGender());if(portraits.isEmpty())portraits=available(faction,null);if(!portraits.isEmpty())o.person.setPortraitSprite(portraits.get(random.nextInt(portraits.size())));}
+ public static final String MODE_CREW="Crew portraits only",MODE_BOTH="Crew and captain portraits",MODE_CAPTAIN="Captain portraits only";
+ static String modeOverride;
+ /** Mod menu setting kete_portraitMode: which portrait sets newly generated Command Crew draw from. */
+ public static String mode(){if(modeOverride!=null)return modeOverride;try{String v=lunalib.lunaSettings.LunaSettings.getString("legendary_hero_hulls","kete_portraitMode");if(MODE_CREW.equals(v)||MODE_CAPTAIN.equals(v))return v;}catch(Throwable ignored){}return MODE_BOTH;}
+ /** Portraits a newly generated crew member may receive under the current setting. The manual picker keeps using available(). */
+ public static List<String> generationPool(FactionAPI faction,Gender gender){List<String> all=available(faction,gender),crew=new ArrayList<String>(),captain=new ArrayList<String>();for(String path:all)(isCommandOnly(path)?crew:captain).add(path);String mode=mode();
+  if(MODE_CREW.equals(mode)&&!crew.isEmpty())return crew;if(MODE_CAPTAIN.equals(mode)&&!captain.isEmpty())return captain;return all;}
+ public static void select(Plugin.Officer o,FactionAPI faction,Random random){List<String> portraits=generationPool(faction,o.person.getGender());if(portraits.isEmpty())portraits=generationPool(faction,null);if(!portraits.isEmpty())o.person.setPortraitSprite(portraits.get(random.nextInt(portraits.size())));}
 }

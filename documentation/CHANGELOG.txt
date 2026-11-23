@@ -3,6 +3,7 @@ Unreleased
 - This also fixes hero captains being stripped from Fleet Command fleets by that census.
 - The selected officer's portrait in the Crew tab is now large (up to 176px) with the name, role and Profile/Service Diary buttons beside it.
 - Portraits can be flagged Command Crew only (data/config/kete_command_crew_portraits.json, merged across mods, optional gender and faction limits). Flagged portraits are offered to Command Crew recruitment and the portrait picker, and are removed from regular faction pools so vanilla captains and officers never roll them. Existing assigned portraits are untouched. The list ships with 67 new painted Command Crew portraits (graphics/portraits/commandcrew).
+- New mod menu setting "New crew portraits" (Command Crew tab): crew portraits only, crew and captain portraits (default), or captain portraits only. It applies to newly generated crew; existing crew and the manual portrait picker are unchanged.
 
 0.14.0 - Murder of Crows and conversation journal
 - New scenes stay flagged NEW in intel until completed.
