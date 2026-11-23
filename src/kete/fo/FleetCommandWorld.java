@@ -10,13 +10,23 @@ import com.fs.starfarer.api.characters.PersonAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.impl.campaign.fleets.FleetFactoryV3;
 import com.fs.starfarer.api.impl.campaign.ids.Factions;
+import com.fs.starfarer.api.impl.campaign.ids.Commodities;
 import com.fs.starfarer.api.impl.campaign.ids.FleetTypes;
 import com.fs.starfarer.api.impl.campaign.ids.MemFlags;
+import com.fs.starfarer.api.impl.campaign.ids.Tags;
+import com.fs.starfarer.api.impl.campaign.procgen.SalvageEntityGenDataSpec;
+import com.fs.starfarer.api.impl.campaign.DerelictShipEntityPlugin;
+import com.fs.starfarer.api.impl.campaign.ids.Entities;
+import com.fs.starfarer.api.impl.campaign.procgen.themes.BaseThemeGenerator;
+import com.fs.starfarer.api.impl.campaign.rulecmd.salvage.special.ShipRecoverySpecial;
+import com.fs.starfarer.api.combat.ShipVariantAPI;
+import com.fs.starfarer.api.fleet.FleetMemberType;
+import com.fs.starfarer.api.impl.campaign.rulecmd.salvage.SalvageEntity;
 import com.fs.starfarer.api.util.Misc;
 
 /** The real game behind {@link FleetCommand.World}. Everything the game does for Fleet Command happens here. */
 final class FleetCommandWorld implements FleetCommand.World{
- static final String ID_KEY="$kete_fc_id",DEST_KEY="$kete_fc_dest";
+ static final String ID_KEY="$kete_fc_id",DEST_KEY="$kete_fc_dest",DONE_KEY="$kete_fc_done",SCOUTED_KEY="$kete_fc_scouted";
  /** Close enough to count as arrived or as "near the player". */
  static final float ARRIVED=300f,NEAR_PLAYER=600f;
  private static final Map<String,WeakReference<CampaignFleetAPI>> cache=new HashMap<String,WeakReference<CampaignFleetAPI>>();
@@ -51,6 +61,224 @@ final class FleetCommandWorld implements FleetCommand.World{
   }
   return out;
  }
+ static FleetCommand.Place placeOf(MarketAPI m){
+  String system=m.getPrimaryEntity()==null||m.getPrimaryEntity().getContainingLocation()==null?null:m.getPrimaryEntity().getContainingLocation().getName();
+  return new FleetCommand.Place(m.getId(),m.getName()+(system==null?"":" ("+system+")"));
+ }
+ static boolean friendly(MarketAPI m){
+  return m!=null&&!m.isHidden()&&m.getPrimaryEntity()!=null&&m.getPrimaryEntity().getContainingLocation()!=null&&m.getFaction()!=null&&!m.getFaction().isHostileTo(Factions.PLAYER);
+ }
+ public FleetCommand.Place place(String id){
+  if(id==null)return null;
+  if(id.startsWith("pos:"))return new FleetCommand.Place(id,"a last known position");
+  MarketAPI m=Global.getSector().getEconomy().getMarket(id);if(m!=null)return friendly(m)?placeOf(m):null;
+  SectorEntityToken e=Global.getSector().getEntityById(id);
+  return e==null||e.isExpired()||e.getContainingLocation()==null?null:new FleetCommand.Place(id,e.getName()+(e.getContainingLocation().getName()==null?"":" ("+e.getContainingLocation().getName()+")"));
+ }
+ // ---- mission targets -------------------------------------------------------------------------------
+ /** What the mod can do with an entity. Anything else is scouted and left exactly as it was. */
+ static boolean recoverable(SectorEntityToken e){
+  if(e==null||e.isExpired()||e.getCustomEntityType()==null||!e.hasTag(Tags.SALVAGEABLE))return false;
+  if(e.hasTag(Tags.STORY_CRITICAL)||Misc.isStoryCritical(e.getMemoryWithoutUpdate()))return false;
+  com.fs.starfarer.api.campaign.rules.MemoryAPI m=e.getMemoryWithoutUpdate();
+  if(m.getBoolean(DONE_KEY)||m.getBoolean("$hasDefenders")||m.contains("$defenderFleet")||m.contains(MemFlags.SALVAGE_DEFENDER_OVERRIDE))return false;
+  if(m.contains(MemFlags.SALVAGE_SPECIAL_DATA))return !shipData(e).isEmpty();
+  return spec(e)!=null||!shipData(e).isEmpty();
+ }
+ /** The intact ships a derelict holds, when a fleet may simply take them: no other special, no story-point condition. */
+ static List<ShipRecoverySpecial.PerShipData> shipData(SectorEntityToken e){
+  List<ShipRecoverySpecial.PerShipData> out=new ArrayList<ShipRecoverySpecial.PerShipData>();
+  try{
+   if(!(e instanceof CustomCampaignEntityAPI)||!(((CustomCampaignEntityAPI)e).getCustomPlugin() instanceof DerelictShipEntityPlugin))return out;
+   Object special=e.getMemoryWithoutUpdate().get(MemFlags.SALVAGE_SPECIAL_DATA);
+   if(special==null){ShipRecoverySpecial.PerShipData d=((DerelictShipEntityPlugin)((CustomCampaignEntityAPI)e).getCustomPlugin()).getData().ship;if(d!=null&&d.getVariant()!=null)out.add(d);return out;}
+   if(!(special instanceof ShipRecoverySpecial.ShipRecoverySpecialData))return out;
+   ShipRecoverySpecial.ShipRecoverySpecialData sd=(ShipRecoverySpecial.ShipRecoverySpecialData)special;
+   if(Boolean.TRUE.equals(sd.storyPointRecovery)||sd.ships==null)return out;
+   for(ShipRecoverySpecial.PerShipData d:sd.ships)if(d!=null&&d.getVariant()!=null)out.add(d);
+  }catch(Throwable t){out.clear();}
+  return out;
+ }
+ /** Why a fleet will not work this target alone, in a phrase the player can act on. */
+ static String reason(SectorEntityToken e){
+  com.fs.starfarer.api.campaign.rules.MemoryAPI m=e.getMemoryWithoutUpdate();
+  if(e.hasTag(Tags.STORY_CRITICAL)||Misc.isStoryCritical(m))return "part of a story, best handled by you";
+  if(m.getBoolean("$hasDefenders")||m.contains("$defenderFleet")||m.contains(MemFlags.SALVAGE_DEFENDER_OVERRIDE))return "guarded by defenders";
+  if(m.contains(MemFlags.SALVAGE_SPECIAL_DATA))return "holds something special that needs your decision";
+  if(e.hasTag(Tags.STATION))return "a station, only scouted";
+  return "not something a fleet can work alone";
+ }
+ static SalvageEntityGenDataSpec spec(SectorEntityToken e){
+  try{return (SalvageEntityGenDataSpec)Global.getSettings().getSpec(SalvageEntityGenDataSpec.class,e.getCustomEntityType(),true);}catch(Throwable t){return null;}
+ }
+ // ---- losses, wrecks and captains (phase 4) -----------------------------------------------------------
+ static final String PEOPLE_KEY="nc_fleet_people_v1";
+ @SuppressWarnings("unchecked")
+ static Map<String,PersonAPI> people(){
+  Map<String,Object> data=Global.getSector().getPersistentData();Object v=data.get(PEOPLE_KEY);
+  if(!(v instanceof Map)){v=new HashMap<String,PersonAPI>();data.put(PEOPLE_KEY,v);}
+  return (Map<String,PersonAPI>)v;
+ }
+ public PersonAPI person(String id){return id==null?null:people().get(id);}
+ public void keepPerson(PersonAPI p){if(p!=null&&p.getId()!=null&&!people().containsKey(p.getId()))people().put(p.getId(),p);}
+ public boolean giveOfficer(String personId){
+  PersonAPI p=person(personId);CampaignFleetAPI player=Global.getSector().getPlayerFleet();if(p==null||player==null)return false;
+  if(player.getFleetData().getOfficerData(p)!=null){people().remove(personId);return true;}
+  if(Misc.getNumNonMercOfficers(player)>=Misc.getMaxOfficers(player))return false;
+  player.getFleetData().addOfficer(p);people().remove(personId);return true;
+ }
+ public boolean playerNear(String locId,float x,float y,float range){
+  CampaignFleetAPI player=Global.getSector().getPlayerFleet();if(player==null||locId==null||player.getContainingLocation()==null)return false;
+  if(!locId.equals(player.getContainingLocation().getId()))return false;
+  float dx=player.getLocation().x-x,dy=player.getLocation().y-y;return dx*dx+dy*dy<=range*range;
+ }
+ public float journeyDays(String locId,float x,float y){
+  LocationAPI loc=location(locId);if(loc==null)return 30f;
+  org.lwjgl.util.vector.Vector2f here=loc instanceof StarSystemAPI?loc.getLocation():new org.lwjgl.util.vector.Vector2f(x,y);
+  float best=Float.MAX_VALUE;
+  for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
+   if(!friendly(m))continue;LocationAPI ml=m.getPrimaryEntity().getContainingLocation();
+   org.lwjgl.util.vector.Vector2f there=ml instanceof StarSystemAPI?ml.getLocation():m.getPrimaryEntity().getLocation();
+   best=Math.min(best,Misc.getDistanceLY(here,there));
+  }
+  return best==Float.MAX_VALUE?30f:Math.min(120f,3f+best*4f);// a lone captain is slow: about four days a light year
+ }
+ public boolean protectedShip(FleetMemberAPI m){
+  try{
+   if(m==null||m.getVariant()==null)return false;
+   return m.getVariant().hasTag(Tags.VARIANT_ALWAYS_RECOVERABLE)||legendaryhulls.HeroCampaign.heroIndex(m.getVariant().getHullSpec().getHullId())>=0;
+  }catch(RuntimeException e){return false;}
+ }
+ /** Leaves a persistent, discoverable derelict where the ship was lost: the same pattern the legendary hull wrecks use. */
+ public String spawnWreck(FleetCommand.Wreck w,FleetMemberAPI live){
+  try{
+   LocationAPI loc=location(w.locId);if(loc==null)return null;
+   ShipVariantAPI v=live!=null&&live.getVariant()!=null?live.getVariant().clone():(w.variant==null?null:Global.getSettings().getVariant(w.variant));
+   if(v==null)return null;
+   legendaryhulls.ShipOfLegend.protect(v);
+   ShipRecoverySpecial.PerShipData ship=new ShipRecoverySpecial.PerShipData(v,ShipRecoverySpecial.ShipCondition.AVERAGE,w.shipName,null,0f);
+   ship.nameAlwaysKnown=true;
+   DerelictShipEntityPlugin.DerelictShipData params=new DerelictShipEntityPlugin.DerelictShipData(ship,false);
+   params.durationDays=Float.MAX_VALUE;
+   SectorEntityToken e=BaseThemeGenerator.addSalvageEntity(new Random(w.id.hashCode()),loc,Entities.WRECK,Factions.NEUTRAL,params);
+   if(e==null)return null;
+   e.setLocation(w.x,w.y);e.setDiscoverable(true);e.removeTag(Tags.EXPIRES);e.addTag("kete_fc_wreck");
+   if(w.hull!=null&&legendaryhulls.HeroCampaign.heroIndex(w.hull)>=0)e.addTag("lh_persistent_hero_wreck");
+   ShipRecoverySpecial.ShipRecoverySpecialData special=new ShipRecoverySpecial.ShipRecoverySpecialData("The wreck of "+w.shipName+", lost by "+w.fleetName+", drifts here. Its beacon is still faintly active.");
+   special.addShip(ship);special.storyPointRecovery=false;special.notNowOptionExits=true;
+   Misc.setSalvageSpecial(e,special);
+   return e.getId();
+  }catch(RuntimeException ex){return null;}
+ }
+ public String wreckStatus(String entityId){
+  SectorEntityToken e=entityId==null?null:Global.getSector().getEntityById(entityId);
+  if(e==null||e.isExpired()||e.getMemoryWithoutUpdate().getBoolean(DONE_KEY)){gone(entityId,e);return "gone";}
+  return e.isDiscoverable()?"present":"found";
+ }
+ public List<FleetCommand.Target> targets(){
+  final CampaignFleetAPI player=Global.getSector().getPlayerFleet();List<SectorEntityToken> found=new ArrayList<SectorEntityToken>();
+  for(LocationAPI loc:Global.getSector().getAllLocations()){
+   if(!(loc instanceof StarSystemAPI)||!((StarSystemAPI)loc).isEnteredByPlayer())continue;
+   for(SectorEntityToken e:loc.getEntitiesWithTag(Tags.SALVAGEABLE))if(known(e))found.add(e);
+   for(SectorEntityToken e:loc.getEntitiesWithTag(Tags.STATION))if(known(e)&&e.getMarket()==null&&!found.contains(e))found.add(e);
+  }
+  Collections.sort(found,new Comparator<SectorEntityToken>(){public int compare(SectorEntityToken a,SectorEntityToken b){return Float.compare(distance(player,a),distance(player,b));}});
+  List<FleetCommand.Target> out=new ArrayList<FleetCommand.Target>();
+  for(SectorEntityToken e:found){
+   if(e.getMemoryWithoutUpdate().getBoolean(DONE_KEY))continue;
+   FleetCommand.Target tg=new FleetCommand.Target(recoverable(e)?"salvage":"scout",e.getId(),e.getName()+(e.getContainingLocation().getName()==null?"":" ("+e.getContainingLocation().getName()+")"));tg.icon=iconOf(e);out.add(tg);
+  }
+  return out;
+ }
+ /** Only things the player has already found: nothing hidden is ever offered. */
+ /** Records in the game log why a target no longer exists, so a vanished derelict can be traced. */
+ static String gone(String id,SectorEntityToken e){
+  String why=e==null?"no entity with id "+id+" is registered":e.isExpired()?"entity "+id+" has expired":"entity "+id+" was already dealt with";
+  try{Global.getLogger(FleetCommandWorld.class).warn("Fleet Command: target gone: "+why);}catch(Throwable ignored){}
+  return why;
+ }
+ /** A picture for a target tile: the derelict's hull sprite, or the entity's own, or none. */
+ static String iconOf(SectorEntityToken e){
+  try{
+   List<ShipRecoverySpecial.PerShipData> hulls=shipData(e);
+   if(!hulls.isEmpty())return hulls.get(0).getVariant().getHullSpec().getSpriteName();
+   if(e instanceof CustomCampaignEntityAPI)return ((CustomCampaignEntityAPI)e).getCustomEntitySpec().getSpriteName();
+  }catch(Throwable ignored){}
+  return null;
+ }
+ static boolean known(SectorEntityToken e){return e!=null&&!e.isExpired()&&e.getId()!=null&&!e.isDiscoverable()&&e.getContainingLocation()!=null;}
+ public List<FleetCommand.Place> systems(){
+  final CampaignFleetAPI player=Global.getSector().getPlayerFleet();Map<String,MarketAPI> first=new LinkedHashMap<String,MarketAPI>();
+  for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
+   if(!friendly(m)||m.getStarSystem()==null)continue;
+   MarketAPI have=first.get(m.getStarSystem().getId());
+   if(have==null||distance(player,m.getPrimaryEntity())<distance(player,have.getPrimaryEntity()))first.put(m.getStarSystem().getId(),m);
+  }
+  List<MarketAPI> reps=new ArrayList<MarketAPI>(first.values());
+  Collections.sort(reps,new Comparator<MarketAPI>(){public int compare(MarketAPI a,MarketAPI b){return Float.compare(distance(player,a.getPrimaryEntity()),distance(player,b.getPrimaryEntity()));}});
+  List<FleetCommand.Place> out=new ArrayList<FleetCommand.Place>();
+  for(MarketAPI m:reps)out.add(new FleetCommand.Place(m.getStarSystem().getId(),m.getStarSystem().getName()));
+  return out;
+ }
+/** Star systems a sweep can go to, nearest first. Hidden-theme systems are left out. */
+ public List<FleetCommand.Place> sweepSystems(){
+  final CampaignFleetAPI player=Global.getSector().getPlayerFleet();List<StarSystemAPI> all=new ArrayList<StarSystemAPI>();
+  for(StarSystemAPI s:Global.getSector().getStarSystems())if(s.getId()!=null&&!s.hasTag(Tags.THEME_HIDDEN)&&s.getHyperspaceAnchor()!=null)all.add(s);
+  Collections.sort(all,new Comparator<StarSystemAPI>(){public int compare(StarSystemAPI a,StarSystemAPI b){return Float.compare(Misc.getDistanceLY(player,a.getHyperspaceAnchor()),Misc.getDistanceLY(player,b.getHyperspaceAnchor()));}});
+  List<FleetCommand.Place> out=new ArrayList<FleetCommand.Place>();for(StarSystemAPI s:all)out.add(new FleetCommand.Place(s.getId(),s.getName()+" ("+Math.round(Misc.getDistanceLY(player,s.getHyperspaceAnchor()))+" LY)"));
+  return out;
+ }
+ /** Where a sweep starts: the system's jump point nearest the player in hyperspace (where a fleet arriving from outside comes in); any gate, then the star, only if there is none. */
+ static SectorEntityToken sweepStart(StarSystemAPI s){
+  CampaignFleetAPI player=Global.getSector().getPlayerFleet();SectorEntityToken best=null;float bestD=Float.MAX_VALUE;
+  for(Object o:s.getEntities(com.fs.starfarer.api.campaign.JumpPointAPI.class)){
+   SectorEntityToken e=(SectorEntityToken)o;if(e.isExpired())continue;
+   float d=player==null?0f:Misc.getDistance(player.getLocationInHyperspace(),e.getLocationInHyperspace());
+   if(best==null||d<bestD){best=e;bestD=d;}
+  }
+  if(best!=null)return best;
+  for(SectorEntityToken e:s.getEntitiesWithTag(Tags.GATE))if(!e.isExpired())return e;
+  return null;
+ }
+ public FleetCommand.Place sweepPlace(String systemId){
+  StarSystemAPI s=systemId==null?null:Global.getSector().getStarSystem(systemId);if(s==null)return null;
+  SectorEntityToken start=sweepStart(s);
+  if(start!=null&&start.getId()!=null)return new FleetCommand.Place(start.getId(),(start.getName()==null?"the jump point":start.getName())+" ("+s.getName()+")");
+  return new FleetCommand.Place("pos:"+s.getId()+":0:0",s.getName());
+ }
+ /** Everything in a system a fleet could look at, nearest the centre first; hidden things are included because the fleet finds them by going there. */
+ public List<String> sweepTargets(String systemId){
+  List<String> out=new ArrayList<String>();StarSystemAPI s=systemId==null?null:Global.getSector().getStarSystem(systemId);if(s==null)return out;
+  List<SectorEntityToken> found=new ArrayList<SectorEntityToken>();
+  for(SectorEntityToken e:s.getEntitiesWithTag(Tags.SALVAGEABLE))if(sweepable(e))found.add(e);
+  for(SectorEntityToken e:s.getEntitiesWithTag(Tags.STATION))if(sweepable(e)&&e.getMarket()==null&&!found.contains(e))found.add(e);
+  SectorEntityToken start=sweepStart(s);final org.lwjgl.util.vector.Vector2f from=start==null?new org.lwjgl.util.vector.Vector2f(0,0):start.getLocation();
+  Collections.sort(found,new Comparator<SectorEntityToken>(){public int compare(SectorEntityToken a,SectorEntityToken b){return Float.compare(org.lwjgl.util.vector.Vector2f.sub(a.getLocation(),from,null).length(),org.lwjgl.util.vector.Vector2f.sub(b.getLocation(),from,null).length());}});
+  for(SectorEntityToken e:found)out.add(e.getId());
+  return out;
+ }
+ static boolean sweepable(SectorEntityToken e){
+  if(e==null||e.isExpired()||e.getId()==null||e.getContainingLocation()==null)return false;
+  com.fs.starfarer.api.campaign.rules.MemoryAPI m=e.getMemoryWithoutUpdate();
+  if(m.getBoolean(DONE_KEY)||m.getBoolean(SCOUTED_KEY))return false;
+  if(e.isDiscoverable()&&(e.hasTag(Tags.STORY_CRITICAL)||Misc.isStoryCritical(m)))return false;// never reveal story secrets
+  return true;
+ }
+ public List<FleetCommand.Place> stops(String systemId){
+  List<MarketAPI> in=new ArrayList<MarketAPI>();
+  for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy())if(friendly(m)&&m.getStarSystem()!=null&&m.getStarSystem().getId().equals(systemId))in.add(m);
+  Collections.sort(in,new Comparator<MarketAPI>(){public int compare(MarketAPI a,MarketAPI b){
+   return Float.compare(a.getPrimaryEntity().getLocation().length(),b.getPrimaryEntity().getLocation().length());}});
+  List<FleetCommand.Place> out=new ArrayList<FleetCommand.Place>();for(MarketAPI m:in)out.add(placeOf(m));return out;
+ }
+ static LocationAPI location(String id){
+  if(id==null)return null;
+  if(Global.getSector().getHyperspace().getId().equals(id))return Global.getSector().getHyperspace();
+  return Global.getSector().getStarSystem(id);
+ }
+ public SectorEntityToken markerAt(String locId,float x,float y){
+  LocationAPI loc=location(locId);return loc==null?null:loc.createToken(x,y);
+ }
  public FleetCommand.Place nearestPlace(){List<FleetCommand.Place> all=places();return all.isEmpty()?null:all.get(0);}
  /** Distance that puts other star systems far away rather than comparing unrelated coordinates. */
  static float distance(SectorEntityToken a,SectorEntityToken b){
@@ -58,7 +286,13 @@ final class FleetCommandWorld implements FleetCommand.World{
   return Misc.getDistance(a,b);
  }
  static SectorEntityToken entityOf(String marketId){
-  if(marketId==null)return null;MarketAPI m=Global.getSector().getEconomy().getMarket(marketId);return m==null?null:m.getPrimaryEntity();
+  if(marketId==null)return null;
+  if(marketId.startsWith("pos:")){
+   String[] p=marketId.split(":");if(p.length<4)return null;LocationAPI loc=location(p[1]);
+   try{return loc==null?null:loc.createToken(Float.parseFloat(p[2]),Float.parseFloat(p[3]));}catch(NumberFormatException e){return null;}
+  }
+  MarketAPI m=Global.getSector().getEconomy().getMarket(marketId);
+  return m!=null?m.getPrimaryEntity():Global.getSector().getEntityById(marketId);
  }
 
  // ---- fleets ----------------------------------------------------------------------------------------
@@ -72,10 +306,13 @@ final class FleetCommandWorld implements FleetCommand.World{
   fleet.setNoAutoDespawn(true);
   where.spawnFleet(player,60f,60f,fleet);
   Misc.setFlagWithReason(fleet.getMemoryWithoutUpdate(),MemFlags.FLEET_DO_NOT_IGNORE_PLAYER,"kete_fc",false,-1f);
-  move(player,fleet,ships);
   FleetMemberAPI lead=null;for(FleetMemberAPI m:ships)if(m.getCaptain()==commander)lead=m;
-  fleet.setCommander(commander);if(lead!=null)fleet.getFleetData().setFlagship(lead);
+  for(FleetMemberAPI m:ships){PersonAPI c=m.getCaptain();if(c!=null&&!c.isDefault()&&!c.isAICore()&&!c.isPlayer())keepPerson(c);}
+  keepPerson(commander);// our own copy, in case the game drops the officer when the ship changes fleet
+  move(player,fleet,ships);provision(player,fleet);
+  if(lead!=null)fleet.getFleetData().setFlagship(lead);fleet.setCommander(commander);if(lead!=null)lead.setCaptain(commander);
   fleet.getFleetData().sort();fleet.forceSync();
+  new Handle(fleet).ensureCommander(commander==null?null:commander.getId(),lead==null?null:lead.getId());
   cache.put(fleetId,new WeakReference<CampaignFleetAPI>(fleet));
   Handle h=new Handle(fleet);h.hold();return h;
  }
@@ -86,8 +323,14 @@ final class FleetCommandWorld implements FleetCommand.World{
    from.getFleetData().removeFleetMember(m);
    if(data!=null){from.getFleetData().removeOfficer(captain);to.getFleetData().addOfficer(data);}
    to.getFleetData().addFleetMember(m);
+   if(captain!=null&&!captain.isDefault()&&!captain.isAICore()&&!captain.isPlayer()){
+    // Whatever the officer's record was, the destination must hold one, or the captain is dropped when the fleet next syncs.
+    if(to.getFleetData().getOfficerData(captain)==null)to.getFleetData().addOfficer(captain);
+    captain.setFleet(to);
+   }
    if(captain!=null)m.setCaptain(captain);
   }
+  to.getFleetData().setSyncNeeded();from.getFleetData().setSyncNeeded();
  }
  public FleetCommand.Handle find(String fleetId){
   WeakReference<CampaignFleetAPI> ref=cache.get(fleetId);CampaignFleetAPI f=ref==null?null:ref.get();
@@ -98,8 +341,176 @@ final class FleetCommandWorld implements FleetCommand.World{
   return null;
  }
 
+ /** What a fleet should keep aboard: about a month of its supply upkeep (never more than 70% of its capacity), and a quarter of its fuel tanks. */
+ static float supplyTarget(CampaignFleetAPI fleet){
+  float monthly=0;for(FleetMemberAPI m:fleet.getFleetData().getMembersListCopy()){try{monthly+=m.getStats().getSuppliesPerMonth().getModifiedValue();}catch(RuntimeException ignored){}}
+  return Math.max(1f,Math.min(fleet.getCargo().getMaxCapacity()*.7f,monthly));
+ }
+ static float fuelTarget(CampaignFleetAPI fleet){return Math.max(1f,fleet.getCargo().getMaxFuel()*.25f);}
+ /** A new fleet is provisioned from the player's own cargo, up to what it should keep aboard. Nothing is created from nothing. */
+ static void provision(CampaignFleetAPI from,CampaignFleetAPI to){
+  float supplies=Math.min(from.getCargo().getSupplies(),supplyTarget(to)),fuel=Math.min(from.getCargo().getFuel(),fuelTarget(to));
+  if(supplies>0){from.getCargo().removeSupplies(supplies);to.getCargo().addSupplies(supplies);}
+  if(fuel>0){from.getCargo().removeFuel(fuel);to.getCargo().addFuel(fuel);}
+  // Crew and machinery for the salvage work: a fleet cannot work a wreck without them.
+  float crew=0;for(FleetMemberAPI m:to.getFleetData().getMembersListCopy())crew+=m.getMinCrew();
+  int people=(int)Math.min(crew,from.getCargo().getCrew());if(people>0){from.getCargo().removeCrew(people);to.getCargo().addCrew(people);}
+  float tools=Math.min(20f,from.getCargo().getCommodityQuantity(Commodities.HEAVY_MACHINERY));
+  if(tools>0){from.getCargo().removeCommodity(Commodities.HEAVY_MACHINERY,tools);to.getCargo().addCommodity(Commodities.HEAVY_MACHINERY,tools);}
+  if(supplies>0||fuel>0)Global.getSector().getCampaignUI().addMessage("Fleet Command: "+to.getName()+" was provisioned from your cargo with "+(int)supplies+" supplies and "+(int)fuel+" fuel.");
+ }
  static final class Handle implements FleetCommand.Handle{
   final CampaignFleetAPI fleet;Handle(CampaignFleetAPI fleet){this.fleet=fleet;}
+  static final float THREAT_RANGE=2500f;
+  public FleetComms.Link link(){
+   CampaignFleetAPI player=Global.getSector().getPlayerFleet();if(player==null||fleet.getContainingLocation()==null)return new FleetComms.Link(FleetComms.DISCONNECTED,0f);
+   boolean relay=false;
+   for(SectorEntityToken e:fleet.getContainingLocation().getEntitiesWithTag(Tags.COMM_RELAY))
+    if(e.getFaction()!=null&&!e.getFaction().isHostileTo(Factions.PLAYER)){relay=true;break;}
+   return FleetComms.classify(nearPlayer(),relay,Misc.getDistanceLY(player,fleet));
+  }
+  public FleetDoctrine.Threat threat(){
+   float mine=Math.max(1f,fleet.getFleetPoints()),hostile=0;int n=0;
+   for(CampaignFleetAPI other:Misc.getNearbyFleets(fleet,THREAT_RANGE)){
+    if(other==fleet||other.isPlayerFleet()||!other.isHostileTo(fleet)||other.getBattle()!=null&&other.getBattle().isPlayerInvolved())continue;
+    hostile+=other.getFleetPoints();n++;
+   }
+   return new FleetDoctrine.Threat(hostile/mine,n);
+  }
+  public FleetDoctrine.Condition condition(){
+   List<FleetMemberAPI> ms=members();if(ms.isEmpty())return FleetDoctrine.Condition.FINE;
+   float hull=0,cr=0;for(FleetMemberAPI m:ms){hull+=m.getStatus().getHullFraction();cr+=m.getRepairTracker().getCR();}
+   CargoAPI cargo=fleet.getCargo();
+   float supplies=cargo.getSupplies()/supplyTarget(fleet),fuel=cargo.getFuel()/fuelTarget(fleet);
+   return new FleetDoctrine.Condition(hull/ms.size(),cr/ms.size(),supplies,fuel);
+  }
+  public String personality(){
+   PersonAPI c=fleet.getCommander();
+   try{return c==null||c.getPersonalityAPI()==null?"steady":c.getPersonalityAPI().getId();}catch(RuntimeException e){return "steady";}
+  }
+  public FleetCommand.Place fallback(){
+   MarketAPI best=null;float bestD=Float.MAX_VALUE;
+   for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
+    if(!friendly(m))continue;float d=distance(fleet,m.getPrimaryEntity());if(d<bestD){bestD=d;best=m;}
+   }
+   return best==null?null:placeOf(best);
+  }
+  private MarketAPI dockedMarket(){
+   for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy())
+    if(friendly(m)&&m.getPrimaryEntity().getContainingLocation()==fleet.getContainingLocation()&&Misc.getDistance(fleet,m.getPrimaryEntity())<ARRIVED+m.getPrimaryEntity().getRadius())return m;
+   return null;
+  }
+  public boolean docked(){return dockedMarket()!=null;}
+  public float resupply(float maxCredits){
+   if(dockedMarket()==null||maxCredits<=0)return 0f;
+   CargoAPI cargo=fleet.getCargo();
+   float supplyPrice=Global.getSettings().getCommoditySpec("supplies").getBasePrice()*1.3f,fuelPrice=Global.getSettings().getCommoditySpec("fuel").getBasePrice()*1.3f;
+   float wantSupplies=Math.max(0,supplyTarget(fleet)-cargo.getSupplies()),wantFuel=Math.max(0,fuelTarget(fleet)-cargo.getFuel());
+   float repair=0;for(FleetMemberAPI m:members())repair+=(1f-m.getStatus().getHullFraction())*m.getBaseValue()*.1f+(m.getRepairTracker().getMaxCR()-m.getRepairTracker().getCR())*m.getBaseValue()*.05f;
+   float total=wantSupplies*supplyPrice+wantFuel*fuelPrice+repair;if(total<=0)return 0f;
+   float share=Math.min(1f,maxCredits/total);
+   cargo.addSupplies(wantSupplies*share);cargo.addFuel(wantFuel*share);
+   for(FleetMemberAPI m:members()){
+    m.getStatus().repairFraction(share);
+    float max=m.getRepairTracker().getMaxCR(),cr=m.getRepairTracker().getCR();m.getRepairTracker().setCR(cr+(max-cr)*share);
+   }
+   return total*share;
+  }
+  public void seek(boolean on){
+   Misc.setFlagWithReason(fleet.getMemoryWithoutUpdate(),MemFlags.MEMORY_KEY_MAKE_AGGRESSIVE,"kete_fc",on,-1f);
+  }
+  /** Visits a target once. Recovery only for plain salvage entities the fleet can work; everything else is only scouted. */
+  public FleetCommand.Outcome visit(String kind,String targetId){
+   SectorEntityToken e=Global.getSector().getEntityById(targetId);
+   if(e==null||e.isExpired()){String why=gone(targetId,e);return new FleetCommand.Outcome(false,"The target is gone ("+why+").",null);}
+   String name=e.getName();com.fs.starfarer.api.campaign.rules.MemoryAPI m=e.getMemoryWithoutUpdate();
+   if(m.getBoolean(DONE_KEY))return new FleetCommand.Outcome(false,name+" has already been dealt with; nothing left to do.",null);
+   if("recover".equals(kind))return recoverWreck(e);
+   if(e.isDiscoverable()){e.setDiscoverable(false);Global.getSector().getCampaignUI().addMessage("Fleet Command: "+fleet.getName()+" found "+name+" in "+(e.getContainingLocation().getName()==null?"deep space":e.getContainingLocation().getName())+".");}
+   if("sweep".equals(kind)&&!recoverable(e)){
+    m.set(SCOUTED_KEY,true);
+    FleetCommand.Outcome o=new FleetCommand.Outcome(false,"Scouted "+name+".",null);o.request=name+" in "+(e.getContainingLocation().getName()==null?"deep space":e.getContainingLocation().getName())+" ("+reason(e)+")";o.requestId=e.getId();return o;
+   }
+   List<ShipRecoverySpecial.PerShipData> hulls=recoverable(e)?shipData(e):new ArrayList<ShipRecoverySpecial.PerShipData>();
+   if(!hulls.isEmpty())return recoverShips(e,hulls);
+   if(!"salvage".equals(kind)&&!"sweep".equals(kind)||!recoverable(e)){
+    m.set(SCOUTED_KEY,true);
+    return new FleetCommand.Outcome(false,"Scouted "+name+". "+("salvage".equals(kind)?"It cannot be recovered by a fleet on its own, so it was left as it was.":"It was left as it was."),null);
+   }
+   Map<String,Integer> need;try{need=SalvageEntity.computeRequiredToSalvage(e);}catch(Throwable t){need=null;}
+   if(need!=null)for(Map.Entry<String,Integer> r:need.entrySet())
+    if(fleet.getCargo().getCommodityQuantity(r.getKey())<r.getValue())
+     return new FleetCommand.Outcome(false,"Scouted "+name+". Salvaging it needs "+r.getValue()+" "+r.getKey().replace('_',' ')+" and the fleet has too little, so it was left as it was.",null);
+   SalvageEntityGenDataSpec spec=spec(e);
+   long seed=m.contains(MemFlags.SALVAGE_SEED)?m.getLong(MemFlags.SALVAGE_SEED):name.hashCode()*31L+e.getId().hashCode();
+   CargoAPI loot=SalvageEntity.generateSalvage(new Random(seed),1f,1f,1f,spec.getDropValue(),spec.getDropRandom());
+   // Mark first: whatever happens next, this target can never pay out twice.
+   m.set(DONE_KEY,true);
+   String what=describe(loot);fleet.getCargo().addAll(loot);
+   if(!e.hasTag(Tags.SALVAGE_ENTITY_NO_REMOVE))Misc.fadeAndExpire(e);
+   return new FleetCommand.Outcome(true,"Salvaged "+name+": "+what+". The fleet carries it until it rejoins you.",what);
+  }
+  /** Takes the intact ships of a derelict into the fleet, once. Condition decides how many D-mods they come with. */
+  private FleetCommand.Outcome recoverShips(SectorEntityToken e,List<ShipRecoverySpecial.PerShipData> hulls){
+   e.getMemoryWithoutUpdate().set(DONE_KEY,true);// flagged first: the ships can only ever be taken once
+   FleetCommand.Outcome o=new FleetCommand.Outcome(true,"",null);StringBuilder names=new StringBuilder();int n=0;
+   for(ShipRecoverySpecial.PerShipData d:hulls){
+    ShipVariantAPI v=d.getVariant();if(v==null)continue;
+    FleetMemberAPI member=Global.getFactory().createFleetMember(FleetMemberType.SHIP,v.clone());
+    if(d.shipName!=null)member.setShipName(d.shipName);
+    int dmods=d.condition==null?2:d.condition==ShipRecoverySpecial.ShipCondition.PRISTINE?0:d.condition==ShipRecoverySpecial.ShipCondition.GOOD?1:d.condition==ShipRecoverySpecial.ShipCondition.AVERAGE?2:d.condition==ShipRecoverySpecial.ShipCondition.BATTERED?3:4;
+    if(d.addDmods||dmods>0)try{com.fs.starfarer.api.impl.campaign.DModManager.addDMods(member,true,dmods,new Random(e.getId().hashCode()+n));}catch(Throwable ignored){}
+    member.getRepairTracker().setCR(0.3f);
+    fleet.getFleetData().addFleetMember(member);
+    o.ships.add(new String[]{member.getId(),member.getShipName()});names.append(n++==0?"":", ").append(member.getShipName()).append(" (").append(member.getHullSpec().getHullNameWithDashClass()).append(")");
+   }
+   if(!e.hasTag(Tags.SALVAGE_ENTITY_NO_REMOVE))Misc.fadeAndExpire(e);
+   FleetCommand.Outcome r=new FleetCommand.Outcome(true,n==0?"The derelict had nothing left to take.":"Recovered "+names+" from "+e.getName()+", in poor repair.",null);r.ships.addAll(o.ships);return r;
+  }
+  /** Takes a lost ship back from its wreck: once. The wreck is flagged done first, then the ship joins the fleet. */
+  private FleetCommand.Outcome recoverWreck(SectorEntityToken e){
+   if(!(e instanceof CustomCampaignEntityAPI)||!(((CustomCampaignEntityAPI)e).getCustomPlugin() instanceof DerelictShipEntityPlugin))
+    return new FleetCommand.Outcome(false,"That is not a wreck the fleet can recover.",null);
+   ShipRecoverySpecial.PerShipData data=((DerelictShipEntityPlugin)((CustomCampaignEntityAPI)e).getCustomPlugin()).getData().ship;
+   ShipVariantAPI v=data==null?null:data.getVariant();
+   if(v==null)return new FleetCommand.Outcome(false,"The wreck is too far gone to recover.",null);
+   FleetMemberAPI member=Global.getFactory().createFleetMember(FleetMemberType.SHIP,v.clone());
+   if(data.shipName!=null)member.setShipName(data.shipName);
+   legendaryhulls.ShipOfLegend.protect(member.getVariant());
+   e.getMemoryWithoutUpdate().set(DONE_KEY,true);
+   member.getRepairTracker().setCR(0.3f);
+   fleet.getFleetData().addFleetMember(member);
+   legendaryhulls.HeroOwnership.mark(member);
+   if(!e.hasTag(Tags.SALVAGE_ENTITY_NO_REMOVE))Misc.fadeAndExpire(e);
+   FleetCommand.Outcome o=new FleetCommand.Outcome(true,"Recovered "+member.getShipName()+".",null);o.shipId=member.getId();o.shipName=member.getShipName();
+   return o;
+  }
+  static String describe(CargoAPI loot){
+   int stacks=0;StringBuilder sb=new StringBuilder();
+   for(CargoStackAPI s:loot.getStacksCopy()){stacks++;if(sb.length()<80)sb.append(sb.length()==0?"":", ").append((int)s.getSize()).append(" ").append(s.getDisplayName());}
+   return stacks==0?"nothing of value":sb.toString()+(stacks>4?" and more":"");
+  }
+  static final float SURVEY_SUPPLIES=5f,SURVEY_MACHINERY=2f;
+  /** Surveys unsurveyed planets with the fleet's own supplies and heavy machinery (the mod's rule: 5 supplies and 2 heavy machinery each). */
+  public String survey(String systemId){
+   StarSystemAPI s=systemId==null?null:Global.getSector().getStarSystem(systemId);if(s==null)return "";
+   int done=0,left=0;
+   for(PlanetAPI p:s.getPlanets()){
+    if(p.isStar()||p.getMarket()==null||p.getMarket().getSurveyLevel()==com.fs.starfarer.api.campaign.econ.MarketAPI.SurveyLevel.FULL)continue;
+    CargoAPI c=fleet.getCargo();
+    if(c.getSupplies()<SURVEY_SUPPLIES||c.getCommodityQuantity(Commodities.HEAVY_MACHINERY)<SURVEY_MACHINERY){left++;continue;}
+    c.removeSupplies(SURVEY_SUPPLIES);c.removeCommodity(Commodities.HEAVY_MACHINERY,SURVEY_MACHINERY);
+    p.getMarket().setSurveyLevel(com.fs.starfarer.api.campaign.econ.MarketAPI.SurveyLevel.FULL);done++;
+   }
+   return done==0&&left==0?"Nothing left to survey.":"Surveyed "+done+" planet"+(done==1?"":"s")+(left>0?"; "+left+" more need supplies and heavy machinery the fleet no longer has":"")+".";
+  }
+  public void posture(boolean engage){
+   Misc.setFlagWithReason(fleet.getMemoryWithoutUpdate(),MemFlags.MEMORY_KEY_MAKE_NON_AGGRESSIVE,"kete_fc",!engage,-1f);
+  }
+  public FleetCommand.Position position(){
+   LocationAPI loc=fleet.getContainingLocation();if(loc==null)return null;
+   return new FleetCommand.Position(loc instanceof StarSystemAPI?((StarSystemAPI)loc).getId():loc.getId(),loc.getName(),fleet.getLocation().x,fleet.getLocation().y);
+  }
   public boolean alive(){return fleet.isAlive()&&!fleet.isDespawning()&&fleet.getContainingLocation()!=null&&!fleet.getFleetData().getMembersListCopy().isEmpty();}
   public List<FleetMemberAPI> members(){return fleet.getFleetData().getMembersListCopy();}
   public boolean arrived(){
@@ -112,6 +523,39 @@ final class FleetCommandWorld implements FleetCommand.World{
    fleet.clearAssignments();
    fleet.addAssignment(FleetAssignment.GO_TO_LOCATION,dest,1000f,"travelling to "+place.name);
    fleet.addAssignment(FleetAssignment.ORBIT_PASSIVE,dest,1000000f,"waiting at "+place.name);
+  }
+  /** The commander is whoever the player chose, aboard the ship they were chosen on. If the game has dropped them (officer records are easily lost when ships change fleet), they are put back from our own copy of the person. */
+  public void ensureCommander(String personId,String shipId){
+   if(personId==null)return;
+   FleetMemberAPI lead=null;
+   for(FleetMemberAPI m:fleet.getFleetData().getMembersListCopy())if(shipId!=null&&shipId.equals(m.getId()))lead=m;
+   PersonAPI person=lead!=null&&lead.getCaptain()!=null&&personId.equals(lead.getCaptain().getId())?lead.getCaptain():people().get(personId);
+   if(person==null){
+    for(OfficerDataAPI d:fleet.getFleetData().getOfficersCopy())if(d.getPerson()!=null&&personId.equals(d.getPerson().getId()))person=d.getPerson();
+    if(person!=null&&fleet.getCommander()!=person)fleet.setCommander(person);
+    return;
+   }
+   if(lead==null){if(fleet.getCommander()!=person)fleet.setCommander(person);return;}
+   boolean aboard=lead.getCaptain()!=null&&personId.equals(lead.getCaptain().getId());
+   if(aboard&&fleet.getCommander()==person&&fleet.getFlagship()==lead&&(person.isAICore()||fleet.getFleetData().getOfficerData(person)!=null))return;
+   try{if(!aboard)Global.getLogger(FleetCommandWorld.class).warn("Fleet Command: "+person.getNameString()+" was missing from "+lead.getShipName()+" in "+fleet.getName()+"; putting them back");}catch(Throwable ignored){}
+   if(!person.isAICore()&&fleet.getFleetData().getOfficerData(person)==null)fleet.getFleetData().addOfficer(person);
+   person.setFleet(fleet);
+   lead.setCaptain(person);
+   if(fleet.getFlagship()!=lead)fleet.getFleetData().setFlagship(lead);
+   fleet.setCommander(person);
+   fleet.getFleetData().setSyncNeeded();
+  }
+  public void ensureCaptains(Map<String,String> captains){
+   if(captains==null||captains.isEmpty())return;
+   for(FleetMemberAPI m:fleet.getFleetData().getMembersListCopy()){
+    String personId=captains.get(m.getId());if(personId==null)continue;
+    PersonAPI now=m.getCaptain();if(now!=null&&personId.equals(now.getId())&&fleet.getFleetData().getOfficerData(now)!=null)continue;
+    PersonAPI person=now!=null&&personId.equals(now.getId())?now:people().get(personId);if(person==null)continue;
+    try{Global.getLogger(FleetCommandWorld.class).warn("Fleet Command: captain "+person.getNameString()+" was missing from "+m.getShipName()+" in "+fleet.getName()+"; putting them back");}catch(Throwable ignored){}
+    if(fleet.getFleetData().getOfficerData(person)==null)fleet.getFleetData().addOfficer(person);
+    person.setFleet(fleet);m.setCaptain(person);fleet.getFleetData().setSyncNeeded();
+   }
   }
   public void hold(){
    fleet.getMemoryWithoutUpdate().unset(DEST_KEY);fleet.clearAssignments();
@@ -128,6 +572,11 @@ final class FleetCommandWorld implements FleetCommand.World{
    CampaignFleetAPI player=Global.getSector().getPlayerFleet();
    List<FleetMemberAPI> ships=new ArrayList<FleetMemberAPI>(members());
    move(fleet,player,ships);
+   // Let go of the commander before the fleet despawns, so nothing that happens to the fleet can reach the people now in yours.
+   try{fleet.setCommander(Global.getFactory().createPerson());}catch(Throwable ignored){}
+   for(FleetMemberAPI m:ships){PersonAPI c=m.getCaptain();if(c!=null&&!c.isDefault()&&!c.isAICore()&&!c.isPlayer()&&player.getFleetData().getOfficerData(c)==null)player.getFleetData().addOfficer(c);}
+   try{for(FleetMemberAPI m:ships){PersonAPI c=m.getCaptain();Global.getLogger(FleetCommandWorld.class).info("Fleet Command rejoin: "+m.getShipName()+" captain="+(c==null?"none":c.getNameString()+" officerRecord="+(player.getFleetData().getOfficerData(c)!=null)+" aiCore="+c.isAICore()+" default="+c.isDefault()+" player="+c.isPlayer()+" id="+c.getId()));}}catch(Throwable ignored){}
+   player.getCargo().addAll(fleet.getCargo());fleet.getCargo().clear();
    fleet.clearAssignments();fleet.despawn();
    cache.remove(fleet.getMemoryWithoutUpdate().getString(ID_KEY));
    return true;

@@ -1,7 +1,5 @@
 {
-  "fleetChance": 0.01,
-  "derelictChancePerDay": 0.002,
-  "_comment": "Fleet chance is per newly checked eligible Independent/pirate fleet. Derelict chance is per eligible unclaimed hero per campaign day, with at most one new derelict per day. Existing live fleet, market, storage and wreck copies block duplicate spawns. Player acquisition permanently retires a hero from both pools.",
+  "_comment": "Heroes no longer spawn at random in fleets or as derelicts; they come only from recruitment missions.",
   "barMissionEveryBars": 8,
   "_barMissionEveryBars_comment": "Offer one new mission out of this many eligible bars on average; default 8 (12.5%). LunaLib setting overrides this fallback. Rolls are stable per market per month, with at most one accepted normal offer per market per month. Completed-mission follow-ups are always available.",
   "debugMode": false,

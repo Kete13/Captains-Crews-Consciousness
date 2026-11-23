@@ -1,3 +1,7 @@
+Unreleased
+- Removed the random hero spawns (hero hulls in Independent/pirate fleets, and hero derelicts) and the world census that supported them. Heroes now come only from recruitment. The player's hero ships are still marked as owned, and hero battle wrecks stay recoverable. The fleetChance and derelictChancePerDay settings are gone.
+- This also fixes hero captains being stripped from Fleet Command fleets by that census.
+
 0.14.0 - Murder of Crows and conversation journal
 - New scenes stay flagged NEW in intel until completed.
 - Read conversations show the complete transcript with portraits alongside every line.

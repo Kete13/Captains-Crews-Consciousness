@@ -21,9 +21,4 @@ public class LegendaryCaptains {
  public static PersonAPI create(int i){PersonAPI p=Global.getFactory().createPerson();p.setFaction("independent");identity(p,i);CaptainRoster.initialize(p,i);return p;}
  public static void setMissionCommander(com.fs.starfarer.api.mission.MissionDefinitionAPI api,int i){if(i<0||i>=CaptainRoster.NAMES.length)return;PersonAPI p=api.getDefaultCommander(com.fs.starfarer.api.mission.FleetSide.PLAYER);if(p!=null){identity(p,i);CaptainRoster.initialize(p,i);}}
  public static void assignForMission(FleetMemberAPI m,int i){if(m==null||i<0||i>=CaptainRoster.NAMES.length)return;m.setCaptain(create(i));CaptainTransfer.update(m);}
- public static void assign(FleetMemberAPI m,int i){
-  if(m==null||i<0||i>=CaptainRoster.NAMES.length||(m.getCaptain()!=null&&m.getCaptain().isPlayer()))return;
-  if(LegendRecruitment.recruited(i)){if(CaptainRoster.index(m.getCaptain())==i)m.setCaptain(null);CaptainTransfer.update(m);return;}
-  m.setCaptain(LegendRecruitment.person(i));CaptainTransfer.update(m);
- }
 }
