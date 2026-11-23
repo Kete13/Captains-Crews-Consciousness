@@ -1,0 +1,8 @@
+{
+  # Portraits listed here are Command Crew only. They are offered to Command Crew recruitment and the
+  # portrait picker, and are removed from regular faction portrait pools so vanilla captains and officers never roll them.
+  # Other mods may add their own copy of this file; entries are merged.
+  # Each entry: "path" (required), "gender" ("male" | "female", optional), "factions" (optional list of faction ids;
+  # when given, only Command Crew of those factions can use it).
+  "portraits": []
+}

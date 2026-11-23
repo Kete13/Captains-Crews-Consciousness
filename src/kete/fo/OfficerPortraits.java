@@ -9,7 +9,15 @@ import org.json.*;
 public final class OfficerPortraits {
  private OfficerPortraits(){}
  private static final Map<String,Map<Gender,Set<String>>> overlays=new HashMap<String,Map<Gender,Set<String>>>();
- public static void reload(){overlays.clear();if(Global.getSettings()==null)return;
+ private static final class Flag{String path;Gender gender;Set<String> factions=new HashSet<String>();}
+ private static final List<Flag> flagged=new ArrayList<Flag>();
+ /** Portraits flagged Command Crew only in data/config/kete_command_crew_portraits.json (merged across mods). */
+ private static void loadFlags(){flagged.clear();if(Global.getSettings()==null)return;JSONObject data=null;try{data=Global.getSettings().getMergedJSON("data/config/kete_command_crew_portraits.json");}catch(Exception ex){try{data=Global.getSettings().loadJSON("data/config/kete_command_crew_portraits.json","legendary_hero_hulls");}catch(Exception none){}}if(data==null)return;JSONArray list=data.optJSONArray("portraits");if(list==null)return;
+  for(int i=0;i<list.length();i++){JSONObject e=list.optJSONObject(i);if(e==null||e.optString("path","").isEmpty())continue;Flag f=new Flag();f.path=e.optString("path");String g=e.optString("gender","");f.gender=g.equalsIgnoreCase("female")?Gender.FEMALE:g.equalsIgnoreCase("male")?Gender.MALE:null;JSONArray fs=e.optJSONArray("factions");if(fs!=null)for(int k=0;k<fs.length();k++)f.factions.add(fs.optString(k));flagged.add(f);}}
+ public static boolean isCommandOnly(String path){for(Flag f:flagged)if(f.path.equals(path))return true;return false;}
+ /** Removes flagged portraits from live faction pools so vanilla captains and officers never roll them. Safe to repeat on every load; assigned portraits are untouched. */
+ public static void restrictRegularPools(){if(flagged.isEmpty()||Global.getSector()==null)return;for(FactionAPI faction:Global.getSector().getAllFactions())for(Gender g:new Gender[]{Gender.MALE,Gender.FEMALE}){WeightedRandomPicker<String> pool=faction.getPortraits(g);if(pool==null)continue;for(Flag f:flagged)if(pool.getItems().contains(f.path))pool.remove(f.path);}}
+ public static void reload(){loadFlags();overlays.clear();if(Global.getSettings()==null)return;
   Set<String> files=new LinkedHashSet<String>();
   try{JSONArray known=Global.getSettings().loadJSON("data/config/kete_portrait_sources.json","legendary_hero_hulls").getJSONArray("factionFiles");for(int i=0;i<known.length();i++)files.add(known.getString(i));}catch(Exception ex){Global.getLogger(OfficerPortraits.class).warn("Could not load portrait resource index",ex);}
   try{List<FactionSpecAPI> specs=Global.getSettings().getAllFactionSpecs();if(specs!=null)for(FactionSpecAPI spec:specs)if(spec.getId()!=null)files.add("data/world/factions/"+spec.getId()+".faction");}catch(RuntimeException definitionsNotReady){/* Resource index remains usable during early startup. */}
@@ -25,6 +33,7 @@ public final class OfficerPortraits {
   WeightedRandomPicker<String> pool=faction.getPortraits(g);if(pool!=null)paths.addAll(pool.getItems());addSpec(paths,faction.getFactionSpec(),g);
   if(Global.getSettings()!=null&&faction.getId()!=null)try{addSpec(paths,Global.getSettings().getFactionSpec(faction.getId()),g);}catch(RuntimeException dynamicFaction){/* A script-created faction may have no global definition. */}
   Map<Gender,Set<String>> extra=overlays.get(faction.getId());if(extra!=null&&extra.get(g)!=null)paths.addAll(extra.get(g));
+  for(Flag f:flagged){boolean eligible=(f.gender==null||f.gender==g)&&(f.factions.isEmpty()||f.factions.contains(faction.getId()));if(eligible)paths.add(f.path);else if(f.gender==null||f.gender==g)paths.remove(f.path);}
  }return new ArrayList<String>(paths);}
  public static void select(Plugin.Officer o,FactionAPI faction,Random random){List<String> portraits=available(faction,o.person.getGender());if(portraits.isEmpty())portraits=available(faction,null);if(!portraits.isEmpty())o.person.setPortraitSprite(portraits.get(random.nextInt(portraits.size())));}
 }

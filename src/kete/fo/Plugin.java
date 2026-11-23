@@ -43,6 +43,7 @@ public class Plugin extends BaseModPlugin {
   groupArt.clear(); // Shared frames always use actual individual portraits.
  }
  public void onGameLoad(boolean newGame){
+  OfficerPortraits.restrictRegularPools();
   if(state()==null)Global.getSector().getPersistentData().put(KEY,new State());State s=state();
   migrate(s);
   EventDebug.message("Event tracing enabled: salvage, discovery, survey, battle and completed-repair checks. Detailed output also goes to starsector.log.");
