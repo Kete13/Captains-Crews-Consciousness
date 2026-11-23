@@ -57,7 +57,9 @@ public final class OfficerPortraits {
   for(Flag f:flagged){boolean eligible=(f.gender==null||f.gender==g)&&(f.factions.isEmpty()||f.factions.contains(faction.getId()));if(eligible)paths.add(f.path);else if(f.gender==null||f.gender==g)paths.remove(f.path);}
  }return new ArrayList<String>(paths);}
  /** Everything the manual picker offers: the officer's faction pool plus the player's own pool (where portrait packs such as Modded Portrait Variety put the portraits meant for player selection) plus Command Crew-only portraits. */
- public static List<String> pickerPool(FactionAPI faction){LinkedHashSet<String> all=new LinkedHashSet<String>(available(faction,null));try{if(Global.getSector()!=null)all.addAll(available(Global.getSector().getPlayerFaction(),null));}catch(RuntimeException ignored){}
+ public static List<String> pickerPool(FactionAPI faction){return pickerPool(faction,null);}
+ /** The picker pool limited to one gender (null = both); used by Randomise so a random portrait matches the officer. */
+ public static List<String> pickerPool(FactionAPI faction,Gender gender){LinkedHashSet<String> all=new LinkedHashSet<String>(available(faction,gender));try{if(Global.getSector()!=null)all.addAll(available(Global.getSector().getPlayerFaction(),gender));}catch(RuntimeException ignored){}
   List<String> crew=new ArrayList<String>(),captain=new ArrayList<String>();for(String path:all)(isCommandOnly(path)?crew:captain).add(path);String mode=mode();
   if(MODE_CREW.equals(mode)&&!crew.isEmpty())return crew;if(MODE_CAPTAIN.equals(mode)&&!captain.isEmpty())return captain;crew.addAll(captain);return crew;}
  public static final String MODE_CREW="Crew portraits only",MODE_BOTH="Crew and captain portraits",MODE_CAPTAIN="Captain portraits only";

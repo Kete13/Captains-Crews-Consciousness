@@ -1,7 +1,7 @@
 Unreleased
 - Removed the random hero spawns (hero hulls in Independent/pirate fleets, and hero derelicts) and the world census that supported them. Heroes now come only from recruitment. The player's hero ships are still marked as owned, and hero battle wrecks stay recoverable. The fleetChance and derelictChancePerDay settings are gone.
 - This also fixes hero captains being stripped from Fleet Command fleets by that census.
-- Portrait picker: new Randomise button picks a random portrait from the list the picker shows (so it follows the "New crew portraits" setting).
+- Portrait picker: new Randomise button picks a random portrait of the officer's own gender from the list the picker shows (so it follows the "New crew portraits" setting).
 - Recruit / promote tab: the Recruit and Dismiss buttons (and Promote and Decline) now sit side by side at the top of each offer, so they stay in the same place as you work through the list.
 - Portrait packs can add Command Crew-only portraits by shipping their own data/config/kete_command_crew_portraits.json. Every enabled mod's copy is now read and combined (merged JSON would have replaced the list), and flagged textures are loaded on demand.
 - Reads the separate "CCC: Command Crew Portraits" pack format (data/config/ccc_crew_portraits.json from every enabled mod): packs with enabled/weight, and per-portrait gender, faction, department, role and weight filters. New Command Crew first get a faction portrait, then once the role is known the pack portraits that match are drawn together with the faction's own (weighted), subject to the "New crew portraits" setting. Missing images are logged and skipped.
