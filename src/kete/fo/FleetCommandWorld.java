@@ -320,8 +320,14 @@ final class FleetCommandWorld implements FleetCommand.World{
    from.getFleetData().removeFleetMember(m);
    if(data!=null){from.getFleetData().removeOfficer(captain);to.getFleetData().addOfficer(data);}
    to.getFleetData().addFleetMember(m);
+   if(captain!=null&&!captain.isDefault()&&!captain.isAICore()&&!captain.isPlayer()){
+    // Whatever the officer's record was, the destination must hold one, or the captain is dropped when the fleet next syncs.
+    if(to.getFleetData().getOfficerData(captain)==null)to.getFleetData().addOfficer(captain);
+    captain.setFleet(to);
+   }
    if(captain!=null)m.setCaptain(captain);
   }
+  to.getFleetData().setSyncNeeded();from.getFleetData().setSyncNeeded();
  }
  public FleetCommand.Handle find(String fleetId){
   WeakReference<CampaignFleetAPI> ref=cache.get(fleetId);CampaignFleetAPI f=ref==null?null:ref.get();
@@ -530,6 +536,10 @@ final class FleetCommandWorld implements FleetCommand.World{
    CampaignFleetAPI player=Global.getSector().getPlayerFleet();
    List<FleetMemberAPI> ships=new ArrayList<FleetMemberAPI>(members());
    move(fleet,player,ships);
+   // Let go of the commander before the fleet despawns, so nothing that happens to the fleet can reach the people now in yours.
+   try{fleet.setCommander(Global.getFactory().createPerson());}catch(Throwable ignored){}
+   for(FleetMemberAPI m:ships){PersonAPI c=m.getCaptain();if(c!=null&&!c.isDefault()&&!c.isAICore()&&!c.isPlayer()&&player.getFleetData().getOfficerData(c)==null)player.getFleetData().addOfficer(c);}
+   try{for(FleetMemberAPI m:ships){PersonAPI c=m.getCaptain();Global.getLogger(FleetCommandWorld.class).info("Fleet Command rejoin: "+m.getShipName()+" captain="+(c==null?"none":c.getNameString()+" officerRecord="+(player.getFleetData().getOfficerData(c)!=null)));}}catch(Throwable ignored){}
    player.getCargo().addAll(fleet.getCargo());fleet.getCargo().clear();
    fleet.clearAssignments();fleet.despawn();
    cache.remove(fleet.getMemoryWithoutUpdate().getString(ID_KEY));

@@ -128,3 +128,7 @@ Fleet page > **Mission...**
 - [ ] History reads latest first.
 - [ ] Mission picker shows three compact columns; paging works.
 - [ ] "Needs you" items and wrecks have a Show on map button that opens the map at the right place.
+
+## Round 5
+- [ ] Rejoin a fleet whose ships have captains, hero captains included: every captain is still in the ship afterwards and in your officer list. If one is lost, send the "Fleet Command rejoin:" lines from starsector.log.
+- [ ] The Unyielding Dominator deploys in battle without crashing.

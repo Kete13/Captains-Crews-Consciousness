@@ -378,6 +378,9 @@ public class FleetCommandTests extends BridgeCrewTests{
   ok(world.contains("if(m.getBoolean(DONE_KEY))return new FleetCommand.Outcome(false")&&world.contains("getBoolean(DONE_KEY))continue"),"a done target is neither visited again nor offered again");
   ok(world.contains("Tags.STORY_CRITICAL")&&world.contains("isStoryCritical")&&world.contains("$hasDefenders")&&world.contains("$defenderFleet")&&world.contains("SALVAGE_SPECIAL_DATA")&&world.contains("SALVAGE_DEFENDER_OVERRIDE"),"story-critical, defended and special targets are never recovered");
   ok(guard>0&&guard<gen,"unsupported targets are scouted before any loot is generated");
+  int mv=world.indexOf("static void move("),mvEnd=world.indexOf("public FleetCommand.Handle find");String move=world.substring(mv,mvEnd);
+  ok(move.contains("getOfficerData(captain)==null)to.getFleetData().addOfficer(captain)")&&move.contains("captain.setFleet(to)"),"every captain who changes fleet has an officer record in the destination, hero or not");
+  ok(world.contains("fleet.setCommander(Global.getFactory().createPerson())")&&world.contains("player.getFleetData().getOfficerData(c)==null)player.getFleetData().addOfficer(c)"),"rejoining lets go of the commander and re-checks every captain before the fleet despawns");
   int shipMark=world.indexOf("set(DONE_KEY,true);// flagged first"),shipAdd=world.indexOf("fleet.getFleetData().addFleetMember(member);\n    o.ships.add");
   ok(shipMark>0&&shipAdd>shipMark,"a derelict is flagged done before its ships are added, so its ships can only be taken once");
   ok(world.contains("static SectorEntityToken sweepStart")&&world.contains("JumpPointAPI.class")&&world.contains("start.getId()"),"a sweep starts from a jump point, not the star");
