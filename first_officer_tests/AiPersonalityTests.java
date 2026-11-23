@@ -380,6 +380,61 @@ public class AiPersonalityTests extends AiSubroutineTests {
   ok(AiPersonality.all().size()==1&&AiPersonality.on(s.api)==null,"a detached core re-flagged by the variety mod does not create a second personality");
  }
 
+ /** Issue #79: enemy personality recovery through a Personality Chip. */
+ static void recovery()throws Exception{
+  setup();
+  final List<Object[]> dropped=new ArrayList<Object[]>();
+  com.fs.starfarer.api.campaign.CargoAPI loot=proxy(com.fs.starfarer.api.campaign.CargoAPI.class,(a,t,x)->{if(a.equals("addSpecial")){dropped.add(x);}return null;});
+  // Default odds by tier.
+  AiRecovery.forced=null;
+  ok(AiRecovery.percent("gamma_core")==15&&AiRecovery.percent("beta_core")==25&&AiRecovery.percent("alpha_core")==40&&AiRecovery.percent("omega_core")==40&&AiRecovery.percent("rat_chronos_core")==40,"default odds: gamma 15, beta 25, alpha and above 40");
+  // Observed rate matches the tier.
+  int hits=0,total=2000;for(int i=0;i<total;i++){Core c=new Core("gamma_core","G","graphics/portraits/core_generic.png","steady");if(AiRecovery.roll(c.api))hits++;}
+  ok(hits>total*0.11&&hits<total*0.19,"gamma recovery rate is about 15%: "+hits+"/"+total);
+  // A sure drop.
+  AiRecovery.forced=100;
+  Core.n=900;Core e=new Core("beta_core","Enemy","graphics/portraits/core_generic.png","steady");
+  ok(AiRecovery.consider(e.api,"CSS Foe",loot)&&dropped.size()==1,"a certain roll adds one chip");
+  SpecialItemDataCheck:{
+   com.fs.starfarer.api.campaign.SpecialItemData item=(com.fs.starfarer.api.campaign.SpecialItemData)dropped.get(0)[0];
+   ok(AiRecovery.ITEM.equals(item.getId()),"the item is the personality chip");
+   org.json.JSONObject o=AiRecovery.parse(item.getData());
+   ok(o!=null&&o.optString("name").equals(e.api.getNameString())&&o.optString("portrait").equals(e.portrait)&&"beta_core".equals(o.optString("core"))&&o.optString("temp").equals(e.mem.get(AiPersonality.NPC_TEMP)),"the chip carries name, portrait, core type and temperament");
+  }
+  ok(e.mem.containsKey(AiRecovery.ROLLED),"the captain is marked as decided");
+  // No farming: reopening salvage or a second callback never rolls again.
+  dropped.clear();ok(!AiRecovery.consider(e.api,"CSS Foe",loot)&&dropped.isEmpty(),"the same captain never drops twice");
+  // A failed roll is final too.
+  AiRecovery.forced=0;Core.n=950;Core miss=new Core("gamma_core","Miss","graphics/portraits/core_generic.png","steady");
+  ok(!AiRecovery.consider(miss.api,"CSS Miss",loot),"a zero roll drops nothing");AiRecovery.forced=100;ok(!AiRecovery.consider(miss.api,"CSS Miss",loot)&&dropped.isEmpty(),"a failed roll cannot be retried");
+  // Named and story cores never drop.
+  Core named=new Core("sierra_core","Sierra","graphics/portraits/sierra.png","steady");ok(!AiRecovery.consider(named.api,"Sierra's ship",loot)&&!named.mem.containsKey(AiRecovery.ROLLED),"named cores are never recoverable");
+  // A captain wearing one of the player's own personalities is not an enemy identity.
+  Core mine=gamma("Mine");mine.mem.put(AiPersonality.MEMO,"aip_x");ok(!AiRecovery.consider(mine.api,"x",loot),"a core already wearing a roster personality does not drop a chip");
+  // Using a chip.
+  Core.n=980;Core src=new Core("gamma_core","Src","graphics/portraits/core_generic.png","steady");dropped.clear();
+  ok(AiRecovery.consider(src.api,"CSS Src",loot),"drop for absorb test");
+  String data=((com.fs.starfarer.api.campaign.SpecialItemData)dropped.get(0)[0]).getData();int before=AiPersonality.all().size();
+  ok(AiRecovery.absorb(data)==null&&AiPersonality.all().size()==before+1,"absorbing adds one roster personality");
+  AiPersonality.Person got=null;for(AiPersonality.Person p:AiPersonality.all())if(p.name.equals(src.api.getNameString()))got=p;
+  ok(got!=null&&AiPersonality.ROSTER.equals(got.status)&&"gamma_core".equals(got.coreType)&&src.portrait.equals(got.portrait)&&got.temperament.equals(src.mem.get(AiPersonality.NPC_TEMP)),"it arrives on the roster, free, with the enemy's identity");
+  String again=AiRecovery.absorb(data);ok(again!=null&&again.contains("already")&&AiPersonality.all().size()==before+1,"the same chip cannot be absorbed twice: "+again);
+  ok(AiRecovery.absorb("not json")!=null&&AiRecovery.absorb(null)!=null,"unreadable chips are refused safely");
+  // Invoking keeps the identity and carries no subroutines.
+  Core mineCore=gamma("Plain");Ship ship=ship("recship",mineCore);
+  ok(AiPersonality.invoke(got.id,ship.api)==null&&got.name.equals(mineCore.api.getNameString())&&got.portrait.equals(mineCore.portrait)&&got.temperament.equals(mineCore.personality),"invoking it on a compatible core keeps name, portrait and temperament");
+  ok(AiSub.find(ship.api)==null||AiSub.find(ship.api).subs.isEmpty(),"no subroutines come with it");
+  // A name that is already taken gets a fresh one.
+  AiPersonality.Person clash=make("gamma_core","Dupe",null,"steady");
+  String clashData="{\"uid\":\"u_clash\",\"name\":\"Dupe\",\"portrait\":\"\",\"core\":\"gamma_core\",\"temp\":\"steady\"}";
+  ok(AiRecovery.absorb(clashData)==null,"a clashing name is accepted");int dupes=0;for(AiPersonality.Person p:AiPersonality.all())if("Dupe".equals(p.name))dupes++;ok(dupes==1,"but never duplicated on the roster");
+  // Wiring and data.
+  String csv=read("data/campaign/special_items.csv");ok(csv.startsWith("name,id,tags,tech/manufacturer,rarity,base price,stack size,cargo space,baseRaidDanger,icon,sound id,sound id drop,plugin,plugin params,desc,order")&&csv.contains("kete_personality_chip")&&csv.contains("kete.fo.PersonalityChipPlugin"),"special_items.csv matches the vanilla layout and names the plugin");
+  String luna=read("data/config/LunaSettings.csv");ok(luna.contains("kete_aip_recoverGamma")&&luna.contains("kete_aip_recoverBeta")&&luna.contains("kete_aip_recoverAlpha"),"odds are LunaLib settings");
+  ok(read("src/kete/fo/Events.java").contains("AiRecovery.onLoot"),"the loot callback is wired");
+  AiRecovery.forced=null;
+ }
+
  static void tabs()throws Exception{
   String src=new String(java.nio.file.Files.readAllBytes(new java.io.File("src/kete/fo/CrewBoard.java").toPath()),"UTF-8");
   ok(src.contains("\"tab:ai\"")&&src.contains("\"AI Ships\"")&&src.contains("createAiDescription"),"AI Ships tab is wired");
@@ -389,7 +444,7 @@ public class AiPersonalityTests extends AiSubroutineTests {
  }
 
  public static void main(String[] args)throws Exception{
-  init();classification();generating();invokeAndDetach();rules();development();enemies();named();dialogSprite();captainLimit();boundSubroutines();legacy();reconcileRules();lossAndStorage();duplicateClaims();savedState();tabs();cores();
+  init();classification();generating();invokeAndDetach();rules();development();enemies();named();dialogSprite();captainLimit();boundSubroutines();legacy();reconcileRules();lossAndStorage();duplicateClaims();savedState();recovery();tabs();cores();
   System.out.println("PASS: "+checks+" ai personality checks");
  }
 }
