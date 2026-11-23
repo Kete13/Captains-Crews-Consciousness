@@ -17,7 +17,7 @@ public class Manager extends BaseIntelPlugin {
  public void createSmallDescription(TooltipMakerAPI t,float w,float h){OfficerRow.text(t,"Recruit, assign and customise Command Crew. "+Plugin.state().roster.size()+" on payroll.",0);}
  private void button(TooltipMakerAPI t,String label,String id,float w){t.addButton(label,id,w-24,24,5);}
  private void officer(TooltipMakerAPI t,Plugin.Officer o,float width){OfficerRow.describe(t,o,48,width);}
- private List<String> portraits(){FactionAPI faction=selected==null?Global.getSector().getPlayerFaction():selected.person.getFaction();return OfficerPortraits.available(faction,null);}
+ private List<String> portraits(){FactionAPI faction=selected==null?Global.getSector().getPlayerFaction():selected.person.getFaction();return OfficerPortraits.pickerPool(faction);}
  public void createLargeDescription(CustomPanelAPI panel,float w,float h){CrewBoard hub=CrewHub.ensure();if(hub!=null){hub.openRoster();hub.createLargeDescription(panel,w,h);}}
  public boolean doesButtonHaveConfirmDialog(Object id){return "dismiss".equals(id);}
  public void createConfirmationPrompt(Object id,TooltipMakerAPI t){OfficerRow.text(t,"Permanently dismiss this Command Crew member?",0);}

@@ -41,6 +41,8 @@ public final class OfficerPortraits {
   Map<Gender,Set<String>> extra=overlays.get(faction.getId());if(extra!=null&&extra.get(g)!=null)paths.addAll(extra.get(g));
   for(Flag f:flagged){boolean eligible=(f.gender==null||f.gender==g)&&(f.factions.isEmpty()||f.factions.contains(faction.getId()));if(eligible)paths.add(f.path);else if(f.gender==null||f.gender==g)paths.remove(f.path);}
  }return new ArrayList<String>(paths);}
+ /** Everything the manual picker offers: the officer's faction pool plus the player's own pool (where portrait packs such as Modded Portrait Variety put the portraits meant for player selection) plus Command Crew-only portraits. */
+ public static List<String> pickerPool(FactionAPI faction){LinkedHashSet<String> all=new LinkedHashSet<String>(available(faction,null));try{if(Global.getSector()!=null)all.addAll(available(Global.getSector().getPlayerFaction(),null));}catch(RuntimeException ignored){}return new ArrayList<String>(all);}
  public static final String MODE_CREW="Crew portraits only",MODE_BOTH="Crew and captain portraits",MODE_CAPTAIN="Captain portraits only";
  static String modeOverride;
  /** Mod menu setting kete_portraitMode: which portrait sets newly generated Command Crew draw from. */
