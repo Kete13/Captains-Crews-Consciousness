@@ -133,3 +133,4 @@ Fleet page > **Mission...**
 - [ ] Rejoin a fleet whose ships have captains, hero captains included: every captain is still in the ship afterwards and in your officer list. If one is lost, send the "Fleet Command rejoin:" lines from starsector.log.
 - [ ] The Unyielding Dominator deploys in battle without crashing.
 - [ ] After creating a fleet, the sector-view tooltip shows the chosen commander, and in battle their portrait shows on the flagship. The log line "Fleet Command: set X as commander of ..." appears if the game had changed it.
+- [ ] Create a fleet with several human captains: all are in their ships after creation and after rejoin. Send the "putting them back" log lines if any were restored.

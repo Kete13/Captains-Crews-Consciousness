@@ -307,6 +307,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   where.spawnFleet(player,60f,60f,fleet);
   Misc.setFlagWithReason(fleet.getMemoryWithoutUpdate(),MemFlags.FLEET_DO_NOT_IGNORE_PLAYER,"kete_fc",false,-1f);
   FleetMemberAPI lead=null;for(FleetMemberAPI m:ships)if(m.getCaptain()==commander)lead=m;
+  for(FleetMemberAPI m:ships){PersonAPI c=m.getCaptain();if(c!=null&&!c.isDefault()&&!c.isAICore()&&!c.isPlayer())keepPerson(c);}
   keepPerson(commander);// our own copy, in case the game drops the officer when the ship changes fleet
   move(player,fleet,ships);provision(player,fleet);
   if(lead!=null)fleet.getFleetData().setFlagship(lead);fleet.setCommander(commander);if(lead!=null)lead.setCaptain(commander);
@@ -544,6 +545,17 @@ final class FleetCommandWorld implements FleetCommand.World{
    if(fleet.getFlagship()!=lead)fleet.getFleetData().setFlagship(lead);
    fleet.setCommander(person);
    fleet.getFleetData().setSyncNeeded();
+  }
+  public void ensureCaptains(Map<String,String> captains){
+   if(captains==null||captains.isEmpty())return;
+   for(FleetMemberAPI m:fleet.getFleetData().getMembersListCopy()){
+    String personId=captains.get(m.getId());if(personId==null)continue;
+    PersonAPI now=m.getCaptain();if(now!=null&&personId.equals(now.getId())&&fleet.getFleetData().getOfficerData(now)!=null)continue;
+    PersonAPI person=now!=null&&personId.equals(now.getId())?now:people().get(personId);if(person==null)continue;
+    try{Global.getLogger(FleetCommandWorld.class).warn("Fleet Command: captain "+person.getNameString()+" was missing from "+m.getShipName()+" in "+fleet.getName()+"; putting them back");}catch(Throwable ignored){}
+    if(fleet.getFleetData().getOfficerData(person)==null)fleet.getFleetData().addOfficer(person);
+    person.setFleet(fleet);m.setCaptain(person);fleet.getFleetData().setSyncNeeded();
+   }
   }
   public void hold(){
    fleet.getMemoryWithoutUpdate().unset(DEST_KEY);fleet.clearAssignments();

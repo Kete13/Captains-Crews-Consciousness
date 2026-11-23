@@ -55,7 +55,7 @@ public final class FleetCommand {
   public String objType,objId,objName,standing="hold",carried;public float huntDays;
   public int patrolIndex;public float dwell,clearDays,lastSnap=-100f;public boolean engaged;
   /** Sweep mission: targets still to visit, the one being travelled to, things that need the player, and what was done. */
-  public List<String> queue,requests=new ArrayList<String>(),requestIds=new ArrayList<String>();public String legId;public int swept,shipsTaken;
+  public Map<String,String> captains=new HashMap<String,String>();public List<String> queue,requests=new ArrayList<String>(),requestIds=new ArrayList<String>();public String legId;public int swept,shipsTaken;
   public List<Order> orders=new ArrayList<Order>();public List<Msg> outbox=new ArrayList<Msg>();public Known known=new Known();
   /** Link to the player as last assessed: connected, delayed or disconnected, and the one-way delay in days. */
   public String link=FleetComms.CONNECTED;public float delay,lastContact;
@@ -129,6 +129,8 @@ public final class FleetCommand {
   void hold();
   /** Makes sure the named person is the fleet's commander, captaining the flagship, and recorded as an officer. Safe to call often. */
   void ensureCommander(String personId,String shipId);
+  /** Puts every recorded human captain (ship id to person id) back on their ship if the game has dropped them. */
+  void ensureCaptains(Map<String,String> captains);
   boolean nearPlayer();
   String where();
   /** The campaign entity to mark on the map, or null when there is none. */
@@ -276,6 +278,7 @@ public final class FleetCommand {
   Fleet f=new Fleet();f.id="fc"+s.next;
   PersonAPI commander=commanderShip.getCaptain();
   f.name=name==null||name.trim().isEmpty()?"Fleet "+s.next:name.trim();
+  for(FleetMemberAPI m:ships){PersonAPI c=m.getCaptain();if(c!=null&&!c.isDefault()&&!c.isAICore()&&!c.isPlayer()&&c.getId()!=null)f.captains.put(m.getId(),c.getId());}
   f.commanderId=commander.getId();f.commanderShipId=commanderShip.getId();f.commanderName=commander.getNameString();try{f.commanderPortrait=commander.getPortraitSprite();}catch(RuntimeException ignored){}f.budget=budget;f.created=world.timestamp();
   for(FleetMemberAPI m:ships){f.shipIds.add(m.getId());f.shipNames.put(m.getId(),m.getShipName());}
   Place home=world.nearestPlace();if(home!=null){f.homeId=home.id;f.homeName=home.name;}
@@ -284,7 +287,7 @@ public final class FleetCommand {
   Handle h;try{h=world.spawn(f.id,f.name,new ArrayList<FleetMemberAPI>(ships),commander);}catch(RuntimeException e){h=null;}
   if(h==null){s.fleets.remove(f);return "The fleet could not be created.";}
   world.charge(budget);
-  h.ensureCommander(f.commanderId,f.commanderShipId);
+  h.ensureCommander(f.commanderId,f.commanderShipId);h.ensureCaptains(f.captains);
   FleetCommandIntel.sync();
   f.known.any=true;f.known.day=now();f.known.when=world.date();f.known.status=f.status;f.known.budget=budget;f.known.ships=ships.size();
   log(f,"Fleet formed with "+ships.size()+" ship"+(ships.size()==1?"":"s")+" under "+f.commanderName+". Operating budget "+(int)budget+" credits.");
@@ -484,6 +487,7 @@ public final class FleetCommand {
  }
  private static String takeBack(Fleet f){
   Handle h=world.find(f.id);
+  if(f.captains!=null)h.ensureCaptains(f.captains);
   if(f.commanderId!=null)h.ensureCommander(f.commanderId,f.commanderShipId);// the commander goes back to you with their ship
   if(!h.returnToPlayer())return "The ships could not rejoin your fleet.";
   float left=Math.max(0,f.budget);if(left>0)world.refund(left);String carriedWas=f.carried;String rescuedWas=FleetRecovery.handOver(f);
@@ -522,6 +526,7 @@ public final class FleetCommand {
  static void tick(Fleet f,float days){
   Handle h=world.find(f.id);
   if(h!=null&&h.alive()&&f.commanderId!=null)h.ensureCommander(f.commanderId,f.commanderShipId);
+  if(h!=null&&h.alive()&&f.captains!=null)h.ensureCaptains(f.captains);
   if(h==null||!h.alive()){
    // One missed lookup must never end a fleet: only repeated misses do.
    if(++f.missing>=MISSING_LIMIT)markLost(f,"Contact lost. The fleet can no longer be found.");
