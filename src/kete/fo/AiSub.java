@@ -385,7 +385,34 @@ public class AiSub {
 
  // ---- effects -------------------------------------------------------------------------------
  static final String AUTOMATION="kete_ai_automation",UPKEEP="kete_ai_upkeep";
- /** Total fraction of the Automation penalty removed for n subroutines. Never exceeds the cap. */
+ /** The core captain's own multiplier on the fleet "automated ship points" its ship costs (vanilla key); 0 or missing means 1. */
+ public static final String POINTS_MULT="$autoPointsMult",POINTS_ORIG="$kete_aps_orig";
+ /**
+  * Subroutines lower the fleet automated ship points an AI-cored automated hull costs (the Automated Ships skill's
+  * threshold): the captain's {@code $autoPointsMult} is the original times (1 - mitigation). The original is kept in memory and
+  * restored when the ship has no active subroutines (core removed, set inactive), so nothing is permanent and it never stacks.
+  */
+ public static void syncAutomationPoints(){
+  if(Global.getSector()==null||!Plugin.fleetReady())return;
+  for(FleetMemberAPI m:Plugin.members()){
+   PersonAPI c=m.getCaptain();if(c==null||c.getMemoryWithoutUpdate()==null)continue;
+   boolean has=c.getMemoryWithoutUpdate().contains(POINTS_ORIG);
+   if(!has&&!eligibleShip(m))continue;
+   applyPoints(c.getMemoryWithoutUpdate(),eligibleShip(m)&&Misc.isAutomated(m)?count(m):0);
+  }
+ }
+ static void applyPoints(com.fs.starfarer.api.campaign.rules.MemoryAPI mem,int subs){
+  if(subs>0){
+   if(!mem.contains(POINTS_ORIG))mem.set(POINTS_ORIG,mem.contains(POINTS_MULT)?mem.getFloat(POINTS_MULT):0f);
+   float base=mem.getFloat(POINTS_ORIG);if(base<=0)base=1f;
+   mem.set(POINTS_MULT,base*(1f-mitigation(subs)));
+  }else if(mem.contains(POINTS_ORIG)){
+   float orig=mem.getFloat(POINTS_ORIG);
+   if(orig>0)mem.set(POINTS_MULT,orig);else mem.unset(POINTS_MULT);
+   mem.unset(POINTS_ORIG);
+  }
+ }
+ /** Total fraction of the automated ship points removed for n subroutines. Never exceeds the cap. */
  public static float mitigation(int n){return Math.max(0,Math.min(MAX_MITIGATION,mitigationPercent()/100f*n));}
  public static float upkeep(int n){return Math.max(0,upkeepPercent()*Math.min(MAX_SUBS,n));}
 
@@ -404,7 +431,7 @@ public class AiSub {
    s.getSuppliesPerMonth().unmodify(k);s.getFuelUseMod().unmodify(k);s.getSensorStrength().unmodify(k);
    s.getDynamic().getMod(Stats.ELECTRONIC_WARFARE_FLAT).unmodify(k);
   }
-  s.getSuppliesPerMonth().unmodify(UPKEEP);s.getMaxCombatReadiness().unmodify(AUTOMATION);
+  s.getSuppliesPerMonth().unmodify(UPKEEP);s.getMaxCombatReadiness().unmodify(AUTOMATION);// AUTOMATION: old saves/effects only; points are handled by syncAutomationPoints
  }
 
  public static void apply(MutableShipStatsAPI s,ShipAPI.HullSize size){
@@ -412,12 +439,9 @@ public class AiSub {
   List<Spec> subs=subsFor(m);if(subs.isEmpty())return;
   float k=strength(m.getCaptain().getAICoreId());
   for(Spec sp:subs)effect(s,sp,k);
-  // Upkeep and Automation mitigation exist only where Automation does. The underlying Automation
-  // score and the vanilla penalty are never altered: a separate, capped, positive offset is added.
+  // Upkeep exists only where Automation does. The fleet automated-points reduction is applied separately (syncAutomationPoints).
   if(Misc.isAutomated(s)){
    s.getSuppliesPerMonth().modifyPercent(UPKEEP,upkeep(subs.size()),"AI Subroutines upkeep");
-   boolean mine=Plugin.fleetReady()&&Plugin.member(m.getId())!=null;
-   if(penaltyApplies(s,mine))s.getMaxCombatReadiness().modifyFlat(AUTOMATION,mitigation(subs.size())*Math.max(0,Automated.MAX_CR_PENALTY),"AI Subroutines: Automation penalty reduced");
   }
  }
 
@@ -475,7 +499,7 @@ public class AiSub {
   for(Spec sp:subs)for(Bonus x:bonuses(sp))out.add(x.label+" "+value(x.kind,x.base,k));
   if(Misc.isAutomated(m.getVariant())){
    out.add("Supply upkeep +"+(int)upkeep(subs.size())+"%");
-   out.add("Automation penalty reduced by "+(int)Math.round(mitigation(subs.size())*100)+"% (automated hulls with a penalty)");
+   out.add("Fleet automated ship points for this ship reduced by "+(int)Math.round(mitigation(subs.size())*100)+"%");
   }
   return out;
  }
@@ -502,8 +526,8 @@ public class AiSub {
    }
    boolean auto=Misc.isAutomated(m.getVariant());
    if(!r.subs.isEmpty()){
-    if(auto)out.add("Supply upkeep +"+(int)upkeep(r.subs.size())+"%; Automation penalty reduced by "+(int)Math.round(mitigation(r.subs.size())*100)+"%.");
-    else out.add("Upkeep and Automation effects apply only to automated hulls.");
+    if(auto)out.add("Supply upkeep +"+(int)upkeep(r.subs.size())+"%; this ship counts "+(int)Math.round(mitigation(r.subs.size())*100)+"% fewer automated ship points.");
+    else out.add("Upkeep and the automated-points reduction apply only to automated hulls.");
    }
    if(r.dev!=null)out.add("Developing slot "+(r.dev.slot+1)+": "+(int)Math.ceil(r.dev.left)+" of "+(int)r.dev.total+" days remaining.");
    else if(r.subs.size()>=MAX_SUBS)out.add("All subroutine slots filled.");
