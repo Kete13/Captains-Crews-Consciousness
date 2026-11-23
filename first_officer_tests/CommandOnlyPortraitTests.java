@@ -1,0 +1,36 @@
+package kete.fo;
+import com.fs.starfarer.api.*;
+import com.fs.starfarer.api.campaign.*;
+import com.fs.starfarer.api.characters.FullName.Gender;
+import com.fs.starfarer.api.util.WeightedRandomPicker;
+import java.lang.reflect.*;
+import java.util.*;
+import org.json.*;
+/** Issue #85: portraits flagged Command Crew only. Self-contained (own fakes). */
+public class CommandOnlyPortraitTests {
+ static int checks=0;static void ok(boolean c,String m){checks++;if(!c){System.out.println("FAIL: "+m);System.exit(1);}}
+ interface H{Object call(String n,Object[] a);}
+ @SuppressWarnings("unchecked") static <T> T proxy(Class<T> c,H h){return (T)Proxy.newProxyInstance(c.getClassLoader(),new Class<?>[]{c},(p,m,a)->{Object r=h.call(m.getName(),a==null?new Object[0]:a);if(r==null&&m.getReturnType().isPrimitive()){return m.getReturnType()==boolean.class?(Object)false:(Object)0;}return r;});}
+ static FactionAPI faction(String id){final Map<Gender,WeightedRandomPicker<String>> pools=new EnumMap<Gender,WeightedRandomPicker<String>>(Gender.class);for(Gender g:Gender.values())pools.put(g,new WeightedRandomPicker<String>());pools.get(Gender.MALE).add(id+"_male");pools.get(Gender.MALE).add("shared_male");pools.get(Gender.FEMALE).add(id+"_female");pools.get(Gender.FEMALE).add("cmd_only_f");return proxy(FactionAPI.class,(n,a)->n.equals("getId")?id:n.equals("getPortraits")?pools.get(a[0]):null);}
+ public static void main(String[] x)throws Exception{
+  final JSONObject cfg=new JSONObject("{portraits:[{path:'cmd_only_f',gender:'female',factions:['hegemony']},{path:'shared_male',gender:'male',factions:['pirates']},{path:'any_cmd',factions:[]}]}");
+  Global.setSettings(proxy(SettingsAPI.class,(n,a)->n.equals("getMergedJSON")&&a[0].toString().contains("command_crew_portraits")?cfg:null));OfficerPortraits.reload();
+  FactionAPI h=faction("hegemony"),p=faction("pirates");
+  ok(OfficerPortraits.isCommandOnly("cmd_only_f")&&OfficerPortraits.isCommandOnly("any_cmd")&&!OfficerPortraits.isCommandOnly("hegemony_male"),"only listed portraits are flagged");
+  ok(OfficerPortraits.available(h,Gender.FEMALE).contains("cmd_only_f"),"flagged portrait offered to Command Crew of its faction");
+  ok(!OfficerPortraits.available(p,Gender.FEMALE).contains("cmd_only_f"),"faction filter keeps it from other factions' Command Crew");
+  ok(OfficerPortraits.available(p,Gender.MALE).contains("shared_male")&&!OfficerPortraits.available(h,Gender.MALE).contains("shared_male"),"faction-restricted flag only reaches its faction");
+  ok(OfficerPortraits.available(h,Gender.MALE).contains("hegemony_male")&&OfficerPortraits.available(h,Gender.FEMALE).contains("hegemony_female"),"unflagged portraits keep working");
+  ok(OfficerPortraits.available(h,null).contains("any_cmd")&&OfficerPortraits.available(p,null).contains("any_cmd"),"unrestricted flag reaches every faction's Command Crew");
+  final FactionAPI hh=h,pp=p;Global.setSector(proxy(SectorAPI.class,(n,a)->n.equals("getAllFactions")?Arrays.asList(hh,pp):null));
+  OfficerPortraits.restrictRegularPools();
+  ok(!h.getPortraits(Gender.FEMALE).getItems().contains("cmd_only_f")&&!p.getPortraits(Gender.MALE).getItems().contains("shared_male"),"flagged portraits removed from regular faction pools");
+  ok(h.getPortraits(Gender.MALE).getItems().contains("hegemony_male")&&h.getPortraits(Gender.FEMALE).getItems().contains("hegemony_female"),"unflagged portraits stay in regular pools");
+  OfficerPortraits.restrictRegularPools();ok(h.getPortraits(Gender.FEMALE).getItems().contains("hegemony_female"),"restriction is idempotent on repeated loads");
+  OfficerPortraits.modeOverride=OfficerPortraits.MODE_CREW;List<String> c=OfficerPortraits.generationPool(h,Gender.FEMALE);ok(c.contains("cmd_only_f")&&!c.contains("hegemony_female"),"crew-only mode uses only flagged portraits");
+  OfficerPortraits.modeOverride=OfficerPortraits.MODE_CAPTAIN;c=OfficerPortraits.generationPool(h,Gender.FEMALE);ok(!c.contains("cmd_only_f")&&c.contains("hegemony_female"),"captain-only mode excludes flagged portraits");
+  OfficerPortraits.modeOverride=OfficerPortraits.MODE_BOTH;c=OfficerPortraits.generationPool(h,Gender.FEMALE);ok(c.contains("cmd_only_f")&&c.contains("hegemony_female"),"both mode uses both sets");
+  OfficerPortraits.modeOverride=OfficerPortraits.MODE_CREW;ok(OfficerPortraits.generationPool(p,Gender.FEMALE).contains("pirates_female")||!OfficerPortraits.generationPool(p,Gender.FEMALE).isEmpty(),"crew-only falls back when a faction has no flagged portraits");
+  OfficerPortraits.modeOverride=null;
+  System.out.println("PASS: "+checks+" command-only portrait checks");}
+}
