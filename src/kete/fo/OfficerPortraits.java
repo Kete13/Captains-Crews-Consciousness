@@ -19,7 +19,11 @@ public final class OfficerPortraits {
   if(files.isEmpty())try{JSONObject data=Global.getSettings().getMergedJSON(FLAG_FILE);if(data!=null)files.add(data);}catch(Exception ex){}
   Set<String> seen=new HashSet<String>();for(JSONObject data:files){JSONArray list=data.optJSONArray("portraits");if(list==null)continue;
    for(int i=0;i<list.length();i++){JSONObject e=list.optJSONObject(i);if(e==null||e.optString("path","").isEmpty()||!seen.add(e.optString("path")))continue;Flag f=new Flag();f.path=e.optString("path");String g=e.optString("gender","");f.gender=g.equalsIgnoreCase("female")?Gender.FEMALE:g.equalsIgnoreCase("male")?Gender.MALE:null;JSONArray fs=e.optJSONArray("factions");if(fs!=null)for(int k=0;k<fs.length();k++)f.factions.add(fs.optString(k));flagged.add(f);}}
+  addBuiltIn(seen);
   Global.getLogger(OfficerPortraits.class).info("Command Crew-only portraits: "+flagged.size()+" flagged from "+files.size()+" file(s)");}
+ /** The 67 portraits shipped with the mod are always flagged, even if the flag file cannot be read. */
+ private static final int[] SHIPPED_MALE={2,3,5,6,8,12,17,19,21,27,28,30,31,33,34,37,38,40,43,49,50,55,56,58,64,65,67};
+ private static void addBuiltIn(Set<String> seen){Set<Integer> male=new HashSet<Integer>();for(int n:SHIPPED_MALE)male.add(n);for(int n=1;n<=67;n++){String path=String.format("graphics/portraits/commandcrew/cc_%03d.png",n);if(!seen.add(path))continue;Flag f=new Flag();f.path=path;f.gender=male.contains(n)?Gender.MALE:Gender.FEMALE;flagged.add(f);}}
  public static boolean isCommandOnly(String path){for(Flag f:flagged)if(f.path.equals(path))return true;return false;}
  /** Removes flagged portraits from live faction pools so vanilla captains and officers never roll them. Safe to repeat on every load; assigned portraits are untouched. */
  public static void restrictRegularPools(){if(flagged.isEmpty()||Global.getSector()==null)return;for(FactionAPI faction:Global.getSector().getAllFactions())for(Gender g:new Gender[]{Gender.MALE,Gender.FEMALE}){WeightedRandomPicker<String> pool=faction.getPortraits(g);if(pool==null)continue;for(Flag f:flagged)if(pool.getItems().contains(f.path))pool.remove(f.path);}}
@@ -42,7 +46,9 @@ public final class OfficerPortraits {
   for(Flag f:flagged){boolean eligible=(f.gender==null||f.gender==g)&&(f.factions.isEmpty()||f.factions.contains(faction.getId()));if(eligible)paths.add(f.path);else if(f.gender==null||f.gender==g)paths.remove(f.path);}
  }return new ArrayList<String>(paths);}
  /** Everything the manual picker offers: the officer's faction pool plus the player's own pool (where portrait packs such as Modded Portrait Variety put the portraits meant for player selection) plus Command Crew-only portraits. */
- public static List<String> pickerPool(FactionAPI faction){LinkedHashSet<String> all=new LinkedHashSet<String>(available(faction,null));try{if(Global.getSector()!=null)all.addAll(available(Global.getSector().getPlayerFaction(),null));}catch(RuntimeException ignored){}return new ArrayList<String>(all);}
+ public static List<String> pickerPool(FactionAPI faction){LinkedHashSet<String> all=new LinkedHashSet<String>(available(faction,null));try{if(Global.getSector()!=null)all.addAll(available(Global.getSector().getPlayerFaction(),null));}catch(RuntimeException ignored){}
+  List<String> crew=new ArrayList<String>(),captain=new ArrayList<String>();for(String path:all)(isCommandOnly(path)?crew:captain).add(path);String mode=mode();
+  if(MODE_CREW.equals(mode)&&!crew.isEmpty())return crew;if(MODE_CAPTAIN.equals(mode)&&!captain.isEmpty())return captain;crew.addAll(captain);return crew;}
  public static final String MODE_CREW="Crew portraits only",MODE_BOTH="Crew and captain portraits",MODE_CAPTAIN="Captain portraits only";
  static String modeOverride;
  /** Mod menu setting kete_portraitMode: which portrait sets newly generated Command Crew draw from. */

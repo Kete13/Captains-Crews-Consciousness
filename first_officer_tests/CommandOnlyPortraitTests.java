@@ -33,6 +33,10 @@ public class CommandOnlyPortraitTests {
   OfficerPortraits.restrictRegularPools();ok(h.getPortraits(Gender.FEMALE).getItems().contains("hegemony_female"),"restriction is idempotent on repeated loads");
   Global.setSector(proxy(SectorAPI.class,(n,a)->n.equals("getAllFactions")?Arrays.asList(hh,pp):n.equals("getPlayerFaction")?pp:null));
   ok(OfficerPortraits.pickerPool(h).contains("pirates_male")&&OfficerPortraits.pickerPool(h).contains("hegemony_male"),"picker offers the officer's faction pool plus the player faction pool");
+  ok(OfficerPortraits.isCommandOnly("graphics/portraits/commandcrew/cc_001.png")&&OfficerPortraits.isCommandOnly("graphics/portraits/commandcrew/cc_067.png"),"shipped crew portraits are flagged even without a flag file entry");
+  OfficerPortraits.modeOverride=OfficerPortraits.MODE_CREW;List<String> pk=OfficerPortraits.pickerPool(h);ok(!pk.isEmpty()&&pk.stream().allMatch(OfficerPortraits::isCommandOnly),"picker shows only crew portraits in crew-only mode");
+  OfficerPortraits.modeOverride=OfficerPortraits.MODE_CAPTAIN;pk=OfficerPortraits.pickerPool(h);ok(!pk.isEmpty()&&pk.stream().noneMatch(OfficerPortraits::isCommandOnly),"picker shows no crew portraits in captain-only mode");
+  OfficerPortraits.modeOverride=OfficerPortraits.MODE_BOTH;pk=OfficerPortraits.pickerPool(h);ok(OfficerPortraits.isCommandOnly(pk.get(0))&&pk.contains("hegemony_male"),"picker lists crew portraits first, then the rest, in the default mode");
   OfficerPortraits.modeOverride=OfficerPortraits.MODE_CREW;List<String> c=OfficerPortraits.generationPool(h,Gender.FEMALE);ok(c.contains("cmd_only_f")&&!c.contains("hegemony_female"),"crew-only mode uses only flagged portraits");
   OfficerPortraits.modeOverride=OfficerPortraits.MODE_CAPTAIN;c=OfficerPortraits.generationPool(h,Gender.FEMALE);ok(!c.contains("cmd_only_f")&&c.contains("hegemony_female"),"captain-only mode excludes flagged portraits");
   OfficerPortraits.modeOverride=OfficerPortraits.MODE_BOTH;c=OfficerPortraits.generationPool(h,Gender.FEMALE);ok(c.contains("cmd_only_f")&&c.contains("hegemony_female"),"both mode uses both sets");
