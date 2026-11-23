@@ -440,6 +440,10 @@ public class AiPersonalityTests extends AiSubroutineTests {
   ok(src.contains("\"tab:ai\"")&&src.contains("\"AI Ships\"")&&src.contains("createAiDescription"),"AI Ships tab is wired");
   int fleet=src.indexOf("private void createFleetDescription"),ai=src.indexOf("private void createAiDescription"),next=src.indexOf("private void personalityLine");
   ok(!src.substring(fleet,ai).contains("aiPanel(right"),"Fleet & Crew no longer shows the AI panel");
+  setup();List<AiPersonality.Person> mixed=new ArrayList<AiPersonality.Person>(Arrays.asList(make("alpha_core","Zed",null,"steady"),make("gamma_core","Mo",null,"steady"),make("rat_seraph_core","Sera",null,"steady"),make("beta_core","Bo",null,"steady"),make("gamma_core","Al",null,"steady")));
+  CrewBoard.sortByCore(mixed);StringBuilder order=new StringBuilder();for(AiPersonality.Person p:mixed)order.append(p.name).append(',');
+  ok("Al,Mo,Bo,Zed,Sera,".equals(order.toString()),"personalities sort by core tier (gamma, beta, alpha, modded), then name: "+order);
+  ok(src.contains("coreHeader(right")&&src.contains("class CardFrame"),"available personalities are grouped under core headers and framed as cards");
   ok(src.substring(ai,next).contains("aiPanel(right")||src.contains("aiPanel(right,ship,buttons)"),"AI Ships shows the subroutine panel");
  }
 
