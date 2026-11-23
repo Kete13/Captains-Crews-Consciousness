@@ -141,21 +141,17 @@ public class HeroTests {
   Global.setFactory((FactoryAPI)factory.proxy);
   final Mock member=new Mock(FleetMemberAPI.class);
   member.put("setCaptain",new Call(){public Object run(Object[] a){member.values.put("getCaptain",a[0]);return null;}});
-  LegendaryCaptains.assign((FleetMemberAPI)member.proxy,11);
+  LegendaryCaptains.assignForMission((FleetMemberAPI)member.proxy,11);
   yes(((com.fs.starfarer.api.characters.FullName)person.values.get("name")).getFirst().equals("Basilio"),"Captain name assigned");
   yes(((String)person.values.get("getPortraitSprite")).endsWith("12_basilio_quill.png"),"Correct portrait assigned");
-  LegendaryCaptains.assign((FleetMemberAPI)member.proxy,11);
-  eq(created[0],1f,"Census does not recreate named captain");
-  person.put("isPlayer",true);LegendaryCaptains.assign((FleetMemberAPI)member.proxy,9);
-  eq(created[0],1f,"Player identity never overwritten");
-  LegendaryCaptains.assign((FleetMemberAPI)member.proxy,-1);
+  LegendaryCaptains.assignForMission((FleetMemberAPI)member.proxy,-1);
   eq(created[0],1f,"Invalid hero does not create a captain");
   final List<String> textures=new ArrayList<String>();
   Mock portraitSettings=new Mock(SettingsAPI.class);
   portraitSettings.put("loadTexture",new Call(){public Object run(Object[] a){textures.add((String)a[0]);return null;}});
   Global.setSettings((SettingsAPI)portraitSettings.proxy);
   LegendaryCaptains.assignForMission((FleetMemberAPI)member.proxy,9);
-  eq(created[0],2f,"Mission flagship bypasses campaign player guard");
+  eq(created[0],2f,"Mission flagship gets a fresh captain");
   yes(((com.fs.starfarer.api.characters.FullName)person.values.get("name")).getFirst().equals("Sevrin"),"Mission flagship gets intended captain");
   yes(textures.size()==1 && textures.get(0).endsWith("10_sevrin_vale.png"),"Mission portrait explicitly loaded");
   for(int i=0;i<12;i++) {
@@ -247,83 +243,24 @@ public class HeroTests {
   tags.clear();spec.put("getHullId","onslaught");ShipOfLegend.protect((ShipVariantAPI)variant.proxy);
   yes(tags.isEmpty(),"Ordinary vanilla ships are unaffected");ShipOfLegend.protect(null);
  }
- static class TestCampaign extends HeroCampaign {
-  int wrecks=0;
-  protected boolean spawnDerelict(int i,Random random){wrecks++;return true;}
-  void roll(Set<String> occupied){rollDerelicts(occupied);}
- }
  static void testCampaign()throws Exception{
   final Map<String,Object> persistent=new HashMap<String,Object>();
-  persistent.put("lh_issued_v1",new HashSet<String>(Arrays.asList("lh_widows_wake")));
   Mock sector=new Mock(SectorAPI.class);sector.put("getPersistentData",persistent).put("getSeedString","test-sector");
-  final long[] time={0L};
   Mock clock=new Mock(CampaignClockAPI.class);
   clock.put("convertToDays",new Call(){public Object run(Object[] a){return a[0];}});
-  clock.put("getTimestamp",new Call(){public Object run(Object[] a){return time[0];}});
-  clock.put("getElapsedDaysSince",new Call(){public Object run(Object[] a){return (float)(time[0]-(Long)a[0]);}});
   sector.put("getClock",clock.proxy);
-  sector.put("getIntelManager",new Mock(com.fs.starfarer.api.campaign.comm.IntelManagerAPI.class).proxy);
-  Mock settings=new Mock(SettingsAPI.class);settings.put("getMergedJSONForMod",new JSONObject().put("fleetChance",1d).put("derelictChancePerDay",1d));
-  settings.put("getHullSpec",new Call(){public Object run(Object[] a){return new Mock(ShipHullSpecAPI.class).put("getHullId",a[0]).proxy;}});
-  Global.setSettings((SettingsAPI)settings.proxy);Global.setSector((SectorAPI)sector.proxy);
-  Mock factory=new Mock(FactoryAPI.class);
-  factory.put("createPerson",new Call(){public Object run(Object[] a){return RecruitmentTests.person().proxy;}});
-  Global.setFactory((FactoryAPI)factory.proxy);
+  Global.setSector((SectorAPI)sector.proxy);
   List<CampaignFleetAPI> fleets=new ArrayList<CampaignFleetAPI>();
-  Fleet a=new Fleet("a","independent","omen"),b=new Fleet("b","pirates","omen"),c=new Fleet("c","hegemony","hammerhead"),d=new Fleet("d","pirates","modded_hammerhead");
-  fleets.add(a.api());fleets.add(b.api());fleets.add(c.api());fleets.add(d.api());
+  Fleet a=new Fleet("a","independent","omen");fleets.add(a.api());
   Mock location=new Mock(LocationAPI.class);location.put("getFleets",fleets);
   final List<CustomCampaignEntityAPI> wrecks=new ArrayList<CustomCampaignEntityAPI>();location.put("getCustomEntities",wrecks);
   sector.put("getAllLocations",Arrays.asList((LocationAPI)location.proxy));
-  TestCampaign script=new TestCampaign();script.advance(1f);
-  yes(a.changed,"Eligible Independent fleet receives hero; obsolete issued ledger does not block it");
-  yes(!b.changed,"Same hero cannot spawn in a second fleet");yes(!c.changed,"Major faction excluded");yes(!d.changed,"Other mods' hulls excluded");
-  yes("Widow's Wake".equals(a.member.values.get("name")),"Hero name assigned");
-  yes(HeroOwnership.claimed().isEmpty(),"NPC appearance does not count as acquisition");
-  Fleet later=new Fleet("later","pirates","omen");fleets.add(later.api());
-  script.advance(1f);yes(!later.changed,"Complete live census blocks duplicates on later scans");
-  fleets.remove(a.api());Fleet retry=new Fleet("retry","pirates","omen");fleets.add(retry.api());script.advance(1f);
-  yes(retry.changed,"Missed fleet despawn makes hero eligible again");
-  new HeroOwnership().reportShipsRecovered(Arrays.asList((FleetMemberAPI)retry.member.proxy),null);
-  yes(HeroOwnership.claimed().contains("lh_widows_wake"),"Recovery event marks ownership immediately");
-  fleets.remove(retry.api());Fleet retired=new Fleet("retired","pirates","omen");fleets.add(retired.api());new TestCampaign().advance(1f);
-  yes(!retired.changed,"Acquisition permanently stops spawning after ship leaves player fleet");
+  HeroCampaign script=new HeroCampaign();script.advance(1f);
+  yes(!a.changed,"Fleets are never given hero ships at random");
+  yes(HeroOwnership.claimed().isEmpty(),"Nothing counts as owned until the player has it");
   yes(HeroCampaign.heroIndex("lh_lamplighter_default_D")==3,"Damaged hero identity retained");
-  HeroOwnership.claimed().clear();fleets.clear();
-  final Mock heroVariant=new Mock(ShipVariantAPI.class);
-  heroVariant.put("getHullSpec",new Mock(ShipHullSpecAPI.class).put("getHullId","lh_widows_wake").proxy);
-  final com.fs.starfarer.api.impl.campaign.rulecmd.salvage.special.ShipRecoverySpecial.PerShipData ship=
-   new com.fs.starfarer.api.impl.campaign.rulecmd.salvage.special.ShipRecoverySpecial.PerShipData((ShipVariantAPI)heroVariant.proxy,
-   com.fs.starfarer.api.impl.campaign.rulecmd.salvage.special.ShipRecoverySpecial.ShipCondition.AVERAGE,"Widow's Wake","independent",0f);
-  final com.fs.starfarer.api.impl.campaign.DerelictShipEntityPlugin.DerelictShipData data=
-   new com.fs.starfarer.api.impl.campaign.DerelictShipEntityPlugin.DerelictShipData(ship,false);
-  com.fs.starfarer.api.impl.campaign.DerelictShipEntityPlugin plugin=new com.fs.starfarer.api.impl.campaign.DerelictShipEntityPlugin(){
-   public com.fs.starfarer.api.impl.campaign.DerelictShipEntityPlugin.DerelictShipData getData(){return data;}
-  };
-  Mock wreck=new Mock(CustomCampaignEntityAPI.class);wreck.put("getCustomPlugin",plugin);
-  wreck.put("getMemoryWithoutUpdate",new Mock(com.fs.starfarer.api.campaign.rules.MemoryAPI.class).proxy);
-  wrecks.add((CustomCampaignEntityAPI)wreck.proxy);
-  Fleet blocked=new Fleet("blocked-by-wreck","pirates","omen");fleets.add(blocked.api());script.advance(1f);
-  yes(!blocked.changed,"Persistent derelict blocks a fleet copy of the same hero");
-  eq(data.durationDays,Float.MAX_VALUE,"Existing hero battle wrecks become persistent too");
-  wrecks.clear();fleets.clear();Fleet available=new Fleet("after-wreck-removed","independent","omen");fleets.add(available.api());script.advance(1f);
-  yes(available.changed,"Unrecovered removed/scrapped wreck allows another opportunity");
-  Mock player=new Mock(CampaignFleetAPI.class);player.put("getFleetData",available.values.get("getFleetData"));sector.put("getPlayerFleet",player.proxy);
-  script.advance(0f);yes(HeroOwnership.claimed().contains("lh_widows_wake"),"Player fleet marked even while paused");
-  TestCampaign roll=new TestCampaign();Set<String> occupied=new HashSet<String>(Arrays.asList(HeroCampaign.HERO));
-  time[0]=1L;roll.roll(occupied);eq(roll.wrecks,0f,"No derelict when every hero is occupied");
-  occupied.remove("lh_unbroken");roll.roll(occupied);eq(roll.wrecks,0f,"No same-day second derelict roll");
-  time[0]=2L;roll.roll(occupied);eq(roll.wrecks,1f,"Eligible hero can enter derelict pool");
-  yes(occupied.contains("lh_unbroken"),"Created wreck reserves hero immediately");
-  // Reloading creates a new script but retains the last-roll timestamp.
-  TestCampaign reloaded=new TestCampaign();reloaded.roll(new HashSet<String>());eq(reloaded.wrecks,0f,"Reload cannot reroll derelicts on the same day");
-  time[0]=1000L;roll.roll(new HashSet<String>());eq(roll.wrecks,2f,"Long time skip creates at most one wreck, not a catch-up burst");
-  sector.put("getPlayerFleet",null);HeroOwnership.claimed().clear();fleets.clear();wrecks.clear();
-  Mock cargo=new Mock(CargoAPI.class);cargo.put("getMothballedShips",available.values.get("getFleetData"));
-  Mock storage=new Mock(com.fs.starfarer.api.campaign.econ.SubmarketAPI.class);storage.put("getSpecId","storage").put("getCargo",cargo.proxy);
-  Mock market=new Mock(com.fs.starfarer.api.campaign.econ.MarketAPI.class);market.put("getSubmarketsCopy",Arrays.asList(storage.proxy));
-  Mock economy=new Mock(com.fs.starfarer.api.campaign.econ.EconomyAPI.class);economy.put("getMarketsCopy",Arrays.asList(market.proxy));sector.put("getEconomy",economy.proxy);
-  new TestCampaign().advance(1f);yes(HeroOwnership.claimed().contains("lh_widows_wake"),"Existing stored hero ownership migrated on upgrade");
+  Mock player=new Mock(CampaignFleetAPI.class);player.put("getFleetData",a.values.get("getFleetData"));sector.put("getPlayerFleet",player.proxy);
+  script.advance(0f);// must not throw with a player fleet present
  }
  static class Fleet extends Mock {
   Mock member=new Mock(FleetMemberAPI.class),variant=new Mock(ShipVariantAPI.class);

@@ -390,7 +390,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   int shipMark=world.indexOf("set(DONE_KEY,true);// flagged first"),shipAdd=world.indexOf("fleet.getFleetData().addFleetMember(member);\n    o.ships.add");
   ok(shipMark>0&&shipAdd>shipMark,"a derelict is flagged done before its ships are added, so its ships can only be taken once");
   String hero=AiVarietyTests.read("src/legendaryhulls/HeroCampaign.java");
-  ok(hero.contains("fleet.getMemoryWithoutUpdate().contains(\"$kete_fc_id\")")&&world.contains("static final String ID_KEY=\"$kete_fc_id\""),"hero ships in a Fleet Command fleet count as the player's, so the hero census does not strip their captains");
+  ok(!hero.contains("LegendaryCaptains.assign")&&!hero.contains("consider(")&&!hero.contains("rollDerelicts")&&!AiVarietyTests.read("src/legendaryhulls/LegendaryCaptains.java").contains("static void assign(FleetMemberAPI"),"the hero census and the random hero spawns are gone, so nothing strips hero captains from other fleets");
   ok(world.contains("static SectorEntityToken sweepStart")&&world.contains("JumpPointAPI.class")&&world.contains("start.getId()"),"a sweep starts from a jump point, not the star");
   String dlg=AiVarietyTests.read("src/kete/fo/FleetCommandDialog.java");
   ok(dlg.contains("MissionGrid.open")&&dlg.contains("\"cat:\"+c")&&dlg.contains("catch(Throwable e)"),"missions are chosen by kind, then from a grid, with a plain list as fallback");
