@@ -1,7 +1,0 @@
-All 46 notable ship hulls now have a Standard preset enabled for Refit > Autofit.
-
-Thirty-four existing Standard variant files had goalVariant disabled. All Standard files now enable it and use the display name Standard. The runtime loadout copier also keeps the goal flag enabled, including its no-compatible-template fallback, instead of hiding copied loadouts during application initialization.
-
-Existing variant IDs and fitting-selection rules are preserved. The installed vanilla loadout supplies compatible weapons, groups, fighter wings, hullmods, vents and capacitors for the newer hulls. Existing older stock loadouts are retained. All earlier sprite corrections and mission fixes are included.
-
-Validation: 46 hulls covered by unique enabled Standard variant definitions; 181 loadout-copy assertions pass, including repeat initialization, compatible slot fitting, carrier wings and refit availability in the fallback path. All 33 standalone mission resource checks pass. Compiled with Java 8 bytecode against the available 0.98a API; target mod version remains 0.98.5a-RC4. Not tested in-game.

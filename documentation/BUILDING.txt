@@ -11,17 +11,20 @@ jar cf jars/HeroHulls.jar -C build/classes .
 Use a JDK that supports Java 8 target bytecode (e.g. JDK 8 or 17).
 On Windows use a semicolon rather than colon when adding multiple classpath paths.
 
-The packaged tests exercise the compiled production classes against API proxies.
-They do not simulate the combat engine. To run them, compile documentation/HeroTests.java
-on the same classpath plus build/classes, then run legendaryhulls.HeroTests with
-build/classes and the game libraries on the classpath.
+Tests live in first_officer_tests/ (package kete.fo and legendaryhulls, plain main() suites with API proxies;
+they do not simulate the combat engine). Compile them on the game libraries plus build/classes and run each
+suite's main class, for example:
+
+mkdir -p build/tests
+javac -source 8 -target 8 -cp "$STARSECTOR_CORE/*:build/classes" -d build/tests first_officer_tests/<Suite>.java
+java -cp "$STARSECTOR_CORE/*:build/classes:build/tests" kete.fo.<Suite>
+
+The run_*.sh scripts in first_officer_tests/ build and run the active groups (Command Crew, dossier stories, familiarity, mission restart).
+Some older suites no longer compile against the current code; the active ones are FleetCommandTests,
+CommandOnlyPortraitTests and ShipSystemAiTests. validation/check_mission_resources.py checks mission resources.
+The older HeroTests/RecruitmentTests sources and the per-release validation reports were removed in issue #90
+(they remain in git history).
 
 Data uses native .skin inheritance; vanilla collision, engine and weapon slot
 geometry are not duplicated or overridden. Test loadouts derive from public
 vanilla variant data. PNGs are prepared from the approved concept artwork.
-
-For 0.4.0, compile both documentation/HeroTests.java and documentation/RecruitmentTests.java together before running legendaryhulls.HeroTests.
-
-0.12.0 adds CaptainConversations, ConversationText, ConversationDialog and ConversationCampaign.
-Compile all src Java files, including the optional LunaLib adapter, against Starsector API and LunaLib.
-Compile validation/*.java and documentation/HeroTests.java and documentation/RecruitmentTests.java for all archived tests; the current release suites are listed in validation/release_audit_0.12.0.json.

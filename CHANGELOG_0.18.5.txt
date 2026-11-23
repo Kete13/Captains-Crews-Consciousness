@@ -1,4 +1,0 @@
-0.18.5
-- Fixed a crash when opening the Fleet or Refit tab: 0.18.3/0.18.4 used java.lang.reflect directly, which Starsector forbids in mod code ("File access and reflection are not allowed to scripts"). All lookups now go through the existing LunaLib reflection helper only, and any failure is caught and logged once instead of reaching the game loop.
-- Because members and people can no longer be discovered by return type, they are found by a list of likely method names (getMember/getFleetMember/getShip, getPerson/getOfficer/getCaptain). On the Fleet tab, if a ship tile has no identifiable portrait component, the roughly 70-120px square child is used as the captain portrait.
-- The "Notable Crews UI dump" (written if nothing is recognised) now lists which of those method names each component has.
