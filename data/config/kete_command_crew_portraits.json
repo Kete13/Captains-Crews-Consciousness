@@ -1,5 +1,5 @@
 {
- "_comment": "Portraits listed here are Command Crew only. Offered to Command Crew recruitment and the portrait picker, and removed from regular faction pools so vanilla captains and officers never roll them. Other mods may add their own copy of this file; entries are merged. Each entry: path (required), gender (male|female, optional), factions (optional list of faction ids).",
+ "_comment": "Portraits listed here are Command Crew only. Offered to Command Crew recruitment and the portrait picker, and removed from regular faction pools so vanilla captains and officers never roll them. A portrait pack adds its own by shipping its own data/config/kete_command_crew_portraits.json (every enabled mod's copy is read and combined). Each entry: path (required), gender (male|female, optional), factions (optional list of faction ids).",
  "portraits": [
   {
    "path": "graphics/portraits/commandcrew/cc_001.png",
