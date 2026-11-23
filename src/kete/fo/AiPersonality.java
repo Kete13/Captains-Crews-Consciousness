@@ -94,7 +94,7 @@ public final class AiPersonality {
   if("reckless".equals(temperament))return "Throws itself at the enemy: brilliant or fatal.";
   return "Keeps the core's own temperament.";
  }
- static String freshName(Random random,Set<String> taken){
+ public static String freshName(Random random,Set<String> taken){
   List<String> free=new ArrayList<String>();for(String n:NAMES)if(!taken.contains(n))free.add(n);
   if(!free.isEmpty())return free.get(random.nextInt(free.size()));
   for(int round=2;;round++)for(String n:NAMES)if(!taken.contains(n+" "+round))return n+" "+round;
@@ -140,7 +140,7 @@ public final class AiPersonality {
   }
   return out;
  }
- static Person create(Candidate c,String coreType){
+ public static Person create(Candidate c,String coreType){
   State s=state();Person p=new Person();p.id="aip_"+(s.next++);p.name=c.name;p.portrait=c.portrait;p.temperament=c.temperament;p.coreType=coreType;p.created=Global.getSector().getClock().getTimestamp();s.people.add(p);traitsOf(p);return p;
  }
 
@@ -220,7 +220,7 @@ public final class AiPersonality {
   if(captain!=null&&p.id.equals(memo(captain,MEMO)))restore(captain);
   if(entry!=null)note(p,entry);
  }
- static void note(Person p,String text){p.history.add(text);while(p.history.size()>20)p.history.remove(0);}
+ public static void note(Person p,String text){p.history.add(text);while(p.history.size()>20)p.history.remove(0);}
 
  // ---- overlay ------------------------------------------------------------------------------------
  static String memo(PersonAPI person,String key){
@@ -262,7 +262,7 @@ public final class AiPersonality {
  }
 
  // ---- enemy and other non-player AI captains -------------------------------------------------------------
- static int seed(String text){int h=17;for(int i=0;i<text.length();i++)h=h*31+text.charAt(i);return h;}
+ public static int seed(String text){int h=17;for(int i=0;i<text.length();i++)h=h*31+text.charAt(i);return h;}
  /**
   * Gives a non-player AI core captain a personality, once. Stable per person (seeded by its id), not on the player's roster, never
   * spent or listed. Cores of the three vanilla tiers and the modded pools wear a portrait from their pool; other cores keep their

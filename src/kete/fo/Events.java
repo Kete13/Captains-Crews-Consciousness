@@ -8,6 +8,7 @@ import java.util.*;
 /** Persistent per-ship rolls per completed activity, shared by overlapping salvage callbacks. */
 public class Events extends BaseCampaignEventListener implements SurveyPlanetListener,DiscoverEntityListener,ShowLootListener,ExtraSalvageShownListener,CargoGainedListener {
  public Events(){super(false);}
+ public void reportEncounterLootGenerated(FleetEncounterContextPlugin context,CargoAPI loot){try{AiRecovery.onLoot(context,loot);}catch(RuntimeException e){Global.getLogger(Events.class).warn("Personality recovery failed",e);}}
  public void reportShownInteractionDialog(InteractionDialogAPI dialog){RecruitmentVisits.onDialog(dialog);}
  private static String key(BattleAPI battle){return Long.toString(battle.getSeed());}
  public void reportPlayerEngagement(EngagementResultAPI result){RecruitmentData.state().battleEngagements++;CrewHistory.battle(result);

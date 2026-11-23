@@ -389,6 +389,7 @@
       "kcp_annex_10": "graphics/portraits/mpv/annex/annex_10.png"
     },
     "kete_icons": {
+      "kete_personality_chip": "graphics/notablecrews/icons/personality_chip.png",
       "kete_ic_ai_tactical": "graphics/notablecrews/icons/ai_tactical.png",
       "kete_ic_ai_navigation": "graphics/notablecrews/icons/ai_navigation.png",
       "kete_ic_ai_repair": "graphics/notablecrews/icons/ai_repair.png",
