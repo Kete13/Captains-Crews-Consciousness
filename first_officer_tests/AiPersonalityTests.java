@@ -375,6 +375,9 @@ public class AiPersonalityTests extends AiSubroutineTests {
   AiPersonality.reconcile();AiPersonality.reconcile();ok(AiPersonality.all().size()==1,"migration happens once");
   ok(AiPersonality.detach(s.api)==null&&"graphics/portraits/core_generic.png".equals(old.portrait)&&"cautious".equals(old.personality)&&"Gamma Core".equals(old.api.getNameString()),"detaching returns the core to its default captain portrait, name and original temperament");
   Core plain=gamma("Plain");Ship q=ship("plain",plain);AiPersonality.reconcile();ok(AiPersonality.on(q.api)==null&&AiPersonality.all().size()==1&&"graphics/portraits/core_generic.png".equals(plain.portrait),"cores without a personality are left with the default portrait");
+  // An older standalone variety mod re-flags the core after a detach: that must not mint a second personality.
+  old.mem.put("$aiPortraitVarietyAssigned",true);old.portrait=AiVariety.path("gamma",7);AiPersonality.reconcile();AiPersonality.reconcile();
+  ok(AiPersonality.all().size()==1&&AiPersonality.on(s.api)==null,"a detached core re-flagged by the variety mod does not create a second personality");
  }
 
  static void tabs()throws Exception{

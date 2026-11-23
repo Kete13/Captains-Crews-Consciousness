@@ -42,7 +42,7 @@ public final class AiPersonality {
  public static class State{public int version=2;public int next=1;public List<Person> people=new ArrayList<Person>();public List<Watch> watches=new ArrayList<Watch>();}
  /** A not-yet-saved direction offered by the development event. */
  public static class Candidate{public String name,portrait,temperament,description;}
- public static final String NPC_DONE="$kete_aip_npc",NPC_TEMP="$kete_aip_temp";
+ public static final String MIGRATED="$kete_aip_migrated",NPC_DONE="$kete_aip_npc",NPC_TEMP="$kete_aip_temp";
  public static int developDays(){return AiSub.setting("kete_aip_developDays",30,1,365);}
 
  /** Names for generated personalities. A number is appended when every name is taken. */
@@ -181,6 +181,7 @@ public final class AiPersonality {
   Person p=create(c,m.getCaptain().getAICoreId());
   error=invoke(p.id,m);
   if(error==null){Watch w=watch(corePerson);if(w!=null)state().watches.remove(w);}
+  else state().people.remove(p);// a direction that could not be worn must not linger on the roster as a second personality
   return error;
  }
 
@@ -303,7 +304,8 @@ public final class AiPersonality {
   for(FleetMemberAPI m:Plugin.members()){
    PersonAPI core=m.getCaptain();if(!AiSub.eligibleCore(core)||AiVariety.named(core)||core.getMemoryWithoutUpdate()==null)continue;
    MemoryAPI mem=core.getMemoryWithoutUpdate();
-   if(mem.contains(MEMO)||mem.contains(NPC_DONE)||!mem.contains("$aiPortraitVarietyAssigned"))continue;
+   if(mem.contains(MEMO)||mem.contains(NPC_DONE)||mem.contains(MIGRATED)||!mem.contains("$aiPortraitVarietyAssigned"))continue;
+   mem.set(MIGRATED,true);// once per core, ever: detaching clears the variety flag, and an older variety mod may set it again
    String portrait=core.getPortraitSprite();if(portrait==null)continue;
    Candidate c=new Candidate();Set<String> taken=new HashSet<String>();for(Person p:all())taken.add(p.name);
    c.name=freshName(SEEDS,taken);c.portrait=portrait;
