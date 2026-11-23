@@ -43,7 +43,7 @@ public final class FleetCommand {
  /** What the player last heard about the fleet. Never live information. */
  public static class Known{public boolean any;public float day,x,y,budget,rate;public int ships;public String when,locId,locName,status,objective;}
  public static class Fleet{
-  public String id,name,commanderId,commanderName,commanderPortrait,status=HOLDING,homeId,homeName,destId,destName;
+  public String id,name,commanderId,commanderShipId,commanderName,commanderPortrait,status=HOLDING,homeId,homeName,destId,destName;
   public List<String> shipIds=new ArrayList<String>();
   public Map<String,String> shipNames=new LinkedHashMap<String,String>();
   /** Ships that left this fleet other than by rejoining (for the later recovery phase); ids and names only. */
@@ -128,7 +128,7 @@ public final class FleetCommand {
   void sendTo(Place place);
   void hold();
   /** Makes sure the named person is the fleet's commander, captaining the flagship, and recorded as an officer. Safe to call often. */
-  void ensureCommander(String personId);
+  void ensureCommander(String personId,String shipId);
   boolean nearPlayer();
   String where();
   /** The campaign entity to mark on the map, or null when there is none. */
@@ -276,7 +276,7 @@ public final class FleetCommand {
   Fleet f=new Fleet();f.id="fc"+s.next;
   PersonAPI commander=commanderShip.getCaptain();
   f.name=name==null||name.trim().isEmpty()?"Fleet "+s.next:name.trim();
-  f.commanderId=commander.getId();f.commanderName=commander.getNameString();try{f.commanderPortrait=commander.getPortraitSprite();}catch(RuntimeException ignored){}f.budget=budget;f.created=world.timestamp();
+  f.commanderId=commander.getId();f.commanderShipId=commanderShip.getId();f.commanderName=commander.getNameString();try{f.commanderPortrait=commander.getPortraitSprite();}catch(RuntimeException ignored){}f.budget=budget;f.created=world.timestamp();
   for(FleetMemberAPI m:ships){f.shipIds.add(m.getId());f.shipNames.put(m.getId(),m.getShipName());}
   Place home=world.nearestPlace();if(home!=null){f.homeId=home.id;f.homeName=home.name;}
   // Register first so the ships count as held while they move; undo cleanly if the game refuses.
@@ -284,7 +284,7 @@ public final class FleetCommand {
   Handle h;try{h=world.spawn(f.id,f.name,new ArrayList<FleetMemberAPI>(ships),commander);}catch(RuntimeException e){h=null;}
   if(h==null){s.fleets.remove(f);return "The fleet could not be created.";}
   world.charge(budget);
-  h.ensureCommander(f.commanderId);
+  h.ensureCommander(f.commanderId,f.commanderShipId);
   FleetCommandIntel.sync();
   f.known.any=true;f.known.day=now();f.known.when=world.date();f.known.status=f.status;f.known.budget=budget;f.known.ships=ships.size();
   log(f,"Fleet formed with "+ships.size()+" ship"+(ships.size()==1?"":"s")+" under "+f.commanderName+". Operating budget "+(int)budget+" credits.");
@@ -484,6 +484,7 @@ public final class FleetCommand {
  }
  private static String takeBack(Fleet f){
   Handle h=world.find(f.id);
+  if(f.commanderId!=null)h.ensureCommander(f.commanderId,f.commanderShipId);// the commander goes back to you with their ship
   if(!h.returnToPlayer())return "The ships could not rejoin your fleet.";
   float left=Math.max(0,f.budget);if(left>0)world.refund(left);String carriedWas=f.carried;String rescuedWas=FleetRecovery.handOver(f);
   for(Order o:f.orders)if("pending".equals(o.status)){o.status="void";if("fund".equals(o.type)&&o.amount>0)world.refund(o.amount);}
@@ -520,7 +521,7 @@ public final class FleetCommand {
  }
  static void tick(Fleet f,float days){
   Handle h=world.find(f.id);
-  if(h!=null&&h.alive()&&f.commanderId!=null)h.ensureCommander(f.commanderId);
+  if(h!=null&&h.alive()&&f.commanderId!=null)h.ensureCommander(f.commanderId,f.commanderShipId);
   if(h==null||!h.alive()){
    // One missed lookup must never end a fleet: only repeated misses do.
    if(++f.missing>=MISSING_LIMIT)markLost(f,"Contact lost. The fleet can no longer be found.");

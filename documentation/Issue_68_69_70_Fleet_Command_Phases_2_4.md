@@ -163,3 +163,4 @@ State version 3 adds wrecks, captains, per-ship records (hull, variant, captain,
 
 ## Commander assertion
 The chosen commander is set as fleet commander and flagship captain at creation and re-asserted on every tick if the game has changed it (officer record added too), because a fleet created in play showed no commander in its tooltip or in battle. Cause inside the game not confirmed.
+- Playtest log showed a human commander already missing from their ship at rejoin (AI-core captains were fine, since they need no officer record). The world now keeps its own copy of the chosen commander and, if the game has dropped them from the ship they were chosen on, puts them back (log: "was missing from ...; putting them back"), at creation, every tick, and just before rejoin so they return to you aboard their ship.

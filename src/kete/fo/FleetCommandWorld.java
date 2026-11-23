@@ -306,11 +306,12 @@ final class FleetCommandWorld implements FleetCommand.World{
   fleet.setNoAutoDespawn(true);
   where.spawnFleet(player,60f,60f,fleet);
   Misc.setFlagWithReason(fleet.getMemoryWithoutUpdate(),MemFlags.FLEET_DO_NOT_IGNORE_PLAYER,"kete_fc",false,-1f);
-  move(player,fleet,ships);provision(player,fleet);
   FleetMemberAPI lead=null;for(FleetMemberAPI m:ships)if(m.getCaptain()==commander)lead=m;
+  keepPerson(commander);// our own copy, in case the game drops the officer when the ship changes fleet
+  move(player,fleet,ships);provision(player,fleet);
   if(lead!=null)fleet.getFleetData().setFlagship(lead);fleet.setCommander(commander);if(lead!=null)lead.setCaptain(commander);
   fleet.getFleetData().sort();fleet.forceSync();
-  new Handle(fleet).ensureCommander(commander==null?null:commander.getId());
+  new Handle(fleet).ensureCommander(commander==null?null:commander.getId(),lead==null?null:lead.getId());
   cache.put(fleetId,new WeakReference<CampaignFleetAPI>(fleet));
   Handle h=new Handle(fleet);h.hold();return h;
  }
@@ -522,25 +523,27 @@ final class FleetCommandWorld implements FleetCommand.World{
    fleet.addAssignment(FleetAssignment.GO_TO_LOCATION,dest,1000f,"travelling to "+place.name);
    fleet.addAssignment(FleetAssignment.ORBIT_PASSIVE,dest,1000000f,"waiting at "+place.name);
   }
-  /** The commander is whoever the player chose: set again whenever the game has put someone else (or nobody) there. */
-  public void ensureCommander(String personId){
+  /** The commander is whoever the player chose, aboard the ship they were chosen on. If the game has dropped them (officer records are easily lost when ships change fleet), they are put back from our own copy of the person. */
+  public void ensureCommander(String personId,String shipId){
    if(personId==null)return;
-   FleetMemberAPI lead=null;PersonAPI person=null;
-   for(FleetMemberAPI m:fleet.getFleetData().getMembersListCopy()){PersonAPI c=m.getCaptain();if(c!=null&&!c.isDefault()&&personId.equals(c.getId())){lead=m;person=c;break;}}
+   FleetMemberAPI lead=null;
+   for(FleetMemberAPI m:fleet.getFleetData().getMembersListCopy())if(shipId!=null&&shipId.equals(m.getId()))lead=m;
+   PersonAPI person=lead!=null&&lead.getCaptain()!=null&&personId.equals(lead.getCaptain().getId())?lead.getCaptain():people().get(personId);
    if(person==null){
-    // The captain is not aboard any ship: look for the officer record, so the commander is at least shown.
     for(OfficerDataAPI d:fleet.getFleetData().getOfficersCopy())if(d.getPerson()!=null&&personId.equals(d.getPerson().getId()))person=d.getPerson();
     if(person!=null&&fleet.getCommander()!=person)fleet.setCommander(person);
     return;
    }
-   boolean fine=fleet.getCommander()==person&&fleet.getFlagship()==lead&&fleet.getFleetData().getOfficerData(person)!=null;
-   if(fine)return;
-   if(fleet.getFleetData().getOfficerData(person)==null)fleet.getFleetData().addOfficer(person);
+   if(lead==null){if(fleet.getCommander()!=person)fleet.setCommander(person);return;}
+   boolean aboard=lead.getCaptain()!=null&&personId.equals(lead.getCaptain().getId());
+   if(aboard&&fleet.getCommander()==person&&fleet.getFlagship()==lead&&(person.isAICore()||fleet.getFleetData().getOfficerData(person)!=null))return;
+   try{if(!aboard)Global.getLogger(FleetCommandWorld.class).warn("Fleet Command: "+person.getNameString()+" was missing from "+lead.getShipName()+" in "+fleet.getName()+"; putting them back");}catch(Throwable ignored){}
+   if(!person.isAICore()&&fleet.getFleetData().getOfficerData(person)==null)fleet.getFleetData().addOfficer(person);
    person.setFleet(fleet);
+   lead.setCaptain(person);
    if(fleet.getFlagship()!=lead)fleet.getFleetData().setFlagship(lead);
    fleet.setCommander(person);
    fleet.getFleetData().setSyncNeeded();
-   try{Global.getLogger(FleetCommandWorld.class).info("Fleet Command: set "+person.getNameString()+" as commander of "+fleet.getName()+" aboard "+lead.getShipName());}catch(Throwable ignored){}
   }
   public void hold(){
    fleet.getMemoryWithoutUpdate().unset(DEST_KEY);fleet.clearAssignments();
