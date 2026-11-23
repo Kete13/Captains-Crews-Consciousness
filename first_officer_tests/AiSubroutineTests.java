@@ -48,7 +48,7 @@ public class AiSubroutineTests extends BridgeCrewTests {
  static boolean told(String fragment){for(String m:messages)if(m.contains(fragment))return true;return false;}
 
  public static void main(String[] args)throws Exception{
-  init();eligibility();serviceAndDevelopment();generation();affordability();portraits();iconAssets();surfaces();bindingAndLoss();storageRules();persistence();effects();npc();integration();csvRows();
+  init();eligibility();serviceAndDevelopment();generation();affordability();slotStates();portraits();iconAssets();surfaces();bindingAndLoss();storageRules();persistence();effects();npc();integration();csvRows();
   System.out.println("PASS: "+checks+" AI subroutine eligibility, development, binding, storage, save, effect, NPC and integration checks");
  }
 
@@ -145,6 +145,22 @@ public class AiSubroutineTests extends BridgeCrewTests {
   credits(1000000);ok(!String.join("\n",AiSub.describe(ship.api)).contains("Cannot afford"),"shortfall line disappears once affordable");
  }
 
+
+ /** Issue #52: the slot states and the single reason behind a disabled Begin button. */
+ static void slotStates(){
+  world();Ship s=aiShip("slot_ship",core("slot_core","gamma_core"));credits(1000000);commodities.put("gamma_core",5f);
+  days(1);List<AiSub.Slot> sl=AiSub.slots(s.api);
+  ok(sl.size()==3&&sl.get(0).state.equals(AiSub.AVAILABLE)&&sl.get(1).state.equals(AiSub.LOCKED)&&sl.get(2).state.equals(AiSub.LOCKED),"fresh core: slot 1 available, 2 and 3 locked");
+  ok(sl.get(0).detail.contains("15000 credits")&&sl.get(1).detail.contains("slot 1"),"available shows cost, locked says what opens it");
+  ok(AiSub.initiationBlock(s.api).startsWith("Not yet eligible"),"too early: block explains days left");
+  days(59);ok(AiSub.initiationBlock(s.api)==null,"eligible and affordable: no block");
+  credits(10);ok(AiSub.initiationBlock(s.api).contains("credits")&&AiSub.find(s.api).dev==null,"short of credits: block says so, nothing changes");
+  credits(1000000);ok(AiSub.authorise(s.api)==null,"authorise still works through the shared rule");
+  sl=AiSub.slots(s.api);ok(sl.get(0).state.equals(AiSub.DEVELOPING)&&sl.get(0).detail.contains("30 of 30")&&sl.get(1).state.equals(AiSub.LOCKED),"developing slot shows days; later slots stay locked");
+  ok(AiSub.initiationBlock(s.api).contains("already in progress"),"block while developing");
+  days(30);sl=AiSub.slots(s.api);ok(sl.get(0).state.equals(AiSub.DEVELOPED)&&sl.get(1).state.equals(AiSub.AVAILABLE),"finished slot developed, next available");
+  AiSub.Record r=AiSub.find(s.api);r.subs.add("tactical");r.subs.add("repair");ok(AiSub.initiationBlock(s.api).contains("slots are filled")&&AiSub.slots(s.api).get(2).state.equals(AiSub.DEVELOPED),"full ship: block says all filled");
+ }
 
  static void portraits(){
   world();Random random=new Random(5);

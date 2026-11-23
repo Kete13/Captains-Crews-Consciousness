@@ -26,7 +26,7 @@ public class CrewBoard extends BaseIntelPlugin {
  private void restoreScroll(){if(shipList!=null&&shipList.getExternalScroller()!=null)shipList.getExternalScroller().setYOffset(shipScroll);if(officerList!=null&&officerList.getExternalScroller()!=null)officerList.getExternalScroller().setYOffset(officerScroll);}
 
  private String message="",selectedOfficer,pickShip,summaryShip;private Department pickDept;
- private String aiShip;private int aiMode;private transient List<AiPersonality.Candidate> aiCandidates;private boolean expandedSummaries;private boolean freeOnly;private int sizeFilter;private boolean sortBySize=true;
+ private String aiShip;private int aiMode;private boolean aiConfirm;private transient List<AiPersonality.Candidate> aiCandidates;private boolean expandedSummaries;private boolean freeOnly;private int sizeFilter;private boolean sortBySize=true;
  private static final String[] SIZES={"All sizes","Frigates","Destroyers","Cruisers","Capitals"};
 
  public String getName(){return "Command Crew"+(Plugin.state()!=null&&!Plugin.state().promotions.isEmpty()?" ["+Plugin.state().promotions.size()+" recommendations]":"")+(CrewHistory.unread()>0?" [NEW conversations]":"");}
@@ -282,29 +282,62 @@ public class CrewBoard extends BaseIntelPlugin {
   aiPanel(right,ship,buttons);
  }
 
- /** AI Subroutines beside Command Crew: a portrait row per developed subroutine, then status, cost and preserved sets. */
+ /** Label for a slot state, in a colour that reads without the words: green developed, gold developing, white available, grey locked. */
+ private static java.awt.Color slotColour(String state){
+  if(AiSub.DEVELOPED.equals(state))return com.fs.starfarer.api.util.Misc.getPositiveHighlightColor();
+  if(AiSub.DEVELOPING.equals(state))return com.fs.starfarer.api.util.Misc.getHighlightColor();
+  if(AiSub.AVAILABLE.equals(state))return java.awt.Color.WHITE;
+  return com.fs.starfarer.api.util.Misc.getGrayColor();
+ }
+ private static void tagged(TooltipMakerAPI t,String tag,String text,java.awt.Color colour,float pad){
+  LabelAPI l=OfficerRow.text(t,"["+tag+"] "+text,pad);if(l!=null){l.setHighlight("["+tag+"]");l.setHighlightColors(colour);}
+ }
+ /**
+  * AI Subroutines (issue #52): what this is, which core and ship, one line per slot with a state, then one clear action.
+  * The Begin button is always shown when a core is installed and slots remain; when it cannot be used it is disabled and the
+  * reason sits beside it. Starting is two steps: the first press shows the price and consequences, the second pays.
+  */
  private void aiPanel(TooltipMakerAPI right,FleetMemberAPI ship,CrewButtons buttons){
-  List<String> lines=AiSub.describe(ship);if(lines.isEmpty())return;
+  AiSub.Record r=AiSub.find(ship);List<String> lines=AiSub.describe(ship);if(lines.isEmpty())return;
   right.addSectionHeading("AI Subroutines: "+ship.getShipName(),Alignment.MID,8);
-  AiSub.Record r=AiSub.find(ship);
-  for(int i=0;i<lines.size();i++){
-   String line=lines.get(i);int slot=i-1;
-   if(r!=null&&slot>=0&&slot<r.subs.size()){
-    String path=AiPortraits.portrait(r,r.subs.get(slot));boolean shown=false;
-    AiSub.Spec spec=AiSub.Spec.of(r.subs.get(slot));String icon=spec==null?null:AiIcons.iconPath(spec);
-    for(String image:new String[]{path,icon}){
-     if(shown||image==null)continue;
-     try{right.beginImageWithText(image,40);OfficerRow.text(right,line,2);right.addImageWithText(4);shown=true;}catch(RuntimeException unloadable){/* image missing (portrait mod removed): try the specialisation icon, then text only */}
+  if(r!=null){
+   OfficerRow.text(right,"Core: "+AiSub.owner(r)+" on "+ship.getShipName()+"  |  "+r.subs.size()+" of "+AiSub.MAX_SUBS+" slots developed"+(r.dev!=null?", 1 in development":""),3);
+   List<AiSub.Slot> slots=AiSub.slots(ship);
+   for(AiSub.Slot sl:slots){
+    boolean shown=false;
+    if(AiSub.DEVELOPED.equals(sl.state)&&sl.index-1<r.subs.size()){
+     AiSub.Spec spec=AiSub.Spec.of(r.subs.get(sl.index-1));String icon=spec==null?null:AiIcons.iconPath(spec);
+     for(String image:new String[]{AiPortraits.portrait(r,r.subs.get(sl.index-1)),icon}){
+      if(shown||image==null)continue;
+      try{right.beginImageWithText(image,40);tagged(right,sl.state,"Slot "+sl.index+": "+sl.title+" - "+sl.detail,slotColour(sl.state),2);right.addImageWithText(4);shown=true;}catch(RuntimeException unloadable){/* image missing: text only */}
+     }
     }
-    if(!shown)OfficerRow.text(right,line,2);
-   }else OfficerRow.text(right,line,2);
-  }
+    if(!shown)tagged(right,sl.state,"Slot "+sl.index+": "+sl.title+" - "+sl.detail,slotColour(sl.state),3);
+   }
+  }else for(String line:lines)OfficerRow.text(right,line,2);
+  for(String line:lines)if(line.startsWith("Inactive:")||line.startsWith("Upkeep")||line.startsWith("Supply upkeep"))OfficerRow.text(right,line,3);
   List<String> bonus=AiSub.bonusSummary(ship);
   if(!bonus.isEmpty()){
    right.addSectionHeading("Combined bonuses: "+ship.getShipName(),Alignment.MID,8);
    for(String line:bonus)OfficerRow.text(right,line,1);
   }
-  if(r!=null&&r.dev==null&&r.subs.size()<AiSub.MAX_SUBS&&r.service>=AiSub.eligibleDays())buttons.add(right,"Authorise development","ai:authorise",170,24,4);
+  if(r!=null&&r.subs.size()<AiSub.MAX_SUBS){
+   right.addSectionHeading("Develop a subroutine",Alignment.MID,8);
+   String block=r.dev!=null?null:AiSub.initiationBlock(ship),verb="Begin development: slot "+(r.subs.size()+1);
+   if(r.dev!=null)OfficerRow.text(right,"Slot "+(r.dev.slot+1)+" is already in development; the next one can start once it finishes.",3);
+   else if(aiConfirm&&block==null){
+    int slot=r.subs.size();
+    OfficerRow.text(right,"This will charge "+AiSub.credits(slot)+" credits and consume 1 "+AiSub.coreName(AiSub.coreCost(slot))+" now. Development takes "+AiSub.devDays(slot)+" days.",3);
+    OfficerRow.text(right,"Its specialisation is picked by weighted chance from this ship's hull and role, not by you, and cannot be rerolled.",3);
+    OfficerRow.text(right,"If the core is removed the subroutines go inactive and development pauses; they come back with the same core on this ship. Losing the ship destroys them.",3);
+    buttons.add(right,"Confirm: pay and begin","ai:authorise",230,24,4);buttons.add(right,"Cancel","ai:authoriseCancel",100,22,4);
+   }else{
+    ButtonAPI go=buttons.add(right,verb,"ai:authoriseAsk",230,26,4);
+    if(block!=null){go.setEnabled(false);OfficerRow.text(right,"Unavailable: "+block,3);}
+    else OfficerRow.text(right,"Cost: "+AiSub.credits(r.subs.size())+" credits + 1 "+AiSub.coreName(AiSub.coreCost(r.subs.size()))+", "+AiSub.devDays(r.subs.size())+" days. You will confirm before anything is spent.",3);
+   }
+   OfficerRow.text(right,"How it works: up to "+AiSub.MAX_SUBS+" subroutines per core on a ship. Each is developed in order and its specialisation is a weighted random pick that favours what suits the hull. Bonuses scale with the core's grade.",2);
+  }else if(r!=null)OfficerRow.text(right,"All "+AiSub.MAX_SUBS+" subroutine slots are developed.",3);
  }
  private void summaryLines(TooltipMakerAPI t,List<String> lines){if(lines.isEmpty()){OfficerRow.text(t,"No active bonuses.",3);return;}int count=expandedSummaries?lines.size():Math.min(6,lines.size());for(int i=0;i<count;i++)OfficerRow.text(t,lines.get(i),2);if(count<lines.size())OfficerRow.text(t,(lines.size()-count)+" more effect(s); use Expand bonuses.",2);}
 
@@ -331,7 +364,7 @@ public class CrewBoard extends BaseIntelPlugin {
    else if(id.startsWith("ship:")){summaryShip=id.substring(5);}
    else if(id.equals("auto"))message=CrewAutoAssign.assignIdle();
    else if(id.equals("unassignAll")){message=CrewAutoAssign.unassignAll();selectedOfficer=null;pickShip=null;pickDept=null;}
-   else if(id.startsWith("aship:")){aiShip=id.substring(6);aiMode=0;aiCandidates=null;}
+   else if(id.startsWith("aship:")){aiShip=id.substring(6);aiMode=0;aiConfirm=false;aiCandidates=null;}
    else if(id.equals("aip:choose"))aiMode=1;
    else if(id.equals("aip:cancel")){aiMode=0;aiCandidates=null;}
    else if(id.equals("aip:develop")){aiCandidates=null;aiMode=2;}
@@ -340,7 +373,9 @@ public class CrewBoard extends BaseIntelPlugin {
    else if(id.startsWith("aic:install:")){String error=AiCores.install(Plugin.member(aiShip),id.substring(12));message=error==null?"AI core installed.":error;if(error==null){aiMode=0;aiCandidates=null;}Plugin.sync(true);}
    else if(id.equals("aic:remove")){String error=AiCores.remove(Plugin.member(aiShip));message=error==null?"AI core returned to cargo.":error;aiMode=0;aiCandidates=null;Plugin.sync(true);}
    else if(id.equals("aip:detach")){String error=AiPersonality.detach(Plugin.member(aiShip));message=error==null?"Personality returned to the roster.":error;aiMode=0;Plugin.sync(true);}
-   else if(id.equals("ai:authorise")){String error=AiSub.authorise(Plugin.member(activeTab==3?aiShip:summaryShip));message=error==null?"AI subroutine development authorised.":error;Plugin.sync(true);}
+   else if(id.equals("ai:authoriseAsk"))aiConfirm=true;
+   else if(id.equals("ai:authoriseCancel"))aiConfirm=false;
+   else if(id.equals("ai:authorise")){aiConfirm=false;String error=AiSub.authorise(Plugin.member(activeTab==3?aiShip:summaryShip));message=error==null?"AI subroutine development authorised.":error;Plugin.sync(true);}
    else if(id.equals("free"))freeOnly=!freeOnly;
    else if(id.equals("size"))sizeFilter=(sizeFilter+1)%SIZES.length;else if(id.equals("sort"))sortBySize=!sortBySize;
    else if(id.equals("cancel")){selectedOfficer=null;pickShip=null;pickDept=null;}
