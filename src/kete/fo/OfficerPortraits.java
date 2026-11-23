@@ -9,7 +9,7 @@ import org.json.*;
 public final class OfficerPortraits {
  private OfficerPortraits(){}
  private static final Map<String,Map<Gender,Set<String>>> overlays=new HashMap<String,Map<Gender,Set<String>>>();
- private static final class Flag{String path;Gender gender;Set<String> factions=new HashSet<String>();}
+ private static final class Flag{String path;Gender gender;float weight=1f;Set<String> factions=new HashSet<String>(),departments=new HashSet<String>(),roles=new HashSet<String>();}
  private static final List<Flag> flagged=new ArrayList<Flag>();
  /** Portraits flagged Command Crew only in data/config/kete_command_crew_portraits.json (merged across mods). */
  private static final String FLAG_FILE="data/config/kete_command_crew_portraits.json";
@@ -18,9 +18,20 @@ public final class OfficerPortraits {
   try{for(ModSpecAPI mod:Global.getSettings().getModManager().getEnabledModsCopy())try{JSONObject data=Global.getSettings().loadJSON(FLAG_FILE,mod.getId());if(data!=null)files.add(data);}catch(Exception noFile){}}catch(Throwable t){}
   if(files.isEmpty())try{JSONObject data=Global.getSettings().getMergedJSON(FLAG_FILE);if(data!=null)files.add(data);}catch(Exception ex){}
   Set<String> seen=new HashSet<String>();for(JSONObject data:files){JSONArray list=data.optJSONArray("portraits");if(list==null)continue;
-   for(int i=0;i<list.length();i++){JSONObject e=list.optJSONObject(i);if(e==null||e.optString("path","").isEmpty()||!seen.add(e.optString("path")))continue;Flag f=new Flag();f.path=e.optString("path");String g=e.optString("gender","");f.gender=g.equalsIgnoreCase("female")?Gender.FEMALE:g.equalsIgnoreCase("male")?Gender.MALE:null;JSONArray fs=e.optJSONArray("factions");if(fs!=null)for(int k=0;k<fs.length();k++)f.factions.add(fs.optString(k));flagged.add(f);}}
+   for(int i=0;i<list.length();i++)addEntry(list.optJSONObject(i),1f,seen);}
+  loadPacks(seen);
   addBuiltIn(seen);
   Global.getLogger(OfficerPortraits.class).info("Command Crew-only portraits: "+flagged.size()+" flagged from "+files.size()+" file(s)");}
+ private static final String PACK_FILE="data/config/ccc_crew_portraits.json";
+ private static Set<String> strings(JSONObject e,String key){Set<String> out=new HashSet<String>();JSONArray a=e.optJSONArray(key);if(a!=null)for(int i=0;i<a.length();i++)out.add(a.optString(i));return out;}
+ private static void addEntry(JSONObject e,float packWeight,Set<String> seen){if(e==null||e.optString("path","").isEmpty()||!seen.add(e.optString("path")))return;Flag f=new Flag();f.path=e.optString("path");String g=e.optString("gender","");f.gender=g.equalsIgnoreCase("female")?Gender.FEMALE:g.equalsIgnoreCase("male")?Gender.MALE:null;f.weight=packWeight*(float)e.optDouble("weight",1.0);
+  f.factions=strings(e,"factions");for(String d:strings(e,"departments"))f.departments.add(d.toUpperCase());for(String r:strings(e,"roles"))f.roles.add(r.toUpperCase());flagged.add(f);}
+ /** Portrait packs (data/config/ccc_crew_portraits.json, read from every enabled mod): {"packs":{id:{enabled,weight,portraits:[{path,gender,factions,departments,roles,weight}]}}}. */
+ private static void loadPacks(Set<String> seen){List<JSONObject> files=new ArrayList<JSONObject>();
+  try{for(ModSpecAPI mod:Global.getSettings().getModManager().getEnabledModsCopy())try{JSONObject data=Global.getSettings().loadJSON(PACK_FILE,mod.getId());if(data!=null)files.add(data);}catch(Exception noFile){}}catch(Throwable t){}
+  int count=0;for(JSONObject data:files){JSONObject packs=data.optJSONObject("packs");if(packs==null)continue;Iterator<?> ids=packs.keys();while(ids.hasNext()){String id=String.valueOf(ids.next());JSONObject pack=packs.optJSONObject(id);if(pack==null||!pack.optBoolean("enabled",true))continue;float weight=(float)pack.optDouble("weight",1.0);JSONArray list=pack.optJSONArray("portraits");if(list==null)continue;
+    for(int i=0;i<list.length();i++){JSONObject e=list.optJSONObject(i);if(e==null)continue;String path=e.optString("path","");if(path.isEmpty())continue;try{Global.getSettings().loadTexture(path);}catch(Throwable missing){Global.getLogger(OfficerPortraits.class).warn("Command Crew portrait pack \""+id+"\": missing image "+path);continue;}int before=flagged.size();addEntry(e,weight,seen);if(flagged.size()>before)count++;}}}
+  Global.getLogger(OfficerPortraits.class).info("Command Crew portrait packs: "+count+" portraits registered");}
  /** The 67 portraits shipped with the mod are always flagged, even if the flag file cannot be read. */
  private static final int[] SHIPPED_MALE={2,3,5,6,8,12,17,19,21,27,28,30,31,33,34,37,38,40,43,49,50,55,56,58,64,65,67};
  private static void addBuiltIn(Set<String> seen){Set<Integer> male=new HashSet<Integer>();for(int n:SHIPPED_MALE)male.add(n);for(int n=1;n<=67;n++){String path=String.format("graphics/portraits/commandcrew/cc_%03d.png",n);if(!seen.add(path))continue;Flag f=new Flag();f.path=path;f.gender=male.contains(n)?Gender.MALE:Gender.FEMALE;flagged.add(f);}}
@@ -56,5 +67,13 @@ public final class OfficerPortraits {
  /** Portraits a newly generated crew member may receive under the current setting. The manual picker keeps using available(). */
  public static List<String> generationPool(FactionAPI faction,Gender gender){List<String> all=available(faction,gender),crew=new ArrayList<String>(),captain=new ArrayList<String>();for(String path:all)(isCommandOnly(path)?crew:captain).add(path);String mode=mode();
   if(MODE_CREW.equals(mode)&&!crew.isEmpty())return crew;if(MODE_CAPTAIN.equals(mode)&&!captain.isEmpty())return captain;return all;}
- public static void select(Plugin.Officer o,FactionAPI faction,Random random){List<String> portraits=generationPool(faction,o.person.getGender());if(portraits.isEmpty())portraits=generationPool(faction,null);if(!portraits.isEmpty()){String path=portraits.get(random.nextInt(portraits.size()));if(isCommandOnly(path))try{Global.getSettings().loadTexture(path);}catch(Throwable ignored){}o.person.setPortraitSprite(path);}}
+ /** First pick: an ordinary faction portrait. Command Crew-only portraits are swapped in by applyPack once the role is known. */
+ public static void select(Plugin.Officer o,FactionAPI faction,Random random){List<String> all=available(faction,o.person.getGender()),base=new ArrayList<String>();for(String path:all)if(!isCommandOnly(path))base.add(path);if(base.isEmpty())base=all;if(base.isEmpty())base=available(faction,null);if(!base.isEmpty())o.person.setPortraitSprite(base.get(random.nextInt(base.size())));}
+ /** Once the role is known: draw from the faction's own portraits (weight 1 each) and the matching pack portraits (pack weight x image weight) together, honouring the mod setting. */
+ public static void applyPack(Plugin.Officer o,FactionAPI faction,Random random){if(o==null||o.person==null||o.role==null||faction==null||flagged.isEmpty())return;String mode=mode();if(MODE_CAPTAIN.equals(mode))return;
+  Gender g=o.person.getGender();String dept=Department.of(o.role).name(),role=o.role.name();List<Flag> matches=new ArrayList<Flag>();
+  for(Flag f:flagged){if(f.gender!=null&&f.gender!=g)continue;if(!f.factions.isEmpty()&&!f.factions.contains(faction.getId()))continue;if(!f.departments.isEmpty()||!f.roles.isEmpty()){if(!f.departments.contains(dept)&&!f.roles.contains(role))continue;}if(f.weight>0)matches.add(f);}
+  if(matches.isEmpty())return;WeightedRandomPicker<String> pick=new WeightedRandomPicker<String>(random);for(Flag f:matches)pick.add(f.path,f.weight);
+  if(!MODE_CREW.equals(mode))for(String path:available(faction,g))if(!isCommandOnly(path))pick.add(path,1f);
+  String path=pick.pick();if(path==null||!isCommandOnly(path))return;try{Global.getSettings().loadTexture(path);}catch(Throwable ignored){}o.person.setPortraitSprite(path);}
 }
