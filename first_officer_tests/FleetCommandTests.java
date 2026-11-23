@@ -19,7 +19,7 @@ public class FleetCommandTests extends BridgeCrewTests{
  static class H implements FleetCommand.Handle{
   com.fs.starfarer.api.campaign.SectorEntityToken token;Map<String,FleetCommand.Outcome> outcomes=new HashMap<String,FleetCommand.Outcome>();int surveys;boolean alive=true,arrived,near,docked,engage=true;FleetComms.Link link=FleetComms.UP;FleetDoctrine.Threat threat=FleetDoctrine.Threat.NONE;FleetDoctrine.Condition cond=FleetDoctrine.Condition.FINE;String personality="steady";FleetCommand.Place fallback=new FleetCommand.Place("home","Home Port");float resupplyCost=1000;boolean seeking;float lastMax;int visits;String lastKind,lastTarget;FleetCommand.Outcome outcome=new FleetCommand.Outcome(true,"Salvaged Wreck: 3 supplies.","3 supplies");FleetCommand.Position pos=new FleetCommand.Position("sys","Test system",10f,20f);List<FleetMemberAPI> members=new ArrayList<FleetMemberAPI>();FleetCommand.Place dest;int holds;String where="Test system";
   public boolean alive(){return alive;}public List<FleetMemberAPI> members(){return new ArrayList<FleetMemberAPI>(members);}public boolean arrived(){return arrived;}
-  public void sendTo(FleetCommand.Place p){dest=p;arrived=false;}public void hold(){holds++;dest=null;}public boolean nearPlayer(){return near;}public String where(){return where;}public com.fs.starfarer.api.campaign.SectorEntityToken token(){return token;}
+  public void sendTo(FleetCommand.Place p){dest=p;arrived=false;}public void hold(){holds++;dest=null;}public int ensured;public String ensuredFor;public void ensureCommander(String id){ensured++;ensuredFor=id;}public boolean nearPlayer(){return near;}public String where(){return where;}public com.fs.starfarer.api.campaign.SectorEntityToken token(){return token;}
   public FleetComms.Link link(){return link;}public FleetDoctrine.Threat threat(){return threat;}public FleetDoctrine.Condition condition(){return cond;}public String personality(){return personality;}
   public FleetCommand.Place fallback(){return fallback;}public boolean docked(){return docked;}public void posture(boolean e){engage=e;}public void seek(boolean on){seeking=on;}
   public FleetCommand.Outcome visit(String kind,String id){visits++;lastKind=kind;lastTarget=id;FleetCommand.Outcome per=outcomes.get(id);return per!=null?per:outcome;}public String survey(String id){surveys++;return "Surveyed 2 planets.";}public FleetCommand.Position position(){return pos;}
@@ -64,7 +64,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   List<FleetCommand.Fleet> all=FleetCommand.fleets();return all.get(all.size()-1);
  }
 
- public static void main(String[] a)throws Exception{rules();creation();orders();ticks();rejoin();reabsorb();persistence();integration();intel();wiring();funds();missions();hyper();sweep();recovery();comms();doctrine();objectives();knowledge();System.out.println("PASS: "+checks+" fleet command checks");}
+ public static void main(String[] a)throws Exception{rules();creation();orders();ticks();rejoin();reabsorb();persistence();integration();intel();wiring();funds();missions();commanderKept();hyper();sweep();recovery();comms();doctrine();objectives();knowledge();System.out.println("PASS: "+checks+" fleet command checks");}
 
  static void rules()throws Exception{
   setup();Man a1=add("A"),a2=add("B"),core=new Man("Core",true);player.add(core.api);Man flag=add("Flag");flagship=flag.api;
@@ -320,6 +320,11 @@ public class FleetCommandTests extends BridgeCrewTests{
   FleetCommand.mission(f.id,"sweep","sysA","Sys A");h.arrived=true;FleetCommand.advance(1);h.arrived=true;
   h.threat=new FleetDoctrine.Threat(5f,3);FleetCommand.advance(1);ok(FleetCommand.RETREATING.equals(f.status)&&"sweep".equals(f.objType),"hostile forces make a sweeping fleet fall back but keep the sweep");
  }
+ static void commanderKept()throws Exception{
+  setup();Man a1=add("A");FleetCommand.Fleet f=make(a1);H h=live.get(f.id);
+  ok(h.ensured>=1&&f.commanderId.equals(h.ensuredFor),"the commander is set on the fleet as soon as it is created");
+  int before=h.ensured;FleetCommand.advance(.5f);ok(h.ensured>before,"and checked again every tick, so the game cannot silently replace them");
+ }
  static void hyper()throws Exception{
   setup();Man a1=add("A");FleetCommand.Fleet f=make(a1);H h=live.get(f.id);
   h.pos=new FleetCommand.Position("hyperspace","Hyperspace",0,0);
@@ -378,6 +383,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   ok(world.contains("if(m.getBoolean(DONE_KEY))return new FleetCommand.Outcome(false")&&world.contains("getBoolean(DONE_KEY))continue"),"a done target is neither visited again nor offered again");
   ok(world.contains("Tags.STORY_CRITICAL")&&world.contains("isStoryCritical")&&world.contains("$hasDefenders")&&world.contains("$defenderFleet")&&world.contains("SALVAGE_SPECIAL_DATA")&&world.contains("SALVAGE_DEFENDER_OVERRIDE"),"story-critical, defended and special targets are never recovered");
   ok(guard>0&&guard<gen,"unsupported targets are scouted before any loot is generated");
+  ok(world.contains("public void ensureCommander(String personId)")&&world.contains("fleet.getFlagship()==lead")&&world.contains("fleet.setCommander(person)"),"the chosen commander is re-asserted as fleet commander and flagship captain whenever the game has changed it");
   int mv=world.indexOf("static void move("),mvEnd=world.indexOf("public FleetCommand.Handle find");String move=world.substring(mv,mvEnd);
   ok(move.contains("getOfficerData(captain)==null)to.getFleetData().addOfficer(captain)")&&move.contains("captain.setFleet(to)"),"every captain who changes fleet has an officer record in the destination, hero or not");
   ok(world.contains("fleet.setCommander(Global.getFactory().createPerson())")&&world.contains("player.getFleetData().getOfficerData(c)==null)player.getFleetData().addOfficer(c)"),"rejoining lets go of the commander and re-checks every captain before the fleet despawns");

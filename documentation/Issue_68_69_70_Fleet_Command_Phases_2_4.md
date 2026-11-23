@@ -160,3 +160,6 @@ State version 3 adds wrecks, captains, per-ship records (hull, variant, captain,
 - Fleet history is shown latest first.
 - The mission picker is now three compact columns of one-line buttons (more per page), no pictures.
 - Each "Needs you" item names its system and has a **Show on map** button on the fleet page; wrecks in the overview have one too.
+
+## Commander assertion
+The chosen commander is set as fleet commander and flagship captain at creation and re-asserted on every tick if the game has changed it (officer record added too), because a fleet created in play showed no commander in its tooltip or in battle. Cause inside the game not confirmed.

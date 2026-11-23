@@ -127,6 +127,8 @@ public final class FleetCommand {
   boolean arrived();
   void sendTo(Place place);
   void hold();
+  /** Makes sure the named person is the fleet's commander, captaining the flagship, and recorded as an officer. Safe to call often. */
+  void ensureCommander(String personId);
   boolean nearPlayer();
   String where();
   /** The campaign entity to mark on the map, or null when there is none. */
@@ -282,6 +284,7 @@ public final class FleetCommand {
   Handle h;try{h=world.spawn(f.id,f.name,new ArrayList<FleetMemberAPI>(ships),commander);}catch(RuntimeException e){h=null;}
   if(h==null){s.fleets.remove(f);return "The fleet could not be created.";}
   world.charge(budget);
+  h.ensureCommander(f.commanderId);
   FleetCommandIntel.sync();
   f.known.any=true;f.known.day=now();f.known.when=world.date();f.known.status=f.status;f.known.budget=budget;f.known.ships=ships.size();
   log(f,"Fleet formed with "+ships.size()+" ship"+(ships.size()==1?"":"s")+" under "+f.commanderName+". Operating budget "+(int)budget+" credits.");
@@ -517,6 +520,7 @@ public final class FleetCommand {
  }
  static void tick(Fleet f,float days){
   Handle h=world.find(f.id);
+  if(h!=null&&h.alive()&&f.commanderId!=null)h.ensureCommander(f.commanderId);
   if(h==null||!h.alive()){
    // One missed lookup must never end a fleet: only repeated misses do.
    if(++f.missing>=MISSING_LIMIT)markLost(f,"Contact lost. The fleet can no longer be found.");

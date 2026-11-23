@@ -310,6 +310,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   FleetMemberAPI lead=null;for(FleetMemberAPI m:ships)if(m.getCaptain()==commander)lead=m;
   if(lead!=null)fleet.getFleetData().setFlagship(lead);fleet.setCommander(commander);if(lead!=null)lead.setCaptain(commander);
   fleet.getFleetData().sort();fleet.forceSync();
+  new Handle(fleet).ensureCommander(commander==null?null:commander.getId());
   cache.put(fleetId,new WeakReference<CampaignFleetAPI>(fleet));
   Handle h=new Handle(fleet);h.hold();return h;
  }
@@ -520,6 +521,26 @@ final class FleetCommandWorld implements FleetCommand.World{
    fleet.clearAssignments();
    fleet.addAssignment(FleetAssignment.GO_TO_LOCATION,dest,1000f,"travelling to "+place.name);
    fleet.addAssignment(FleetAssignment.ORBIT_PASSIVE,dest,1000000f,"waiting at "+place.name);
+  }
+  /** The commander is whoever the player chose: set again whenever the game has put someone else (or nobody) there. */
+  public void ensureCommander(String personId){
+   if(personId==null)return;
+   FleetMemberAPI lead=null;PersonAPI person=null;
+   for(FleetMemberAPI m:fleet.getFleetData().getMembersListCopy()){PersonAPI c=m.getCaptain();if(c!=null&&!c.isDefault()&&personId.equals(c.getId())){lead=m;person=c;break;}}
+   if(person==null){
+    // The captain is not aboard any ship: look for the officer record, so the commander is at least shown.
+    for(OfficerDataAPI d:fleet.getFleetData().getOfficersCopy())if(d.getPerson()!=null&&personId.equals(d.getPerson().getId()))person=d.getPerson();
+    if(person!=null&&fleet.getCommander()!=person)fleet.setCommander(person);
+    return;
+   }
+   boolean fine=fleet.getCommander()==person&&fleet.getFlagship()==lead&&fleet.getFleetData().getOfficerData(person)!=null;
+   if(fine)return;
+   if(fleet.getFleetData().getOfficerData(person)==null)fleet.getFleetData().addOfficer(person);
+   person.setFleet(fleet);
+   if(fleet.getFlagship()!=lead)fleet.getFleetData().setFlagship(lead);
+   fleet.setCommander(person);
+   fleet.getFleetData().setSyncNeeded();
+   try{Global.getLogger(FleetCommandWorld.class).info("Fleet Command: set "+person.getNameString()+" as commander of "+fleet.getName()+" aboard "+lead.getShipName());}catch(Throwable ignored){}
   }
   public void hold(){
    fleet.getMemoryWithoutUpdate().unset(DEST_KEY);fleet.clearAssignments();
