@@ -560,7 +560,7 @@ final class FleetCommandWorld implements FleetCommand.World{
    // Let go of the commander before the fleet despawns, so nothing that happens to the fleet can reach the people now in yours.
    try{fleet.setCommander(Global.getFactory().createPerson());}catch(Throwable ignored){}
    for(FleetMemberAPI m:ships){PersonAPI c=m.getCaptain();if(c!=null&&!c.isDefault()&&!c.isAICore()&&!c.isPlayer()&&player.getFleetData().getOfficerData(c)==null)player.getFleetData().addOfficer(c);}
-   try{for(FleetMemberAPI m:ships){PersonAPI c=m.getCaptain();Global.getLogger(FleetCommandWorld.class).info("Fleet Command rejoin: "+m.getShipName()+" captain="+(c==null?"none":c.getNameString()+" officerRecord="+(player.getFleetData().getOfficerData(c)!=null)));}}catch(Throwable ignored){}
+   try{for(FleetMemberAPI m:ships){PersonAPI c=m.getCaptain();Global.getLogger(FleetCommandWorld.class).info("Fleet Command rejoin: "+m.getShipName()+" captain="+(c==null?"none":c.getNameString()+" officerRecord="+(player.getFleetData().getOfficerData(c)!=null)+" aiCore="+c.isAICore()+" default="+c.isDefault()+" player="+c.isPlayer()+" id="+c.getId()));}}catch(Throwable ignored){}
    player.getCargo().addAll(fleet.getCargo());fleet.getCargo().clear();
    fleet.clearAssignments();fleet.despawn();
    cache.remove(fleet.getMemoryWithoutUpdate().getString(ID_KEY));
