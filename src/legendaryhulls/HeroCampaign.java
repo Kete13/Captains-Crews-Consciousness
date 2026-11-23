@@ -68,7 +68,7 @@ public class HeroCampaign implements EveryFrameScript {
         // Complete census first: a ship in a later location must block spawning in an earlier one.
         for(LocationAPI location:locations) {
             for(CampaignFleetAPI fleet:location.getFleets())
-                recordMembers(fleet.getFleetData().getMembersListCopy(),occupied,fleet.isPlayerFleet() || fleet==Global.getSector().getPlayerFleet());
+                recordMembers(fleet.getFleetData().getMembersListCopy(),occupied,fleet.isPlayerFleet() || fleet==Global.getSector().getPlayerFleet() || fleet.getMemoryWithoutUpdate().contains("$kete_fc_id")); // a Fleet Command fleet is the player's: its hero ships keep their captains
             List<CustomCampaignEntityAPI> entities=location.getCustomEntities();
             if(entities!=null) for(CustomCampaignEntityAPI entity:entities) {
                 if(entity.getCustomPlugin() instanceof DerelictShipEntityPlugin) {
