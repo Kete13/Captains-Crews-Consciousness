@@ -12,8 +12,13 @@ public final class OfficerPortraits {
  private static final class Flag{String path;Gender gender;Set<String> factions=new HashSet<String>();}
  private static final List<Flag> flagged=new ArrayList<Flag>();
  /** Portraits flagged Command Crew only in data/config/kete_command_crew_portraits.json (merged across mods). */
- private static void loadFlags(){flagged.clear();if(Global.getSettings()==null)return;JSONObject data=null;try{data=Global.getSettings().getMergedJSON("data/config/kete_command_crew_portraits.json");}catch(Exception ex){try{data=Global.getSettings().loadJSON("data/config/kete_command_crew_portraits.json","legendary_hero_hulls");}catch(Exception none){}}if(data==null)return;JSONArray list=data.optJSONArray("portraits");if(list==null)return;
-  for(int i=0;i<list.length();i++){JSONObject e=list.optJSONObject(i);if(e==null||e.optString("path","").isEmpty())continue;Flag f=new Flag();f.path=e.optString("path");String g=e.optString("gender","");f.gender=g.equalsIgnoreCase("female")?Gender.FEMALE:g.equalsIgnoreCase("male")?Gender.MALE:null;JSONArray fs=e.optJSONArray("factions");if(fs!=null)for(int k=0;k<fs.length();k++)f.factions.add(fs.optString(k));flagged.add(f);}}
+ private static final String FLAG_FILE="data/config/kete_command_crew_portraits.json";
+ /** Reads the flag file from every enabled mod separately, so portrait packs add to the list instead of overwriting each other (merged JSON replaces arrays). */
+ private static void loadFlags(){flagged.clear();if(Global.getSettings()==null)return;List<JSONObject> files=new ArrayList<JSONObject>();
+  try{for(ModSpecAPI mod:Global.getSettings().getModManager().getEnabledModsCopy())try{JSONObject data=Global.getSettings().loadJSON(FLAG_FILE,mod.getId());if(data!=null)files.add(data);}catch(Exception noFile){}}catch(Throwable t){}
+  if(files.isEmpty())try{JSONObject data=Global.getSettings().getMergedJSON(FLAG_FILE);if(data!=null)files.add(data);}catch(Exception ex){}
+  Set<String> seen=new HashSet<String>();for(JSONObject data:files){JSONArray list=data.optJSONArray("portraits");if(list==null)continue;
+   for(int i=0;i<list.length();i++){JSONObject e=list.optJSONObject(i);if(e==null||e.optString("path","").isEmpty()||!seen.add(e.optString("path")))continue;Flag f=new Flag();f.path=e.optString("path");String g=e.optString("gender","");f.gender=g.equalsIgnoreCase("female")?Gender.FEMALE:g.equalsIgnoreCase("male")?Gender.MALE:null;JSONArray fs=e.optJSONArray("factions");if(fs!=null)for(int k=0;k<fs.length();k++)f.factions.add(fs.optString(k));flagged.add(f);}}}
  public static boolean isCommandOnly(String path){for(Flag f:flagged)if(f.path.equals(path))return true;return false;}
  /** Removes flagged portraits from live faction pools so vanilla captains and officers never roll them. Safe to repeat on every load; assigned portraits are untouched. */
  public static void restrictRegularPools(){if(flagged.isEmpty()||Global.getSector()==null)return;for(FactionAPI faction:Global.getSector().getAllFactions())for(Gender g:new Gender[]{Gender.MALE,Gender.FEMALE}){WeightedRandomPicker<String> pool=faction.getPortraits(g);if(pool==null)continue;for(Flag f:flagged)if(pool.getItems().contains(f.path))pool.remove(f.path);}}
@@ -42,5 +47,5 @@ public final class OfficerPortraits {
  /** Portraits a newly generated crew member may receive under the current setting. The manual picker keeps using available(). */
  public static List<String> generationPool(FactionAPI faction,Gender gender){List<String> all=available(faction,gender),crew=new ArrayList<String>(),captain=new ArrayList<String>();for(String path:all)(isCommandOnly(path)?crew:captain).add(path);String mode=mode();
   if(MODE_CREW.equals(mode)&&!crew.isEmpty())return crew;if(MODE_CAPTAIN.equals(mode)&&!captain.isEmpty())return captain;return all;}
- public static void select(Plugin.Officer o,FactionAPI faction,Random random){List<String> portraits=generationPool(faction,o.person.getGender());if(portraits.isEmpty())portraits=generationPool(faction,null);if(!portraits.isEmpty())o.person.setPortraitSprite(portraits.get(random.nextInt(portraits.size())));}
+ public static void select(Plugin.Officer o,FactionAPI faction,Random random){List<String> portraits=generationPool(faction,o.person.getGender());if(portraits.isEmpty())portraits=generationPool(faction,null);if(!portraits.isEmpty()){String path=portraits.get(random.nextInt(portraits.size()));if(isCommandOnly(path))try{Global.getSettings().loadTexture(path);}catch(Throwable ignored){}o.person.setPortraitSprite(path);}}
 }

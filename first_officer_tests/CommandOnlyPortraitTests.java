@@ -14,7 +14,11 @@ public class CommandOnlyPortraitTests {
  static FactionAPI faction(String id){final Map<Gender,WeightedRandomPicker<String>> pools=new EnumMap<Gender,WeightedRandomPicker<String>>(Gender.class);for(Gender g:Gender.values())pools.put(g,new WeightedRandomPicker<String>());pools.get(Gender.MALE).add(id+"_male");pools.get(Gender.MALE).add("shared_male");pools.get(Gender.FEMALE).add(id+"_female");pools.get(Gender.FEMALE).add("cmd_only_f");return proxy(FactionAPI.class,(n,a)->n.equals("getId")?id:n.equals("getPortraits")?pools.get(a[0]):null);}
  public static void main(String[] x)throws Exception{
   final JSONObject cfg=new JSONObject("{portraits:[{path:'cmd_only_f',gender:'female',factions:['hegemony']},{path:'shared_male',gender:'male',factions:['pirates']},{path:'any_cmd',factions:[]}]}");
-  Global.setSettings(proxy(SettingsAPI.class,(n,a)->n.equals("getMergedJSON")&&a[0].toString().contains("command_crew_portraits")?cfg:null));OfficerPortraits.reload();
+  final JSONObject pack=new JSONObject("{portraits:[{path:'pack_cmd_m',gender:'male'},{path:'cmd_only_f',gender:'female'}]}");
+  final ModSpecAPI m1=proxy(ModSpecAPI.class,(n,a)->n.equals("getId")?"legendary_hero_hulls":null),m2=proxy(ModSpecAPI.class,(n,a)->n.equals("getId")?"addon_pack":null);
+  final ModManagerAPI mm=proxy(ModManagerAPI.class,(n,a)->n.equals("getEnabledModsCopy")?Arrays.asList(m1,m2):null);
+  Global.setSettings(proxy(SettingsAPI.class,(n,a)->n.equals("getModManager")?mm:n.equals("loadJSON")&&a[1].equals("legendary_hero_hulls")?cfg:n.equals("loadJSON")&&a[1].equals("addon_pack")?pack:null));OfficerPortraits.reload();
+  ok(OfficerPortraits.isCommandOnly("pack_cmd_m")&&OfficerPortraits.available(faction("hegemony"),Gender.MALE).contains("pack_cmd_m"),"an addon pack's own flag file adds portraits without replacing ours");
   FactionAPI h=faction("hegemony"),p=faction("pirates");
   ok(OfficerPortraits.isCommandOnly("cmd_only_f")&&OfficerPortraits.isCommandOnly("any_cmd")&&!OfficerPortraits.isCommandOnly("hegemony_male"),"only listed portraits are flagged");
   ok(OfficerPortraits.available(h,Gender.FEMALE).contains("cmd_only_f"),"flagged portrait offered to Command Crew of its faction");
