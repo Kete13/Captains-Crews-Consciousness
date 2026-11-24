@@ -4,7 +4,7 @@
   "hullName": "Expedition Apogee",
   "descriptionId": "lh_far_horizon",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_far_horizon.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_far_horizon.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

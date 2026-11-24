@@ -4,7 +4,7 @@
   "hullName": "Capacitor Tempest",
   "descriptionId": "lh_saint_elmo",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_saint_elmo.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_saint_elmo.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

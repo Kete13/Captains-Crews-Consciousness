@@ -4,7 +4,7 @@
   "hullName": "Sanctuary Astral",
   "descriptionId": "lh_the_ark",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_the_ark.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_the_ark.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

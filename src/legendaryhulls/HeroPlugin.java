@@ -8,7 +8,7 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 
 public class HeroPlugin extends BaseModPlugin {
-    public void onApplicationLoad() throws Exception {LegendaryCaptains.preloadPortraits();kete.fo.DossierCrew.load();kete.fo.AiVariety.load();kete.fo.AiChatter.load();new kete.fo.Plugin().onApplicationLoad();FiveVariants.install();}
+    public void onApplicationLoad() throws Exception {LegendaryCaptains.preloadPortraits();kete.fo.DossierCrew.load();kete.fo.AiVariety.load();kete.fo.AiChatter.load();new kete.fo.Plugin().onApplicationLoad();FiveVariants.install();HeroLiveries.loadLighting();}
     public void onGameLoad(boolean newGame) {
         MissionMarkers.migrateLegacyHyperspaceRelays();
         LegendaryCaptains.preloadPortraits();
@@ -24,6 +24,7 @@ public class HeroPlugin extends BaseModPlugin {
         Global.getSector().getListenerManager().removeListenerOfClass(HeroOwnership.class);
         Global.getSector().removeTransientScriptsOfClass(LegendRecruitment.class);
         LegendRecruitment.syncLimit();
+        HeroLiveries.onGameLoad();
         LegendRecruitment recruitment=new LegendRecruitment();
         Global.getSector().addTransientScript(recruitment);
         Global.getSector().addTransientListener(recruitment);
@@ -48,3 +49,4 @@ public class HeroPlugin extends BaseModPlugin {
     }
     public PluginPick<ShipAIPlugin> pickShipAI(FleetMemberAPI member, ShipAPI ship){kete.fo.AiChatter.ensure();return kete.fo.AiVariety.pickShipAI(member,ship);}
 }
+

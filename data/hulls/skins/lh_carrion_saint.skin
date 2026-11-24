@@ -4,7 +4,7 @@
   "hullName": "Salvage Legion",
   "descriptionId": "lh_carrion_saint",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_carrion_saint.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_carrion_saint.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

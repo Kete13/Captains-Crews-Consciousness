@@ -4,7 +4,7 @@
   "hullName": "Survivor Monitor",
   "descriptionId": "lh_paper_tiger",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_paper_tiger.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_paper_tiger.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

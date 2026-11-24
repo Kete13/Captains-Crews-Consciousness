@@ -4,7 +4,7 @@
   "hullName": "Signal-Hunter Shrike",
   "descriptionId": "lh_quietus",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_quietus.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_quietus.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

@@ -4,7 +4,7 @@
   "hullName": "Tracker Wolf",
   "descriptionId": "lh_bloodhound",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_bloodhound.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_bloodhound.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

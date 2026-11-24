@@ -4,7 +4,7 @@
   "hullName": "Executioner Eradicator",
   "descriptionId": "lh_widowmaker",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_widowmaker.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_widowmaker.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

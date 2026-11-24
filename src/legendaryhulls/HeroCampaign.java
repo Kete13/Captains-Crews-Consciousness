@@ -37,6 +37,7 @@ public class HeroCampaign implements EveryFrameScript {
         elapsed+=Global.getSector().getClock().convertToDays(amount);
         if(elapsed<0.5f) return;
         elapsed=0f;
+        HeroLiveries.syncUnlocks();
         // Hero ships that were lost in battle leave a wreck that must stay recoverable.
         for(LocationAPI location:Global.getSector().getAllLocations()) {
             List<CustomCampaignEntityAPI> entities=location.getCustomEntities();
@@ -52,3 +53,4 @@ public class HeroCampaign implements EveryFrameScript {
         }
     }
 }
+
