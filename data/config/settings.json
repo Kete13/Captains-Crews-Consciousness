@@ -425,7 +425,8 @@
       "cc_portrait_103": "graphics/portraits/commandcrew/cc_103.png",
       "cc_portrait_104": "graphics/portraits/commandcrew/cc_104.png",
       "cc_portrait_105": "graphics/portraits/commandcrew/cc_105.png",
-      "cc_portrait_106": "graphics/portraits/commandcrew/cc_106.png"
+      "cc_portrait_106": "graphics/portraits/commandcrew/cc_106.png",
+      "lh_portrait_elian_voss": "graphics/portraits/legendaryhulls/elian_voss.png"
     },
     "kete_icons": {
       "kete_personality_chip": "graphics/notablecrews/icons/personality_chip.png",

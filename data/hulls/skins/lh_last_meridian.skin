@@ -1,0 +1,15 @@
+{
+  "baseHullId": "apogee",
+  "skinHullId": "lh_last_meridian",
+  "hullName": "The Last Meridian",
+  "descriptionId": "lh_last_meridian",
+  "tech": "Unique / Independent",
+  "spriteName": "graphics/ships/legendaryhulls/lh_last_meridian.png",
+  "incompatibleWithBaseHull": true,
+  "baseValueMult": 1.5,
+  "tags": [
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": []
+}
