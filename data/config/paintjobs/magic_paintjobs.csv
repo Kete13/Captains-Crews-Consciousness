@@ -1,3 +1,21 @@
 id,hullIds,name,paintjobFamily,spriteId,unlockedAutomatically,tags,unlockConditions,description
 ccc_red_ledger_battleworn,lh_red_ledger,Battle-Worn,,graphics/ships/legendaryhulls/paintjobs/lh_red_ledger_battleworn.png,true,,,Swept oxblood armour and exposed bracing rebuilt through Mateo Rook's private war.
 ccc_far_horizon_long_return,lh_far_horizon,The Long Return,,graphics/ships/legendaryhulls/paintjobs/lh_far_horizon_long_return.png,true,,,Rebuilt survey housings and salvaged expedition equipment from Lin Qadir's years beyond charted space.
+ccc_unbroken_character,lh_unbroken,Survivor's Plate,,graphics/ships/legendaryhulls/paintjobs/lh_unbroken_character.png,true,,,Interlocking survivor plates and exposed gold welds for Irena Voss's convoy shield.
+ccc_widows_wake_character,lh_widows_wake,Silver Web,,graphics/ships/legendaryhulls/paintjobs/lh_widows_wake_character.png,true,,,Charcoal emitter shells and silver conductors for Sable Okonkwo's electronic hunter.
+ccc_lamplighter_character,lh_lamplighter,Homeward Lights,,graphics/ships/legendaryhulls/paintjobs/lh_lamplighter_character.png,true,,,Protected carrier approaches and amber guidance details for Hana Imani's returning pilots.
+ccc_bloodhound_character,lh_bloodhound,Pursuit Rig,,graphics/ships/legendaryhulls/paintjobs/lh_bloodhound_character.png,true,,,Lean tracking shoulders and energy feeds for Esme Kade's relentless pursuit.
+ccc_headsman_character,lh_headsman,Final Cut,,graphics/ships/legendaryhulls/paintjobs/lh_headsman_character.png,true,,,Heavy focusing collars and power conduits for Darius Holt's finishing blow.
+ccc_dead_reckoning_character,lh_dead_reckoning,False Bearings,,graphics/ships/legendaryhulls/paintjobs/lh_dead_reckoning_character.png,true,,,Compass-like phase shells and bearing lines for Sevrin Vale's unsettling navigator.
+ccc_gilded_lie_character,lh_gilded_lie,Golden Entrance,,graphics/ships/legendaryhulls/paintjobs/lh_gilded_lie_character.png,true,,,Swept lacquered shell and open trusses for Seraphine Marr's theatrical Odyssey.
+ccc_hollow_crown_character,lh_hollow_crown,Exile's Regalia,,graphics/ships/legendaryhulls/paintjobs/lh_hollow_crown_character.png,true,,,Chipped navy-and-gold command bulwarks for Elias Corven's exiled flagship.
+ccc_last_laugh_character,lh_last_laugh,Last Exit,,graphics/ships/legendaryhulls/paintjobs/lh_last_laugh_character.png,true,,,Violet split-shell fairings for Juno Rask's improbable survivor.
+ccc_saint_elmo_character,lh_saint_elmo,Copper Storm,,graphics/ships/legendaryhulls/paintjobs/lh_saint_elmo_character.png,true,,,Copper buses and scorched capacitor housings for Elias Finch's electrical experiment.
+ccc_needle_character,lh_needle,Spatial Frame,,graphics/ships/legendaryhulls/paintjobs/lh_needle_character.png,true,,,Open calibration struts for Dr Silas Wren's delicate spatial prototype.
+ccc_black_ledger_character,lh_black_ledger,Director's Correction,,graphics/ships/legendaryhulls/paintjobs/lh_black_ledger_character.png,true,,,Severe corporate facets crossed by Octavian Rehn's crimson correction stripe.
+ccc_redacted_character,lh_redacted,Blank Record,,graphics/ships/legendaryhulls/paintjobs/lh_redacted_character.png,true,,,Nested temporal shells and erased contractor bars for Ilya Chen's covert intrusions.
+ccc_final_notice_character,lh_final_notice,Firm Delivery,,graphics/ships/legendaryhulls/paintjobs/lh_final_notice_character.png,true,,,Scarred blunt armour for Dax Mercer's former corporate debt enforcer.
+ccc_carrion_character,lh_carrion,Carrion Pattern,,graphics/ships/legendaryhulls/paintjobs/lh_carrion_character.png,true,,,Reinforced striker collars for Vesper Kade's armour-finishing Wolf.
+ccc_raven_character,lh_raven,Raven Pattern,,graphics/ships/legendaryhulls/paintjobs/lh_raven_character.png,true,,,Recessed emitter shoulders for Silas Venn's interference Wolf.
+ccc_jackdaw_character,lh_jackdaw,Jackdaw Pattern,,graphics/ships/legendaryhulls/paintjobs/lh_jackdaw_character.png,true,,,Light fairings for Mira Quill's nimble skimmer Wolf.
+ccc_magpie_character,lh_magpie,Magpie Pattern,,graphics/ships/legendaryhulls/paintjobs/lh_magpie_character.png,true,,,Tracking housings for Tamsin Grey's watchful point-defence Wolf.
