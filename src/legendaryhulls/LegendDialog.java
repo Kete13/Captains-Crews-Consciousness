@@ -40,7 +40,7 @@ public class LegendDialog implements InteractionDialogPlugin {
   else if(s.phase>=LegendState.READY&&CaptainText.hasItem(index)&&s.dataCore){say(CaptainText.PORT[index]);option(CaptainText.handoverOption(index),"handover");}
   else if(s.phase>=LegendState.READY){
    if(!LegendRecruitment.recruited(index)||(index==7&&!LegendRecruitment.recruited(8)))say(CaptainText.offer(index));
-   if(!LegendRecruitment.recruited(index))option(index==7&&!LegendRecruitment.recruited(8)?"Ask Esme Kade and Darius Holt to join you":"Ask "+CaptainRoster.NAMES[index]+" to join you","recruit");
+   if(!LegendRecruitment.recruited(index)&&!s.departed)option(index==7&&!LegendRecruitment.recruited(8)?"Ask Esme Kade and Darius Holt to join you":"Ask "+CaptainRoster.NAMES[index]+" to join you","recruit");
    if(index==7&&LegendRecruitment.recruited(7)&&!LegendRecruitment.recruited(8))option("Ask Darius Holt to join you","recruit_pair");
    if(LegendRecruitment.recruited(index)&&(index!=7||LegendRecruitment.recruited(8)))say(CaptainRoster.NAMES[index]+" is already serving in your fleet.");
   }
