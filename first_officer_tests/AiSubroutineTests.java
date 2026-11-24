@@ -24,7 +24,7 @@ public class AiSubroutineTests extends BridgeCrewTests {
  /** An AI core "captain". Distinct id per core, like a real core person. */
  static PersonAPI core(String id,String grade){
   final Map<String,Object> memory=new HashMap<String,Object>();
-  final MemoryAPI mem=proxy(MemoryAPI.class,(n,t,a)->{if(n.equals("get"))return memory.get(a[0]);if(n.equals("contains"))return memory.containsKey(a[0]);if(n.equals("set")){memory.put((String)a[0],a[1]);return null;}return null;});
+  final MemoryAPI mem=proxy(MemoryAPI.class,(n,t,a)->{if(n.equals("get"))return memory.get(a[0]);if(n.equals("contains"))return memory.containsKey(a[0]);if(n.equals("set")){memory.put((String)a[0],a[1]);return null;}if(n.equals("getFloat")){Object v=memory.get(a[0]);return v==null?0f:((Number)v).floatValue();}if(n.equals("unset")){memory.remove(a[0]);return null;}return null;});
   return proxy(PersonAPI.class,(n,t,a)->{if(n.equals("getId")||n.equals("getNameString"))return id;if(n.equals("isAICore"))return grade!=null;if(n.equals("getAICoreId"))return grade;if(n.equals("getMemoryWithoutUpdate"))return mem;return null;});
  }
  static CargoAPI cargo(){
@@ -339,15 +339,29 @@ public class AiSubroutineTests extends BridgeCrewTests {
   world();Ship s=autoShip("auto",core("auto_core","gamma_core"),true);days(1);AiSub.Record r=AiSub.find(s.api);r.subs.addAll(Arrays.asList("tactical","navigation","repair"));
   s.api.updateStats();MutableShipStatsAPI st=s.stats.api;
   close(st.getSuppliesPerMonth().getModifiedValue(),130,"three subroutines add 30 percent supply upkeep on an automated hull");
-  close(st.getMaxCombatReadiness().getModifiedValue()-100,.3f*Automated.MAX_CR_PENALTY,"Automation penalty reduced by 30 percent of its original amount");
-  s.api.updateStats();s.api.updateStats();close(st.getSuppliesPerMonth().getModifiedValue(),130,"reapplying never stacks upkeep");close(st.getMaxCombatReadiness().getModifiedValue()-100,.3f*Automated.MAX_CR_PENALTY,"reapplying never stacks the mitigation");
-  r.subs.remove(2);r.subs.remove(1);s.api.updateStats();close(st.getSuppliesPerMonth().getModifiedValue(),110,"one subroutine adds 10 percent upkeep");close(st.getMaxCombatReadiness().getModifiedValue()-100,.1f*Automated.MAX_CR_PENALTY,"one subroutine reduces the penalty by 10 percent");
+  close(st.getMaxCombatReadiness().getModifiedValue(),100,"the Automation CR penalty is left exactly as the game computes it");
+  s.api.updateStats();s.api.updateStats();close(st.getSuppliesPerMonth().getModifiedValue(),130,"reapplying never stacks upkeep");
+  r.subs.remove(2);r.subs.remove(1);s.api.updateStats();close(st.getSuppliesPerMonth().getModifiedValue(),110,"one subroutine adds 10 percent upkeep");
   close(AiSub.mitigation(9),.3f,"mitigation is capped at 30 percent");close(AiSub.upkeep(9),30,"upkeep is capped at three subroutines");close(AiSub.mitigation(0),0,"no subroutines, no mitigation");
-  float saved=Automated.MAX_CR_PENALTY;try{Automated.MAX_CR_PENALTY=-1f;r.subs.addAll(Arrays.asList("navigation","repair"));s.api.updateStats();ok(st.getMaxCombatReadiness().getModifiedValue()-100>=0-1e-6f&&st.getMaxCombatReadiness().getModifiedValue()-100<=1e-6f,"a bad penalty value can never turn the mitigation into an inverted effect");}finally{Automated.MAX_CR_PENALTY=saved;}
+  // Fleet automated ship points: the captain's multiplier is lowered, never stacked, and restored.
+  world();Ship pts=autoShip("pts",core("pts_core","gamma_core"),true);days(1);AiSub.Record pr=AiSub.find(pts.api);com.fs.starfarer.api.campaign.rules.MemoryAPI pm=pts.captain.getMemoryWithoutUpdate();
+  pm.set(AiSub.POINTS_MULT,.5f);pr.subs.addAll(Arrays.asList("tactical","navigation","repair"));AiSub.syncAutomationPoints();
+  close(pm.getFloat(AiSub.POINTS_MULT),.35f,"three subroutines cut the core's 0.5 points multiplier by 30 percent");AiSub.syncAutomationPoints();AiSub.syncAutomationPoints();close(pm.getFloat(AiSub.POINTS_MULT),.35f,"syncing again never stacks");
+  pr.subs.remove(2);AiSub.syncAutomationPoints();close(pm.getFloat(AiSub.POINTS_MULT),.4f,"one fewer subroutine gives back its share (two left: 20 percent)");
+  pr.subs.clear();AiSub.syncAutomationPoints();close(pm.getFloat(AiSub.POINTS_MULT),.5f,"no subroutines restores the original multiplier");ok(!pm.contains(AiSub.POINTS_ORIG),"nothing is left behind once restored");
+  // The core's flat points are scaled too, and restored.
+  world();Ship fv=autoShip("flatval",core("fv_core","gamma_core"),true);days(1);AiSub.find(fv.api).subs.addAll(Arrays.asList("tactical","navigation"));com.fs.starfarer.api.campaign.rules.MemoryAPI fm=fv.captain.getMemoryWithoutUpdate();fm.set(AiSub.POINTS_MULT,2f);fm.set(AiSub.POINTS_VALUE,10f);AiSub.syncAutomationPoints();
+  close(fm.getFloat(AiSub.POINTS_MULT),1.6f,"flat-value core: multiplier scaled by 20 percent");close(fm.getFloat(AiSub.POINTS_VALUE),8f,"flat-value core: flat points scaled by 20 percent");
+  AiSub.syncAutomationPoints();close(fm.getFloat(AiSub.POINTS_VALUE),8f,"flat points never stack");AiSub.find(fv.api).subs.clear();AiSub.syncAutomationPoints();close(fm.getFloat(AiSub.POINTS_MULT),2f,"multiplier restored");close(fm.getFloat(AiSub.POINTS_VALUE),10f,"flat points restored");
+  // A core with no multiplier at all counts as 1.
+  world();Ship nm=autoShip("nomult",core("nm_core","gamma_core"),true);days(1);AiSub.find(nm.api).subs.addAll(Arrays.asList("tactical"));AiSub.syncAutomationPoints();
+  com.fs.starfarer.api.campaign.rules.MemoryAPI nmm=nm.captain.getMemoryWithoutUpdate();close(nmm.getFloat(AiSub.POINTS_MULT),.9f,"a missing multiplier is treated as 1");AiSub.find(nm.api).subs.clear();AiSub.syncAutomationPoints();ok(!nmm.contains(AiSub.POINTS_MULT),"and is removed again when restored");
+  // Not automated: no effect.
+  world();Ship hum=aiShip("plainpts",core("plainpts_core","gamma_core"));days(1);AiSub.find(hum.api).subs.addAll(Arrays.asList("tactical"));AiSub.syncAutomationPoints();ok(!hum.captain.getMemoryWithoutUpdate().contains(AiSub.POINTS_MULT),"a non-automated hull's points are untouched");
   r.subs.clear();r.subs.addAll(Arrays.asList("tactical","navigation","repair"));
-  // Automated hull with no penalty gets upkeep but no mitigation.
+  // Automated hull with no penalty still gets upkeep.
   world();Ship noPen=autoShip("nopen",core("nopen_core","gamma_core"),false);days(1);AiSub.find(noPen.api).subs.addAll(Arrays.asList("tactical","navigation"));noPen.api.updateStats();
-  close(noPen.stats.api.getMaxCombatReadiness().getModifiedValue(),100,"no Automation penalty means nothing to mitigate");close(noPen.stats.api.getSuppliesPerMonth().getModifiedValue(),120,"upkeep still applies on an automated hull");
+  close(noPen.stats.api.getMaxCombatReadiness().getModifiedValue(),100,"CR is never touched");close(noPen.stats.api.getSuppliesPerMonth().getModifiedValue(),120,"upkeep still applies on an automated hull");
   // Ordinary hull: specialisation bonus only, upkeep and mitigation are automated-only.
   world();Ship plain=aiShip("plain",core("plain_core","gamma_core"));days(1);AiSub.find(plain.api).subs.addAll(Arrays.asList("tactical","navigation"));plain.api.updateStats();
   close(plain.stats.api.getSuppliesPerMonth().getModifiedValue(),100,"no upkeep on a non-automated hull");close(plain.stats.api.getMaxCombatReadiness().getModifiedValue(),100,"no mitigation on a non-automated hull");
@@ -367,7 +381,7 @@ public class AiSubroutineTests extends BridgeCrewTests {
   // Display and warning text.
   world();Ship d=autoShip("describe",core("describe_c","beta_core"),true);days(1);AiSub.find(d.api).subs.addAll(Arrays.asList("tactical","repair"));
   String all=String.join("\n",AiSub.describe(d.api));ok(all.contains("2/3")&&all.contains("Tactical Coordination")&&all.contains("(empty)")&&all.contains("Removing this core deactivates these subroutines and pauses development.")&&!all.contains("permanently")&&!all.contains("cannot be undone"),"description shows slots, bonuses and the deactivation notice, with no irreversible-loss warning");
-  ok(all.contains("Supply upkeep +20%")&&all.contains("reduced by 20%"),"description shows upkeep and Automation effects");
+  ok(all.contains("Supply upkeep +20%")&&all.contains("20% fewer automated ship points"),"description shows upkeep and Automation effects");
   ok(AiSub.describe(new Ship("hum",HullSize.CRUISER).api).isEmpty(),"no description for a human-captained ship");
  }
 

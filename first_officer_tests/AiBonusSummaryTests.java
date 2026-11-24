@@ -52,7 +52,7 @@ public class AiBonusSummaryTests extends AiPersonalityTests{
   ok(has(o2,"ECM rating +8.8")&&has(o2,"Phase cloak upkeep -17.5%")&&has(o2,"Supply consumption -14%")&&has(o2,"Fuel consumption -14%"),"omega figures are scaled by 1.75, points shown without a percent sign: "+o2);
   world();Ship au=autoShip("au",core("au_c","beta_core"),true);days(1);AiSub.find(au.api).subs.addAll(Arrays.asList("tactical","fighters"));
   List<String> a3=AiSub.bonusSummary(au.api);
-  ok(has(a3,"Supply upkeep +20%")&&a3.get(a3.size()-1).startsWith("Automation penalty reduced by 20%"),"an automated hull also shows its upkeep and Automation effects: "+a3);
+  ok(has(a3,"Supply upkeep +20%")&&a3.get(a3.size()-1).startsWith("Fleet automated ship points for this ship reduced by 20%"),"an automated hull also shows its upkeep and Automation effects: "+a3);
   String board=AiVarietyTests.read("src/kete/fo/CrewBoard.java");
   ok(board.contains("AiSub.bonusSummary(ship)")&&board.contains("Combined bonuses: "),"the AI Ships panel in Intel shows the summary for the selected ship");
  }
