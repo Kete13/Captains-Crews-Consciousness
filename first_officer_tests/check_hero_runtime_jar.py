@@ -6,7 +6,7 @@ p=argparse.ArgumentParser();p.add_argument('--jar',type=Path,default=r/'jars/Her
 with zipfile.ZipFile(args.jar) as jar:
  assert jar.testzip() is None,'Broken runtime jar'
  expected={
-  'legendaryhulls/HeroLiveries.class':(b'backfillOwnedShipsOnLoad',b'MagicLibBridge'),
+  'legendaryhulls/HeroLiveries.class':(b'syncUnlocks',b'MagicLibBridge'),
   'legendaryhulls/HeroLiveries$GraphicsLibBridge.class':(b'readTextureDataCSV',),
   'legendaryhulls/HeroLiveries$MagicLibBridge.class':(b'unlockPaintjob',b'isPaintjobUnlocked'),
   'legendaryhulls/HeroPlugin.class':(b'HeroLiveries',b'loadLighting'),
@@ -17,7 +17,8 @@ with zipfile.ZipFile(args.jar) as jar:
   data=jar.read(name)
   assert struct.unpack('>H',data[6:8])[0]==52,f'Wrong Java target for {name}'
   for ref in refs:assert ref in data,f'Stale bundled jar: {name} lacks {ref.decode()}'
+  assert b'backfillOwnedShipsOnLoad' not in data and b'unlockOwnedHero' not in data,f'Temporary ownership migration still bundled in {name}'
   assert b'java/lang/reflect/' not in data and b'getMethod' not in data and b'forName' not in data,f'Script-forbidden reflection in {name}'
  allowed_rule='com/fs/starfarer/api/impl/campaign/rulecmd/KeteBridgeCrew.class'
  assert not any(name.startswith(('org/magiclib/','org/dark/')) or (name.startswith('com/fs/') and name.endswith('.class') and name!=allowed_rule) or 'HeroLiveryTests' in name for name in jar.namelist()),'Runtime must not bundle API or test fixtures'
-print('PASS: bundled Java 8 jar contains load/recruitment hooks and ownership backfill; no reflection/API/test fixtures')
+print('PASS: bundled Java 8 jar contains load/recruitment hooks; temporary ownership backfill removed; no reflection/API/test fixtures')

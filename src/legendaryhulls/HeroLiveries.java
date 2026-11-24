@@ -37,7 +37,6 @@ public final class HeroLiveries {
         unlockWarning = false;
         migrateVariants();
         syncUnlocks();
-        backfillOwnedShipsOnLoad(); // TEMPORARY: remove after the old-save livery migration is confirmed.
     }
 
     /** Also catches existing saves and individually recruited group members. Unlocks remain install-wide. */
@@ -66,30 +65,6 @@ public final class HeroLiveries {
             warnUnlock(ex);
         }
         return false;
-    }
-
-    /** TEMPORARY old-save migration. Ownership alone suffices here, only on campaign load.
-     * Remove this method and its onGameLoad call once the player's save has been updated.
-     * No completion flag: absence of MagicLib must not consume the migration opportunity.
-     */
-    private static void backfillOwnedShipsOnLoad() {
-        if (Global.getSector() == null || !Global.getSettings().getModManager().isModEnabled("MagicLib")) return;
-        if (Global.getSector().getPlayerFleet() != null)
-            for (FleetMemberAPI member : Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy())
-                unlockOwnedHero(member);
-        if (Global.getSector().getEconomy() != null)
-            for (MarketAPI market : Global.getSector().getEconomy().getMarketsCopy())
-                for (SubmarketAPI sub : market.getSubmarketsCopy()) {
-                    if (!"storage".equals(sub.getSpecId()) || sub.getCargo() == null || sub.getCargo().getMothballedShips() == null) continue;
-                    for (FleetMemberAPI member : sub.getCargo().getMothballedShips().getMembersListCopy())
-                        unlockOwnedHero(member);
-                }
-    }
-
-    private static void unlockOwnedHero(FleetMemberAPI member) {
-        if (member == null || member.isFighterWing()) return;
-        int i = HeroCampaign.heroIndex(member.getHullSpec().getHullId());
-        if (i >= 0) unlock(i);
     }
 
     /** Remove obsolete redesign paintjob tags only; all unrelated paintjobs are retained. */

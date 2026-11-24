@@ -13,7 +13,7 @@ public class HeroLiveryTests {
   ShipVariantAPI variant=proxy(ShipVariantAPI.class,(m,a)->m.getName().equals("getTags")?new HashSet<String>():null);
   return proxy(FleetMemberAPI.class,(m,a)->m.getName().equals("getHullSpec")?spec:m.getName().equals("getVariant")?variant:null);
  }
- static void ownershipBackfill(){
+ static void ownershipDoesNotUnlock(){
   FleetDataAPI active=proxy(FleetDataAPI.class,(m,a)->m.getName().equals("getMembersListCopy")?Arrays.asList(ship("lh_red_ledger"),ship("conquest")):null);
   FleetDataAPI stored=proxy(FleetDataAPI.class,(m,a)->m.getName().equals("getMembersListCopy")?Arrays.asList(ship("lh_far_horizon"),ship("lh_red_ledger")):null);
   CargoAPI cargo=proxy(CargoAPI.class,(m,a)->m.getName().equals("getMothballedShips")?stored:null);
@@ -26,15 +26,17 @@ public class HeroLiveryTests {
   CampaignFleetAPI fleet=proxy(CampaignFleetAPI.class,(m,a)->m.getName().equals("getFleetData")?active:null);
   Global.setSector(proxy(SectorAPI.class,(m,a)->m.getName().equals("getPersistentData")?data:m.getName().equals("getPlayerFleet")?fleet:m.getName().equals("getEconomy")?economy:null));
   int before=MagicPaintjobManager.calls;
-  HeroLiveries.syncUnlocks();check(MagicPaintjobManager.calls==before,"ownership-only exception is not a periodic unlock");
-  magic=false;HeroLiveries.onGameLoad();check(MagicPaintjobManager.calls==before,"disabled library does not consume backfill");
+  HeroLiveries.syncUnlocks();check(MagicPaintjobManager.calls==before,"ownership alone does not unlock periodically");
+  magic=false;HeroLiveries.onGameLoad();check(MagicPaintjobManager.calls==before,"disabled library causes no unlock");
   magic=true;HeroLiveries.onGameLoad();
-  check(MagicPaintjobManager.unlocked.contains(HeroLiveries.paintjobId(2)),"fleet hero unlocked without recruitment state");
-  check(MagicPaintjobManager.unlocked.contains(HeroLiveries.paintjobId(4)),"stored hero unlocked without recruitment state");
+  check(!MagicPaintjobManager.unlocked.contains(HeroLiveries.paintjobId(2)),"fleet ownership alone no longer unlocks on load");
+  check(!MagicPaintjobManager.unlocked.contains(HeroLiveries.paintjobId(4)),"storage ownership alone no longer unlocks on load");
   check(!MagicPaintjobManager.unlocked.contains(HeroLiveries.paintjobId(5)),"ordinary base hull and market stock do not unlock hero livery");
-  check(MagicPaintjobManager.calls==before+2,"duplicate fleet/storage copies unlock once");
-  check(!LegendRecruitment.recruited(2)&&!LegendRecruitment.state(2).shipGranted,"backfill does not alter recruitment or ship rewards");
-  HeroLiveries.onGameLoad();check(MagicPaintjobManager.calls==before+2,"ownership backfill idempotent on reload");
+  check(MagicPaintjobManager.calls==before,"unrecruited owned copies do not grant new unlocks");
+  check(!LegendRecruitment.recruited(2)&&!LegendRecruitment.state(2).shipGranted,"ownership checks do not alter recruitment or ship rewards");
+  MagicPaintjobManager.unlocked.add(HeroLiveries.paintjobId(2));MagicPaintjobManager.unlocked.add(HeroLiveries.paintjobId(4));
+  HeroLiveries.onGameLoad();check(MagicPaintjobManager.unlocked.contains(HeroLiveries.paintjobId(2))&&MagicPaintjobManager.unlocked.contains(HeroLiveries.paintjobId(4)),"previously earned ownership-migration unlocks remain unlocked");
+  check(MagicPaintjobManager.calls==before,"reload does not repeat removed migration");
  }
  static void restrictedLoader(boolean withoutLibraries)throws Exception {
   final int[] rejected={0};
@@ -57,7 +59,7 @@ public class HeroLiveryTests {
    Class<?> type=loader.loadClass("legendaryhulls.HeroLiveries");
    type.getMethod("loadLighting").invoke(null);type.getMethod("onGameLoad").invoke(null);
    check(rejected[0]==0,withoutLibraries?"disabled integrations do not resolve absent libraries":"script-loaded integration does not resolve reflection");
-   if(!withoutLibraries){check(MagicPaintjobManager.calls==5,"restricted loader executes recruitment and fleet/storage unlocks");check(TextureData.loaded!=null,"restricted loader registers lighting");}
+   if(!withoutLibraries){check(MagicPaintjobManager.calls==3,"restricted loader executes normal recruitment unlocks only");check(TextureData.loaded!=null,"restricted loader registers lighting");}
   }
  }
  public static void main(String[] args)throws Exception{
@@ -78,7 +80,7 @@ public class HeroLiveryTests {
   ShipVariantAPI variant=proxy(ShipVariantAPI.class,(m,a)->{if(m.getName().equals("getTags"))return tags;if(m.getName().equals("removeTag"))tags.remove(a[0]);if(m.getName().equals("removePermaMod"))mods.remove(a[0]);return null;});
   HeroLiveries.clearObsoletePaintjob(variant);check(tags.isEmpty()&&mods.isEmpty(),"obsolete saved redesign tag removed");
   tags.add("ML_paintjob-thirdparty_custom");mods.add("ML_skinSwap");HeroLiveries.clearObsoletePaintjob(variant);check(tags.contains("ML_paintjob-thirdparty_custom")&&mods.contains("ML_skinSwap"),"other paintjobs preserved");
-  ownershipBackfill();
+  ownershipDoesNotUnlock();
   restrictedLoader(false);restrictedLoader(true);
   System.out.println("PASS: "+checks+" hero livery checks");
  }
