@@ -4,7 +4,7 @@
   "hullName": "Mnemonic Harbinger",
   "descriptionId": "lh_last_witness",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_last_witness.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_last_witness.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

@@ -4,7 +4,7 @@
   "hullName": "Predictive Paragon",
   "descriptionId": "lh_pale_equation",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_pale_equation.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_pale_equation.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

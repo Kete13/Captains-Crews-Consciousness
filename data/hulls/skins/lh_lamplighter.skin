@@ -4,7 +4,7 @@
   "hullName": "Veteran Heron",
   "descriptionId": "lh_lamplighter",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_lamplighter.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_lamplighter.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

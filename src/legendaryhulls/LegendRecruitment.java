@@ -55,7 +55,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   PersonAPI p=person(i);p.setFaction(player.getFaction().getId());p.setFleet(player);data.addOfficer(p);s.phase=LegendState.RECRUITED;remove(s.contact);s.contact=null;
   for(LocationAPI loc:Global.getSector().getAllLocations())for(CampaignFleetAPI f:loc.getFleets())if(f!=player&&!f.isPlayerFleet())
    for(FleetMemberAPI m:f.getFleetData().getMembersListCopy())if(CaptainRoster.index(m.getCaptain())==i){m.setCaptain(null);CaptainTransfer.update(m);}
-  dropGuest(state(job(i)),player);s.joinedUnassigned=false;s.shipGranted=grantShip(i,p);syncLimit();s.dataCore=false;kete.fo.NamedCrew.recruitedWith(i);
+  dropGuest(state(job(i)),player);s.joinedUnassigned=false;s.shipGranted=grantShip(i,p);HeroLiveries.syncUnlocks();syncLimit();s.dataCore=false;kete.fo.NamedCrew.recruitedWith(i);
   return true;
  }
  /** Explicit debug action: skips the commission and officer cap, but retains unique reward checks. */
@@ -359,4 +359,5 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   for(FleetMemberAPI m:((CampaignFleetAPI)d.getInteractionTarget()).getFleetData().getMembersListCopy()){int i=CaptainRoster.index(m.getCaptain());if(i>=0&&!recruited(i)){LegendFleetWrapper wrapper=new LegendFleetWrapper(d.getPlugin(),i);d.setPlugin(wrapper);wrapper.bind(d);return;}}
  }
 }
+
 

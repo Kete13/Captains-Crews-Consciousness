@@ -4,7 +4,7 @@
   "hullName": "Shrouded Doom",
   "descriptionId": "lh_dead_reckoning",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_dead_reckoning.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_dead_reckoning.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

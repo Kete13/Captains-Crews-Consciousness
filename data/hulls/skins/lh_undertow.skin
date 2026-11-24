@@ -4,7 +4,7 @@
   "hullName": "Siege Manticore",
   "descriptionId": "lh_undertow",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_undertow.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_undertow.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

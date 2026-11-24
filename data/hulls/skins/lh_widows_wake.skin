@@ -4,7 +4,7 @@
   "hullName": "Custom Omen",
   "descriptionId": "lh_widows_wake",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_widows_wake.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_widows_wake.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

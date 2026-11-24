@@ -4,7 +4,7 @@
   "hullName": "Network Buffalo",
   "descriptionId": "lh_dead_drop",
   "tech": "Unique / The Ghost Convoy",
-  "spriteName": "graphics/ships/legendaryhulls/lh_dead_drop.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_dead_drop.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

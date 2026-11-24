@@ -4,7 +4,7 @@
   "hullName": "Courier Kite",
   "descriptionId": "lh_needles_eye",
   "tech": "Unique / The Ghost Convoy",
-  "spriteName": "graphics/ships/legendaryhulls/lh_needles_eye.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_needles_eye.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [
