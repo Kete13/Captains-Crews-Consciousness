@@ -31,7 +31,7 @@ public final class OfficerRow {
         case FLIGHT:return "+5% fighter/bomber damage";case SIGNALS:return "-5% sensor profile";
         case PURSUIT:return "+5% pursuit speed";case GROUND:return "+10 raid ground support";
         case FLIGHT_DECK:return "-5% fighter replacement time";case JUMP:return "-5% fuel consumption";
-        case SURGEON:return "-10% ship/fighter crew losses";case STEWARD:return "+5% CR recovery rate";
+        case SURGEON:return "-10% ship/fighter crew losses";case STEWARD:return "+5% CR recovery rate";case EPIDEMIOLOGIST:return "-10% non-combat crew losses (fleet)";case COMBAT_MEDIC:return "-10% raid marine casualties (fleet)";case FLIGHT_SURGEON:return "-20% fighter crew losses (this carrier)";
         case BALLISTICS:return "+5% projectile velocity";case MISSILES:return "+5% missile ammo";case FIRE_CONTROL:return "+5 pp autofire accuracy";
         case CHIEF_ENGINEER:return "-10% malfunction chance";case SHIELDS:return "-3% shield damage taken";case REPAIRS:return "-5% component repair time";
         case EXECUTIVE:return "+5% peak-performance time";case EW:return "+1 pp ECM contribution";case SENSORS:return "+5% sensor strength";case CARGO:return "+5% cargo capacity";case HANGAR:return "+5% fighter hull";

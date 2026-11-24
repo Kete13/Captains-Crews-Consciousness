@@ -65,7 +65,7 @@ public final class CrewAutoAssign {
    double bays=Math.max(0,s.getNumFighterBays().getModifiedValue()),bombers=0;List<String> wings=m.getVariant().getWings();if(wings!=null)for(int i=0;i<wings.size();i++){FighterWingSpecAPI w=m.getVariant().getWing(i);if(w!=null&&w.getRole()==WingRole.BOMBER)bombers++;}
    for(Role r:Role.values())fit[r.ordinal()]=1;
    put(Role.GUNNERY,armed);put(Role.TACTICAL,pd);put(Role.BALLISTICS,projectiles);put(Role.MISSILES,magazines);put(Role.MISSILE_SPECIALIST,missiles);put(Role.FIRE_CONTROL,armed*Math.max(0,1-s.getAutofireAimAccuracy().getModifiedValue()));
-   put(Role.FLIGHT,bays);put(Role.FLIGHT_DECK,bays);put(Role.HANGAR,bays);put(Role.STRIKE_COORDINATOR,bombers);
+   put(Role.FLIGHT,bays);put(Role.FLIGHT_DECK,bays);put(Role.HANGAR,bays);put(Role.FLIGHT_SURGEON,bays);put(Role.STRIKE_COORDINATOR,bombers);
    put(Role.SHIELDS,shields?Math.max(0,h.getBaseShieldFluxPerDamageAbsorbed()):0);put(Role.SHIELD_TECHNICIAN,shields?Math.max(0,s.getShieldUpkeepMult().getModifiedValue()):0);
    put(Role.PHASE_SYSTEMS,h.isPhase()?1:0);put(Role.ENGINEERING,h.getFluxDissipation());put(Role.REACTOR_SPECIALIST,h.getFluxCapacity()+h.getFluxDissipation());put(Role.DAMAGE_CONTROL,h.getArmorRating());put(Role.DAMAGE_CONTROL_CHIEF,h.getHitpoints());
    put(Role.CHIEF_ENGINEER,Math.max(0,s.getWeaponMalfunctionChance().getModifiedValue())+Math.max(0,s.getEngineMalfunctionChance().getModifiedValue()));

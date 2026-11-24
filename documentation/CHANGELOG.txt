@@ -1,9 +1,10 @@
-0.25.0 (proposed, not yet released) - Commander Elian Voss
+0.25.0 (proposed, not yet released) - Commander Elian Voss and Medical roles
 - New notable captain (#78): Commander Elian Voss and her unique Apogee, The Last Meridian. Steady; level 5 build with the Dead Reckoning signature skill.
 - Dead Reckoning: after 6 seconds without firing or taking damage, the ship gains +20% sight range and steadier aim until it next attacks; that first hit spoils the target's accuracy for 3 seconds.
 - The Last Meridian carries the Survey Crest (+10% sensor strength) and is always recoverable like the other hero ships.
 - Recruitment commission "Where the Compass Breaks": recover the records from an abandoned survey probe, find the damaged Last Meridian, win Voss's trust by recovering her survey shuttle, investigate the anomalous beacon, then defend her ship against the automated fleet it wakes. A retreat never counts; the Last Meridian fights beside you.
 - Voss is not signed off yet; the mission has had automated checks only. The small command crew and any extra paintjob from the issue are not included.
+- Three new Medical and Personnel roles (#34): Epidemiologist (-10% crew lost in non-combat events such as hazardous salvage, whole fleet), Combat medic (-10% marine casualties in planetary raids, whole fleet) and Flight surgeon (-20% crew losses among the assigned carrier's fighter wings, carrier only). They scale with advancement like the other roles; the one-Medical-officer-per-ship rule is unchanged. Rehabilitation, Trauma Surgeon and Xenomedic roles were dropped or deferred in review.
 
 0.24.0 - Recovered personalities, clearer AI screens and automated points
 - Enemy AI personalities can be recovered (#79): a defeated enemy AI captain with a personality may leave a Personality Chip in the salvage (Gamma 15%, Beta 25%, Alpha and above 40%; set in the mod menu). Right-click the chip in cargo to add the personality to your roster. One roll per captain, named story cores never drop one, and no core or subroutines come with it.
