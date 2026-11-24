@@ -45,6 +45,7 @@ lh_sig_carrion,First to Feed,20042,0,0,,Energy weapon firing flux decreases by 5
 lh_sig_raven,Quiet Interference,20043,0,0,,EMP damage increases by 10 percent.,Kete,TRUE,,,npc_only,graphics/hullmods/lh_crows_crest.png,
 lh_sig_jackdaw,Narrow Margins,20044,0,0,,Turning and turn acceleration increase by 15 percent.,Kete,TRUE,,,npc_only,graphics/hullmods/lh_crows_crest.png,
 lh_sig_magpie,Watchful Wing,20045,0,0,,Peak combat performance time increases by 10 percent.,Kete,TRUE,,,npc_only,graphics/hullmods/lh_crows_crest.png,
+lh_sig_dead_reckoning,Dead Reckoning,20046,0,0,,"After a quiet spell the ship reads the field better, and its first hit spoils the target's aim.",Kete,TRUE,,,npc_only,graphics/hullmods/crest_lh_last_meridian.png,
 nc_sig_nadia_serrat,Walking the Decks,21000,0,0,,Unique shipboard Command Crew signature.,Kete,TRUE,,,npc_only,graphics/portraits/notablecrews/nadia_serrat.png,
 nc_sig_oren_tal,Borrowed Hands,21001,0,0,,Unique shipboard Command Crew signature.,Kete,TRUE,,,npc_only,graphics/portraits/notablecrews/oren_tal.png,
 nc_sig_yara_sen,Patient Listener,21002,0,0,,Unique shipboard Command Crew signature.,Kete,TRUE,,,npc_only,graphics/portraits/notablecrews/yara_sen.png,

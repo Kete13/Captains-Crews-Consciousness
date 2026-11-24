@@ -11,5 +11,8 @@
     "lh_hero",
     "no_bp_drop"
   ],
-  "builtInMods": []
+  "builtInMods": [
+    "lh_survey_crest",
+    "lh_ship_of_legend"
+  ]
 }

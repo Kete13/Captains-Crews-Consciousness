@@ -24,6 +24,7 @@ public class LegendIntel extends BaseIntelPlugin implements CrewIntelContent {
   if(s.phase==LegendState.RETURN)return "Go to any port and speak with "+CaptainRoster.NAMES[index]+".";
   if(s.phase==LegendState.ACTIVE&&index==28&&s.records==2)return "Evacuate prisoners — 20 fuel required";
   if(s.phase==LegendState.ACTIVE&&FiveMissions.isNew(index)&&(s.records==2||index==27&&s.records==4))return "Battle complete — return to the objective";
+  if(s.phase==LegendState.ACTIVE&&VossMission.is(index)&&s.records==5)return "Battle complete — return to the Last Meridian";
   if(s.phase==LegendState.ACTIVE)return "Active: "+LegendRecruitment.where(index,s)+".";
   return LegendRecruitment.locked(index)?"Contact lost for now.":"Offer not yet accepted.";
  }

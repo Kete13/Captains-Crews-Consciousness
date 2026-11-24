@@ -9,6 +9,8 @@ public class NewLegends extends BaseHullMod {
   if ("lh_silent_running".equals(id)) {
    stats.getPhaseCloakUpkeepCostBonus().modifyMult(id,0.75f);
    stats.getPeakCRDuration().modifyPercent(id,20f);
+  } else if ("lh_survey_crest".equals(id)) {
+   stats.getSensorStrength().modifyPercent(id,10f);
   } else if ("lh_royal_charter".equals(id)) {
    stats.getCargoMod().modifyPercent(id,20f);
    stats.getMaxBurnLevel().modifyFlat(id,1f);
