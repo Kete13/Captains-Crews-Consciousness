@@ -419,7 +419,13 @@
       "kcp_annex_07": "graphics/portraits/mpv/annex/annex_07.png",
       "kcp_annex_08": "graphics/portraits/mpv/annex/annex_08.png",
       "kcp_annex_09": "graphics/portraits/mpv/annex/annex_09.png",
-      "kcp_annex_10": "graphics/portraits/mpv/annex/annex_10.png"
+      "kcp_annex_10": "graphics/portraits/mpv/annex/annex_10.png",
+      "cc_portrait_101": "graphics/portraits/commandcrew/cc_101.png",
+      "cc_portrait_102": "graphics/portraits/commandcrew/cc_102.png",
+      "cc_portrait_103": "graphics/portraits/commandcrew/cc_103.png",
+      "cc_portrait_104": "graphics/portraits/commandcrew/cc_104.png",
+      "cc_portrait_105": "graphics/portraits/commandcrew/cc_105.png",
+      "cc_portrait_106": "graphics/portraits/commandcrew/cc_106.png"
     },
     "kete_icons": {
       "kete_personality_chip": "graphics/notablecrews/icons/personality_chip.png",

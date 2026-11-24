@@ -400,6 +400,24 @@
   {
    "path": "graphics/portraits/commandcrew/cc_100.png",
    "gender": "female"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_101.png"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_102.png"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_103.png"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_104.png"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_105.png"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_106.png"
   }
  ]
 }
