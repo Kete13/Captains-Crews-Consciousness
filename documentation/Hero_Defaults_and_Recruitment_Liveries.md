@@ -18,7 +18,7 @@ GraphicsLib consumes the normal maps registered by hero hull ID in `data/lights/
 
 ## Recruitment and saves
 
-After a successful individual recruitment, `HeroLiveries.syncUnlocks()` unlocks that captain's old livery through MagicLib. Both recruitment and a granted/already-owned hero ship are required. Group partners unlock independently, not when only the leader joins. Existing saves are checked on load and periodically, including prior grants whose ships were later lost. The existing `shipGranted` flag is the historical evidence; an already-owned ship covers recruit/grant deduplication. No encounter-only, mission-acceptance or ordinary ownership unlock.
+After a successful individual recruitment, `HeroLiveries.syncUnlocks()` unlocks that captain's old livery through MagicLib. Both recruitment and a granted/already-owned hero ship are required. Group partners unlock independently, not when only the leader joins. Existing saves are checked on load and periodically, including prior grants whose ships were later lost. The existing `shipGranted` flag is the historical evidence; an already-owned ship covers recruit/grant deduplication. The normal ongoing rule does not unlock from encounters, mission acceptance or ownership alone. The temporary load-only backfill below is an explicit exception for the existing save.
 
 MagicLib remains optional. Unlocks follow its existing install-wide persistence, so starting a new save does not relock an earned livery. The sync retries if MagicLib is later enabled. No library classes are linked at compile time. The 47 rewards refer only to base hull IDs and retain ordinary removable paintjob behavior.
 
@@ -44,3 +44,12 @@ Suggested release version: **0.25.0**, from current 0.24.0. No version bump appl
 Starsector also requests phase glow textures implicitly beside each selected phase sprite, using `_glow1.png` and `_glow2.png`. Moving the three phase hero sprites into `redesigns/` omitted these dependencies and caused a startup failure at `lh_last_laugh_glow1.png`. The existing six Last Laugh, Dead Reckoning and Last Witness companion files are now copied unchanged into the new sprite directory. Their canvases match their respective ship sprites. No Java rebuild is needed for this asset correction.
 
 The preparation tool retains companions on regeneration. `check_phase_glows.py`, also invoked by `check_hero_liveries.py`, checks all six expected files, PNG decoding, RGBA format, matching canvas dimensions and unchanged source effects. It additionally discovers other companion files when new hulls are redesigned. A negative test removing Last Laugh's first glow correctly reproduces a validator failure. This fixes the missing-resource omission; actual phase-effect appearance still requires an in-game check.
+
+
+## Temporary ownership backfill on load
+
+For the current old-save migration, `onGameLoad()` calls the isolated `backfillOwnedShipsOnLoad()` helper after ordinary recruitment sync. It scans hero hull IDs in the player fleet and market storage and unlocks each original livery even when `LegendState` has no recruitment/grant record. Ordinary base ships and ships for sale are excluded. Duplicate copies and repeated loads are idempotent. It does not modify captain recruitment, missions, rewards or ownership. MagicLib retains the earned unlocks install-wide. No completion flag is written when MagicLib is absent.
+
+This ownership exception runs **only on load**, not during periodic campaign updates. Once the player's existing save has received the unlocks, remove the marked temporary call, helper and its private `unlockOwnedHero` adapter; keep the normal recruitment unlock path.
+
+Focused JVM harness now passes 25 checks, including fleet/storage ownership without recruitment records, ordinary hull and market-stock exclusion, duplicate copies, absent-library retry, reload persistence and no recruitment-state mutation.
