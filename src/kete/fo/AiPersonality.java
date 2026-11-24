@@ -333,12 +333,18 @@ public final class AiPersonality {
   * Enforces: one ship per personality; the core must still be present and of the personality's type; a lost ship returns its
   * personality to the roster (after repeated checks); the overlay is reapplied. Never deletes a personality.
   */
- public static void reconcile(){
+ public static void reconcile(){reconcile(true);}
+ /**
+  * @param settled false while the game is paused (fleet, refit and other core screens). A ship being dragged in the fleet view is
+  *   briefly missing or captainless, so a paused observation never detaches a personality, drops a service counter or counts a
+  *   ship as lost; those are judged only as campaign time passes.
+  */
+ public static void reconcile(boolean settled){
   State s=state();if(s==null||!Plugin.fleetReady())return;
   migrateLegacy();
   // 0. Service counters of cores that are gone, or that now wear a personality.
   Set<String> present=new HashSet<String>();for(FleetMemberAPI m:Plugin.members())if(AiSub.eligibleShip(m)&&on(m)==null)present.add(m.getCaptain().getId());
-  Iterator<Watch> wit=s.watches.iterator();while(wit.hasNext())if(!present.contains(wit.next().person))wit.remove();
+  if(settled){Iterator<Watch> wit=s.watches.iterator();while(wit.hasNext())if(!present.contains(wit.next().person))wit.remove();}
   // 1. Active personalities.
   for(Person p:s.people){
    if(!ACTIVE.equals(p.status))continue;
@@ -347,6 +353,7 @@ public final class AiPersonality {
     p.missing=0;p.shipName=m.getShipName();PersonAPI core=m.getCaptain();
     boolean worn=AiSub.eligibleCore(core)&&p.id.equals(memo(core,MEMO))&&p.coreType.equals(core.getAICoreId());
     if(worn){apply(p,core);continue;}
+    if(!settled)continue;// maybe mid-drag in the fleet view: decide once time passes
     // Core removed or replaced: the personality is detached, never lost. A replaced core is a fresh person, so nothing to restore.
     release(p,core,"Detached from "+m.getShipName()+" (core removed or changed).");
     AiSub.tell("AI Personality: "+p.name+" detached from "+m.getShipName()+" and returned to the roster.");
@@ -355,6 +362,7 @@ public final class AiPersonality {
    }
    int where=storage.apply(p.shipId);
    if(where==AiSub.NOT_FOUND){
+    if(!settled)continue;
     if(++p.missing<MISSING_LIMIT)continue;
     p.status=ROSTER;p.shipId=null;p.missing=0;note(p,"Ship lost; returned to the roster.");
     AiSub.tell("AI Personality: "+p.name+" survived the loss of "+(p.shipName==null?"its ship":p.shipName)+" and is back on the roster.");
