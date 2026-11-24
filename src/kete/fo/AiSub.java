@@ -386,31 +386,41 @@ public class AiSub {
  // ---- effects -------------------------------------------------------------------------------
  static final String AUTOMATION="kete_ai_automation",UPKEEP="kete_ai_upkeep";
  /** The core captain's own multiplier on the fleet "automated ship points" its ship costs (vanilla key); 0 or missing means 1. */
- public static final String POINTS_MULT="$autoPointsMult",POINTS_ORIG="$kete_aps_orig";
+ public static final String POINTS_MULT="$autoPointsMult",POINTS_VALUE="$autoPointsValue",POINTS_ORIG="$kete_aps_orig",VALUE_ORIG="$kete_aps_value_orig";
  /**
-  * Subroutines lower the fleet automated ship points an AI-cored automated hull costs (the Automated Ships skill's
-  * threshold): the captain's {@code $autoPointsMult} is the original times (1 - mitigation). The original is kept in memory and
-  * restored when the ship has no active subroutines (core removed, set inactive), so nothing is permanent and it never stacks.
+  * The Automated Ships skill counts, for each automated hull with a penalty, {@code round(deploymentCost * captain.$autoPointsMult)}
+  * (a missing or 0 multiplier counts as 1) plus the captain's flat {@code $autoPointsValue}. Subroutines lower BOTH of the core's
+  * numbers by the mitigation, keeping the originals in memory and restoring them when the ship has no active subroutines
+  * (core removed, set inactive), so nothing is permanent and it never stacks. When anything changed, the fleet is re-synced so the
+  * skill's cached bonus is recomputed.
   */
  public static void syncAutomationPoints(){
   if(Global.getSector()==null||!Plugin.fleetReady())return;
+  boolean changed=false;
   for(FleetMemberAPI m:Plugin.members()){
    PersonAPI c=m.getCaptain();if(c==null||c.getMemoryWithoutUpdate()==null)continue;
    boolean has=c.getMemoryWithoutUpdate().contains(POINTS_ORIG);
    if(!has&&!eligibleShip(m))continue;
-   applyPoints(c.getMemoryWithoutUpdate(),eligibleShip(m)&&Misc.isAutomated(m)?count(m):0);
+   changed|=applyPoints(c.getMemoryWithoutUpdate(),eligibleShip(m)&&Misc.isAutomated(m)?count(m):0);
   }
+  if(changed){try{com.fs.starfarer.api.campaign.CampaignFleetAPI f=Global.getSector().getPlayerFleet();if(f!=null&&f.getFleetData()!=null){f.getFleetData().setSyncNeeded();f.getFleetData().syncIfNeeded();}}catch(RuntimeException ignored){/* the next natural sync will refresh it */}}
  }
- static void applyPoints(com.fs.starfarer.api.campaign.rules.MemoryAPI mem,int subs){
+ /** Returns true when the captain's numbers changed. */
+ static boolean applyPoints(com.fs.starfarer.api.campaign.rules.MemoryAPI mem,int subs){
   if(subs>0){
-   if(!mem.contains(POINTS_ORIG))mem.set(POINTS_ORIG,mem.contains(POINTS_MULT)?mem.getFloat(POINTS_MULT):0f);
+   if(!mem.contains(POINTS_ORIG)){mem.set(POINTS_ORIG,mem.contains(POINTS_MULT)?mem.getFloat(POINTS_MULT):0f);mem.set(VALUE_ORIG,mem.contains(POINTS_VALUE)?mem.getFloat(POINTS_VALUE):0f);}
    float base=mem.getFloat(POINTS_ORIG);if(base<=0)base=1f;
-   mem.set(POINTS_MULT,base*(1f-mitigation(subs)));
-  }else if(mem.contains(POINTS_ORIG)){
-   float orig=mem.getFloat(POINTS_ORIG);
-   if(orig>0)mem.set(POINTS_MULT,orig);else mem.unset(POINTS_MULT);
-   mem.unset(POINTS_ORIG);
+   float keep=1f-mitigation(subs),mult=base*keep,value=mem.getFloat(VALUE_ORIG)*keep;
+   boolean same=mem.contains(POINTS_MULT)&&Math.abs(mem.getFloat(POINTS_MULT)-mult)<1e-6f&&Math.abs(mem.getFloat(POINTS_VALUE)-value)<1e-6f;
+   mem.set(POINTS_MULT,mult);if(mem.getFloat(VALUE_ORIG)>0||mem.contains(POINTS_VALUE))mem.set(POINTS_VALUE,value);
+   return !same;
   }
+  if(!mem.contains(POINTS_ORIG))return false;
+  float orig=mem.getFloat(POINTS_ORIG),origValue=mem.getFloat(VALUE_ORIG);
+  if(orig>0)mem.set(POINTS_MULT,orig);else mem.unset(POINTS_MULT);
+  if(origValue>0)mem.set(POINTS_VALUE,origValue);else if(mem.contains(POINTS_VALUE))mem.unset(POINTS_VALUE);
+  mem.unset(POINTS_ORIG);mem.unset(VALUE_ORIG);
+  return true;
  }
  /** Total fraction of the automated ship points removed for n subroutines. Never exceeds the cap. */
  public static float mitigation(int n){return Math.max(0,Math.min(MAX_MITIGATION,mitigationPercent()/100f*n));}

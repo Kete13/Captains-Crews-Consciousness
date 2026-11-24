@@ -344,6 +344,10 @@ public class AiSubroutineTests extends BridgeCrewTests {
   close(pm.getFloat(AiSub.POINTS_MULT),.35f,"three subroutines cut the core's 0.5 points multiplier by 30 percent");AiSub.syncAutomationPoints();AiSub.syncAutomationPoints();close(pm.getFloat(AiSub.POINTS_MULT),.35f,"syncing again never stacks");
   pr.subs.remove(2);AiSub.syncAutomationPoints();close(pm.getFloat(AiSub.POINTS_MULT),.4f,"one fewer subroutine gives back its share (two left: 20 percent)");
   pr.subs.clear();AiSub.syncAutomationPoints();close(pm.getFloat(AiSub.POINTS_MULT),.5f,"no subroutines restores the original multiplier");ok(!pm.contains(AiSub.POINTS_ORIG),"nothing is left behind once restored");
+  // The core's flat points are scaled too, and restored.
+  world();Ship fv=autoShip("flatval",core("fv_core","gamma_core"),true);days(1);AiSub.find(fv.api).subs.addAll(Arrays.asList("tactical","navigation"));com.fs.starfarer.api.campaign.rules.MemoryAPI fm=fv.captain.getMemoryWithoutUpdate();fm.set(AiSub.POINTS_MULT,2f);fm.set(AiSub.POINTS_VALUE,10f);AiSub.syncAutomationPoints();
+  close(fm.getFloat(AiSub.POINTS_MULT),1.6f,"flat-value core: multiplier scaled by 20 percent");close(fm.getFloat(AiSub.POINTS_VALUE),8f,"flat-value core: flat points scaled by 20 percent");
+  AiSub.syncAutomationPoints();close(fm.getFloat(AiSub.POINTS_VALUE),8f,"flat points never stack");AiSub.find(fv.api).subs.clear();AiSub.syncAutomationPoints();close(fm.getFloat(AiSub.POINTS_MULT),2f,"multiplier restored");close(fm.getFloat(AiSub.POINTS_VALUE),10f,"flat points restored");
   // A core with no multiplier at all counts as 1.
   world();Ship nm=autoShip("nomult",core("nm_core","gamma_core"),true);days(1);AiSub.find(nm.api).subs.addAll(Arrays.asList("tactical"));AiSub.syncAutomationPoints();
   com.fs.starfarer.api.campaign.rules.MemoryAPI nmm=nm.captain.getMemoryWithoutUpdate();close(nmm.getFloat(AiSub.POINTS_MULT),.9f,"a missing multiplier is treated as 1");AiSub.find(nm.api).subs.clear();AiSub.syncAutomationPoints();ok(!nmm.contains(AiSub.POINTS_MULT),"and is removed again when restored");
