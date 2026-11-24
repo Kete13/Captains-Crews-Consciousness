@@ -100,7 +100,7 @@ public class LegendDialog implements InteractionDialogPlugin {
     say("They cannot join right now.");show();return;
    }
    boolean ok=LegendRecruitment.recruit(who);
-   if(!ok){say("This captain has already joined, or their recruitment conditions are not yet fulfilled.");show();return;}
+   if(!ok){say(LegendRecruitment.atHeroLimit()&&!LegendRecruitment.recruited(who)?"You already command the maximum number of notable captains your settings allow ("+LegendRecruitment.heroLimit()+").":"This captain has already joined, or their recruitment conditions are not yet fulfilled.");show();return;}
    String joined=LegendRecruitment.state(who).shipGranted?CaptainRoster.NAMES[who]+" has joined your fleet and taken command of "+HeroCampaign.NAME[who]+" ("+CaptainText.CLASS[who]+").":CaptainRoster.NAMES[who]+" has joined your fleet. You already own "+HeroCampaign.NAME[who]+", so no second hull is issued.";
    if(LegendRecruitment.state(who).joinedUnassigned)joined=CaptainRoster.NAMES[who]+" has joined as an unassigned captain. Their ship is available, but your captain roster is full; assign a command later.";
    say(joined);GroupMissions.ledgerMeeting(dialog);say("Signature ability: "+CaptainRoster.SIGNATURE[who]+". "+CaptainRoster.EFFECT[who]);Global.getSector().getCampaignUI().addMessage(joined);

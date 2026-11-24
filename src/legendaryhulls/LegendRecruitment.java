@@ -17,22 +17,29 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   Map<Integer,LegendState> states=(Map<Integer,LegendState>)all;
   if(!states.containsKey(i))states.put(i,new LegendState());return states.get(i);
  }
- // ---- officer limit: each notable captain adds one officer slot ---------------------------------------------------------------
- public static final String LIMIT_ID="kete_hero_limit_",CATCH_UP_ID="kete_hero_limit_catchup";
- /** One extra officer slot for a recruited notable captain; the same captain never adds it twice. */
+ // ---- officer limit: notable captains sit outside the vanilla officer cap ------------------------------------------------------
+ // Each notable captain serving in the fleet adds one slot to the player's officer number, so regular officers keep exactly the vanilla
+ // cap and heroes never take one of their places. The number of heroes themselves is bounded by the "kete_heroLimit" setting (0 = unlimited).
+ public static final String LIMIT_ID="kete_hero_limit_",CATCH_UP_ID="kete_hero_limit_catchup",HERO_LIMIT_FIELD="kete_heroLimit";
+ /** One extra officer slot for a notable captain serving in the fleet; the same captain never adds it twice. */
  public static void raiseLimit(MutableStat stat,int i,String name){stat.modifyFlat(LIMIT_ID+i,1f,"Notable captain: "+name);}
- /** If the fleet still has more officers than the limit (older saves, or other mods), raises the limit to cover them so none is locked out of reassignment. */
- public static void fitLimit(MutableStat stat,int officers){
-  stat.unmodifyFlat(CATCH_UP_ID);float over=officers-stat.getModifiedValue();
-  if(over>0)stat.modifyFlat(CATCH_UP_ID,over,"Officers beyond the base limit");
- }
- /** Applies the slot for every recruited notable captain (once each) and covers any remaining excess. Safe to call repeatedly. */
+ /** Removes a captain's slot (the captain left the fleet). */
+ public static void dropLimit(MutableStat stat,int i){stat.unmodifyFlat(LIMIT_ID+i);}
+ /** Configured cap on recruited notable captains; 0 or less means unlimited. */
+ public static int heroLimit(){try{Integer v=lunalib.lunaSettings.LunaSettings.getInt(LegendSettings.MOD,HERO_LIMIT_FIELD);if(v!=null)return Math.max(0,v);}catch(Throwable ignored){}return 0;}
+ public static boolean withinHeroLimit(int recruitedCount,int limit){return limit<=0||recruitedCount<limit;}
+ public static int recruitedCount(){int n=0;for(int i=0;i<CaptainRoster.NAMES.length;i++)if(recruited(i))n++;return n;}
+ public static boolean atHeroLimit(){return !withinHeroLimit(recruitedCount(),heroLimit());}
+ /** Applies one slot for each recruited notable captain who is an officer in the fleet, removes slots of those who are not, and clears the old catch-up
+  *  bonus from earlier saves. Safe to call repeatedly. */
  public static void syncLimit(){
   try{
    if(Global.getSector()==null||Global.getSector().getPlayerPerson()==null||Global.getSector().getPlayerFleet()==null)return;
    MutableStat stat=Global.getSector().getPlayerPerson().getStats().getOfficerNumber();
-   for(int i=0;i<CaptainRoster.NAMES.length;i++)if(recruited(i))raiseLimit(stat,i,CaptainRoster.NAMES[i]);
-   fitLimit(stat,Global.getSector().getPlayerFleet().getFleetData().getOfficersCopy().size());
+   stat.unmodifyFlat(CATCH_UP_ID);
+   java.util.Set<Integer> serving=new java.util.HashSet<Integer>();
+   for(OfficerDataAPI o:Global.getSector().getPlayerFleet().getFleetData().getOfficersCopy()){int i=CaptainRoster.index(o.getPerson());if(i>=0)serving.add(i);}
+   for(int i=0;i<CaptainRoster.NAMES.length;i++){if(recruited(i)&&serving.contains(i))raiseLimit(stat,i,CaptainRoster.NAMES[i]);else dropLimit(stat,i);}
   }catch(RuntimeException ex){Global.getLogger(LegendRecruitment.class).warn("Could not update the officer limit",ex);}
  }
  public static int job(int i){return i==8?7:HeroGroups.lead(i);}
@@ -42,6 +49,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
  public static boolean recruit(int i){return recruit(i,false);}
  private static boolean recruit(int i,boolean debug){
   LegendState s=state(i);if(((i==14||i==17)&&!s.archiveResolved)||s.betrayed||recruited(i)||state(job(i)).phase<LegendState.READY)return false;
+  if(!debug&&atHeroLimit())return false;
   CampaignFleetAPI player=Global.getSector().getPlayerFleet();FleetDataAPI data=player.getFleetData();
   for(OfficerDataAPI o:data.getOfficersCopy())if(CaptainRoster.index(o.getPerson())==i){s.phase=LegendState.RECRUITED;return false;}
   PersonAPI p=person(i);p.setFaction(player.getFaction().getId());p.setFleet(player);data.addOfficer(p);s.phase=LegendState.RECRUITED;remove(s.contact);s.contact=null;
