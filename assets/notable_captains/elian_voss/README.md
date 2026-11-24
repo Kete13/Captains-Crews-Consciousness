@@ -27,3 +27,14 @@ Embedded image mapping: image1 = portrait master; image2 = livery concept (not a
 With a developer console capable of spawning variants, use variant `lh_last_meridian_Standard` (or the empty `_Hull` variant). The portrait may be loaded by `Global.getSettings().getSpriteName("characters", "lh_portrait_elian_voss")`; captain code should assign that path explicitly when implementing #78. This does not make Voss recruitable yet.
 
 Release proposal: include with the next feature release (0.25.0 after current 0.24.0). No version bump in this asset PR. Issue #78 remains open.
+
+## Alternative concept — Broken Bearing
+
+![Sprite and portrait review](review.jpg)
+
+The alternative develops Voss's navigational obsession through a segmented astrolabe-like survey ring, exposed ring supports, parallel instrument rails and a compass-pointer spine. It retains navy/bone-white/copper identity and differs from Far Horizon's more improvised salvage-workshop silhouette.
+
+- [Full-resolution concept](last_meridian_broken_bearing_master.png)
+- [Native-size concept preview](last_meridian_broken_bearing_concept.png)
+
+Generated with the built-in image generator from the implemented sprite as geometry reference and the document's livery concept as paint reference. Prompt direction: segmented navigational ring, missing ring wedge, copper bearing lines, parallel survey rails and slender compass-pointer spine, fixed original mounts/engines/sensor. The result is visual concept art: generation does not certify exact mount/engine registration. It is deliberately not referenced by the runtime skin or MagicLib until reviewed and aligned.
