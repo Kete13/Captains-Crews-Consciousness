@@ -9,7 +9,7 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 
 /** Fleet Command dialogs: create a fleet (ships, commander, budget), or choose a destination to send or recall one. */
 public class FleetCommandDialog implements InteractionDialogPlugin{
- public static final int CREATE=0,SEND=1,RECALL=2,PATROL=3,MISSION=4,HOME=5,ENCOUNTER=6;
+ public static final int CREATE=0,SEND=1,RECALL=2,PATROL=3,MISSION=4,HOME=5,ENCOUNTER=6,BASE=7;
  static final int PAGE=8;private int page=0;
  static final int[] BUDGETS={10000,25000,50000,100000,250000};
  private final int mode;private final String fleetId;private final com.fs.starfarer.api.ui.IntelUIAPI ui;private InteractionDialogAPI dialog;
@@ -20,7 +20,7 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
  public void init(InteractionDialogAPI d){
   dialog=d;
   if(!FleetCommand.enabled()){d.getTextPanel().addPara("Fleet Command is switched off in the mod settings.");d.getOptionPanel().addOption("Close","close");return;}
-  if(mode==ENCOUNTER)encounter();else if(mode==CREATE)pickShips();else if(mode==MISSION)pickMission();else pickPlace();
+  if(mode==ENCOUNTER)encounter();else if(mode==CREATE)pickShips();else if(mode==BASE)pickPlace();else if(mode==MISSION)pickMission();else pickPlace();
  }
  private void pickShips(){
   final List<FleetMemberAPI> pool=FleetCommand.available();
@@ -38,6 +38,17 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
   if(who.isEmpty()){dialog.getTextPanel().addPara("None of those ships has a human officer to command the fleet. Assign an officer to one of them, or choose different ships.");dialog.getOptionPanel().addOption("Choose again","again");dialog.getOptionPanel().addOption("Cancel","close");return;}
   dialog.getTextPanel().addPara("Chosen: "+chosen.size()+" ship"+(chosen.size()==1?"":"s")+". Who commands the fleet?");
   for(int i=0;i<who.size();i++)dialog.getOptionPanel().addOption(who.get(i).getCaptain().getNameString()+" ("+who.get(i).getShipName()+")","cmd:"+i);
+  dialog.getOptionPanel().addOption("Cancel","close");
+ }
+ private boolean creatingAuto;
+ /** Directed fleets are prepaid and take orders; Explorer fleets work out of a base and pay their own way. */
+ private void pickKind(){
+  dialog.getOptionPanel().clearOptions();
+  dialog.getTextPanel().addPara("Commander: "+commander.getCaptain().getNameString()+". What kind of fleet is this?");
+  dialog.getTextPanel().addPara("Directed fleet: paid from a prepaid operating budget and sent where you say.");
+  dialog.getTextPanel().addPara("Explorer fleet: works out of a base you choose. It sweeps nearby systems for you, unloads its finds into the base's storage, keeps "+Math.round(FleetBase.DEFAULT_CUT*100)+"% of their value to pay for its own supplies and repairs, and never needs a budget. You can change its share, move its base, stand it down or recall it.");
+  dialog.getOptionPanel().addOption("Directed fleet (prepaid budget)","kind:directed");
+  dialog.getOptionPanel().addOption("Explorer fleet (works from a base)","kind:explorer");
   dialog.getOptionPanel().addOption("Cancel","close");
  }
  private void pickBudget(){
@@ -60,12 +71,12 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
  }
  private void pickPlace(){
   FleetCommand.Fleet f=FleetCommand.get(fleetId);
-  if(f==null||!f.active()){dialog.getTextPanel().addPara("That fleet cannot take orders.");dialog.getOptionPanel().addOption("Close","close");return;}
-  if(places.isEmpty())places=mode==PATROL?FleetCommand.world.systems():FleetCommand.world.places();
+  if(!creatingAuto&&(f==null||!f.active())){dialog.getTextPanel().addPara("That fleet cannot take orders.");dialog.getOptionPanel().addOption("Close","close");return;}
+  if(places.isEmpty())places=mode==PATROL?FleetCommand.world.systems():(mode==BASE||creatingAuto)?FleetCommand.world.bases():FleetCommand.world.places();
   dialog.getOptionPanel().clearOptions();
   int pages=Math.max(1,(places.size()+PAGE-1)/PAGE);page=Math.max(0,Math.min(page,pages-1));
-  dialog.getTextPanel().addPara(mode==PATROL?"Which system should "+f.name+" patrol? It visits the friendly places there in turn until you give new orders.":mode==RECALL?"Where should "+f.name+" wait for you?":mode==HOME?"Where is home for "+f.name+"? It returns there when recalled or when its standing order says to go home. Now: "+(f.homeName==null?"not set":f.homeName)+".":"Where should "+f.name+" go? It holds position there until its standing order says otherwise. "+FleetComms.describe(f.link,f.delay)+". Places are listed nearest first; choosing one shows it on the map before you confirm.");
-  if(places.isEmpty())dialog.getTextPanel().addPara(mode==PATROL?"There is no friendly system to patrol.":"There is no friendly market to send it to.");
+  dialog.getTextPanel().addPara((mode==BASE||creatingAuto)?"Choose the base: a friendly market where you can use storage. The fleet unloads its finds there and takes supplies and fuel from the base's storage first.":mode==PATROL?"Which system should "+f.name+" patrol? It visits the friendly places there in turn until you give new orders.":mode==RECALL?"Where should "+f.name+" wait for you?":mode==HOME?"Where is home for "+f.name+"? It returns there when recalled or when its standing order says to go home. Now: "+(f.homeName==null?"not set":f.homeName)+".":"Where should "+f.name+" go? It holds position there until its standing order says otherwise. "+FleetComms.describe(f.link,f.delay)+". Places are listed nearest first; choosing one shows it on the map before you confirm.");
+  if(places.isEmpty())dialog.getTextPanel().addPara(mode==PATROL?"There is no friendly system to patrol.":(mode==BASE||creatingAuto)?"There is no friendly market where you can use storage.":"There is no friendly market to send it to.");
   for(int i=page*PAGE;i<Math.min(places.size(),(page+1)*PAGE);i++)dialog.getOptionPanel().addOption(places.get(i).name,"place:"+i);
   if(page>0)dialog.getOptionPanel().addOption("Nearer places","prev");
   if(page<pages-1)dialog.getOptionPanel().addOption("More distant places (page "+(page+2)+" of "+pages+")","next");
@@ -79,7 +90,7 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
    com.fs.starfarer.api.campaign.SectorEntityToken e=FleetCommandWorld.entityOf(p.id);
    if(e!=null)dialog.getVisualPanel().showMapMarker(e,p.name,com.fs.starfarer.api.util.Misc.getBasePlayerColor(),true,null,null,null);
   }catch(Throwable ignored){}
-  dialog.getTextPanel().addPara(p.name+(mode==PATROL?" - patrol it?":mode==HOME?" - make this home?":mode==RECALL?" - recall there?":" - send the fleet there?"));
+  dialog.getTextPanel().addPara(p.name+((mode==BASE||creatingAuto)?" - make this the base?":mode==PATROL?" - patrol it?":mode==HOME?" - make this home?":mode==RECALL?" - recall there?":" - send the fleet there?"));
   dialog.getOptionPanel().addOption("Confirm","confirm");dialog.getOptionPanel().addOption("Choose a different place","back");dialog.getOptionPanel().addOption("Cancel","close");
  }
  private int chosenPlace=-1;
@@ -147,7 +158,9 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
   String s=String.valueOf(id);
   if("close".equals(s)){FleetCommandIntel.refresh(ui);dialog.dismiss();return;}
   if("again".equals(s)){dialog.getOptionPanel().clearOptions();pickShips();return;}
-  if(s.startsWith("cmd:")){List<FleetMemberAPI> who=FleetCommand.commanders(chosen);int i=Integer.parseInt(s.substring(4));if(i>=0&&i<who.size()){commander=who.get(i);pickBudget();}return;}
+  if(s.startsWith("cmd:")){List<FleetMemberAPI> who=FleetCommand.commanders(chosen);int i=Integer.parseInt(s.substring(4));if(i>=0&&i<who.size()){commander=who.get(i);pickKind();}return;}
+  if("kind:directed".equals(s)){creatingAuto=false;pickBudget();return;}
+  if("kind:explorer".equals(s)){creatingAuto=true;places=new ArrayList<FleetCommand.Place>();page=0;pickPlace();return;}
   if(s.startsWith("budget:")){
    float budget=Float.parseFloat(s.substring(7));String name=commander.getCaptain().getName()==null?null:commander.getCaptain().getName().getLast()+"'s fleet";
    done(FleetCommand.create(name,chosen,commander,budget),"The fleet is formed and waiting beside you. Send it somewhere from Intel > Fleet Command.");return;
@@ -163,6 +176,9 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
   if("confirm".equals(s)){
    int i=chosenPlace;if(i<0||i>=places.size())return;FleetCommand.Place p=places.get(i);
    if(mode==HOME){done(FleetCommand.setHome(fleetId,p),p.name+" is now home.");return;}
+   if(creatingAuto){String name=commander.getCaptain().getName()==null?null:commander.getCaptain().getName().getLast()+"'s explorers";
+    done(FleetCommand.createAutonomous(name,chosen,commander,p),"The explorer fleet is formed and heading for "+p.name+". It will unload there and set out on its own. Change its share, base or orders from Intel > Fleet Command.");return;}
+   if(mode==BASE){FleetCommand.Fleet bf=FleetCommand.get(fleetId);done(FleetCommand.setBase(fleetId,p),"Order sent: move base to "+p.name+". "+(bf==null?"":FleetComms.describe(bf.link,bf.delay)+"; see the order status in the fleet's page."));return;}
    String error=mode==PATROL?FleetCommand.patrol(fleetId,p):mode==RECALL?FleetCommand.recall(fleetId,p):FleetCommand.sendTo(fleetId,p);
    FleetCommand.Fleet f=FleetCommand.get(fleetId);
    done(error,"Order sent: "+(mode==PATROL?"patrol ":"go to ")+p.name+". "+(f==null?"":FleetComms.describe(f.link,f.delay)+"; see the order status in the fleet's page."));

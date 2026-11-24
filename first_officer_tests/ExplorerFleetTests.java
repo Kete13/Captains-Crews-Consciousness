@@ -1,0 +1,196 @@
+package kete.fo;
+
+import java.util.*;
+import com.fs.starfarer.api.fleet.FleetMemberAPI;
+import com.thoughtworks.xstream.XStream;
+import com.thoughtworks.xstream.io.xml.DomDriver;
+
+/** Issues #83 and #88: base-driven autonomous Explorer fleets that keep a share of what they find. Run from the repository root. */
+public class ExplorerFleetTests extends FleetCommandTests{
+ static FleetCommand.Place base,base2;
+ static void prep(){
+  setup();base=new FleetCommand.Place("home","Home Port");base2=new FleetCommand.Place("far","Far Station");
+  baseList=new ArrayList<FleetCommand.Place>(Arrays.asList(base,base2));
+  exploreList=new ArrayList<FleetCommand.Place>(Arrays.asList(new FleetCommand.Place("sysA","Sys A"),new FleetCommand.Place("sysB","Sys B")));
+  sweepList=new ArrayList<String>(Arrays.asList("ent1"));
+ }
+ static FleetCommand.Fleet explorer(Man... ms){
+  ok(FleetCommand.createAutonomous("Scouts",list(ms),ms[0].api,base)==null,"explorer fleet created");
+  List<FleetCommand.Fleet> all=FleetCommand.fleets();return all.get(all.size()-1);
+ }
+ static FleetBase.Row row(String k,float q,float u){return new FleetBase.Row(k,q,u);}
+ /** Arrives at the base and docks with a haul of the given value; the cut is whatever the fake returns. */
+ static void dockWith(FleetCommand.Fleet f,H h,float value,float kept){
+  FleetCommand.Dock d=new FleetCommand.Dock();d.ok=true;d.value=value;d.keptCredits=kept;d.stored="3 widgets";h.nextDock=d;h.arrived=true;FleetCommand.advance(1);
+ }
+ public static void main(String[] a)throws Exception{
+  cutMaths();creation();dockAndRest();tripLoop();player();baseRules();supplies();persistenceAndWiring();
+  System.out.println("PASS ExplorerFleetTests ("+checks+" checks)");
+ }
+
+ static void cutMaths(){
+  List<FleetBase.Row> haul=Arrays.asList(row("a",10,100),row("b",4,10),row("c",1,5000));// worth 1000+40+5000
+  float total=FleetBase.value(haul);ok(Math.abs(total-6040f)<1e-3f,"the haul's value is quantity times unit value");
+  List<FleetBase.Take> t=FleetBase.cut(haul,.25f);float kept=FleetBase.credits(t);
+  ok(kept<=total*.25f+1e-3f,"the cut never exceeds the agreed share");
+  ok(Math.abs(kept-1040f)<1e-3f,"the cut takes every cheap unit it can and skips the one item worth more than what is left of the share");
+  ok(t.size()>=1&&t.get(0).key.equals("b"),"the cheapest items are taken first");
+  for(FleetBase.Take x:t)ok(x.units>=1&&x.units==(int)x.units,"only whole units are taken");
+  ok(FleetBase.cut(haul,0f).isEmpty()&&FleetBase.cut(null,.25f).isEmpty()&&FleetBase.cut(new ArrayList<FleetBase.Row>(),.25f).isEmpty(),"no share, no haul, no cut");
+  List<FleetBase.Take> one=FleetBase.cut(Arrays.asList(row("x",1,1000)),.25f);ok(one.isEmpty(),"one item worth more than the share is never taken: rounding favours the player");
+  ok(FleetBase.cut(Arrays.asList(row("free",50,0)),.5f).isEmpty(),"items with no value are never taken");
+  List<FleetBase.Take> big=FleetBase.cut(Arrays.asList(row("s",100,10)),5f);ok(FleetBase.credits(big)<=1000f,"a share above 100% is capped at the whole haul");
+  ok(FleetBase.cut(Arrays.asList(row("s",100,10)),.4f).get(0).units==40&&FleetBase.cut(Arrays.asList(row("s",100,10)),.1f).get(0).units==10,"40% and 10% of a stack of 100");
+  ok(FleetBase.clampCut(.25f)==.25f&&FleetBase.clampCut(.9f)==FleetBase.DEFAULT_CUT&&FleetBase.clampCut(-1f)==FleetBase.DEFAULT_CUT,"only the allowed shares are accepted");
+  ok(FleetBase.nextCut(.10f)==.25f&&FleetBase.nextCut(.25f)==.40f&&FleetBase.nextCut(.40f)==.10f,"the share cycles through the allowed values");
+ }
+
+ static void creation()throws Exception{
+  prep();Man a1=add("A"),a2=add("B");float before=credits;
+  FleetCommand.Fleet f=explorer(a1,a2);
+  ok(credits==before,"an explorer fleet costs nothing to form: no prepaid budget");
+  ok(f.auto()&&FleetCommand.EXPLORER.equals(f.role)&&"home".equals(f.baseId)&&"home".equals(f.homeId)&&f.budget==0&&f.cut==FleetBase.DEFAULT_CUT,"role, base, home and the default share are recorded");
+  ok(!player.contains(a1.api)&&FleetCommand.holds(a1.id)&&FleetCommand.holds(a2.id),"the ships move into the fleet like any other");
+  ok(FleetCommand.RECALLING.equals(f.status)&&"home".equals(f.destId),"a new explorer heads for its base first");
+  ok(f.history.get(0).text.contains("Explorer fleet formed")&&f.history.get(0).text.contains("Home Port")&&f.history.get(0).text.contains("25%"),"the first history line says what it is, where it works from and its share");
+  // refusals leave nothing behind
+  prep();Man b1=add("X");float c0=credits;
+  ok(FleetCommand.createAutonomous("n",list(b1),b1.api,new FleetCommand.Place("nowhere","Nowhere"))!=null&&FleetCommand.fleets().isEmpty()&&player.contains(b1.api)&&credits==c0,"an invalid base is refused with nothing moved or charged");
+  ok(FleetCommand.createAutonomous("n",list(b1),b1.api,null)!=null,"a missing base is refused");
+  spawnFails=true;ok(FleetCommand.createAutonomous("n",list(b1),b1.api,base)!=null&&FleetCommand.fleets().isEmpty()&&!FleetCommand.holds(b1.id),"a refused spawn is undone");spawnFails=false;
+  Man core=new Man("Core",true);player.add(core.api);ok(FleetCommand.createAutonomous("n",list(core),core.api,base)!=null,"an AI core still cannot command");
+  enabled=false;ok(FleetCommand.createAutonomous("n",list(b1),b1.api,base)!=null,"refused while the module is off");enabled=true;
+  Man fl=add("Flag");flagship=fl.api;ok(FleetCommand.createAutonomous("n",list(fl),fl.api,base)!=null,"the flagship cannot be sent");flagship=null;
+  // a directed fleet is unchanged
+  prep();Man d1=add("D");FleetCommand.Fleet directed=make(d1);FleetCommand.advance(1);
+  ok(!directed.auto()&&directed.role==null&&directed.budget<50000&&directed.budget>0&&FleetCommand.fundsText(directed).contains("credits, about"),"a directed fleet is still prepaid and shows its running days");
+ }
+
+ static void dockAndRest()throws Exception{
+  prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);
+  h.arrived=true;h.docked=true;h.restockText="Took 40 supplies.";
+  dockWith(f,h,1000f,250f);
+  ok(f.purse==125f&&f.earned==1000f&&f.kept==250f&&f.trips==1,"the haul's value, the fleet's cut and the trip are recorded (half the cut went on supplies)");
+  ok(h.docks==1&&h.dockCut==.25f&&h.restocks>=1,"docking unloads with the agreed share and restocks from the base");
+  ok("rest".equals(f.phase)&&FleetCommand.HOLDING.equals(f.status)&&f.restUntil>FleetCommand.now(),"the fleet rests a day at the base");
+  ok(said(f,"Unloaded a haul worth about 1000")&&said(f,"kept 250 credits")&&said(f,"Took 40 supplies"),"the report says what was unloaded, kept and taken from storage");
+  ok(f.purse<250f&&h.lastMax==125f&&said(f,"from its purse"),"it buys supplies and repairs from its own purse, never more than half of it");
+  ok(f.budget==0&&f.rate==0f&&!FleetCommand.AWAITING.equals(f.status),"no running cost is charged and there is no funding grace period");
+  ok(FleetCommand.fundsText(f).contains("own purse")&&FleetCommand.fundsText(f).contains("25%"),"funds are described as the purse and the share");
+  // an empty haul and a base that cannot store
+  prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;FleetCommand.Dock empty=new FleetCommand.Dock();empty.ok=true;h.nextDock=empty;h.arrived=true;FleetCommand.advance(1);
+  ok(f.trips==1&&f.purse==0&&said(f,"Nothing to unload"),"an empty hold is reported and costs nothing");
+  prep();a1=add("A");f=explorer(a1);h=live.get(f.id);FleetCommand.Dock bad=new FleetCommand.Dock();bad.text="The base has no storage the fleet can use, so it keeps carrying the haul.";h.nextDock=bad;h.arrived=true;FleetCommand.advance(1);
+  ok(f.trips==0&&f.purse==0&&said(f,"keeps carrying")&&"rest".equals(f.phase),"a base that cannot store leaves the haul aboard and says so");
+ }
+
+ static void tripLoop()throws Exception{
+  prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);h.docked=true;
+  dockWith(f,h,1000f,250f);
+  FleetCommand.advance(.5f);ok(f.objType==null&&"rest".equals(f.phase),"it rests before the next trip");
+  FleetCommand.advance(1);
+  ok("sweep".equals(f.objType)&&"sysA".equals(f.objId)&&"out".equals(f.phase)&&said(f,"Setting out from Home Port to explore Sys A"),"after resting it sets out for the nearest place with something left to explore");
+  h.outcome=new FleetCommand.Outcome(true,"Salvaged Crate.","1 fuel");f.standing="hold";
+  h.arrived=true;FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);
+  ok(said(f,"Sweep of Sys A complete")&&f.objType==null&&FleetCommand.RECALLING.equals(f.status)&&"home".equals(f.destId)&&"home".equals(f.phase),"when the sweep is done the fleet returns to its base, whatever the standing order says");
+  dockWith(f,h,500f,100f);
+  ok(f.trips==2&&f.purse>=100f-1f&&f.earned==1500f,"the second trip is unloaded and added up");
+  for(int i=0;i<40;i++){h.arrived=true;FleetCommand.advance(1);}
+  ok(f.active()&&f.trips>=3&&f.budget==0,"it keeps working for weeks without any budget");
+  // needs-you items survive into the next trip
+  prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;dockWith(f,h,0f,0f);
+  f.requests.add("Fortress (guarded)");f.requestIds.add("ent9");FleetCommand.advance(1);FleetCommand.advance(1);
+  ok("sweep".equals(f.objType)&&f.requests.size()==1&&"ent9".equals(f.requestIds.get(0)),"things flagged for the player are kept when the explorer sets out again");
+  // nothing left to explore
+  prep();exploreList.clear();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;dockWith(f,h,0f,0f);FleetCommand.advance(1);FleetCommand.advance(1);
+  ok(f.objType==null&&said(f,"Nothing left to explore")&&f.noTargets,"with nothing to explore it waits at the base and says so");
+  float until=f.restUntil;int said=count(f,"Nothing left to explore");FleetCommand.advance(1);ok(count(f,"Nothing left to explore")==said&&f.restUntil==until,"it does not repeat itself every day");
+  exploreList.add(new FleetCommand.Place("sysC","Sys C"));for(int i=0;i<12;i++)FleetCommand.advance(1);
+  ok("sweep".equals(f.objType)&&"sysC".equals(f.objId),"it looks again after a while and sets out when something turns up");
+  // withdrawal: keeps away from a dangerous system
+  prep();exploreList=new ArrayList<FleetCommand.Place>(Arrays.asList(new FleetCommand.Place("sysA","Sys A"),new FleetCommand.Place("sysB","Sys B")));
+  a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;dockWith(f,h,0f,0f);FleetCommand.advance(1);FleetCommand.advance(1);
+  ok("sysA".equals(f.objId),"first target");h.threat=new FleetDoctrine.Threat(5f,3);FleetCommand.advance(1);
+  ok(f.avoid.containsKey("sysA")&&said(f,"keep away for 30 days")&&FleetCommand.RETREATING.equals(f.status)&&f.objType==null,"a fleet that falls back abandons the system and avoids it");
+  h.threat=FleetDoctrine.Threat.NONE;for(int i=0;i<3;i++)FleetCommand.advance(1);
+  ok(FleetCommand.RECALLING.equals(f.status)&&"home".equals(f.destId),"once it is safe it goes home instead of going back");
+  dockWith(f,h,0f,0f);FleetCommand.advance(1);FleetCommand.advance(1);
+  ok("sweep".equals(f.objType)&&"sysB".equals(f.objId),"the next trip goes somewhere else");
+ }
+ static int count(FleetCommand.Fleet f,String part){int n=0;for(FleetCommand.Event e:f.history)if(e.text.contains(part))n++;return n;}
+
+ static void player()throws Exception{
+  prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);h.docked=true;dockWith(f,h,1000f,250f);
+  ok(FleetCommand.standDown(f.id,true)==null&&f.standDown,"stand down is an order and takes effect");
+  for(int i=0;i<5;i++)FleetCommand.advance(1);ok(f.objType==null&&"rest".equals(f.phase),"a stood-down fleet stays at the base");
+  ok(FleetCommand.standDown(f.id,false)==null&&!f.standDown,"resume is an order too");FleetCommand.advance(1);ok("sweep".equals(f.objType),"a resumed fleet sets out at once");
+  ok(FleetCommand.recall(f.id,null)==null&&f.standDown&&FleetCommand.RECALLING.equals(f.status),"recalling an explorer sends it to its base and stands it down");
+  dockWith(f,h,100f,25f);for(int i=0;i<5;i++)FleetCommand.advance(1);ok(f.objType==null&&said(f,"Standing down"),"it unloads, then waits");
+  ok(FleetCommand.setCut(f.id,.4f)==null&&f.cut==.4f,"the share can be changed");FleetCommand.advance(.1f);ok(said(f,"keeps 40%"),"and the fleet confirms the new terms");
+  ok(FleetCommand.setCut(f.id,.77f)==null&&f.cut==FleetBase.DEFAULT_CUT,"a share that is not on offer falls back to the default");
+  FleetCommand.setCut(f.id,.1f);FleetCommand.standDown(f.id,false);int d0=h.docks;for(int i=0;i<12&&h.docks==d0;i++){h.arrived=true;FleetCommand.advance(1);}ok(h.docks>d0&&h.dockCut==.1f,"the new share is what the next unloading uses");
+  // a mission the player gives is respected, then the fleet goes home
+  prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;dockWith(f,h,0f,0f);FleetCommand.standDown(f.id,true);FleetCommand.standDown(f.id,false);
+  ok(FleetCommand.mission(f.id,"sweep","sysB","Sys B")==null&&"sysB".equals(f.objId),"you can still give a mission");
+  // directed fleets refuse the explorer orders
+  prep();Man d=add("D");FleetCommand.Fleet directed=make(d);
+  ok(FleetCommand.setCut(directed.id,.1f)!=null&&FleetCommand.standDown(directed.id,true)!=null&&FleetCommand.setBase(directed.id,base)!=null,"directed fleets have no share, base or stand-down");
+  // rejoin returns the purse
+  prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;dockWith(f,h,1000f,250f);float c=credits,p=f.purse;h.near=true;
+  ok(FleetCommand.reabsorb(f.id)==null&&credits==c+p&&said(f,"from the fleet's purse"),"rejoining returns what is left of the purse to you");
+ }
+
+ static void baseRules()throws Exception{
+  prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);h.docked=true;dockWith(f,h,0f,0f);FleetCommand.advance(1);FleetCommand.advance(1);
+  ok("sweep".equals(f.objType),"out exploring");
+  baseList.remove(base);FleetCommand.advance(1);
+  ok(f.baseLost&&f.objType==null&&said(f,"no longer available"),"a lost base stops the fleet and says why");
+  int n=f.history.size();for(int i=0;i<5;i++)FleetCommand.advance(1);ok(f.history.size()==n&&f.objType==null,"it does not keep complaining or wander off");
+  ok(FleetCommand.setBase(f.id,new FleetCommand.Place("gone","Gone"))!=null,"an invalid new base is refused");
+  ok(FleetCommand.setBase(f.id,base2)==null&&"far".equals(f.baseId)&&"far".equals(f.homeId)&&!f.baseLost&&FleetCommand.RECALLING.equals(f.status)&&"far".equals(f.destId),"a new base is adopted and the fleet goes there");FleetCommand.advance(.1f);ok(said(f,"New base: Far Station"),"and it says so");
+  baseList.add(base);
+  h.arrived=true;FleetCommand.advance(1);ok("rest".equals(f.phase)&&f.trips>=1&&said(f,"Docked at Far Station"),"it unloads at the new base");
+  baseList.remove(base2);FleetCommand.advance(1);baseList.add(base2);FleetCommand.advance(1);ok(!f.baseLost&&said(f,"is available again"),"a base that comes back is noticed");
+ }
+
+ static void supplies()throws Exception{
+  prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);h.docked=true;h.cond=new FleetDoctrine.Condition(1f,1f,.05f,.05f);f.nextResupply=1e9f;dockWith(f,h,0f,0f);
+  for(int i=0;i<7;i++)FleetCommand.advance(1);
+  ok(f.objType==null&&said(f,"Waiting at Home Port for supplies"),"a fleet short of supplies waits at the base instead of setting out");
+  int n=count(f,"Waiting at");FleetCommand.advance(1);ok(count(f,"Waiting at")==n,"the reminder is not repeated daily");
+  h.cond=FleetDoctrine.Condition.FINE;FleetCommand.advance(1);ok("sweep".equals(f.objType),"once stocked it sets out");
+  ok(h.restocks>=2,"it asked the base's storage again before giving up");
+  // while out, a fleet resupplies from its purse
+  prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;dockWith(f,h,2000f,500f);FleetCommand.advance(1);FleetCommand.advance(1);
+  float purse=f.purse;h.cond=new FleetDoctrine.Condition(1f,1f,.1f,1f);h.arrived=false;FleetCommand.advance(1);
+  ok(FleetCommand.RESUPPLYING.equals(f.status),"low supplies send it to resupply");h.arrived=true;FleetCommand.advance(1);
+  ok(f.purse<purse&&h.lastMax==purse*FleetCommand.RESUPPLY_SHARE,"the stop is paid from the purse, within the usual limit");
+  // an empty purse never blocks it; it simply buys nothing
+  prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;dockWith(f,h,0f,0f);f.purse=0;FleetCommand.advance(1);FleetCommand.advance(1);
+  h.cond=new FleetDoctrine.Condition(1f,1f,.1f,1f);h.arrived=true;FleetCommand.advance(1);FleetCommand.advance(1);
+  ok(f.active()&&f.purse==0&&f.budget==0,"a dry purse is never negative and never ends the fleet");
+ }
+
+ static void persistenceAndWiring()throws Exception{
+  prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);h.docked=true;dockWith(f,h,1000f,250f);f.avoid.put("sysA",99f);f.requests.add("x");f.requestIds.add("e1");
+  XStream x=new XStream(new DomDriver());x.allowTypesByWildcard(new String[]{"kete.fo.**","java.**"});
+  String xml=x.toXML(FleetCommand.state());ok(!xml.contains("Proxy"),"saved data is ids, names and numbers");
+  FleetCommand.State back=(FleetCommand.State)x.fromXML(xml);persistent.put(FleetCommand.KEY,back);FleetCommand.Fleet g=FleetCommand.get(f.id);
+  ok(g.auto()&&"home".equals(g.baseId)&&g.purse==f.purse&&g.earned==1000f&&g.kept==250f&&g.trips==1&&g.cut==.25f&&"rest".equals(g.phase)&&g.avoid.get("sysA")==99f,"an explorer loads back identical");
+  // an old save has no explorer fields
+  String old=xml.replaceAll("<role>[^<]*</role>","").replaceAll("<avoid>.*?</avoid>","").replaceAll("<avoid/>","");
+  FleetCommand.State o=(FleetCommand.State)x.fromXML(old);persistent.put(FleetCommand.KEY,o);FleetCommand.Fleet og=FleetCommand.get(f.id);
+  ok(og!=null&&!og.auto()&&og.avoid!=null,"a save without explorer data loads as a directed fleet with safe defaults");
+  // source wiring of the real game side
+  String world=read("src/kete/fo/FleetCommandWorld.java"),cmd=read("src/kete/fo/FleetCommand.java"),dlg=read("src/kete/fo/FleetCommandDialog.java"),intel=read("src/kete/fo/FleetCommandIntel.java");
+  ok(world.contains("Misc.getStorageCargo(m)")&&world.contains("Misc.playerHasStorageAccess(m)"),"a base must be a friendly market with storage the player can use");
+  ok(world.contains("FleetBase.cut(rows,cut)")&&world.contains("st.isCrewStack()||st.isMarineStack()"),"the cut is computed by the tested routine and crew are never hauled away");
+  ok(world.contains("keep(st.isFuelStack()?Commodities.FUEL:st.getCommodityId(),fleet)"),"working supplies, fuel and machinery stay aboard when unloading");
+  ok(world.indexOf("cargo.removeItems(st.getType(),st.getData(),qty)")<world.indexOf("store.addItems(st.getType(),st.getData(),toStore)"),"an item leaves the fleet before it is stored: never duplicated");
+  ok(cmd.contains("if(f.auto())startRecall(f,h,\"Trip complete.\")"),"an explorer always returns to base after a trip");
+  ok(dlg.contains("kind:explorer")&&dlg.contains("createAutonomous")&&dlg.contains("BASE=7"),"the create dialog offers an Explorer fleet and a way to move its base");
+  ok(intel.contains("fc:standdown:")&&intel.contains("fc:cut:")&&intel.contains("fc:base:"),"the fleet page has stand down, share and base controls");
+  ok(!intel.substring(intel.indexOf("if(f.auto()){\n    t.addButton(\"Recall to base")).split("}else\\{")[0].contains("Send 10,000"),"an explorer has no funding button");
+ }
+ static String read(String path)throws Exception{return new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(path)),"UTF-8");}
+}

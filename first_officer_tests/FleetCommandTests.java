@@ -17,6 +17,8 @@ public class FleetCommandTests extends BridgeCrewTests{
   void newCaptain(){final String cid="c"+(ids++);final String nm="Cap "+name;captain=proxy(PersonAPI.class,(n,t,a)->{if(n.equals("getId"))return cid;if(n.equals("getNameString"))return nm;if(n.equals("isAICore"))return ai;if(n.equals("isPlayer"))return player;if(n.equals("isDefault"))return def;if(n.equals("getPortraitSprite"))return "graphics/portraits/"+nm+".png";return null;});}
  }
  static class H implements FleetCommand.Handle{
+  FleetCommand.Dock nextDock=new FleetCommand.Dock();String restockText="";int docks,restocks;float dockCut;
+  public FleetCommand.Dock dock(String b,float cut){docks++;dockCut=cut;return nextDock;}public String restock(String b){restocks++;return restockText;}
   com.fs.starfarer.api.campaign.SectorEntityToken token;Map<String,FleetCommand.Outcome> outcomes=new HashMap<String,FleetCommand.Outcome>();int surveys;boolean alive=true,arrived,near,docked,engage=true;FleetComms.Link link=FleetComms.UP;FleetDoctrine.Threat threat=FleetDoctrine.Threat.NONE;FleetDoctrine.Condition cond=FleetDoctrine.Condition.FINE;String personality="steady";FleetCommand.Place fallback=new FleetCommand.Place("home","Home Port");float resupplyCost=1000;boolean seeking;float lastMax;int visits;String lastKind,lastTarget;FleetCommand.Outcome outcome=new FleetCommand.Outcome(true,"Salvaged Wreck: 3 supplies.","3 supplies");FleetCommand.Position pos=new FleetCommand.Position("sys","Test system",10f,20f);List<FleetMemberAPI> members=new ArrayList<FleetMemberAPI>();FleetCommand.Place dest;int holds;String where="Test system";
   public boolean alive(){return alive;}public List<FleetMemberAPI> members(){return new ArrayList<FleetMemberAPI>(members);}public boolean arrived(){return arrived;}
   public void sendTo(FleetCommand.Place p){dest=p;arrived=false;}public void hold(){holds++;dest=null;}public int ensured;public String ensuredFor;public String ensuredShip;public int ensuredCaptains;public void ensureCaptains(Map<String,String> c){ensuredCaptains++;}public void ensureCommander(String id,String ship){ensured++;ensuredFor=id;ensuredShip=ship;}public boolean nearPlayer(){return near;}public String where(){return where;}public com.fs.starfarer.api.campaign.SectorEntityToken token(){return token;}
@@ -51,7 +53,10 @@ public class FleetCommandTests extends BridgeCrewTests{
   }
   public FleetCommand.Handle find(String id){return hidden.contains(id)?null:live.get(id);}
   public void tell(String text){told.add(text);}
+  public List<FleetCommand.Place> bases(){return baseList;}public FleetCommand.Place base(String id){for(FleetCommand.Place p:baseList)if(p.id.equals(id))return p;return null;}
+  public List<FleetCommand.Place> exploreSystems(String b){return exploreList;}
  };
+ static List<FleetCommand.Place> baseList=new ArrayList<FleetCommand.Place>(),exploreList=new ArrayList<FleetCommand.Place>();
  static void setup(){
   init();persistent.remove(FleetCommand.KEY);FleetCommand.world=fake;FleetCommand.upkeep=m->300f;// 10 credits a day per ship
   player=new ArrayList<FleetMemberAPI>();flagship=null;credits=200000;enabled=true;spawnFails=spawnThrows=false;clock=1;live.clear();hidden.clear();told.clear();spawned=0;marked=null;systemList=new ArrayList<FleetCommand.Place>(Arrays.asList(new FleetCommand.Place("sysA","Alpha")));stopList=new ArrayList<FleetCommand.Place>(Arrays.asList(new FleetCommand.Place("s1","Stop One"),new FleetCommand.Place("s2","Stop Two"),new FleetCommand.Place("s3","Stop Three")));

@@ -1,0 +1,50 @@
+# Issues 83 and 88 – Autonomous, base-driven fleets: first slice (Explorer)
+
+Part of the Fleet Command epic (#66). #88 is the concrete form of #83; this change builds the foundation and the first role. Autotrader and Privateer are **not** in this change.
+
+## What the player gets
+Intel > Fleet management > Fleet Command > **Create a fleet...** now asks, after the commander, what kind of fleet it is:
+- **Directed fleet**: exactly as before (prepaid budget, orders).
+- **Explorer fleet**: choose a **base** (a friendly market where you can use storage). No budget, no running cost.
+
+An Explorer fleet:
+1. Goes to its base, **unloads its haul into the base's storage**, and keeps a **share of the haul's value** as credits in its own **purse** (default 25%; 10 / 25 / 40% on offer; change it with the button on its page).
+2. **Restocks** supplies, fuel and heavy machinery from the base's storage (up to the amounts a fleet normally keeps aboard), then buys any shortfall from its purse (never more than half of it in one visit).
+3. Rests a day, then **sweeps the nearest system within 12 LY of the base** that still has something to explore: scout, salvage what is unguarded, take intact derelict ships, survey planets (the existing sweep mission). Anything complicated is listed on its page as "Needs you".
+4. Returns to the base and repeats. If it falls back from a system because of hostile forces it **abandons that sweep and keeps away from the system for 30 days**.
+
+Controls on the fleet page: **Recall to base and stand down**, **Stand down / Resume exploring**, **Move base...**, **Fleet keeps N% of earnings (change)**, plus the existing Go to, Patrol, Mission and Rejoin. A mission you give is carried out, then the fleet goes home to its base. The "Send credits", "Set home" and "When done" controls are hidden for explorers (the base is home; they always return to it).
+
+All of these are **orders** and follow the existing comms rules (delay, held while out of contact). The existing doctrine (personality, retreat, hard limits, resupply stops) applies unchanged; resupply stops are paid from the purse.
+
+## Rules and numbers
+- **The cut:** whole units only, cheapest items first, never more than the agreed share of the haul's value, so rounding favours you. A single item worth more than the share is never taken. Items with no base value are never taken. Value is the game's base value per unit.
+- **What is hauled:** everything in the fleet's cargo except crew and marines. Supplies and fuel up to their keep-aboard targets, and 20 heavy machinery, stay aboard as working stock.
+- **No funding:** an explorer is never charged a running cost and has no grace period. Its purse only pays for resupply stops. A dry purse never ends the fleet; it simply buys nothing.
+- **If supplies are short** after docking and the base store cannot cover it, the fleet waits at the base (and says so every 5 days) instead of setting out.
+- **If nothing is left to explore** within reach it waits at the base, says so once, and looks again every 10 days.
+- **Base lost:** if the base stops being valid (lost, hostile, closed to you, no storage) the fleet stops where it is, reports once, and waits for a **Move base** order. If the base returns it says so.
+- **Reputation:** an Explorer only scouts, salvages unguarded entities and surveys, so it has no faction effect. Reputation rules are left for the Privateer and Autotrader roles.
+- **Rejoin:** the ships return and what is left of the purse is handed to you; cargo still aboard comes with them.
+
+## Not in this change
+Autotrader and Privateer roles; hero-captain-specific eligibility, skills or personality effects on the share; a player-set risk appetite beyond the existing doctrine; selling recovered ships into base storage (recovered ships join the fleet); a configurable explore radius; reputation. No existing prepaid fleets needed migrating (none exist); saves without the new fields load as directed fleets.
+
+## Saves
+New fields on the fleet record (`role`, `baseId`, `baseName`, `phase`, `cut`, `purse`, `restUntil`, `earned`, `kept`, `trips`, `baseLost`, `standDown`, `noTargets`, `avoid`). Ids, names and numbers only. Old saves load unchanged as directed fleets.
+
+## Verified
+`ExplorerFleetTests` (104 checks, game replaced by the Fleet Command fakes): the cut arithmetic (cheapest first, whole units, never above the share, free items and single expensive items untouched, share cycling), creation and its refusals, docking and the report, the purse, resting and setting out, the full trip loop for weeks without any budget, flagged items kept across trips, nothing-left-to-explore, abandoning and avoiding a dangerous system, stand down and resume, recall, share and base changes, base loss and recovery, waiting for supplies, resupply from the purse, rejoin returning the purse, directed fleets refusing explorer orders, save round-trip and an old save, plus source checks of the real game side (storage access, crew never hauled, working stock kept, item removed before it is stored). Mutation-checked (13 mutants; the only survivors are equivalent: a zero charge for an explorer, and the "trip complete" recall which the safety net would also catch). Full sweep: 42 pass, the same 18 baseline failures as main. Jar rebuilt.
+
+## Not verified in game – playtest checklist
+1. Enable Fleet Command. Create a fleet, choose **Explorer fleet**, choose a base. It is formed free of charge and heads for the base.
+2. At the base, check the Intel page: it unloads (empty at first), rests, then sets out for a nearby system.
+3. After a sweep with a salvage haul, it returns; the report gives the haul's value and its share; **open the base's storage** and find the rest of the haul. Check no crew or marines were removed and it still carries supplies and fuel.
+4. Change the share (10 / 25 / 40%); the next haul uses it.
+5. **Stand down** at the base; it stays. **Resume** sets it out again. **Recall** sends it to the base and stands it down.
+6. **Move base** to another market; it travels there and unloads there.
+7. Let the base become hostile or lose storage access (or use debug): the fleet stops and says so; a new base restarts it.
+8. Meet hostile fleets: it falls back, abandons that system, and does not return to it for 30 days.
+9. Leave the base's supplies empty and the purse at zero: it waits at the base and reports, rather than going out short.
+10. Save, quit and load at each stage: the fleet, purse and phase survive; nothing duplicates in storage.
+11. **Rejoin** an explorer: the purse comes back to you.

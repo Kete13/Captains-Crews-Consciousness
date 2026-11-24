@@ -279,6 +279,38 @@ final class FleetCommandWorld implements FleetCommand.World{
  public SectorEntityToken markerAt(String locId,float x,float y){
   LocationAPI loc=location(locId);return loc==null?null:loc.createToken(x,y);
  }
+ // ---- autonomous fleets: bases and exploration (#83, #88) ------------------------------------------------
+  /** A base must be a friendly market where the player can use storage: that is where the fleet unloads and restocks. */
+ static boolean validBase(MarketAPI m){
+  try{return friendly(m)&&Misc.playerHasStorageAccess(m)&&Misc.getStorageCargo(m)!=null;}catch(Throwable t){return false;}
+ }
+ public List<FleetCommand.Place> bases(){
+  List<FleetCommand.Place> out=new ArrayList<FleetCommand.Place>();
+  final CampaignFleetAPI player=Global.getSector().getPlayerFleet();List<MarketAPI> ok=new ArrayList<MarketAPI>();
+  for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy())if(validBase(m))ok.add(m);
+  Collections.sort(ok,new Comparator<MarketAPI>(){public int compare(MarketAPI a,MarketAPI b){return Float.compare(distance(player,a.getPrimaryEntity()),distance(player,b.getPrimaryEntity()));}});
+  for(MarketAPI m:ok)out.add(placeOf(m));return out;
+ }
+ public FleetCommand.Place base(String id){
+  if(id==null)return null;MarketAPI m=Global.getSector().getEconomy().getMarket(id);
+  return validBase(m)?placeOf(m):null;
+ }
+ /** How far from the base (light years) an explorer will go. */
+ static final float EXPLORE_LY=12f;
+ public List<FleetCommand.Place> exploreSystems(String baseId){
+  List<FleetCommand.Place> out=new ArrayList<FleetCommand.Place>();
+  MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);if(m==null||m.getPrimaryEntity()==null)return out;
+  final SectorEntityToken from=m.getPrimaryEntity();List<StarSystemAPI> near=new ArrayList<StarSystemAPI>();
+  for(StarSystemAPI s:Global.getSector().getStarSystems()){
+   if(s.getId()==null||s.hasTag(Tags.THEME_HIDDEN)||s.getHyperspaceAnchor()==null)continue;
+   if(Misc.getDistanceLY(from,s.getHyperspaceAnchor())>EXPLORE_LY)continue;
+   if(sweepTargets(s.getId()).isEmpty())continue;
+   near.add(s);
+  }
+  Collections.sort(near,new Comparator<StarSystemAPI>(){public int compare(StarSystemAPI a,StarSystemAPI b){return Float.compare(Misc.getDistanceLY(from,a.getHyperspaceAnchor()),Misc.getDistanceLY(from,b.getHyperspaceAnchor()));}});
+  for(StarSystemAPI s:near)out.add(new FleetCommand.Place(s.getId(),s.getName()));
+  return out;
+ }
  public FleetCommand.Place nearestPlace(){List<FleetCommand.Place> all=places();return all.isEmpty()?null:all.get(0);}
  /** Distance that puts other star systems far away rather than comparing unrelated coordinates. */
  static float distance(SectorEntityToken a,SectorEntityToken b){
@@ -568,6 +600,54 @@ final class FleetCommandWorld implements FleetCommand.World{
   }
   public String where(){return fleet.getContainingLocation()==null?"unknown":fleet.getContainingLocation().getName();}
   public SectorEntityToken token(){return fleet;}
+  /** Working stock a fleet keeps aboard whatever it hauls: supplies and fuel up to their targets, and machinery for salvage and surveys. */
+  static float keep(String commodityId,CampaignFleetAPI fleet){
+   if(Commodities.SUPPLIES.equals(commodityId))return supplyTarget(fleet);
+   if(Commodities.FUEL.equals(commodityId))return fuelTarget(fleet);
+   if(Commodities.HEAVY_MACHINERY.equals(commodityId))return 20f;
+   return 0f;
+  }
+  public FleetCommand.Dock dock(String baseId,float cut){
+   FleetCommand.Dock d=new FleetCommand.Dock();
+   MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);
+   CargoAPI store=null;try{store=m==null?null:Misc.getStorageCargo(m);}catch(Throwable ignored){}
+   if(store==null){d.text="The base has no storage the fleet can use, so it keeps carrying the haul.";return d;}
+   CargoAPI cargo=fleet.getCargo();List<CargoStackAPI> stacks=new ArrayList<CargoStackAPI>();List<Float> amounts=new ArrayList<Float>();List<FleetBase.Row> rows=new ArrayList<FleetBase.Row>();
+   for(CargoStackAPI st:cargo.getStacksCopy()){
+    if(st==null||st.isNull()||st.isCrewStack()||st.isMarineStack())continue;
+    float qty=st.getSize();
+    if(st.isCommodityStack()||st.isFuelStack())qty=Math.max(0f,qty-keep(st.isFuelStack()?Commodities.FUEL:st.getCommodityId(),fleet));
+    if(qty<=0f)continue;
+    rows.add(new FleetBase.Row(String.valueOf(stacks.size()),qty,st.getBaseValuePerUnit()));stacks.add(st);amounts.add(qty);
+   }
+   d.ok=true;d.value=FleetBase.value(rows);
+   Map<String,Integer> kept=new HashMap<String,Integer>();
+   for(FleetBase.Take t:FleetBase.cut(rows,cut))kept.put(t.key,t.units);
+   float credits=0;StringBuilder what=new StringBuilder();int kinds=0;
+   for(int i=0;i<stacks.size();i++){
+    CargoStackAPI st=stacks.get(i);Integer k=kept.get(String.valueOf(i));float qty=amounts.get(i);int keepUnits=k==null?0:k;
+    credits+=keepUnits*(float)st.getBaseValuePerUnit();
+    float toStore=qty-keepUnits;
+    cargo.removeItems(st.getType(),st.getData(),qty);
+    if(toStore>0){store.addItems(st.getType(),st.getData(),toStore);if(kinds++<4)what.append(what.length()==0?"":", ").append((int)toStore).append(" ").append(st.getDisplayName());}
+   }
+   if(kinds>4)what.append(" and more");
+   d.keptCredits=credits;d.stored=what.toString();
+   return d;
+  }
+  public String restock(String baseId){
+   MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);
+   CargoAPI store=null;try{store=m==null?null:Misc.getStorageCargo(m);}catch(Throwable ignored){}
+   if(store==null)return "";
+   CargoAPI cargo=fleet.getCargo();
+   float supplies=Math.min(Math.max(0f,supplyTarget(fleet)-cargo.getSupplies()),store.getSupplies()),fuel=Math.min(Math.max(0f,fuelTarget(fleet)-cargo.getFuel()),store.getFuel());
+   float tools=Math.min(Math.max(0f,20f-cargo.getCommodityQuantity(Commodities.HEAVY_MACHINERY)),store.getCommodityQuantity(Commodities.HEAVY_MACHINERY));
+   if(supplies>0){store.removeSupplies(supplies);cargo.addSupplies(supplies);}
+   if(fuel>0){store.removeFuel(fuel);cargo.addFuel(fuel);}
+   if(tools>0){store.removeCommodity(Commodities.HEAVY_MACHINERY,tools);cargo.addCommodity(Commodities.HEAVY_MACHINERY,tools);}
+   if(supplies<=0&&fuel<=0&&tools<=0)return "";
+   return "Took "+(int)supplies+" supplies, "+(int)fuel+" fuel and "+(int)tools+" heavy machinery from the base's storage.";
+  }
   public boolean returnToPlayer(){
    CampaignFleetAPI player=Global.getSector().getPlayerFleet();
    List<FleetMemberAPI> ships=new ArrayList<FleetMemberAPI>(members());
