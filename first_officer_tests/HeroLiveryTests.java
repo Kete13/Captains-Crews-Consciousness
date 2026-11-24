@@ -36,6 +36,30 @@ public class HeroLiveryTests {
   check(!LegendRecruitment.recruited(2)&&!LegendRecruitment.state(2).shipGranted,"backfill does not alter recruitment or ship rewards");
   HeroLiveries.onGameLoad();check(MagicPaintjobManager.calls==before+2,"ownership backfill idempotent on reload");
  }
+ static void restrictedLoader(boolean withoutLibraries)throws Exception {
+  final int[] rejected={0};
+  java.net.URL url=java.nio.file.Paths.get(System.getProperty("hero.runtime.jar","jars/HeroHulls.jar")).toUri().toURL();
+  try(java.net.URLClassLoader loader=new java.net.URLClassLoader(new java.net.URL[]{url},HeroLiveryTests.class.getClassLoader()) {
+   protected synchronized Class<?> loadClass(String name,boolean resolve)throws ClassNotFoundException {
+    if(name.startsWith("java.lang.reflect.")||name.startsWith("jdk.internal.reflect.")){rejected[0]++;throw new SecurityException("Reflection forbidden to scripts");}
+    if(withoutLibraries&&(name.startsWith("org.magiclib.")||name.startsWith("org.dark.shaders."))){rejected[0]++;throw new ClassNotFoundException(name);}
+    if(name.equals("legendaryhulls.HeroLiveries")||name.startsWith("legendaryhulls.HeroLiveries$")){
+     Class<?> c=findLoadedClass(name);if(c==null)c=findClass(name);if(resolve)resolveClass(c);return c;
+    }
+    return super.loadClass(name,resolve);
+   }
+  }) {
+   boolean reflectionBlocked=false;
+   try{loader.loadClass("java.lang.reflect.Method");}catch(SecurityException expected){reflectionBlocked=true;}
+   check(reflectionBlocked,"test loader enforces the reported reflection restriction");rejected[0]=0;
+   magic=!withoutLibraries;graphics=!withoutLibraries;
+   if(!withoutLibraries){MagicPaintjobManager.unlocked.clear();MagicPaintjobManager.calls=0;TextureData.loaded=null;}
+   Class<?> type=loader.loadClass("legendaryhulls.HeroLiveries");
+   type.getMethod("loadLighting").invoke(null);type.getMethod("onGameLoad").invoke(null);
+   check(rejected[0]==0,withoutLibraries?"disabled integrations do not resolve absent libraries":"script-loaded integration does not resolve reflection");
+   if(!withoutLibraries){check(MagicPaintjobManager.calls==5,"restricted loader executes recruitment and fleet/storage unlocks");check(TextureData.loaded!=null,"restricted loader registers lighting");}
+  }
+ }
  public static void main(String[] args)throws Exception{
   for(boolean r:new boolean[]{false,true})for(boolean g:new boolean[]{false,true})for(boolean o:new boolean[]{false,true})check(HeroLiveries.earned(r,g,o)==(r&&(g||o)),"recruitment and ship both required");
   Object manager=proxy(SettingsAPI.class.getMethod("getModManager").getReturnType(),(m,a)->m.getName().equals("isModEnabled")?("MagicLib".equals(a[0])?magic:graphics):null);
@@ -55,6 +79,7 @@ public class HeroLiveryTests {
   HeroLiveries.clearObsoletePaintjob(variant);check(tags.isEmpty()&&mods.isEmpty(),"obsolete saved redesign tag removed");
   tags.add("ML_paintjob-thirdparty_custom");mods.add("ML_skinSwap");HeroLiveries.clearObsoletePaintjob(variant);check(tags.contains("ML_paintjob-thirdparty_custom")&&mods.contains("ML_skinSwap"),"other paintjobs preserved");
   ownershipBackfill();
+  restrictedLoader(false);restrictedLoader(true);
   System.out.println("PASS: "+checks+" hero livery checks");
  }
 }

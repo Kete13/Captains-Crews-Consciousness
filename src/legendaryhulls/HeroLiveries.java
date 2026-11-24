@@ -1,7 +1,6 @@
 package legendaryhulls;
 
 import com.fs.starfarer.api.Global;
-import java.lang.reflect.Method;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.ArrayList;
@@ -25,10 +24,8 @@ public final class HeroLiveries {
     public static void loadLighting() {
         if (!Global.getSettings().getModManager().isModEnabled("shaderLib")) return;
         try {
-            Class.forName("org.dark.shaders.util.TextureData")
-                .getMethod("readTextureDataCSV", String.class)
-                .invoke(null, "data/lights/ccc_hero_texture_data.csv");
-        } catch (ReflectiveOperationException ex) {
+            GraphicsLibBridge.load();
+        } catch (RuntimeException ex) {
             Global.getLogger(HeroLiveries.class).warn("Could not register hero lighting maps", ex);
         } catch (LinkageError ex) {
             Global.getLogger(HeroLiveries.class).warn("GraphicsLib is unavailable; using painted sprite shading", ex);
@@ -60,15 +57,10 @@ public final class HeroLiveries {
         String id = paintjobId(i);
         if (confirmed.contains(id)) return true;
         try {
-            Class<?> type = Class.forName("org.magiclib.paintjobs.MagicPaintjobManager");
-            Object manager = type.getMethod("getInstance").invoke(null);
-            Method unlocked = type.getMethod("isPaintjobUnlocked", String.class);
-            if (!Boolean.TRUE.equals(unlocked.invoke(manager, id)))
-                type.getMethod("unlockPaintjob", String.class).invoke(manager, id);
-            if (Boolean.TRUE.equals(unlocked.invoke(manager, id))) {
+            if (MagicLibBridge.unlock(id)) {
                 confirmed.add(id); return true;
             }
-        } catch (ReflectiveOperationException ex) {
+        } catch (RuntimeException ex) {
             warnUnlock(ex);
         } catch (LinkageError ex) {
             warnUnlock(ex);
@@ -128,6 +120,23 @@ public final class HeroLiveries {
                     for (FleetMemberAPI member : sub.getCargo().getMothballedShips().getMembersListCopy())
                         clearObsoletePaintjob(member.getVariant());
                 }
+    }
+
+    /** Kept in separate classes so disabled optional libraries are never resolved. */
+    private static final class GraphicsLibBridge {
+        static void load() {
+            org.dark.shaders.util.TextureData.readTextureDataCSV("data/lights/ccc_hero_texture_data.csv");
+        }
+    }
+
+    private static final class MagicLibBridge {
+        static boolean unlock(String id) {
+            org.magiclib.paintjobs.MagicPaintjobManager manager =
+                org.magiclib.paintjobs.MagicPaintjobManager.getInstance();
+            if (!manager.isPaintjobUnlocked(id))
+                org.magiclib.paintjobs.MagicPaintjobManager.unlockPaintjob(id);
+            return manager.isPaintjobUnlocked(id);
+        }
     }
 
     private static void warnUnlock(Throwable ex) {

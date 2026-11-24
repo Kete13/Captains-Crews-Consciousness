@@ -1,13 +1,16 @@
 {
   "baselineBlobSha": "37ef53164518c399d958a47a2d986af8970c3fa6",
-  "method": "incremental compilation of four modified runtime sources against shipped baseline jar and available API; untouched entries preserved byte-for-byte",
+  "method": "incremental compilation with direct optional-library adapters; public MagicLib 1.6.1 and GraphicsLib API signatures verified; compile-only signatures are not shipped",
   "replacedClasses": [
     "legendaryhulls/HeroCampaign.class",
+    "legendaryhulls/HeroLiveries$GraphicsLibBridge.class",
+    "legendaryhulls/HeroLiveries$MagicLibBridge.class",
     "legendaryhulls/HeroLiveries.class",
     "legendaryhulls/HeroPlugin.class",
     "legendaryhulls/LegendRecruitment$1.class",
     "legendaryhulls/LegendRecruitment.class"
   ],
   "javaClassVersion": 52,
-  "jarSha256": "943877545167f0fc09a8902d7f36238e56de44438d7c8f3377faf78f41074856"
+  "jarSha256": "8eaa620a47e43e987926b5dc33759eda275fc170dcc2ac5f8cf2215e0eeb6fd5",
+  "noReflectionReferencesInChangedClasses": true
 }

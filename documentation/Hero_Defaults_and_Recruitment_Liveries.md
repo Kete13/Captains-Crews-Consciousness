@@ -22,12 +22,12 @@ GraphicsLib consumes the normal maps registered by hero hull ID in `data/lights/
 
 After a successful individual recruitment, `HeroLiveries.syncUnlocks()` unlocks that captain's old livery through MagicLib. Both recruitment and a granted/already-owned hero ship are required. Group partners unlock independently, not when only the leader joins. Existing saves are checked on load and periodically, including prior grants whose ships were later lost. The existing `shipGranted` flag is the historical evidence; an already-owned ship covers recruit/grant deduplication. The normal ongoing rule does not unlock from encounters, mission acceptance or ownership alone. The temporary load-only backfill below is an explicit exception for the existing save.
 
-MagicLib remains optional. Unlocks follow its existing install-wide persistence, so starting a new save does not relock an earned livery. The sync retries if MagicLib is later enabled. No library classes are linked at compile time. The 47 rewards refer only to base hull IDs and retain ordinary removable paintjob behavior.
+MagicLib remains optional. Unlocks follow its existing install-wide persistence, so starting a new save does not relock an earned livery. The sync retries if MagicLib is later enabled. Direct API calls are isolated in lazy adapter classes, so disabled runtime libraries are not resolved; rebuilding requires their API jars. The 47 rewards refer only to base hull IDs and retain ordinary removable paintjob behavior.
 
 ## Validation and remaining checks
 
 - Asset validator: 47 native canvases, matching sprite/height/normal alpha, normalized normal vectors, lighting table paths, 47 unique locked base-hull rewards, lifecycle hooks.
-- Focused JVM harness: 25 checks covering eligibility, missing optional libraries, previous-save catch-up, group member independence, idempotency/reload, lighting registration and old-tag cleanup.
+- Focused JVM harness: 31 checks covering eligibility, missing optional libraries, previous-save catch-up, group member independence, idempotency/reload, lighting registration and old-tag cleanup.
 - Full source compile attempted against the local SDK: blocked by pre-existing SDK mismatches in `AiSub` (`Automated.isAutomatedPenalty`) and `AiVariety` (`ShipAIConfig(ShipAPI)`). Focused tests compile the changed bridge/current hero roster against available API jars and a previous mod build for unchanged dependencies. This is not a clean target-game build. Test-only MagicLib/GraphicsLib fixtures are outside `src`. The packaged runtime update described below incrementally compiles the four changed runtime sources and preserves other shipped jar entries unchanged.
 - Starsector has **not** been launched. Verify target 0.98.5a-RC8 build, each refit alignment, phase rendering, dynamic light direction/strength, new and old-save recruitment, fleet/storage tag cleanup, and paintjob display on base ships. Check base-hull livery lighting separately; original sprites have not received new geometry maps.
 
@@ -54,7 +54,7 @@ For the current old-save migration, `onGameLoad()` calls the isolated `backfillO
 
 This ownership exception runs **only on load**, not during periodic campaign updates. Once the player's existing save has received the unlocks, remove the marked temporary call, helper and its private `unlockOwnedHero` adapter; keep the normal recruitment unlock path.
 
-Focused JVM harness now passes 25 checks, including fleet/storage ownership without recruitment records, ordinary hull and market-stock exclusion, duplicate copies, absent-library retry, reload persistence and no recruitment-state mutation.
+Focused JVM harness now passes 31 checks, including fleet/storage ownership without recruitment records, ordinary hull and market-stock exclusion, duplicate copies, absent-library retry, reload persistence and no recruitment-state mutation.
 
 
 ## Final approved batch
@@ -68,4 +68,11 @@ The final preparation run validates all 47 source canvas dimensions, sprite/heig
 
 The initial branch contained updated Java source but the unchanged main-branch `HeroHulls.jar`, which lacked `HeroLiveries.class`. Copying those files without compiling therefore did not activate ownership/recruitment unlocks. The corrected jar now contains the four changed runtime classes plus the recruitment comparator class, compiled for Java 8 against the shipped baseline jar and available API. All other existing jar entries are preserved byte-for-byte. This is an incremental runtime build, not a clean full target-SDK build. `Hero_Livery_Runtime_Build.json` records the baseline blob, replaced classes and output digest.
 
-The 25 focused tests now compile only test fixtures/harness and run the actual packaged runtime classes, rather than compiling livery sources over the jar during the test. `check_hero_runtime_jar.py` verifies that the bundled jar contains the load, recruitment and ownership hooks and no packaged API/test fixtures; it rejects the original stale jar. Apply the updated branch including **jars/HeroHulls.jar**, fully restart the game and load the existing save. No local compilation is required for this packaged update. Phase appearance, lighting and actual save behavior still need in-game verification.
+The 31 focused tests now compile only test fixtures/harness and run the actual packaged runtime classes, rather than compiling livery sources over the jar during the test. `check_hero_runtime_jar.py` verifies that the bundled jar contains the load, recruitment and ownership hooks and no packaged API/test fixtures; it rejects the original stale jar. Apply the updated branch including **jars/HeroHulls.jar**, fully restart the game and load the existing save. No local compilation is required for this packaged update. Phase appearance, lighting and actual save behavior still need in-game verification.
+
+
+## Script-sandbox compatibility
+
+The reflection-based library bridge was rejected by Starsector's script loader at `HeroLiveries.loadLighting()`. Both integrations now use public direct API calls in isolated static adapter classes: GraphicsLib `TextureData.readTextureDataCSV`, and MagicLib 1.6.1 `MagicPaintjobManager.getInstance()`, `isPaintjobUnlocked`, and `unlockPaintjob`. Enabled-mod checks run before adapters are called. There are no reflection references in the changed runtime classes.
+
+The rebuilt bundled jar passes 31 focused tests, including child-loaded integration calls under a loader that explicitly rejects `java.lang.reflect` and missing disabled libraries. The packaging validator rejects reflection references as well as stale jars. No game launch is claimed. For full source builds, set `MAGICLIB_JAR` and `GRAPHICSLIB_JAR` alongside the existing SDK/LunaLib paths; these remain optional runtime dependencies.

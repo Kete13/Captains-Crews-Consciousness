@@ -10,4 +10,4 @@ trap 'rm -rf "$test_classes"' EXIT HUP INT TERM
 javac -Xlint:-options -source 8 -target 8 -cp "$cp" -d "$test_classes" \
  first_officer_tests/fixtures/org/magiclib/paintjobs/MagicPaintjobManager.java \
  first_officer_tests/fixtures/org/dark/shaders/util/TextureData.java first_officer_tests/HeroLiveryTests.java
-java -cp "$test_classes:$cp" legendaryhulls.HeroLiveryTests
+java -Dhero.runtime.jar="$mod_classes" -cp "$test_classes:$cp" legendaryhulls.HeroLiveryTests
