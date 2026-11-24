@@ -20,7 +20,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   FleetCommand.Dock nextDock=new FleetCommand.Dock();String restockText="";int docks,restocks;float dockCut;
   public FleetCommand.Dock dock(String b,float cut){docks++;dockCut=cut;return nextDock;}public String restock(String b){restocks++;return restockText;}
   com.fs.starfarer.api.campaign.SectorEntityToken token;Map<String,FleetCommand.Outcome> outcomes=new HashMap<String,FleetCommand.Outcome>();int surveys;boolean alive=true,arrived,near,docked,engage=true;FleetComms.Link link=FleetComms.UP;FleetDoctrine.Threat threat=FleetDoctrine.Threat.NONE;FleetDoctrine.Condition cond=FleetDoctrine.Condition.FINE;String personality="steady";FleetCommand.Place fallback=new FleetCommand.Place("home","Home Port");float resupplyCost=1000;boolean seeking;float lastMax;int visits;String lastKind,lastTarget;FleetCommand.Outcome outcome=new FleetCommand.Outcome(true,"Salvaged Wreck: 3 supplies.","3 supplies");FleetCommand.Position pos=new FleetCommand.Position("sys","Test system",10f,20f);List<FleetMemberAPI> members=new ArrayList<FleetMemberAPI>();FleetCommand.Place dest;int holds;String where="Test system";
-  public boolean alive(){return alive;}public List<FleetMemberAPI> members(){return new ArrayList<FleetMemberAPI>(members);}public boolean arrived(){return arrived;}
+  public boolean alive(){return alive;}public List<FleetMemberAPI> members(){return new ArrayList<FleetMemberAPI>(members);}public boolean arrived(){return arrived;}public boolean idleNow;public boolean idle(){return idleNow;}
   public void sendTo(FleetCommand.Place p){dest=p;arrived=false;}public void hold(){holds++;dest=null;}public int ensured;public String ensuredFor;public String ensuredShip;public int ensuredCaptains;public void ensureCaptains(Map<String,String> c){ensuredCaptains++;}public void ensureCommander(String id,String ship){ensured++;ensuredFor=id;ensuredShip=ship;}public boolean nearPlayer(){return near;}public String where(){return where;}public com.fs.starfarer.api.campaign.SectorEntityToken token(){return token;}
   public FleetComms.Link link(){return link;}public FleetDoctrine.Threat threat(){return threat;}public FleetDoctrine.Condition condition(){return cond;}public String personality(){return personality;}
   public FleetCommand.Place fallback(){return fallback;}public boolean docked(){return docked;}public void posture(boolean e){engage=e;}public void seek(boolean on){seeking=on;}
@@ -134,6 +134,12 @@ public class FleetCommandTests extends BridgeCrewTests{
   FleetCommand.advance(0);FleetCommand.advance(-3);ok(f.budget==49900,"no time passing costs nothing");
   // Arrival.
   FleetCommand.sendTo(f.id,places.get(1));FleetCommand.advance(1);ok(FleetCommand.TRAVELLING.equals(f.status),"still travelling before it arrives");
+  {// a fleet the game left without orders (its target vanished, say) is set on course again instead of drifting
+   h.dest=null;h.idleNow=true;FleetCommand.advance(1);
+   ok(h.dest!=null&&h.dest.id.equals(f.destId)&&FleetCommand.TRAVELLING.equals(f.status),"a drifting fleet is sent on its course again");
+   ok(f.lastReheading>0,"the re-heading is noted");
+   h.idleNow=false;h.dest=null;FleetCommand.advance(1);ok(h.dest==null,"a fleet with orders is left alone");
+  }
   h.arrived=true;FleetCommand.advance(1);ok(FleetCommand.HOLDING.equals(f.status)&&f.destId==null&&h.holds>0,"arrival: the fleet holds position there");
   ok(f.history.get(f.history.size()-1).text.contains("Far Station"),"arrival is logged with the place");
   h.arrived=true;int calm=f.history.size();FleetCommand.advance(1);FleetCommand.advance(1);ok(f.history.size()==calm&&FleetCommand.HOLDING.equals(f.status),"a holding fleet does not announce arrival again and again");

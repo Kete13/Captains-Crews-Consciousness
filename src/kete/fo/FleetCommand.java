@@ -52,7 +52,7 @@ public final class FleetCommand {
   public Map<String,String> shipNames=new LinkedHashMap<String,String>();
   /** Ships that left this fleet other than by rejoining (for the later recovery phase); ids and names only. */
   public Map<String,String> lostShips=new LinkedHashMap<String,String>();
-  public float budget,spent,rate,graceDay=-1,lastRemind,nextResupply;public boolean lowWarned;public long created;
+  public float budget,spent,rate,graceDay=-1,lastRemind,nextResupply,lastReheading;public boolean lowWarned;public long created;
   public int missing;
   public List<Event> history=new ArrayList<Event>();
   /** The standing objective ("go" or "patrol") and what to do when it is done ("hold" or "home"). */
@@ -134,6 +134,8 @@ public final class FleetCommand {
   List<FleetMemberAPI> members();
   /** True when the fleet has reached the place it was last sent to (or has no assignment left). */
   boolean arrived();
+  /** True when the game has left the fleet with no orders at all (its target vanished, or something cleared them), so it drifts. Real fleets only. */
+  default boolean idle(){return false;}
   void sendTo(Place place);
   void hold();
   /** Makes sure the named person is the fleet's commander, captaining the flagship, and recorded as an officer. Safe to call often. */
@@ -772,6 +774,10 @@ public final class FleetCommand {
  }
  /** Moves the objective along: arrivals, patrol legs and standing orders. */
  static void progress(Fleet f,Handle h,float days){
+  if(f.destId!=null&&h.idle()&&!h.arrived()&&(TRAVELLING.equals(f.status)||RECALLING.equals(f.status)||RETREATING.equals(f.status)||RESUPPLYING.equals(f.status)||PATROLLING.equals(f.status))){
+   Place again=world.place(f.destId);// the game dropped its orders (a target it was heading for vanished, say): set the course again rather than let it drift
+   if(again!=null){h.sendTo(again);if(now()-f.lastReheading>=1f){f.lastReheading=now();report(f,"Lost its heading; setting course for "+(f.destName==null?again.name:f.destName)+" again.");}}
+  }
   if(RETREATING.equals(f.status)||RESUPPLYING.equals(f.status)||AWAITING.equals(f.status)){
    if(f.destId!=null&&h.arrived()){h.hold();f.destId=null;}return;
   }

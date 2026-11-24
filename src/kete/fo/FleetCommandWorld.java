@@ -547,7 +547,15 @@ final class FleetCommandWorld implements FleetCommand.World{
   public List<FleetMemberAPI> members(){return fleet.getFleetData().getMembersListCopy();}
   public boolean arrived(){
    SectorEntityToken dest=entityOf(fleet.getMemoryWithoutUpdate().getString(DEST_KEY));
-   return dest==null||(dest.getContainingLocation()==fleet.getContainingLocation()&&Misc.getDistance(fleet,dest)<ARRIVED+dest.getRadius());
+   if(dest==null)return true;
+   if(dest.getContainingLocation()!=fleet.getContainingLocation())return false;
+   if(Misc.getDistance(fleet,dest)<ARRIVED+dest.getRadius())return true;
+   // the game has finished the "go to" part and is now orbiting the destination: it has arrived, however close it came
+   try{com.fs.starfarer.api.campaign.ai.FleetAssignmentDataAPI cur=fleet.getAI()==null?null:fleet.getAI().getCurrentAssignment();
+    return cur!=null&&cur.getAssignment()==FleetAssignment.ORBIT_PASSIVE&&cur.getTarget()==dest&&Misc.getDistance(fleet,dest)<ARRIVED*4f+dest.getRadius();}catch(Throwable t){return false;}
+  }
+  public boolean idle(){
+   try{return fleet.getAI()!=null&&fleet.getAI().getCurrentAssignment()==null&&!fleet.isInHyperspaceTransition();}catch(Throwable t){return false;}
   }
   public void sendTo(FleetCommand.Place place){
    SectorEntityToken dest=entityOf(place.id);if(dest==null){hold();return;}
