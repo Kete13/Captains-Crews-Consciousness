@@ -1,13 +1,20 @@
 {
  "_comment": "namedCoreTokens/namedCoreIds/namedCoreNames: named-character cores (matched by core id, a token inside the id, or a captain called exactly one of the names; Sierra and Seraph of the Dustkeepers; the RAT Seraph Core is an ordinary core) never develop a personality or wear these portraits; their subroutines are unaffected. AI core portrait pools moved from the Modded Portrait Variety pack (rat_core_portrait_variety 0.4.3, author Kete). corePools maps a core commodity id to a pool; pools list portrait files. Paths are identical to the standalone pack so both can be installed safely. temperaments: fixed temperament of every modded portrait, assigned by how each looks (issue #62).",
- "namedCoreTokens": ["sierra"],
- "namedCoreNames": ["sierra", "seraph", "sierra-nought-bravo", "ardent-annex-seraph"],
+ "namedCoreTokens": [
+  "sierra"
+ ],
+ "namedCoreNames": [
+  "sierra",
+  "seraph",
+  "sierra-nought-bravo",
+  "ardent-annex-seraph"
+ ],
  "namedCoreIds": [],
  "corePools": {
   "rat_chronos_core": "chronos",
   "rat_cosmos_core": "cosmos",
   "rat_seraph_core": "seraph",
- "rat_primordial_core": "primordial",
+  "rat_primordial_core": "primordial",
   "rat_neuro_core": "neuro",
   "rat_exo_processor": "exo",
   "tahlan_daemoncore": "daemon",
@@ -21,7 +28,8 @@
   "sotf_ichip_echo": "echo",
   "sotf_ichip_echo1": "echo",
   "sotf_ichip_echo2": "echo",
-  "sotf_ichip_annex": "annex"
+  "sotf_ichip_annex": "annex",
+  "omega_core": "omega"
  },
  "pools": {
   "chronos": [
@@ -203,6 +211,30 @@
    "graphics/portraits/mpv/annex/annex_08.png",
    "graphics/portraits/mpv/annex/annex_09.png",
    "graphics/portraits/mpv/annex/annex_10.png"
+  ],
+  "omega": [
+   "graphics/portraits/omega_core/omega_01_female_steady.png",
+   "graphics/portraits/omega_core/omega_02_male_steady.png",
+   "graphics/portraits/omega_core/omega_03_robotic_steady.png",
+   "graphics/portraits/omega_core/omega_04_animalistic_cautious.png",
+   "graphics/portraits/omega_core/omega_05_female_reckless.png",
+   "graphics/portraits/omega_core/omega_06_animalistic_aggressive.png",
+   "graphics/portraits/omega_core/omega_07_male_steady.png",
+   "graphics/portraits/omega_core/omega_08_animalistic_cautious.png",
+   "graphics/portraits/omega_core/omega_09_male_reckless.png",
+   "graphics/portraits/omega_core/omega_10_female_aggressive.png",
+   "graphics/portraits/omega_core/omega_11_robotic_steady.png",
+   "graphics/portraits/omega_core/omega_12_animalistic_cautious.png",
+   "graphics/portraits/omega_core/omega_13_female_reckless.png",
+   "graphics/portraits/omega_core/omega_14_robotic_aggressive.png",
+   "graphics/portraits/omega_core/omega_15_animalistic_steady.png",
+   "graphics/portraits/omega_core/omega_16_male_cautious.png",
+   "graphics/portraits/omega_core/omega_17_animalistic_reckless.png",
+   "graphics/portraits/omega_core/omega_18_male_aggressive.png",
+   "graphics/portraits/omega_core/omega_19_female_steady.png",
+   "graphics/portraits/omega_core/omega_20_female_cautious.png",
+   "graphics/portraits/omega_core/omega_21_robotic_reckless.png",
+   "graphics/portraits/omega_core/omega_22_robotic_cautious.png"
   ]
  },
  "temperaments": {
@@ -357,6 +389,28 @@
   "graphics/portraits/mpv/annex/annex_07.png": "aggressive",
   "graphics/portraits/mpv/annex/annex_08.png": "cautious",
   "graphics/portraits/mpv/annex/annex_09.png": "cautious",
-  "graphics/portraits/mpv/annex/annex_10.png": "aggressive"
+  "graphics/portraits/mpv/annex/annex_10.png": "aggressive",
+  "graphics/portraits/omega_core/omega_01_female_steady.png": "steady",
+  "graphics/portraits/omega_core/omega_02_male_steady.png": "steady",
+  "graphics/portraits/omega_core/omega_03_robotic_steady.png": "steady",
+  "graphics/portraits/omega_core/omega_04_animalistic_cautious.png": "cautious",
+  "graphics/portraits/omega_core/omega_05_female_reckless.png": "reckless",
+  "graphics/portraits/omega_core/omega_06_animalistic_aggressive.png": "aggressive",
+  "graphics/portraits/omega_core/omega_07_male_steady.png": "steady",
+  "graphics/portraits/omega_core/omega_08_animalistic_cautious.png": "cautious",
+  "graphics/portraits/omega_core/omega_09_male_reckless.png": "reckless",
+  "graphics/portraits/omega_core/omega_10_female_aggressive.png": "aggressive",
+  "graphics/portraits/omega_core/omega_11_robotic_steady.png": "steady",
+  "graphics/portraits/omega_core/omega_12_animalistic_cautious.png": "cautious",
+  "graphics/portraits/omega_core/omega_13_female_reckless.png": "reckless",
+  "graphics/portraits/omega_core/omega_14_robotic_aggressive.png": "aggressive",
+  "graphics/portraits/omega_core/omega_15_animalistic_steady.png": "steady",
+  "graphics/portraits/omega_core/omega_16_male_cautious.png": "cautious",
+  "graphics/portraits/omega_core/omega_17_animalistic_reckless.png": "reckless",
+  "graphics/portraits/omega_core/omega_18_male_aggressive.png": "aggressive",
+  "graphics/portraits/omega_core/omega_19_female_steady.png": "steady",
+  "graphics/portraits/omega_core/omega_20_female_cautious.png": "cautious",
+  "graphics/portraits/omega_core/omega_21_robotic_reckless.png": "reckless",
+  "graphics/portraits/omega_core/omega_22_robotic_cautious.png": "cautious"
  }
 }
