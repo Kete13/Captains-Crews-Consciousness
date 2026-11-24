@@ -18,6 +18,7 @@ lh_raven,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_raven_normal.p
 lh_jackdaw,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_jackdaw_normal.png
 lh_magpie,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_magpie_normal.png
 lh_red_ledger,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_red_ledger_normal.png
+lh_last_meridian,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_last_meridian_normal.png
 lh_far_horizon,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_far_horizon_normal.png
 lh_crown_of_tides,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_crown_of_tides_normal.png
 lh_afterimage,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_afterimage_normal.png
@@ -38,3 +39,10 @@ lh_saint_of_ashes,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_saint
 lh_iron_oath,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_iron_oath_normal.png
 lh_last_bastion,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_last_bastion_normal.png
 lh_broken_spear,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_broken_spear_normal.png
+lh_ghostrunner,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_ghostrunner_normal.png
+lh_false_manifest,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_false_manifest_normal.png
+lh_needles_eye,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_needles_eye_normal.png
+lh_dead_drop,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_dead_drop_normal.png
+lh_first_voice,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_first_voice_normal.png
+lh_second_voice,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_second_voice_normal.png
+lh_gallows,ship,,1,normal,graphics/ships/legendaryhulls/lighting/lh_gallows_normal.png

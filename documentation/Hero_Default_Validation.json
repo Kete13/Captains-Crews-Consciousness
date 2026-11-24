@@ -228,6 +228,18 @@
     "sha256": "1c5c9a3797cb8a6a6ea200d66ec3405c5726328cc56cff89ec067be5b134d165"
   },
   {
+    "hullId": "lh_last_meridian",
+    "size": [
+      140,
+      280
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_last_meridian_height.png",
+    "normalmap": "lh_last_meridian_normal.png",
+    "alphaMatches": true,
+    "sha256": "e650eaab3b4f89582f40fecf46df598d58f40677d5d733bde4dad958a7da49a7"
+  },
+  {
     "hullId": "lh_far_horizon",
     "size": [
       140,
@@ -466,5 +478,89 @@
     "normalmap": "lh_broken_spear_normal.png",
     "alphaMatches": true,
     "sha256": "2dce80bbef922bfceb30e6ea0582da76976ab2e04450ff1177f875d2f140611f"
+  },
+  {
+    "hullId": "lh_ghostrunner",
+    "size": [
+      162,
+      222
+    ],
+    "fixedRegionPixels": 5910,
+    "heightmap": "lh_ghostrunner_height.png",
+    "normalmap": "lh_ghostrunner_normal.png",
+    "alphaMatches": true,
+    "sha256": "05ac3bbbdc98f44ca0e61fc6cecbe35a694a3085b425a7c790350bbb2eac3245"
+  },
+  {
+    "hullId": "lh_false_manifest",
+    "size": [
+      128,
+      192
+    ],
+    "fixedRegionPixels": 3178,
+    "heightmap": "lh_false_manifest_height.png",
+    "normalmap": "lh_false_manifest_normal.png",
+    "alphaMatches": true,
+    "sha256": "acedfc189cc9c4defe1b257925ff56a9b0d04670849bdf0fa87efba9aad939fc"
+  },
+  {
+    "hullId": "lh_needles_eye",
+    "size": [
+      82,
+      66
+    ],
+    "fixedRegionPixels": 1303,
+    "heightmap": "lh_needles_eye_height.png",
+    "normalmap": "lh_needles_eye_normal.png",
+    "alphaMatches": true,
+    "sha256": "1b2307076e0ae1a4c243ec4a11ca2210c9af3e6e34a44cf607e913713e705a1c"
+  },
+  {
+    "hullId": "lh_dead_drop",
+    "size": [
+      100,
+      150
+    ],
+    "fixedRegionPixels": 1589,
+    "heightmap": "lh_dead_drop_height.png",
+    "normalmap": "lh_dead_drop_normal.png",
+    "alphaMatches": true,
+    "sha256": "f9328b73bbde2796605047f5dc8a46a7a02930190f7b416396d011222e97a93b"
+  },
+  {
+    "hullId": "lh_first_voice",
+    "size": [
+      128,
+      280
+    ],
+    "fixedRegionPixels": 6067,
+    "heightmap": "lh_first_voice_height.png",
+    "normalmap": "lh_first_voice_normal.png",
+    "alphaMatches": true,
+    "sha256": "bc9958888f38559132114c46a7ca278847fd00dccf745b2452386b908ae2f482"
+  },
+  {
+    "hullId": "lh_second_voice",
+    "size": [
+      164,
+      154
+    ],
+    "fixedRegionPixels": 5938,
+    "heightmap": "lh_second_voice_height.png",
+    "normalmap": "lh_second_voice_normal.png",
+    "alphaMatches": true,
+    "sha256": "bb63b2f2e34a5812ba73dffb40c236ec5150e20dff378a56b87c28b9375a7400"
+  },
+  {
+    "hullId": "lh_gallows",
+    "size": [
+      168,
+      218
+    ],
+    "fixedRegionPixels": 5810,
+    "heightmap": "lh_gallows_height.png",
+    "normalmap": "lh_gallows_normal.png",
+    "alphaMatches": true,
+    "sha256": "4a0ac0192de7240723a518f524419d277d7d72b009aeaf9febe4ec479f699ed3"
   }
 ]

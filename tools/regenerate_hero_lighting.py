@@ -29,4 +29,4 @@ for item in json.loads((ROOT/'documentation/Hero_Default_Validation.json').read_
     normal[~inside]=[128,128,255]
     Image.fromarray(np.dstack([normal,alpha])).save(maps/f'{ident}_normal.png')
     assert np.array_equal(np.array(Image.open(maps/f'{ident}_normal.png'))[:,:,3],alpha)
-print("Regenerated 39 height and normal map pairs")
+print("Regenerated", len(json.loads((ROOT/'documentation/Hero_Default_Validation.json').read_text())), "height and normal map pairs")

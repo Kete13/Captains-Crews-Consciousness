@@ -4,11 +4,13 @@ The approved character redesigns are now the native sprites of their unique hero
 
 ## Assets
 
-39 approved redesigns have been prepared on their original canvas sizes. `Hero_Default_Validation.json` lists each. The seven still-unreviewed concepts (Ghost Convoy's four ships, Drowned Choir's two, and The Gallows) keep their existing native sprites. Last Meridian also keeps its existing approved native sprite; no unapproved alternative is promoted. All 47 roster members have original-livery reward entries ready.
+All 44 numbered concepts, Red Ledger and Far Horizon are approved and prepared on their original native canvases. Last Meridian retains its previously approved sprite unchanged and now receives matching lighting maps too: **47 native hero sprites and 47 height/normal pairs** in total. `Hero_Default_Validation.json` lists every hull.
+
+The final choices are Ghostrunner's swept/scalloped revision, False Manifest's staggered-pod revision, the approved Needle's Eye and Dead Drop, First Voice, colour-matched Second Voice, and the **earlier restrained Gallows** (not the later exaggerated feather version). `Approved_Hero_Defaults.json` pins the generated source IDs.
 
 Original sprite files remain unchanged under `graphics/ships/legendaryhulls/`. New defaults live under `redesigns/`. The previous 20 redesign-as-paintjob rows are replaced by 47 locked base-hull livery rows. Original livery rewards have stable `ccc_legacy_<heroHullId>` IDs. Existing redesign paintjob tags are removed from player fleet and storage variants on load; unrelated paintjobs are retained.
 
-Newly prepared sprites restore selected original functional regions, recorded in `Hero_Fixed_Regions.json`; the first 20 use their previously prepared native assets. These checks prove source pixel preservation within the selected regions, not complete weapon alignment or collision-to-outline agreement. Review the native contact sheets and refit view before release.
+Newly prepared sprites restore selected original functional regions, recorded in `Hero_Fixed_Regions.json`; the original 20 use their previously prepared native assets and Last Meridian uses its already-approved native sprite. These checks prove source pixel preservation within the selected regions, not complete weapon alignment or collision-to-outline agreement. Review the native contact sheets and refit view before release.
 
 ## Height and normal maps
 
@@ -24,8 +26,8 @@ MagicLib remains optional. Unlocks follow its existing install-wide persistence,
 
 ## Validation and remaining checks
 
-- Asset validator: 39 native canvases, matching sprite/height/normal alpha, normalized normal vectors, lighting table paths, 47 unique locked base-hull rewards, lifecycle hooks.
-- Focused JVM harness: 17 checks covering eligibility, missing optional libraries, previous-save catch-up, group member independence, idempotency/reload, lighting registration and old-tag cleanup.
+- Asset validator: 47 native canvases, matching sprite/height/normal alpha, normalized normal vectors, lighting table paths, 47 unique locked base-hull rewards, lifecycle hooks.
+- Focused JVM harness: 25 checks covering eligibility, missing optional libraries, previous-save catch-up, group member independence, idempotency/reload, lighting registration and old-tag cleanup.
 - Full source compile attempted against the local SDK: blocked by pre-existing SDK mismatches in `AiSub` (`Automated.isAutomatedPenalty`) and `AiVariety` (`ShipAIConfig(ShipAPI)`). Focused tests compile the changed bridge/current hero roster against available API jars and a previous mod build for unchanged dependencies. This is not a clean target-game build. Test-only MagicLib/GraphicsLib fixtures are outside `src`; no fixture or partial-build jar is shipped.
 - Starsector has **not** been launched. Verify target 0.98.5a-RC8 build, each refit alignment, phase rendering, dynamic light direction/strength, new and old-save recruitment, fleet/storage tag cleanup, and paintjob display on base ships. Check base-hull livery lighting separately; original sprites have not received new geometry maps.
 
@@ -53,3 +55,10 @@ For the current old-save migration, `onGameLoad()` calls the isolated `backfillO
 This ownership exception runs **only on load**, not during periodic campaign updates. Once the player's existing save has received the unlocks, remove the marked temporary call, helper and its private `unlockOwnedHero` adapter; keep the normal recruitment unlock path.
 
 Focused JVM harness now passes 25 checks, including fleet/storage ownership without recruitment records, ordinary hull and market-stock exclusion, duplicate copies, absent-library retry, reload persistence and no recruitment-state mutation.
+
+
+## Final approved batch
+
+![Final approved group sprites and existing Last Meridian](hero_defaults/prepared_final.jpg)
+
+The final preparation run validates all 47 source canvas dimensions, sprite/height/normal alpha, normal vectors and lighting paths. All seven newly prepared sprites restore the selected original hardware regions listed in `Hero_Fixed_Regions.json`; assertion checks compare those regions byte-for-byte before saving. As with the earlier batch, this does not replace a complete in-game weapon-alignment and lighting review. The temporary load-time ownership unlock and six phase companion assets remain included.

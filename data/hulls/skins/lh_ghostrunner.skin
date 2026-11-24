@@ -4,7 +4,7 @@
   "hullName": "Blockade Falcon",
   "descriptionId": "lh_ghostrunner",
   "tech": "Unique / The Ghost Convoy",
-  "spriteName": "graphics/ships/legendaryhulls/lh_ghostrunner.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_ghostrunner.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

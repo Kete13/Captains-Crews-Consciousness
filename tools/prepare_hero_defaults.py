@@ -14,6 +14,7 @@ manifest=json.loads((ROOT/'documentation/Approved_Hero_Defaults.json').read_text
 regions=json.loads((ROOT/'documentation/Hero_Fixed_Regions.json').read_text())
 ready={x['id']:ART/'approved-runtime'/f"{x['id']}_character.png" for x in json.loads((ART/'approved_ids.json').read_text())}
 ready['lh_red_ledger']=WORK/'red-ledger-paintjob/graphics/ships/legendaryhulls/paintjobs/lh_red_ledger_battleworn.png'
+ready['lh_last_meridian']=ROOT/'graphics/ships/legendaryhulls/lh_last_meridian.png'
 ready['lh_far_horizon']=ART/'implementation/graphics/ships/legendaryhulls/paintjobs/lh_far_horizon_long_return.png'
 out=ROOT/'graphics/ships/legendaryhulls/redesigns';out.mkdir(parents=True,exist_ok=True)
 maps=ROOT/'graphics/ships/legendaryhulls/lighting';maps.mkdir(parents=True,exist_ok=True)
