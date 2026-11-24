@@ -28,7 +28,7 @@ MagicLib remains optional. Unlocks follow its existing install-wide persistence,
 
 - Asset validator: 47 native canvases, matching sprite/height/normal alpha, normalized normal vectors, lighting table paths, 47 unique locked base-hull rewards, lifecycle hooks.
 - Focused JVM harness: 25 checks covering eligibility, missing optional libraries, previous-save catch-up, group member independence, idempotency/reload, lighting registration and old-tag cleanup.
-- Full source compile attempted against the local SDK: blocked by pre-existing SDK mismatches in `AiSub` (`Automated.isAutomatedPenalty`) and `AiVariety` (`ShipAIConfig(ShipAPI)`). Focused tests compile the changed bridge/current hero roster against available API jars and a previous mod build for unchanged dependencies. This is not a clean target-game build. Test-only MagicLib/GraphicsLib fixtures are outside `src`; no fixture or partial-build jar is shipped.
+- Full source compile attempted against the local SDK: blocked by pre-existing SDK mismatches in `AiSub` (`Automated.isAutomatedPenalty`) and `AiVariety` (`ShipAIConfig(ShipAPI)`). Focused tests compile the changed bridge/current hero roster against available API jars and a previous mod build for unchanged dependencies. This is not a clean target-game build. Test-only MagicLib/GraphicsLib fixtures are outside `src`. The packaged runtime update described below incrementally compiles the four changed runtime sources and preserves other shipped jar entries unchanged.
 - Starsector has **not** been launched. Verify target 0.98.5a-RC8 build, each refit alignment, phase rendering, dynamic light direction/strength, new and old-save recruitment, fleet/storage tag cleanup, and paintjob display on base ships. Check base-hull livery lighting separately; original sprites have not received new geometry maps.
 
 Suggested release version: **0.25.0**, from current 0.24.0. No version bump applied without release approval.
@@ -62,3 +62,10 @@ Focused JVM harness now passes 25 checks, including fleet/storage ownership with
 ![Final approved group sprites and existing Last Meridian](hero_defaults/prepared_final.jpg)
 
 The final preparation run validates all 47 source canvas dimensions, sprite/height/normal alpha, normal vectors and lighting paths. All seven newly prepared sprites restore the selected original hardware regions listed in `Hero_Fixed_Regions.json`; assertion checks compare those regions byte-for-byte before saving. As with the earlier batch, this does not replace a complete in-game weapon-alignment and lighting review. The temporary load-time ownership unlock and six phase companion assets remain included.
+
+
+## Bundled runtime correction
+
+The initial branch contained updated Java source but the unchanged main-branch `HeroHulls.jar`, which lacked `HeroLiveries.class`. Copying those files without compiling therefore did not activate ownership/recruitment unlocks. The corrected jar now contains the four changed runtime classes plus the recruitment comparator class, compiled for Java 8 against the shipped baseline jar and available API. All other existing jar entries are preserved byte-for-byte. This is an incremental runtime build, not a clean full target-SDK build. `Hero_Livery_Runtime_Build.json` records the baseline blob, replaced classes and output digest.
+
+The 25 focused tests now compile only test fixtures/harness and run the actual packaged runtime classes, rather than compiling livery sources over the jar during the test. `check_hero_runtime_jar.py` verifies that the bundled jar contains the load, recruitment and ownership hooks and no packaged API/test fixtures; it rejects the original stale jar. Apply the updated branch including **jars/HeroHulls.jar**, fully restart the game and load the existing save. No local compilation is required for this packaged update. Phase appearance, lighting and actual save behavior still need in-game verification.

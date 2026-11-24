@@ -45,3 +45,5 @@ for hero,region in regions.items():
  a=np.array(original);b=np.array(prepared);visible=(np.array(mask)>0)&(a[:,:,3]>=8)
  assert np.array_equal(a[visible],b[visible]),f'Original hardware changed: {hero}'
 print(f'PASS: {len(regions)} prepared hulls retain selected original hardware pixels')
+
+runpy.run_path(str(r/'first_officer_tests/check_hero_runtime_jar.py'),run_name='__main__')

@@ -1,0 +1,13 @@
+{
+  "baselineBlobSha": "37ef53164518c399d958a47a2d986af8970c3fa6",
+  "method": "incremental compilation of four modified runtime sources against shipped baseline jar and available API; untouched entries preserved byte-for-byte",
+  "replacedClasses": [
+    "legendaryhulls/HeroCampaign.class",
+    "legendaryhulls/HeroLiveries.class",
+    "legendaryhulls/HeroPlugin.class",
+    "legendaryhulls/LegendRecruitment$1.class",
+    "legendaryhulls/LegendRecruitment.class"
+  ],
+  "javaClassVersion": 52,
+  "jarSha256": "943877545167f0fc09a8902d7f36238e56de44438d7c8f3377faf78f41074856"
+}
