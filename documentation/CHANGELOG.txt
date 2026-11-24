@@ -1,3 +1,10 @@
+0.25.0 (proposed, not yet released) - Commander Elian Voss
+- New notable captain (#78): Commander Elian Voss and her unique Apogee, The Last Meridian. Steady; level 5 build with the Dead Reckoning signature skill.
+- Dead Reckoning: after 6 seconds without firing or taking damage, the ship gains +20% sight range and steadier aim until it next attacks; that first hit spoils the target's accuracy for 3 seconds.
+- The Last Meridian carries the Survey Crest (+10% sensor strength) and is always recoverable like the other hero ships.
+- Recruitment commission "Where the Compass Breaks": recover the records from an abandoned survey probe, find the damaged Last Meridian, win Voss's trust by recovering her survey shuttle, investigate the anomalous beacon, then defend her ship against the automated fleet it wakes. A retreat never counts; the Last Meridian fights beside you.
+- Voss is not signed off yet; the mission has had automated checks only. The small command crew and any extra paintjob from the issue are not included.
+
 0.24.0 - Recovered personalities, clearer AI screens and automated points
 - Enemy AI personalities can be recovered (#79): a defeated enemy AI captain with a personality may leave a Personality Chip in the salvage (Gamma 15%, Beta 25%, Alpha and above 40%; set in the mod menu). Right-click the chip in cargo to add the personality to your roster. One roll per captain, named story cores never drop one, and no core or subroutines come with it.
 - AI subroutine development is clearer (#52): each slot is labelled Developed, Developing, Available or Locked; the Begin development button is always visible and says why it is unavailable; starting asks you to confirm the price and consequences first.
