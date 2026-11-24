@@ -4,7 +4,7 @@
   "hullName": "Battleworn Onslaught",
   "descriptionId": "lh_unbroken",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_unbroken.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_unbroken.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

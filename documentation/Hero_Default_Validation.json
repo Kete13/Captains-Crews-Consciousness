@@ -1,0 +1,470 @@
+[
+  {
+    "hullId": "lh_unbroken",
+    "size": [
+      288,
+      384
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_unbroken_height.png",
+    "normalmap": "lh_unbroken_normal.png",
+    "alphaMatches": true,
+    "sha256": "62bde84f93291d0042fc1b0a994b9c68b6467be657f10cdb679a2b93b898da5d"
+  },
+  {
+    "hullId": "lh_widows_wake",
+    "size": [
+      66,
+      84
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_widows_wake_height.png",
+    "normalmap": "lh_widows_wake_normal.png",
+    "alphaMatches": true,
+    "sha256": "c6937a1ba8be264aa3c5a9af45c08274f4b2e65e3cfa70d7b0172ec6de6625f9"
+  },
+  {
+    "hullId": "lh_lamplighter",
+    "size": [
+      140,
+      250
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_lamplighter_height.png",
+    "normalmap": "lh_lamplighter_normal.png",
+    "alphaMatches": true,
+    "sha256": "ad06158467d1e657bda6d972f7905976915c4f6e8fbc7796023f49addb2a928c"
+  },
+  {
+    "hullId": "lh_bloodhound",
+    "size": [
+      52,
+      96
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_bloodhound_height.png",
+    "normalmap": "lh_bloodhound_normal.png",
+    "alphaMatches": true,
+    "sha256": "31d6f24f6892fb40606aeb6428412e19342ad70008fad4e5efce494faa9061ef"
+  },
+  {
+    "hullId": "lh_headsman",
+    "size": [
+      112,
+      192
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_headsman_height.png",
+    "normalmap": "lh_headsman_normal.png",
+    "alphaMatches": true,
+    "sha256": "d6329c1a6b5c032a5545fce9061d34ffcaf74a5691dbd8b6aecea1e6137af2c3"
+  },
+  {
+    "hullId": "lh_dead_reckoning",
+    "size": [
+      200,
+      238
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_dead_reckoning_height.png",
+    "normalmap": "lh_dead_reckoning_normal.png",
+    "alphaMatches": true,
+    "sha256": "a90237f103c876ea6f1268bc0e5d61d5679aca455a32248f2cad7086277cf977"
+  },
+  {
+    "hullId": "lh_gilded_lie",
+    "size": [
+      168,
+      400
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_gilded_lie_height.png",
+    "normalmap": "lh_gilded_lie_normal.png",
+    "alphaMatches": true,
+    "sha256": "558483668cf4d7cb07ecec68d6e3562365b9514166e105475b719b3db1e73dc9"
+  },
+  {
+    "hullId": "lh_hollow_crown",
+    "size": [
+      280,
+      358
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_hollow_crown_height.png",
+    "normalmap": "lh_hollow_crown_normal.png",
+    "alphaMatches": true,
+    "sha256": "da3155d4eb2bb3c4a3f4285f8ca3373a4e134043ce92ae8ed4ddf133269b8920"
+  },
+  {
+    "hullId": "lh_last_laugh",
+    "size": [
+      72,
+      120
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_last_laugh_height.png",
+    "normalmap": "lh_last_laugh_normal.png",
+    "alphaMatches": true,
+    "sha256": "ad5c35a56bc6f5f7f712800a36d6c41fd505df155487659484ea8b48f90fe6e6"
+  },
+  {
+    "hullId": "lh_saint_elmo",
+    "size": [
+      64,
+      92
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_saint_elmo_height.png",
+    "normalmap": "lh_saint_elmo_normal.png",
+    "alphaMatches": true,
+    "sha256": "fafa1aa859332334c8b416e71f235ae452cdc0596aecdb8b7d5f22801ab40f8a"
+  },
+  {
+    "hullId": "lh_needle",
+    "size": [
+      112,
+      98
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_needle_height.png",
+    "normalmap": "lh_needle_normal.png",
+    "alphaMatches": true,
+    "sha256": "7f8a5218f55878e05df50a17f22bde3b345d945bfd8cb5f36837e59f147f871e"
+  },
+  {
+    "hullId": "lh_black_ledger",
+    "size": [
+      140,
+      230
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_black_ledger_height.png",
+    "normalmap": "lh_black_ledger_normal.png",
+    "alphaMatches": true,
+    "sha256": "a6fc53a161854d88ea1190ff57713bd34c448d91de08945b45d5f930b46f9a7c"
+  },
+  {
+    "hullId": "lh_redacted",
+    "size": [
+      96,
+      96
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_redacted_height.png",
+    "normalmap": "lh_redacted_normal.png",
+    "alphaMatches": true,
+    "sha256": "97e0d58f57b2ee0f26bde38ab78e9e85f5db4661c24944cd51f8fbe152ea27fe"
+  },
+  {
+    "hullId": "lh_final_notice",
+    "size": [
+      110,
+      54
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_final_notice_height.png",
+    "normalmap": "lh_final_notice_normal.png",
+    "alphaMatches": true,
+    "sha256": "bd3e8a1eea1c10833617aafef69465675232f4bb888894dd797c4df3862af7a0"
+  },
+  {
+    "hullId": "lh_carrion",
+    "size": [
+      52,
+      96
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_carrion_height.png",
+    "normalmap": "lh_carrion_normal.png",
+    "alphaMatches": true,
+    "sha256": "d6b625cfc0aa8b17ac7a076353b059147bd84457cde3d5f7b9b244eba98e925e"
+  },
+  {
+    "hullId": "lh_raven",
+    "size": [
+      52,
+      96
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_raven_height.png",
+    "normalmap": "lh_raven_normal.png",
+    "alphaMatches": true,
+    "sha256": "9075b313b7ed6bb5620d2d330425df49d462c4b93b762f236d8457033989527b"
+  },
+  {
+    "hullId": "lh_jackdaw",
+    "size": [
+      52,
+      96
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_jackdaw_height.png",
+    "normalmap": "lh_jackdaw_normal.png",
+    "alphaMatches": true,
+    "sha256": "081c5d9b7f967ce2361845a98d6a422c278bc1a61d86db59ffa067d0525c6547"
+  },
+  {
+    "hullId": "lh_magpie",
+    "size": [
+      52,
+      96
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_magpie_height.png",
+    "normalmap": "lh_magpie_normal.png",
+    "alphaMatches": true,
+    "sha256": "1109c3bfef993ef7bb5430219f6e2bee1b9f427cfeed906c77de40e99756b069"
+  },
+  {
+    "hullId": "lh_red_ledger",
+    "size": [
+      108,
+      164
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_red_ledger_height.png",
+    "normalmap": "lh_red_ledger_normal.png",
+    "alphaMatches": true,
+    "sha256": "1c5c9a3797cb8a6a6ea200d66ec3405c5726328cc56cff89ec067be5b134d165"
+  },
+  {
+    "hullId": "lh_far_horizon",
+    "size": [
+      140,
+      280
+    ],
+    "fixedRegionPixels": 0,
+    "heightmap": "lh_far_horizon_height.png",
+    "normalmap": "lh_far_horizon_normal.png",
+    "alphaMatches": true,
+    "sha256": "d93a2dc5c62e0797049cbb3efd01e42a7031eef3bb9831cb7b88caf7960f67c7"
+  },
+  {
+    "hullId": "lh_crown_of_tides",
+    "size": [
+      190,
+      400
+    ],
+    "fixedRegionPixels": 17415,
+    "heightmap": "lh_crown_of_tides_height.png",
+    "normalmap": "lh_crown_of_tides_normal.png",
+    "alphaMatches": true,
+    "sha256": "6c04f3ae03d0d76eafb218ce0370ff54cf8c110dfde32140945ac30211d6c9f2"
+  },
+  {
+    "hullId": "lh_afterimage",
+    "size": [
+      134,
+      138
+    ],
+    "fixedRegionPixels": 3137,
+    "heightmap": "lh_afterimage_height.png",
+    "normalmap": "lh_afterimage_normal.png",
+    "alphaMatches": true,
+    "sha256": "f8acb934a46baeab7d451a087c88c9decbdbf1e95529f97b1dd8d89dbea94427"
+  },
+  {
+    "hullId": "lh_the_ark",
+    "size": [
+      320,
+      440
+    ],
+    "fixedRegionPixels": 21796,
+    "heightmap": "lh_the_ark_height.png",
+    "normalmap": "lh_the_ark_normal.png",
+    "alphaMatches": true,
+    "sha256": "f8c87dbd132c681a873a5bfd68129e4dd5527a60d0763a2c29a65514f5402ae3"
+  },
+  {
+    "hullId": "lh_kings_ransom",
+    "size": [
+      200,
+      400
+    ],
+    "fixedRegionPixels": 7354,
+    "heightmap": "lh_kings_ransom_height.png",
+    "normalmap": "lh_kings_ransom_normal.png",
+    "alphaMatches": true,
+    "sha256": "ee435b20c75fc29d1b3af12dedafbeeb049caba9b0a4ed1c432d5ffa43ceb25b"
+  },
+  {
+    "hullId": "lh_iron_testament",
+    "size": [
+      220,
+      180
+    ],
+    "fixedRegionPixels": 10690,
+    "heightmap": "lh_iron_testament_height.png",
+    "normalmap": "lh_iron_testament_normal.png",
+    "alphaMatches": true,
+    "sha256": "085f60d22c71da0836b02990b30a903869a9a8efa9da29da2b4aa273abf362d8"
+  },
+  {
+    "hullId": "lh_pale_equation",
+    "size": [
+      330,
+      364
+    ],
+    "fixedRegionPixels": 19776,
+    "heightmap": "lh_pale_equation_height.png",
+    "normalmap": "lh_pale_equation_normal.png",
+    "alphaMatches": true,
+    "sha256": "eb71c8defcfc1bb4593d817e563b0a06097740fefe4b50a0e2e72912cc0d2902"
+  },
+  {
+    "hullId": "lh_penitent",
+    "size": [
+      204,
+      328
+    ],
+    "fixedRegionPixels": 14784,
+    "heightmap": "lh_penitent_height.png",
+    "normalmap": "lh_penitent_normal.png",
+    "alphaMatches": true,
+    "sha256": "5163c61278b1f208cb576e2829297de01e6a28a3ec4b94d1122d7f045fd7277e"
+  },
+  {
+    "hullId": "lh_carrion_saint",
+    "size": [
+      300,
+      308
+    ],
+    "fixedRegionPixels": 18232,
+    "heightmap": "lh_carrion_saint_height.png",
+    "normalmap": "lh_carrion_saint_normal.png",
+    "alphaMatches": true,
+    "sha256": "0833f5e4ee4a34f04c4f0cf439c0563ec2ca42ba2ed35f47dc29499f8e552b07"
+  },
+  {
+    "hullId": "lh_undertow",
+    "size": [
+      164,
+      154
+    ],
+    "fixedRegionPixels": 5938,
+    "heightmap": "lh_undertow_height.png",
+    "normalmap": "lh_undertow_normal.png",
+    "alphaMatches": true,
+    "sha256": "51d67bbaf47a6ce46f3894b8c67ce5c31ed015c18a4064dcc87cbc0300852d4b"
+  },
+  {
+    "hullId": "lh_paper_tiger",
+    "size": [
+      110,
+      70
+    ],
+    "fixedRegionPixels": 1969,
+    "heightmap": "lh_paper_tiger_height.png",
+    "normalmap": "lh_paper_tiger_normal.png",
+    "alphaMatches": true,
+    "sha256": "3a1f398b5fd70d754bc8a3f91d6f62308cb1e35b988e8aacaaf8dc913a19b5bb"
+  },
+  {
+    "hullId": "lh_wretched",
+    "size": [
+      136,
+      136
+    ],
+    "fixedRegionPixels": 4223,
+    "heightmap": "lh_wretched_height.png",
+    "normalmap": "lh_wretched_normal.png",
+    "alphaMatches": true,
+    "sha256": "33f3e7c74901c27468329910684d7e823e190b2a06ba211d1843b06d2370b2ae"
+  },
+  {
+    "hullId": "lh_last_witness",
+    "size": [
+      134,
+      152
+    ],
+    "fixedRegionPixels": 4693,
+    "heightmap": "lh_last_witness_height.png",
+    "normalmap": "lh_last_witness_normal.png",
+    "alphaMatches": true,
+    "sha256": "ff97a3868b7b53c7e3a3402e4f1598ea6c003c021f86d88eb9bb6bf37bf7be80"
+  },
+  {
+    "hullId": "lh_widowmaker",
+    "size": [
+      160,
+      220
+    ],
+    "fixedRegionPixels": 4644,
+    "heightmap": "lh_widowmaker_height.png",
+    "normalmap": "lh_widowmaker_normal.png",
+    "alphaMatches": true,
+    "sha256": "03e4ff1bf5665f7b9aed37eec5e66a2a01ae039fee5cea4a03ae4e91087d4a29"
+  },
+  {
+    "hullId": "lh_carrion_king",
+    "size": [
+      194,
+      190
+    ],
+    "fixedRegionPixels": 4561,
+    "heightmap": "lh_carrion_king_height.png",
+    "normalmap": "lh_carrion_king_normal.png",
+    "alphaMatches": true,
+    "sha256": "6da75204e2df71e21dece1dec252a7670275b1807c705b90e5b0a8ec31800cca"
+  },
+  {
+    "hullId": "lh_quietus",
+    "size": [
+      110,
+      170
+    ],
+    "fixedRegionPixels": 3544,
+    "heightmap": "lh_quietus_height.png",
+    "normalmap": "lh_quietus_normal.png",
+    "alphaMatches": true,
+    "sha256": "efc93bab9ec384b4b3d2e32e641dfa4bf0591a75cb60ca14d0706936c87c67a9"
+  },
+  {
+    "hullId": "lh_saint_of_ashes",
+    "size": [
+      104,
+      104
+    ],
+    "fixedRegionPixels": 2176,
+    "heightmap": "lh_saint_of_ashes_height.png",
+    "normalmap": "lh_saint_of_ashes_normal.png",
+    "alphaMatches": true,
+    "sha256": "5eec6c363167e7f9dbce526382dcc389895d7a88b4173fbca44190496d1299c8"
+  },
+  {
+    "hullId": "lh_iron_oath",
+    "size": [
+      220,
+      190
+    ],
+    "fixedRegionPixels": 8990,
+    "heightmap": "lh_iron_oath_height.png",
+    "normalmap": "lh_iron_oath_normal.png",
+    "alphaMatches": true,
+    "sha256": "c41b45d5f9aade9b19cbb364ed69a07ac3d2767e20f1fce58f25e261906d0857"
+  },
+  {
+    "hullId": "lh_last_bastion",
+    "size": [
+      98,
+      92
+    ],
+    "fixedRegionPixels": 1509,
+    "heightmap": "lh_last_bastion_height.png",
+    "normalmap": "lh_last_bastion_normal.png",
+    "alphaMatches": true,
+    "sha256": "9562907df75811d0984d958baf6847e6d9bed9ecfe501602ed9462371e81e787"
+  },
+  {
+    "hullId": "lh_broken_spear",
+    "size": [
+      110,
+      204
+    ],
+    "fixedRegionPixels": 2404,
+    "heightmap": "lh_broken_spear_height.png",
+    "normalmap": "lh_broken_spear_normal.png",
+    "alphaMatches": true,
+    "sha256": "2dce80bbef922bfceb30e6ea0582da76976ab2e04450ff1177f875d2f140611f"
+  }
+]

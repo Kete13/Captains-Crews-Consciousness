@@ -4,7 +4,7 @@
   "hullName": "Executioner Afflictor",
   "descriptionId": "lh_last_laugh",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_last_laugh.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_last_laugh.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

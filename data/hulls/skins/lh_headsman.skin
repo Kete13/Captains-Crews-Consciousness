@@ -4,7 +4,7 @@
   "hullName": "Marksman Sunder",
   "descriptionId": "lh_headsman",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_headsman.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_headsman.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

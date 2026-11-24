@@ -4,7 +4,7 @@
   "hullName": "Unyielding Dominator",
   "descriptionId": "lh_iron_testament",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_iron_testament.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_iron_testament.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

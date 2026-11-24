@@ -4,7 +4,7 @@
   "hullName": "Spatial Hyperion",
   "descriptionId": "lh_needle",
   "tech": "Unique / Independent",
-  "spriteName": "graphics/ships/legendaryhulls/lh_needle.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_needle.png",
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [

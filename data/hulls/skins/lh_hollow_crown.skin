@@ -11,7 +11,7 @@
   "tech": "Unique / Independent",
   "builtInWings": [],
   "fighterBays": 0,
-  "spriteName": "graphics/ships/legendaryhulls/lh_hollow_crown.png",
+  "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_hollow_crown.png",
   "baseValueMult": 1.5,
   "removeWeaponSlots": [],
   "removeEngineSlots": [],
