@@ -38,6 +38,9 @@ for ident in list(ready)+list(manifest):
         assert np.array_equal(np.array(im)[m],np.array(old)[m])
         restored=int(m.sum())
     a=np.array(im);a[a[:,:,3]<8]=0;im=Image.fromarray(a);im.save(out/f'{ident}.png')
+    # Starsector resolves phase glows relative to the selected ship sprite basename.
+    for companion in (ROOT/'graphics/ships/legendaryhulls').glob(f'{ident}_glow[12].png'):
+        shutil.copyfile(companion,out/companion.name)
     alpha=a[:,:,3];inside=alpha>32
     dist=distance_transform_edt(inside)
     # Smooth domed hull envelope follows the new outline, including open rings/gaps.

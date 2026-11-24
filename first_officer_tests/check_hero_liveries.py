@@ -27,3 +27,7 @@ assert 'HeroLiveries.syncUnlocks();' in (r/'src/legendaryhulls/LegendRecruitment
 assert 'HeroLiveries.onGameLoad();' in (r/'src/legendaryhulls/HeroPlugin.java').read_text()
 assert 'HeroLiveries.loadLighting();' in (r/'src/legendaryhulls/HeroPlugin.java').read_text()
 print('PASS: 39 default sprites + matching height/normal alpha and normalized vectors; 47 locked base-hull rewards; lifecycle hooks')
+
+# Engine-inferred phase companions are not explicit spriteName references.
+import runpy
+runpy.run_path(str(r/'first_officer_tests/check_phase_glows.py'),run_name='__main__')

@@ -38,3 +38,9 @@ Suggested release version: **0.25.0**, from current 0.24.0. No version bump appl
 ![Prepared defaults 3](hero_defaults/prepared_3.jpg)
 ![Prepared defaults 4](hero_defaults/prepared_4.jpg)
 ![Prepared defaults 5](hero_defaults/prepared_5.jpg)
+
+## Phase companion resource fix
+
+Starsector also requests phase glow textures implicitly beside each selected phase sprite, using `_glow1.png` and `_glow2.png`. Moving the three phase hero sprites into `redesigns/` omitted these dependencies and caused a startup failure at `lh_last_laugh_glow1.png`. The existing six Last Laugh, Dead Reckoning and Last Witness companion files are now copied unchanged into the new sprite directory. Their canvases match their respective ship sprites. No Java rebuild is needed for this asset correction.
+
+The preparation tool retains companions on regeneration. `check_phase_glows.py`, also invoked by `check_hero_liveries.py`, checks all six expected files, PNG decoding, RGBA format, matching canvas dimensions and unchanged source effects. It additionally discovers other companion files when new hulls are redesigned. A negative test removing Last Laugh's first glow correctly reproduces a validator failure. This fixes the missing-resource omission; actual phase-effect appearance still requires an in-game check.
