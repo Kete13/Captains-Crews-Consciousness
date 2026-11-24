@@ -1,4 +1,4 @@
-CAPTAINS, CREWS & CONSCIOUSNESS (mod id legendary_hero_hulls) 0.23.3
+CAPTAINS, CREWS & CONSCIOUSNESS (mod id legendary_hero_hulls) 0.24.0
 Version history: documentation/CHANGELOG.txt. Build and test notes: documentation/BUILDING.txt.
 The sections below were written for the first test build (0.4.1) and are historical: they still describe the original twelve heroes, and the rare campaign encounters they mention were removed in 0.23.0. A rewrite is tracked in issue #90.
 

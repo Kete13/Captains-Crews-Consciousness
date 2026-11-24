@@ -2,7 +2,7 @@
   "id": "legendary_hero_hulls",
   "name": "Captains, Crews & Consciousness",
   "author": "Kete",
-  "version": "0.23.3",
+  "version": "0.24.0",
   "description": "Notable captains, unique ships and missions; junior captains and command crews with specialisations, familiarity, conversations and histories. AI personalities and subroutines are in development.",
   "gameVersion": "0.98.5a-RC8",
   "modPlugin": "legendaryhulls.HeroPlugin",
