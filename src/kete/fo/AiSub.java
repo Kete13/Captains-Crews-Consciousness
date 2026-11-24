@@ -168,7 +168,13 @@ public class AiSub {
   * Enforces the binding rules. Losing the ship destroys its sets. Removing or replacing a core only
   * deactivates the set for that core type and pauses development; nothing is deleted.
   */
- public static void reconcile(){
+ public static void reconcile(){reconcile(true);}
+ /**
+  * @param settled false while the game is paused (fleet, refit and other core screens). A ship picked up and being moved in the
+  *   fleet view is briefly absent or captainless there, so nothing is judged lost on a paused observation: only campaign time
+  *   passing with the ship still gone counts toward losing a set.
+  */
+ public static void reconcile(boolean settled){
   State s=state();if(s==null||s.records.isEmpty()||!Plugin.fleetReady())return;
   Iterator<Record> it=s.records.iterator();
   while(it.hasNext()){
@@ -176,6 +182,7 @@ public class AiSub {
    if(m!=null){r.missing=0;transition(r,m);continue;}
    int where=storage.apply(r);
    if(where==NOT_FOUND){
+    if(!settled)continue;
     if(++r.missing<MISSING_LIMIT)continue;
     it.remove();
     if(!r.subs.isEmpty()||r.dev!=null)tell("AI Subroutines: "+owner(r)+" set on "+(r.shipName==null?"a ship":r.shipName)+" - the ship was lost. "+r.subs.size()+" developed subroutine"+(r.subs.size()==1?"":"s")+(r.dev!=null?" and the development in progress":"")+" destroyed with it.");

@@ -2,6 +2,7 @@
 - Enemy AI personalities can be recovered (#79): a defeated enemy AI captain with a personality may leave a Personality Chip in the salvage (Gamma 15%, Beta 25%, Alpha and above 40%; set in the mod menu). Right-click the chip in cargo to add the personality to your roster. One roll per captain, named story cores never drop one, and no core or subroutines come with it.
 - AI subroutine development is clearer (#52): each slot is labelled Developed, Developing, Available or Locked; the Begin development button is always visible and says why it is unavailable; starting asks you to confirm the price and consequences first.
 - AI subroutines now reduce the fleet's automated ship points (#96): each subroutine lowers what an AI-cored automated ship counts towards the Automated Ships skill by 10% (cap 30%), which raises the skill's combat readiness bonus. This replaces the old max-CR offset, which had no effect.
+- Fixed AI ships losing their subroutines or personality when moved around in the fleet view: nothing is judged lost or detached while a screen is open, only as time passes.
 - Fixed a detached AI core creating a second personality when an older Modded Portrait Variety re-flagged it.
 - AI Ships tab: every personality is a framed card (portrait, name and details together, with the core icon); available personalities are grouped by core type under a header with the core's picture.
 

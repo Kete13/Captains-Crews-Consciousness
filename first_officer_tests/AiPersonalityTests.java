@@ -71,7 +71,7 @@ public class AiPersonalityTests extends AiSubroutineTests {
   {Set<String> seen1=new HashSet<String>(),seen2=new HashSet<String>();for(int run=0;run<200;run++){List<AiPersonality.Candidate> c=AiPersonality.candidates("rat_chronos_core",r);seen1.add(c.get(0).temperament);seen2.add(c.get(1).temperament);}ok(seen1.size()==2&&seen2.size()==2,"every allowed temperament turns up in its slot over many draws: "+seen1+" "+seen2);}
   for(AiPersonality.Candidate k:AiPersonality.candidates("alpha_core",r))ok(k.portrait.startsWith(AiVariety.PREFIX+"alpha/")&&k.temperament.equals(AiVariety.temperamentOf(k.portrait)),"alpha uses alpha portraits");
   for(AiPersonality.Candidate k:AiPersonality.candidates("rat_chronos_core",r))ok(AiVariety.poolFor("rat_chronos_core").contains(k.portrait)&&k.temperament!=null,"a modded core draws from its own pool: "+k.portrait);
-  for(AiPersonality.Candidate k:AiPersonality.candidates("omega_core",r))ok(k.portrait==null&&k.temperament!=null&&k.name!=null,"a core with no pool keeps its default portrait (name and temperament only)");
+  for(AiPersonality.Candidate k:AiPersonality.candidates("some_unmapped_mod_core",r))ok(k.portrait==null&&k.temperament!=null&&k.name!=null,"a core with no pool keeps its default portrait (name and temperament only)");
   // Unused portraits are preferred.
   List<String> chronos=AiVariety.poolFor("rat_chronos_core");Set<String> used=new HashSet<String>();for(int i=0;i<9;i++){make("rat_chronos_core","C"+i,chronos.get(i),"steady");used.add(chronos.get(i));}
   for(int run=0;run<20;run++)for(AiPersonality.Candidate k:AiPersonality.candidates("rat_chronos_core",r))ok(!used.contains(k.portrait),"unused portraits come first");
@@ -145,6 +145,10 @@ public class AiPersonalityTests extends AiSubroutineTests {
   fleet.remove(s.api);where.put("lost_ship",AiSub.NOT_FOUND);
   AiPersonality.reconcile();AiPersonality.reconcile();ok(p.status.equals(AiPersonality.ACTIVE)&&p.missing==2,"two bad checks change nothing");
   fleet.add(s.api);AiPersonality.reconcile();ok(p.missing==0&&p.status.equals(AiPersonality.ACTIVE),"ship reappearing resets the count");
+  // Fleet view: dragging a ship (absent, or captainless) while paused never detaches or loses the personality.
+  fleet.remove(s.api);where.put("lost_ship",AiSub.NOT_FOUND);for(int i=0;i<50;i++)AiPersonality.reconcile(false);ok(p.status.equals(AiPersonality.ACTIVE)&&p.shipId.equals("lost_ship")&&p.missing==0,"50 paused checks with the ship missing change nothing");
+  fleet.add(s.api);PersonAPI heldCore=s.captain;s.captain=null;for(int i=0;i<50;i++)AiPersonality.reconcile(false);ok(p.status.equals(AiPersonality.ACTIVE),"a captainless ship while paused keeps its personality active");
+  s.captain=heldCore;AiPersonality.reconcile(false);ok(p.status.equals(AiPersonality.ACTIVE),"and it is intact when the core is back");
   fleet.remove(s.api);where.put("lost_ship",AiSub.IN_STORAGE);for(int i=0;i<10;i++)AiPersonality.reconcile();ok(p.status.equals(AiPersonality.ACTIVE)&&p.shipId.equals("lost_ship"),"a stored ship keeps its personality");
   where.put("lost_ship",AiSub.UNKNOWN);for(int i=0;i<10;i++)AiPersonality.reconcile();ok(p.status.equals(AiPersonality.ACTIVE),"an unknown storage answer never changes anything");
   where.put("lost_ship",AiSub.NOT_FOUND);messages.clear();for(int i=0;i<3;i++)AiPersonality.reconcile();
@@ -354,7 +358,7 @@ public class AiPersonalityTests extends AiSubroutineTests {
   Core b1=new Core("alpha_core","X","graphics/portraits/core_generic.png","steady"),b2=new Core("alpha_core","X","graphics/portraits/core_generic.png","steady");b1.api.getId();
   Core.n=500;Core c1=new Core("beta_core","X","p","steady");Core.n=500;Core c2=new Core("beta_core","X","p","steady");AiPersonality.npc(c1.api);AiPersonality.npc(c2.api);ok(c1.api.getNameString().equals(c2.api.getNameString())&&c1.portrait.equals(c2.portrait),"identity is seeded by the person, so it survives reloads");
   Core m=new Core("rat_chronos_core","Chronos","graphics/portraits/chronos_default.png","steady");AiPersonality.npc(m.api);ok(AiVariety.poolFor("rat_chronos_core").contains(m.portrait)&&m.personality!=null,"modded cores draw from their own pool");
-  Core o=new Core("omega_core","Omega","graphics/portraits/omega_default.png","steady");AiPersonality.npc(o.api);ok("graphics/portraits/omega_default.png".equals(o.portrait)&&!"Omega".equals(o.api.getNameString())&&o.mem.containsKey(AiPersonality.NPC_TEMP),"a core with no pool keeps its portrait but gets a name and temperament");
+  Core o=new Core("some_unmapped_mod_core","Omega","graphics/portraits/omega_default.png","steady");AiPersonality.npc(o.api);ok("graphics/portraits/omega_default.png".equals(o.portrait)&&!"Omega".equals(o.api.getNameString())&&o.mem.containsKey(AiPersonality.NPC_TEMP),"a core with no pool keeps its portrait but gets a name and temperament");
   Core legacy=new Core("gamma_core","L",AiVariety.path("gamma",19),"steady");legacy.mem.put("$aiPortraitVarietyAssigned",true);AiPersonality.npc(legacy.api);ok(AiVariety.path("gamma",19).equals(legacy.portrait)&&"reckless".equals(legacy.personality),"a portrait already given by the standalone mod is kept");
   Core human=new Core(null,"Human","graphics/portraits/h.png","steady");AiPersonality.npc(human.api);ok(human.mem.isEmpty()&&"Human".equals(human.api.getNameString()),"non-core captains are untouched");
   Core bound=gamma("Bound");AiPersonality.Person p=make("gamma_core","Verity",gp(2),"steady");AiPersonality.invoke(p.id,ship("bs",bound).api);AiPersonality.npc(bound.api);ok("Verity".equals(bound.api.getNameString())&&!bound.mem.containsKey(AiPersonality.NPC_DONE),"a player's personality is never replaced by an enemy one");
@@ -440,6 +444,10 @@ public class AiPersonalityTests extends AiSubroutineTests {
   ok(src.contains("\"tab:ai\"")&&src.contains("\"AI Ships\"")&&src.contains("createAiDescription"),"AI Ships tab is wired");
   int fleet=src.indexOf("private void createFleetDescription"),ai=src.indexOf("private void createAiDescription"),next=src.indexOf("private void personalityLine");
   ok(!src.substring(fleet,ai).contains("aiPanel(right"),"Fleet & Crew no longer shows the AI panel");
+  setup();List<AiPersonality.Person> mixed=new ArrayList<AiPersonality.Person>(Arrays.asList(make("alpha_core","Zed",null,"steady"),make("gamma_core","Mo",null,"steady"),make("rat_seraph_core","Sera",null,"steady"),make("beta_core","Bo",null,"steady"),make("gamma_core","Al",null,"steady")));
+  CrewBoard.sortByCore(mixed);StringBuilder order=new StringBuilder();for(AiPersonality.Person p:mixed)order.append(p.name).append(',');
+  ok("Al,Mo,Bo,Zed,Sera,".equals(order.toString()),"personalities sort by core tier (gamma, beta, alpha, modded), then name: "+order);
+  ok(src.contains("coreHeader(right")&&src.contains("class CardFrame"),"available personalities are grouped under core headers and framed as cards");
   ok(src.substring(ai,next).contains("aiPanel(right")||src.contains("aiPanel(right,ship,buttons)"),"AI Ships shows the subroutine panel");
  }
 

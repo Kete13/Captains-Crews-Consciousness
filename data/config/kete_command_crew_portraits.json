@@ -268,6 +268,156 @@
   {
    "path": "graphics/portraits/commandcrew/cc_067.png",
    "gender": "male"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_068.png",
+   "gender": "female"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_069.png",
+   "gender": "male"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_070.png",
+   "gender": "male"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_071.png",
+   "gender": "female"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_072.png",
+   "gender": "female"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_073.png",
+   "gender": "male"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_074.png",
+   "gender": "male"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_075.png",
+   "gender": "female"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_076.png",
+   "gender": "male"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_077.png",
+   "gender": "female"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_078.png",
+   "gender": "female"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_079.png",
+   "gender": "female"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_080.png",
+   "gender": "male"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_081.png",
+   "gender": "male"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_082.png",
+   "gender": "male"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_083.png",
+   "gender": "female"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_084.png",
+   "gender": "male"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_085.png",
+   "gender": "male"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_086.png",
+   "gender": "male"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_087.png",
+   "gender": "male"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_088.png",
+   "gender": "female"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_089.png",
+   "gender": "male"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_090.png",
+   "gender": "female"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_091.png",
+   "gender": "female"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_092.png",
+   "gender": "female"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_093.png",
+   "gender": "female"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_094.png",
+   "gender": "female"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_095.png",
+   "gender": "male"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_096.png",
+   "gender": "female"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_097.png",
+   "gender": "male"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_098.png",
+   "gender": "male"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_099.png",
+   "gender": "female"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_100.png",
+   "gender": "female"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_101.png"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_102.png"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_103.png"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_104.png"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_105.png"
+  },
+  {
+   "path": "graphics/portraits/commandcrew/cc_106.png"
   }
  ]
 }

@@ -148,7 +148,7 @@ public class Plugin extends BaseModPlugin {
    if(Global.getSector().isPaused()||amount<=0){
     // Core screens deliver zero campaign time. Observe placement without touching
     // variants: Refit owns an uncommitted edited variant until the screen closes.
-    if(pausedFrames++%10==0){CaptainCrew.reconcile();AiSub.reconcile();AiSub.syncAutomationPoints();AiPersonality.reconcile();}
+    if(pausedFrames++%10==0){CaptainCrew.reconcile();AiSub.reconcile(false);AiSub.syncAutomationPoints();AiPersonality.reconcile(false);}
     return;
    }
    pausedFrames=0;elapsed+=amount;if(elapsed<.5f)return;Familiarity.advance(elapsed);AiSub.advance(elapsed);AiSub.syncAutomationPoints();FleetCommand.advance(elapsed);AiPersonality.advance(elapsed);AiPersonality.reconcile();elapsed=0;debugOfficerRecruitment=legendaryhulls.LegendSettings.debugMode();sync(false);OfficerEvents.maintain();State s=state();

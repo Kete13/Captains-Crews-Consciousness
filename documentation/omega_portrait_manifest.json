@@ -1,0 +1,156 @@
+[
+  {
+    "path": "graphics/portraits/omega_core/omega_01_female_steady.png",
+    "form": "female",
+    "temperament": "steady",
+    "source": "exec-0c9f2648-18f6-41e9-98d0-0967665a62e3.png",
+    "source_sha256": "51eca4f6dbbe72b82c60672fdf722719095dedf56808abc44fe0176e0b183bfa"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_02_male_steady.png",
+    "form": "male",
+    "temperament": "steady",
+    "source": "exec-f77fffbd-b1a2-42fb-b6cb-80ca2042ca0c.png",
+    "source_sha256": "c2e02626f1b7803bba437a264854470644a345ee11b167b51f98ab029c0b10f6"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_03_robotic_steady.png",
+    "form": "robotic",
+    "temperament": "steady",
+    "source": "exec-df85b03b-1246-4d31-8989-58d597845078.png",
+    "source_sha256": "ff8fccc11128598e59edd8f077e83bf7c3cecfebb4c64dafc92ca761f9861d89"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_04_animalistic_cautious.png",
+    "form": "animalistic",
+    "temperament": "cautious",
+    "source": "exec-d901ade2-6cec-49d3-924c-c1b4ce83a181.png",
+    "source_sha256": "0beed871eeabbc164d8e9cd0f786fafd98b87a033b61f32ab15082ecfe375192"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_05_female_reckless.png",
+    "form": "female",
+    "temperament": "reckless",
+    "source": "exec-9d549fc1-0efc-474f-9977-b7d1cb341064.png",
+    "source_sha256": "363061d4788e006eb1f8584d2b6c25076b76d01cc2aac6f0318d1184d542d92a"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_06_animalistic_aggressive.png",
+    "form": "animalistic",
+    "temperament": "aggressive",
+    "source": "exec-a83cf302-ed85-4e6b-95e5-fe3a6fe722f9.png",
+    "source_sha256": "94464a06dd4fa396d088f18dbf91ef098755fd7692bb1225fe1ee98c4126bdec"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_07_male_steady.png",
+    "form": "male",
+    "temperament": "steady",
+    "source": "exec-d5364715-d471-4acd-bfcb-9a77a3519167.png",
+    "source_sha256": "7f6e8b34c4e09ca9e097875d41971b1874f2de4cc25dd06df8547ed29f6a46cb"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_08_animalistic_cautious.png",
+    "form": "animalistic",
+    "temperament": "cautious",
+    "source": "exec-d0349495-f7ab-41d1-9cb4-572e6b56a74d.png",
+    "source_sha256": "2e9aeddae1478904b8a1322dedc6ce9b99ef26cf71fff0f5afedab9613d5a3af"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_09_male_reckless.png",
+    "form": "male",
+    "temperament": "reckless",
+    "source": "exec-48c9833e-1eee-4f4a-8bca-9dc500264132.png",
+    "source_sha256": "4f10318a714c8893bfb3fb81db1855f9d13ea751b05716d0516401bafd6a567f"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_10_female_aggressive.png",
+    "form": "female",
+    "temperament": "aggressive",
+    "source": "exec-e8f6069a-51f0-4cf7-abea-2845c791c245.png",
+    "source_sha256": "14480b6abde377bae8add705b1d49d4f9c5fb20c9d0ca42b3beaefc7a26e039b"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_11_robotic_steady.png",
+    "form": "robotic",
+    "temperament": "steady",
+    "source": "exec-d70262bd-54e9-4a6f-96b5-3ddc1870899e.png",
+    "source_sha256": "2f04a259ea7c31078614d038a835068b66e1323cd9d305846e2c4bec9bf94eb1"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_12_animalistic_cautious.png",
+    "form": "animalistic",
+    "temperament": "cautious",
+    "source": "exec-09627efb-9955-43f3-a48a-36a1319b9e08.png",
+    "source_sha256": "a27dbd514f25ebc0f56e1944f0414a01ff6a282935337b8d0c9b776c6f60d504"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_13_female_reckless.png",
+    "form": "female",
+    "temperament": "reckless",
+    "source": "exec-c39ddaad-ed3d-47df-9dd1-948d51d964b5.png",
+    "source_sha256": "87c87fb78184cda08e60f550e749cebbf288e691c130614484bddf6e21eb11e8"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_14_robotic_aggressive.png",
+    "form": "robotic",
+    "temperament": "aggressive",
+    "source": "exec-4b7cbbff-8362-4f34-ab11-6190c0d79bfb.png",
+    "source_sha256": "961e8ab181a1be3ce6293bb746d6d6adb6b9559d25b98755fdc4228d227924a9"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_15_animalistic_steady.png",
+    "form": "animalistic",
+    "temperament": "steady",
+    "source": "exec-da6fd702-59e6-4c84-9e37-348b10cd829a.png",
+    "source_sha256": "8553fa23549d043c30193713a7acdb70a2c8700390ebca0e7844db297ff4f722"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_16_male_cautious.png",
+    "form": "male",
+    "temperament": "cautious",
+    "source": "exec-a52a716a-28eb-4942-8c67-7e7c125cbca5.png",
+    "source_sha256": "52ce0a5a58890485cda68cb055a92659f04569446f0efbf211dfdca8d1852e77"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_17_animalistic_reckless.png",
+    "form": "animalistic",
+    "temperament": "reckless",
+    "source": "exec-7ce517c7-6b4a-4f50-b9aa-d42da2951c86.png",
+    "source_sha256": "97c2390b12fad693bdcc7ef8130610ff21ee71416c70da61a3695578c40ca750"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_18_male_aggressive.png",
+    "form": "male",
+    "temperament": "aggressive",
+    "source": "exec-14a57855-4b34-478b-ba38-ac0c4c4a2ed6.png",
+    "source_sha256": "82a88e8ae801a30e21dfc0ba151d90cc3b3b312377ef2dd78c1f494036da7e4d"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_19_female_steady.png",
+    "form": "female",
+    "temperament": "steady",
+    "source": "exec-5faa2b48-a22a-444f-9df7-a37ab325f69e.png",
+    "source_sha256": "886536d649cac1ade2c817a3b76df938122aa3cc80e0137151e7326c3941834a"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_20_female_cautious.png",
+    "form": "female",
+    "temperament": "cautious",
+    "source": "exec-e379ff0b-8917-4da5-bd74-c96c693b87cb.png",
+    "source_sha256": "8f8cfa95df1435d6e80a925f746200869be94df3f4338a90085fb802d947d63d"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_21_robotic_reckless.png",
+    "form": "robotic",
+    "temperament": "reckless",
+    "source": "exec-5753323d-6a97-4f4d-b73c-ed0c0b253dc5.png",
+    "source_sha256": "60cdb3b13afd4b0de1921ed1f5f7d3fbda154164844f0281412b1ad676f3913b"
+  },
+  {
+    "path": "graphics/portraits/omega_core/omega_22_robotic_cautious.png",
+    "form": "robotic",
+    "temperament": "cautious",
+    "source": "exec-69890d2e-5127-4221-ba3a-f0ab4af1b12d.png",
+    "source_sha256": "eef4480043b04e55f5fba8bcc65af03b6828527b700550cb4ab39c159988cb5f"
+  }
+]

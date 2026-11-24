@@ -181,7 +181,7 @@ public class CrewBoard extends BaseIntelPlugin {
   CrewButtons buttons=new CrewButtons(()->generation==current,act);buttons.attach(panel);
   Plugin.sync(false);
   TooltipMakerAPI top=panel.createUIElement(w-8,28,false);top.addSectionHeading("AI ships",Alignment.MID,0);panel.addUIElement(top).inTL(0,0);
-  float bodyY=30,bodyH=h-bodyY-30;float leftW=Math.min(w-300,700),rightW=w-leftW-16;
+  float bodyY=30,bodyH=h-bodyY-30;float leftW=Math.min(w-300,700),rightW=w-leftW-16;cardWidth=rightW-26;
   List<FleetMemberAPI> list=aiShips();
   if(Plugin.member(aiShip)==null||!list.contains(Plugin.member(aiShip)))aiShip=list.isEmpty()?null:list.get(0).getId();
   TooltipMakerAPI left=panel.createUIElement(leftW,bodyH,true);
@@ -211,16 +211,22 @@ public class CrewBoard extends BaseIntelPlugin {
   if(ship!=null)personalityPanel(right,ship,rightW,buttons);
   List<AiPersonality.Person> invoked=new ArrayList<AiPersonality.Person>(),available=new ArrayList<AiPersonality.Person>();
   for(AiPersonality.Person p:AiPersonality.all())(AiPersonality.ACTIVE.equals(p.status)?invoked:available).add(p);
+  sortByCore(invoked);sortByCore(available);
   right.addSectionHeading("Invoked personalities ("+invoked.size()+")",Alignment.MID,10);
   if(invoked.isEmpty())OfficerRow.text(right,"None invoked. Select a ship with an AI core and choose Invoke personality.",3);
   for(AiPersonality.Person p:invoked){
    FleetMemberAPI at=Plugin.member(p.shipId);
-   personalityLine(right,p,"Captain of "+(at==null?(p.shipName==null?"a ship":p.shipName):at.getShipName())+" | "+AiSub.coreName(p.coreType)+(p.temperament==null?"":" | "+p.temperament));
-   if(at!=null&&!at.getId().equals(aiShip))buttons.add(right,"Show "+at.getShipName(),"aship:"+at.getId(),Math.min(rightW-20,220),22,3);
+   boolean other=at!=null&&!at.getId().equals(aiShip);
+   personalityLine(right,p,"Captain of "+(at==null?(p.shipName==null?"a ship":p.shipName):at.getShipName())+" | "+AiSub.coreName(p.coreType)+(p.temperament==null?"":" | "+p.temperament),other?buttons:null,other?"Show "+at.getShipName():null,other?"aship:"+at.getId():null);
   }
   right.addSectionHeading("Available personalities ("+available.size()+")",Alignment.MID,10);
   if(available.isEmpty())OfficerRow.text(right,"None available. Generate one when invoking.",3);
-  for(AiPersonality.Person p:available)personalityLine(right,p,"Available"+(p.shipName==null?"":" (last: "+p.shipName+")")+" | "+AiSub.coreName(p.coreType)+(p.temperament==null?"":" | "+p.temperament));
+  String group=null;
+  for(int i=0;i<available.size();i++){
+   AiPersonality.Person p=available.get(i);
+   if(!String.valueOf(p.coreType).equals(group)){group=String.valueOf(p.coreType);int n=0;for(AiPersonality.Person q:available)if(String.valueOf(q.coreType).equals(group))n++;coreHeader(right,p.coreType,n);}
+   personalityLine(right,p,"Available"+(p.shipName==null?"":" (last: "+p.shipName+")")+(p.temperament==null?"":" | "+p.temperament));
+  }
   panel.addUIElement(right).inTL(leftW+8,bodyY);
   TooltipMakerAPI foot=panel.createUIElement(w-8,26,false);foot.setParaFontVictor14();
   OfficerRow.text(foot,"AI ships: "+list.size()+"   |   Personalities: "+AiPersonality.all().size()+" (a personality can be active on one ship at a time; no inventory item).",0);
@@ -228,12 +234,70 @@ public class CrewBoard extends BaseIntelPlugin {
  }
  /** Faces are the point of these pages, so portraits are large. */
  static final int FACE_LIST=96,FACE_MAIN=140;
- private void face(TooltipMakerAPI t,String portrait,int size,String title,String text){
-  boolean shown=false;
-  if(portrait!=null){try{t.beginImageWithText(portrait,size);OfficerRow.text(t,title,1);OfficerRow.text(t,text,2);t.addImageWithText(6);shown=true;}catch(RuntimeException unloadable){/* portrait missing: text only */}}
-  if(!shown){OfficerRow.text(t,title,2);OfficerRow.text(t,text,2);}
+ /** Tier order for grouping: gamma, beta, alpha, omega, then modded cores by id. */
+ static int coreRank(String coreId){
+  String[] order={"gamma_core","beta_core","alpha_core","omega_core"};
+  for(int i=0;i<order.length;i++)if(order[i].equals(coreId))return i;
+  return order.length;
  }
- private void personalityLine(TooltipMakerAPI t,AiPersonality.Person p,String text){String quirks=AiChatter.traitNames(AiPersonality.traitsOf(p));face(t,p.portrait,FACE_LIST,p.name,quirks.isEmpty()?text:text+" | "+quirks);}
+ static void sortByCore(List<AiPersonality.Person> list){
+  Collections.sort(list,(a,b)->{int r=coreRank(a.coreType)-coreRank(b.coreType);if(r!=0)return r;r=String.valueOf(a.coreType).compareTo(String.valueOf(b.coreType));return r!=0?r:String.valueOf(a.name).compareToIgnoreCase(String.valueOf(b.name));});
+ }
+ /** The cargo icon of a core type, or null. */
+ static String coreIcon(String coreId){
+  try{com.fs.starfarer.api.campaign.econ.CommoditySpecAPI spec=Global.getSettings().getCommoditySpec(coreId);return spec==null?null:spec.getIconName();}catch(RuntimeException e){return null;}
+ }
+ /** A small header for a group of personalities that share a core type, with that core's picture. */
+ private void coreHeader(TooltipMakerAPI t,String coreId,int count){
+  float width=Math.max(260,cardWidth),height=40;
+  CustomPanelAPI row=Global.getSettings().createCustom(width,height,null);
+  String icon=coreIcon(coreId);
+  if(icon!=null){try{TooltipMakerAPI image=row.createUIElement(32,32,false);image.addImage(icon,32,32,0);row.addUIElement(image).inTL(4,4);}catch(RuntimeException unloadable){/* no icon: text only */}}
+  TooltipMakerAPI text=row.createUIElement(width-48,height-8,false);text.setParaFontVictor14();
+  LabelAPI l=OfficerRow.text(text,AiSub.coreName(coreId)+" ("+count+")",0);if(l!=null){l.setHighlight(AiSub.coreName(coreId));l.setHighlightColors(Misc.getHighlightColor());}
+  row.addUIElement(text).inTL(44,10);
+  t.addCustom(row,8);
+ }
+ /** Core picture shown in the corner of a personality card; set only while a card is built. */
+ private String cardBadge;
+ /** Width available to the cards on the AI Ships right-hand side; set when the page is built. */
+ private float cardWidth=520;
+ /** Draws the frame of a personality card: dark fill and an outline, so each portrait and its text read as one unit. */
+ private static final class CardFrame implements CustomUIPanelPlugin{
+  private PositionAPI pos;private final Color edge;
+  CardFrame(Color edge){this.edge=edge;}
+  public void positionChanged(PositionAPI p){pos=p;}public void advance(float a){}public void buttonPressed(Object id){}public void processInput(List<InputEventAPI> events){}public void render(float alpha){}
+  public void renderBelow(float alpha){
+   if(pos==null)return;float x=pos.getX(),y=pos.getY(),w=pos.getWidth(),h=pos.getHeight();
+   GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
+   try{
+    GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glEnable(GL11.GL_BLEND);GL11.glBlendFunc(GL11.GL_SRC_ALPHA,GL11.GL_ONE_MINUS_SRC_ALPHA);
+    GL11.glColor4f(.05f,.13f,.16f,.75f*alpha);GL11.glRectf(x,y,x+w,y+h);
+    GL11.glColor4f(edge.getRed()/255f,edge.getGreen()/255f,edge.getBlue()/255f,alpha);GL11.glLineWidth(2f);
+    GL11.glBegin(GL11.GL_LINE_LOOP);GL11.glVertex2f(x,y);GL11.glVertex2f(x+w,y);GL11.glVertex2f(x+w,y+h);GL11.glVertex2f(x,y+h);GL11.glEnd();
+   }finally{GL11.glPopAttrib();}
+  }
+ }
+ /**
+  * One framed card: the portrait on the left, and on the right its name, then its details, all inside the same outline with
+  * a gap between cards, so it is clear which text belongs to which portrait.
+  */
+ private void face(TooltipMakerAPI t,String portrait,int size,String title,String text){face(t,portrait,size,title,text,null,null,null);}
+ /** As above, with an optional action button inside the card so it clearly belongs to this personality. */
+ private void face(TooltipMakerAPI t,String portrait,int size,String title,String text,CrewButtons buttons,String buttonLabel,String buttonId){
+  float width=Math.max(260,cardWidth),height=size+14,textX=size+18;
+  CustomPanelAPI card=Global.getSettings().createCustom(width,height,new CardFrame(new Color(70,140,150)));
+  if(portrait!=null){try{TooltipMakerAPI image=card.createUIElement(size,size,false);image.addImage(portrait,size,size,0);card.addUIElement(image).inTL(7,7);}catch(RuntimeException unloadable){/* portrait missing: text only */}}
+  TooltipMakerAPI body=card.createUIElement(width-textX-8,height-10,false);body.setParaFontVictor14();
+  LabelAPI name=OfficerRow.text(body,title,0);if(name!=null){name.setHighlight(title);name.setHighlightColors(Misc.getBasePlayerColor());}
+  OfficerRow.text(body,text,4);
+  if(buttons!=null&&buttonLabel!=null)buttons.add(body,buttonLabel,buttonId,Math.min(220,width-textX-20),22,6);
+  card.addUIElement(body).inTL(textX,5);
+  if(cardBadge!=null){try{TooltipMakerAPI badge=card.createUIElement(28,28,false);badge.addImage(cardBadge,28,28,0);card.addUIElement(badge).inTL(width-36,6);}catch(RuntimeException unloadable){/* no badge */}}
+  t.addCustom(card,10);
+ }
+ private void personalityLine(TooltipMakerAPI t,AiPersonality.Person p,String text){personalityLine(t,p,text,null,null,null);}
+ private void personalityLine(TooltipMakerAPI t,AiPersonality.Person p,String text,CrewButtons buttons,String buttonLabel,String buttonId){String quirks=AiChatter.traitNames(AiPersonality.traitsOf(p));cardBadge=coreIcon(p.coreType);try{face(t,p.portrait,FACE_LIST,p.name,quirks.isEmpty()?text:text+" | "+quirks,buttons,buttonLabel,buttonId);}finally{cardBadge=null;}}
  private void personalityPanel(TooltipMakerAPI right,FleetMemberAPI ship,float rightW,CrewButtons buttons){
   right.addSectionHeading("AI captain: "+ship.getShipName(),Alignment.MID,0);
   AiPersonality.Person p=AiPersonality.on(ship);
