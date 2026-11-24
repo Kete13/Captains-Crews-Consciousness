@@ -255,12 +255,14 @@ public class AiPersonalityTests extends AiSubroutineTests {
   legendaryhulls.LegendRecruitment.raiseLimit(stat,3,"Esme");ok(stat.getModifiedValue()==11f,"a recruited notable captain adds one officer slot");
   legendaryhulls.LegendRecruitment.raiseLimit(stat,3,"Esme");ok(stat.getModifiedValue()==11f,"the same captain never adds it twice");
   legendaryhulls.LegendRecruitment.raiseLimit(stat,5,"Darius");ok(stat.getModifiedValue()==12f,"each further captain adds one more");
-  legendaryhulls.LegendRecruitment.fitLimit(stat,12);ok(stat.getModifiedValue()==12f,"no catch-up when the officers fit");
-  legendaryhulls.LegendRecruitment.fitLimit(stat,15);ok(stat.getModifiedValue()==15f,"officers beyond the limit are covered so none is locked out of reassignment");
-  legendaryhulls.LegendRecruitment.fitLimit(stat,15);ok(stat.getModifiedValue()==15f,"the catch-up is recomputed, not stacked");
-  legendaryhulls.LegendRecruitment.fitLimit(stat,11);ok(stat.getModifiedValue()==12f,"the catch-up shrinks when officers leave");
+  legendaryhulls.LegendRecruitment.dropLimit(stat,5);ok(stat.getModifiedValue()==11f,"a captain who leaves the fleet gives their slot back");
+  legendaryhulls.LegendRecruitment.dropLimit(stat,5);ok(stat.getModifiedValue()==11f,"dropping twice changes nothing");
+  ok(legendaryhulls.LegendRecruitment.withinHeroLimit(500,0)&&legendaryhulls.LegendRecruitment.withinHeroLimit(500,-1),"0 means unlimited");
+  ok(legendaryhulls.LegendRecruitment.withinHeroLimit(2,3)&&!legendaryhulls.LegendRecruitment.withinHeroLimit(3,3)&&!legendaryhulls.LegendRecruitment.withinHeroLimit(4,3),"a set limit blocks recruitment once reached");
+  ok(legendaryhulls.LegendRecruitment.heroLimit()==0,"default hero limit is unlimited");
   String src=read("src/legendaryhulls/LegendRecruitment.java");
-  ok(src.contains("syncLimit();")&&src.contains("s.joinedUnassigned=false;"),"recruiting applies the limit; notable captains join active");
+  ok(src.contains("syncLimit();")&&src.contains("s.joinedUnassigned=false;")&&src.contains("if(!debug&&atHeroLimit())return false;"),"recruiting applies the limit and honours the hero limit; notable captains join active");
+  ok(!src.contains("stat.modifyFlat(CATCH_UP_ID")&&src.contains("stat.unmodifyFlat(CATCH_UP_ID)"),"no catch-up bonus: regular officers cannot exceed the vanilla cap; old catch-ups are cleared");
   ok(read("src/legendaryhulls/HeroPlugin.java").contains("LegendRecruitment.syncLimit();"),"existing saves get their slots on load");
   for(String f:new String[]{"LegendDialog","GroupMissions","LegendIntel","LegendDebugBarEvent"})ok(!read("src/legendaryhulls/"+f+".java").contains("command limit"),"no text still promises reserve in "+f);
  }
