@@ -52,7 +52,7 @@ public final class FleetCommand {
   public Map<String,String> shipNames=new LinkedHashMap<String,String>();
   /** Ships that left this fleet other than by rejoining (for the later recovery phase); ids and names only. */
   public Map<String,String> lostShips=new LinkedHashMap<String,String>();
-  public float budget,spent,rate,graceDay=-1,lastRemind,nextResupply,lastReheading;public float lastTripNote=-100f;public boolean lowWarned;public long created;
+  public float budget,spent,rate,graceDay=-1,lastRemind,nextResupply,lastReheading;public float lastTripNote=-100f;public List<String> salvaged;public int shipsStored;public boolean lowWarned;public long created;
   public int missing;
   public List<Event> history=new ArrayList<Event>();
   /** The standing objective ("go" or "patrol") and what to do when it is done ("hold" or "home"). */
@@ -99,6 +99,7 @@ public final class FleetCommand {
  /** What a trip to a system needs, against what the fleet has: fuel for the round trip and supplies for the journey and the sweep, each with a margin. */
  public static final class Trip{public float ly,fuel,supplies,fuelHave,suppliesHave,fuelCap,days;public boolean enough(){return fuelHave>=fuel&&suppliesHave>=supplies;}}
  /** Fuel and supplies taken to cover a trip: from the base's storage first, then bought from the purse. */
+ public static final class ShipDrop{public List<String> ids=new ArrayList<String>(),names=new ArrayList<String>();}
  public static final class Provision{public float spent;public String text="";}
  public static final class Dock{public boolean ok;public float value,keptCredits;public String stored="",text="";}
  /** A place a fleet can be sent. */
@@ -156,6 +157,10 @@ public final class FleetCommand {
   default Dock dock(String baseId,float cut){return new Dock();}
   /** What a sweep of that system would cost this fleet from its base, or null when it cannot be worked out. */
   default Trip plan(String baseId,String systemId){return null;}
+  /** How far from its base this fleet can work: about 75% of the round trip its fuel tanks allow. */
+  default float rangeLY(){return 12f;}
+  /** Moves the named recovered ships from the fleet into the base's storage; returns the ones that went. */
+  default ShipDrop unloadShips(String baseId,List<String> memberIds){return new ShipDrop();}
   /** Brings fuel and supplies up to what a trip needs: from the base's storage, then from the purse (at most maxCredits). */
   default Provision provision(String baseId,float fuel,float supplies,float maxCredits){return new Provision();}
   /** One line on what the base's storage holds, for the fleet log. */
@@ -220,7 +225,8 @@ public final class FleetCommand {
   /** The base with this id, or null when it is no longer a valid base (lost, hostile or without storage). */
   default Place base(String id){return null;}
   /** Systems within reach of the base that still have something to explore, nearest the base first. */
-  default List<Place> exploreSystems(String baseId){return new ArrayList<Place>();}
+  /** Systems with something left to explore, nearest first, within maxLY light years of the base. */
+  default List<Place> exploreSystems(String baseId,float maxLY){return new ArrayList<Place>();}
  }
  public static World world=new FleetCommandWorld();
  /** Monthly upkeep in credits of one ship. Replaceable in tests. */
@@ -749,7 +755,7 @@ public final class FleetCommand {
  static void absorb(Fleet f,Outcome o){
   if(o==null)return;
   if(o.carried!=null&&!o.carried.isEmpty())f.carried=(f.carried==null||f.carried.isEmpty()?"":f.carried+"; ")+o.carried;
-  for(String[] s:o.ships){f.shipIds.add(s[0]);f.shipNames.put(s[0],s[1]);f.shipsTaken++;}
+  for(String[] s:o.ships){f.shipIds.add(s[0]);f.shipNames.put(s[0],s[1]);f.shipsTaken++;if(f.auto()){if(f.salvaged==null)f.salvaged=new ArrayList<String>();f.salvaged.add(s[0]);}}
  }
  /** One leg of a sweep ended: deal with the place the fleet has reached, then head for the next, or survey and finish. */
  static void sweepArrive(Fleet f,Handle h){
@@ -864,7 +870,7 @@ public final class FleetCommand {
    }
    if(!FleetDoctrine.restocked(h.personality(),h.condition()))return;
   }
-  List<Place> systems=world.exploreSystems(f.baseId);Place pick=null;
+  List<Place> systems=world.exploreSystems(f.baseId,h.rangeLY());Place pick=null;
   if(systems!=null)for(Place p:systems){Float until=f.avoid==null?null:f.avoid.get(p.id);if(until==null||until<=now()){pick=p;break;}}
   String plan="";
   if(pick!=null){// can it get there, do the work and get back? Nearest first: if the nearest cannot be afforded, nothing farther can
@@ -905,6 +911,14 @@ public final class FleetCommand {
     sb.append(" Unloaded a haul worth about "+(int)d.value+" credits"+(d.stored==null||d.stored.isEmpty()?"":": "+d.stored)+". The fleet kept "+(int)d.keptCredits+" credits as its share ("+Math.round(f.cut*100)+"%); the rest is in storage at the base.");
    }else sb.append(" Nothing to unload.");
   }else sb.append(" "+(d.text==null||d.text.isEmpty()?"The haul could not be stored, so the fleet keeps carrying it.":d.text));
+  if(d.ok&&f.salvaged!=null&&!f.salvaged.isEmpty()){// ships it recovered go into the base's storage, not along on the next trip
+   ShipDrop sd=h.unloadShips(f.baseId,new ArrayList<String>(f.salvaged));
+   if(sd!=null&&!sd.ids.isEmpty()){
+    for(String id:sd.ids){f.shipIds.remove(id);f.salvaged.remove(id);}
+    f.shipsStored+=sd.ids.size();
+    sb.append(" Put "+sd.ids.size()+" recovered ship"+(sd.ids.size()==1?"":"s")+" into storage at the base: "+join(sd.names)+".");
+   }
+  }
   String drew=h.restock(f.baseId);if(drew!=null&&!drew.isEmpty())sb.append(" "+drew);
   if(f.purse>0&&h.docked()){float spent=h.resupply(f.purse*BASE_SPEND);if(spent>0){f.purse=Math.max(0,f.purse-spent);f.spent+=spent;sb.append(" Bought supplies and repairs for "+(int)spent+" credits from its purse.");}}
   sb.append(" Purse: "+(int)f.purse+" credits (earned "+(int)f.earned+" in all, kept "+(int)f.kept+", spent "+(int)f.spent+"). Base storage: "+h.storageReport(f.baseId));

@@ -18,7 +18,7 @@ public class FleetCommandTests extends BridgeCrewTests{
  }
  static class H implements FleetCommand.Handle{
   FleetCommand.Dock nextDock=new FleetCommand.Dock();String restockText="";int docks,restocks;float dockCut;
-  FleetCommand.Trip nextTrip;int provisions;float provisionFuel,provisionSpend;String storageText="storage ok";
+  float rangeNow=12f;static float lastRange;FleetCommand.ShipDrop nextDrop;List<String> dropAsked;public float rangeLY(){return rangeNow;}public FleetCommand.ShipDrop unloadShips(String b,List<String> ids){dropAsked=ids;return nextDrop==null?new FleetCommand.ShipDrop():nextDrop;}FleetCommand.Trip nextTrip;int provisions;float provisionFuel,provisionSpend;String storageText="storage ok";
   public FleetCommand.Trip plan(String b,String sys){return nextTrip;}public FleetCommand.Provision provision(String b,float fuel,float sup,float max){provisions++;FleetCommand.Provision p=new FleetCommand.Provision();if(nextTrip!=null&&provisionFuel>0){nextTrip.fuelHave+=provisionFuel;nextTrip.suppliesHave=Math.max(nextTrip.suppliesHave,nextTrip.supplies);p.spent=provisionSpend;p.text="took fuel from storage.";provisionFuel=0;}return p;}public String storageReport(String b){return storageText;}
   public FleetCommand.Dock dock(String b,float cut){docks++;dockCut=cut;return nextDock;}public String restock(String b){restocks++;return restockText;}
   com.fs.starfarer.api.campaign.SectorEntityToken token;Map<String,FleetCommand.Outcome> outcomes=new HashMap<String,FleetCommand.Outcome>();int surveys;boolean alive=true,arrived,near,docked,engage=true;FleetComms.Link link=FleetComms.UP;FleetDoctrine.Threat threat=FleetDoctrine.Threat.NONE;FleetDoctrine.Condition cond=FleetDoctrine.Condition.FINE;String personality="steady";FleetCommand.Place fallback=new FleetCommand.Place("home","Home Port");float resupplyCost=1000;boolean seeking;float lastMax;int visits;String lastKind,lastTarget;FleetCommand.Outcome outcome=new FleetCommand.Outcome(true,"Salvaged Wreck: 3 supplies.","3 supplies");FleetCommand.Position pos=new FleetCommand.Position("sys","Test system",10f,20f);List<FleetMemberAPI> members=new ArrayList<FleetMemberAPI>();FleetCommand.Place dest;int holds;String where="Test system";
@@ -56,7 +56,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   public FleetCommand.Handle find(String id){return hidden.contains(id)?null:live.get(id);}
   public void tell(String text){told.add(text);}
   public List<FleetCommand.Place> bases(){return baseList;}public FleetCommand.Place base(String id){for(FleetCommand.Place p:baseList)if(p.id.equals(id))return p;return null;}
-  public List<FleetCommand.Place> exploreSystems(String b){return exploreList;}
+  public List<FleetCommand.Place> exploreSystems(String b,float ly){H.lastRange=ly;return exploreList;}
  };
  static List<FleetCommand.Place> baseList=new ArrayList<FleetCommand.Place>(),exploreList=new ArrayList<FleetCommand.Place>();
  static void setup(){

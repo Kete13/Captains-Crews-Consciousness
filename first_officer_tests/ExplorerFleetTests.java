@@ -24,7 +24,7 @@ public class ExplorerFleetTests extends FleetCommandTests{
   FleetCommand.Dock d=new FleetCommand.Dock();d.ok=true;d.value=value;d.keptCredits=kept;d.stored="3 widgets";h.nextDock=d;h.arrived=true;FleetCommand.advance(1);
  }
  public static void main(String[] a)throws Exception{
-  cutMaths();creation();dockAndRest();tripLoop();tripPlanning();player();baseRules();supplies();persistenceAndWiring();
+  cutMaths();creation();dockAndRest();tripLoop();tripPlanning();rangeAndShips();player();baseRules();supplies();persistenceAndWiring();
   System.out.println("PASS ExplorerFleetTests ("+checks+" checks)");
  }
 
@@ -103,6 +103,27 @@ public class ExplorerFleetTests extends FleetCommandTests{
   prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;dockWith(f,h,1000f,250f);
   h.nextTrip=trip(30f,500f,60f,20f,90f,400f);FleetCommand.advance(.5f);FleetCommand.advance(1);
   ok(f.objType==null&&said(f,"too far for this fleet's fuel tanks"),"a system beyond what the tanks can hold is refused with a reason");
+ }
+ static void rangeAndShips()throws Exception{
+  // range comes from the fleet, not a fixed distance
+  prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);h.docked=true;dockWith(f,h,1000f,250f);
+  h.rangeNow=7.5f;FleetCommand.advance(.5f);FleetCommand.advance(1);
+  ok(H.lastRange==7.5f&&"sweep".equals(f.objType),"the distance it will work from the base is what its own fuel tanks allow, passed to the search");
+  // ships it recovers are put into the base's storage when it docks, and are not carried on the next trip
+  Man nw=new Man("Wanderer",false);h.members.add(nw.api);
+  FleetCommand.Outcome ship=new FleetCommand.Outcome(true,"Recovered Wanderer from Hulk.",null);ship.ships.add(new String[]{nw.id,"Wanderer"});h.outcome=ship;f.standing="hold";
+  h.arrived=true;FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);
+  ok(f.shipIds.contains(nw.id)&&f.salvaged!=null&&f.salvaged.contains(nw.id),"a ship recovered on a sweep is carried home and noted as salvage");
+  FleetCommand.ShipDrop sd=new FleetCommand.ShipDrop();sd.ids.add(nw.id);sd.names.add("Wanderer (Hulk-class)");h.nextDrop=sd;
+  dockWith(f,h,500f,100f);
+  ok(h.dropAsked!=null&&h.dropAsked.contains(nw.id)&&!f.shipIds.contains(nw.id)&&f.salvaged.isEmpty()&&f.shipsStored==1&&said(f,"Put 1 recovered ship into storage at the base: Wanderer (Hulk-class)"),"on docking the recovered ship goes into storage and the log says which");
+  // a base that cannot take it leaves it aboard
+  prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;dockWith(f,h,1000f,250f);
+  Man rv=new Man("Rover",false);h.members.add(rv.api);
+  FleetCommand.Outcome s2=new FleetCommand.Outcome(true,"Recovered Rover from Hulk.",null);s2.ships.add(new String[]{rv.id,"Rover"});h.outcome=s2;f.standing="hold";
+  FleetCommand.advance(.5f);FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);
+  h.nextDrop=null;dockWith(f,h,100f,10f);
+  ok(f.shipIds.contains(rv.id)&&f.shipsStored==0,"if the base cannot take the ship it stays aboard rather than being lost");
  }
  static void tripLoop()throws Exception{
   prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);h.docked=true;

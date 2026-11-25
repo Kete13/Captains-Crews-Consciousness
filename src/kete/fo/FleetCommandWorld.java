@@ -303,14 +303,13 @@ final class FleetCommandWorld implements FleetCommand.World{
   return validBase(m)?placeOf(m):null;
  }
  /** How far from the base (light years) an explorer will go. */
- static final float EXPLORE_LY=12f;
- public List<FleetCommand.Place> exploreSystems(String baseId){
+ public List<FleetCommand.Place> exploreSystems(String baseId,float maxLY){
   List<FleetCommand.Place> out=new ArrayList<FleetCommand.Place>();
   MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);if(m==null||m.getPrimaryEntity()==null)return out;
   final SectorEntityToken from=m.getPrimaryEntity();List<StarSystemAPI> near=new ArrayList<StarSystemAPI>();
   for(StarSystemAPI s:Global.getSector().getStarSystems()){
    if(s.getId()==null||s.hasTag(Tags.THEME_HIDDEN)||s.getHyperspaceAnchor()==null)continue;
-   if(Misc.getDistanceLY(from,s.getHyperspaceAnchor())>EXPLORE_LY)continue;
+   if(Misc.getDistanceLY(from,s.getHyperspaceAnchor())>maxLY)continue;
    if(sweepTargets(s.getId()).isEmpty())continue;
    near.add(s);
   }
@@ -652,6 +651,30 @@ final class FleetCommandWorld implements FleetCommand.World{
   }
   /** Days a sweep is assumed to take once the fleet is there, for working out how many supplies a trip needs. */
   static final float SWEEP_DAYS=10f,TRIP_MARGIN=1.25f;
+  public float rangeLY(){
+   try{float per=fleet.getLogistics().getFuelCostPerLightYear(),cap=fleet.getCargo().getMaxFuel();
+    if(per<=0f||cap<=0f)return 0f;
+    return cap/per/2f*.75f;}catch(Throwable e){return 12f;}
+  }
+  public FleetCommand.ShipDrop unloadShips(String baseId,List<String> ids){
+   FleetCommand.ShipDrop out=new FleetCommand.ShipDrop();
+   try{
+    MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);
+    CargoAPI store=null;try{store=m==null?null:Misc.getStorageCargo(m);}catch(Throwable ignored){}
+    if(store==null)return out;
+    FleetDataAPI data=fleet.getFleetData();FleetDataAPI mb=store.getMothballedShips();
+    if(mb==null){store.initMothballedShips(Factions.PLAYER);mb=store.getMothballedShips();}
+    if(mb==null)return out;
+    for(FleetMemberAPI mem:data.getMembersListCopy()){
+     if(!ids.contains(mem.getId())||data.getMembersListCopy().size()<=1)continue;
+     if(mem.getCaptain()!=null&&!mem.getCaptain().isDefault())continue;// never strip a ship that has someone in command
+     data.removeFleetMember(mem);mem.getRepairTracker().setMothballed(true);mb.addFleetMember(mem);
+     out.ids.add(mem.getId());out.names.add(mem.getShipName()+" ("+mem.getHullSpec().getHullName()+"-class)");
+    }
+    data.setSyncNeeded();
+   }catch(Throwable e){}
+   return out;
+  }
   public FleetCommand.Trip plan(String baseId,String systemId){
    try{
     MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);StarSystemAPI s=systemId==null?null:Global.getSector().getStarSystem(systemId);
