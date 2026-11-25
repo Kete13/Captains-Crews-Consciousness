@@ -251,12 +251,18 @@ final class FleetCommandWorld implements FleetCommand.World{
  public List<String> sweepTargets(String systemId){
   List<String> out=new ArrayList<String>();StarSystemAPI s=systemId==null?null:Global.getSector().getStarSystem(systemId);if(s==null)return out;
   List<SectorEntityToken> found=new ArrayList<SectorEntityToken>();
-  for(SectorEntityToken e:s.getEntitiesWithTag(Tags.SALVAGEABLE))if(sweepable(e))found.add(e);
-  for(SectorEntityToken e:s.getEntitiesWithTag(Tags.STATION))if(sweepable(e)&&e.getMarket()==null&&!found.contains(e))found.add(e);
+  for(SectorEntityToken e:s.getEntitiesWithTag(Tags.SALVAGEABLE))if(sweepable(e)&&!tooFar(e.getId()))found.add(e);
+  for(SectorEntityToken e:s.getEntitiesWithTag(Tags.STATION))if(sweepable(e)&&!tooFar(e.getId())&&e.getMarket()==null&&!found.contains(e))found.add(e);
   SectorEntityToken start=sweepStart(s);final org.lwjgl.util.vector.Vector2f from=start==null?new org.lwjgl.util.vector.Vector2f(0,0):start.getLocation();
   Collections.sort(found,new Comparator<SectorEntityToken>(){public int compare(SectorEntityToken a,SectorEntityToken b){return Float.compare(org.lwjgl.util.vector.Vector2f.sub(a.getLocation(),from,null).length(),org.lwjgl.util.vector.Vector2f.sub(b.getLocation(),from,null).length());}});
   for(SectorEntityToken e:found)out.add(e.getId());
   return out;
+ }
+ /** Farthest a sweep will go from the middle of a system. Ordinary systems are well inside this; a few mods put stations over a million units out, a year's flight away. */
+ static final float SWEEP_RADIUS=60000f;
+ public boolean tooFar(String targetId){
+  SectorEntityToken e=targetId==null?null:Global.getSector().getEntityById(targetId);
+  return e!=null&&e.getContainingLocation() instanceof StarSystemAPI&&e.getLocation().length()>SWEEP_RADIUS;
  }
  static boolean sweepable(SectorEntityToken e){
   if(e==null||e.isExpired()||e.getId()==null||e.getContainingLocation()==null)return false;

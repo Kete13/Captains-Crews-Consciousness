@@ -176,6 +176,8 @@ public final class FleetCommand {
   Place sweepPlace(String systemId);
   /** Ids of everything worth visiting in the system, known or hidden; the fleet finds hidden things by going there. */
   List<String> sweepTargets(String systemId);
+  /** True when a sweep target is too far from the middle of its system to be worth the journey (some mods put stations a million units out). */
+  default boolean tooFar(String targetId){return false;}
   /** Star systems with a friendly market, for patrol orders. */
   List<Place> systems();
   /** Known targets the player may send fleets to, nearest first. */
@@ -779,6 +781,10 @@ public final class FleetCommand {
  }
  /** Moves the objective along: arrivals, patrol legs and standing orders. */
  static void progress(Fleet f,Handle h,float days){
+  if(TRAVELLING.equals(f.status)&&"sweep".equals(f.objType)&&f.legId!=null&&world.tooFar(f.legId)){
+   report(f,"Skipping a target that is too far from the middle of "+f.objName+" to reach on a sweep.");
+   f.legId=null;sweepArrive(f,h);return;
+  }
   if(f.destId!=null&&h.idle()&&!h.arrived()&&(TRAVELLING.equals(f.status)||RECALLING.equals(f.status)||RETREATING.equals(f.status)||RESUPPLYING.equals(f.status)||PATROLLING.equals(f.status))){
    Place again=world.place(f.destId);// the game dropped its orders (a target it was heading for vanished, say): set the course again rather than let it drift
    if(again!=null){h.sendTo(again);if(now()-f.lastReheading>=1f){f.lastReheading=now();report(f,"Lost its heading; setting course for "+(f.destName==null?again.name:f.destName)+" again.");}}

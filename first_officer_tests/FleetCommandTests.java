@@ -30,7 +30,7 @@ public class FleetCommandTests extends BridgeCrewTests{
  }
  static List<FleetMemberAPI> player;static FleetMemberAPI flagship;static float credits;static boolean enabled,spawnFails,spawnThrows;static long clock;
  static final Map<String,H> live=new HashMap<String,H>();static final Set<String> hidden=new HashSet<String>();static List<String> told=new ArrayList<String>();
- static List<FleetCommand.Place> places,systemList,stopList;static int spawned;static String marked;static List<String> sweepList=new ArrayList<String>();
+ static List<FleetCommand.Place> places,systemList,stopList;static int spawned;static String marked;static List<String> sweepList=new ArrayList<String>();static java.util.Set<String> farIds=new java.util.HashSet<String>();
  static final FleetCommand.World fake=new FleetCommand.World(){
   public boolean enabled(){return enabled;}public long timestamp(){return clock;}public String date(){return "day "+clock;}public float days(float s){return s;}
   public float credits(){return credits;}public void charge(float c){credits-=c;}public void refund(float c){credits+=c;}
@@ -44,7 +44,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   public float journeyDays(String loc,float x,float y){return 10f;}public boolean protectedShip(FleetMemberAPI m){return protectedIds.contains(m.getId());}
   public FleetCommand.Place place(String id){if(id!=null&&id.startsWith("ent"))return new FleetCommand.Place(id,"Wreck site");if(id!=null&&id.startsWith("pos:"))return new FleetCommand.Place(id,"a last known position");for(FleetCommand.Place p:places)if(p.id.equals(id))return p;return null;}
   public List<FleetCommand.Target> targets(){return new ArrayList<FleetCommand.Target>();}
-  public List<FleetCommand.Place> sweepSystems(){return systemList;}public FleetCommand.Place sweepPlace(String id){return "bad".equals(id)?null:new FleetCommand.Place("pos:"+id+":0:0",id);}public List<String> sweepTargets(String id){return new ArrayList<String>(sweepList);}
+  public List<FleetCommand.Place> sweepSystems(){return systemList;}public FleetCommand.Place sweepPlace(String id){return "bad".equals(id)?null:new FleetCommand.Place("pos:"+id+":0:0",id);}public List<String> sweepTargets(String id){return new ArrayList<String>(sweepList);}public boolean tooFar(String id){return farIds.contains(id);}
   public List<FleetCommand.Place> systems(){return systemList;}public List<FleetCommand.Place> stops(String id){return stopList;}
   public com.fs.starfarer.api.campaign.SectorEntityToken markerAt(String loc,float x,float y){marked=loc+":"+x+","+y;return null;}
   public FleetCommand.Handle spawn(String id,String name,List<FleetMemberAPI> ships,PersonAPI commander){
@@ -330,6 +330,14 @@ public class FleetCommandTests extends BridgeCrewTests{
   setup();a1=add("A");f=make(a1);h=live.get(f.id);sweepList=new ArrayList<String>(Arrays.asList("ent1","ent2"));h.outcome=new FleetCommand.Outcome(true,"Salvaged.","1 fuel");
   FleetCommand.mission(f.id,"sweep","sysA","Sys A");h.arrived=true;FleetCommand.advance(1);h.arrived=true;
   h.threat=new FleetDoctrine.Threat(5f,3);FleetCommand.advance(1);ok(FleetCommand.RETREATING.equals(f.status)&&"sweep".equals(f.objType),"hostile forces make a sweeping fleet fall back but keep the sweep");
+  // a target absurdly far from the system's middle is skipped, not flown to
+  setup();a1=add("A");f=make(a1);h=live.get(f.id);sweepList=new ArrayList<String>(Arrays.asList("ent1","ent2"));h.outcome=new FleetCommand.Outcome(true,"Salvaged.","1 fuel");
+  FleetCommand.mission(f.id,"sweep","sysA","Sys A");h.arrived=true;FleetCommand.advance(1);
+  ok("ent1".equals(f.legId)&&FleetCommand.TRAVELLING.equals(f.status),"the sweep heads for its first target");
+  farIds.add("ent1");FleetCommand.advance(1);
+  ok(said(f,"too far from the middle")&&"ent2".equals(f.legId)&&"ent2".equals(f.destId),"a target far beyond the system is skipped and the fleet goes on to the next");
+  farIds.add("ent2");FleetCommand.advance(1);
+  ok(f.legId==null&&(f.objType==null||FleetCommand.RECALLING.equals(f.status)||FleetCommand.HOLDING.equals(f.status)),"when every remaining target is too far the sweep ends instead of flying on");farIds.clear();
  }
  static void commanderKept()throws Exception{
   setup();Man a1=add("A");FleetCommand.Fleet f=make(a1);H h=live.get(f.id);
