@@ -42,7 +42,7 @@ public final class FleetCommand {
  public static class Order{public String id,type,a,b,c,text,status="pending",sentWhen,deliveredWhen;public float amount,sentDay,deliverDay=-1;}
  /** A report on its way from a fleet: an event, or a snapshot of where it is and how it stands. */
  public static class Msg{
-  public String kind,text,when,locId,locName,status,objective;public long ts;public float day,deliverDay=-1,x,y,budget,rate;public int ships;
+  public String kind,text,when,locId,locName,status,objective;public boolean ticker;public long ts;public float day,deliverDay=-1,x,y,budget,rate;public int ships;
  }
  /** What the player last heard about the fleet. Never live information. */
  public static class Known{public boolean any;public float day,x,y,budget,rate;public int ships;public String when,locId,locName,status,objective;}
@@ -252,6 +252,8 @@ public final class FleetCommand {
   Handle spawn(String fleetId,String name,List<FleetMemberAPI> ships,PersonAPI commander);
   Handle find(String fleetId);
   void tell(String text);
+  /** Publishes a message on the campaign screen with the commander's portrait; opens the fleet's Intel entry when clicked. */
+  default void announce(String fleetId,String portrait,String text){tell(text);}
   /** Friendly markets with storage the player can use: valid bases for autonomous fleets. */
   default List<Place> bases(){return new ArrayList<Place>();}
   /** The base with this id, or null when it is no longer a valid base (lost, hostile or without storage). */
@@ -396,11 +398,16 @@ public final class FleetCommand {
   Event e=new Event();e.ts=world.timestamp();e.when=world.date();e.text=text;f.history.add(e);
   while(f.history.size()>HISTORY_LIMIT)f.history.remove(0);
  }
- static void note(Fleet f,String text){log(f,text);world.tell("Fleet Command: "+f.name+" - "+text);}
+ static void note(Fleet f,String text){log(f,text);}
  static float due(Fleet f){return f.link.equals(FleetComms.DISCONNECTED)?-1f:now()+(f.link.equals(FleetComms.CONNECTED)?0f:f.delay);}
  /** A fleet-side event. It reaches the player only through the link: at once, after the delay, or when contact returns. */
- static void report(Fleet f,String text){
-  Msg m=new Msg();m.kind="event";m.text=text;m.ts=world.timestamp();m.when=world.date();m.day=now();m.deliverDay=due(f);f.outbox.add(m);
+ static void report(Fleet f,String text){report(f,text,false);}
+ /** A report that is also published on the campaign screen with the commander's portrait: a fleet back at its base, or an emergency. Everything else goes to the fleet log only. */
+ static void alert(Fleet f,String text){report(f,text,true);}
+ static boolean tickerNext;
+ static void report(Fleet f,String text,boolean ticker){
+  ticker|=tickerNext;tickerNext=false;
+  Msg m=new Msg();m.kind="event";m.ticker=ticker;m.text=text;m.ts=world.timestamp();m.when=world.date();m.day=now();m.deliverDay=due(f);f.outbox.add(m);
  }
  static void snapshot(Fleet f,Handle h){
   Msg m=new Msg();m.kind="snap";m.ts=world.timestamp();m.when=world.date();m.day=now();m.deliverDay=due(f);
@@ -433,7 +440,7 @@ public final class FleetCommand {
    Event e=new Event();e.ts=m.ts;e.when=m.when;e.text=m.text;
    if(t-m.day>1e-3f)e.received=world.date();
    f.history.add(e);while(f.history.size()>HISTORY_LIMIT)f.history.remove(0);
-   world.tell("Fleet Command: "+f.name+" - "+m.text);
+   if(m.ticker)world.announce(f.id,f.commanderPortrait,"Fleet Command: "+f.name+" - "+m.text);
   }
  }
  /** What the fleet is doing, as text. */
@@ -629,7 +636,7 @@ public final class FleetCommand {
   f.carried=null;f.status=DISBANDED;f.budget=0;f.destId=null;f.destName=null;f.objType=null;f.outbox.clear();
   FleetCommandIntel.sync();
   log(f,"Rejoined your fleet. "+(int)left+(f.auto()?" credits from the fleet's purse were returned.":" credits of the budget were returned.")+(carriedWas==null||carriedWas.isEmpty()?"":" Recovered cargo delivered: "+carriedWas+".")+(rescuedWas.isEmpty()?"":" Rescued captains handed over: "+rescuedWas+"."));
-  world.tell("Fleet Command: "+f.name+" rejoined your fleet.");return null;
+  return null;
  }
 
  // ---- simulation ----------------------------------------------------------------------------------
@@ -647,7 +654,7 @@ public final class FleetCommand {
     f.lostAnnounced=true;deliverMessages(f);
     for(Order o:f.orders)if("pending".equals(o.status)){o.status="void";if("fund".equals(o.type)&&o.amount>0)world.refund(o.amount);}
     Event e=new Event();e.ts=world.timestamp();e.when=world.date();e.text=f.lostText==null?"Contact lost.":f.lostText;
-    e.received=world.date();f.history.add(e);world.tell("Fleet Command: "+f.name+" - "+e.text);
+    e.received=world.date();f.history.add(e);world.announce(f.id,f.commanderPortrait,"Fleet Command: "+f.name+" - "+e.text);
    }
   }
   FleetRecovery.advance();
@@ -678,7 +685,7 @@ public final class FleetCommand {
    f.shipIds.remove(id);String name=f.shipNames.get(id);f.lostShips.put(id,name==null?"a ship":name);
    world.warn("Fleet Command: "+f.name+" lost ship "+(name==null?id:name)+" near "+(f.lastLocName==null?"unknown":f.lastLocName)+" (status "+f.status+").");
    String note=FleetRecovery.shipLost(f,id,name);
-   report(f,(name==null?"A ship":name)+" was lost."+(note.isEmpty()?"":" "+note));
+   alert(f,(name==null?"A ship":name)+" was lost."+(note.isEmpty()?"":" "+note));
   }
   if(f.shipIds.isEmpty()){markLost(f,"No ships remain. The fleet is lost.");return;}
   deliverOrders(f,h);
@@ -689,7 +696,7 @@ public final class FleetCommand {
   else{
    float cost=Math.min(f.budget,f.rate*days);f.budget-=cost;f.spent+=cost;
    if(f.budget<=0&&!RECALLING.equals(f.status))enterGrace(f,h);
-   else if(f.rate>0&&f.budget/f.rate<=LOW_DAYS){if(!f.lowWarned){f.lowWarned=true;report(f,"Funds are low: about "+Math.max(1,Math.round(f.budget/f.rate))+" days of running costs left. Please send funds.");}}
+   else if(f.rate>0&&f.budget/f.rate<=LOW_DAYS){if(!f.lowWarned){f.lowWarned=true;alert(f,"Funds are low: about "+Math.max(1,Math.round(f.budget/f.rate))+" days of running costs left. Please send funds.");}}
    else if(f.rate>0)f.lowWarned=false;
   }
   if(!AWAITING.equals(f.status))doctrine(f,h,days);
@@ -704,7 +711,7 @@ public final class FleetCommand {
   f.budget=0;f.graceDay=now();f.lastRemind=now();f.lowWarned=true;h.posture(false);
   Place fb=h.fallback();
   if(fb==null){h.hold();f.status=AWAITING;f.destId=null;f.destName=null;}else head(f,h,fb,AWAITING);
-  report(f,"The operating budget is spent. Holding"+(fb==null?" position":" at "+fb.name)+" for up to "+(int)GRACE_DAYS+" days; send funds to continue, or it will be recalled.");
+  alert(f,"The operating budget is spent. Holding"+(fb==null?" position":" at "+fb.name)+" for up to "+(int)GRACE_DAYS+" days; send funds to continue, or it will be recalled.");
  }
  static void graceTick(Fleet f,Handle h){
   if(f.budget>0&&f.budget>=f.rate*MIN_RESUME_DAYS){
@@ -766,12 +773,12 @@ public final class FleetCommand {
   legFailed(f,"it had to fall back on the way");
   if(f.auto()&&"sweep".equals(f.objType)){// an explorer gives up a dangerous system rather than returning to it
    if(f.avoid==null)f.avoid=new HashMap<String,Float>();f.avoid.put(f.objId,now()+AVOID_DAYS);
-   report(f,"Abandoning the sweep of "+f.objName+"; it will keep away for "+(int)AVOID_DAYS+" days.");
+   alert(f,"Abandoning the sweep of "+f.objName+"; it will keep away for "+(int)AVOID_DAYS+" days.");
    f.objType=null;f.objId=null;f.objName=null;f.queue=null;f.legId=null;
   }
-  if(fb==null){h.posture(false);h.hold();f.status=RETREATING;report(f,(d.override?"Survival override: ":"Retreating: ")+d.reason+" No fallback was available, so it holds and avoids combat.");return;}
+  if(fb==null){h.posture(false);h.hold();f.status=RETREATING;alert(f,(d.override?"Survival override: ":"Retreating: ")+d.reason+" No fallback was available, so it holds and avoids combat.");return;}
   head(f,h,fb,RETREATING);h.posture(false);
-  report(f,(d.override?"Survival override: ":"Retreating: ")+d.reason+" Falling back to "+fb.name+".");
+  alert(f,(d.override?"Survival override: ":"Retreating: ")+d.reason+" Falling back to "+fb.name+".");
  }
  /** A target the fleet has had to turn back from this many times is out of reach for a fleet of this size (a corona draining its readiness faster than it can cross, say): it is left alone rather than tried again and again. */
  static final int LEG_FAIL_LIMIT=2;static final float SKIP_DAYS=180f;
@@ -812,7 +819,7 @@ public final class FleetCommand {
  static void sweepArrive(Fleet f,Handle h){
   if(f.requests==null)f.requests=new ArrayList<String>();
   if(f.queue==null){f.queue=new ArrayList<String>(world.sweepTargets(f.objId));f.swept=0;}
-  if(h.threat().ratio>FleetDoctrine.retreatRatio(h.personality())){if(f.auto()){if(f.avoid==null)f.avoid=new HashMap<String,Float>();f.avoid.put(f.objId,now()+AVOID_DAYS);}sweepEnd(f,h,"Withdrew from "+f.objName+": hostile forces are too close."+(f.auto()?" It will keep away for "+(int)AVOID_DAYS+" days.":""));return;}
+  if(h.threat().ratio>FleetDoctrine.retreatRatio(h.personality())){if(f.auto()){if(f.avoid==null)f.avoid=new HashMap<String,Float>();f.avoid.put(f.objId,now()+AVOID_DAYS);}tickerNext=true;sweepEnd(f,h,"Withdrew from "+f.objName+": hostile forces are too close."+(f.auto()?" It will keep away for "+(int)AVOID_DAYS+" days.":""));return;}
   if(f.legId!=null){
    Outcome o=h.visit("sweep",f.legId);if(f.legFails!=null)f.legFails.remove(f.legId);f.legId=null;f.swept++;
    if(o!=null){absorb(f,o);report(f,o.text);if(o.request!=null){f.requests.add(o.request);if(f.requestIds==null)f.requestIds=new ArrayList<String>();while(f.requestIds.size()<f.requests.size()-1)f.requestIds.add(null);f.requestIds.add(o.requestId);report(f,"Needs you: "+o.request);notePoi(f,o);}}
@@ -875,7 +882,7 @@ public final class FleetCommand {
    if(recalled&&f.auto()&&arrivedId!=null&&arrivedId.equals(f.baseId))f.phase="dock";
    if(!recalled&&search(f.objType)){
     String kind=f.objType,id=f.objId,name=f.objName==null?at:f.objName;f.status=HOLDING;
-    if(h.threat().ratio>FleetDoctrine.retreatRatio(h.personality())){finish(f,h,"Withdrew from "+name+": hostile forces are too close. The target is untouched and can be tried again.");return;}
+    if(h.threat().ratio>FleetDoctrine.retreatRatio(h.personality())){tickerNext=true;finish(f,h,"Withdrew from "+name+": hostile forces are too close. The target is untouched and can be tried again.");return;}
     finish(f,h,"Arrived at "+name+". "+FleetRecovery.carryOut(f,h,kind,id));return;
    }
    if(!recalled&&"sweep".equals(f.objType)){sweepArrive(f,h);return;}
@@ -888,7 +895,7 @@ public final class FleetCommand {
     f.objType=null;f.objId=null;f.objName=null;report(f,"Arrived at "+at+". Objective complete.");
     if("home".equals(f.standing))startRecall(f,h,"Standing order: return home.");
     else report(f,"Standing order: holding position at "+at+".");
-   }else report(f,"Arrived at "+at+".");
+   }else report(f,"Arrived at "+at+".",f.homeName!=null&&f.homeName.equals(at));
   }
  }
 
@@ -904,7 +911,7 @@ public final class FleetCommand {
   if(base==null){
    if(!f.baseLost){
     f.baseLost=true;f.objType=null;f.objId=null;f.objName=null;f.queue=null;f.legId=null;h.seek(false);
-    settle(f,h,"The base "+f.baseName+" is no longer available to you (lost, closed or hostile), so the fleet has stopped exploring. Give it a new base.");
+    tickerNext=true;settle(f,h,"The base "+f.baseName+" is no longer available to you (lost, closed or hostile), so the fleet has stopped exploring. Give it a new base.");
    }
    return;
   }
@@ -1037,7 +1044,7 @@ public final class FleetCommand {
   sb.append(" Purse: "+(int)f.purse+" credits (earned "+(int)f.earned+" in all, kept "+(int)f.kept+", spent "+(int)f.spent+"). Base storage: "+h.storageReport(f.baseId));
   f.phase="rest";f.restUntil=now()+REST_DAYS;f.lastRemind=now();
   if(f.standDown)sb.append(" Standing down: it will wait here until you tell it to resume.");
-  report(f,sb.toString());
+  alert(f,sb.toString());
  }
  /** Called on every load: re-links nothing in the save, but reports fleets that need attention and removes nothing. */
  public static void onLoad(){

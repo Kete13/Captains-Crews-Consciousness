@@ -242,7 +242,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   FleetCommand.Fleet f=make(a1);
   ok(count(FleetIntel.class)==1,"creating a fleet adds its Intel item straight away");
   FleetIntel item=null;for(Object i:intelItems)if(i instanceof FleetIntel)item=(FleetIntel)i;
-  ok(item.getName().equals("Test")&&item.getIcon().equals("graphics/portraits/Cap A.png")&&f.commanderPortrait.equals(item.getIcon()),"the item is named for the fleet and its icon is the commander's portrait");
+  ok(item.getName().equals("Active fleet: Test")&&item.getIcon().equals("graphics/portraits/Cap A.png")&&f.commanderPortrait.equals(item.getIcon()),"the item is named for the fleet with the active-fleet prefix and its icon is the commander's portrait");
   ok(item.getIntelTags(null).contains(FleetCommandIntel.SECTION)&&!item.isHidden(),"the fleet item sits in the Fleet management section");
   ok(item.getMapLocation(null)==null,"no map marker is offered while the fleet has no entity");
   H marked=live.get(f.id);marked.token=proxy(com.fs.starfarer.api.campaign.SectorEntityToken.class,(n,t,x)->null);ok(item.getMapLocation(null)==marked.token,"the map marker is the fleet's own entity");

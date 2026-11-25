@@ -12,8 +12,8 @@ import java.util.*;
 public final class FleetBase{
  private FleetBase(){}
  /** Shares the player may choose from. */
- public static final float[] CUTS={.10f,.25f,.40f};
- public static final float DEFAULT_CUT=.25f;
+ public static final float[] CUTS={.10f,.25f,.40f,.50f};
+ public static final float DEFAULT_CUT=.50f;
  /** One kind of item in a haul: how many, and what one is worth. */
  public static final class Row{
   public final String key;public final float qty,unit;

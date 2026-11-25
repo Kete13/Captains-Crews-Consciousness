@@ -43,6 +43,14 @@ final class FleetCommandWorld implements FleetCommand.World{
  public void refund(float credits){Global.getSector().getPlayerFleet().getCargo().getCredits().add(credits);}
  public List<FleetMemberAPI> playerShips(){return Plugin.members();}
  public FleetMemberAPI flagship(){return Global.getSector().getPlayerFleet().getFlagship();}
+ public void announce(String fleetId,String portrait,String text){
+  try{
+   FleetMessage msg=new FleetMessage(text,portrait);
+   com.fs.starfarer.api.campaign.comm.IntelInfoPlugin open=null;for(com.fs.starfarer.api.campaign.comm.IntelInfoPlugin i:Global.getSector().getIntelManager().getIntel(FleetIntel.class))if(fleetId!=null&&fleetId.equals(((FleetIntel)i).fleetId)){open=i;break;}
+   if(open!=null)Global.getSector().getCampaignUI().addMessage(msg,com.fs.starfarer.api.campaign.comm.CommMessageAPI.MessageClickAction.INTEL_TAB,open);
+   else Global.getSector().getCampaignUI().addMessage(msg);
+  }catch(Throwable t){tell(text);}
+ }
  public void tell(String text){try{Global.getSector().getCampaignUI().addMessage(text);}catch(Throwable ignored){}}
 
  // ---- places ----------------------------------------------------------------------------------------

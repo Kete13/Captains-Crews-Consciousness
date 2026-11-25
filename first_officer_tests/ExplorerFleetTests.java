@@ -42,7 +42,7 @@ public class ExplorerFleetTests extends FleetCommandTests{
   List<FleetBase.Take> big=FleetBase.cut(Arrays.asList(row("s",100,10)),5f);ok(FleetBase.credits(big)<=1000f,"a share above 100% is capped at the whole haul");
   ok(FleetBase.cut(Arrays.asList(row("s",100,10)),.4f).get(0).units==40&&FleetBase.cut(Arrays.asList(row("s",100,10)),.1f).get(0).units==10,"40% and 10% of a stack of 100");
   ok(FleetBase.clampCut(.25f)==.25f&&FleetBase.clampCut(.9f)==FleetBase.DEFAULT_CUT&&FleetBase.clampCut(-1f)==FleetBase.DEFAULT_CUT,"only the allowed shares are accepted");
-  ok(FleetBase.nextCut(.10f)==.25f&&FleetBase.nextCut(.25f)==.40f&&FleetBase.nextCut(.40f)==.10f,"the share cycles through the allowed values");
+  ok(FleetBase.nextCut(.10f)==.25f&&FleetBase.nextCut(.25f)==.40f&&FleetBase.nextCut(.40f)==.50f&&FleetBase.nextCut(.50f)==.10f&&FleetBase.DEFAULT_CUT==.50f,"the share cycles through the allowed values");
  }
 
  static void creation()throws Exception{
@@ -52,7 +52,7 @@ public class ExplorerFleetTests extends FleetCommandTests{
   ok(f.auto()&&FleetCommand.EXPLORER.equals(f.role)&&"home".equals(f.baseId)&&"home".equals(f.homeId)&&f.budget==0&&f.cut==FleetBase.DEFAULT_CUT,"role, base, home and the default share are recorded");
   ok(!player.contains(a1.api)&&FleetCommand.holds(a1.id)&&FleetCommand.holds(a2.id),"the ships move into the fleet like any other");
   ok(FleetCommand.RECALLING.equals(f.status)&&"home".equals(f.destId),"a new explorer heads for its base first");
-  ok(f.history.get(0).text.contains("Explorer fleet formed")&&f.history.get(0).text.contains("Home Port")&&f.history.get(0).text.contains("25%"),"the first history line says what it is, where it works from and its share");
+  ok(f.history.get(0).text.contains("Explorer fleet formed")&&f.history.get(0).text.contains("Home Port")&&f.history.get(0).text.contains("50%"),"the first history line says what it is, where it works from and its share");
   // refusals leave nothing behind
   prep();Man b1=add("X");float c0=credits;
   ok(FleetCommand.createAutonomous("n",list(b1),b1.api,new FleetCommand.Place("nowhere","Nowhere"))!=null&&FleetCommand.fleets().isEmpty()&&player.contains(b1.api)&&credits==c0,"an invalid base is refused with nothing moved or charged");
@@ -71,12 +71,12 @@ public class ExplorerFleetTests extends FleetCommandTests{
   h.arrived=true;h.docked=true;h.restockText="Took 40 supplies.";
   dockWith(f,h,1000f,250f);
   ok(f.purse==125f&&f.earned==1000f&&f.kept==250f&&f.trips==1,"the haul's value, the fleet's cut and the trip are recorded (half the cut went on supplies)");
-  ok(h.docks==1&&h.dockCut==.25f&&h.restocks>=1,"docking unloads with the agreed share and restocks from the base");
+  ok(h.docks==1&&h.dockCut==FleetBase.DEFAULT_CUT&&h.restocks>=1,"docking unloads with the agreed share and restocks from the base");
   ok("rest".equals(f.phase)&&FleetCommand.HOLDING.equals(f.status)&&f.restUntil>FleetCommand.now(),"the fleet rests a day at the base");
   ok(said(f,"Unloaded a haul worth about 1000")&&said(f,"kept 250 credits")&&said(f,"Took 40 supplies"),"the report says what was unloaded, kept and taken from storage");
   ok(f.purse<250f&&h.lastMax==125f&&said(f,"from its purse"),"it buys supplies and repairs from its own purse, never more than half of it");
   ok(f.budget==0&&f.rate==0f&&!FleetCommand.AWAITING.equals(f.status),"no running cost is charged and there is no funding grace period");
-  ok(FleetCommand.fundsText(f).contains("own purse")&&FleetCommand.fundsText(f).contains("25%"),"funds are described as the purse and the share");
+  ok(FleetCommand.fundsText(f).contains("own purse")&&FleetCommand.fundsText(f).contains("50%"),"funds are described as the purse and the share");
   // an empty haul and a base that cannot store
   prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;FleetCommand.Dock empty=new FleetCommand.Dock();empty.ok=true;h.nextDock=empty;h.arrived=true;FleetCommand.advance(1);
   ok(f.trips==1&&f.purse==0&&said(f,"Nothing to unload"),"an empty hold is reported and costs nothing");
@@ -343,7 +343,7 @@ static void unreachable()throws Exception{
   XStream x=new XStream(new DomDriver());x.allowTypesByWildcard(new String[]{"kete.fo.**","java.**"});
   String xml=x.toXML(FleetCommand.state());ok(!xml.contains("Proxy"),"saved data is ids, names and numbers");
   FleetCommand.State back=(FleetCommand.State)x.fromXML(xml);persistent.put(FleetCommand.KEY,back);FleetCommand.Fleet g=FleetCommand.get(f.id);
-  ok(g.auto()&&"home".equals(g.baseId)&&g.purse==f.purse&&g.earned==1000f&&g.kept==250f&&g.trips==1&&g.cut==.25f&&"rest".equals(g.phase)&&g.avoid.get("sysA")==99f,"an explorer loads back identical");
+  ok(g.auto()&&"home".equals(g.baseId)&&g.purse==f.purse&&g.earned==1000f&&g.kept==250f&&g.trips==1&&g.cut==FleetBase.DEFAULT_CUT&&"rest".equals(g.phase)&&g.avoid.get("sysA")==99f,"an explorer loads back identical");
   // an old save has no explorer fields
   String old=xml.replaceAll("<role>[^<]*</role>","").replaceAll("<avoid>.*?</avoid>","").replaceAll("<avoid/>","");
   FleetCommand.State o=(FleetCommand.State)x.fromXML(old);persistent.put(FleetCommand.KEY,o);FleetCommand.Fleet og=FleetCommand.get(f.id);
