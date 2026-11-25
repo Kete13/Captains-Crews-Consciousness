@@ -52,7 +52,7 @@ public final class FleetCommand {
   public Map<String,String> shipNames=new LinkedHashMap<String,String>();
   /** Ships that left this fleet other than by rejoining (for the later recovery phase); ids and names only. */
   public Map<String,String> lostShips=new LinkedHashMap<String,String>();
-  public float budget,spent,rate,graceDay=-1,lastRemind,nextResupply,lastReheading;public float lastTripNote=-100f;public List<String> salvaged;public int shipsStored;public List<Float> retreatDays;public Map<String,Integer> legFails;public Map<String,Float> skipLegs;public float lastFullness,nextShopping,spentOnShips,lastShopNote=-100f;public int shipsBought;public boolean lowWarned;public long created;
+  public float budget,spent,rate,graceDay=-1,lastRemind,nextResupply,lastReheading;public float lastTripNote=-100f;public List<String> salvaged,forSale;public int shipsStored,shipsSold,shipsScrapped;public List<Float> retreatDays;public Map<String,Integer> legFails;public Map<String,Float> skipLegs;public float lastFullness,nextShopping,spentOnShips,lastShopNote=-100f;public int shipsBought;public boolean lowWarned;public long created;
   public int missing;
   public List<Event> history=new ArrayList<Event>();
   /** The standing objective ("go" or "patrol") and what to do when it is done ("hold" or "home"). */
@@ -92,7 +92,7 @@ public final class FleetCommand {
  }
  /** What a visit achieved: done = the target was resolved (and cannot be again); carried = what the fleet now carries. */
  public static final class Outcome{
-  public final boolean done;public final String text,carried;public String shipId,shipName,request,requestId;public List<String[]> ships=new ArrayList<String[]>();
+  public final boolean done;public final String text,carried;public int scrapped;public String shipId,shipName,request,requestId;public List<String[]> ships=new ArrayList<String[]>();
   public Outcome(boolean done,String text,String carried){this.done=done;this.text=text;this.carried=carried;}
  }
  /** What docking at the base achieved: ok = the haul could be stored; value = what was hauled; keptCredits = the fleet's cut. */
@@ -101,7 +101,7 @@ public final class FleetCommand {
  /** Fuel and supplies taken to cover a trip: from the base's storage first, then bought from the purse. */
  /** A ship bought for the fleet. */
  public static final class Bought{public String id,name,hull;}
- public static final class ShipDrop{public List<String> ids=new ArrayList<String>(),names=new ArrayList<String>();}
+ public static final class ShipDrop{public List<String> ids=new ArrayList<String>(),names=new ArrayList<String>();public float credits;public String where;}
  public static final class Provision{public float spent;public String text="";}
  public static final class Dock{public boolean ok;public float value,keptCredits,fullness;public String stored="",text="";}
  /** A place a fleet can be sent. */
@@ -134,6 +134,8 @@ public final class FleetCommand {
   void seek(boolean on);
   /** Visits a mission target at the fleet's position: "salvage" recovers it if supported, otherwise (and for "scout") it is only scouted and left intact. */
   Outcome visit(String kind,String targetId);
+  /** As {@link #visit(String,String)} for an autonomous fleet: derelict ships are valued and dealt with by FleetSalvage; held lists the ships it already carries as stock. */
+  default Outcome visit(String kind,String targetId,List<String> held){return visit(kind,targetId);}
   /** Surveys the system's planets with what the fleet carries; returns a report line. */
   String survey(String systemId);
   Position position();
@@ -169,6 +171,8 @@ public final class FleetCommand {
   default float upkeepMonth(){return 0f;}
   /** Moves the named recovered ships from the fleet into the base's storage; returns the ones that went. */
   default ShipDrop unloadShips(String baseId,List<String> memberIds){return new ShipDrop();}
+  /** Sells the named ships to a friendly market with an open submarket: the base's own, else the nearest in reach. The player gets (1 - cut) of the price; the returned credits are the whole price. */
+  default ShipDrop sellShips(String baseId,List<String> memberIds,float maxLY,float cut){return new ShipDrop();}
   /** Brings fuel and supplies up to what a trip needs: from the base's storage, then from the purse (at most maxCredits). */
   default Provision provision(String baseId,float fuel,float supplies,float maxCredits){return new Provision();}
   /** One line on what the base's storage holds, for the fleet log. */
@@ -779,7 +783,10 @@ public final class FleetCommand {
  static void absorb(Fleet f,Outcome o){
   if(o==null)return;
   if(o.carried!=null&&!o.carried.isEmpty())f.carried=(f.carried==null||f.carried.isEmpty()?"":f.carried+"; ")+o.carried;
-  for(String[] s:o.ships){f.shipIds.add(s[0]);f.shipNames.put(s[0],s[1]);f.shipsTaken++;if(f.auto()){if(f.salvaged==null)f.salvaged=new ArrayList<String>();f.salvaged.add(s[0]);}}
+  f.shipsScrapped+=o.scrapped;
+  for(String[] s:o.ships){f.shipIds.add(s[0]);f.shipNames.put(s[0],s[1]);f.shipsTaken++;if(f.auto()){
+   if(s.length>2&&FleetSalvage.SELL.equals(s[2])){if(f.forSale==null)f.forSale=new ArrayList<String>();f.forSale.add(s[0]);}
+   else{if(f.salvaged==null)f.salvaged=new ArrayList<String>();f.salvaged.add(s[0]);}}}
  }
  /** One leg of a sweep ended: deal with the place the fleet has reached, then head for the next, or survey and finish. */
  static void sweepArrive(Fleet f,Handle h){
@@ -966,6 +973,14 @@ public final class FleetCommand {
     f.shipsStored+=sd.ids.size();
     sb.append(" Put "+sd.ids.size()+" recovered ship"+(sd.ids.size()==1?"":"s")+" into storage at the base: "+join(sd.names)+".");
    }
+  }
+  if(d.ok&&f.forSale!=null&&!f.forSale.isEmpty()){// ships worth selling rather than keeping go to a market
+   ShipDrop sd=h.sellShips(f.baseId,new ArrayList<String>(f.forSale),h.rangeLY(),f.cut);
+   if(sd!=null&&!sd.ids.isEmpty()){
+    for(String id:sd.ids){f.shipIds.remove(id);f.forSale.remove(id);}
+    float mine=sd.credits*f.cut;f.purse+=mine;f.earned+=sd.credits;f.kept+=mine;f.shipsSold+=sd.ids.size();
+    sb.append(" Sold "+sd.ids.size()+" recovered ship"+(sd.ids.size()==1?"":"s")+(sd.where==null?"":" at "+sd.where)+" for "+(int)sd.credits+" credits: "+join(sd.names)+". The fleet kept "+(int)mine+" credits.");
+   }else sb.append(" It could not sell "+f.forSale.size()+" recovered ship"+(f.forSale.size()==1?"":"s")+" yet, so it keeps them aboard.");
   }
   String drew=h.restock(f.baseId);if(drew!=null&&!drew.isEmpty())sb.append(" "+drew);
   if(f.purse>0&&h.docked()){float spent=h.resupply(f.purse*BASE_SPEND);if(spent>0){f.purse=Math.max(0,f.purse-spent);f.spent+=spent;sb.append(" Bought supplies and repairs for "+(int)spent+" credits from its purse.");}}

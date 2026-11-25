@@ -54,5 +54,16 @@ public class CaptainCrewTests extends BridgeCrewTests {
    Global.setSector(sector);
   }
  }
- public static void main(String[] args){init();pausedScreens();migrationAndSwap();conflicts();restrictionsAndManual();legacyAndRefit();syncAndAmbiguity();noSpamAndAccrual();System.out.println("PASS: "+checks+" captain/crew transfer checks");}
+ static void awayWithFleet(){
+  reset();persistent.remove(FleetCommand.KEY);Ship a=new Ship("away-ship",HullSize.CRUISER);Plugin.Officer x=officer(Role.HELM);x.ship=a.id;CaptainCrew.reconcile();String cap=a.captain.getId();
+  ok(x.crewCaptain.equals(cap)&&x.ship.equals(a.id),"crew bound to the captain before departure");
+  FleetCommand.Fleet f=new FleetCommand.Fleet();f.id="fcT";f.shipIds.add(a.id);FleetCommand.state().fleets.add(f);fleet.remove(a.api);
+  CaptainCrew.reconcile();ok(x.ship.equals(a.id)&&x.crewCaptain.equals(cap),"crew stay on a ship that left in a Fleet Command fleet");
+  ok(Plugin.away(x),"away is reported");ok(Plugin.active(a.api).contains(x),"away crew still count as the ship's active crew");
+  ok(!CrewAutoAssign.idle(x),"away crew are not offered to auto-assign");
+  CaptainCrew.reconcile();Plugin.sync(true);ok(x.ship.equals(a.id),"repeated reconciliation leaves them be");
+  fleet.add(a.api);f.shipIds.clear();CaptainCrew.reconcile();ok(x.ship.equals(a.id)&&!Plugin.away(x),"crew are aboard again when the ship returns");
+  fleet.remove(a.api);CaptainCrew.reconcile();ok(x.ship==null&&x.crewCaptain.equals(cap),"a ship that is gone and not in a fleet still parks its crew");
+ }
+ public static void main(String[] args){init();awayWithFleet();pausedScreens();migrationAndSwap();conflicts();restrictionsAndManual();legacyAndRefit();syncAndAmbiguity();noSpamAndAccrual();System.out.println("PASS: "+checks+" captain/crew transfer checks");}
 }

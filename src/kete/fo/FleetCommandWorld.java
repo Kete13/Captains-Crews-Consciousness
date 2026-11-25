@@ -493,7 +493,8 @@ final class FleetCommandWorld implements FleetCommand.World{
    Misc.setFlagWithReason(fleet.getMemoryWithoutUpdate(),MemFlags.MEMORY_KEY_MAKE_AGGRESSIVE,"kete_fc",on,-1f);
   }
   /** Visits a target once. Recovery only for plain salvage entities the fleet can work; everything else is only scouted. */
-  public FleetCommand.Outcome visit(String kind,String targetId){
+  public FleetCommand.Outcome visit(String kind,String targetId){return visit(kind,targetId,null);}
+  public FleetCommand.Outcome visit(String kind,String targetId,List<String> held){
    SectorEntityToken e=Global.getSector().getEntityById(targetId);
    if(e==null||e.isExpired()){String why=gone(targetId,e);return new FleetCommand.Outcome(false,"The target is gone ("+why+").",null);}
    String name=e.getName();com.fs.starfarer.api.campaign.rules.MemoryAPI m=e.getMemoryWithoutUpdate();
@@ -505,7 +506,7 @@ final class FleetCommandWorld implements FleetCommand.World{
     FleetCommand.Outcome o=new FleetCommand.Outcome(false,"Scouted "+name+".",null);o.request=name+" in "+(e.getContainingLocation().getName()==null?"deep space":e.getContainingLocation().getName())+" ("+reason(e)+")";o.requestId=e.getId();return o;
    }
    List<ShipRecoverySpecial.PerShipData> hulls=recoverable(e)?shipData(e):new ArrayList<ShipRecoverySpecial.PerShipData>();
-   if(!hulls.isEmpty())return recoverShips(e,hulls);
+   if(!hulls.isEmpty())return recoverShips(e,hulls,held);
    if(!"salvage".equals(kind)&&!"sweep".equals(kind)||!recoverable(e)){
     m.set(SCOUTED_KEY,true);
     return new FleetCommand.Outcome(false,"Scouted "+name+". "+("salvage".equals(kind)?"It cannot be recovered by a fleet on its own, so it was left as it was.":"It was left as it was."),null);
@@ -524,21 +525,36 @@ final class FleetCommandWorld implements FleetCommand.World{
    return new FleetCommand.Outcome(true,"Salvaged "+name+": "+what+". The fleet carries it until it rejoins you.",what);
   }
   /** Takes the intact ships of a derelict into the fleet, once. Condition decides how many D-mods they come with. */
-  private FleetCommand.Outcome recoverShips(SectorEntityToken e,List<ShipRecoverySpecial.PerShipData> hulls){
+  private FleetCommand.Outcome recoverShips(SectorEntityToken e,List<ShipRecoverySpecial.PerShipData> hulls,List<String> held){
    e.getMemoryWithoutUpdate().set(DONE_KEY,true);// flagged first: the ships can only ever be taken once
-   FleetCommand.Outcome o=new FleetCommand.Outcome(true,"",null);StringBuilder names=new StringBuilder();int n=0;
+   FleetCommand.Outcome o=new FleetCommand.Outcome(true,"",null);StringBuilder names=new StringBuilder(),scrap=new StringBuilder();int n=0,gone=0;float parts=0f;
+   // An autonomous fleet weighs each ship against the ships it already has (held = ships it carries as stock, not counted).
+   float sif=0f;
+   if(held!=null){List<Float> values=new ArrayList<Float>();for(FleetMemberAPI m:fleet.getFleetData().getMembersListCopy())if(!m.isFighterWing()&&!held.contains(m.getId()))values.add(m.getBaseValue());sif=FleetSalvage.median(values);}
    for(ShipRecoverySpecial.PerShipData d:hulls){
     ShipVariantAPI v=d.getVariant();if(v==null)continue;
     FleetMemberAPI member=Global.getFactory().createFleetMember(FleetMemberType.SHIP,v.clone());
     if(d.shipName!=null)member.setShipName(d.shipName);
+    float pristine=member.getBaseValue();
     int dmods=d.condition==null?2:d.condition==ShipRecoverySpecial.ShipCondition.PRISTINE?0:d.condition==ShipRecoverySpecial.ShipCondition.GOOD?1:d.condition==ShipRecoverySpecial.ShipCondition.AVERAGE?2:d.condition==ShipRecoverySpecial.ShipCondition.BATTERED?3:4;
-    if(d.addDmods||dmods>0)try{com.fs.starfarer.api.impl.campaign.DModManager.addDMods(member,true,dmods,new Random(e.getId().hashCode()+n));}catch(Throwable ignored){}
+    if(d.addDmods||dmods>0)try{com.fs.starfarer.api.impl.campaign.DModManager.addDMods(member,true,dmods,new Random(e.getId().hashCode()+n+gone));member.updateStats();}catch(Throwable ignored){}
+    String what=held==null||sif<=0f?FleetSalvage.STORE:FleetSalvage.decide(member.getBaseValue(),pristine,sif);
+    if(FleetSalvage.SCRAP.equals(what)){
+     // Not worth a place in the hold: strip it for supplies and leave the hull.
+     float price=Math.max(1f,Global.getSettings().getCommoditySpec(Commodities.SUPPLIES).getBasePrice());
+     float got=(float)Math.max(1,Math.round(member.getBaseValue()*FleetSalvage.SCRAP_YIELD/price));
+     parts+=got;scrap.append(gone++==0?"":", ").append(member.getShipName()).append(" (").append(member.getHullSpec().getHullNameWithDashClass()).append(")");
+     continue;
+    }
     member.getRepairTracker().setCR(0.3f);
     fleet.getFleetData().addFleetMember(member);
-    o.ships.add(new String[]{member.getId(),member.getShipName()});names.append(n++==0?"":", ").append(member.getShipName()).append(" (").append(member.getHullSpec().getHullNameWithDashClass()).append(")");
+    o.ships.add(held==null?new String[]{member.getId(),member.getShipName()}:new String[]{member.getId(),member.getShipName(),what});
+    names.append(n++==0?"":", ").append(member.getShipName()).append(" (").append(member.getHullSpec().getHullNameWithDashClass()).append(")").append(held==null?"":FleetSalvage.SELL.equals(what)?" to sell":" to keep");
    }
+   if(parts>0f)fleet.getCargo().addSupplies(parts);
    if(!e.hasTag(Tags.SALVAGE_ENTITY_NO_REMOVE))Misc.fadeAndExpire(e);
-   FleetCommand.Outcome r=new FleetCommand.Outcome(true,n==0?"The derelict had nothing left to take.":"Recovered "+names+" from "+e.getName()+", in poor repair.",null);r.ships.addAll(o.ships);return r;
+   String text=n+gone==0?"The derelict had nothing left to take.":(n>0?"Recovered "+names+" from "+e.getName()+", in poor repair.":"")+(gone>0?(n>0?" ":"")+"Stripped "+scrap+" for "+(int)parts+" supplies; not worth carrying as a hull.":"");
+   FleetCommand.Outcome r=new FleetCommand.Outcome(true,text,parts>0f?(int)parts+" supplies":null);r.scrapped=gone;r.ships.addAll(o.ships);return r;
   }
   /** Takes a lost ship back from its wreck: once. The wreck is flagged done first, then the ship joins the fleet. */
   private FleetCommand.Outcome recoverWreck(SectorEntityToken e){
@@ -765,6 +781,34 @@ final class FleetCommandWorld implements FleetCommand.World{
      data.removeFleetMember(mem);mem.getRepairTracker().setMothballed(true);mb.addFleetMember(mem);
      out.ids.add(mem.getId());out.names.add(mem.getShipName()+" ("+mem.getHullSpec().getHullName()+"-class)");
     }
+    data.setSyncNeeded();
+   }catch(Throwable e){}
+   return out;
+  }
+  public FleetCommand.ShipDrop sellShips(String baseId,List<String> ids,float maxLY,float cut){
+   FleetCommand.ShipDrop out=new FleetCommand.ShipDrop();
+   try{
+    MarketAPI base=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);if(base==null||base.getPrimaryEntity()==null)return out;
+    // The base's own market if it has an open submarket for ships, otherwise the nearest friendly one within reach.
+    MarketAPI where=null;com.fs.starfarer.api.campaign.econ.SubmarketAPI open=null;float best=Float.MAX_VALUE;
+    for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
+     if(!friendly(m))continue;
+     com.fs.starfarer.api.campaign.econ.SubmarketAPI sub=m.getSubmarket(com.fs.starfarer.api.impl.campaign.ids.Submarkets.SUBMARKET_OPEN);
+     if(sub==null||sub.getCargo()==null||sub.getCargo().getMothballedShips()==null)continue;
+     float ly=m==base?0f:Misc.getDistanceLY(base.getPrimaryEntity(),m.getPrimaryEntity());
+     if(ly>maxLY||ly>=best)continue;best=ly;where=m;open=sub;
+    }
+    if(where==null)return out;
+    FleetDataAPI data=fleet.getFleetData();FleetDataAPI stock=open.getCargo().getMothballedShips();
+    for(FleetMemberAPI mem:data.getMembersListCopy()){
+     if(!ids.contains(mem.getId())||data.getMembersListCopy().size()<=1)continue;
+     if(mem.getCaptain()!=null&&!mem.getCaptain().isDefault())continue;
+     float price=mem.getBaseSellValue();
+     data.removeFleetMember(mem);mem.getRepairTracker().setMothballed(true);stock.addFleetMember(mem);
+     out.credits+=price;out.ids.add(mem.getId());out.names.add(mem.getShipName()+" ("+mem.getHullSpec().getHullName()+"-class)");
+    }
+    if(out.credits>0f&&cut<1f)Global.getSector().getPlayerFleet().getCargo().getCredits().add(out.credits*(1f-cut));
+    out.where=where.getName();
     data.setSyncNeeded();
    }catch(Throwable e){}
    return out;

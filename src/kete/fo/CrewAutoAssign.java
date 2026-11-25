@@ -55,7 +55,7 @@ public final class CrewAutoAssign {
   Plugin.sync(true);return count+" officer(s) unassigned. Captain associations released; familiarity history preserved.";
  }
  private static void offer(PriorityQueue<Plan> best,Plan p){if(best.size()<BEAM_WIDTH)best.add(p);else if(ORDER.compare(p,best.peek())<0){best.poll();best.add(p);}}
- static boolean idle(Plugin.Officer o){return o.ship==null||Plugin.member(o.ship)==null;}
+ static boolean idle(Plugin.Officer o){return (o.ship==null||Plugin.member(o.ship)==null)&&!Plugin.away(o);}
  static boolean available(Plugin.Officer o){return o.role!=null&&idle(o)&&o.crewCaptain==null;}
  static final class ShipFit {
   final FleetMemberAPI member;final double[] fit=new double[Role.values().length];

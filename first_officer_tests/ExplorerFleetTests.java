@@ -24,7 +24,7 @@ public class ExplorerFleetTests extends FleetCommandTests{
   FleetCommand.Dock d=new FleetCommand.Dock();d.ok=true;d.value=value;d.keptCredits=kept;d.stored="3 widgets";h.nextDock=d;h.arrived=true;FleetCommand.advance(1);
  }
  public static void main(String[] a)throws Exception{
-  cutMaths();creation();dockAndRest();tripLoop();tripPlanning();rangeAndShips();shopping();hazards();unreachable();player();baseRules();supplies();persistenceAndWiring();
+  cutMaths();creation();dockAndRest();tripLoop();tripPlanning();rangeAndShips();salvageRules();shopping();hazards();unreachable();player();baseRules();supplies();persistenceAndWiring();
   System.out.println("PASS ExplorerFleetTests ("+checks+" checks)");
  }
 
@@ -124,6 +124,30 @@ public class ExplorerFleetTests extends FleetCommandTests{
   FleetCommand.advance(.5f);FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);
   h.nextDrop=null;dockWith(f,h,100f,10f);
   ok(f.shipIds.contains(rv.id)&&f.shipsStored==0,"if the base cannot take the ship it stays aboard rather than being lost");
+ }
+ static void salvageRules(){
+  ok(FleetSalvage.decide(78f,100f,80f).equals(FleetSalvage.SELL),"fleet median above the ship, ship above 75% of pristine: recover and sell");
+  ok(FleetSalvage.decide(75f,100f,80f).equals(FleetSalvage.SELL),"a ship worth exactly 75% of pristine still sells");
+  ok(FleetSalvage.decide(50f,100f,80f).equals(FleetSalvage.SCRAP),"fleet median above the ship, ship below 75% of pristine: salvage it for parts");
+  ok(FleetSalvage.decide(90f,100f,80f).equals(FleetSalvage.STORE)&&FleetSalvage.decide(80f,100f,80f).equals(FleetSalvage.STORE),"a ship worth at least the fleet median is recovered and stored at the base");
+  ok(FleetSalvage.median(Arrays.asList(5f,1f,3f))==3f&&FleetSalvage.median(Arrays.asList(1f,2f,3f,10f))==2.5f&&FleetSalvage.median(new ArrayList<Float>())==0f,"median of odd, even and empty lists");
+  // a ship marked to sell is carried, then sold at the dock for the fleet's cut
+  prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);h.docked=true;dockWith(f,h,1000f,250f);
+  Man sw=new Man("Seller",false),kp=new Man("Keeper",false);h.members.add(sw.api);h.members.add(kp.api);
+  FleetCommand.Outcome o=new FleetCommand.Outcome(true,"Recovered two.",null);o.ships.add(new String[]{sw.id,"Seller",FleetSalvage.SELL});o.ships.add(new String[]{kp.id,"Keeper",FleetSalvage.STORE});o.scrapped=2;h.outcome=o;f.standing="hold";
+  FleetCommand.advance(.5f);FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);
+  ok(f.forSale!=null&&f.forSale.contains(sw.id)&&!f.forSale.contains(kp.id)&&f.salvaged.contains(kp.id)&&!f.salvaged.contains(sw.id),"each recovered ship is kept in the list its disposition names");
+  ok(f.shipsScrapped>=2,"scrapped ships are counted");
+  FleetCommand.ShipDrop sale=new FleetCommand.ShipDrop();sale.ids.add(sw.id);sale.names.add("Seller (Hulk-class)");sale.credits=10000f;sale.where="Port Market";h.nextSale=sale;FleetCommand.ShipDrop keep=new FleetCommand.ShipDrop();keep.ids.add(kp.id);keep.names.add("Keeper (Hulk-class)");h.nextDrop=keep;
+  float purse=f.purse;dockWith(f,h,500f,100f);
+  ok(h.saleAsked!=null&&h.saleAsked.contains(sw.id)&&!h.saleAsked.contains(kp.id),"only the ships marked for sale are offered to the market");
+  ok(!f.shipIds.contains(sw.id)&&f.forSale.isEmpty()&&f.shipsSold==1&&f.purse>purse&&said(f,"Sold 1 recovered ship at Port Market for 10000 credits"),"the sale is logged and the fleet keeps its cut in the purse");
+  ok(!f.shipIds.contains(kp.id)&&f.shipsStored==1,"the ship worth keeping still goes to base storage");
+  // nothing to sell to: it keeps them aboard
+  prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;dockWith(f,h,1000f,250f);sw=new Man("Seller",false);h.members.add(sw.api);
+  o=new FleetCommand.Outcome(true,"Recovered one.",null);o.ships.add(new String[]{sw.id,"Seller",FleetSalvage.SELL});h.outcome=o;f.standing="hold";
+  FleetCommand.advance(.5f);FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);dockWith(f,h,500f,100f);
+  ok(f.shipIds.contains(sw.id)&&f.forSale.contains(sw.id)&&said(f,"could not sell 1 recovered ship"),"with no market to sell to the ship stays aboard and the log says so");
  }
 static FleetShopping.Candidate cand(String key,float fuel,float cargo,float power,boolean combat,float price,float crew,float upkeep){return new FleetShopping.Candidate(key,key,fuel,cargo,power,combat,price,crew,upkeep);}
  static void shopping()throws Exception{

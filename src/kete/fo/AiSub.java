@@ -363,7 +363,7 @@ public class AiSub {
  /** Player ships use their bound record; NPC AI ships use a stable, generated set. */
  public static List<Spec> subsFor(FleetMemberAPI m){
   if(m==null||!eligibleShip(m))return Collections.emptyList();
-  if(Plugin.fleetReady()&&Plugin.member(m.getId())!=null){Record r=find(m);return r==null?Collections.<Spec>emptyList():specs(r.subs);}
+  if((Plugin.fleetReady()&&Plugin.member(m.getId())!=null)||FleetCommand.holds(m.getId())){Record r=find(m);return r==null?Collections.<Spec>emptyList():specs(r.subs);}
   if(NpcCrew.isNpc(m))return npc(m);
   return Collections.emptyList();
  }

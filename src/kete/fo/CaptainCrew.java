@@ -25,6 +25,8 @@ public final class CaptainCrew {
   for(FleetMemberAPI member:fleet){ships.put(member.getId(),member);String id=captain(member);if(id!=null&&captains.put(id,member)!=null)ambiguous.add(id);}
   List<Plugin.Officer> moving=new ArrayList<Plugin.Officer>();Map<Plugin.Officer,FleetMemberAPI> destinations=new IdentityHashMap<Plugin.Officer,FleetMemberAPI>();
   for(Plugin.Officer officer:state.roster){
+   // Crew on a ship that is away in a Fleet Command fleet went with it: they stay on it, and come back with it.
+   if(Plugin.away(officer))continue;
    // Existing saves bind to their current captain once. Direct legacy/UI edits are manual overrides.
    if(!officer.crewAssociationKnown||!Objects.equals(officer.ship,officer.crewPlacement)||(officer.crewCaptain==null&&captain(ships.get(officer.ship))!=null))bind(officer,ships.get(officer.ship));
    if(officer.crewCaptain==null)continue;
