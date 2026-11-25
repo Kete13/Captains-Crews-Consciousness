@@ -40,6 +40,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
    }
    for(String id:wanted)if(!have.contains(id))manager.addIntel(new FleetIntel(id),true);
    RecoveryIntel.sync(manager);
+   if(manager.getIntel(PoiIntel.class).isEmpty())manager.addIntel(new PoiIntel(),true);
   }catch(RuntimeException ignored){/* Intel is a convenience; the fleets work without it */}
  }
  public boolean isHidden(){return !FleetCommand.enabled();}
@@ -102,7 +103,10 @@ public class FleetCommandIntel extends BaseIntelPlugin{
  /** Full description of one fleet; shared by the per-fleet item and the past-fleet list. */
  static void describe(TooltipMakerAPI t,FleetCommand.Fleet f,boolean live,Set<String> fullHistory){
   Color gray=Misc.getGrayColor(),hl=Misc.getHighlightColor();
-  t.addSectionHeading(f.name+" - "+statusText(f),Alignment.MID,10f);
+  // The commander first, large, then the fleet's ships.
+  if(f.commanderPortrait!=null&&!f.commanderPortrait.isEmpty())try{t.addImage(f.commanderPortrait,128f,128f,8f);}catch(Throwable ignored){}
+  t.addSectionHeading(f.name+" - "+statusText(f),Alignment.MID,6f);
+  ships(t,f);
   t.addPara("Commander: "+f.commanderName+". Ships: "+join(f.shipNames,f.shipIds)+".",3f);
   if(!f.lostShips.isEmpty())t.addPara("Lost: "+join(f.lostShips,new ArrayList<String>(f.lostShips.keySet()))+".",Misc.getNegativeHighlightColor(),3f);
   if(live){
@@ -148,6 +152,17 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   t.addPara("History"+(n>8?(full?" (all "+n+" entries)":" (latest 8 of "+n+")"):"")+":",hl,6f);
   for(int i=n-1;i>=from;i--){FleetCommand.Event e=f.history.get(i);t.addPara(e.when+": "+e.text+(e.received==null?"":" (received "+e.received+")"),gray,1f);}
   if(n>8)t.addButton(full?"Show latest only":"Show full history","fc:hist:"+f.id,170,20,4);
+ }
+/** Sprites of every ship in the fleet: live ones as the game draws a fleet list, otherwise the hull sprites last seen. */
+ static void ships(TooltipMakerAPI t,FleetCommand.Fleet f){
+  try{
+   List<com.fs.starfarer.api.fleet.FleetMemberAPI> members=FleetCommandWorld.membersOf(f);
+   if(members!=null&&!members.isEmpty()){int cols=Math.min(members.size(),6);t.addShipList(cols,(members.size()+cols-1)/cols,56f,Misc.getBasePlayerColor(),members,4f);return;}
+   if(f.shipSprites!=null&&!f.shipSprites.isEmpty()){
+    List<String> sprites=new ArrayList<String>();for(String id:f.shipIds){String s=f.shipSprites.get(id);if(s!=null)sprites.add(s);}
+    for(int i=0;i<sprites.size();i+=6)t.addImages(380f,56f,4f,6f,sprites.subList(i,Math.min(sprites.size(),i+6)).toArray(new String[0]));
+   }
+  }catch(Throwable ignored){/* the ship names below still list them */}
  }
  static String join(Map<String,String> names,List<String> ids){
   StringBuilder sb=new StringBuilder();for(String id:ids){if(sb.length()>0)sb.append(", ");String n=names.get(id);sb.append(n==null?"ship":n);}return sb.length()==0?"none":sb.toString();

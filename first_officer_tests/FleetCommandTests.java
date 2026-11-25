@@ -33,7 +33,7 @@ public class FleetCommandTests extends BridgeCrewTests{
  }
  static List<FleetMemberAPI> player;static FleetMemberAPI flagship;static float credits;static boolean enabled,spawnFails,spawnThrows;static long clock;
  static final Map<String,H> live=new HashMap<String,H>();static final Set<String> hidden=new HashSet<String>();static List<String> told=new ArrayList<String>();
- static List<FleetCommand.Place> places,systemList,stopList;static int spawned;static String marked;static List<String> sweepList=new ArrayList<String>();static java.util.Set<String> farIds=new java.util.HashSet<String>();
+ static java.util.Set<String> dealtWith=new java.util.HashSet<String>();static List<FleetCommand.Place> places,systemList,stopList;static int spawned;static String marked;static List<String> sweepList=new ArrayList<String>();static java.util.Set<String> farIds=new java.util.HashSet<String>();
  static final FleetCommand.World fake=new FleetCommand.World(){
   public boolean enabled(){return enabled;}public long timestamp(){return clock;}public String date(){return "day "+clock;}public float days(float s){return s;}
   public float credits(){return credits;}public void charge(float c){credits-=c;}public void refund(float c){credits+=c;}
@@ -47,6 +47,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   public float journeyDays(String loc,float x,float y){return 10f;}public boolean protectedShip(FleetMemberAPI m){return protectedIds.contains(m.getId());}
   public FleetCommand.Place place(String id){if(id!=null&&id.startsWith("ent"))return new FleetCommand.Place(id,"Wreck site");if(id!=null&&id.startsWith("pos:"))return new FleetCommand.Place(id,"a last known position");for(FleetCommand.Place p:places)if(p.id.equals(id))return p;return null;}
   public List<FleetCommand.Target> targets(){return new ArrayList<FleetCommand.Target>();}
+  public boolean poiOpen(String id){return !dealtWith.contains(id);}
   public List<FleetCommand.Place> sweepSystems(){return systemList;}public FleetCommand.Place sweepPlace(String id){return "bad".equals(id)?null:new FleetCommand.Place("pos:"+id+":0:0",id);}public List<String> sweepTargets(String id){return new ArrayList<String>(sweepList);}public boolean tooFar(String id){return farIds.contains(id);}
   public List<FleetCommand.Place> systems(){return systemList;}public List<FleetCommand.Place> stops(String id){return stopList;}
   public com.fs.starfarer.api.campaign.SectorEntityToken markerAt(String loc,float x,float y){marked=loc+":"+x+","+y;return null;}

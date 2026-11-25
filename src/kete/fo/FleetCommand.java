@@ -49,7 +49,7 @@ public final class FleetCommand {
  public static class Fleet{
   public String id,name,commanderId,commanderShipId,commanderName,commanderPortrait,status=HOLDING,homeId,homeName,destId,destName;
   public List<String> shipIds=new ArrayList<String>();
-  public Map<String,String> shipNames=new LinkedHashMap<String,String>();
+  public Map<String,String> shipNames=new LinkedHashMap<String,String>(),shipSprites;
   /** Ships that left this fleet other than by rejoining (for the later recovery phase); ids and names only. */
   public Map<String,String> lostShips=new LinkedHashMap<String,String>();
   public float budget,spent,rate,graceDay=-1,lastRemind,nextResupply,lastReheading;public float lastTripNote=-100f;public List<String> salvaged,forSale;public int shipsStored,shipsSold,shipsScrapped;public List<Float> retreatDays;public Map<String,Integer> legFails;public Map<String,Float> skipLegs;public float lastFullness,nextShopping,spentOnShips,lastShopNote=-100f;public int shipsBought;public boolean lowWarned;public long created;
@@ -84,8 +84,22 @@ public final class FleetCommand {
   public String id,personId,name,portrait,shipName,fleetId,fleetName,personality,state="missing",circumstance,locId,locName,aboard,homeName;
   public float x,y,day,hideUntil,eta,knownDay=-1,returnedDay=-1;public boolean waiting,prot;
  }
- public static class State{public int version=3,next=1,nextOrder=1,nextWreck=1,nextCaptain=1;public float day;public List<Fleet> fleets=new ArrayList<Fleet>();public List<Wreck> wrecks=new ArrayList<Wreck>();public List<Captain> captains=new ArrayList<Captain>();}
+ public static class State{public int version=3,next=1,nextOrder=1,nextWreck=1,nextCaptain=1;public float day;public List<Fleet> fleets=new ArrayList<Fleet>();public List<Wreck> wrecks=new ArrayList<Wreck>();public List<Captain> captains=new ArrayList<Captain>();public List<Poi> pois=new ArrayList<Poi>();}
 
+/** A place a fleet found and left for the player to decide about. It stays listed until it is dealt with. */
+ public static final class Poi{public String entityId,name,why,foundBy;public float day;}
+ /** Noted when a fleet flags something for the player; one entry per place. */
+ static void notePoi(Fleet f,Outcome o){
+  State s=state();if(s==null||o==null||o.requestId==null)return;if(s.pois==null)s.pois=new ArrayList<Poi>();
+  for(Poi p:s.pois)if(o.requestId.equals(p.entityId))return;
+  Poi p=new Poi();p.entityId=o.requestId;p.why=o.request;p.name=o.request;p.foundBy=f==null?null:f.name;p.day=now();s.pois.add(p);
+ }
+ /** Places still waiting for the player: those whose target still exists and has not been dealt with. */
+ public static List<Poi> pois(){
+  State s=state();List<Poi> out=new ArrayList<Poi>();if(s==null||s.pois==null)return out;
+  for(Iterator<Poi> it=s.pois.iterator();it.hasNext();){Poi p=it.next();if(world==null||world.poiOpen(p.entityId))out.add(p);else it.remove();}
+  return out;
+ }
  /** A known target a fleet can be sent to: kind "salvage" (can be recovered) or "scout" (visit and report only). */
  public static final class Target{
   public final String kind,id,name;public String icon;public Target(String kind,String id,String name){this.kind=kind;this.id=id;this.name=name;}
@@ -187,6 +201,10 @@ public final class FleetCommand {
   String date();
   /** Writes a line to the game log, so a fleet that goes missing can be traced afterwards. */
   default void warn(String text){}
+  /** True while the place still exists and has not been dealt with. */
+  default boolean poiOpen(String entityId){return true;}
+  /** Where the place is, in words, for the points of interest list. */
+  default String poiWhere(String entityId){return null;}
   float days(float seconds);
   float credits();
   void charge(float credits);
@@ -795,7 +813,7 @@ public final class FleetCommand {
   if(h.threat().ratio>FleetDoctrine.retreatRatio(h.personality())){if(f.auto()){if(f.avoid==null)f.avoid=new HashMap<String,Float>();f.avoid.put(f.objId,now()+AVOID_DAYS);}sweepEnd(f,h,"Withdrew from "+f.objName+": hostile forces are too close."+(f.auto()?" It will keep away for "+(int)AVOID_DAYS+" days.":""));return;}
   if(f.legId!=null){
    Outcome o=h.visit("sweep",f.legId);if(f.legFails!=null)f.legFails.remove(f.legId);f.legId=null;f.swept++;
-   if(o!=null){absorb(f,o);report(f,o.text);if(o.request!=null){f.requests.add(o.request);if(f.requestIds==null)f.requestIds=new ArrayList<String>();while(f.requestIds.size()<f.requests.size()-1)f.requestIds.add(null);f.requestIds.add(o.requestId);report(f,"Needs you: "+o.request);}}
+   if(o!=null){absorb(f,o);report(f,o.text);if(o.request!=null){f.requests.add(o.request);if(f.requestIds==null)f.requestIds=new ArrayList<String>();while(f.requestIds.size()<f.requests.size()-1)f.requestIds.add(null);f.requestIds.add(o.requestId);report(f,"Needs you: "+o.request);notePoi(f,o);}}
   }
   while(!f.queue.isEmpty()){
    String next=f.queue.remove(0);if(skipped(f,next))continue;Place p=world.place(next);

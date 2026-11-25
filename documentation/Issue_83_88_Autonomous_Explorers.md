@@ -42,6 +42,11 @@ All of these are **orders** and follow the existing comms rules (delay, held whi
 - Selling: at the base dock the fleet sells to the base's own market if it has an open submarket for ships, otherwise the nearest friendly market within its range. The ship is moved into that market's open stock, the price is the ship's sell value, the fleet keeps its cut (as for hauls) and the remainder is added to your credits. With no market it keeps the ship aboard and says so.
 - Command Crew and AI subroutines stay bound to their ship while it is in a Fleet Command fleet, remain active on it, and are on the ship again when it returns. `Plugin.away(officer)` marks crew whose ship is away; they are skipped by captain-following and auto-assign.
 
+## Points of interest and fleet screens
+
+- `FleetCommand.Poi` records each place a fleet flags for the player (one per place, in the saved state). `FleetCommand.pois()` returns only those still open (`World.poiOpen`: the entity exists, has not expired and has not been dealt with) and drops the rest. `PoiIntel` shows them under Fleet management with a Show on map button each.
+- The per-fleet description starts with the commander's portrait (128 px) and a ship list: live ships through the game's own fleet list, otherwise the hull sprites last seen (`Fleet.shipSprites`).
+
 ## Not in this change
 Autotrader and Privateer roles; hero-captain-specific eligibility, skills or personality effects on the share; a player-set risk appetite beyond the existing doctrine; selling recovered ships into base storage (recovered ships join the fleet); a configurable explore radius; reputation. No existing prepaid fleets needed migrating (none exist); saves without the new fields load as directed fleets.
 

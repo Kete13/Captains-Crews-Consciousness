@@ -24,7 +24,7 @@ public class ExplorerFleetTests extends FleetCommandTests{
   FleetCommand.Dock d=new FleetCommand.Dock();d.ok=true;d.value=value;d.keptCredits=kept;d.stored="3 widgets";h.nextDock=d;h.arrived=true;FleetCommand.advance(1);
  }
  public static void main(String[] a)throws Exception{
-  cutMaths();creation();dockAndRest();tripLoop();tripPlanning();rangeAndShips();salvageRules();shopping();hazards();unreachable();player();baseRules();supplies();persistenceAndWiring();
+  cutMaths();creation();dockAndRest();tripLoop();tripPlanning();rangeAndShips();pointsOfInterest();salvageRules();shopping();hazards();unreachable();player();baseRules();supplies();persistenceAndWiring();
   System.out.println("PASS ExplorerFleetTests ("+checks+" checks)");
  }
 
@@ -124,6 +124,19 @@ public class ExplorerFleetTests extends FleetCommandTests{
   FleetCommand.advance(.5f);FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);
   h.nextDrop=null;dockWith(f,h,100f,10f);
   ok(f.shipIds.contains(rv.id)&&f.shipsStored==0,"if the base cannot take the ship it stays aboard rather than being lost");
+ }
+ static void pointsOfInterest(){
+  prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);FleetCommandTests.dealtWith.clear();
+  FleetCommand.Outcome o=new FleetCommand.Outcome(false,"Scouted.",null);o.request="Hulk A in Alpha (needs a bigger crew)";o.requestId="e1";
+  FleetCommand.notePoi(f,o);FleetCommand.notePoi(f,o);
+  FleetCommand.Outcome o2=new FleetCommand.Outcome(false,"Scouted.",null);o2.request="Station B in Beta";o2.requestId="e2";FleetCommand.notePoi(f,o2);
+  ok(FleetCommand.pois().size()==2,"each point of interest is listed once");
+  ok(FleetCommand.pois().get(0).foundBy.equals(f.name)&&FleetCommand.pois().get(0).entityId.equals("e1"),"it records the place and the fleet that found it");
+  FleetCommandTests.dealtWith.add("e1");
+  ok(FleetCommand.pois().size()==1&&FleetCommand.pois().get(0).entityId.equals("e2"),"a place that has been dealt with drops off the list");
+  ok(FleetCommand.pois().size()==1,"and stays off it");
+  FleetCommand.notePoi(f,new FleetCommand.Outcome(true,"x",null));ok(FleetCommand.pois().size()==1,"an outcome with no place adds nothing");
+  FleetCommandTests.dealtWith.clear();
  }
  static void salvageRules(){
   ok(FleetSalvage.decide(78f,100f,80f).equals(FleetSalvage.SELL),"fleet median above the ship, ship above 75% of pristine: recover and sell");

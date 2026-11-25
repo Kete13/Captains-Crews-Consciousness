@@ -358,6 +358,28 @@ final class FleetCommandWorld implements FleetCommand.World{
   if(a.getContainingLocation()!=b.getContainingLocation())return 1000000f+Misc.getDistanceLY(a,b)*1000f;
   return Misc.getDistance(a,b);
  }
+  public boolean poiOpen(String id){
+   SectorEntityToken e=id==null?null:Global.getSector().getEntityById(id);
+   return e!=null&&!e.isExpired()&&!e.getMemoryWithoutUpdate().getBoolean(DONE_KEY);
+  }
+  public String poiWhere(String id){
+   SectorEntityToken e=id==null?null:Global.getSector().getEntityById(id);if(e==null)return null;
+   return (e.getName()==null?"A derelict":e.getName())+" in "+(e.getContainingLocation()==null||e.getContainingLocation().getName()==null?"deep space":e.getContainingLocation().getName());
+  }
+  /** The fleet's ships as game objects, in the fleet's order, found wherever they are now (the live fleet, else your fleet); null when none can be found. */
+  static List<FleetMemberAPI> membersOf(FleetCommand.Fleet f){
+   try{
+    List<FleetMemberAPI> pool=new ArrayList<FleetMemberAPI>();
+    FleetCommand.Handle h=FleetCommand.world.find(f.id);
+    if(h instanceof Handle&&h.alive())pool.addAll(((Handle)h).fleet.getFleetData().getMembersListCopy());
+    else if(Global.getSector().getPlayerFleet()!=null)pool.addAll(Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy());
+    List<FleetMemberAPI> out=new ArrayList<FleetMemberAPI>();
+    for(String id:f.shipIds)for(FleetMemberAPI m:pool)if(id.equals(m.getId())){out.add(m);break;}
+    if(f.shipSprites==null)f.shipSprites=new LinkedHashMap<String,String>();
+    for(FleetMemberAPI m:out)try{f.shipSprites.put(m.getId(),m.getHullSpec().getSpriteName());}catch(Throwable ignored){}
+    return out.isEmpty()?null:out;
+   }catch(Throwable t){return null;}
+  }
  static SectorEntityToken entityOf(String marketId){
   if(marketId==null)return null;
   if(marketId.startsWith("pos:")){
@@ -565,7 +587,9 @@ final class FleetCommandWorld implements FleetCommand.World{
    if(gone>0){CargoAPI loot=gameSalvage(e,why);if(loot!=null){got=describe(loot);fleet.getCargo().addAll(loot);}}
    if(n==0&&gone>0&&got==null){// nothing recovered and the game salvage was out of reach: leave the derelict as it was
     e.getMemoryWithoutUpdate().unset(DONE_KEY);e.getMemoryWithoutUpdate().set(SCOUTED_KEY,true);
-    return new FleetCommand.Outcome(false,"Scouted "+e.getName()+". Not worth recovering as a hull, and "+why[0]+", so it was left as it was.",null);
+    FleetCommand.Outcome left=new FleetCommand.Outcome(false,"Scouted "+e.getName()+". Not worth recovering as a hull, and "+why[0]+", so it was left as it was.",null);
+    left.request=e.getName()+" in "+(e.getContainingLocation()==null||e.getContainingLocation().getName()==null?"deep space":e.getContainingLocation().getName())+" ("+why[0]+")";left.requestId=e.getId();
+    return left;
    }
    if(!e.hasTag(Tags.SALVAGE_ENTITY_NO_REMOVE))Misc.fadeAndExpire(e);
    String text=n+gone==0?"The derelict had nothing left to take.":(n>0?"Recovered "+names+" from "+e.getName()+", in poor repair.":"")+(gone>0?(n>0?" ":"")+"Salvaged "+scrap+" instead of recovering it, not worth carrying as a hull"+(got!=null?": "+got+".":" ("+why[0]+").").toString():"");
