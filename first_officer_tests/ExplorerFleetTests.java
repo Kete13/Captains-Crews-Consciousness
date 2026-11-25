@@ -129,6 +129,12 @@ static FleetShopping.Candidate cand(String key,float fuel,float cargo,float powe
  static void shopping()throws Exception{
   // the rules on their own
   ok(FleetShopping.need(true,.95f,5)==FleetShopping.RANGE&&FleetShopping.need(false,.95f,5)==FleetShopping.CARGO&&FleetShopping.need(false,.5f,2)==FleetShopping.POWER&&FleetShopping.need(false,.5f,1)==FleetShopping.NONE,"out of targets means range, a full hold means cargo, frequent retreats mean power, in that order");
+  // each role weighs the shortages in its own order: explorer range, cargo, power; trader cargo, power, range; privateer power, range, cargo
+  ok(FleetShopping.need("explorer",true,.95f,5)==FleetShopping.RANGE&&FleetShopping.need("trader",true,.95f,5)==FleetShopping.CARGO&&FleetShopping.need("privateer",true,.95f,5)==FleetShopping.POWER,"with every shortage at once each role goes for its own first priority");
+  ok(FleetShopping.need("explorer",false,.95f,5)==FleetShopping.CARGO&&FleetShopping.need("trader",false,.95f,5)==FleetShopping.CARGO&&FleetShopping.need("privateer",false,.95f,5)==FleetShopping.POWER,"cargo and power together: explorer and trader take cargo, privateer power");
+  ok(FleetShopping.need("explorer",true,.5f,5)==FleetShopping.RANGE&&FleetShopping.need("trader",true,.5f,5)==FleetShopping.POWER&&FleetShopping.need("privateer",true,.5f,5)==FleetShopping.POWER,"range and power together: the explorer takes range, trader and privateer power");
+  ok(FleetShopping.need("explorer",true,.95f,0)==FleetShopping.RANGE&&FleetShopping.need("trader",true,.95f,0)==FleetShopping.CARGO&&FleetShopping.need("privateer",true,.95f,0)==FleetShopping.RANGE,"range and cargo together: explorer and privateer take range, trader cargo");
+  ok(FleetShopping.need("trader",false,.5f,0)==FleetShopping.NONE&&FleetShopping.need("privateer",false,.5f,1)==FleetShopping.NONE&&FleetShopping.need("something else",true,0f,0)==FleetShopping.RANGE,"with no shortage nothing is bought, and an unknown role uses the explorer's order");
   List<FleetShopping.Candidate> l=new ArrayList<FleetShopping.Candidate>(Arrays.asList(cand("small",300,50,10,true,1000,50,20),cand("tanker",800,100,2,false,3000,100,40),cand("hauler",50,900,1,false,2500,100,40),cand("warship",100,100,40,true,4000,200,80)));
   ok("tanker".equals(FleetShopping.choose(FleetShopping.RANGE,l,10000,100).key),"for range it takes the most fuel capacity it can afford");
   ok("hauler".equals(FleetShopping.choose(FleetShopping.CARGO,l,10000,100).key),"for room it takes the most cargo capacity");

@@ -16,13 +16,23 @@ public final class FleetShopping {
   public Candidate(String key,String name,float fuel,float cargo,float power,boolean combat,float price,float crewCost,float upkeepMonth){this.key=key;this.name=name;this.fuel=fuel;this.cargo=cargo;this.power=power;this.combat=combat;this.price=price;this.crewCost=crewCost;this.upkeepMonth=upkeepMonth;}
   public float total(){return price+crewCost;}
  }
- /** What the fleet most needs. Out of targets: range (fuel capacity). Short of room: cargo capacity. Often running from threats: military power. In that order. */
- public static int need(boolean outOfTargets,float cargoFullness,int recentRetreats){
-  if(outOfTargets)return RANGE;
-  if(cargoFullness>=FULL)return CARGO;
-  if(recentRetreats>=FREQUENT_RETREATS)return POWER;
+ /** What each role weighs first when more than one shortage applies: range (1), cargo (2), power (3). Explorer 1,2,3; trader 2,3,1; privateer 3,1,2. Any other role uses the explorer's order. */
+ public static int[] priority(String role){
+  if("trader".equals(role))return new int[]{CARGO,POWER,RANGE};
+  if("privateer".equals(role))return new int[]{POWER,RANGE,CARGO};
+  return new int[]{RANGE,CARGO,POWER};
+ }
+ /** Whether the fleet is short of that thing: out of targets is a lack of range, a hold that came home nearly full a lack of cargo room, repeated retreats a lack of strength. */
+ static boolean short_(int what,boolean outOfTargets,float cargoFullness,int recentRetreats){
+  return what==RANGE?outOfTargets:what==CARGO?cargoFullness>=FULL:what==POWER&&recentRetreats>=FREQUENT_RETREATS;
+ }
+ /** What the fleet most needs, taking the shortages that apply in the role's order of priority. */
+ public static int need(String role,boolean outOfTargets,float cargoFullness,int recentRetreats){
+  for(int what:priority(role))if(short_(what,outOfTargets,cargoFullness,recentRetreats))return what;
   return NONE;
  }
+ /** The explorer's order: out of targets means range, a full hold cargo, frequent retreats power. */
+ public static int need(boolean outOfTargets,float cargoFullness,int recentRetreats){return need("explorer",outOfTargets,cargoFullness,recentRetreats);}
  /** How much a ship does for the need; zero means it does nothing for it. */
  public static float score(int need,Candidate c){
   switch(need){

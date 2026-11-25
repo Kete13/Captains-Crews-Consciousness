@@ -917,7 +917,7 @@ public final class FleetCommand {
   if(now()<f.nextShopping)return;
   int recent=0;
   if(f.retreatDays!=null){for(java.util.Iterator<Float> it=f.retreatDays.iterator();it.hasNext();){if(now()-it.next()>FleetShopping.RETREAT_DAYS)it.remove();else recent++;}}
-  int need=FleetShopping.need(outOfTargets,f.lastFullness,recent);
+  int need=FleetShopping.need(f.role,outOfTargets,f.lastFullness,recent);
   if(need==FleetShopping.NONE)return;
   f.nextShopping=now()+SHOP_DAYS;
   List<FleetShopping.Candidate> offers=h.offers(f.baseId,h.rangeLY());
