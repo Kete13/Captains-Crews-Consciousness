@@ -24,7 +24,7 @@ public class ExplorerFleetTests extends FleetCommandTests{
   FleetCommand.Dock d=new FleetCommand.Dock();d.ok=true;d.value=value;d.keptCredits=kept;d.stored="3 widgets";h.nextDock=d;h.arrived=true;FleetCommand.advance(1);
  }
  public static void main(String[] a)throws Exception{
-  cutMaths();creation();dockAndRest();tripLoop();tripPlanning();rangeAndShips();player();baseRules();supplies();persistenceAndWiring();
+  cutMaths();creation();dockAndRest();tripLoop();tripPlanning();rangeAndShips();shopping();player();baseRules();supplies();persistenceAndWiring();
   System.out.println("PASS ExplorerFleetTests ("+checks+" checks)");
  }
 
@@ -124,6 +124,36 @@ public class ExplorerFleetTests extends FleetCommandTests{
   FleetCommand.advance(.5f);FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);
   h.nextDrop=null;dockWith(f,h,100f,10f);
   ok(f.shipIds.contains(rv.id)&&f.shipsStored==0,"if the base cannot take the ship it stays aboard rather than being lost");
+ }
+static FleetShopping.Candidate cand(String key,float fuel,float cargo,float power,boolean combat,float price,float crew,float upkeep){return new FleetShopping.Candidate(key,key,fuel,cargo,power,combat,price,crew,upkeep);}
+ static void shopping()throws Exception{
+  // the rules on their own
+  ok(FleetShopping.need(true,.95f,5)==FleetShopping.RANGE&&FleetShopping.need(false,.95f,5)==FleetShopping.CARGO&&FleetShopping.need(false,.5f,2)==FleetShopping.POWER&&FleetShopping.need(false,.5f,1)==FleetShopping.NONE,"out of targets means range, a full hold means cargo, frequent retreats mean power, in that order");
+  List<FleetShopping.Candidate> l=new ArrayList<FleetShopping.Candidate>(Arrays.asList(cand("small",300,50,10,true,1000,50,20),cand("tanker",800,100,2,false,3000,100,40),cand("hauler",50,900,1,false,2500,100,40),cand("warship",100,100,40,true,4000,200,80)));
+  ok("tanker".equals(FleetShopping.choose(FleetShopping.RANGE,l,10000,100).key),"for range it takes the most fuel capacity it can afford");
+  ok("hauler".equals(FleetShopping.choose(FleetShopping.CARGO,l,10000,100).key),"for room it takes the most cargo capacity");
+  ok("warship".equals(FleetShopping.choose(FleetShopping.POWER,l,10000,100).key),"for strength it takes the strongest warship");
+  ok("small".equals(FleetShopping.choose(FleetShopping.RANGE,l,1500,100).key),"it takes the best it can afford, not the best there is");
+  ok(FleetShopping.choose(FleetShopping.POWER,Arrays.asList(cand("t",900,0,5,false,500,10,5)),10000,0)==null,"a civilian ship does nothing for strength");
+  ok(FleetShopping.choose(FleetShopping.RANGE,l,3239,100)==null||!"tanker".equals(FleetShopping.choose(FleetShopping.RANGE,l,3239,100).key),"it will not spend so much that a month's upkeep for the bigger fleet is not left");
+  ok("tanker".equals(FleetShopping.choose(FleetShopping.RANGE,l,3240,100).key),"but it will when that month is covered");
+  // out of targets: buys the ship that extends range, charges hull, fit and crew, and logs it
+  prep();exploreList.clear();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);h.docked=true;f.purse=6000f;
+  h.offerList=new ArrayList<FleetShopping.Candidate>(l);Man nb=new Man("Newcomer",false);FleetCommand.Bought b=new FleetCommand.Bought();b.id=nb.id;b.name="Newcomer";b.hull="Tanker-class";h.nextBought=b;h.members.add(nb.api);
+  dockWith(f,h,0f,0f);FleetCommand.advance(1);FleetCommand.advance(1);
+  ok(h.buys==1&&"tanker".equals(h.boughtKey)&&f.shipIds.contains(nb.id)&&f.shipsBought==1&&f.spentOnShips==3100f&&said(f,"Bought Newcomer (Tanker-class) for more range (fuel capacity)"),"out of targets it buys the tanker, pays hull, fit and crew from the purse, and says so");
+  ok(f.salvaged==null||!f.salvaged.contains(nb.id),"a bought ship is not mistaken for salvage and put into storage");
+  // cannot afford: nothing bought, and it says why
+  prep();exploreList.clear();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;f.purse=300f;h.offerList=new ArrayList<FleetShopping.Candidate>(l);
+  dockWith(f,h,0f,0f);FleetCommand.advance(1);FleetCommand.advance(1);
+  ok(h.buys==0&&said(f,"Would like more range (fuel capacity), but no ship for sale within reach is one it can afford"),"if nothing is affordable it buys nothing and explains");
+  // a full hold buys cargo capacity; frequent retreats buy power
+  prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;f.purse=9000f;h.offerList=new ArrayList<FleetShopping.Candidate>(l);h.nextBought=b;
+  FleetCommand.Dock d=new FleetCommand.Dock();d.ok=true;d.value=100;d.keptCredits=10;d.fullness=.95f;h.nextDock=d;h.arrived=true;FleetCommand.advance(1);f.purse=9000f;FleetCommand.advance(1);FleetCommand.advance(1);
+  ok(h.buys==1&&"hauler".equals(h.boughtKey),"a hold that came home nearly full buys cargo capacity");
+  prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;f.purse=9000f;h.offerList=new ArrayList<FleetShopping.Candidate>(l);h.nextBought=b;f.retreatDays=new ArrayList<Float>(Arrays.asList(0f,0f));
+  dockWith(f,h,100f,10f);f.purse=9000f;FleetCommand.advance(1);FleetCommand.advance(1);
+  ok(h.buys==1&&"warship".equals(h.boughtKey),"two retreats in a short time buy military power");
  }
  static void tripLoop()throws Exception{
   prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);h.docked=true;

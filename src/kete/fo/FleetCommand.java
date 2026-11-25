@@ -52,7 +52,7 @@ public final class FleetCommand {
   public Map<String,String> shipNames=new LinkedHashMap<String,String>();
   /** Ships that left this fleet other than by rejoining (for the later recovery phase); ids and names only. */
   public Map<String,String> lostShips=new LinkedHashMap<String,String>();
-  public float budget,spent,rate,graceDay=-1,lastRemind,nextResupply,lastReheading;public float lastTripNote=-100f;public List<String> salvaged;public int shipsStored;public boolean lowWarned;public long created;
+  public float budget,spent,rate,graceDay=-1,lastRemind,nextResupply,lastReheading;public float lastTripNote=-100f;public List<String> salvaged;public int shipsStored;public List<Float> retreatDays;public float lastFullness,nextShopping,spentOnShips,lastShopNote=-100f;public int shipsBought;public boolean lowWarned;public long created;
   public int missing;
   public List<Event> history=new ArrayList<Event>();
   /** The standing objective ("go" or "patrol") and what to do when it is done ("hold" or "home"). */
@@ -99,9 +99,11 @@ public final class FleetCommand {
  /** What a trip to a system needs, against what the fleet has: fuel for the round trip and supplies for the journey and the sweep, each with a margin. */
  public static final class Trip{public float ly,fuel,supplies,fuelHave,suppliesHave,fuelCap,days;public boolean enough(){return fuelHave>=fuel&&suppliesHave>=supplies;}}
  /** Fuel and supplies taken to cover a trip: from the base's storage first, then bought from the purse. */
+ /** A ship bought for the fleet. */
+ public static final class Bought{public String id,name,hull;}
  public static final class ShipDrop{public List<String> ids=new ArrayList<String>(),names=new ArrayList<String>();}
  public static final class Provision{public float spent;public String text="";}
- public static final class Dock{public boolean ok;public float value,keptCredits;public String stored="",text="";}
+ public static final class Dock{public boolean ok;public float value,keptCredits,fullness;public String stored="",text="";}
  /** A place a fleet can be sent. */
  public static final class Place{
   public final String id,name;public Place(String id,String name){this.id=id;this.name=name;}
@@ -159,6 +161,12 @@ public final class FleetCommand {
   default Trip plan(String baseId,String systemId){return null;}
   /** How far from its base this fleet can work: about 75% of the round trip its fuel tanks allow. */
   default float rangeLY(){return 12f;}
+  /** Ships for sale within reach of the base, fitted and priced. */
+  default List<FleetShopping.Candidate> offers(String baseId,float maxLY){return new ArrayList<FleetShopping.Candidate>();}
+  /** Buys the ship, fits it, crews it and adds it to the fleet. Null if it could not be done. */
+  default Bought buyShip(String baseId,String key){return null;}
+  /** What the fleet's ships cost to keep supplied for a month, in credits. */
+  default float upkeepMonth(){return 0f;}
   /** Moves the named recovered ships from the fleet into the base's storage; returns the ones that went. */
   default ShipDrop unloadShips(String baseId,List<String> memberIds){return new ShipDrop();}
   /** Brings fuel and supplies up to what a trip needs: from the base's storage, then from the purse (at most maxCredits). */
@@ -730,6 +738,7 @@ public final class FleetCommand {
  }
  static void beginRetreat(Fleet f,Handle h,FleetDoctrine.Decision d){
   Place fb=h.fallback();f.clearDays=0;
+  if(f.auto()){if(f.retreatDays==null)f.retreatDays=new ArrayList<Float>();f.retreatDays.add(now());}
   if(f.auto()&&"sweep".equals(f.objType)){// an explorer gives up a dangerous system rather than returning to it
    if(f.avoid==null)f.avoid=new HashMap<String,Float>();f.avoid.put(f.objId,now()+AVOID_DAYS);
    report(f,"Abandoning the sweep of "+f.objName+"; it will keep away for "+(int)AVOID_DAYS+" days.");
@@ -870,6 +879,7 @@ public final class FleetCommand {
    }
    if(!FleetDoctrine.restocked(h.personality(),h.condition()))return;
   }
+  shop(f,h,false);
   List<Place> systems=world.exploreSystems(f.baseId,h.rangeLY());Place pick=null;
   if(systems!=null)for(Place p:systems){Float until=f.avoid==null?null:f.avoid.get(p.id);if(until==null||until<=now()){pick=p;break;}}
   String plan="";
@@ -893,6 +903,7 @@ public final class FleetCommand {
    }
   }
   if(pick==null){
+   shop(f,h,true);
    if(!f.noTargets){f.noTargets=true;report(f,"Nothing left to explore within reach of "+f.baseName+" that is safe to visit. It waits at the base and looks again every "+(int)IDLE_DAYS+" days.");}
    f.restUntil=now()+IDLE_DAYS;return;
   }
@@ -900,12 +911,34 @@ public final class FleetCommand {
   if(beginSweep(f,h,pick.id,pick.name)){f.phase="out";report(f,"Setting out from "+f.baseName+" to explore "+pick.name+"."+plan);}
   else f.restUntil=now()+IDLE_DAYS;
  }
+ /** After a mission: is the fleet short of range, room or strength, and can the purse buy a ship that fixes it? */
+ static final float SHOP_DAYS=5f;
+ static void shop(Fleet f,Handle h,boolean outOfTargets){
+  if(now()<f.nextShopping)return;
+  int recent=0;
+  if(f.retreatDays!=null){for(java.util.Iterator<Float> it=f.retreatDays.iterator();it.hasNext();){if(now()-it.next()>FleetShopping.RETREAT_DAYS)it.remove();else recent++;}}
+  int need=FleetShopping.need(outOfTargets,f.lastFullness,recent);
+  if(need==FleetShopping.NONE)return;
+  f.nextShopping=now()+SHOP_DAYS;
+  List<FleetShopping.Candidate> offers=h.offers(f.baseId,h.rangeLY());
+  FleetShopping.Candidate c=FleetShopping.choose(need,offers,f.purse,h.upkeepMonth());
+  if(c==null){
+   if(now()-f.lastShopNote>=20f){f.lastShopNote=now();report(f,"Would like more "+FleetShopping.needName(need)+", but no ship for sale within reach is one it can afford ("+(offers==null?0:offers.size())+" looked at; purse "+(int)f.purse+" credits, and it keeps a month's upkeep of about "+(int)h.upkeepMonth()+" in hand).");}
+   return;
+  }
+  Bought b=h.buyShip(f.baseId,c.key);
+  if(b==null){report(f,"Tried to buy "+c.name+" but the sale fell through.");return;}
+  f.purse=Math.max(0f,f.purse-c.total());f.spent+=c.total();f.spentOnShips+=c.total();f.shipsBought++;
+  f.shipIds.add(b.id);f.shipNames.put(b.id,b.name);
+  f.retreatDays=null;f.lastFullness=0f;
+  report(f,"Bought "+b.name+" ("+b.hull+") for more "+FleetShopping.needName(need)+": "+(int)c.price+" credits for the hull and its standard fit, "+(int)c.crewCost+" to crew it. Purse now "+(int)f.purse+" credits.");
+ }
  /** At the base: unload, take the fleet's cut, restock from storage, buy the rest from the purse, then rest. */
  static void dockAtBase(Fleet f,Handle h){
   Dock d=h.dock(f.baseId,f.cut);if(d==null)d=new Dock();
   StringBuilder sb=new StringBuilder("Docked at "+f.baseName+".");
   if(d.ok){
-   f.trips++;f.carried=null;
+   f.trips++;f.carried=null;f.lastFullness=d.fullness;
    if(d.value>0){
     f.purse+=d.keptCredits;f.earned+=d.value;f.kept+=d.keptCredits;
     sb.append(" Unloaded a haul worth about "+(int)d.value+" credits"+(d.stored==null||d.stored.isEmpty()?"":": "+d.stored)+". The fleet kept "+(int)d.keptCredits+" credits as its share ("+Math.round(f.cut*100)+"%); the rest is in storage at the base.");

@@ -69,10 +69,14 @@ final class FleetCommandWorld implements FleetCommand.World{
  static boolean friendly(MarketAPI m){
   return m!=null&&!m.isHidden()&&m.getPrimaryEntity()!=null&&m.getPrimaryEntity().getContainingLocation()!=null&&m.getFaction()!=null&&!m.getFaction().isHostileTo(Factions.PLAYER);
  }
+ /** A place the fleet may use as its base: any non-hostile market with storage the player can use, including empty stations that have no colony and are hidden from the economy lists. */
+ static boolean baseCandidate(MarketAPI m){
+  return m!=null&&m.getPrimaryEntity()!=null&&m.getPrimaryEntity().getContainingLocation()!=null&&m.getFaction()!=null&&!m.getFaction().isHostileTo(Factions.PLAYER);
+ }
  public FleetCommand.Place place(String id){
   if(id==null)return null;
   if(id.startsWith("pos:"))return new FleetCommand.Place(id,"a last known position");
-  MarketAPI m=Global.getSector().getEconomy().getMarket(id);if(m!=null)return friendly(m)?placeOf(m):null;
+  MarketAPI m=Global.getSector().getEconomy().getMarket(id);if(m!=null)return friendly(m)||validBase(m)?placeOf(m):null;
   SectorEntityToken e=Global.getSector().getEntityById(id);
   return e==null||e.isExpired()||e.getContainingLocation()==null?null:new FleetCommand.Place(id,e.getName()+(e.getContainingLocation().getName()==null?"":" ("+e.getContainingLocation().getName()+")"));
  }
@@ -289,7 +293,7 @@ final class FleetCommandWorld implements FleetCommand.World{
  // ---- autonomous fleets: bases and exploration (#83, #88) ------------------------------------------------
   /** A base must be a friendly market where the player can use storage: that is where the fleet unloads and restocks. */
  static boolean validBase(MarketAPI m){
-  try{return friendly(m)&&Misc.playerHasStorageAccess(m)&&Misc.getStorageCargo(m)!=null;}catch(Throwable t){return false;}
+  try{return baseCandidate(m)&&Misc.playerHasStorageAccess(m)&&Misc.getStorageCargo(m)!=null;}catch(Throwable t){return false;}
  }
  public List<FleetCommand.Place> bases(){
   List<FleetCommand.Place> out=new ArrayList<FleetCommand.Place>();
@@ -435,7 +439,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   }
   private MarketAPI dockedMarket(){
    for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy())
-    if(friendly(m)&&m.getPrimaryEntity().getContainingLocation()==fleet.getContainingLocation()&&Misc.getDistance(fleet,m.getPrimaryEntity())<ARRIVED+m.getPrimaryEntity().getRadius())return m;
+    if((friendly(m)||validBase(m))&&m.getPrimaryEntity().getContainingLocation()==fleet.getContainingLocation()&&Misc.getDistance(fleet,m.getPrimaryEntity())<ARRIVED+m.getPrimaryEntity().getRadius())return m;
    return null;
   }
   public boolean docked(){return dockedMarket()!=null;}
@@ -626,7 +630,7 @@ final class FleetCommandWorld implements FleetCommand.World{
    MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);
    CargoAPI store=null;try{store=m==null?null:Misc.getStorageCargo(m);}catch(Throwable ignored){}
    if(store==null){d.text="The base has no storage the fleet can use, so it keeps carrying the haul.";return d;}
-   CargoAPI cargo=fleet.getCargo();List<CargoStackAPI> stacks=new ArrayList<CargoStackAPI>();List<Float> amounts=new ArrayList<Float>();List<FleetBase.Row> rows=new ArrayList<FleetBase.Row>();
+   CargoAPI cargo=fleet.getCargo();d.fullness=cargo.getMaxCapacity()<=0f?0f:cargo.getSpaceUsed()/cargo.getMaxCapacity();List<CargoStackAPI> stacks=new ArrayList<CargoStackAPI>();List<Float> amounts=new ArrayList<Float>();List<FleetBase.Row> rows=new ArrayList<FleetBase.Row>();
    for(CargoStackAPI st:cargo.getStacksCopy()){
     if(st==null||st.isNull()||st.isCrewStack()||st.isMarineStack())continue;
     float qty=st.getSize();
@@ -651,6 +655,65 @@ final class FleetCommandWorld implements FleetCommand.World{
   }
   /** Days a sweep is assumed to take once the fleet is there, for working out how many supplies a trip needs. */
   static final float SWEEP_DAYS=10f,TRIP_MARGIN=1.25f;
+  /** The fleet's monthly upkeep in credits: the supplies its ships use in a month at the going price. */
+  public float upkeepMonth(){
+   try{return fleet.getLogistics().getTotalSuppliesPerDay()*30f*Global.getSettings().getCommoditySpec("supplies").getBasePrice()*1.3f;}catch(Throwable e){return 0f;}
+  }
+  /** The hull's standard fit: its stock "_Standard" variant if it has one, otherwise the cheapest fitted stock variant. Null if there is none. */
+  static com.fs.starfarer.api.combat.ShipVariantAPI standardVariant(String hullId){
+   try{
+    com.fs.starfarer.api.combat.ShipVariantAPI std=Global.getSettings().doesVariantExist(hullId+"_Standard")?Global.getSettings().getVariant(hullId+"_Standard"):null;
+    if(std!=null&&!std.isEmptyHullVariant())return std;
+    com.fs.starfarer.api.combat.ShipVariantAPI best=null;float bestV=Float.MAX_VALUE;
+    List<String> ids=Global.getSettings().getHullIdToVariantListMap().getList(hullId);
+    if(ids!=null)for(String id:ids){
+     com.fs.starfarer.api.combat.ShipVariantAPI v=Global.getSettings().getVariant(id);
+     if(v==null||v.isEmptyHullVariant()||v.isGoalVariant()||!v.isStockVariant())continue;
+     float val=Global.getFactory().createFleetMember(FleetMemberType.SHIP,v).getBaseBuyValue();
+     if(val<bestV){bestV=val;best=v;}
+    }
+    return best;
+   }catch(Throwable e){return null;}
+  }
+  public List<FleetShopping.Candidate> offers(String baseId,float maxLY){
+   List<FleetShopping.Candidate> out=new ArrayList<FleetShopping.Candidate>();
+   try{
+    MarketAPI base=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);if(base==null||base.getPrimaryEntity()==null)return out;
+    float supplyPrice=Global.getSettings().getCommoditySpec("supplies").getBasePrice()*1.3f,crewPrice=Global.getSettings().getCommoditySpec("crew").getBasePrice()*1.3f;
+    for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
+     if(!friendly(m)||Misc.getDistanceLY(base.getPrimaryEntity(),m.getPrimaryEntity())>maxLY)continue;
+     com.fs.starfarer.api.campaign.econ.SubmarketAPI sub=m.getSubmarket(com.fs.starfarer.api.impl.campaign.ids.Submarkets.SUBMARKET_OPEN);
+     if(sub==null||sub.getCargo()==null||sub.getCargo().getMothballedShips()==null)continue;
+     for(FleetMemberAPI stock:sub.getCargo().getMothballedShips().getMembersListCopy()){
+      if(out.size()>=60)return out;
+      com.fs.starfarer.api.combat.ShipVariantAPI v=standardVariant(stock.getHullId());if(v==null)continue;
+      FleetMemberAPI fresh=Global.getFactory().createFleetMember(FleetMemberType.SHIP,v);
+      float upkeep=fresh.getStats().getSuppliesPerMonth().getModifiedValue()*supplyPrice;
+      out.add(new FleetShopping.Candidate(m.getId()+"|"+stock.getId(),fresh.getHullSpec().getHullName()+" ("+m.getName()+")",fresh.getFuelCapacity(),fresh.getCargoCapacity(),fresh.getFleetPointCost(),!fresh.isCivilian(),fresh.getBaseBuyValue(),(float)Math.ceil(fresh.getMinCrew())*crewPrice,upkeep));
+     }
+    }
+   }catch(Throwable e){}
+   return out;
+  }
+  public FleetCommand.Bought buyShip(String baseId,String key){
+   try{
+    String[] parts=key==null?null:key.split("\\|");if(parts==null||parts.length<2)return null;
+    MarketAPI m=Global.getSector().getEconomy().getMarket(parts[0]);if(m==null)return null;
+    com.fs.starfarer.api.campaign.econ.SubmarketAPI sub=m.getSubmarket(com.fs.starfarer.api.impl.campaign.ids.Submarkets.SUBMARKET_OPEN);if(sub==null||sub.getCargo()==null||sub.getCargo().getMothballedShips()==null)return null;
+    FleetMemberAPI stock=null;for(FleetMemberAPI s:sub.getCargo().getMothballedShips().getMembersListCopy())if(parts[1].equals(s.getId())){stock=s;break;}
+    if(stock==null)return null;
+    com.fs.starfarer.api.combat.ShipVariantAPI v=standardVariant(stock.getHullId());if(v==null)return null;
+    sub.getCargo().getMothballedShips().removeFleetMember(stock);
+    FleetMemberAPI fresh=Global.getFactory().createFleetMember(FleetMemberType.SHIP,v);
+    fresh.setShipName(fleet.getFleetData().pickShipName(fresh,new java.util.Random()));
+    fleet.getFleetData().addFleetMember(fresh);
+    fresh.getRepairTracker().setCR(fresh.getRepairTracker().getMaxCR());
+    fleet.getCargo().addCrew((int)Math.ceil(fresh.getMinCrew()));
+    fleet.getFleetData().setSyncNeeded();
+    FleetCommand.Bought b=new FleetCommand.Bought();b.id=fresh.getId();b.name=fresh.getShipName();b.hull=fresh.getHullSpec().getHullName()+"-class";
+    return b;
+   }catch(Throwable e){return null;}
+  }
   public float rangeLY(){
    try{float per=fleet.getLogistics().getFuelCostPerLightYear(),cap=fleet.getCargo().getMaxFuel();
     if(per<=0f||cap<=0f)return 0f;
