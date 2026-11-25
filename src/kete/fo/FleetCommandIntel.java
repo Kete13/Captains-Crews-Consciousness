@@ -139,6 +139,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
     t.addButton(f.standDown?"Resume exploring":"Stand down at the base","fc:standdown:"+f.id,220,22,2);
     t.addButton("Move base... ("+(f.baseName==null?"none":f.baseName)+")","fc:base:"+f.id,220,22,2);
     t.addButton("Fleet keeps "+Math.round(f.cut*100)+"% of earnings (change)","fc:cut:"+f.id,260,22,2);
+    t.addButton("Give 50,000","fc:purse50000:"+f.id,110,22,6);t.addButton("Give 100,000","fc:purse100000:"+f.id,110,22,2);t.addButton("Give 200,000","fc:purse200000:"+f.id,110,22,2);
    }else{
    t.addButton("Recall","fc:recall:"+f.id,140,22,2);
    t.addButton("Set home... ("+(f.homeName==null?"none":f.homeName)+")","fc:home:"+f.id,220,22,2);
@@ -195,6 +196,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   else if("standdown".equals(p[1])){FleetCommand.Fleet f=FleetCommand.get(fleet);String error=f==null?"That fleet cannot take orders.":FleetCommand.standDown(fleet,!f.standDown);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
   else if("recall".equals(p[1])){String error=FleetCommand.recall(fleet,null);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
   else if("standing".equals(p[1])){FleetCommand.Fleet f=FleetCommand.get(fleet);String error=FleetCommand.standing(fleet,f!=null&&"home".equals(f.standing)?"hold":"home");if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
+  else if(p[1].startsWith("purse")){String error=FleetCommand.fundPurse(fleet,Float.parseFloat(p[1].substring(5)));if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
   else if("fund".equals(p[1])){String error=FleetCommand.fund(fleet,10000);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
   else if("rejoin".equals(p[1])){String error=FleetCommand.reabsorb(fleet);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);else{refresh(ui);return false;}}
   else if("hist".equals(p[1])){if(!fullHistory.remove(fleet))fullHistory.add(fleet);}

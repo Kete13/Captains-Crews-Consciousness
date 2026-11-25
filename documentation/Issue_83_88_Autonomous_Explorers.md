@@ -47,6 +47,11 @@ All of these are **orders** and follow the existing comms rules (delay, held whi
 - `FleetCommand.Poi` records each place a fleet flags for the player (one per place, in the saved state). `FleetCommand.pois()` returns only those still open (`World.poiOpen`: the entity exists, has not expired and has not been dealt with) and drops the rest. `PoiIntel` shows them under Fleet management with a Show on map button each.
 - The per-fleet description starts with the commander's portrait (128 px) and a ship list: live ships through the game's own fleet list, otherwise the hull sprites last seen (`Fleet.shipSprites`).
 
+## Funding and swaps
+
+- `FleetCommand.fundPurse` charges your credits and adds to the Explorer purse at once (no order, no comms delay); the Intel page offers 50k, 100k and 200k.
+- At `FleetShopping.MAX_SHIPS` (30, not counting recovered ships being carried to storage or sale) `shop` calls `swap` instead of buying: `FleetShopping.chooseSwap` picks a sale and a purchase where the new ship scores at least `MIN_GAIN` (1.25x) higher for the need, keeps at least half of the old ship's other fuel, cargo and combat strength, and is affordable after the sale with a month's upkeep in hand. Captained ships (including the commander's) are never sold. The sale goes through `sellShips` with the fleet taking all of it.
+
 ## Not in this change
 Autotrader and Privateer roles; hero-captain-specific eligibility, skills or personality effects on the share; a player-set risk appetite beyond the existing doctrine; selling recovered ships into base storage (recovered ships join the fleet); a configurable explore radius; reputation. No existing prepaid fleets needed migrating (none exist); saves without the new fields load as directed fleets.
 

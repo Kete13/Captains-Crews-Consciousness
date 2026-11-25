@@ -53,5 +53,40 @@ public final class FleetShopping {
   }
   return best;
  }
+/** A fleet this size stops buying and starts swapping: selling a ship to buy a better one. */
+ public static final int MAX_SHIPS=30;
+ /** A replacement must do at least this much more for the need than the ship it replaces. */
+ public static final float MIN_GAIN=1.25f;
+ /** A ship to sell and the ship to buy in its place. */
+ public static final class Swap{public Candidate buy,sell;}
+ /**
+  * The best swap, or null when none is a real improvement: the new ship must do at least MIN_GAIN times as much for the need as the old, must not lose
+  * more than half of what the old ship gave in the other two things, and must be affordable once the old ship is sold (with a month's upkeep for the change still in hand).
+  * An owned ship's price is what it would sell for and its crew cost is zero.
+  */
+ public static Swap chooseSwap(int need,List<Candidate> offers,List<Candidate> owned,float purse,float fleetUpkeepMonth){
+  if(offers==null||owned==null||need==NONE)return null;
+  Swap best=null;float bestGain=0f,bestNet=0f;
+  for(Candidate o:owned){
+   if(o==null)continue;float old=score(need,o);
+   for(Candidate c:offers){
+    if(c==null)continue;float now=score(need,c);
+    if(now<=0f||now<old*MIN_GAIN||now<=old)continue;
+    if(!keeps(c,o,need))continue;
+    float net=c.total()-o.price;
+    if(purse-net<Math.max(0f,fleetUpkeepMonth+c.upkeepMonth-o.upkeepMonth))continue;
+    float gain=now-old;
+    if(best==null||gain>bestGain||(gain==bestGain&&net<bestNet)){best=new Swap();best.buy=c;best.sell=o;bestGain=gain;bestNet=net;}
+   }
+  }
+  return best;
+ }
+ /** True when the new ship keeps at least half of what the old gave in the things other than the need. */
+ static boolean keeps(Candidate now,Candidate old,int need){
+  if(need!=RANGE&&now.fuel<old.fuel*.5f)return false;
+  if(need!=CARGO&&now.cargo<old.cargo*.5f)return false;
+  if(need!=POWER&&old.combat&&(!now.combat||now.power<old.power*.5f))return false;
+  return true;
+ }
  public static String needName(int need){return need==RANGE?"range (fuel capacity)":need==CARGO?"cargo capacity":need==POWER?"military power":"nothing";}
 }

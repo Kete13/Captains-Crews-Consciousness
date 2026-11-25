@@ -781,6 +781,17 @@ final class FleetCommandWorld implements FleetCommand.World{
    }catch(Throwable e){}
    return out;
   }
+  public List<FleetShopping.Candidate> fleetShips(){
+   List<FleetShopping.Candidate> out=new ArrayList<FleetShopping.Candidate>();
+   try{
+    float supplyPrice=Global.getSettings().getCommoditySpec("supplies").getBasePrice()*1.3f;
+    for(FleetMemberAPI m:fleet.getFleetData().getMembersListCopy()){
+     if(m.isFighterWing()||(m.getCaptain()!=null&&!m.getCaptain().isDefault()))continue;
+     out.add(new FleetShopping.Candidate(m.getId(),m.getShipName()+" ("+m.getHullSpec().getHullName()+"-class)",m.getFuelCapacity(),m.getCargoCapacity(),m.getFleetPointCost(),!m.isCivilian(),m.getBaseSellValue(),0f,m.getStats().getSuppliesPerMonth().getModifiedValue()*supplyPrice));
+    }
+   }catch(Throwable e){}
+   return out;
+  }
   public FleetCommand.Bought buyShip(String baseId,String key){
    try{
     String[] parts=key==null?null:key.split("\\|");if(parts==null||parts.length<2)return null;

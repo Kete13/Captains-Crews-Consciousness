@@ -52,7 +52,7 @@ public final class FleetCommand {
   public Map<String,String> shipNames=new LinkedHashMap<String,String>(),shipSprites;
   /** Ships that left this fleet other than by rejoining (for the later recovery phase); ids and names only. */
   public Map<String,String> lostShips=new LinkedHashMap<String,String>();
-  public float budget,spent,rate,graceDay=-1,lastRemind,nextResupply,lastReheading;public float lastTripNote=-100f;public List<String> salvaged,forSale;public int shipsStored,shipsSold,shipsScrapped;public List<Float> retreatDays;public Map<String,Integer> legFails;public Map<String,Float> skipLegs;public float lastFullness,nextShopping,spentOnShips,lastShopNote=-100f;public int shipsBought;public boolean lowWarned;public long created;
+  public float budget,spent,rate,graceDay=-1,lastRemind,nextResupply,lastReheading;public float lastTripNote=-100f;public List<String> salvaged,forSale;public int shipsStored,shipsSold,shipsScrapped,swaps;public float fundedByYou;public List<Float> retreatDays;public Map<String,Integer> legFails;public Map<String,Float> skipLegs;public float lastFullness,nextShopping,spentOnShips,lastShopNote=-100f;public int shipsBought;public boolean lowWarned;public long created;
   public int missing;
   public List<Event> history=new ArrayList<Event>();
   /** The standing objective ("go" or "patrol") and what to do when it is done ("hold" or "home"). */
@@ -178,6 +178,8 @@ public final class FleetCommand {
   /** How far from its base this fleet can work: about 75% of the round trip its fuel tanks allow. */
   default float rangeLY(){return 12f;}
   /** Ships for sale within reach of the base, fitted and priced. */
+  /** The ships of the fleet that could be sold in a swap (never the commander's or a captained ship), valued as the buying rules value them; price is what each would fetch. */
+  default List<FleetShopping.Candidate> fleetShips(){return new ArrayList<FleetShopping.Candidate>();}
   default List<FleetShopping.Candidate> offers(String baseId,float maxLY){return new ArrayList<FleetShopping.Candidate>();}
   /** Buys the ship, fits it, crews it and adds it to the fleet. Null if it could not be done. */
   default Bought buyShip(String baseId,String key){return null;}
@@ -961,6 +963,8 @@ public final class FleetCommand {
   if(need==FleetShopping.NONE)return;
   f.nextShopping=now()+SHOP_DAYS;
   List<FleetShopping.Candidate> offers=h.offers(f.baseId,h.rangeLY());
+  int held=(f.salvaged==null?0:f.salvaged.size())+(f.forSale==null?0:f.forSale.size());
+  if(f.shipIds.size()-held>=FleetShopping.MAX_SHIPS){swap(f,h,need,offers);return;}
   FleetShopping.Candidate c=FleetShopping.choose(need,offers,f.purse,h.upkeepMonth());
   if(c==null){
    if(now()-f.lastShopNote>=20f){f.lastShopNote=now();report(f,"Would like more "+FleetShopping.needName(need)+", but no ship for sale within reach is one it can afford ("+(offers==null?0:offers.size())+" looked at; purse "+(int)f.purse+" credits, and it keeps a month's upkeep of about "+(int)h.upkeepMonth()+" in hand).");}
@@ -972,6 +976,34 @@ public final class FleetCommand {
   f.shipIds.add(b.id);f.shipNames.put(b.id,b.name);
   f.retreatDays=null;f.lastFullness=0f;
   report(f,"Bought "+b.name+" ("+b.hull+") for more "+FleetShopping.needName(need)+": "+(int)c.price+" credits for the hull and its standard fit, "+(int)c.crewCost+" to crew it. Purse now "+(int)f.purse+" credits.");
+ }
+/** A full fleet does not grow: it sells a ship and buys a better one in its place, only when that is a real improvement it can afford. */
+ static void swap(Fleet f,Handle h,int need,List<FleetShopping.Candidate> offers){
+  List<FleetShopping.Candidate> owned=new ArrayList<FleetShopping.Candidate>();
+  List<FleetShopping.Candidate> mine=h.fleetShips();
+  if(mine!=null)for(FleetShopping.Candidate c:mine)if(c!=null&&!(f.salvaged!=null&&f.salvaged.contains(c.key))&&!(f.forSale!=null&&f.forSale.contains(c.key)))owned.add(c);
+  FleetShopping.Swap s=FleetShopping.chooseSwap(need,offers,owned,f.purse,h.upkeepMonth());
+  if(s==null){
+   if(now()-f.lastShopNote>=20f){f.lastShopNote=now();report(f,"The fleet is at "+FleetShopping.MAX_SHIPS+" ships and wants more "+FleetShopping.needName(need)+", but no ship for sale would be a worthwhile swap it can afford.");}
+   return;
+  }
+  ShipDrop sd=h.sellShips(f.baseId,new ArrayList<String>(Arrays.asList(s.sell.key)),h.rangeLY(),1f);
+  if(sd==null||sd.ids.isEmpty()){report(f,"Meant to sell "+s.sell.name+" for something better, but could not sell it.");return;}
+  for(String id:sd.ids){f.shipIds.remove(id);f.shipNames.remove(id);}
+  f.purse+=sd.credits;f.earned+=sd.credits;f.kept+=sd.credits;f.shipsSold++;
+  Bought b=h.buyShip(f.baseId,s.buy.key);
+  if(b==null){report(f,"Sold "+s.sell.name+" for "+(int)sd.credits+" credits to make room for "+s.buy.name+", but the purchase fell through. The credits are in the purse.");return;}
+  f.purse=Math.max(0f,f.purse-s.buy.total());f.spent+=s.buy.total();f.spentOnShips+=s.buy.total();f.shipsBought++;f.swaps++;
+  f.shipIds.add(b.id);f.shipNames.put(b.id,b.name);
+  f.retreatDays=null;f.lastFullness=0f;
+  report(f,"Swapped "+s.sell.name+" (sold for "+(int)sd.credits+" credits) for "+b.name+" ("+b.hull+"), better for "+FleetShopping.needName(need)+": "+(int)s.buy.price+" credits for the hull and its standard fit, "+(int)s.buy.crewCost+" to crew it. Purse now "+(int)f.purse+" credits.");
+ }
+ /** Gives an explorer fleet money from your credits, straight into its purse, wherever it is. */
+ public static String fundPurse(String fleetId,float amount){
+  Fleet f=get(fleetId);if(!orderable(f)||!f.auto())return "That fleet cannot be funded.";
+  if(!enabled())return "Fleet Command is switched off in the mod settings.";
+  if(amount<=0)return "Choose an amount.";if(amount>world.credits())return "You cannot afford that.";
+  world.charge(amount);f.purse+=amount;f.fundedByYou+=amount;report(f,"You added "+(int)amount+" credits to the purse. Purse now "+(int)f.purse+" credits.");return null;
  }
  /** At the base: unload, take the fleet's cut, restock from storage, buy the rest from the purse, then rest. */
  static void dockAtBase(Fleet f,Handle h){

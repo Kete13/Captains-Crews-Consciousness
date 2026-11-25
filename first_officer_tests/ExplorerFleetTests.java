@@ -24,7 +24,7 @@ public class ExplorerFleetTests extends FleetCommandTests{
   FleetCommand.Dock d=new FleetCommand.Dock();d.ok=true;d.value=value;d.keptCredits=kept;d.stored="3 widgets";h.nextDock=d;h.arrived=true;FleetCommand.advance(1);
  }
  public static void main(String[] a)throws Exception{
-  cutMaths();creation();dockAndRest();tripLoop();tripPlanning();rangeAndShips();pointsOfInterest();salvageRules();shopping();hazards();unreachable();player();baseRules();supplies();persistenceAndWiring();
+  cutMaths();creation();dockAndRest();tripLoop();tripPlanning();rangeAndShips();pointsOfInterest();swapping();salvageRules();shopping();hazards();unreachable();player();baseRules();supplies();persistenceAndWiring();
   System.out.println("PASS ExplorerFleetTests ("+checks+" checks)");
  }
 
@@ -124,6 +124,36 @@ public class ExplorerFleetTests extends FleetCommandTests{
   FleetCommand.advance(.5f);FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);
   h.nextDrop=null;dockWith(f,h,100f,10f);
   ok(f.shipIds.contains(rv.id)&&f.shipsStored==0,"if the base cannot take the ship it stays aboard rather than being lost");
+ }
+ static void swapping()throws Exception{
+  FleetShopping.Candidate oldTank=cand("old-tank",100,50,2,false,800,0,10),oldWar=cand("old-war",60,50,30,true,1500,0,30);
+  List<FleetShopping.Candidate> offers=new ArrayList<FleetShopping.Candidate>(Arrays.asList(cand("big-tank",400,50,2,false,3000,100,30),cand("slight",110,50,2,false,500,50,10),cand("hauler",90,900,1,false,2500,100,40)));
+  List<FleetShopping.Candidate> owned=new ArrayList<FleetShopping.Candidate>(Arrays.asList(oldTank,oldWar));
+  FleetShopping.Swap s=FleetShopping.chooseSwap(FleetShopping.RANGE,offers,owned,10000,100);
+  ok(s!=null&&"big-tank".equals(s.buy.key)&&"old-tank".equals(s.sell.key),"for range it swaps its weakest tanker for the much bigger one");
+  ok(FleetShopping.chooseSwap(FleetShopping.RANGE,Arrays.asList(offers.get(1)),Arrays.asList(oldTank),10000,100)==null,"a ship that is only slightly better is not worth a swap");
+  ok(FleetShopping.chooseSwap(FleetShopping.RANGE,offers,owned,1500,100)==null,"it will not swap unless the difference in cost is affordable");
+  ok(FleetShopping.chooseSwap(FleetShopping.CARGO,Arrays.asList(offers.get(2)),Arrays.asList(oldWar),10000,100)==null,"it will not trade a warship for a hauler and lose its strength to do it");
+  ok(FleetShopping.chooseSwap(FleetShopping.NONE,offers,owned,10000,100)==null,"no shortage, no swap");
+  // a fleet at the limit sells one and buys one instead of growing
+  prep();exploreList.clear();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);h.docked=true;f.purse=6000f;
+  for(int i=0;i<FleetShopping.MAX_SHIPS-1;i++){Man pad=new Man("Pad"+i,false);h.members.add(pad.api);f.shipIds.add(pad.id);}
+  Man old=new Man("OldTank",false);h.members.add(old.api);f.shipIds.add(old.id);
+  FleetShopping.Candidate mine=cand(old.id,100,50,2,false,800,0,10);mine.name="OldTank (Tanker-class)";h.ownedList=new ArrayList<FleetShopping.Candidate>(Arrays.asList(mine));
+  h.offerList=new ArrayList<FleetShopping.Candidate>(offers);Man nb=new Man("Newcomer",false);FleetCommand.Bought b=new FleetCommand.Bought();b.id=nb.id;b.name="Newcomer";b.hull="Tanker-class";h.nextBought=b;h.members.add(nb.api);
+  FleetCommand.ShipDrop sale=new FleetCommand.ShipDrop();sale.ids.add(old.id);sale.names.add("OldTank");sale.credits=800f;sale.where="Port";h.nextSale=sale;
+  dockWith(f,h,0f,0f);FleetCommand.advance(1);FleetCommand.advance(1);
+  ok(h.buys==1&&"big-tank".equals(h.boughtKey)&&f.swaps==1&&!f.shipIds.contains(old.id)&&f.shipIds.contains(nb.id),"at 30 ships it sold the old tanker and bought the bigger one");
+  ok(f.spentOnShips==3100f&&f.shipsSold==1&&said(f,"Swapped OldTank"),"the sale pays towards the new ship and the log says so");
+  // with nothing worth swapping to it says so and buys nothing
+  prep();exploreList.clear();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;f.purse=9000f;for(int i=0;i<FleetShopping.MAX_SHIPS;i++){Man pad=new Man("Pad"+i,false);h.members.add(pad.api);f.shipIds.add(pad.id);}
+  h.ownedList=new ArrayList<FleetShopping.Candidate>(Arrays.asList(cand(f.shipIds.get(1),400,50,2,false,800,0,10)));h.offerList=new ArrayList<FleetShopping.Candidate>(offers);
+  dockWith(f,h,0f,0f);FleetCommand.advance(1);FleetCommand.advance(1);
+  ok(h.buys==0&&f.swaps==0&&said(f,"is at 30 ships and wants more range"),"a full fleet with nothing better on offer buys nothing and says why");
+  // funding goes straight into the purse
+  prep();a1=add("A");f=explorer(a1);float p0=f.purse;FleetCommandTests.credits=300000f;
+  ok(FleetCommand.fundPurse(f.id,100000f)==null&&f.purse==p0+100000f&&FleetCommandTests.credits==200000f&&f.fundedByYou==100000f,"giving funds moves them from your credits to the purse at once");
+  ok(FleetCommand.fundPurse(f.id,500000f)!=null&&f.purse==p0+100000f,"you cannot give more than you have");
  }
  static void pointsOfInterest(){
   prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);FleetCommandTests.dealtWith.clear();
