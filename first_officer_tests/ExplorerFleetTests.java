@@ -24,7 +24,7 @@ public class ExplorerFleetTests extends FleetCommandTests{
   FleetCommand.Dock d=new FleetCommand.Dock();d.ok=true;d.value=value;d.keptCredits=kept;d.stored="3 widgets";h.nextDock=d;h.arrived=true;FleetCommand.advance(1);
  }
  public static void main(String[] a)throws Exception{
-  cutMaths();creation();dockAndRest();tripLoop();tripPlanning();rangeAndShips();shopping();player();baseRules();supplies();persistenceAndWiring();
+  cutMaths();creation();dockAndRest();tripLoop();tripPlanning();rangeAndShips();shopping();hazards();player();baseRules();supplies();persistenceAndWiring();
   System.out.println("PASS ExplorerFleetTests ("+checks+" checks)");
  }
 
@@ -160,6 +160,14 @@ static FleetShopping.Candidate cand(String key,float fuel,float cargo,float powe
   prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;f.purse=9000f;h.offerList=new ArrayList<FleetShopping.Candidate>(l);h.nextBought=b;f.retreatDays=new ArrayList<Float>(Arrays.asList(0f,0f));
   dockWith(f,h,100f,10f);f.purse=9000f;FleetCommand.advance(1);FleetCommand.advance(1);
   ok(h.buys==1&&"warship".equals(h.boughtKey),"two retreats in a short time buy military power");
+ }
+static void hazards()throws Exception{
+  java.util.List<float[]> run=FleetHazard.along(0f,0f,1000f,0f);
+  boolean spaced=true;for(int i=1;i<run.size();i++)if(run.get(i)[0]-run.get(i-1)[0]>FleetHazard.STEP+.01f)spaced=false;
+  ok(run.size()==4&&run.get(0)[0]==0f&&run.get(run.size()-1)[0]==1000f&&spaced,"a run is tested at its start, its end and every 400 units between, so a crossing is not missed");
+  ok(FleetHazard.along(5f,5f,5f,5f).size()==2,"a target at the start point is still tested");
+  String csv=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("data/config/LunaSettings.csv")),"UTF-8");
+  ok(csv.contains("kete_fc_horizonMargin,Fleet keeps clear of event horizons by (units),Int,2000"),"the event horizon limit is a setting, 2000 units by default");
  }
  static void tripLoop()throws Exception{
   prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);h.docked=true;

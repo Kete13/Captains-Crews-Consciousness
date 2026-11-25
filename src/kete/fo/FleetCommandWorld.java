@@ -266,7 +266,28 @@ final class FleetCommandWorld implements FleetCommand.World{
  static final float SWEEP_RADIUS=60000f;
  public boolean tooFar(String targetId){
   SectorEntityToken e=targetId==null?null:Global.getSector().getEntityById(targetId);
-  return e!=null&&e.getContainingLocation() instanceof StarSystemAPI&&e.getLocation().length()>SWEEP_RADIUS;
+  return e!=null&&e.getContainingLocation() instanceof StarSystemAPI&&(e.getLocation().length()>SWEEP_RADIUS||nearHorizon(e));
+ }
+ /** How close a sweep may come to a black hole's event horizon, in game units (Luna setting; 0 turns the limit off). */
+ static int horizonMargin(){
+  try{Integer v=lunalib.lunaSettings.LunaSettings.getInt("legendary_hero_hulls","kete_fc_horizonMargin");if(v!=null)return Math.max(0,Math.min(20000,v));}catch(Throwable ignored){}
+  return 2000;
+ }
+ /** True when the target lies inside, or too close to, an event horizon, or when the straight run to it from the system's entry point does. */
+ static boolean nearHorizon(SectorEntityToken e){
+  try{
+   int margin=horizonMargin();if(margin<=0||!(e.getContainingLocation() instanceof StarSystemAPI))return false;
+   StarSystemAPI s=(StarSystemAPI)e.getContainingLocation();
+   List<com.fs.starfarer.api.campaign.CampaignTerrainAPI> horizons=new ArrayList<com.fs.starfarer.api.campaign.CampaignTerrainAPI>();
+   for(com.fs.starfarer.api.campaign.CampaignTerrainAPI c:s.getTerrainCopy())if(c.getPlugin() instanceof com.fs.starfarer.api.impl.campaign.terrain.EventHorizonPlugin)horizons.add(c);
+   if(horizons.isEmpty())return false;
+   SectorEntityToken start=sweepStart(s);org.lwjgl.util.vector.Vector2f from=start==null?e.getLocation():start.getLocation();
+   for(float[] p:FleetHazard.along(from.x,from.y,e.getLocation().x,e.getLocation().y)){
+    org.lwjgl.util.vector.Vector2f pt=new org.lwjgl.util.vector.Vector2f(p[0],p[1]);
+    for(com.fs.starfarer.api.campaign.CampaignTerrainAPI c:horizons)if(c.getPlugin().containsPoint(pt,margin))return true;
+   }
+   return false;
+  }catch(Throwable ex){return false;}
  }
  static boolean sweepable(SectorEntityToken e){
   if(e==null||e.isExpired()||e.getId()==null||e.getContainingLocation()==null)return false;
