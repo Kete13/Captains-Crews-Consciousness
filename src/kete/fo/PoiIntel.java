@@ -14,7 +14,7 @@ public class PoiIntel extends BaseIntelPlugin{
  public boolean isEnded(){return false;}
  public boolean isEnding(){return false;}
  public String getName(){return "Points of interest";}
- public String getIcon(){return FleetCommandIntel.defaultIcon();}
+ public String getIcon(){return FleetCommandIntel.icon(FleetCommandIntel.POI_ICON);}
  public Set<String> getIntelTags(SectorMapAPI map){Set<String> tags=super.getIntelTags(map);tags.add(FleetCommandIntel.SECTION);return tags;}
  public void createIntelInfo(TooltipMakerAPI info,ListInfoMode mode){
   info.addPara(getName(),Misc.getBasePlayerColor(),0f);

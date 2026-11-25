@@ -50,7 +50,14 @@ public class FleetCommandIntel extends BaseIntelPlugin{
  public boolean isEnding(){return false;}
  public String getName(){return "Fleet Command";}
  public String getIcon(){return defaultIcon();}
- static String defaultIcon(){try{String s=Global.getSettings().getSpriteName("intel","fleet_log");if(s!=null)return s;}catch(Throwable ignored){}return Global.getSettings().getSkillSpec("helmsmanship").getSpriteName();}
+ static final String ICON="graphics/ui/nc_fleet_command_icon.png",POI_ICON="graphics/ui/nc_points_of_interest_icon.png";
+ private static boolean iconsLoaded;
+ /** The icon textures are loaded once, the first time an Intel item asks for one. */
+ static String icon(String path){
+  if(!iconsLoaded){iconsLoaded=true;for(String p:new String[]{ICON,POI_ICON})try{Global.getSettings().loadTexture(p);}catch(Throwable ignored){}}
+  return path;
+ }
+ static String defaultIcon(){return icon(ICON);}
  public Set<String> getIntelTags(SectorMapAPI map){Set<String> tags=super.getIntelTags(map);tags.add(SECTION);return tags;}
  public void createIntelInfo(TooltipMakerAPI info,ListInfoMode mode){
   info.addPara(getName(),Misc.getBasePlayerColor(),0f);
