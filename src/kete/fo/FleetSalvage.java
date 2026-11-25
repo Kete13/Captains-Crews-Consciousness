@@ -7,7 +7,7 @@ import java.util.*;
  * s is the ship as it stands, ps three quarters of a pristine one, sif the median value of the ships already in the fleet.
  * <ul>
  * <li>sif above s, and s above ps: recover it and sell it to a market once the trip is done.</li>
- * <li>sif above s, and s below ps: not worth the hold space as a hull, so salvage it for parts.</li>
+ * <li>sif above s, and s below ps: not worth the hold space as a hull, so salvage it the way the game does and leave the hull.</li>
  * <li>sif not above s: the ship is a prize for the fleet's own size, so recover it and keep it in base storage.</li>
  * </ul>
  */
@@ -16,8 +16,6 @@ public final class FleetSalvage{
  public static final String STORE="store",SELL="sell",SCRAP="scrap";
  /** Share of a pristine ship's value that a ship must still be worth to be worth selling rather than stripping. */
  public static final float PRISTINE_SHARE=.75f;
- /** Share of a scrapped ship's value that comes back as supplies. */
- public static final float SCRAP_YIELD=.3f;
 
  public static String decide(float s,float pristine,float sif){
   float ps=pristine*PRISTINE_SHARE;
