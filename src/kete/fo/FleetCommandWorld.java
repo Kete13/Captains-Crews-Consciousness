@@ -34,6 +34,7 @@ final class FleetCommandWorld implements FleetCommand.World{
  public boolean enabled(){
   try{Boolean v=lunalib.lunaSettings.LunaSettings.getBoolean("legendary_hero_hulls","kete_fc_enabled");return v!=null&&v;}catch(Throwable t){return false;}
  }
+ public void warn(String text){try{Global.getLogger(FleetCommandWorld.class).warn(text);}catch(Throwable ignored){}}
  public long timestamp(){return Global.getSector().getClock().getTimestamp();}
  public String date(){return Global.getSector().getClock().getDateString();}
  public float days(float seconds){return Global.getSector().getClock().convertToDays(seconds);}

@@ -158,6 +158,8 @@ public final class FleetCommand {
   boolean enabled();
   long timestamp();
   String date();
+  /** Writes a line to the game log, so a fleet that goes missing can be traced afterwards. */
+  default void warn(String text){}
   float days(float seconds);
   float credits();
   void charge(float credits);
@@ -602,6 +604,7 @@ public final class FleetCommand {
   FleetCommandIntel.sync();
  }
  static void markLost(Fleet f,String why){
+  world.warn("Fleet Command: LOST "+f.name+" (id "+f.id+"): "+why+" Last seen "+(f.lastLocName==null?"unknown":f.lastLocName)+" at "+(int)f.lastX+","+(int)f.lastY+"; was "+f.status+(f.objType==null?"":" ("+f.objType+" "+f.objName+")")+"; ships left "+f.shipIds.size()+", lost "+f.lostShips.size()+".");
   f.status=LOST;f.lostDay=now();f.lostText=why;FleetRecovery.fleetLost(f);
   f.lostKnownDay=FleetComms.CONNECTED.equals(f.link)?now():FleetComms.DELAYED.equals(f.link)?now()+f.delay:Math.max(now(),f.lastContact+SILENCE_DAYS);
  }
@@ -611,7 +614,8 @@ public final class FleetCommand {
   if(h!=null&&h.alive()&&f.captains!=null)h.ensureCaptains(f.captains);
   if(h==null||!h.alive()){
    // One missed lookup must never end a fleet: only repeated misses do.
-   if(++f.missing>=MISSING_LIMIT)markLost(f,"Contact lost. The fleet can no longer be found.");
+   f.missing++;world.warn("Fleet Command: "+f.name+" (id "+f.id+") "+(h==null?"was not found in any location":"is no longer alive/despawning")+" (miss "+f.missing+" of "+MISSING_LIMIT+"); last seen "+(f.lastLocName==null?"unknown":f.lastLocName)+", status "+f.status+".");
+   if(f.missing>=MISSING_LIMIT)markLost(f,"Contact lost. The fleet can no longer be found.");
    return;
   }
   f.missing=0;
@@ -622,6 +626,7 @@ public final class FleetCommand {
   for(String id:new ArrayList<String>(f.shipIds)){
    if(present.contains(id))continue;
    f.shipIds.remove(id);String name=f.shipNames.get(id);f.lostShips.put(id,name==null?"a ship":name);
+   world.warn("Fleet Command: "+f.name+" lost ship "+(name==null?id:name)+" near "+(f.lastLocName==null?"unknown":f.lastLocName)+" (status "+f.status+").");
    String note=FleetRecovery.shipLost(f,id,name);
    report(f,(name==null?"A ship":name)+" was lost."+(note.isEmpty()?"":" "+note));
   }
