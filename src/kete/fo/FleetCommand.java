@@ -52,7 +52,7 @@ public final class FleetCommand {
   public Map<String,String> shipNames=new LinkedHashMap<String,String>();
   /** Ships that left this fleet other than by rejoining (for the later recovery phase); ids and names only. */
   public Map<String,String> lostShips=new LinkedHashMap<String,String>();
-  public float budget,spent,rate,graceDay=-1,lastRemind,nextResupply,lastReheading;public float lastTripNote=-100f;public List<String> salvaged;public int shipsStored;public List<Float> retreatDays;public float lastFullness,nextShopping,spentOnShips,lastShopNote=-100f;public int shipsBought;public boolean lowWarned;public long created;
+  public float budget,spent,rate,graceDay=-1,lastRemind,nextResupply,lastReheading;public float lastTripNote=-100f;public List<String> salvaged;public int shipsStored;public List<Float> retreatDays;public Map<String,Integer> legFails;public Map<String,Float> skipLegs;public float lastFullness,nextShopping,spentOnShips,lastShopNote=-100f;public int shipsBought;public boolean lowWarned;public long created;
   public int missing;
   public List<Event> history=new ArrayList<Event>();
   /** The standing objective ("go" or "patrol") and what to do when it is done ("hold" or "home"). */
@@ -739,6 +739,7 @@ public final class FleetCommand {
  static void beginRetreat(Fleet f,Handle h,FleetDoctrine.Decision d){
   Place fb=h.fallback();f.clearDays=0;
   if(f.auto()){if(f.retreatDays==null)f.retreatDays=new ArrayList<Float>();f.retreatDays.add(now());}
+  legFailed(f,"it had to fall back on the way");
   if(f.auto()&&"sweep".equals(f.objType)){// an explorer gives up a dangerous system rather than returning to it
    if(f.avoid==null)f.avoid=new HashMap<String,Float>();f.avoid.put(f.objId,now()+AVOID_DAYS);
    report(f,"Abandoning the sweep of "+f.objName+"; it will keep away for "+(int)AVOID_DAYS+" days.");
@@ -748,7 +749,21 @@ public final class FleetCommand {
   head(f,h,fb,RETREATING);h.posture(false);
   report(f,(d.override?"Survival override: ":"Retreating: ")+d.reason+" Falling back to "+fb.name+".");
  }
+ /** A target the fleet has had to turn back from this many times is out of reach for a fleet of this size (a corona draining its readiness faster than it can cross, say): it is left alone rather than tried again and again. */
+ static final int LEG_FAIL_LIMIT=2;static final float SKIP_DAYS=180f;
+ static boolean skipped(Fleet f,String legId){Float until=f.skipLegs==null||legId==null?null:f.skipLegs.get(legId);return until!=null&&until>now();}
+ static void legFailed(Fleet f,String why){
+  if(!f.auto()||!"sweep".equals(f.objType)||f.legId==null)return;
+  if(f.legFails==null)f.legFails=new HashMap<String,Integer>();
+  Integer n=f.legFails.get(f.legId);n=n==null?1:n+1;f.legFails.put(f.legId,n);
+  if(n>=LEG_FAIL_LIMIT){
+   if(f.skipLegs==null)f.skipLegs=new HashMap<String,Float>();f.skipLegs.put(f.legId,now()+SKIP_DAYS);
+   f.legId=null;
+   report(f,"Giving up on a target it has had to turn back from "+n+" times ("+why+"). It looks out of reach for a fleet this size, so it will leave it alone for "+(int)SKIP_DAYS+" days.");
+  }
+ }
  static void beginResupply(Fleet f,Handle h,FleetDoctrine.Decision d){
+  legFailed(f,"it had to resupply on the way");
   Place fb=h.fallback();f.clearDays=0;
   if(fb==null)return;
   head(f,h,fb,RESUPPLYING);h.posture(false);report(f,"Resupplying: "+d.reason+" Heading to "+fb.name+".");
@@ -772,11 +787,11 @@ public final class FleetCommand {
   if(f.queue==null){f.queue=new ArrayList<String>(world.sweepTargets(f.objId));f.swept=0;}
   if(h.threat().ratio>FleetDoctrine.retreatRatio(h.personality())){if(f.auto()){if(f.avoid==null)f.avoid=new HashMap<String,Float>();f.avoid.put(f.objId,now()+AVOID_DAYS);}sweepEnd(f,h,"Withdrew from "+f.objName+": hostile forces are too close."+(f.auto()?" It will keep away for "+(int)AVOID_DAYS+" days.":""));return;}
   if(f.legId!=null){
-   Outcome o=h.visit("sweep",f.legId);f.legId=null;f.swept++;
+   Outcome o=h.visit("sweep",f.legId);if(f.legFails!=null)f.legFails.remove(f.legId);f.legId=null;f.swept++;
    if(o!=null){absorb(f,o);report(f,o.text);if(o.request!=null){f.requests.add(o.request);if(f.requestIds==null)f.requestIds=new ArrayList<String>();while(f.requestIds.size()<f.requests.size()-1)f.requestIds.add(null);f.requestIds.add(o.requestId);report(f,"Needs you: "+o.request);}}
   }
   while(!f.queue.isEmpty()){
-   String next=f.queue.remove(0);Place p=world.place(next);
+   String next=f.queue.remove(0);if(skipped(f,next))continue;Place p=world.place(next);
    if(p!=null){f.legId=next;head(f,h,p,TRAVELLING);return;}
   }
   String survey=h.survey(f.objId);
@@ -806,7 +821,7 @@ public final class FleetCommand {
  }
  /** Moves the objective along: arrivals, patrol legs and standing orders. */
  static void progress(Fleet f,Handle h,float days){
-  if(TRAVELLING.equals(f.status)&&"sweep".equals(f.objType)&&f.legId!=null&&world.tooFar(f.legId)){
+  if(TRAVELLING.equals(f.status)&&"sweep".equals(f.objType)&&f.legId!=null&&(world.tooFar(f.legId)||skipped(f,f.legId))){
    report(f,"Skipping a target that is too far from the middle of "+f.objName+", or too close to its event horizon, to be worth reaching on a sweep.");
    f.legId=null;sweepArrive(f,h);return;
   }

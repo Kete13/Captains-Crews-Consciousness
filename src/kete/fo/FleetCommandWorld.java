@@ -327,6 +327,15 @@ final class FleetCommandWorld implements FleetCommand.World{
   if(id==null)return null;MarketAPI m=Global.getSector().getEconomy().getMarket(id);
   return validBase(m)?placeOf(m):null;
  }
+ /** True when the system has a neutron star (alone or in a binary or trinary) or pulsar beams. */
+ static boolean hasNeutronStar(StarSystemAPI s){
+  try{
+   for(com.fs.starfarer.api.campaign.PlanetAPI star:new com.fs.starfarer.api.campaign.PlanetAPI[]{s.getStar(),s.getSecondary(),s.getTertiary()})
+    if(star!=null&&com.fs.starfarer.api.impl.campaign.ids.StarTypes.NEUTRON_STAR.equals(star.getTypeId()))return true;
+   for(com.fs.starfarer.api.campaign.CampaignTerrainAPI c:s.getTerrainCopy())if(c.getPlugin() instanceof com.fs.starfarer.api.impl.campaign.terrain.PulsarBeamTerrainPlugin)return true;
+  }catch(Throwable e){}
+  return false;
+ }
  /** How far from the base (light years) an explorer will go. */
  public List<FleetCommand.Place> exploreSystems(String baseId,float maxLY){
   List<FleetCommand.Place> out=new ArrayList<FleetCommand.Place>();
@@ -335,6 +344,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   for(StarSystemAPI s:Global.getSector().getStarSystems()){
    if(s.getId()==null||s.hasTag(Tags.THEME_HIDDEN)||s.getHyperspaceAnchor()==null)continue;
    if(Misc.getDistanceLY(from,s.getHyperspaceAnchor())>maxLY)continue;
+   if(hasNeutronStar(s))continue;// pulsar beams: autonomous fleets keep out of neutron star systems altogether
    if(sweepTargets(s.getId()).isEmpty())continue;
    near.add(s);
   }

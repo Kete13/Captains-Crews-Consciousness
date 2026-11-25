@@ -24,7 +24,7 @@ public class ExplorerFleetTests extends FleetCommandTests{
   FleetCommand.Dock d=new FleetCommand.Dock();d.ok=true;d.value=value;d.keptCredits=kept;d.stored="3 widgets";h.nextDock=d;h.arrived=true;FleetCommand.advance(1);
  }
  public static void main(String[] a)throws Exception{
-  cutMaths();creation();dockAndRest();tripLoop();tripPlanning();rangeAndShips();shopping();hazards();player();baseRules();supplies();persistenceAndWiring();
+  cutMaths();creation();dockAndRest();tripLoop();tripPlanning();rangeAndShips();shopping();hazards();unreachable();player();baseRules();supplies();persistenceAndWiring();
   System.out.println("PASS ExplorerFleetTests ("+checks+" checks)");
  }
 
@@ -168,6 +168,21 @@ static void hazards()throws Exception{
   ok(FleetHazard.along(5f,5f,5f,5f).size()==2,"a target at the start point is still tested");
   String csv=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("data/config/LunaSettings.csv")),"UTF-8");
   ok(csv.contains("kete_fc_horizonMargin,Fleet keeps clear of event horizons by (units),Int,2000"),"the event horizon limit is a setting, 2000 units by default");
+ }
+static void unreachable()throws Exception{
+  // a target the fleet keeps having to turn back from (a corona draining readiness, say) is given up, not retried until the money is gone
+  prep();sweepList=new ArrayList<String>(Arrays.asList("ent1","ent2"));Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);h.docked=true;dockWith(f,h,1000f,250f);
+  FleetCommand.advance(.5f);FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);
+  ok("sweep".equals(f.objType)&&"ent1".equals(f.legId),"on its way to the first target");
+  h.cond=new FleetDoctrine.Condition(1f,.1f,1f,1f);FleetCommand.advance(1);
+  ok(FleetCommand.RESUPPLYING.equals(f.status)&&f.legFails!=null&&f.legFails.get("ent1")==1&&"ent1".equals(f.legId),"the first time it must resupply on the way, the attempt is counted and the target kept");
+  h.cond=FleetDoctrine.Condition.FINE;h.arrived=true;h.docked=true;FleetCommand.advance(1);FleetCommand.advance(1);
+  ok("ent1".equals(f.legId)&&FleetCommand.TRAVELLING.equals(f.status),"after resupplying it tries the same target again");
+  f.nextResupply=0f;h.cond=new FleetDoctrine.Condition(1f,.1f,1f,1f);FleetCommand.advance(1);
+  ok(f.legId==null&&FleetCommand.skipped(f,"ent1")&&said(f,"Giving up on a target it has had to turn back from 2 times"),"the second time it gives that target up and says why");
+  h.cond=FleetDoctrine.Condition.FINE;h.arrived=true;h.docked=true;for(int i=0;i<4;i++){FleetCommand.advance(1);h.arrived=true;}
+  ok(!"ent1".equals(f.legId)&&f.legFails.get("ent1")>=2,"it then carries on with the rest of the sweep and does not go back for it");
+  ok(!FleetCommand.skipped(f,"ent2")&&FleetCommand.skipped(f,"ent1"),"only the unreachable target is left alone");
  }
  static void tripLoop()throws Exception{
   prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);h.docked=true;
