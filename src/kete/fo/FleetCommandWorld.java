@@ -650,6 +650,57 @@ final class FleetCommandWorld implements FleetCommand.World{
    d.keptCredits=credits;d.stored=what.toString();
    return d;
   }
+  /** Days a sweep is assumed to take once the fleet is there, for working out how many supplies a trip needs. */
+  static final float SWEEP_DAYS=10f,TRIP_MARGIN=1.25f;
+  public FleetCommand.Trip plan(String baseId,String systemId){
+   try{
+    MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);StarSystemAPI s=systemId==null?null:Global.getSector().getStarSystem(systemId);
+    if(m==null||m.getPrimaryEntity()==null||s==null||s.getHyperspaceAnchor()==null)return null;
+    FleetCommand.Trip t=new FleetCommand.Trip();
+    t.ly=Misc.getDistanceLY(m.getPrimaryEntity(),s.getHyperspaceAnchor());
+    com.fs.starfarer.api.fleet.FleetLogisticsAPI log=fleet.getLogistics();
+    t.fuel=(float)Math.ceil(t.ly*2f*log.getFuelCostPerLightYear()*TRIP_MARGIN);
+    float speed=Math.max(10f,fleet.getTravelSpeed()),secondsPerDay=Math.max(1f,Global.getSector().getClock().getSecondsPerDay());
+    t.days=Math.min(120f,t.ly*2f*Misc.getUnitsPerLightYear()/speed/secondsPerDay+SWEEP_DAYS);
+    t.supplies=(float)Math.ceil(t.days*log.getTotalSuppliesPerDay()*TRIP_MARGIN);
+    t.fuelHave=fleet.getCargo().getFuel();t.suppliesHave=fleet.getCargo().getSupplies();t.fuelCap=fleet.getCargo().getMaxFuel();
+    return t;
+   }catch(Throwable e){return null;}
+  }
+  public FleetCommand.Provision provision(String baseId,float fuelWant,float suppliesWant,float maxCredits){
+   FleetCommand.Provision out=new FleetCommand.Provision();
+   try{
+    MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);
+    CargoAPI store=null;try{store=m==null?null:Misc.getStorageCargo(m);}catch(Throwable ignored){}
+    CargoAPI cargo=fleet.getCargo();
+    float needF=Math.max(0f,Math.min(fuelWant,cargo.getMaxFuel())-cargo.getFuel()),needS=Math.max(0f,suppliesWant-cargo.getSupplies());
+    float fromF=store==null?0f:Math.min(needF,store.getFuel()),fromS=store==null?0f:Math.min(needS,store.getSupplies());
+    if(fromF>0){store.removeFuel(fromF);cargo.addFuel(fromF);}
+    if(fromS>0){store.removeSupplies(fromS);cargo.addSupplies(fromS);}
+    float remF=needF-fromF,remS=needS-fromS,bought=0f,boughtF=0f,boughtS=0f;
+    if((remF>0||remS>0)&&dockedMarket()!=null&&maxCredits>0){
+     float sp=Global.getSettings().getCommoditySpec("supplies").getBasePrice()*1.3f,fp=Global.getSettings().getCommoditySpec("fuel").getBasePrice()*1.3f;
+     float cost=remF*fp+remS*sp;float share=cost<=0f?0f:Math.min(1f,maxCredits/cost);
+     boughtF=remF*share;boughtS=remS*share;bought=cost*share;
+     if(boughtF>0)cargo.addFuel(boughtF);if(boughtS>0)cargo.addSupplies(boughtS);
+    }
+    out.spent=bought;
+    StringBuilder sb=new StringBuilder();
+    if(fromF>0||fromS>0)sb.append("took "+(int)fromF+" fuel and "+(int)fromS+" supplies from the base's storage");
+    if(bought>0){if(sb.length()>0)sb.append("; ");sb.append("bought "+(int)boughtF+" fuel and "+(int)boughtS+" supplies for "+(int)bought+" credits");}
+    out.text=sb.length()==0?"":sb+".";
+   }catch(Throwable e){}
+   return out;
+  }
+  public String storageReport(String baseId){
+   try{
+    MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);
+    CargoAPI store=null;try{store=m==null?null:Misc.getStorageCargo(m);}catch(Throwable ignored){}
+    if(store==null)return "no storage can be reached.";
+    float other=0f;for(CargoStackAPI st:store.getStacksCopy()){if(st.isNull())continue;if(st.isCommodityStack()){String id=st.getCommodityId();if(Commodities.SUPPLIES.equals(id)||Commodities.FUEL.equals(id)||Commodities.HEAVY_MACHINERY.equals(id))continue;}other+=st.getBaseValuePerUnit()*st.getSize();}
+    return (int)store.getSupplies()+" supplies, "+(int)store.getFuel()+" fuel, "+(int)store.getCommodityQuantity(Commodities.HEAVY_MACHINERY)+" heavy machinery; other goods worth about "+(int)other+" credits.";
+   }catch(Throwable e){return "unavailable.";}
+  }
   public String restock(String baseId){
    MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);
    CargoAPI store=null;try{store=m==null?null:Misc.getStorageCargo(m);}catch(Throwable ignored){}

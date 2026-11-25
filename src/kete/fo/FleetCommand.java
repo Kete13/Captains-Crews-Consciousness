@@ -52,7 +52,7 @@ public final class FleetCommand {
   public Map<String,String> shipNames=new LinkedHashMap<String,String>();
   /** Ships that left this fleet other than by rejoining (for the later recovery phase); ids and names only. */
   public Map<String,String> lostShips=new LinkedHashMap<String,String>();
-  public float budget,spent,rate,graceDay=-1,lastRemind,nextResupply,lastReheading;public boolean lowWarned;public long created;
+  public float budget,spent,rate,graceDay=-1,lastRemind,nextResupply,lastReheading;public float lastTripNote=-100f;public boolean lowWarned;public long created;
   public int missing;
   public List<Event> history=new ArrayList<Event>();
   /** The standing objective ("go" or "patrol") and what to do when it is done ("hold" or "home"). */
@@ -96,6 +96,10 @@ public final class FleetCommand {
   public Outcome(boolean done,String text,String carried){this.done=done;this.text=text;this.carried=carried;}
  }
  /** What docking at the base achieved: ok = the haul could be stored; value = what was hauled; keptCredits = the fleet's cut. */
+ /** What a trip to a system needs, against what the fleet has: fuel for the round trip and supplies for the journey and the sweep, each with a margin. */
+ public static final class Trip{public float ly,fuel,supplies,fuelHave,suppliesHave,fuelCap,days;public boolean enough(){return fuelHave>=fuel&&suppliesHave>=supplies;}}
+ /** Fuel and supplies taken to cover a trip: from the base's storage first, then bought from the purse. */
+ public static final class Provision{public float spent;public String text="";}
  public static final class Dock{public boolean ok;public float value,keptCredits;public String stored="",text="";}
  /** A place a fleet can be sent. */
  public static final class Place{
@@ -150,6 +154,12 @@ public final class FleetCommand {
   boolean returnToPlayer();
   /** At the base: unloads the haul into the base's storage, keeping the given share of its value as credits. Working stock stays aboard. */
   default Dock dock(String baseId,float cut){return new Dock();}
+  /** What a sweep of that system would cost this fleet from its base, or null when it cannot be worked out. */
+  default Trip plan(String baseId,String systemId){return null;}
+  /** Brings fuel and supplies up to what a trip needs: from the base's storage, then from the purse (at most maxCredits). */
+  default Provision provision(String baseId,float fuel,float supplies,float maxCredits){return new Provision();}
+  /** One line on what the base's storage holds, for the fleet log. */
+  default String storageReport(String baseId){return "";}
   /** At the base: takes supplies, fuel and heavy machinery from the base's storage up to what the fleet should keep aboard. Returns a report line, or "". */
   default String restock(String baseId){return "";}
  }
@@ -856,12 +866,32 @@ public final class FleetCommand {
   }
   List<Place> systems=world.exploreSystems(f.baseId);Place pick=null;
   if(systems!=null)for(Place p:systems){Float until=f.avoid==null?null:f.avoid.get(p.id);if(until==null||until<=now()){pick=p;break;}}
+  String plan="";
+  if(pick!=null){// can it get there, do the work and get back? Nearest first: if the nearest cannot be afforded, nothing farther can
+   Trip tr=h.plan(f.baseId,pick.id);
+   if(tr!=null&&!tr.enough()&&tr.fuel<=tr.fuelCap){
+    Provision pv=h.provision(f.baseId,tr.fuel,tr.supplies,f.purse*BASE_SPEND);
+    if(pv!=null){f.purse=Math.max(0,f.purse-pv.spent);f.spent+=pv.spent;if(pv.text!=null&&!pv.text.isEmpty())report(f,"Preparing for "+pick.name+": "+pv.text);}
+    tr=h.plan(f.baseId,pick.id);
+   }
+   if(tr!=null){
+    plan=" Trip plan: "+Math.round(tr.ly*10f)/10f+" LY away; fuel needed about "+(int)Math.ceil(tr.fuel)+" (aboard "+(int)tr.fuelHave+"), supplies about "+(int)Math.ceil(tr.supplies)+" (aboard "+(int)tr.suppliesHave+"); purse "+(int)f.purse+" credits.";
+    if(tr.fuel>tr.fuelCap){
+     if(now()-f.lastTripNote>=REMIND_DAYS){f.lastTripNote=now();report(f,pick.name+" is too far for this fleet's fuel tanks (it would need about "+(int)Math.ceil(tr.fuel)+" fuel for the round trip, the tanks hold "+(int)tr.fuelCap+"). It will not go."+plan);}
+     f.restUntil=now()+IDLE_DAYS;return;
+    }
+    if(!tr.enough()){
+     if(now()-f.lastTripNote>=REMIND_DAYS){f.lastTripNote=now();report(f,"Not setting out for "+pick.name+": it does not have enough "+(tr.fuelHave<tr.fuel?"fuel":"supplies")+" for the trip and back."+plan+" Base storage: "+h.storageReport(f.baseId)+" Stock the base's storage with fuel and supplies, or let the purse grow.");}
+     f.restUntil=now()+1f;return;
+    }
+   }
+  }
   if(pick==null){
    if(!f.noTargets){f.noTargets=true;report(f,"Nothing left to explore within reach of "+f.baseName+" that is safe to visit. It waits at the base and looks again every "+(int)IDLE_DAYS+" days.");}
    f.restUntil=now()+IDLE_DAYS;return;
   }
   f.noTargets=false;
-  if(beginSweep(f,h,pick.id,pick.name)){f.phase="out";report(f,"Setting out from "+f.baseName+" to explore "+pick.name+".");}
+  if(beginSweep(f,h,pick.id,pick.name)){f.phase="out";report(f,"Setting out from "+f.baseName+" to explore "+pick.name+"."+plan);}
   else f.restUntil=now()+IDLE_DAYS;
  }
  /** At the base: unload, take the fleet's cut, restock from storage, buy the rest from the purse, then rest. */
@@ -877,6 +907,7 @@ public final class FleetCommand {
   }else sb.append(" "+(d.text==null||d.text.isEmpty()?"The haul could not be stored, so the fleet keeps carrying it.":d.text));
   String drew=h.restock(f.baseId);if(drew!=null&&!drew.isEmpty())sb.append(" "+drew);
   if(f.purse>0&&h.docked()){float spent=h.resupply(f.purse*BASE_SPEND);if(spent>0){f.purse=Math.max(0,f.purse-spent);f.spent+=spent;sb.append(" Bought supplies and repairs for "+(int)spent+" credits from its purse.");}}
+  sb.append(" Purse: "+(int)f.purse+" credits (earned "+(int)f.earned+" in all, kept "+(int)f.kept+", spent "+(int)f.spent+"). Base storage: "+h.storageReport(f.baseId));
   f.phase="rest";f.restUntil=now()+REST_DAYS;f.lastRemind=now();
   if(f.standDown)sb.append(" Standing down: it will wait here until you tell it to resume.");
   report(f,sb.toString());

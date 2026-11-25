@@ -24,7 +24,7 @@ public class ExplorerFleetTests extends FleetCommandTests{
   FleetCommand.Dock d=new FleetCommand.Dock();d.ok=true;d.value=value;d.keptCredits=kept;d.stored="3 widgets";h.nextDock=d;h.arrived=true;FleetCommand.advance(1);
  }
  public static void main(String[] a)throws Exception{
-  cutMaths();creation();dockAndRest();tripLoop();player();baseRules();supplies();persistenceAndWiring();
+  cutMaths();creation();dockAndRest();tripLoop();tripPlanning();player();baseRules();supplies();persistenceAndWiring();
   System.out.println("PASS ExplorerFleetTests ("+checks+" checks)");
  }
 
@@ -84,6 +84,26 @@ public class ExplorerFleetTests extends FleetCommandTests{
   ok(f.trips==0&&f.purse==0&&said(f,"keeps carrying")&&"rest".equals(f.phase),"a base that cannot store leaves the haul aboard and says so");
  }
 
+ static FleetCommand.Trip trip(float ly,float fuel,float sup,float fuelHave,float supHave,float cap){FleetCommand.Trip t=new FleetCommand.Trip();t.ly=ly;t.fuel=fuel;t.supplies=sup;t.fuelHave=fuelHave;t.suppliesHave=supHave;t.fuelCap=cap;return t;}
+ static void tripPlanning()throws Exception{
+  // enough aboard: it goes, and says what it worked out
+  prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);h.docked=true;dockWith(f,h,1000f,250f);
+  h.nextTrip=trip(8f,100f,60f,150f,90f,400f);FleetCommand.advance(.5f);FleetCommand.advance(1);
+  ok("sweep".equals(f.objType)&&said(f,"Trip plan: 8.0 LY away; fuel needed about 100 (aboard 150), supplies about 60 (aboard 90)"),"with enough aboard it sets out and logs the trip plan with fuel, supplies and purse");
+  ok(said(f,"Purse: ")&&said(f,"Base storage: storage ok"),"the dock report shows the purse and what the base's storage holds");
+  // short of fuel but the base can make it up: it provisions, then goes
+  prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;dockWith(f,h,1000f,250f);
+  h.nextTrip=trip(8f,100f,60f,20f,90f,400f);h.provisionFuel=90f;h.provisionSpend=40f;float purse=f.purse;FleetCommand.advance(.5f);FleetCommand.advance(1);
+  ok(h.provisions>=1&&"sweep".equals(f.objType)&&said(f,"Preparing for Sys A: took fuel from storage")&&f.purse==purse-40f,"short of fuel it draws from storage and the purse first, and then sets out");
+  // cannot be made up: it stays home, says why, and does not go
+  prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;dockWith(f,h,1000f,250f);
+  h.nextTrip=trip(8f,100f,60f,20f,90f,400f);FleetCommand.advance(.5f);FleetCommand.advance(1);
+  ok(f.objType==null&&"rest".equals(f.phase)&&said(f,"Not setting out for Sys A: it does not have enough fuel for the trip and back")&&said(f,"Base storage: storage ok"),"if it still lacks fuel it does not set out, and the log says what is missing and what the base holds");
+  // too far for the tanks, ever
+  prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;dockWith(f,h,1000f,250f);
+  h.nextTrip=trip(30f,500f,60f,20f,90f,400f);FleetCommand.advance(.5f);FleetCommand.advance(1);
+  ok(f.objType==null&&said(f,"too far for this fleet's fuel tanks"),"a system beyond what the tanks can hold is refused with a reason");
+ }
  static void tripLoop()throws Exception{
   prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);h.docked=true;
   dockWith(f,h,1000f,250f);

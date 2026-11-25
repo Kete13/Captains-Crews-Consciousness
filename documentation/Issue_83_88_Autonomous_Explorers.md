@@ -27,6 +27,11 @@ All of these are **orders** and follow the existing comms rules (delay, held whi
 - **Reputation:** an Explorer only scouts, salvages unguarded entities and surveys, so it has no faction effect. Reputation rules are left for the Privateer and Autotrader roles.
 - **Rejoin:** the ships return and what is left of the purse is handed to you; cargo still aboard comes with them.
 
+- Trip check before setting out: for the nearest system it would explore, the fleet works out the round trip. Fuel is the distance in light years, there and back, times the fleet's own fuel cost per light year, plus 25 percent. Supplies are the fleet's daily upkeep over the travel days and an assumed 10-day sweep, plus 25 percent. If it is short it first takes the difference from the base's storage, then buys it from its purse (at most half the purse). If it is still short it does not set out, says what is missing and what the base holds, and tries again the next day. A system that would need more fuel than the tanks can hold is refused with a reason. Nearest first: if the nearest cannot be afforded, nothing farther can.
+- Sweep targets more than 60000 units from a system's centre are ignored, and a fleet already heading for one drops it. (A save showed a fleet flying to a station 1.5 million units out.)
+- The fleet log now records the trip plan on setting out (distance, fuel and supplies needed against aboard, purse) and, on every docking, the purse (earned, kept, spent) and what the base's storage holds (supplies, fuel, heavy machinery and the value of other goods).
+- Fleets and black holes, neutron stars: nothing special. Event horizons, coronas and pulsar beams drain combat readiness for ships inside them; the fleet only reacts through the usual readiness doctrine.
+
 ## Not in this change
 Autotrader and Privateer roles; hero-captain-specific eligibility, skills or personality effects on the share; a player-set risk appetite beyond the existing doctrine; selling recovered ships into base storage (recovered ships join the fleet); a configurable explore radius; reputation. No existing prepaid fleets needed migrating (none exist); saves without the new fields load as directed fleets.
 
