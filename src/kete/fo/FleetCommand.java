@@ -905,15 +905,20 @@ public final class FleetCommand {
   * Every choice is written to the fleet log with the reason for each candidate.
   */
  static void privateerTick(Fleet f,Handle h){
-  float limit=FleetBounty.limit(FleetDoctrine.retreatRatio(h.personality()));
-  List<FleetBounty.Target> ts=h.bounties(f.baseId,h.rangeLY());
-  FleetBounty.Target t=FleetBounty.choose(ts,limit);
+  float limit=FleetBounty.limit(FleetDoctrine.retreatRatio(h.personality())),range=h.rangeLY();
+  List<FleetBounty.Target> ts=h.bounties(f.baseId,range*FleetBounty.LOOK_FACTOR);
+  FleetBounty.Target t=FleetBounty.choose(ts,limit,range);
   if(t==null){
-   if(!f.noTargets){f.noTargets=true;log(f,FleetBounty.describe(ts,limit,null));report(f,"No bounty worth taking is on offer within reach of "+f.baseName+". It waits at the base and looks again every "+(int)IDLE_DAYS+" days.");}
+   int need=FleetBounty.shortfall(ts,limit,range);
+   if(!f.noTargets){
+    f.noTargets=true;log(f,FleetBounty.describe(ts,limit,range,null));
+    report(f,"No bounty worth taking is within its means at "+f.baseName+(need==FleetShopping.POWER?": the ones worth having are too strong for it":need==FleetShopping.RANGE?": the ones worth having are beyond its range":"")+". "+(need==FleetShopping.NONE?"It waits at the base and looks again every "+(int)IDLE_DAYS+" days.":"It will try to buy "+FleetShopping.needName(need)+" and looks again every "+(int)IDLE_DAYS+" days."));
+   }
+   shopFor(f,h,need);// a bounty it cannot reach or beat is a reason to buy range or power
    f.restUntil=now()+IDLE_DAYS;return;
   }
   f.noTargets=false;
-  log(f,FleetBounty.describe(ts,limit,t));
+  log(f,FleetBounty.describe(ts,limit,range,t));
   if(!h.chase(t.id)){f.restUntil=now()+1f;return;}
   f.objType="bounty";f.objId=t.id;f.objName=t.name;f.bountyName=t.name;f.bountyReward=t.reward;f.bountyDays=0;f.phase="out";f.status=TRAVELLING;f.destId=null;f.destName=null;
   report(f,"Setting out from "+f.baseName+" to hunt "+t.name+" for a bounty of "+(int)t.reward+" credits (its strength is "+Math.round(t.ratio*100)+"% of the fleet's).");
@@ -955,8 +960,11 @@ public final class FleetCommand {
   if(now()<f.nextShopping)return;
   int recent=0;
   if(f.retreatDays!=null){for(java.util.Iterator<Float> it=f.retreatDays.iterator();it.hasNext();){if(now()-it.next()>FleetShopping.RETREAT_DAYS)it.remove();else recent++;}}
-  int need=FleetShopping.need(f.role,outOfTargets,f.lastFullness,recent);
-  if(need==FleetShopping.NONE)return;
+  shopFor(f,h,FleetShopping.need(f.role,outOfTargets,f.lastFullness,recent));
+ }
+ /** Buys (or swaps for) the ship that best answers the need, if the purse allows. */
+ static void shopFor(Fleet f,Handle h,int need){
+  if(need==FleetShopping.NONE||now()<f.nextShopping)return;
   f.nextShopping=now()+SHOP_DAYS;
   List<FleetShopping.Candidate> offers=h.offers(f.baseId,h.rangeLY());
   int held=(f.salvaged==null?0:f.salvaged.size())+(f.forSale==null?0:f.forSale.size());

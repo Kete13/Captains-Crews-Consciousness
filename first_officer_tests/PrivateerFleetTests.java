@@ -13,7 +13,7 @@ public class PrivateerFleetTests extends ExplorerFleetTests{
   FleetCommand.Fleet f=privateer(a1);H h=live.get(f.id);h.docked=true;h.arrived=true;FleetCommand.advance(1);f.restUntil=0;out[0]=h;return f;
  }
  public static void main(String[] a)throws Exception{
-  rules();hunt();losses();safety();creationAndWiring();
+  rules();hunt();losses();shopping();safety();creationAndWiring();
   System.out.println("PASS PrivateerFleetTests ("+checks+" checks)");
  }
  static boolean queued(FleetCommand.Fleet f,String part){for(FleetCommand.Msg m:f.outbox)if(m.text!=null&&m.text.contains(part))return true;return said(f,part);}
@@ -75,11 +75,30 @@ public class PrivateerFleetTests extends ExplorerFleetTests{
   // nothing to hunt
   quiet();a1=add("A");f=ready(a1,hs);h=hs[0];h.bountyList=new ArrayList<FleetBounty.Target>(Arrays.asList(t("big",90000f,3f,1f)));
   FleetCommand.advance(1);
-  ok(f.objType==null&&f.noTargets&&h.chases==0&&said(f,"too strong")&&said(f,"No bounty worth taking"),"a bounty it cannot beat is refused, and the log says why");
+  ok(f.objType==null&&f.noTargets&&h.chases==0&&said(f,"too strong")&&queued(f,"No bounty worth taking"),"a bounty it cannot beat is refused, and the log says why");
   int k=f.history.size();FleetCommand.advance(1);ok(f.history.size()==k,"and it does not repeat itself");
   // chase refused by the game
   quiet();a1=add("A");f=ready(a1,hs);h=hs[0];h.chaseFails=true;h.bountyList=new ArrayList<FleetBounty.Target>(Arrays.asList(t("t1",20000f,.4f,2f)));FleetCommand.advance(1);
   ok(f.objType==null&&f.restUntil>FleetCommand.now(),"if the target cannot be chased it stays home and tries again later");
+ }
+ static void shopping()throws Exception{
+  float limit=FleetBounty.limit(1f);
+  List<FleetBounty.Target> strong=Arrays.asList(t("big",90000f,3f,1f)),far=Arrays.asList(t("far",30000f,.3f,30f)),none=Arrays.asList(t("pittance",100f,.2f,1f));
+  ok(FleetBounty.shortfall(strong,limit,10f)==FleetShopping.POWER&&FleetBounty.shortfall(far,limit,10f)==FleetShopping.RANGE&&FleetBounty.shortfall(none,limit,10f)==FleetShopping.NONE&&FleetBounty.shortfall(new ArrayList<FleetBounty.Target>(),limit,10f)==FleetShopping.NONE,"it knows whether it lacks power, lacks range or just has nothing worth taking");
+  ok(FleetBounty.refusal(t("far",30000f,.3f,30f),limit,10f).contains("out of reach")&&FleetBounty.choose(far,limit,10f)==null&&FleetBounty.choose(far,limit,40f)!=null,"a target beyond the range is refused with the distances, and taken once the range allows");
+  // a bounty beyond its range: it buys range with its purse
+  quiet();Man a1=add("A");H[] hs=new H[1];FleetCommand.Fleet f=ready(a1,hs);H h=hs[0];f.purse=400000;
+  h.rangeNow=10f;h.bountyList=new ArrayList<FleetBounty.Target>(far);h.offerList=new ArrayList<FleetShopping.Candidate>(Arrays.asList(cand("tanker",500f,100f,0f,false,50000f,2000f,500f)));h.nextBought=new FleetCommand.Bought();h.nextBought.id="b1";h.nextBought.name="Long Haul";h.nextBought.hull="Tanker";
+  FleetCommand.advance(1);
+  ok(h.buys==1&&f.shipsBought==1&&f.noTargets&&f.objType==null&&queued(f,"beyond its range")&&queued(f,"Bought Long Haul"),"with a bounty beyond its range and money in the purse, it buys a ship for range and says so");
+  // too strong: it buys power
+  quiet();a1=add("A");f=ready(a1,hs);h=hs[0];f.purse=400000;h.bountyList=new ArrayList<FleetBounty.Target>(strong);h.offerList=new ArrayList<FleetShopping.Candidate>(Arrays.asList(cand("cruiser",50f,50f,500f,true,80000f,4000f,900f)));h.nextBought=new FleetCommand.Bought();h.nextBought.id="b2";h.nextBought.name="Big Stick";h.nextBought.hull="Cruiser";
+  FleetCommand.advance(1);
+  ok(h.buys==1&&queued(f,"too strong for it")&&queued(f,"Bought Big Stick")&&queued(f,"military power"),"with bounties too strong for it, it buys military power");
+  // nothing worth having: it does not spend
+  quiet();a1=add("A");f=ready(a1,hs);h=hs[0];f.purse=400000;h.bountyList=new ArrayList<FleetBounty.Target>(none);h.offerList=new ArrayList<FleetShopping.Candidate>(Arrays.asList(cand("cruiser",50f,50f,500f,true,80000f,4000f,900f)));
+  FleetCommand.advance(1);
+  ok(h.buys==0&&f.noTargets,"with nothing worth taking on offer it just waits and keeps its money");
  }
  static void safety()throws Exception{
   quiet();Man a1=add("A");H[] hs=new H[1];

@@ -26,11 +26,32 @@ public final class FleetBounty{
   public Target(String id,String name,String faction,float reward,float ratio,float ly){this.id=id;this.name=name;this.faction=faction;this.reward=reward;this.ratio=ratio;this.ly=ly;}
  }
 
+ /** How far past its range the fleet looks for bounties, so it knows when more range would open some up. */
+ public static final float LOOK_FACTOR=3f;
+ /**
+  * What the fleet is short of when it took nothing: POWER if a bounty worth having is too strong for it, otherwise RANGE if one is out of reach.
+  * Returns FleetShopping.NONE when there is simply nothing worth having on offer.
+  */
+ public static int shortfall(List<Target> targets,float limit,float range){
+  boolean far=false;
+  if(targets==null)return FleetShopping.NONE;
+  for(Target t:targets){
+   if(t.reward<MIN_REWARD)continue;
+   if(t.ratio>limit)return FleetShopping.POWER;
+   if(t.ly>range)far=true;
+  }
+  return far?FleetShopping.RANGE:FleetShopping.NONE;
+ }
  /** The highest target-to-fleet strength ratio the fleet will take on. */
  public static float limit(float retreatRatio){return retreatRatio*ACCEPT_SHARE;}
 
  /** Why a target is not taken, or null when it is acceptable. */
  public static String refusal(Target t,float limit){
+  return refusal(t,limit,Float.MAX_VALUE);
+ }
+ /** As above, also refusing a target beyond the fleet's range (in light years from the base). */
+ public static String refusal(Target t,float limit,float range){
+  if(t.ly>range)return "out of reach: "+Math.round(t.ly)+" ly from the base against a range of "+Math.round(range)+" ly";
   if(t.ratio>limit)return "too strong: "+pct(t.ratio)+" of the fleet's strength against a limit of "+pct(limit);
   if(t.reward<MIN_REWARD)return "the reward of "+Math.round(t.reward)+" is under the "+Math.round(MIN_REWARD)+" minimum";
   return null;
@@ -39,10 +60,13 @@ public final class FleetBounty{
 
  /** The best acceptable target: the largest reward per (2 + light years from the base). Null when none is acceptable. */
  public static Target choose(List<Target> targets,float limit){
+  return choose(targets,limit,Float.MAX_VALUE);
+ }
+ public static Target choose(List<Target> targets,float limit,float range){
   Target best=null;float bestScore=0;
   if(targets==null)return null;
   for(Target t:targets){
-   if(refusal(t,limit)!=null)continue;
+   if(refusal(t,limit,range)!=null)continue;
    float score=t.reward/(2f+t.ly);
    if(best==null||score>bestScore){best=t;bestScore=score;}
   }
@@ -51,6 +75,9 @@ public final class FleetBounty{
 
  /** The decision log entry: what was on offer, the limit applied, the chosen target and why each of the others was refused or passed over. */
  public static String describe(List<Target> targets,float limit,Target chosen){
+  return describe(targets,limit,Float.MAX_VALUE,chosen);
+ }
+ public static String describe(List<Target> targets,float limit,float range,Target chosen){
   StringBuilder sb=new StringBuilder("Bounty decision: a target is only taken if its strength is at most "+pct(limit)+" of the fleet's (75% of this commander's retreat point) and it pays at least "+Math.round(MIN_REWARD)+"; of those, the best reward for the distance wins. ");
   if(targets==null||targets.isEmpty())return sb.append("No bounties are on offer within reach of the base.").toString();
   List<Target> sorted=new ArrayList<Target>(targets);
@@ -58,7 +85,7 @@ public final class FleetBounty{
   int n=0;
   for(Target t:sorted){
    if(n++>=LISTED){sb.append(" (and "+(sorted.size()-LISTED)+" more not listed)");break;}
-   String why=refusal(t,limit);
+   String why=refusal(t,limit,range);
    sb.append(n==1?"":"; ").append(t.name).append(" (").append(t.faction==null?"":t.faction+", ").append("reward ").append(Math.round(t.reward)).append(", strength ").append(pct(t.ratio)).append(", ").append(Math.round(t.ly)).append(" ly): ")
      .append(t==chosen?"TAKEN":why!=null?"refused, "+why:"acceptable but a better one was taken");
   }

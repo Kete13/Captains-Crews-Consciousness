@@ -108,7 +108,9 @@ In the game, `FleetCommandWorld.Handle` supplies `bounties`, `chase` and `bounty
 
 A hunt (`objType` "bounty") ends in a win (paid), a target that is gone (nothing paid), 25 days without catching it, a retreat (the hunt is abandoned) or a recall order. After a resupply it resumes the chase if the target is still alive. After a win, if the system holds anything a sweep would visit (the derelicts and debris the battle left, and anything else salvageable there), the privateer sweeps that system with the Explorer's salvage rules and decision logging before heading home; unloading, selling and storing at the base work as for an Explorer. New fleet fields: `bountyName`, `bountyReward`, `bountyDays`, `bounties`.
 
+Buying: when it takes nothing, `FleetBounty.shortfall` says whether it lacks power (a bounty of at least the minimum reward is too strong), range (one is beyond the fleet's range; bounties are listed out to 3 times the range so these are visible) or neither, and the fleet shops for that need with its purse through the usual ship-buying rules (including swaps when full).
+
 Not covered: system bounties, mission bounties and pirate system bounties. Not yet played in the game.
 
-Tests: `PrivateerFleetTests` (52 checks) with the Fleet Command fakes.
+Tests: `PrivateerFleetTests` (60 checks) with the Fleet Command fakes.
 
