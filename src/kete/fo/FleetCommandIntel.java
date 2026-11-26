@@ -137,7 +137,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
     t.addButton("Recall to base and stand down","fc:recall:"+f.id,330,22,2);
     t.addButton(f.standDown?"Resume "+(FleetCommand.TRADER.equals(f.role)?"trading":"exploring"):"Stand down at your next visit to the base","fc:standdown:"+f.id,330,22,2);
     t.addButton("Move base... ("+(f.baseName==null?"none":f.baseName)+")","fc:base:"+f.id,330,22,2);
-    t.addButton("Fleet keeps "+Math.round(f.cut*100)+"% of earnings (change)","fc:cut:"+f.id,330,22,2);
+    t.addButton("Fleet keeps "+Math.round(f.cut*100)+"% of "+(FleetCommand.TRADER.equals(f.role)?"profit":"earnings")+" (change)","fc:cut:"+f.id,330,22,2);
     t.addButton("Give 50,000","fc:purse50000:"+f.id,110,22,6);t.addButton("Give 100,000","fc:purse100000:"+f.id,110,22,2);t.addButton("Give 200,000","fc:purse200000:"+f.id,110,22,2);
    }
    if(FleetCommand.canReabsorb(f))t.addButton("Rejoin my fleet","fc:rejoin:"+f.id,170,22,2);

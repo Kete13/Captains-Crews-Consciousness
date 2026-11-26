@@ -466,7 +466,7 @@ public final class FleetCommand {
    f.baseId=b.id;f.baseName=b.name;f.homeId=b.id;f.homeName=b.name;f.baseLost=false;f.objType=null;f.objId=null;f.objName=null;f.queue=null;f.legId=null;
    startRecall(f,h,"New base: "+b.name+".");
   }else if("cut".equals(o.type)){
-   f.cut=FleetBase.clampCut(o.amount);report(f,"New terms: the fleet keeps "+Math.round(f.cut*100)+"% of what it finds.");
+   f.cut=FleetBase.clampCut(o.amount);report(f,"New terms: the fleet keeps "+Math.round(f.cut*100)+"% of "+(TRADER.equals(f.role)?"its trading profit.":"what it finds."));
   }else if("standdown".equals(o.type)){
    f.standDown="1".equals(o.a);f.noTargets=false;if(!f.standDown&&f.restUntil>now())f.restUntil=now();
    report(f,f.standDown?"Standing down at the base. It will not set out until told to resume.":"Resuming exploration.");
@@ -499,7 +499,7 @@ public final class FleetCommand {
  public static String setCut(String fleetId,float cut){
   Fleet f=get(fleetId);String e=gate(f);if(e!=null)return e;
   if(!f.auto())return "Only autonomous fleets keep a share.";
-  float c=FleetBase.clampCut(cut);return issue(f,"cut",null,null,"keep "+Math.round(c*100)+"% of earnings",c);
+  float c=FleetBase.clampCut(cut);return issue(f,"cut",null,null,"keep "+Math.round(c*100)+"% of "+(TRADER.equals(f.role)?"profit":"earnings"),c);
  }
  /** Autonomous fleets: stand down at the base (true) or resume exploring (false). */
  public static String standDown(String fleetId,boolean down){
@@ -607,7 +607,7 @@ public final class FleetCommand {
  /** The fleet's money as the player may know it: live when in contact, otherwise from the last report. */
  public static String fundsText(Fleet f){
   boolean up=FleetComms.CONNECTED.equals(f.link)||!f.known.any;float purse=up?f.purse:f.known.budget;
-  return "own purse "+(int)purse+" credits, keeps "+Math.round(f.cut*100)+"% of earnings"+(up?"":" at last report");
+  return "own purse "+(int)purse+" credits, keeps "+Math.round(f.cut*100)+"% of "+(TRADER.equals(f.role)?"profit":"earnings")+(up?"":" at last report");
  }
  /** Risk, retreat and resupply. The same rules apply whatever the link state: being cut off never raises the risk taken. */
  static void doctrine(Fleet f,Handle h,float days){
