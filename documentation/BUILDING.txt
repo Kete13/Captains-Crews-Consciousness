@@ -21,7 +21,7 @@ java -cp "$STARSECTOR_CORE/*:build/classes:build/tests" kete.fo.<Suite>
 
 The run_*.sh scripts in first_officer_tests/ build and run the active groups (Command Crew, dossier stories, familiarity, mission restart).
 Some older suites no longer compile against the current code; the active ones are FleetCommandTests,
-CommandOnlyPortraitTests and ShipSystemAiTests. validation/check_mission_resources.py checks mission resources.
+CommandOnlyPortraitTests and ShipSystemAiTests.
 The older HeroTests/RecruitmentTests sources and the per-release validation reports were removed in issue #90
 (they remain in git history).
 

@@ -1,7 +1,0 @@
-SILENT BEARINGS
-
-Sevrin Vale's Dead Reckoning faces an Eagle cruiser and a pair of frigates. Use phase cloak to cross their firing lanes, isolate the escorts and create openings for the Doom's mines.
-
-Silent Running reduces phase-cloak upkeep flux by 25 percent and increases peak performance time by 20 percent. Activation cost, phase time flow and mine damage remain unchanged.
-
-Objective: defeat the opposing fleet. Refit is available before starting.

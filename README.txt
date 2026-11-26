@@ -85,14 +85,6 @@ heroes currently in your fleet or storage are marked as acquired. The old
 once-issued ledger no longer prevents missed ships appearing again. Previously
 checked fleets are not rerolled. If a hero was acquired and completely lost
 before this update, 0.1.0 did not record that history, so it cannot be inferred.
-
-QUICK TEST
-Open Missions from the main menu and select any of the nine 'Hero Hull:' missions.
-Each fields its hero in a distinct asymmetrical encounter, sometimes with support,
-with refit available beforehand.
-These are test encounters, not balanced story missions.
-A tenth mission, 'Hero Hulls: The Broken Chain', fields Bloodhound and Headsman
-together to demonstrate their 1200-unit Hunting Pair bonus.
 The new ships are individually eligible under the existing rare-fleet/derelict
 rules; the campaign does not force the two hunters to appear together.
 
