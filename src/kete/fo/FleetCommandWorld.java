@@ -522,7 +522,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   /** Takes the intact ships of a derelict into the fleet, once. Condition decides how many D-mods they come with. */
   private FleetCommand.Outcome recoverShips(SectorEntityToken e,List<ShipRecoverySpecial.PerShipData> hulls,List<String> held){
    e.getMemoryWithoutUpdate().set(DONE_KEY,true);// flagged first: the ships can only ever be taken once
-   FleetCommand.Outcome o=new FleetCommand.Outcome(true,"",null);StringBuilder names=new StringBuilder(),scrap=new StringBuilder(),reasons=new StringBuilder();int n=0,gone=0;
+   FleetCommand.Outcome o=new FleetCommand.Outcome(true,"",null);StringBuilder names=new StringBuilder(),scrap=new StringBuilder();List<String> decisions=new ArrayList<String>();int n=0,gone=0;
    // An autonomous fleet weighs each ship against the ships it already has (held = ships it carries as stock, not counted).
    float sif=0f;
    if(held!=null){List<Float> values=new ArrayList<Float>();for(FleetMemberAPI m:fleet.getFleetData().getMembersListCopy())if(!m.isFighterWing()&&!held.contains(m.getId()))values.add(m.getBaseValue());sif=FleetSalvage.median(values);}
@@ -534,7 +534,7 @@ final class FleetCommandWorld implements FleetCommand.World{
     int dmods=d.condition==null?2:d.condition==ShipRecoverySpecial.ShipCondition.PRISTINE?0:d.condition==ShipRecoverySpecial.ShipCondition.GOOD?1:d.condition==ShipRecoverySpecial.ShipCondition.AVERAGE?2:d.condition==ShipRecoverySpecial.ShipCondition.BATTERED?3:4;
     if(d.addDmods||dmods>0)try{com.fs.starfarer.api.impl.campaign.DModManager.addDMods(member,true,dmods,new Random(e.getId().hashCode()+n+gone));member.updateStats();}catch(Throwable ignored){}
     String what=held==null||sif<=0f?FleetSalvage.STORE:FleetSalvage.decide(member.getBaseValue(),pristine,sif);
-    if(held!=null)reasons.append(reasons.length()==0?"":" ").append(FleetSalvage.describe(member.getShipName()+" ("+member.getHullSpec().getHullNameWithDashClass()+")",member.getBaseValue(),pristine,sif,what));
+    if(held!=null)decisions.add(FleetSalvage.describe(member.getShipName()+" ("+member.getHullSpec().getHullNameWithDashClass()+")",member.getBaseValue(),pristine,sif,what));
     if(FleetSalvage.SCRAP.equals(what)){
      // Not worth a place in the hold: the hull stays, and the derelict is salvaged the way the game does it.
      gone++;scrap.append(scrap.length()==0?"":", ").append(member.getShipName()).append(" (").append(member.getHullSpec().getHullNameWithDashClass()).append(")");
@@ -546,16 +546,17 @@ final class FleetCommandWorld implements FleetCommand.World{
     names.append(n++==0?"":", ").append(member.getShipName()).append(" (").append(member.getHullSpec().getHullNameWithDashClass()).append(")").append(held==null?"":FleetSalvage.SELL.equals(what)?" to sell":" to keep");
    }
    String got=null,why[]=new String[1];
-   if(gone>0){CargoAPI loot=gameSalvage(e,why);if(loot!=null){got=describe(loot);fleet.getCargo().addAll(loot);}}
+   if(gone>0){CargoAPI loot=gameSalvage(e,why);if(loot!=null){got=describe(loot);fleet.getCargo().addAll(loot);}
+    decisions.add("Salvage of "+e.getName()+" (the game's own salvage, used for ships not worth carrying): "+(got!=null?"taken aboard: "+got+".":"not done because "+why[0]+"."));}
    if(n==0&&gone>0&&got==null){// nothing recovered and the game salvage was out of reach: leave the derelict as it was
     e.getMemoryWithoutUpdate().unset(DONE_KEY);e.getMemoryWithoutUpdate().set(SCOUTED_KEY,true);
-    FleetCommand.Outcome left=new FleetCommand.Outcome(false,"Scouted "+e.getName()+". Not worth recovering as a hull, and "+why[0]+", so it was left as it was."+(reasons.length()==0?"":" "+reasons),null);
+    FleetCommand.Outcome left=new FleetCommand.Outcome(false,"Scouted "+e.getName()+". Not worth recovering as a hull, and "+why[0]+", so it was left as it was.",null);left.decisions.addAll(decisions);left.decisions.add("The derelict "+e.getName()+" was left as it was, with nothing taken: every ship was below the bar for carrying and the game salvage could not be done. The fleet will not try it again.");
     left.request=e.getName()+" in "+(e.getContainingLocation()==null||e.getContainingLocation().getName()==null?"deep space":e.getContainingLocation().getName())+" ("+why[0]+")";left.requestId=e.getId();
     return left;
    }
    if(!e.hasTag(Tags.SALVAGE_ENTITY_NO_REMOVE))Misc.fadeAndExpire(e);
-   String text=n+gone==0?"The derelict had nothing left to take.":(n>0?"Recovered "+names+" from "+e.getName()+", in poor repair.":"")+(gone>0?(n>0?" ":"")+"Salvaged "+scrap+" instead of recovering it, not worth carrying as a hull"+(got!=null?": "+got+".":" ("+why[0]+").").toString():"")+(reasons.length()==0?"":" "+reasons);
-   FleetCommand.Outcome r=new FleetCommand.Outcome(true,text,got);r.scrapped=gone;r.ships.addAll(o.ships);return r;
+   String text=n+gone==0?"The derelict had nothing left to take.":(n>0?"Recovered "+names+" from "+e.getName()+", in poor repair.":"")+(gone>0?(n>0?" ":"")+"Salvaged "+scrap+" instead of recovering it, not worth carrying as a hull"+(got!=null?": "+got+".":" ("+why[0]+").").toString():"")+"";
+   FleetCommand.Outcome r=new FleetCommand.Outcome(true,text,got);r.decisions.addAll(decisions);r.scrapped=gone;r.ships.addAll(o.ships);return r;
   }
   static String describe(CargoAPI loot){
    int stacks=0;StringBuilder sb=new StringBuilder();

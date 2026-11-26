@@ -101,7 +101,7 @@ public final class FleetCommand {
  }
  /** What a visit achieved: done = the target was resolved (and cannot be again); carried = what the fleet now carries. */
  public static final class Outcome{
-  public final boolean done;public final String text,carried;public int scrapped;public String shipId,shipName,request,requestId;public List<String[]> ships=new ArrayList<String[]>();
+  public final boolean done;public final String text,carried;public int scrapped;public List<String> decisions=new ArrayList<String>();public String shipId,shipName,request,requestId;public List<String[]> ships=new ArrayList<String[]>();
   public Outcome(boolean done,String text,String carried){this.done=done;this.text=text;this.carried=carried;}
  }
  /** What docking at the base achieved: ok = the haul could be stored; value = what was hauled; keptCredits = the fleet's cut. */
@@ -680,6 +680,7 @@ public final class FleetCommand {
  /** Adds what a visit brought: cargo noted for the report, and any ships taken into the fleet. */
  static void absorb(Fleet f,Outcome o){
   if(o==null)return;
+  for(String d:o.decisions)log(f,d);
   if(o.carried!=null&&!o.carried.isEmpty())f.carried=(f.carried==null||f.carried.isEmpty()?"":f.carried+"; ")+o.carried;
   f.shipsScrapped+=o.scrapped;
   for(String[] s:o.ships){f.shipIds.add(s[0]);f.shipNames.put(s[0],s[1]);f.shipsTaken++;if(f.auto()){
