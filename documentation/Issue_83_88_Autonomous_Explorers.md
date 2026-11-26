@@ -106,9 +106,9 @@ At the base, rested and restocked, it lists the active person bounties (`PersonB
 
 In the game, `FleetCommandWorld.Handle` supplies `bounties`, `chase` and `bountyState`. `chase` gives the fleet an INTERCEPT assignment on the target and attaches a `BountyWatch` listener (ids only) to the target; when a battle involving both fleets ends with ours on the winning side and the target not, it records the win in our fleet's memory. Vanilla pays a person bounty only to the player, so the privateer pays itself: its cut goes into the purse and the rest to the player via `world.refund`.
 
-A hunt (`objType` "bounty") ends in a win (paid), a target that is gone (nothing paid), 25 days without catching it, a retreat (the hunt is abandoned) or a recall order. After a resupply it resumes the chase if the target is still alive. New fleet fields: `bountyName`, `bountyReward`, `bountyDays`, `bounties`.
+A hunt (`objType` "bounty") ends in a win (paid), a target that is gone (nothing paid), 25 days without catching it, a retreat (the hunt is abandoned) or a recall order. After a resupply it resumes the chase if the target is still alive. After a win, if the system holds anything a sweep would visit (the derelicts and debris the battle left, and anything else salvageable there), the privateer sweeps that system with the Explorer's salvage rules and decision logging before heading home; unloading, selling and storing at the base work as for an Explorer. New fleet fields: `bountyName`, `bountyReward`, `bountyDays`, `bounties`.
 
 Not covered: system bounties, mission bounties and pirate system bounties. Not yet played in the game.
 
-Tests: `PrivateerFleetTests` (50 checks) with the Fleet Command fakes.
+Tests: `PrivateerFleetTests` (52 checks) with the Fleet Command fakes.
 

@@ -927,6 +927,11 @@ public final class FleetCommand {
    String who=f.bountyName;f.objType=null;f.objId=null;f.objName=null;
    tickerNext=true;
    report(f,"Bounty collected: "+who+" is beaten. The reward was "+(int)f.bountyReward+" credits; the fleet kept "+(int)share[0]+" ("+Math.round(f.cut*100)+"%) and "+(int)share[1]+" came to you.");
+   // the battle leaves derelicts and debris in the system: sweep it like an explorer would, then go home
+   Position at=h.position();
+   if(at!=null&&at.locId!=null&&!"hyperspace".equals(at.locId)&&!world.sweepTargets(at.locId).isEmpty()&&beginSweep(f,h,at.locId,at.locName)){
+    f.phase="out";report(f,"Going through what the fight left in "+at.locName+" before heading home.");return;
+   }
    startRecall(f,h,"The hunt is over.");return;
   }
   if("gone".equals(st)){
@@ -941,16 +946,6 @@ public final class FleetCommand {
    startRecall(f,h,"The hunt is off.");return;
   }
   if(h.idle()&&!h.chase(f.objId)){f.objType=null;f.objId=null;f.objName=null;report(f,"Lost track of "+f.bountyName+".");startRecall(f,h,"The hunt is off.");}
- }
- /** A Privateer at the base: restocks, repairs, rests. */
- static void dockPrivateer(Fleet f,Handle h){
-  StringBuilder sb=new StringBuilder("Docked at "+f.baseName+".");f.trips++;
-  String drew=h.restock(f.baseId);if(drew!=null&&!drew.isEmpty())sb.append(" "+drew);
-  if(f.purse>0&&h.docked()){float spent=h.resupply(f.purse*BASE_SPEND);if(spent>0){f.purse=Math.max(0,f.purse-spent);f.spent+=spent;sb.append(" Bought supplies and repairs for "+(int)spent+" credits from its purse.");}}
-  sb.append(" Purse: "+(int)f.purse+" credits ("+f.bounties+" bount"+(f.bounties==1?"y":"ies")+" collected worth "+(int)f.earned+", kept "+(int)f.kept+", spent "+(int)f.spent+").");
-  f.phase="rest";f.restUntil=now()+REST_DAYS;f.lastRemind=now();
-  if(f.standDown)sb.append(" Standing down: it will wait here until you tell it to resume.");
-  alert(f,sb.toString());
  }
  /** After a mission: is the fleet short of range, room or strength, and can the purse buy a ship that fixes it? */
  static final float SHOP_DAYS=5f;
@@ -1007,7 +1002,6 @@ public final class FleetCommand {
  /** At the base: unload, take the fleet's cut, restock from storage, buy the rest from the purse, then rest. */
  static void dockAtBase(Fleet f,Handle h){
   if(TRADER.equals(f.role)){dockTrader(f,h);return;}
-  if(PRIVATEER.equals(f.role)){dockPrivateer(f,h);return;}
   Dock d=h.dock(f.baseId,f.cut);if(d==null)d=new Dock();
   StringBuilder sb=new StringBuilder("Docked at "+f.baseName+".");
   if(d.ok){
@@ -1035,6 +1029,7 @@ public final class FleetCommand {
   }
   String drew=h.restock(f.baseId);if(drew!=null&&!drew.isEmpty())sb.append(" "+drew);
   if(f.purse>0&&h.docked()){float spent=h.resupply(f.purse*BASE_SPEND);if(spent>0){f.purse=Math.max(0,f.purse-spent);f.spent+=spent;sb.append(" Bought supplies and repairs for "+(int)spent+" credits from its purse.");}}
+  if(PRIVATEER.equals(f.role))sb.append(" "+f.bounties+" bount"+(f.bounties==1?"y":"ies")+" collected so far.");
   sb.append(" Purse: "+(int)f.purse+" credits (earned "+(int)f.earned+" in all, kept "+(int)f.kept+", spent "+(int)f.spent+"). Base storage: "+h.storageReport(f.baseId));
   f.phase="rest";f.restUntil=now()+REST_DAYS;f.lastRemind=now();
   if(f.standDown)sb.append(" Standing down: it will wait here until you tell it to resume.");
