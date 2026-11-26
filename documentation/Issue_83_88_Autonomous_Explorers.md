@@ -13,7 +13,7 @@ An Explorer fleet:
 3. Rests a day, then **sweeps the nearest system within its own range of the base** (about 75 percent of the round trip its fuel tanks allow: tank capacity divided by its fuel cost per light year, halved, times 0.75; the old fixed 12 LY limit is gone) that still has something to explore: scout, salvage what is unguarded, take intact derelict ships, survey planets (the existing sweep mission). Anything complicated is listed on its page as "Needs you".
 4. Returns to the base and repeats. If it falls back from a system because of hostile forces it **abandons that sweep and keeps away from the system for 30 days**.
 
-Controls on the fleet page: **Recall to base and stand down**, **Stand down / Resume exploring**, **Move base...**, **Fleet keeps N% of earnings (change)**, plus the existing Go to, Patrol, Mission and Rejoin. A mission you give is carried out, then the fleet goes home to its base. The "Send credits", "Set home" and "When done" controls are hidden for explorers (the base is home; they always return to it).
+Controls on the fleet page: **Recall to base and stand down**, **Stand down at your next visit to the base / Resume exploring**, **Move base...**, **Fleet keeps N% of earnings (change)**, plus the existing Go to, Patrol, Mission and Rejoin. A mission you give is carried out, then the fleet goes home to its base. The "Send credits", "Set home" and "When done" controls are hidden for explorers (the base is home; they always return to it).
 
 All of these are **orders** and follow the existing comms rules (delay, held while out of contact). The existing doctrine (personality, retreat, hard limits, resupply stops) applies unchanged; resupply stops are paid from the purse.
 
