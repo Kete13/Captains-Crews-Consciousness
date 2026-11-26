@@ -95,3 +95,20 @@ Pure rules are in `FleetTrade` (tested without the game). In the game, `FleetCom
 New fields on the fleet record: `tradeCommodity`, `tradeBuyId`, `tradeBuyName`, `tradeSellId`, `tradeSellName`, `tradeLeg`, `tradeQty`, `tradeCost`, `tradeProfit`, `tradeStock`, `runs`, `delivered`.
 
 Tests: `TraderFleetTests` (62 checks) with the Fleet Command fakes: stock targets and shortages, stock and profit selection, the profit split, the full buy-sell-home cycle, a losing run, an unsold remainder, a failed sale or purchase, retreat on a threat, saving and wiring.
+
+## Privateer (third slice)
+The creation dialog offers **Privateer** as a third role ("Active privateer fleet: ..." in Intel). It shares the base, purse, cut, resting, restocking, retreat and ship buying with the other roles.
+
+At the base, rested and restocked, it lists the active person bounties (`PersonBountyIntel`) within fuel range of the base and applies the rules in `FleetBounty` (pure, tested without the game):
+- the target's fleet points divided by the fleet's own must be at most **75% of the commander's retreat ratio** (`FleetDoctrine.retreatRatio`: cautious .6, steady 1.0, aggressive 1.4, reckless 2.0), and the reward at least **5,000**;
+- of the targets that pass, the best reward per (2 + light years from the base) is taken;
+- the fleet log gets a "Bounty decision" entry listing up to five candidates, the limit, which was taken and why each other was refused.
+
+In the game, `FleetCommandWorld.Handle` supplies `bounties`, `chase` and `bountyState`. `chase` gives the fleet an INTERCEPT assignment on the target and attaches a `BountyWatch` listener (ids only) to the target; when a battle involving both fleets ends with ours on the winning side and the target not, it records the win in our fleet's memory. Vanilla pays a person bounty only to the player, so the privateer pays itself: its cut goes into the purse and the rest to the player via `world.refund`.
+
+A hunt (`objType` "bounty") ends in a win (paid), a target that is gone (nothing paid), 25 days without catching it, a retreat (the hunt is abandoned) or a recall order. After a resupply it resumes the chase if the target is still alive. New fleet fields: `bountyName`, `bountyReward`, `bountyDays`, `bounties`.
+
+Not covered: system bounties, mission bounties and pirate system bounties. Not yet played in the game.
+
+Tests: `PrivateerFleetTests` (50 checks) with the Fleet Command fakes.
+

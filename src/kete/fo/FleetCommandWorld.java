@@ -857,6 +857,62 @@ final class FleetCommandWorld implements FleetCommand.World{
     return (int)store.getSupplies()+" supplies, "+(int)store.getFuel()+" fuel, "+(int)store.getCommodityQuantity(Commodities.HEAVY_MACHINERY)+" heavy machinery; other goods worth about "+(int)other+" credits.";
    }catch(Throwable e){return "unavailable.";}
   }
+  // ---- bounties (the Privateer role) ---------------------------------------------------------------
+  static final String WON_KEY="$kete_fc_bountyWon";
+  /** Watches a bounty target for the battle that kills it. It holds only ids, so it is safe in a save. */
+  public static final class BountyWatch implements com.fs.starfarer.api.campaign.listeners.FleetEventListener{
+   final String ours;public BountyWatch(String ours){this.ours=ours;}
+   public void reportFleetDespawnedToListener(CampaignFleetAPI fleet,CampaignEventListener.FleetDespawnReason reason,Object param){}
+   public void reportBattleOccurred(CampaignFleetAPI target,CampaignFleetAPI primaryWinner,BattleAPI battle){
+    try{
+     FleetCommand.Handle h=FleetCommand.world==null?null:FleetCommand.world.find(ours);
+     if(!(h instanceof Handle))return;CampaignFleetAPI mine=((Handle)h).fleet;
+     if(battle==null||!battle.isInvolved(mine)||!battle.isInvolved(target))return;
+     if(primaryWinner!=null&&battle.onSameSide(mine,primaryWinner)&&!battle.onSameSide(target,primaryWinner)){
+      mine.getMemoryWithoutUpdate().set(WON_KEY,target.getId());
+      target.removeEventListener(this);
+     }
+    }catch(Throwable ignored){}
+   }
+  }
+  static CampaignFleetAPI fleetById(String id){
+   if(id==null)return null;
+   for(LocationAPI loc:Global.getSector().getAllLocations())for(CampaignFleetAPI c:loc.getFleets())if(id.equals(c.getId()))return c;
+   return null;
+  }
+  public List<FleetBounty.Target> bounties(String baseId,float maxLY){
+   List<FleetBounty.Target> out=new ArrayList<FleetBounty.Target>();
+   try{
+    MarketAPI base=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);if(base==null||base.getPrimaryEntity()==null)return out;
+    float mine=Math.max(1f,fleet.getFleetPoints());
+    for(com.fs.starfarer.api.campaign.comm.IntelInfoPlugin i:Global.getSector().getIntelManager().getIntel(com.fs.starfarer.api.impl.campaign.intel.PersonBountyIntel.class)){
+     com.fs.starfarer.api.impl.campaign.intel.PersonBountyIntel b=(com.fs.starfarer.api.impl.campaign.intel.PersonBountyIntel)i;
+     if(b.isEnded()||b.isEnding())continue;
+     CampaignFleetAPI t=b.getFleet();if(t==null||!t.isAlive()||t.isDespawning()||t.getContainingLocation()==null)continue;
+     float ly=Misc.getDistanceLY(base.getPrimaryEntity(),t);if(ly>maxLY)continue;
+     String who=b.getPerson()==null?"a wanted captain":b.getPerson().getNameString();
+     try{if(b.getFlagship()!=null)who+=" ("+b.getFlagship().getHullSpec().getHullNameWithDashClass()+")";}catch(Throwable ignored){}
+     out.add(new FleetBounty.Target(t.getId(),who,b.getFaction()==null?null:b.getFaction().getDisplayName(),b.getBountyCredits(),t.getFleetPoints()/mine,ly));
+    }
+   }catch(Throwable t){try{Global.getLogger(FleetCommandWorld.class).warn("Fleet Command: could not list bounties: "+t);}catch(Throwable ignored){}}
+   return out;
+  }
+  public boolean chase(String targetId){
+   CampaignFleetAPI t=fleetById(targetId);if(t==null||!t.isAlive()||t.isDespawning())return false;
+   try{
+    fleet.getMemoryWithoutUpdate().unset(DEST_KEY);fleet.getMemoryWithoutUpdate().unset(WON_KEY);
+    boolean watched=false;for(Object l:t.getEventListeners())if(l instanceof BountyWatch&&((BountyWatch)l).ours.equals(fleet.getMemoryWithoutUpdate().getString(ID_KEY)))watched=true;
+    if(!watched)t.addEventListener(new BountyWatch(fleet.getMemoryWithoutUpdate().getString(ID_KEY)));
+    fleet.clearAssignments();
+    fleet.addAssignment(FleetAssignment.INTERCEPT,t,30f,"hunting "+t.getName());
+    return true;
+   }catch(Throwable e){return false;}
+  }
+  public String bountyState(String targetId){
+   if(targetId!=null&&targetId.equals(fleet.getMemoryWithoutUpdate().getString(WON_KEY))){fleet.getMemoryWithoutUpdate().unset(WON_KEY);return "won";}
+   CampaignFleetAPI t=fleetById(targetId);
+   return t==null||!t.isAlive()||t.isDespawning()?"gone":"alive";
+  }
   // ---- trading (the Trader role) ----------------------------------------------------------------------
   /** The commodities a trader deals in: real goods, not crew, marines or meta entries. */
   static List<String> tradeGoods(){

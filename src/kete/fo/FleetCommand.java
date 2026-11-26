@@ -29,7 +29,7 @@ public final class FleetCommand {
  public static final float SILENCE_DAYS=10f;
  public static final int ORDER_LIMIT=30;
  /** Autonomous fleets: the one role so far, how long a fleet rests at its base between trips, and how often it looks again when nothing is left to explore. */
- public static final String EXPLORER="explorer",TRADER="trader";
+ public static final String EXPLORER="explorer",TRADER="trader",PRIVATEER="privateer";
  public static final float REST_DAYS=1f,IDLE_DAYS=10f,AVOID_DAYS=30f,BASE_SPEND=.5f;
  public static final int REQUEST_KEEP=12;
 
@@ -55,7 +55,7 @@ public final class FleetCommand {
   /** The current objective (a sweep). The directed-fleet fields below (standing, huntDays, patrolIndex, dwell, budget, rate, graceDay, lowWarned) are no longer used; they stay so older saves still load. */
   public String objType,objId,objName,standing="hold",carried;public float huntDays;
   /** A Trader's current run: what it is hauling, where it buys and sells, what the goods cost, and whether they are for the base's storage (stock) or for sale. */
-  public String tradeCommodity,tradeBuyId,tradeBuyName,tradeSellId,tradeSellName,tradeLeg;public int tradeQty,runs,delivered;public float tradeCost,tradeProfit;public boolean tradeStock;
+  public String tradeCommodity,tradeBuyId,tradeBuyName,tradeSellId,tradeSellName,tradeLeg;public int tradeQty,runs,delivered;public float tradeCost,tradeProfit;public boolean tradeStock;public String bountyName;public float bountyReward,bountyDays;public int bounties;
   public int patrolIndex;public float dwell,clearDays,lastSnap=-100f;public boolean engaged;
   /** Sweep mission: targets still to visit, the one being travelled to, things that need the player, and what was done. */
   public Map<String,String> captains=new HashMap<String,String>();public List<String> queue,requests=new ArrayList<String>(),requestIds=new ArrayList<String>();public String legId;public int swept,shipsTaken;
@@ -199,6 +199,12 @@ public final class FleetCommand {
   /** Traders: moves up to qty from the fleet's cargo into the base's storage; returns the units that went. */
   default int deposit(String baseId,String commodity,int qty){return 0;}
   /** One line on what the base's storage holds, for the fleet log. */
+  /** Privateers: the active bounties within reach of the base, with the strength of each target against this fleet's. */
+  default List<FleetBounty.Target> bounties(String baseId,float maxLY){return new ArrayList<FleetBounty.Target>();}
+  /** Privateers: sets the fleet after this target (and watches it, to know who killed it). False when the target cannot be chased. */
+  default boolean chase(String targetId){return false;}
+  /** Privateers: "alive", "won" (the fleet beat the target) or "gone" (it is dead by another hand, or has despawned). */
+  default String bountyState(String targetId){return "alive";}
   default String storageReport(String baseId){return "";}
   /** At the base: takes supplies, fuel and heavy machinery from the base's storage up to what the fleet should keep aboard. Returns a report line, or "". */
   default String restock(String baseId){return "";}
@@ -346,7 +352,7 @@ public final class FleetCommand {
  public static String createAutonomous(String name,List<FleetMemberAPI> ships,FleetMemberAPI commanderShip,Place base){return createAutonomous(name,ships,commanderShip,base,EXPLORER);}
  /** As above for a chosen role: Explorer or Trader. */
  public static String createAutonomous(String name,List<FleetMemberAPI> ships,FleetMemberAPI commanderShip,Place base,String role){
-  if(!EXPLORER.equals(role)&&!TRADER.equals(role))return "Unknown fleet role.";
+  if(!EXPLORER.equals(role)&&!TRADER.equals(role)&&!PRIVATEER.equals(role))return "Unknown fleet role.";
   String error=checkAutonomous(ships,commanderShip,base);if(error!=null)return error;
   State s=state();if(s==null)return "No campaign is loaded.";
   Fleet f=new Fleet();f.id="fc"+s.next;
@@ -365,7 +371,7 @@ public final class FleetCommand {
   FleetCommandIntel.sync();
   startRecall(f,h,"Setting out.");
   f.known.any=true;f.known.day=now();f.known.when=world.date();f.known.status=f.status;f.known.budget=f.purse;f.known.ships=ships.size();
-  log(f,roleName(f.role)+" fleet formed with "+ships.size()+" ship"+(ships.size()==1?"":"s")+" under "+f.commanderName+". Base: "+f.baseName+". It pays its own way and keeps "+Math.round(f.cut*100)+"% of "+(TRADER.equals(f.role)?"its trading profit; the rest comes to you. It keeps the base stocked first.":"what it finds; the rest is stored at the base.")+" Send it to the base, or let it set out from where it is.");
+  log(f,roleName(f.role)+" fleet formed with "+ships.size()+" ship"+(ships.size()==1?"":"s")+" under "+f.commanderName+". Base: "+f.baseName+". It pays its own way and keeps "+Math.round(f.cut*100)+"% of "+(TRADER.equals(f.role)?"its trading profit; the rest comes to you. It keeps the base stocked first.":PRIVATEER.equals(f.role)?"the bounties it collects; the rest comes to you. It only takes targets it expects to beat.":"what it finds; the rest is stored at the base.")+" Send it to the base, or let it set out from where it is.");
   return null;
  }
 
@@ -425,6 +431,7 @@ public final class FleetCommand {
  public static String objective(Fleet f){
   if("sweep".equals(f.objType))return "sweep "+(f.objName==null?"?":f.objName);
   if("trade".equals(f.objType))return (f.tradeStock?"stock the base with ":"trade ")+(f.tradeCommodity==null?"goods":f.tradeCommodity.replace('_',' '));
+  if("bounty".equals(f.objType))return "hunt "+(f.bountyName==null?"a bounty target":f.bountyName);
   return null;
  }
  /** Pending orders, oldest first. */
@@ -466,7 +473,7 @@ public final class FleetCommand {
    f.baseId=b.id;f.baseName=b.name;f.homeId=b.id;f.homeName=b.name;f.baseLost=false;f.objType=null;f.objId=null;f.objName=null;f.queue=null;f.legId=null;
    startRecall(f,h,"New base: "+b.name+".");
   }else if("cut".equals(o.type)){
-   f.cut=FleetBase.clampCut(o.amount);report(f,"New terms: the fleet keeps "+Math.round(f.cut*100)+"% of "+(TRADER.equals(f.role)?"its trading profit.":"what it finds."));
+   f.cut=FleetBase.clampCut(o.amount);report(f,"New terms: the fleet keeps "+Math.round(f.cut*100)+"% of "+(TRADER.equals(f.role)?"its trading profit.":PRIVATEER.equals(f.role)?"the bounties it collects.":"what it finds."));
   }else if("standdown".equals(o.type)){
    f.standDown="1".equals(o.a);f.noTargets=false;if(!f.standDown&&f.restUntil>now())f.restUntil=now();
    report(f,f.standDown?"Standing down at the base. It will not set out until told to resume.":"Resuming exploration.");
@@ -499,7 +506,7 @@ public final class FleetCommand {
  public static String setCut(String fleetId,float cut){
   Fleet f=get(fleetId);String e=gate(f);if(e!=null)return e;
   if(!f.auto())return "Only autonomous fleets keep a share.";
-  float c=FleetBase.clampCut(cut);return issue(f,"cut",null,null,"keep "+Math.round(c*100)+"% of "+(TRADER.equals(f.role)?"profit":"earnings"),c);
+  float c=FleetBase.clampCut(cut);return issue(f,"cut",null,null,"keep "+Math.round(c*100)+"% of "+(TRADER.equals(f.role)?"profit":PRIVATEER.equals(f.role)?"bounties":"earnings"),c);
  }
  /** Autonomous fleets: stand down at the base (true) or resume exploring (false). */
  public static String standDown(String fleetId,boolean down){
@@ -599,6 +606,7 @@ public final class FleetCommand {
   deliverOrders(f,h);
   doctrine(f,h,days);
   progress(f,h,days);
+  bountyTick(f,h,days);
   autoTick(f,h);
   if(f.lastSnap<0||now()-f.lastSnap>=1f)snapshot(f,h);
   deliverMessages(f);
@@ -607,7 +615,7 @@ public final class FleetCommand {
  /** The fleet's money as the player may know it: live when in contact, otherwise from the last report. */
  public static String fundsText(Fleet f){
   boolean up=FleetComms.CONNECTED.equals(f.link)||!f.known.any;float purse=up?f.purse:f.known.budget;
-  return "own purse "+(int)purse+" credits, keeps "+Math.round(f.cut*100)+"% of "+(TRADER.equals(f.role)?"profit":"earnings")+(up?"":" at last report");
+  return "own purse "+(int)purse+" credits, keeps "+Math.round(f.cut*100)+"% of "+(TRADER.equals(f.role)?"profit":PRIVATEER.equals(f.role)?"bounties":"earnings")+(up?"":" at last report");
  }
  /** Risk, retreat and resupply. The same rules apply whatever the link state: being cut off never raises the risk taken. */
  static void doctrine(Fleet f,Handle h,float days){
@@ -643,6 +651,10 @@ public final class FleetCommand {
   Place fb=h.fallback();f.clearDays=0;
   if(f.auto()){if(f.retreatDays==null)f.retreatDays=new ArrayList<Float>();f.retreatDays.add(now());}
   legFailed(f,"it had to fall back on the way");
+  if(f.auto()&&"bounty".equals(f.objType)){// a privateer gives up a hunt that turned dangerous
+   alert(f,"Abandoning the hunt for "+f.bountyName+": "+d.reason);
+   f.objType=null;f.objId=null;f.objName=null;
+  }
   if(f.auto()&&"sweep".equals(f.objType)){// an explorer gives up a dangerous system rather than returning to it
    if(f.avoid==null)f.avoid=new HashMap<String,Float>();f.avoid.put(f.objId,now()+AVOID_DAYS);
    alert(f,"Abandoning the sweep of "+f.objName+"; it will keep away for "+(int)AVOID_DAYS+" days.");
@@ -674,6 +686,7 @@ public final class FleetCommand {
  static void resume(Fleet f,Handle h,String text){
   h.posture(true);
   if("sweep".equals(f.objType)){Place p=f.legId!=null?world.place(f.legId):null;if(p==null)p=world.sweepPlace(f.objId);if(p!=null){head(f,h,p,TRAVELLING);report(f,text+" Back to the sweep of "+f.objName+".");return;}}
+  if("bounty".equals(f.objType)){if("alive".equals(h.bountyState(f.objId))&&h.chase(f.objId)){f.status=TRAVELLING;f.destId=null;f.destName=null;report(f,text+" Back to the hunt for "+f.bountyName+".");return;}f.objType=null;f.objId=null;f.objName=null;}
   if("trade".equals(f.objType)){Place p=world.place("sell".equals(f.tradeLeg)?f.tradeSellId:f.tradeBuyId);if(p!=null){head(f,h,p,TRAVELLING);report(f,text+" Back to the trade run.");return;}}
   f.status=HOLDING;f.destId=null;f.destName=null;h.hold();report(f,text+" Holding position.");
  }
@@ -722,6 +735,7 @@ public final class FleetCommand {
  }
  /** Moves the objective along: arrivals and sweep legs. */
  static void progress(Fleet f,Handle h,float days){
+  if("bounty".equals(f.objType))return;// a hunt has no place to arrive at: bountyTick follows the target
   if(TRAVELLING.equals(f.status)&&"sweep".equals(f.objType)&&f.legId!=null&&(world.tooFar(f.legId)||skipped(f,f.legId))){
    report(f,"Skipping a target that is too far from the middle of "+f.objName+", or too close to its event horizon, to be worth reaching on a sweep.");
    f.legId=null;sweepArrive(f,h);return;
@@ -774,6 +788,7 @@ public final class FleetCommand {
   }
   shop(f,h,false);
   if(TRADER.equals(f.role)){traderTick(f,h);return;}
+  if(PRIVATEER.equals(f.role)){privateerTick(f,h);return;}
   List<Place> systems=world.exploreSystems(f.baseId,h.rangeLY());Place pick=null;
   if(systems!=null)for(Place p:systems){Float until=f.avoid==null?null:f.avoid.get(p.id);if(until==null||until<=now()){pick=p;break;}}
   String plan="";
@@ -807,7 +822,7 @@ public final class FleetCommand {
  }
 
  /** "Explorer" or "Trader", for messages and Intel. */
- public static String roleName(String role){return TRADER.equals(role)?"Trader":"Explorer";}
+ public static String roleName(String role){return TRADER.equals(role)?"Trader":PRIVATEER.equals(role)?"Privateer":"Explorer";}
  // ---- the Trader routine ----------------------------------------------------------------------------
  /** How many active fleets work from this base: the stock target scales with it. */
  static int fleetsAt(String baseId){int n=0;for(Fleet g:fleets())if(g.active()&&baseId!=null&&baseId.equals(g.baseId))n++;return Math.max(1,n);}
@@ -881,6 +896,62 @@ public final class FleetCommand {
   if(f.standDown)sb.append(" Standing down: it will wait here until you tell it to resume.");
   alert(f,sb.toString());
  }
+
+ // ---- the Privateer routine -------------------------------------------------------------------------
+ /**
+  * At the base, rested and restocked: list the active bounties in reach, take the best one the fleet expects to win (FleetBounty) and chase it.
+  * Every choice is written to the fleet log with the reason for each candidate.
+  */
+ static void privateerTick(Fleet f,Handle h){
+  float limit=FleetBounty.limit(FleetDoctrine.retreatRatio(h.personality()));
+  List<FleetBounty.Target> ts=h.bounties(f.baseId,h.rangeLY());
+  FleetBounty.Target t=FleetBounty.choose(ts,limit);
+  if(t==null){
+   if(!f.noTargets){f.noTargets=true;log(f,FleetBounty.describe(ts,limit,null));report(f,"No bounty worth taking is on offer within reach of "+f.baseName+". It waits at the base and looks again every "+(int)IDLE_DAYS+" days.");}
+   f.restUntil=now()+IDLE_DAYS;return;
+  }
+  f.noTargets=false;
+  log(f,FleetBounty.describe(ts,limit,t));
+  if(!h.chase(t.id)){f.restUntil=now()+1f;return;}
+  f.objType="bounty";f.objId=t.id;f.objName=t.name;f.bountyName=t.name;f.bountyReward=t.reward;f.bountyDays=0;f.phase="out";f.status=TRAVELLING;f.destId=null;f.destName=null;
+  report(f,"Setting out from "+f.baseName+" to hunt "+t.name+" for a bounty of "+(int)t.reward+" credits (its strength is "+Math.round(t.ratio*100)+"% of the fleet's).");
+ }
+ /** Follows the hunt: pays out a win, drops a target someone else got, gives up on one it cannot catch. */
+ static void bountyTick(Fleet f,Handle h,float days){
+  if(!"bounty".equals(f.objType)||!TRAVELLING.equals(f.status))return;
+  String st=h.bountyState(f.objId);
+  if("won".equals(st)){
+   float[] share=FleetTrade.split(0f,f.bountyReward,f.cut);
+   f.purse+=share[0];if(share[1]>0)world.refund(share[1]);
+   f.earned+=f.bountyReward;f.kept+=share[0];f.bounties++;
+   String who=f.bountyName;f.objType=null;f.objId=null;f.objName=null;
+   tickerNext=true;
+   report(f,"Bounty collected: "+who+" is beaten. The reward was "+(int)f.bountyReward+" credits; the fleet kept "+(int)share[0]+" ("+Math.round(f.cut*100)+"%) and "+(int)share[1]+" came to you.");
+   startRecall(f,h,"The hunt is over.");return;
+  }
+  if("gone".equals(st)){
+   String who=f.bountyName;f.objType=null;f.objId=null;f.objName=null;
+   report(f,who+" is gone: someone else got there first, or it left the sector. No bounty was collected.");
+   startRecall(f,h,"The hunt is off.");return;
+  }
+  f.bountyDays+=days;
+  if(f.bountyDays>=FleetBounty.MAX_CHASE_DAYS){
+   String who=f.bountyName;f.objType=null;f.objId=null;f.objName=null;
+   report(f,"Giving up the hunt for "+who+" after "+(int)FleetBounty.MAX_CHASE_DAYS+" days without catching it.");
+   startRecall(f,h,"The hunt is off.");return;
+  }
+  if(h.idle()&&!h.chase(f.objId)){f.objType=null;f.objId=null;f.objName=null;report(f,"Lost track of "+f.bountyName+".");startRecall(f,h,"The hunt is off.");}
+ }
+ /** A Privateer at the base: restocks, repairs, rests. */
+ static void dockPrivateer(Fleet f,Handle h){
+  StringBuilder sb=new StringBuilder("Docked at "+f.baseName+".");f.trips++;
+  String drew=h.restock(f.baseId);if(drew!=null&&!drew.isEmpty())sb.append(" "+drew);
+  if(f.purse>0&&h.docked()){float spent=h.resupply(f.purse*BASE_SPEND);if(spent>0){f.purse=Math.max(0,f.purse-spent);f.spent+=spent;sb.append(" Bought supplies and repairs for "+(int)spent+" credits from its purse.");}}
+  sb.append(" Purse: "+(int)f.purse+" credits ("+f.bounties+" bount"+(f.bounties==1?"y":"ies")+" collected worth "+(int)f.earned+", kept "+(int)f.kept+", spent "+(int)f.spent+").");
+  f.phase="rest";f.restUntil=now()+REST_DAYS;f.lastRemind=now();
+  if(f.standDown)sb.append(" Standing down: it will wait here until you tell it to resume.");
+  alert(f,sb.toString());
+ }
  /** After a mission: is the fleet short of range, room or strength, and can the purse buy a ship that fixes it? */
  static final float SHOP_DAYS=5f;
  static void shop(Fleet f,Handle h,boolean outOfTargets){
@@ -936,6 +1007,7 @@ public final class FleetCommand {
  /** At the base: unload, take the fleet's cut, restock from storage, buy the rest from the purse, then rest. */
  static void dockAtBase(Fleet f,Handle h){
   if(TRADER.equals(f.role)){dockTrader(f,h);return;}
+  if(PRIVATEER.equals(f.role)){dockPrivateer(f,h);return;}
   Dock d=h.dock(f.baseId,f.cut);if(d==null)d=new Dock();
   StringBuilder sb=new StringBuilder("Docked at "+f.baseName+".");
   if(d.ok){

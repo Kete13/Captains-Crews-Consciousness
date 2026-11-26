@@ -1,0 +1,68 @@
+package kete.fo;
+
+import java.util.*;
+
+/**
+ * The rules a Privateer fleet follows when it picks a bounty (pure rules, no game objects).
+ *
+ * It only takes a bounty it expects to win: the target's fleet strength against its own must not exceed a share of the ratio at which
+ * its commander would retreat, so a cautious commander takes only easy targets and a reckless one takes harder ones. Of the bounties
+ * it can win, it takes the best reward for the distance. The fleet keeps its agreed share of the reward; the rest goes to the player.
+ */
+public final class FleetBounty{
+ private FleetBounty(){}
+ /** The share of the retreat ratio a target may be at most. */
+ public static final float ACCEPT_SHARE=.75f;
+ /** A bounty below this is not worth the trip. */
+ public static final float MIN_REWARD=5000f;
+ /** Days the fleet will chase one target before giving up. */
+ public static final float MAX_CHASE_DAYS=25f;
+ /** Candidates listed in the decision log. */
+ public static final int LISTED=5;
+
+ /** A bounty on offer: ratio is the target's fleet points divided by the fleet's own; ly is the distance from the base. */
+ public static final class Target{
+  public final String id,name,faction;public final float reward,ratio,ly;
+  public Target(String id,String name,String faction,float reward,float ratio,float ly){this.id=id;this.name=name;this.faction=faction;this.reward=reward;this.ratio=ratio;this.ly=ly;}
+ }
+
+ /** The highest target-to-fleet strength ratio the fleet will take on. */
+ public static float limit(float retreatRatio){return retreatRatio*ACCEPT_SHARE;}
+
+ /** Why a target is not taken, or null when it is acceptable. */
+ public static String refusal(Target t,float limit){
+  if(t.ratio>limit)return "too strong: "+pct(t.ratio)+" of the fleet's strength against a limit of "+pct(limit);
+  if(t.reward<MIN_REWARD)return "the reward of "+Math.round(t.reward)+" is under the "+Math.round(MIN_REWARD)+" minimum";
+  return null;
+ }
+ static String pct(float r){return Math.round(r*100)+"%";}
+
+ /** The best acceptable target: the largest reward per (2 + light years from the base). Null when none is acceptable. */
+ public static Target choose(List<Target> targets,float limit){
+  Target best=null;float bestScore=0;
+  if(targets==null)return null;
+  for(Target t:targets){
+   if(refusal(t,limit)!=null)continue;
+   float score=t.reward/(2f+t.ly);
+   if(best==null||score>bestScore){best=t;bestScore=score;}
+  }
+  return best;
+ }
+
+ /** The decision log entry: what was on offer, the limit applied, the chosen target and why each of the others was refused or passed over. */
+ public static String describe(List<Target> targets,float limit,Target chosen){
+  StringBuilder sb=new StringBuilder("Bounty decision: a target is only taken if its strength is at most "+pct(limit)+" of the fleet's (75% of this commander's retreat point) and it pays at least "+Math.round(MIN_REWARD)+"; of those, the best reward for the distance wins. ");
+  if(targets==null||targets.isEmpty())return sb.append("No bounties are on offer within reach of the base.").toString();
+  List<Target> sorted=new ArrayList<Target>(targets);
+  Collections.sort(sorted,new Comparator<Target>(){public int compare(Target a,Target b){return Float.compare(b.reward/(2f+b.ly),a.reward/(2f+a.ly));}});
+  int n=0;
+  for(Target t:sorted){
+   if(n++>=LISTED){sb.append(" (and "+(sorted.size()-LISTED)+" more not listed)");break;}
+   String why=refusal(t,limit);
+   sb.append(n==1?"":"; ").append(t.name).append(" (").append(t.faction==null?"":t.faction+", ").append("reward ").append(Math.round(t.reward)).append(", strength ").append(pct(t.ratio)).append(", ").append(Math.round(t.ly)).append(" ly): ")
+     .append(t==chosen?"TAKEN":why!=null?"refused, "+why:"acceptable but a better one was taken");
+  }
+  sb.append(chosen==null?". Nothing is worth taking just now.":".");
+  return sb.toString();
+ }
+}

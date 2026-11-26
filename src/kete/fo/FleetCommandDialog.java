@@ -46,8 +46,10 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
   dialog.getTextPanel().addPara("Commander: "+commander.getCaptain().getNameString()+". What is the fleet for?");
   dialog.getTextPanel().addPara("Explorer: sweeps nearby systems from its base, salvages what it can, and keeps a share of what it finds.");
   dialog.getTextPanel().addPara("Trader: keeps the base stocked with supplies, fuel and heavy machinery first. When the base is stocked it buys low and sells high between markets in its range, keeps a share of the profit and pays the rest to you.");
+  dialog.getTextPanel().addPara("Privateer: hunts the active bounties it expects to win, avoiding anything stronger than its commander would stand against, keeps a share of each reward and pays the rest to you.");
   dialog.getOptionPanel().addOption("Explorer fleet","role:explorer");
   dialog.getOptionPanel().addOption("Trader fleet","role:trader");
+  dialog.getOptionPanel().addOption("Privateer fleet","role:privateer");
   dialog.getOptionPanel().addOption("Cancel","close");
  }
  /** Opening comms with one of your own fleets in space. */
@@ -101,7 +103,7 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
   if(s.startsWith("place:")){int i=Integer.parseInt(s.substring(6));if(i>=0&&i<places.size())preview(i);return;}
   if("confirm".equals(s)){
    int i=chosenPlace;if(i<0||i>=places.size())return;FleetCommand.Place p=places.get(i);
-   if(creatingAuto){String name=commander.getCaptain().getName()==null?null:commander.getCaptain().getName().getLast()+(FleetCommand.TRADER.equals(role)?"'s traders":"'s explorers");
+   if(creatingAuto){String name=commander.getCaptain().getName()==null?null:commander.getCaptain().getName().getLast()+(FleetCommand.TRADER.equals(role)?"'s traders":FleetCommand.PRIVATEER.equals(role)?"'s privateers":"'s explorers");
     done(FleetCommand.createAutonomous(name,chosen,commander,p,role),"The "+FleetCommand.roleName(role).toLowerCase()+" fleet is formed and heading for "+p.name+". It will dock there and set out on its own. Change its share, base or orders from Intel > Fleet Command.");return;}
    if(mode==BASE){FleetCommand.Fleet bf=FleetCommand.get(fleetId);done(FleetCommand.setBase(fleetId,p),"Order sent: move base to "+p.name+". "+(bf==null?"":FleetComms.describe(bf.link,bf.delay)+"; see the order status in the fleet's page."));return;}
   }

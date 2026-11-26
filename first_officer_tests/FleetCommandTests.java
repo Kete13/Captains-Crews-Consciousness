@@ -37,6 +37,11 @@ public class FleetCommandTests extends BridgeCrewTests{
   public FleetTrade.Deal buy(String mk,String c,int qty,float max){buys2++;int u=Math.min(Math.min(qty,room),(int)(max/buyUnit));return new FleetTrade.Deal(u,u*buyUnit);}
   public FleetTrade.Deal sell(String mk,String c,int qty){sells2++;int u=Math.min(qty,sellCap);return new FleetTrade.Deal(u,u*sellUnit);}
   public int deposit(String b,String c,int qty){int u=Math.min(qty,depositCap);deposited+=u;depositedWhat=c;return u;}
+  // bounties
+  List<FleetBounty.Target> bountyList=new ArrayList<FleetBounty.Target>();String chasing,huntState="alive";int chases;boolean chaseFails;
+  public List<FleetBounty.Target> bounties(String b,float ly){return bountyList;}
+  public boolean chase(String id){if(chaseFails)return false;chases++;chasing=id;return true;}
+  public String bountyState(String id){return huntState;}
  }
  static List<FleetMemberAPI> player;static FleetMemberAPI flagship;static float credits;static boolean enabled,spawnFails,spawnThrows;static long clock;
  static final Map<String,H> live=new HashMap<String,H>();static final Set<String> hidden=new HashSet<String>();static List<String> told=new ArrayList<String>();
