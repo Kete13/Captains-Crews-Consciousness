@@ -169,6 +169,9 @@ public class ExplorerFleetTests extends FleetCommandTests{
   FleetCommandTests.dealtWith.clear();
  }
  static void salvageRules(){
+  String l1=FleetSalvage.describe("Wolf",16000f,20000f,25000f,FleetSalvage.SELL),l2=FleetSalvage.describe("Hulk",5000f,20000f,25000f,FleetSalvage.SCRAP),l3=FleetSalvage.describe("Eagle",30000f,32000f,25000f,FleetSalvage.STORE);
+  ok(l1.contains("worth 16000")&&l1.contains("75% of pristine is 15000")&&l1.contains("fleet median is 25000")&&l1.contains("worth selling")&&l1.contains("recovered to sell"),"the log line gives the three values and why a ship is sold");
+  ok(l2.contains("not worth carrying")&&l2.contains("salvaged instead")&&l3.contains("worth at least the fleet median")&&l3.contains("base storage"),"and why a ship is stripped or kept");
   ok(FleetSalvage.decide(78f,100f,80f).equals(FleetSalvage.SELL),"fleet median above the ship, ship above 75% of pristine: recover and sell");
   ok(FleetSalvage.decide(75f,100f,80f).equals(FleetSalvage.SELL),"a ship worth exactly 75% of pristine still sells");
   ok(FleetSalvage.decide(50f,100f,80f).equals(FleetSalvage.SCRAP),"fleet median above the ship, ship below 75% of pristine: salvage it for parts");
