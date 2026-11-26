@@ -856,6 +856,81 @@ final class FleetCommandWorld implements FleetCommand.World{
     return (int)store.getSupplies()+" supplies, "+(int)store.getFuel()+" fuel, "+(int)store.getCommodityQuantity(Commodities.HEAVY_MACHINERY)+" heavy machinery; other goods worth about "+(int)other+" credits.";
    }catch(Throwable e){return "unavailable.";}
   }
+  // ---- trading (the Trader role) ----------------------------------------------------------------------
+  /** The commodities a trader deals in: real goods, not crew, marines or meta entries. */
+  static List<String> tradeGoods(){
+   List<String> out=new ArrayList<String>();
+   try{for(com.fs.starfarer.api.campaign.econ.CommoditySpecAPI c:Global.getSettings().getAllCommoditySpecs())if(c!=null&&!c.isMeta()&&!c.isNonEcon()&&!c.isPersonnel()&&c.getBasePrice()>0)out.add(c.getId());}catch(Throwable ignored){}
+   return out;
+  }
+  /** Unit prices at a market as [what it charges, what it pays]. The two readings of the game's supply and demand prices are sorted so the dearer one is the buying price: a market never pays more than it charges. Tariff is taken off what it pays and added to what it charges. */
+  static float[] unitPrices(MarketAPI m,String commodity){
+   float a=m.getSupplyPrice(commodity,1,false),b=m.getDemandPrice(commodity,1,true);
+   float tariff=0f;try{com.fs.starfarer.api.campaign.econ.SubmarketAPI open=m.getSubmarket(com.fs.starfarer.api.impl.campaign.ids.Submarkets.SUBMARKET_OPEN);if(open!=null)tariff=Math.max(0f,open.getTariff());}catch(Throwable ignored){}
+   return new float[]{Math.max(a,b)*(1f+tariff),Math.min(a,b)*(1f-tariff)};
+  }
+  public List<FleetTrade.Quote> quotes(String baseId,float maxLY){
+   List<FleetTrade.Quote> out=new ArrayList<FleetTrade.Quote>();
+   try{
+    MarketAPI base=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);if(base==null||base.getPrimaryEntity()==null)return out;
+    List<String> goods=tradeGoods();
+    for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
+     if(!friendly(m)||m.getPrimaryEntity()==null||!m.hasSubmarket(com.fs.starfarer.api.impl.campaign.ids.Submarkets.SUBMARKET_OPEN))continue;
+     if(m.getStarSystem()!=null&&hasNeutronStar(m.getStarSystem()))continue;
+     float ly=Misc.getDistanceLY(base.getPrimaryEntity(),m.getPrimaryEntity());if(ly>maxLY)continue;
+     for(String id:goods){
+      com.fs.starfarer.api.campaign.econ.CommodityOnMarketAPI c=m.getCommodityData(id);if(c==null||m.isIllegal(id))continue;
+      float[] p=unitPrices(m,id);if(p[0]<=0)continue;
+      int canBuy=Math.max(0,c.getExcessQuantity()),canSell=Math.max(0,c.getDeficitQuantity());
+      if(canBuy<=0&&canSell<=0)continue;
+      out.add(new FleetTrade.Quote(m.getId(),m.getName(),id,p[0],p[1],canBuy,canSell,ly));
+     }
+    }
+   }catch(Throwable e){}
+   return out;
+  }
+  public Map<String,Float> basePrices(){
+   Map<String,Float> out=new HashMap<String,Float>();
+   try{for(String id:FleetTrade.STOCK)out.put(id,Global.getSettings().getCommoditySpec(id).getBasePrice());}catch(Throwable ignored){}
+   return out;
+  }
+  public Map<String,Integer> stored(String baseId){
+   Map<String,Integer> out=new HashMap<String,Integer>();
+   try{
+    MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);
+    CargoAPI store=m==null?null:Misc.getStorageCargo(m);
+    if(store!=null)for(String id:FleetTrade.STOCK)out.put(id,(int)store.getCommodityQuantity(id));
+   }catch(Throwable ignored){}
+   return out;
+  }
+  public int cargoRoom(){try{return Math.max(0,(int)fleet.getCargo().getSpaceLeft());}catch(Throwable e){return 0;}}
+  public FleetTrade.Deal buy(String marketId,String commodity,int qty,float maxCredits){
+   try{
+    MarketAPI m=Global.getSector().getEconomy().getMarket(marketId);if(m==null||qty<=0)return new FleetTrade.Deal(0,0f);
+    float unit=unitPrices(m,commodity)[0];if(unit<=0)return new FleetTrade.Deal(0,0f);
+    int units=Math.min(Math.min(qty,(int)(maxCredits/unit)),cargoRoom());if(units<=0)return new FleetTrade.Deal(0,0f);
+    fleet.getCargo().addCommodity(commodity,units);
+    return new FleetTrade.Deal(units,units*unit);
+   }catch(Throwable e){return new FleetTrade.Deal(0,0f);}
+  }
+  public FleetTrade.Deal sell(String marketId,String commodity,int qty){
+   try{
+    MarketAPI m=Global.getSector().getEconomy().getMarket(marketId);if(m==null||qty<=0)return new FleetTrade.Deal(0,0f);
+    int units=Math.min(qty,(int)fleet.getCargo().getCommodityQuantity(commodity));if(units<=0)return new FleetTrade.Deal(0,0f);
+    float unit=unitPrices(m,commodity)[1];if(unit<=0)return new FleetTrade.Deal(0,0f);
+    fleet.getCargo().removeCommodity(commodity,units);
+    return new FleetTrade.Deal(units,units*unit);
+   }catch(Throwable e){return new FleetTrade.Deal(0,0f);}
+  }
+  public int deposit(String baseId,String commodity,int qty){
+   try{
+    MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);
+    CargoAPI store=m==null?null:Misc.getStorageCargo(m);if(store==null)return 0;
+    int units=Math.min(qty,(int)fleet.getCargo().getCommodityQuantity(commodity));if(units<=0)return 0;
+    fleet.getCargo().removeCommodity(commodity,units);store.addCommodity(commodity,units);
+    return units;
+   }catch(Throwable e){return 0;}
+  }
   public String restock(String baseId){
    MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);
    CargoAPI store=null;try{store=m==null?null:Misc.getStorageCargo(m);}catch(Throwable ignored){}

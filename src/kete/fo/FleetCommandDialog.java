@@ -39,7 +39,17 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
   for(int i=0;i<who.size();i++)dialog.getOptionPanel().addOption(who.get(i).getCaptain().getNameString()+" ("+who.get(i).getShipName()+")","cmd:"+i);
   dialog.getOptionPanel().addOption("Cancel","close");
  }
- private boolean creatingAuto;
+ private boolean creatingAuto;private String role=FleetCommand.EXPLORER;
+ /** What the fleet will do: explore, or trade (stock the base, then buy low and sell high). */
+ private void pickRole(){
+  dialog.getOptionPanel().clearOptions();
+  dialog.getTextPanel().addPara("Commander: "+commander.getCaptain().getNameString()+". What is the fleet for?");
+  dialog.getTextPanel().addPara("Explorer: sweeps nearby systems from its base, salvages what it can, and keeps a share of what it finds.");
+  dialog.getTextPanel().addPara("Trader: keeps the base stocked with supplies, fuel and heavy machinery first. When the base is stocked it buys low and sells high between markets in its range, keeps a share of the profit and pays the rest to you.");
+  dialog.getOptionPanel().addOption("Explorer fleet","role:explorer");
+  dialog.getOptionPanel().addOption("Trader fleet","role:trader");
+  dialog.getOptionPanel().addOption("Cancel","close");
+ }
  /** Opening comms with one of your own fleets in space. */
  private void encounter(){
   FleetCommand.Fleet f=FleetCommand.get(fleetId);
@@ -82,7 +92,8 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
   String s=String.valueOf(id);
   if("close".equals(s)){FleetCommandIntel.refresh(ui);dialog.dismiss();return;}
   if("again".equals(s)){dialog.getOptionPanel().clearOptions();pickShips();return;}
-  if(s.startsWith("cmd:")){List<FleetMemberAPI> who=FleetCommand.commanders(chosen);int i=Integer.parseInt(s.substring(4));if(i>=0&&i<who.size()){commander=who.get(i);creatingAuto=true;places=new ArrayList<FleetCommand.Place>();page=0;pickPlace();}return;}
+  if(s.startsWith("cmd:")){List<FleetMemberAPI> who=FleetCommand.commanders(chosen);int i=Integer.parseInt(s.substring(4));if(i>=0&&i<who.size()){commander=who.get(i);pickRole();}return;}
+  if(s.startsWith("role:")){role=s.substring(5);creatingAuto=true;places=new ArrayList<FleetCommand.Place>();page=0;pickPlace();return;}
   if("reabsorb".equals(s)){String e=FleetCommand.reabsorb(fleetId);dialog.getOptionPanel().clearOptions();dialog.getTextPanel().addPara(e==null?"The ships rejoin your fleet. What is left of its purse is returned to you.":e);dialog.getOptionPanel().addOption("Done","close");return;}
   if("prev".equals(s)){page--;pickPlace();return;}
   if("next".equals(s)){page++;pickPlace();return;}
@@ -90,8 +101,8 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
   if(s.startsWith("place:")){int i=Integer.parseInt(s.substring(6));if(i>=0&&i<places.size())preview(i);return;}
   if("confirm".equals(s)){
    int i=chosenPlace;if(i<0||i>=places.size())return;FleetCommand.Place p=places.get(i);
-   if(creatingAuto){String name=commander.getCaptain().getName()==null?null:commander.getCaptain().getName().getLast()+"'s explorers";
-    done(FleetCommand.createAutonomous(name,chosen,commander,p),"The explorer fleet is formed and heading for "+p.name+". It will unload there and set out on its own. Change its share, base or orders from Intel > Fleet Command.");return;}
+   if(creatingAuto){String name=commander.getCaptain().getName()==null?null:commander.getCaptain().getName().getLast()+(FleetCommand.TRADER.equals(role)?"'s traders":"'s explorers");
+    done(FleetCommand.createAutonomous(name,chosen,commander,p,role),"The "+FleetCommand.roleName(role).toLowerCase()+" fleet is formed and heading for "+p.name+". It will dock there and set out on its own. Change its share, base or orders from Intel > Fleet Command.");return;}
    if(mode==BASE){FleetCommand.Fleet bf=FleetCommand.get(fleetId);done(FleetCommand.setBase(fleetId,p),"Order sent: move base to "+p.name+". "+(bf==null?"":FleetComms.describe(bf.link,bf.delay)+"; see the order status in the fleet's page."));return;}
   }
  }

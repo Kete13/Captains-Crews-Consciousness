@@ -29,7 +29,7 @@ public final class FleetCommand {
  public static final float SILENCE_DAYS=10f;
  public static final int ORDER_LIMIT=30;
  /** Autonomous fleets: the one role so far, how long a fleet rests at its base between trips, and how often it looks again when nothing is left to explore. */
- public static final String EXPLORER="explorer";
+ public static final String EXPLORER="explorer",TRADER="trader";
  public static final float REST_DAYS=1f,IDLE_DAYS=10f,AVOID_DAYS=30f,BASE_SPEND=.5f;
  public static final int REQUEST_KEEP=12;
 
@@ -54,6 +54,8 @@ public final class FleetCommand {
   public List<Event> history=new ArrayList<Event>();
   /** The current objective (a sweep). The directed-fleet fields below (standing, huntDays, patrolIndex, dwell, budget, rate, graceDay, lowWarned) are no longer used; they stay so older saves still load. */
   public String objType,objId,objName,standing="hold",carried;public float huntDays;
+  /** A Trader's current run: what it is hauling, where it buys and sells, what the goods cost, and whether they are for the base's storage (stock) or for sale. */
+  public String tradeCommodity,tradeBuyId,tradeBuyName,tradeSellId,tradeSellName,tradeLeg;public int tradeQty,runs,delivered;public float tradeCost,tradeProfit;public boolean tradeStock;
   public int patrolIndex;public float dwell,clearDays,lastSnap=-100f;public boolean engaged;
   /** Sweep mission: targets still to visit, the one being travelled to, things that need the player, and what was done. */
   public Map<String,String> captains=new HashMap<String,String>();public List<String> queue,requests=new ArrayList<String>(),requestIds=new ArrayList<String>();public String legId;public int swept,shipsTaken;
@@ -182,6 +184,20 @@ public final class FleetCommand {
   default ShipDrop sellShips(String baseId,List<String> memberIds,float maxLY,float cut){return new ShipDrop();}
   /** Brings fuel and supplies up to what a trip needs: from the base's storage, then from the purse (at most maxCredits). */
   default Provision provision(String baseId,float fuel,float supplies,float maxCredits){return new Provision();}
+  /** Traders: what markets within reach of the base sell and buy, per commodity. */
+  default List<FleetTrade.Quote> quotes(String baseId,float maxLY){return new ArrayList<FleetTrade.Quote>();}
+  /** Traders: the base prices of the stock commodities, to refuse a stock run bought at a silly price. */
+  default Map<String,Float> basePrices(){return new HashMap<String,Float>();}
+  /** Traders: how much of each stock commodity the base's storage holds. */
+  default Map<String,Integer> stored(String baseId){return new HashMap<String,Integer>();}
+  /** Traders: free cargo space aboard, in units. */
+  default int cargoRoom(){return 0;}
+  /** Traders: buys up to qty at the market for at most maxCredits, into the fleet's cargo. */
+  default FleetTrade.Deal buy(String marketId,String commodity,int qty,float maxCredits){return new FleetTrade.Deal(0,0f);}
+  /** Traders: sells up to qty of what the fleet carries at the market. */
+  default FleetTrade.Deal sell(String marketId,String commodity,int qty){return new FleetTrade.Deal(0,0f);}
+  /** Traders: moves up to qty from the fleet's cargo into the base's storage; returns the units that went. */
+  default int deposit(String baseId,String commodity,int qty){return 0;}
   /** One line on what the base's storage holds, for the fleet log. */
   default String storageReport(String baseId){return "";}
   /** At the base: takes supplies, fuel and heavy machinery from the base's storage up to what the fleet should keep aboard. Returns a report line, or "". */
@@ -327,7 +343,10 @@ public final class FleetCommand {
   return null;
  }
  /** Creates an autonomous Explorer fleet that works out of a base and keeps a share of what it finds. No prepaid budget. */
- public static String createAutonomous(String name,List<FleetMemberAPI> ships,FleetMemberAPI commanderShip,Place base){
+ public static String createAutonomous(String name,List<FleetMemberAPI> ships,FleetMemberAPI commanderShip,Place base){return createAutonomous(name,ships,commanderShip,base,EXPLORER);}
+ /** As above for a chosen role: Explorer or Trader. */
+ public static String createAutonomous(String name,List<FleetMemberAPI> ships,FleetMemberAPI commanderShip,Place base,String role){
+  if(!EXPLORER.equals(role)&&!TRADER.equals(role))return "Unknown fleet role.";
   String error=checkAutonomous(ships,commanderShip,base);if(error!=null)return error;
   State s=state();if(s==null)return "No campaign is loaded.";
   Fleet f=new Fleet();f.id="fc"+s.next;
@@ -337,7 +356,7 @@ public final class FleetCommand {
   f.commanderId=commander.getId();f.commanderShipId=commanderShip.getId();f.commanderName=commander.getNameString();try{f.commanderPortrait=commander.getPortraitSprite();}catch(RuntimeException ignored){}f.created=world.timestamp();
   for(FleetMemberAPI m:ships){f.shipIds.add(m.getId());f.shipNames.put(m.getId(),m.getShipName());}
   Place home=world.nearestPlace();if(home!=null){f.homeId=home.id;f.homeName=home.name;}
-  {Place b=world.base(base.id);f.role=EXPLORER;f.baseId=b.id;f.baseName=b.name;f.homeId=b.id;f.homeName=b.name;f.standing="home";f.cut=FleetBase.DEFAULT_CUT;f.phase="home";}
+  {Place b=world.base(base.id);f.role=role;f.baseId=b.id;f.baseName=b.name;f.homeId=b.id;f.homeName=b.name;f.standing="home";f.cut=FleetBase.DEFAULT_CUT;f.phase="home";}
   // Register first so the ships count as held while they move; undo cleanly if the game refuses.
   s.next++;s.fleets.add(f);
   Handle h;try{h=world.spawn(f.id,f.name,new ArrayList<FleetMemberAPI>(ships),commander);}catch(RuntimeException e){h=null;}
@@ -346,7 +365,7 @@ public final class FleetCommand {
   FleetCommandIntel.sync();
   startRecall(f,h,"Setting out.");
   f.known.any=true;f.known.day=now();f.known.when=world.date();f.known.status=f.status;f.known.budget=f.purse;f.known.ships=ships.size();
-  log(f,"Explorer fleet formed with "+ships.size()+" ship"+(ships.size()==1?"":"s")+" under "+f.commanderName+". Base: "+f.baseName+". It pays its own way and keeps "+Math.round(f.cut*100)+"% of what it finds; the rest is stored at the base. Send it to the base, or let it set out from where it is.");
+  log(f,roleName(f.role)+" fleet formed with "+ships.size()+" ship"+(ships.size()==1?"":"s")+" under "+f.commanderName+". Base: "+f.baseName+". It pays its own way and keeps "+Math.round(f.cut*100)+"% of "+(TRADER.equals(f.role)?"its trading profit; the rest comes to you. It keeps the base stocked first.":"what it finds; the rest is stored at the base.")+" Send it to the base, or let it set out from where it is.");
   return null;
  }
 
@@ -405,6 +424,7 @@ public final class FleetCommand {
  /** What the fleet is doing, as text. */
  public static String objective(Fleet f){
   if("sweep".equals(f.objType))return "sweep "+(f.objName==null?"?":f.objName);
+  if("trade".equals(f.objType))return (f.tradeStock?"stock the base with ":"trade ")+(f.tradeCommodity==null?"goods":f.tradeCommodity.replace('_',' '));
   return null;
  }
  /** Pending orders, oldest first. */
@@ -654,6 +674,7 @@ public final class FleetCommand {
  static void resume(Fleet f,Handle h,String text){
   h.posture(true);
   if("sweep".equals(f.objType)){Place p=f.legId!=null?world.place(f.legId):null;if(p==null)p=world.sweepPlace(f.objId);if(p!=null){head(f,h,p,TRAVELLING);report(f,text+" Back to the sweep of "+f.objName+".");return;}}
+  if("trade".equals(f.objType)){Place p=world.place("sell".equals(f.tradeLeg)?f.tradeSellId:f.tradeBuyId);if(p!=null){head(f,h,p,TRAVELLING);report(f,text+" Back to the trade run.");return;}}
   f.status=HOLDING;f.destId=null;f.destName=null;h.hold();report(f,text+" Holding position.");
  }
  /** Adds what a visit brought: cargo noted for the report, and any ships taken into the fleet. */
@@ -716,6 +737,7 @@ public final class FleetCommand {
    f.status=HOLDING;f.destId=null;f.destName=null;h.hold();
    if(recalled&&f.auto()&&arrivedId!=null&&arrivedId.equals(f.baseId))f.phase="dock";
    if(!recalled&&"sweep".equals(f.objType)){sweepArrive(f,h);return;}
+   if(!recalled&&"trade".equals(f.objType)){tradeArrive(f,h);return;}
    report(f,"Arrived at "+at+".",f.homeName!=null&&f.homeName.equals(at));
   }
  }
@@ -732,7 +754,7 @@ public final class FleetCommand {
   if(base==null){
    if(!f.baseLost){
     f.baseLost=true;f.objType=null;f.objId=null;f.objName=null;f.queue=null;f.legId=null;
-    tickerNext=true;settle(f,h,"The base "+f.baseName+" is no longer available to you (lost, closed or hostile), so the fleet has stopped exploring. Give it a new base.");
+    tickerNext=true;settle(f,h,"The base "+f.baseName+" is no longer available to you (lost, closed or hostile), so the fleet has stopped working. Give it a new base.");
    }
    return;
   }
@@ -750,6 +772,7 @@ public final class FleetCommand {
    if(!FleetDoctrine.restocked(h.personality(),h.condition()))return;
   }
   shop(f,h,false);
+  if(TRADER.equals(f.role)){traderTick(f,h);return;}
   List<Place> systems=world.exploreSystems(f.baseId,h.rangeLY());Place pick=null;
   if(systems!=null)for(Place p:systems){Float until=f.avoid==null?null:f.avoid.get(p.id);if(until==null||until<=now()){pick=p;break;}}
   String plan="";
@@ -780,6 +803,82 @@ public final class FleetCommand {
   f.noTargets=false;
   if(beginSweep(f,h,pick.id,pick.name)){f.phase="out";report(f,"Setting out from "+f.baseName+" to explore "+pick.name+"."+plan);}
   else f.restUntil=now()+IDLE_DAYS;
+ }
+
+ /** "Explorer" or "Trader", for messages and Intel. */
+ public static String roleName(String role){return TRADER.equals(role)?"Trader":"Explorer";}
+ // ---- the Trader routine ----------------------------------------------------------------------------
+ /** How many active fleets work from this base: the stock target scales with it. */
+ static int fleetsAt(String baseId){int n=0;for(Fleet g:fleets())if(g.active()&&baseId!=null&&baseId.equals(g.baseId))n++;return Math.max(1,n);}
+ /**
+  * At the base, rested and restocked: keep the base stocked with supplies, fuel and machinery first; once it is, take the best
+  * buy-low, sell-high run on offer. A run is one buying market, then (for a profit run) one selling market, then home.
+  */
+ static void traderTick(Fleet f,Handle h){
+  List<FleetTrade.Quote> quotes=h.quotes(f.baseId,h.rangeLY());
+  int room=h.cargoRoom();
+  Map<String,Integer> lack=FleetTrade.shortages(h.stored(f.baseId),fleetsAt(f.baseId));
+  FleetTrade.Run run=FleetTrade.chooseStock(lack,quotes,h.basePrices(),room,f.purse);
+  if(run==null&&lack.isEmpty())run=FleetTrade.chooseProfit(quotes,room,f.purse);
+  if(run==null){
+   if(!f.noTargets){f.noTargets=true;report(f,(lack.isEmpty()?"The base is stocked, and nothing worth trading is on offer within reach of "+f.baseName+".":"The base is short of "+join(new ArrayList<String>(lack.keySet()))+", but nothing affordable or worth buying is on offer within reach.")+" It waits at the base and looks again every "+(int)IDLE_DAYS+" days.");}
+   f.restUntil=now()+IDLE_DAYS;return;
+  }
+  f.noTargets=false;
+  Place buy=world.place(run.buyId);
+  if(buy==null){f.restUntil=now()+1f;return;}
+  f.objType="trade";f.objId=run.buyId;f.objName=run.commodity;f.tradeCommodity=run.commodity;f.tradeBuyId=run.buyId;f.tradeBuyName=run.buyName;f.tradeSellId=run.sellId;f.tradeSellName=run.sellName;
+  f.tradeQty=run.qty;f.tradeCost=0;f.tradeStock=run.stock;f.tradeLeg="buy";f.phase="out";
+  head(f,h,buy,TRAVELLING);
+  report(f,"Setting out from "+f.baseName+": "+(run.stock?"to stock the base with ":"to trade ")+run.qty+" "+run.commodity.replace('_',' ')+" ("+run.why+"; about "+Math.round(run.unitBuy)+" credits each"+(run.stock?"":", expected profit about "+(int)run.profit)+").");
+ }
+ /** The fleet has reached the market of its current leg. */
+ static void tradeArrive(Fleet f,Handle h){
+  if(h.threat().ratio>FleetDoctrine.retreatRatio(h.personality())){f.tradeStock="sell".equals(f.tradeLeg)&&f.tradeQty>0;tickerNext=true;report(f,"Hostile forces at "+("sell".equals(f.tradeLeg)?f.tradeSellName:f.tradeBuyName)+": the run is abandoned"+(f.tradeStock?" and the goods go back to the base":"")+".");endTrade(f,h,"Withdrawing.");return;}
+  if("buy".equals(f.tradeLeg)){
+   FleetTrade.Deal d=h.buy(f.tradeBuyId,f.tradeCommodity,f.tradeQty,f.purse);
+   if(d==null||d.units<=0){report(f,"Could not buy any "+f.tradeCommodity.replace('_',' ')+" at "+f.tradeBuyName+" (not enough for sale, no room or not enough in the purse). The run is off.");endTrade(f,h,"Back to base.");return;}
+   f.purse=Math.max(0,f.purse-d.credits);f.tradeQty=d.units;f.tradeCost=d.credits;
+   if(f.tradeStock||f.tradeSellId==null){report(f,"Bought "+d.units+" "+f.tradeCommodity.replace('_',' ')+" at "+f.tradeBuyName+" for "+(int)d.credits+" credits, to stock the base.");endTrade(f,h,"Taking it to the base.");return;}
+   Place sell=world.place(f.tradeSellId);
+   if(sell==null){report(f,"Bought "+d.units+" "+f.tradeCommodity.replace('_',' ')+" for "+(int)d.credits+" credits, but "+f.tradeSellName+" can no longer be reached. Taking it to the base instead.");f.tradeStock=true;endTrade(f,h,"Back to base.");return;}
+   f.tradeLeg="sell";f.objId=f.tradeSellId;
+   head(f,h,sell,TRAVELLING);
+   report(f,"Bought "+d.units+" "+f.tradeCommodity.replace('_',' ')+" at "+f.tradeBuyName+" for "+(int)d.credits+" credits. On to "+f.tradeSellName+" to sell it.");
+   return;
+  }
+  // the selling leg
+  FleetTrade.Deal d=h.sell(f.tradeSellId,f.tradeCommodity,f.tradeQty);
+  if(d==null||d.units<=0){f.tradeStock=true;report(f,"Could not sell the "+f.tradeCommodity.replace('_',' ')+" at "+f.tradeSellName+"; it will take it back to the base's storage.");endTrade(f,h,"Back to base.");return;}
+  float basis=f.tradeCost*d.units/Math.max(1,f.tradeQty);
+  float[] share=FleetTrade.split(basis,d.credits,f.cut);
+  f.purse+=share[0];if(share[1]>0)world.refund(share[1]);
+  float profit=d.credits-basis;f.tradeProfit+=profit;f.earned+=Math.max(0,profit);f.kept+=Math.max(0,profit)*f.cut;f.runs++;
+  int left=f.tradeQty-d.units;f.tradeQty=left;f.tradeCost=Math.max(0,f.tradeCost-basis);f.tradeStock=left>0;
+  report(f,"Sold "+d.units+" "+f.tradeCommodity.replace('_',' ')+" at "+f.tradeSellName+" for "+(int)d.credits+" credits (cost "+(int)basis+"): "+(profit>=0?"profit "+(int)profit+", the fleet kept "+(int)(Math.max(0,profit)*f.cut)+" and "+(int)share[1]+" came to you.":"a loss of "+(int)-profit+", taken from its purse.")+(left>0?" "+left+" unsold units go to the base's storage.":""));
+  endTrade(f,h,"The run is done.");
+ }
+ /** Ends the run and heads for the base; what is still aboard is delivered when it docks. */
+ static void endTrade(Fleet f,Handle h,String why){
+  f.objType=null;f.objId=null;f.objName=null;f.tradeLeg=null;
+  startRecall(f,h,why);
+ }
+ /** A Trader at the base: delivers any stock it carries into the base's storage, then restocks itself and rests. */
+ static void dockTrader(Fleet f,Handle h){
+  StringBuilder sb=new StringBuilder("Docked at "+f.baseName+".");f.trips++;
+  {int room=h.cargoRoom(),carried=Math.max(0,f.tradeQty);f.lastFullness=carried+room>0?carried/(float)(carried+room):0f;}
+  if(f.tradeStock&&f.tradeQty>0&&f.tradeCommodity!=null){
+   int n=h.deposit(f.baseId,f.tradeCommodity,f.tradeQty);
+   if(n>0){sb.append(" Delivered "+n+" "+f.tradeCommodity.replace('_',' ')+" into the base's storage.");f.delivered+=n;}
+   if(n<f.tradeQty)sb.append(" "+(f.tradeQty-n)+" could not be stored and stay aboard.");
+  }
+  f.tradeStock=false;f.tradeQty=0;f.tradeCost=0;f.tradeCommodity=null;
+  String drew=h.restock(f.baseId);if(drew!=null&&!drew.isEmpty())sb.append(" "+drew);
+  if(f.purse>0&&h.docked()){float spent=h.resupply(f.purse*BASE_SPEND);if(spent>0){f.purse=Math.max(0,f.purse-spent);f.spent+=spent;sb.append(" Bought supplies and repairs for "+(int)spent+" credits from its purse.");}}
+  sb.append(" Purse: "+(int)f.purse+" credits (trading profit "+(int)f.tradeProfit+" over "+f.runs+" run"+(f.runs==1?"":"s")+", kept "+(int)f.kept+", spent "+(int)f.spent+"). Base storage: "+h.storageReport(f.baseId));
+  f.phase="rest";f.restUntil=now()+REST_DAYS;f.lastRemind=now();
+  if(f.standDown)sb.append(" Standing down: it will wait here until you tell it to resume.");
+  alert(f,sb.toString());
  }
  /** After a mission: is the fleet short of range, room or strength, and can the purse buy a ship that fixes it? */
  static final float SHOP_DAYS=5f;
@@ -835,6 +934,7 @@ public final class FleetCommand {
  }
  /** At the base: unload, take the fleet's cut, restock from storage, buy the rest from the purse, then rest. */
  static void dockAtBase(Fleet f,Handle h){
+  if(TRADER.equals(f.role)){dockTrader(f,h);return;}
   Dock d=h.dock(f.baseId,f.cut);if(d==null)d=new Dock();
   StringBuilder sb=new StringBuilder("Docked at "+f.baseName+".");
   if(d.ok){

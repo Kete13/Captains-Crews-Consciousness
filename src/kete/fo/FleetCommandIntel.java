@@ -86,8 +86,8 @@ public class FleetCommandIntel extends BaseIntelPlugin{
  }
  public void createSmallDescription(TooltipMakerAPI t,float w,float h){
   Color gray=Misc.getGrayColor();
-  t.addPara("Autonomous fleets (module in development). A fleet is a real fleet that keeps operating while you are elsewhere, commanded by one of its officers. An Explorer fleet works out of a base, pays its own way and keeps a share of what it finds. Each active fleet has its own entry in this section and is marked on the map with its commander's portrait. Orders travel by comm link: instant beside you or in a system with a friendly comm relay, delayed within about 18 light years, and held until contact returns beyond that. Fleets decide risk, retreat and resupply by themselves, and you only ever see what they last reported.",gray,6f);
-  t.addButton("Create an explorer fleet...","fc:new",220,26,8);
+  t.addPara("Autonomous fleets (module in development). A fleet is a real fleet that keeps operating while you are elsewhere, commanded by one of its officers. An Explorer fleet works out of a base, pays its own way and keeps a share of what it finds. A Trader fleet keeps the base stocked with supplies, fuel and heavy machinery, then buys low and sells high, keeping a share of the profit. Each active fleet has its own entry in this section and is marked on the map with its commander's portrait. Orders travel by comm link: instant beside you or in a system with a friendly comm relay, delayed within about 18 light years, and held until contact returns beyond that. Fleets decide risk, retreat and resupply by themselves, and you only ever see what they last reported.",gray,6f);
+  t.addButton("Create a fleet...","fc:new",220,26,8);
   List<FleetCommand.Wreck> wrecks=FleetRecovery.knownWrecks();List<FleetCommand.Captain> missing=FleetRecovery.knownMissing();
   if(!wrecks.isEmpty()||!missing.isEmpty()){
    t.addSectionHeading("Lost ships and missing captains",Alignment.MID,10f);
@@ -119,13 +119,13 @@ public class FleetCommandIntel extends BaseIntelPlugin{
    if(up){
     FleetCommand.Handle handle=null;try{handle=FleetCommand.world.find(f.id);}catch(Throwable ignored){}
     String where=handle==null||!handle.alive()?"unknown":handle.where();
-    t.addPara("Location: "+where+". Role: Explorer, working from "+f.baseName+(f.baseLost?" (base unavailable)":"")+". Purse: "+FleetCommand.fundsText(f)+".",3f);
+    t.addPara("Location: "+where+". Role: "+FleetCommand.roleName(f.role)+", working from "+f.baseName+(f.baseLost?" (base unavailable)":"")+". Purse: "+FleetCommand.fundsText(f)+".",3f);
    }else{
     FleetCommand.Known k=f.known;
     t.addPara("Last report ("+age(FleetCommand.now()-k.day)+", "+k.when+"): "+(k.locName==null?"location unknown":k.locName)+", "+k.ships+" ship"+(k.ships==1?"":"s")+", about "+(int)k.budget+" credits left"+(k.rate>0?" (roughly "+Math.round(k.budget/k.rate)+" days)":"")+". The fleet may have changed since; this is what you were last told.",3f);
    }
    String obj=up?FleetCommand.objective(f):f.known.objective;
-   t.addPara("Objective: "+(obj==null?(f.standDown?"standing down at the base":"working from its base"):obj)+". "+f.trips+" trip"+(f.trips==1?"":"s")+" completed; hauled about "+(int)f.earned+" credits' worth, of which it kept "+(int)f.kept+" credits and stored the rest at "+f.baseName+".",3f);
+   t.addPara("Objective: "+(obj==null?(f.standDown?"standing down at the base":"working from its base"):obj)+". "+f.trips+" trip"+(f.trips==1?"":"s")+" completed; "+(FleetCommand.TRADER.equals(f.role)?f.runs+" trading run"+(f.runs==1?"":"s")+" for a profit of about "+(int)f.tradeProfit+" credits, of which it kept "+(int)f.kept+" and the rest came to you; "+f.delivered+" units delivered to the base's storage.":"hauled about "+(int)f.earned+" credits' worth, of which it kept "+(int)f.kept+" credits and stored the rest at "+f.baseName+"."),3f);
    if(f.requests!=null)for(int q=0;q<f.requests.size();q++){
     t.addPara("Needs you: "+f.requests.get(q)+".",Misc.getNegativeHighlightColor(),2f);
     if(f.requestIds!=null&&q<f.requestIds.size()&&f.requestIds.get(q)!=null)t.addButton("Show on map","fc:loc:"+f.id+":"+q,120,20,1);

@@ -1,6 +1,6 @@
 # Issues 83 and 88 – Autonomous, base-driven fleets: first slice (Explorer)
 
-Part of the Fleet Command epic (#66). #88 is the concrete form of #83; this change builds the foundation and the first role. Autotrader and Privateer are **not** in this change.
+Part of the Fleet Command epic (#66). #88 is the concrete form of #83; this change builds the foundation and the first role. Privateer is **not** in this change; the Trader is described at the end.
 
 ## What the player gets
 Intel > Fleet management > Fleet Command > **Create an explorer fleet...** asks for the ships, the commander and a **base** (a friendly market where you can use storage). No budget, no running cost.
@@ -80,3 +80,18 @@ New fields on the fleet record (`role`, `baseId`, `baseName`, `phase`, `cut`, `p
 9. Leave the base's supplies empty and the purse at zero: it waits at the base and reports, rather than going out short.
 10. Save, quit and load at each stage: the fleet, purse and phase survive; nothing duplicates in storage.
 11. **Rejoin** an explorer: the purse comes back to you.
+
+
+## Trader (second slice)
+Creating a fleet asks for a role after the commander: **Explorer** or **Trader**. Intel names follow the role ("Active trader fleet: ...").
+
+A Trader uses the same base, purse, cut, resting, restocking, retreat, ship buying and swapping as an Explorer. Instead of sweeping it runs one job at a time from the base:
+1. **Stock run** if the base's storage is short of supplies, fuel or heavy machinery (targets of 150 / 200 / 15 for every active fleet that works from the base). The commodity furthest below its target goes first. It buys from the cheapest friendly market in range that has at least 20 units to spare, never above 1.6 times the commodity's base price, spending at most 60% of its purse and the free cargo room, then goes home and puts it into the base's storage. The player pays nothing beyond what the fleet's purse spent.
+2. **Profit run** only when nothing is short: buy at one market, sell at another, then home. A run must clear a 15% margin over the buying price and 1,000 credits of profit; quantities are limited by cargo room, 60% of the purse and what the markets can spare (excess) or need (deficit). Nearer runs score higher (profit divided by 2 plus the light years to each market).
+3. **Profit sharing**: the purse gets back what it spent plus its share of the profit; the rest is paid to the player. A loss falls on the purse alone. Units a market would not take are put into the base's storage.
+
+Pure rules are in `FleetTrade` (tested without the game). In the game, `FleetCommandWorld.Handle` supplies `quotes`, `stored`, `cargoRoom`, `basePrices`, `buy`, `sell` and `deposit`. Prices are read from the market's own supply and demand prices at quantity 1; because the two can be read either way round, the dearer is taken as what the market charges and the cheaper as what it pays, and the open market's tariff is added to the first and taken off the second. Markets in neutron star systems and hostile or hidden markets are left out.
+
+New fields on the fleet record: `tradeCommodity`, `tradeBuyId`, `tradeBuyName`, `tradeSellId`, `tradeSellName`, `tradeLeg`, `tradeQty`, `tradeCost`, `tradeProfit`, `tradeStock`, `runs`, `delivered`.
+
+Tests: `TraderFleetTests` (62 checks) with the Fleet Command fakes: stock targets and shortages, stock and profit selection, the profit split, the full buy-sell-home cycle, a losing run, an unsold remainder, a failed sale or purchase, retreat on a threat, saving and wiring.

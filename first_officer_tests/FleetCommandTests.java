@@ -30,6 +30,13 @@ public class FleetCommandTests extends BridgeCrewTests{
   public FleetCommand.Outcome visit(String kind,String id){visits++;lastKind=kind;lastTarget=id;FleetCommand.Outcome per=outcomes.get(id);return per!=null?per:outcome;}public String survey(String id){surveys++;return "Surveyed 2 planets.";}public FleetCommand.Position position(){return pos;}
   public float resupply(float max){lastMax=max;float spent=Math.min(max,resupplyCost);cond=FleetDoctrine.Condition.FINE;return spent;}
   public boolean returnToPlayer(){player.addAll(members);members.clear();alive=false;return true;}
+  // trading
+  List<FleetTrade.Quote> quoteList=new ArrayList<FleetTrade.Quote>();Map<String,Integer> storedMap=new HashMap<String,Integer>();int room=500,deposited,depositCap=100000,buys2,sells2;String depositedWhat;float buyUnit=10f,sellUnit=15f;int sellCap=100000;
+  public List<FleetTrade.Quote> quotes(String b,float ly){return quoteList;}public Map<String,Integer> stored(String b){return storedMap;}public int cargoRoom(){return room;}
+  public Map<String,Float> basePrices(){Map<String,Float> m=new HashMap<String,Float>();m.put("supplies",100f);m.put("fuel",25f);m.put("heavy_machinery",200f);return m;}
+  public FleetTrade.Deal buy(String mk,String c,int qty,float max){buys2++;int u=Math.min(Math.min(qty,room),(int)(max/buyUnit));return new FleetTrade.Deal(u,u*buyUnit);}
+  public FleetTrade.Deal sell(String mk,String c,int qty){sells2++;int u=Math.min(qty,sellCap);return new FleetTrade.Deal(u,u*sellUnit);}
+  public int deposit(String b,String c,int qty){int u=Math.min(qty,depositCap);deposited+=u;depositedWhat=c;return u;}
  }
  static List<FleetMemberAPI> player;static FleetMemberAPI flagship;static float credits;static boolean enabled,spawnFails,spawnThrows;static long clock;
  static final Map<String,H> live=new HashMap<String,H>();static final Set<String> hidden=new HashSet<String>();static List<String> told=new ArrayList<String>();
