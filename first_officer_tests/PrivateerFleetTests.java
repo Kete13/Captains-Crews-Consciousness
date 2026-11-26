@@ -13,7 +13,7 @@ public class PrivateerFleetTests extends ExplorerFleetTests{
   FleetCommand.Fleet f=privateer(a1);H h=live.get(f.id);h.docked=true;h.arrived=true;FleetCommand.advance(1);f.restUntil=0;out[0]=h;return f;
  }
  public static void main(String[] a)throws Exception{
-  rules();hunt();losses();shopping();safety();creationAndWiring();
+  rules();hunt();losses();shopping();traderGrowth();safety();creationAndWiring();
   System.out.println("PASS PrivateerFleetTests ("+checks+" checks)");
  }
  static boolean queued(FleetCommand.Fleet f,String part){for(FleetCommand.Msg m:f.outbox)if(m.text!=null&&m.text.contains(part))return true;return said(f,part);}
@@ -96,9 +96,25 @@ public class PrivateerFleetTests extends ExplorerFleetTests{
   FleetCommand.advance(1);
   ok(h.buys==1&&queued(f,"too strong for it")&&queued(f,"Bought Big Stick")&&queued(f,"military power"),"with bounties too strong for it, it buys military power");
   // nothing worth having: it does not spend
-  quiet();a1=add("A");f=ready(a1,hs);h=hs[0];f.purse=400000;h.bountyList=new ArrayList<FleetBounty.Target>(none);h.offerList=new ArrayList<FleetShopping.Candidate>(Arrays.asList(cand("cruiser",50f,50f,500f,true,80000f,4000f,900f)));
+  quiet();a1=add("A");f=ready(a1,hs);h=hs[0];f.purse=400000;h.bountyList=new ArrayList<FleetBounty.Target>(none);
   FleetCommand.advance(1);
-  ok(h.buys==0&&f.noTargets,"with nothing worth taking on offer it just waits and keeps its money");
+  ok(h.buys==0&&f.noTargets,"with nothing worth taking on offer and nothing for sale it just waits and keeps its money");
+  // a small fleet grows without any shortage, in the role's priority order (a privateer: power, then range, then cargo)
+  quiet();a1=add("A");f=ready(a1,hs);h=hs[0];f.purse=400000;h.bountyList=new ArrayList<FleetBounty.Target>(none);
+  h.offerList=new ArrayList<FleetShopping.Candidate>(Arrays.asList(cand("tanker",500f,100f,0f,false,50000f,2000f,500f),cand("cruiser",50f,50f,500f,true,80000f,4000f,900f),cand("hauler",50f,900f,0f,false,40000f,2000f,500f)));
+  h.nextBought=new FleetCommand.Bought();h.nextBought.id="g1";h.nextBought.name="Grown";h.nextBought.hull="Cruiser";
+  FleetCommand.advance(1);
+  ok(h.buys==1&&"cruiser".equals(h.boughtKey)&&queued(f,"Bought Grown"),"a small fleet with nothing lacking still buys, for its first priority (power) first: "+h.boughtKey);
+ }
+ static void traderGrowth()throws Exception{
+  quiet();Man a1=add("A");H[] hs=new H[1];
+  ok(FleetCommand.createAutonomous("Haulers",list(a1),a1.api,base,FleetCommand.TRADER)==null,"trader created");
+  FleetCommand.Fleet f=FleetCommand.fleets().get(FleetCommand.fleets().size()-1);H h=live.get(f.id);h.docked=true;h.arrived=true;FleetCommand.advance(1);f.restUntil=0;f.purse=400000;
+  h.quoteList=new ArrayList<FleetTrade.Quote>();
+  h.offerList=new ArrayList<FleetShopping.Candidate>(Arrays.asList(cand("tanker",500f,100f,0f,false,50000f,2000f,500f),cand("cruiser",50f,50f,500f,true,80000f,4000f,900f),cand("hauler",50f,900f,0f,false,40000f,2000f,500f)));
+  h.nextBought=new FleetCommand.Bought();h.nextBought.id="g2";h.nextBought.name="Big Hold";h.nextBought.hull="Hauler";
+  FleetCommand.advance(1);
+  ok(h.buys==1&&"hauler".equals(h.boughtKey)&&f.shipsBought==1,"a trader with nothing to trade and money to spend buys for cargo first, its first priority: "+h.boughtKey);
  }
  static void safety()throws Exception{
   quiet();Man a1=add("A");H[] hs=new H[1];

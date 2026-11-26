@@ -114,3 +114,6 @@ Not covered: system bounties, mission bounties and pirate system bounties. Not y
 
 Tests: `PrivateerFleetTests` (60 checks) with the Fleet Command fakes.
 
+## Growing fleets
+`FleetCommand.grow` buys for the first need in the role's priority order (`FleetShopping.priority`) that an affordable ship answers. It is used (a) by any fleet with fewer than `FleetShopping.SMALL_FLEET` (10) ships of its own when it lacks nothing in particular, and (b) by a Trader that has nothing worth trading. It is throttled by its own timer (`nextGrow`) so a failed look does not use up the normal shopping delay, and it buys through `shopFor`, so the purse, upkeep reserve and swap rules are unchanged.
+

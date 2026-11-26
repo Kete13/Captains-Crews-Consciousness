@@ -10,6 +10,8 @@ public final class FleetShopping {
  public static final float FULL=.9f;
  /** This many retreats within RETREAT_DAYS count as running from threats often. */
  public static final int FREQUENT_RETREATS=2;public static final float RETREAT_DAYS=60f;
+ /** A fleet with fewer ships than this tries to grow even when nothing is lacking, buying for the role's first need it can afford. */
+ public static final int SMALL_FLEET=10;
  /** One ship for sale, fully fitted, priced in credits. */
  public static final class Candidate{
   public String key,name;public float fuel,cargo,power,price,crewCost,upkeepMonth;public boolean combat;

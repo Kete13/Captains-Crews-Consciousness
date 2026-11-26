@@ -55,7 +55,7 @@ public final class FleetCommand {
   /** The current objective (a sweep). The directed-fleet fields below (standing, huntDays, patrolIndex, dwell, budget, rate, graceDay, lowWarned) are no longer used; they stay so older saves still load. */
   public String objType,objId,objName,standing="hold",carried;public float huntDays;
   /** A Trader's current run: what it is hauling, where it buys and sells, what the goods cost, and whether they are for the base's storage (stock) or for sale. */
-  public String tradeCommodity,tradeBuyId,tradeBuyName,tradeSellId,tradeSellName,tradeLeg;public int tradeQty,runs,delivered;public float tradeCost,tradeProfit;public boolean tradeStock;public String bountyName;public float bountyReward,bountyDays;public int bounties;
+  public String tradeCommodity,tradeBuyId,tradeBuyName,tradeSellId,tradeSellName,tradeLeg;public int tradeQty,runs,delivered;public float tradeCost,tradeProfit;public boolean tradeStock;public float nextGrow;public String bountyName;public float bountyReward,bountyDays;public int bounties;
   public int patrolIndex;public float dwell,clearDays,lastSnap=-100f;public boolean engaged;
   /** Sweep mission: targets still to visit, the one being travelled to, things that need the player, and what was done. */
   public Map<String,String> captains=new HashMap<String,String>();public List<String> queue,requests=new ArrayList<String>(),requestIds=new ArrayList<String>();public String legId;public int swept,shipsTaken;
@@ -840,6 +840,7 @@ public final class FleetCommand {
   if(run==null&&lack.isEmpty())run=FleetTrade.chooseProfit(quotes,room,f.purse);
   if(run==null){
    if(!f.noTargets){f.noTargets=true;report(f,(lack.isEmpty()?"The base is stocked, and nothing worth trading is on offer within reach of "+f.baseName+".":"The base is short of "+join(new ArrayList<String>(lack.keySet()))+", but nothing affordable or worth buying is on offer within reach.")+" It waits at the base and looks again every "+(int)IDLE_DAYS+" days.");}
+   grow(f,h);// nothing to trade: spend on ships in the trader's priority order (cargo, power, range)
    f.restUntil=now()+IDLE_DAYS;return;
   }
   f.noTargets=false;
@@ -960,7 +961,22 @@ public final class FleetCommand {
   if(now()<f.nextShopping)return;
   int recent=0;
   if(f.retreatDays!=null){for(java.util.Iterator<Float> it=f.retreatDays.iterator();it.hasNext();){if(now()-it.next()>FleetShopping.RETREAT_DAYS)it.remove();else recent++;}}
-  shopFor(f,h,FleetShopping.need(f.role,outOfTargets,f.lastFullness,recent));
+  int need=FleetShopping.need(f.role,outOfTargets,f.lastFullness,recent);
+  if(need==FleetShopping.NONE&&ownShips(f)<FleetShopping.SMALL_FLEET)grow(f,h);else shopFor(f,h,need);
+ }
+ /** Ships in the fleet that are its own, not salvage it is carrying or ships waiting to be sold. */
+ static int ownShips(Fleet f){return f.shipIds.size()-(f.salvaged==null?0:f.salvaged.size())-(f.forSale==null?0:f.forSale.size());}
+ /**
+  * Buys for the first need, in the role's priority order, that a ship on offer can answer within the purse. Used by a small fleet that is lacking nothing in
+  * particular, and by a trader with nothing to trade. Says nothing when nothing is affordable.
+  */
+ static void grow(Fleet f,Handle h){
+  if(now()<f.nextShopping||now()<f.nextGrow)return;
+  f.nextGrow=now()+SHOP_DAYS;
+  List<FleetShopping.Candidate> offers=h.offers(f.baseId,h.rangeLY());
+  for(int need:FleetShopping.priority(f.role)){
+   if(FleetShopping.choose(need,offers,f.purse,h.upkeepMonth())!=null){shopFor(f,h,need);return;}
+  }
  }
  /** Buys (or swaps for) the ship that best answers the need, if the purse allows. */
  static void shopFor(Fleet f,Handle h,int need){
