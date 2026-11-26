@@ -13,7 +13,7 @@ public class PrivateerFleetTests extends ExplorerFleetTests{
   FleetCommand.Fleet f=privateer(a1);H h=live.get(f.id);h.docked=true;h.arrived=true;FleetCommand.advance(1);f.restUntil=0;out[0]=h;return f;
  }
  public static void main(String[] a)throws Exception{
-  rules();hunt();losses();shopping();traderGrowth();safety();creationAndWiring();
+  rules();hunt();losses();shopping();traderGrowth();aggression();safety();creationAndWiring();
   System.out.println("PASS PrivateerFleetTests ("+checks+" checks)");
  }
  static boolean queued(FleetCommand.Fleet f,String part){for(FleetCommand.Msg m:f.outbox)if(m.text!=null&&m.text.contains(part))return true;return said(f,part);}
@@ -115,6 +115,17 @@ public class PrivateerFleetTests extends ExplorerFleetTests{
   h.nextBought=new FleetCommand.Bought();h.nextBought.id="g2";h.nextBought.name="Big Hold";h.nextBought.hull="Hauler";
   FleetCommand.advance(1);
   ok(h.buys==1&&"hauler".equals(h.boughtKey)&&f.shipsBought==1,"a trader with nothing to trade and money to spend buys for cargo first, its first priority: "+h.boughtKey);
+ }
+ static void aggression()throws Exception{
+  // a target judged beatable (up to 75% of the retreat point) must be fought, even though the fleet only engages freely below 60%
+  quiet();Man a1=add("A");H[] hs=new H[1];FleetCommand.Fleet f=ready(a1,hs);H h=hs[0];sendOut(h,f);
+  h.threat=new FleetDoctrine.Threat(.7f,1);h.engage=false;FleetCommand.advance(1);
+  ok(h.engage&&"bounty".equals(f.objType),"on a hunt it stays aggressive towards a target it has judged beatable");
+  quiet();a1=add("A");f=ready(a1,hs);h=hs[0];f.objType="sweep";f.objId="sys";f.phase="out";f.status=FleetCommand.TRAVELLING;h.threat=new FleetDoctrine.Threat(.7f,1);h.engage=true;FleetCommand.advance(1);
+  ok(!h.engage,"an explorer in the same position still holds back");
+  String world=AiVarietyTests.read("src/kete/fo/FleetCommandWorld.java");
+  ok(world.contains("\"travel:\"")&&world.contains("FleetAssignment.INTERCEPT")&&world.contains("MEMORY_KEY_MAKE_AGGRESSIVE")&&world.contains("getCenter()"),"the chase intercepts in the target's location, travels to the target's system from elsewhere, and is aggressive");
+  ok(world.indexOf("void endHunt")>0&&world.indexOf("endHunt();fleet.clearAssignments()")>0,"other orders end the hunt state");
  }
  static void safety()throws Exception{
   quiet();Man a1=add("A");H[] hs=new H[1];

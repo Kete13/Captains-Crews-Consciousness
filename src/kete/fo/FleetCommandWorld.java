@@ -613,9 +613,11 @@ final class FleetCommandWorld implements FleetCommand.World{
   public boolean idle(){
    try{return fleet.getAI()!=null&&fleet.getAI().getCurrentAssignment()==null&&!fleet.isInHyperspaceTransition();}catch(Throwable t){return false;}
   }
+  /** Drops the hunting state: the fleet no longer forces aggression or remembers how it was chasing. */
+  void endHunt(){fleet.getMemoryWithoutUpdate().unset(HUNT_KEY);Misc.setFlagWithReason(fleet.getMemoryWithoutUpdate(),MemFlags.MEMORY_KEY_MAKE_AGGRESSIVE,"kete_fc_hunt",false,-1f);}
   public void sendTo(FleetCommand.Place place){
    SectorEntityToken dest=entityOf(place.id);if(dest==null){hold();return;}
-   fleet.getMemoryWithoutUpdate().set(DEST_KEY,place.id);
+   fleet.getMemoryWithoutUpdate().set(DEST_KEY,place.id);endHunt();
    fleet.clearAssignments();
    fleet.addAssignment(FleetAssignment.GO_TO_LOCATION,dest,1000f,"travelling to "+place.name);
    fleet.addAssignment(FleetAssignment.ORBIT_PASSIVE,dest,1000000f,"waiting at "+place.name);
@@ -654,7 +656,7 @@ final class FleetCommandWorld implements FleetCommand.World{
    }
   }
   public void hold(){
-   fleet.getMemoryWithoutUpdate().unset(DEST_KEY);fleet.clearAssignments();
+   fleet.getMemoryWithoutUpdate().unset(DEST_KEY);endHunt();fleet.clearAssignments();
    SectorEntityToken anchor=fleet.getContainingLocation().createToken(fleet.getLocation().x,fleet.getLocation().y);
    fleet.addAssignment(FleetAssignment.ORBIT_PASSIVE,anchor,1000000f,"holding position");
   }
@@ -912,16 +914,40 @@ final class FleetCommandWorld implements FleetCommand.World{
    }catch(Throwable t){try{Global.getLogger(FleetCommandWorld.class).warn("Fleet Command: could not list bounties: "+t);}catch(Throwable ignored){}}
    return out;
   }
+  static final String HUNT_KEY="$kete_fc_hunt";
+  /**
+   * Keeps the fleet after the target. In the target's own location it intercepts; from anywhere else it first travels to the target's system (or to the target
+   * itself in hyperspace), because an intercept order does not take a fleet to another system. Called every tick, it only gives new orders when the target has
+   * changed location or the game has run out of orders for the fleet.
+   */
   public boolean chase(String targetId){
-   CampaignFleetAPI t=fleetById(targetId);if(t==null||!t.isAlive()||t.isDespawning())return false;
+   CampaignFleetAPI t=fleetById(targetId);if(t==null||!t.isAlive()||t.isDespawning()||t.getContainingLocation()==null)return false;
    try{
-    fleet.getMemoryWithoutUpdate().unset(DEST_KEY);fleet.getMemoryWithoutUpdate().unset(WON_KEY);
-    boolean watched=false;for(Object l:t.getEventListeners())if(l instanceof BountyWatch&&((BountyWatch)l).ours.equals(fleet.getMemoryWithoutUpdate().getString(ID_KEY)))watched=true;
-    if(!watched)t.addEventListener(new BountyWatch(fleet.getMemoryWithoutUpdate().getString(ID_KEY)));
+    com.fs.starfarer.api.campaign.rules.MemoryAPI m=fleet.getMemoryWithoutUpdate();
+    boolean same=t.getContainingLocation()==fleet.getContainingLocation();
+    String mode=same?"intercept":"travel:"+t.getContainingLocation().getId();
+    if(mode.equals(m.getString(HUNT_KEY))&&!idle())return true;
+    m.unset(DEST_KEY);m.unset(WON_KEY);m.set(HUNT_KEY,mode);
+    boolean watched=false;String me=m.getString(ID_KEY);for(Object l:t.getEventListeners())if(l instanceof BountyWatch&&((BountyWatch)l).ours.equals(me))watched=true;
+    if(!watched)t.addEventListener(new BountyWatch(me));
+    Misc.setFlagWithReason(m,MemFlags.MEMORY_KEY_MAKE_AGGRESSIVE,"kete_fc_hunt",true,-1f);
     fleet.clearAssignments();
-    fleet.addAssignment(FleetAssignment.INTERCEPT,t,30f,"hunting "+t.getName());
+    if(same)fleet.addAssignment(FleetAssignment.INTERCEPT,t,30f,"hunting "+t.getName());
+    else{
+     SectorEntityToken dest=t.getContainingLocation() instanceof StarSystemAPI?((StarSystemAPI)t.getContainingLocation()).getCenter():t;
+     fleet.addAssignment(FleetAssignment.GO_TO_LOCATION,dest,100f,"travelling to where "+t.getName()+" was last seen");
+    }
     return true;
    }catch(Throwable e){return false;}
+  }
+  public String huntStatus(String targetId){
+   try{
+    CampaignFleetAPI t=fleetById(targetId);if(t==null)return "";
+    boolean same=t.getContainingLocation()==fleet.getContainingLocation();
+    String where=t.getContainingLocation()==null?"somewhere unknown":t.getContainingLocation().getName();
+    String ai="";try{com.fs.starfarer.api.campaign.ai.FleetAssignmentDataAPI cur=fleet.getAI()==null?null:fleet.getAI().getCurrentAssignment();ai=cur==null?"no orders from the game":String.valueOf(cur.getAssignment()).toLowerCase().replace('_',' ');}catch(Throwable ignored){}
+    return "the target is in "+where+(same?", "+Math.round(Misc.getDistance(fleet,t))+" units away":", not the system the fleet is in ("+(fleet.getContainingLocation()==null?"?":fleet.getContainingLocation().getName())+")")+"; the fleet is "+(same?"intercepting it":"travelling to its system")+" (game order: "+ai+")"+(t.isVisibleToPlayerFleet()?"":"; the target is hidden from the player fleet's sensors")+".";
+   }catch(Throwable e){return "";}
   }
   public String bountyState(String targetId){
    if(targetId!=null&&targetId.equals(fleet.getMemoryWithoutUpdate().getString(WON_KEY))){fleet.getMemoryWithoutUpdate().unset(WON_KEY);return "won";}

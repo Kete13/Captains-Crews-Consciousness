@@ -205,6 +205,8 @@ public final class FleetCommand {
   default boolean chase(String targetId){return false;}
   /** Privateers: "alive", "won" (the fleet beat the target) or "gone" (it is dead by another hand, or has despawned). */
   default String bountyState(String targetId){return "alive";}
+  /** One line on how the hunt is going: where the target is, how far off, and what the fleet is doing about it. Empty when unknown. */
+  default String huntStatus(String targetId){return "";}
   default String storageReport(String baseId){return "";}
   /** At the base: takes supplies, fuel and heavy machinery from the base's storage up to what the fleet should keep aboard. Returns a report line, or "". */
   default String restock(String baseId){return "";}
@@ -645,7 +647,7 @@ public final class FleetCommand {
    }
    return;
   }
-  h.posture(d.engage);
+  h.posture(d.engage||("bounty".equals(f.objType)&&d.action==FleetDoctrine.CONTINUE));// a hunt means to fight a target it has already judged beatable
   if(d.action==FleetDoctrine.RETREAT)beginRetreat(f,h,d);
   else if(d.action==FleetDoctrine.RESUPPLY&&now()>=f.nextResupply)beginResupply(f,h,d);
  }
@@ -947,13 +949,14 @@ public final class FleetCommand {
    report(f,who+" is gone: someone else got there first, or it left the sector. No bounty was collected.");
    startRecall(f,h,"The hunt is off.");return;
   }
-  f.bountyDays+=days;
+  float before=f.bountyDays;f.bountyDays+=days;
+  if((int)(f.bountyDays/4f)>(int)(before/4f)||before==0f){String hs=h.huntStatus(f.objId);if(hs!=null&&!hs.isEmpty())log(f,"Hunt for "+f.bountyName+", day "+(int)f.bountyDays+": "+hs);}
   if(f.bountyDays>=FleetBounty.MAX_CHASE_DAYS){
    String who=f.bountyName;f.objType=null;f.objId=null;f.objName=null;
    report(f,"Giving up the hunt for "+who+" after "+(int)FleetBounty.MAX_CHASE_DAYS+" days without catching it.");
    startRecall(f,h,"The hunt is off.");return;
   }
-  if(h.idle()&&!h.chase(f.objId)){f.objType=null;f.objId=null;f.objName=null;report(f,"Lost track of "+f.bountyName+".");startRecall(f,h,"The hunt is off.");}
+  if(!h.chase(f.objId)){f.objType=null;f.objId=null;f.objName=null;report(f,"Lost track of "+f.bountyName+".");startRecall(f,h,"The hunt is off.");}
  }
  /** After a mission: is the fleet short of range, room or strength, and can the purse buy a ship that fixes it? */
  static final float SHOP_DAYS=5f;
