@@ -126,10 +126,6 @@ public class FleetCommandIntel extends BaseIntelPlugin{
    }
    String obj=up?FleetCommand.objective(f):f.known.objective;
    t.addPara("Objective: "+(obj==null?(f.standDown?"standing down at the base":"working from its base"):obj)+". "+f.trips+" trip"+(f.trips==1?"":"s")+" completed; "+(FleetCommand.TRADER.equals(f.role)?f.runs+" trading run"+(f.runs==1?"":"s")+" for a profit of about "+(int)f.tradeProfit+" credits, of which it kept "+(int)f.kept+" and the rest came to you; "+f.delivered+" units delivered to the base's storage.":"hauled about "+(int)f.earned+" credits' worth, of which it kept "+(int)f.kept+" credits and stored the rest at "+f.baseName+"."),3f);
-   if(f.requests!=null)for(int q=0;q<f.requests.size();q++){
-    t.addPara("Needs you: "+f.requests.get(q)+".",Misc.getNegativeHighlightColor(),2f);
-    if(f.requestIds!=null&&q<f.requestIds.size()&&f.requestIds.get(q)!=null)t.addButton("Show on map","fc:loc:"+f.id+":"+q,120,20,1);
-   }
    if(up&&f.carried!=null&&!f.carried.isEmpty())t.addPara("Carrying recovered cargo: "+f.carried+". It comes back with the fleet when it rejoins you.",Misc.getPositiveHighlightColor(),3f);
    List<FleetCommand.Order> waiting=FleetCommand.pending(f);
    for(FleetCommand.Order o:waiting)t.addPara("Order on its way: "+o.text+" (sent "+o.sentWhen+(o.deliverDay<0?", waiting for contact":", arrives in "+String.format("%.1f",Math.max(0f,o.deliverDay-FleetCommand.now()))+" days")+").",Misc.getHighlightColor(),1f);
@@ -174,13 +170,6 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   if("fc:past".equals(s)){if(togglePast!=null)togglePast.run();return true;}
   String[] p=s.split(":",3);if(p.length<3)return false;String fleet=p[2];
   if("ent".equals(p[1])){SectorEntityToken target=FleetCommandWorld.entityOf(p[2]);if(target!=null&&!target.isExpired())ui.showOnMap(target);else FleetCommand.world.tell("Fleet Command: that place can no longer be found.");return false;}
-  if("loc".equals(p[1])){
-   int c=p[2].lastIndexOf(':');FleetCommand.Fleet lf=c<0?null:FleetCommand.get(p[2].substring(0,c));
-   try{int q=Integer.parseInt(p[2].substring(c+1));String eid=lf==null||lf.requestIds==null||q<0||q>=lf.requestIds.size()?null:lf.requestIds.get(q);
-    SectorEntityToken target=eid==null?null:FleetCommandWorld.entityOf(eid);
-    if(target!=null&&!target.isExpired())ui.showOnMap(target);else FleetCommand.world.tell("Fleet Command: that place can no longer be found.");}catch(RuntimeException ignored){}
-   return false;
-  }
   if("base".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.BASE,fleet,ui));return false;}
   if("cut".equals(p[1])){FleetCommand.Fleet f=FleetCommand.get(fleet);String error=f==null?"That fleet cannot take orders.":FleetCommand.setCut(fleet,FleetBase.nextCut(f.cut));if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
   else if("standdown".equals(p[1])){FleetCommand.Fleet f=FleetCommand.get(fleet);String error=f==null?"That fleet cannot take orders.":FleetCommand.standDown(fleet,!f.standDown);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
