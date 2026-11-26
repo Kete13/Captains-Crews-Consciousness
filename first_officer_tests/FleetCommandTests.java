@@ -245,7 +245,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   // The game side: resolved once, supported targets only, nothing hidden.
   String world=AiVarietyTests.read("src/kete/fo/FleetCommandWorld.java");
   String poi=AiVarietyTests.read("src/kete/fo/PoiIntel.java");
-  ok(poi.contains("poiIcon")&&poi.contains("beginImageWithText")&&world.contains("DerelictShipEntityPlugin)plugin")&&world.contains("getCustomEntitySpec().getSpriteName()"),"the points-of-interest report shows each object with its campaign-view sprite (a derelict as its hull), and still lists it without one when none is found");
+  ok(poi.contains("poiIcon")&&poi.contains("beginImageWithText")&&world.contains("DerelictShipEntityPlugin)plugin")&&world.contains("ship.getVariant()")&&!world.contains("ship.variant!=null")&&world.contains("getCustomEntitySpec().getSpriteName()"),"the points-of-interest report shows each object with its campaign-view sprite (a derelict as its hull), and still lists it without one when none is found");
   int mark=world.indexOf("m.set(DONE_KEY,true)"),add=world.indexOf("fleet.getCargo().addAll(loot)"),gen=world.indexOf("generateSalvage("),guard=world.indexOf("||!recoverable(e)){");
   ok(mark>0&&add>mark&&gen>0&&gen<mark,"the target is marked done before any reward is added, so it can never pay out twice");
   ok(world.contains("if(m.getBoolean(DONE_KEY))return new FleetCommand.Outcome(false"),"a done target is not visited again");

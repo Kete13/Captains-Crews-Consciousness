@@ -331,11 +331,12 @@ final class FleetCommandWorld implements FleetCommand.World{
    try{
     SectorEntityToken e=id==null?null:Global.getSector().getEntityById(id);if(e==null)return null;
     Object plugin=e.getCustomPlugin();
-    if(plugin instanceof DerelictShipEntityPlugin){// a derelict is drawn as the ship's own hull
+    if(plugin instanceof DerelictShipEntityPlugin){// a derelict is drawn as the ship's own hull; the variant is often held only by its id, so ask for it
      DerelictShipEntityPlugin d=(DerelictShipEntityPlugin)plugin;
-     if(d.getData()!=null&&d.getData().ship!=null&&d.getData().ship.variant!=null&&d.getData().ship.variant.getHullSpec()!=null){
-      String hull=d.getData().ship.variant.getHullSpec().getSpriteName();if(hull!=null&&!hull.isEmpty())return hull;
-     }
+     ShipRecoverySpecial.PerShipData ship=d.getData()==null?null:d.getData().ship;
+     com.fs.starfarer.api.combat.ShipVariantAPI v=ship==null?null:ship.getVariant();
+     if(v==null){List<ShipRecoverySpecial.PerShipData> held=shipData(e);if(!held.isEmpty())v=held.get(0).getVariant();}
+     if(v!=null&&v.getHullSpec()!=null){String hull=v.getHullSpec().getSpriteName();if(hull!=null&&!hull.isEmpty())return hull;}
     }
     if(e.getCustomEntitySpec()!=null){String sp=e.getCustomEntitySpec().getSpriteName();if(sp!=null&&!sp.isEmpty())return sp;}
    }catch(Throwable ignored){}
