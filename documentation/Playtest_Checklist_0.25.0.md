@@ -4,17 +4,17 @@ Tick each box as you go. "FC" = Fleet Command. Everything about fleets here has 
 
 ## 0. Setup
 - [ ] Luna settings > Command Crew: **Fleet Command enabled** is on (it is off by default).
-- [ ] Load an existing save: it loads with no errors, existing notable captains, crews and any old fleets are intact. Start a new campaign too if you can.
-- [ ] The main menu's **Missions** list no longer has any Hero Hull test missions.
+- [x] Load an existing save: it loads with no errors, existing notable captains, crews and any old fleets are intact. Start a new campaign too if you can.
+- [x] The main menu's **Missions** list no longer has any Hero Hull test missions.
 - [ ] Intel > Fleet management shows Fleet Command, Points of interest and Command Crew.
 - [ ] `starsector.log` has no errors or stack traces during any of the below.
 
 ## 1. Creating fleets
-- [ ] Create a fleet: pick ships, then a commander (a human officer), then the role. The role choices are **Explorer**, **Trader** and **Privateer**, each with a one-line description.
+- [x] Create a fleet: pick ships, then a commander (a human officer), then the role. The role choices are **Explorer**, **Trader** and **Privateer**, each with a one-line description.
 - [ ] Then pick a base (a friendly market or empty station where you can use storage); the chosen place shows on the map before you confirm.
 - [ ] The fleet is named for its commander ("<Name>'s explorers", "...traders", "...privateers") and shows in Intel as "Active explorer fleet: ...", "Active trader fleet: ...", "Active privateer fleet: ...".
 - [ ] The fleet goes to the base, docks, and sets out on its own. No budget is asked for.
-- [ ] There is no way to create a directed fleet (no budget, Go to, Patrol, Mission, Set home, Send funds), and no minimum budget setting.
+- [x] There is no way to create a directed fleet (no budget, Go to, Patrol, Mission, Set home, Send funds), and no minimum budget setting.
 - [ ] Command Crew and AI subroutines go with their ship, stay active while it is away, and are there when it returns.
 - [ ] The fleet page opens with the commander's portrait, large, then sprites of all the fleet's ships.
 
@@ -41,9 +41,9 @@ Tick each box as you go. "FC" = Fleet Command. Everything about fleets here has 
 - [ ] Retreat, resupply and survival override still behave as before (cautious falls back sooner than aggressive; a badly damaged fleet goes home).
 
 ## 4. Points of interest report
-- [ ] Intel > Fleet management > **Points of interest** lists every place your fleets found and left for you, each with a **Show on map** button.
-- [ ] Each entry shows the object as it looks in campaign view: a derelict ship as its own hull sprite; other objects with their campaign sprite, or no icon at all (please report which objects show no icon).
-- [ ] A place leaves the list once it has been salvaged, recovered or dealt with.
+- [x] Intel > Fleet management > **Points of interest** lists every place your fleets found and left for you, each with a **Show on map** button.
+- [x] Each entry shows the object as it looks in campaign view: a derelict ship as its own hull sprite; other objects with their campaign sprite, or no icon at all (please report which objects show no icon).
+- [x] A place leaves the list once it has been salvaged, recovered or dealt with.
 - [ ] Wrecks and missing captains from lost ships still appear in Intel, and you can still find and rescue them by flying to them.
 
 ## 5. Trader fleets
@@ -72,14 +72,14 @@ Tick each box as you go. "FC" = Fleet Command. Everything about fleets here has 
 - [ ] Please check that a fleet at 10 or more ships does not keep buying with nothing lacking.
 
 ## 8. Voss, Medical roles and the officer cap
-- [ ] "Where the Compass Breaks" appears as a recruitment commission and plays through: abandoned probe, damaged Last Meridian, the survey shuttle, the anomalous beacon, and the defence. A retreat never counts and the Last Meridian fights beside you.
-- [ ] Voss (Steady, level 5, Dead Reckoning) joins with The Last Meridian (Survey Crest, always recoverable). Dead Reckoning: after 6 seconds without firing or taking damage, +20% sight range and steadier aim, and the first hit spoils the target's accuracy for 3 seconds.
-- [ ] The three Medical roles (Epidemiologist, Combat medic, Flight surgeon) can be assigned, scale with advancement, and respect one Medical officer per ship.
-- [ ] Each notable captain in your fleet adds one officer slot; regular officers keep exactly the vanilla cap. The old catch-up bonus is gone. The "Notable captain limit" setting (0 = unlimited) caps new recruits without removing existing ones.
+- [x] "Where the Compass Breaks" appears as a recruitment commission and plays through: abandoned probe, damaged Last Meridian, the survey shuttle, the anomalous beacon, and the defence. A retreat never counts and the Last Meridian fights beside you.
+- [x] Voss (Steady, level 5, Dead Reckoning) joins with The Last Meridian (Survey Crest, always recoverable). Dead Reckoning: after 6 seconds without firing or taking damage, +20% sight range and steadier aim, and the first hit spoils the target's accuracy for 3 seconds.
+- [x] The three Medical roles (Epidemiologist, Combat medic, Flight surgeon) can be assigned, scale with advancement, and respect one Medical officer per ship.
+- [x] Each notable captain in your fleet adds one officer slot; regular officers keep exactly the vanilla cap. The old catch-up bonus is gone. The "Notable captain limit" setting (0 = unlimited) caps new recruits without removing existing ones.
 
 ## 9. Saves and safety
 - [ ] Save and load while: a fleet is docked, out sweeping, on a trade run, on a hunt, retreating, waiting for an order, carrying salvage or goods. All states come back the same.
-- [ ] No duplicated ships, officers, loot, goods or wrecks after loading; every captain still in their ship.
+- [x] No duplicated ships, officers, loot, goods or wrecks after loading; every captain still in their ship.
 - [ ] With Fleet Command switched off the game behaves as before.
 
 ## Known limits (do not report as bugs)
