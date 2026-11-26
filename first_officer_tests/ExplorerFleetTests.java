@@ -61,9 +61,6 @@ public class ExplorerFleetTests extends FleetCommandTests{
   Man core=new Man("Core",true);player.add(core.api);ok(FleetCommand.createAutonomous("n",list(core),core.api,base)!=null,"an AI core still cannot command");
   enabled=false;ok(FleetCommand.createAutonomous("n",list(b1),b1.api,base)!=null,"refused while the module is off");enabled=true;
   Man fl=add("Flag");flagship=fl.api;ok(FleetCommand.createAutonomous("n",list(fl),fl.api,base)!=null,"the flagship cannot be sent");flagship=null;
-  // a directed fleet is unchanged
-  prep();Man d1=add("D");FleetCommand.Fleet directed=make(d1);FleetCommand.advance(1);
-  ok(!directed.auto()&&directed.role==null&&directed.budget<50000&&directed.budget>0&&FleetCommand.fundsText(directed).contains("credits, about"),"a directed fleet is still prepaid and shows its running days");
  }
 
  static void dockAndRest()throws Exception{
@@ -75,7 +72,7 @@ public class ExplorerFleetTests extends FleetCommandTests{
   ok("rest".equals(f.phase)&&FleetCommand.HOLDING.equals(f.status)&&f.restUntil>FleetCommand.now(),"the fleet rests a day at the base");
   ok(said(f,"Unloaded a haul worth about 1000")&&said(f,"kept 250 credits")&&said(f,"Took 40 supplies"),"the report says what was unloaded, kept and taken from storage");
   ok(f.purse<250f&&h.lastMax==125f&&said(f,"from its purse"),"it buys supplies and repairs from its own purse, never more than half of it");
-  ok(f.budget==0&&f.rate==0f&&!FleetCommand.AWAITING.equals(f.status),"no running cost is charged and there is no funding grace period");
+  ok(f.budget==0&&f.rate==0f,"no running cost is charged");
   ok(FleetCommand.fundsText(f).contains("own purse")&&FleetCommand.fundsText(f).contains("50%"),"funds are described as the purse and the share");
   // an empty haul and a base that cannot store
   prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;FleetCommand.Dock empty=new FleetCommand.Dock();empty.ok=true;h.nextDock=empty;h.arrived=true;FleetCommand.advance(1);
@@ -299,12 +296,6 @@ static void unreachable()throws Exception{
   ok(FleetCommand.setCut(f.id,.4f)==null&&f.cut==.4f,"the share can be changed");FleetCommand.advance(.1f);ok(said(f,"keeps 40%"),"and the fleet confirms the new terms");
   ok(FleetCommand.setCut(f.id,.77f)==null&&f.cut==FleetBase.DEFAULT_CUT,"a share that is not on offer falls back to the default");
   FleetCommand.setCut(f.id,.1f);FleetCommand.standDown(f.id,false);int d0=h.docks;for(int i=0;i<12&&h.docks==d0;i++){h.arrived=true;FleetCommand.advance(1);}ok(h.docks>d0&&h.dockCut==.1f,"the new share is what the next unloading uses");
-  // a mission the player gives is respected, then the fleet goes home
-  prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;dockWith(f,h,0f,0f);FleetCommand.standDown(f.id,true);FleetCommand.standDown(f.id,false);
-  ok(FleetCommand.mission(f.id,"sweep","sysB","Sys B")==null&&"sysB".equals(f.objId),"you can still give a mission");
-  // directed fleets refuse the explorer orders
-  prep();Man d=add("D");FleetCommand.Fleet directed=make(d);
-  ok(FleetCommand.setCut(directed.id,.1f)!=null&&FleetCommand.standDown(directed.id,true)!=null&&FleetCommand.setBase(directed.id,base)!=null,"directed fleets have no share, base or stand-down");
   // rejoin returns the purse
   prep();a1=add("A");f=explorer(a1);h=live.get(f.id);h.docked=true;dockWith(f,h,1000f,250f);float c=credits,p=f.purse;h.near=true;
   ok(FleetCommand.reabsorb(f.id)==null&&credits==c+p&&said(f,"from the fleet's purse"),"rejoining returns what is left of the purse to you");
@@ -357,10 +348,10 @@ static void unreachable()throws Exception{
   ok(world.contains("FleetBase.cut(rows,cut)")&&world.contains("st.isCrewStack()||st.isMarineStack()"),"the cut is computed by the tested routine and crew are never hauled away");
   ok(world.contains("keep(st.isFuelStack()?Commodities.FUEL:st.getCommodityId(),fleet)"),"working supplies, fuel and machinery stay aboard when unloading");
   ok(world.indexOf("cargo.removeItems(st.getType(),st.getData(),qty)")<world.indexOf("store.addItems(st.getType(),st.getData(),toStore)"),"an item leaves the fleet before it is stored: never duplicated");
-  ok(cmd.contains("if(f.auto())startRecall(f,h,\"Trip complete.\")"),"an explorer always returns to base after a trip");
-  ok(dlg.contains("kind:explorer")&&dlg.contains("createAutonomous")&&dlg.contains("BASE=7"),"the create dialog offers an Explorer fleet and a way to move its base");
+  ok(cmd.contains("startRecall(f,h,\"Trip complete.\")"),"an explorer always returns to base after a trip");
+  ok(dlg.contains("createAutonomous")&&!dlg.contains("kind:directed")&&dlg.contains("BASE=7"),"the create dialog offers an Explorer fleet and a way to move its base");
   ok(intel.contains("fc:standdown:")&&intel.contains("fc:cut:")&&intel.contains("fc:base:"),"the fleet page has stand down, share and base controls");
-  ok(!intel.substring(intel.indexOf("if(f.auto()){\n    t.addButton(\"Recall to base")).split("}else\\{")[0].contains("Send 10,000"),"an explorer has no funding button");
+  ok(!intel.contains("Send 10,000")&&!intel.contains("fc:send:")&&!intel.contains("fc:patrol:")&&!intel.contains("fc:mission:")&&!intel.contains("fc:home:"),"the directed-fleet buttons are gone");
  }
  static String read(String path)throws Exception{return new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(path)),"UTF-8");}
 }

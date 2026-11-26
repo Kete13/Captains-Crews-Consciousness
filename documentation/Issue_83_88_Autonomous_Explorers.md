@@ -3,9 +3,9 @@
 Part of the Fleet Command epic (#66). #88 is the concrete form of #83; this change builds the foundation and the first role. Autotrader and Privateer are **not** in this change.
 
 ## What the player gets
-Intel > Fleet management > Fleet Command > **Create a fleet...** now asks, after the commander, what kind of fleet it is:
-- **Directed fleet**: exactly as before (prepaid budget, orders).
-- **Explorer fleet**: choose a **base** (a friendly market where you can use storage). No budget, no running cost.
+Intel > Fleet management > Fleet Command > **Create an explorer fleet...** asks for the ships, the commander and a **base** (a friendly market where you can use storage). No budget, no running cost.
+
+The old player-directed fleets (prepaid budget; Go to, Patrol, Mission, Set home, standing orders, Send funds) have been removed. Their fields stay on the saved record only so older saves still load.
 
 An Explorer fleet:
 1. Goes to its base, **unloads its haul into the base's storage**, and keeps a **share of the haul's value** as credits in its own **purse** (default 25%; 10 / 25 / 40% on offer; change it with the button on its page).

@@ -75,11 +75,8 @@ public class FleetCommandIntel extends BaseIntelPlugin{
  }
  static String statusWords(String status,String dest,String objective){
   if(FleetCommand.TRAVELLING.equals(status))return "travelling to "+(dest==null?"its destination":dest);
-  if(FleetCommand.PATROLLING.equals(status))return objective==null?"patrolling":objective;
-  if(FleetCommand.TRAVELLING.equals(status)&&objective!=null&&(objective.startsWith("salvage ")||objective.startsWith("scout ")))return "on its way to "+objective;
   if(FleetCommand.RETREATING.equals(status))return "falling back"+(dest==null?"":" to "+dest);
   if(FleetCommand.RESUPPLYING.equals(status))return "resupplying"+(dest==null?"":" at "+dest);
-  if(FleetCommand.AWAITING.equals(status))return "waiting for funds"+(dest==null?"":" at "+dest);
   if(FleetCommand.RECALLING.equals(status))return "returning to "+(dest==null?"its home":dest);
   return "holding position";
  }
@@ -89,8 +86,8 @@ public class FleetCommandIntel extends BaseIntelPlugin{
  }
  public void createSmallDescription(TooltipMakerAPI t,float w,float h){
   Color gray=Misc.getGrayColor();
-  t.addPara("Autonomous fleets (module in development). A fleet is a real fleet that keeps operating while you are elsewhere, commanded by one of its officers. A directed fleet is paid from a prepaid budget; an Explorer fleet works out of a base, pays its own way and keeps a share of what it finds. Each active fleet has its own entry in this section and is marked on the map with its commander's portrait. Orders travel by comm link: instant beside you or in a system with a friendly comm relay, delayed within about 18 light years, and held until contact returns beyond that. Fleets decide risk, retreat and resupply by themselves, and you only ever see what they last reported.",gray,6f);
-  t.addButton("Create a fleet...","fc:new",220,26,8);
+  t.addPara("Autonomous fleets (module in development). A fleet is a real fleet that keeps operating while you are elsewhere, commanded by one of its officers. An Explorer fleet works out of a base, pays its own way and keeps a share of what it finds. Each active fleet has its own entry in this section and is marked on the map with its commander's portrait. Orders travel by comm link: instant beside you or in a system with a friendly comm relay, delayed within about 18 light years, and held until contact returns beyond that. Fleets decide risk, retreat and resupply by themselves, and you only ever see what they last reported.",gray,6f);
+  t.addButton("Create an explorer fleet...","fc:new",220,26,8);
   List<FleetCommand.Wreck> wrecks=FleetRecovery.knownWrecks();List<FleetCommand.Captain> missing=FleetRecovery.knownMissing();
   if(!wrecks.isEmpty()||!missing.isEmpty()){
    t.addSectionHeading("Lost ships and missing captains",Alignment.MID,10f);
@@ -122,15 +119,13 @@ public class FleetCommandIntel extends BaseIntelPlugin{
    if(up){
     FleetCommand.Handle handle=null;try{handle=FleetCommand.world.find(f.id);}catch(Throwable ignored){}
     String where=handle==null||!handle.alive()?"unknown":handle.where();
-    if(f.auto())t.addPara("Location: "+where+". Role: Explorer, working from "+f.baseName+(f.baseLost?" (base unavailable)":"")+". Purse: "+FleetCommand.fundsText(f)+".",3f);
-    else t.addPara("Location: "+where+". Funds: "+FleetCommand.fundsText(f)+" ("+(int)f.spent+" spent). Home: "+(f.homeName==null?"none":f.homeName)+".",3f);
+    t.addPara("Location: "+where+". Role: Explorer, working from "+f.baseName+(f.baseLost?" (base unavailable)":"")+". Purse: "+FleetCommand.fundsText(f)+".",3f);
    }else{
     FleetCommand.Known k=f.known;
     t.addPara("Last report ("+age(FleetCommand.now()-k.day)+", "+k.when+"): "+(k.locName==null?"location unknown":k.locName)+", "+k.ships+" ship"+(k.ships==1?"":"s")+", about "+(int)k.budget+" credits left"+(k.rate>0?" (roughly "+Math.round(k.budget/k.rate)+" days)":"")+". The fleet may have changed since; this is what you were last told.",3f);
    }
    String obj=up?FleetCommand.objective(f):f.known.objective;
-   if(f.auto())t.addPara("Objective: "+(obj==null?(f.standDown?"standing down at the base":"working from its base"):obj)+". "+f.trips+" trip"+(f.trips==1?"":"s")+" completed; hauled about "+(int)f.earned+" credits' worth, of which it kept "+(int)f.kept+" credits and stored the rest at "+f.baseName+".",3f);
-   else t.addPara("Objective: "+(obj==null?"none":obj)+". When done: "+("home".equals(f.standing)?"return home":"hold position")+".",3f);
+   t.addPara("Objective: "+(obj==null?(f.standDown?"standing down at the base":"working from its base"):obj)+". "+f.trips+" trip"+(f.trips==1?"":"s")+" completed; hauled about "+(int)f.earned+" credits' worth, of which it kept "+(int)f.kept+" credits and stored the rest at "+f.baseName+".",3f);
    if(f.requests!=null)for(int q=0;q<f.requests.size();q++){
     t.addPara("Needs you: "+f.requests.get(q)+".",Misc.getNegativeHighlightColor(),2f);
     if(f.requestIds!=null&&q<f.requestIds.size()&&f.requestIds.get(q)!=null)t.addButton("Show on map","fc:loc:"+f.id+":"+q,120,20,1);
@@ -138,20 +133,12 @@ public class FleetCommandIntel extends BaseIntelPlugin{
    if(up&&f.carried!=null&&!f.carried.isEmpty())t.addPara("Carrying recovered cargo: "+f.carried+". It comes back with the fleet when it rejoins you.",Misc.getPositiveHighlightColor(),3f);
    List<FleetCommand.Order> waiting=FleetCommand.pending(f);
    for(FleetCommand.Order o:waiting)t.addPara("Order on its way: "+o.text+" (sent "+o.sentWhen+(o.deliverDay<0?", waiting for contact":", arrives in "+String.format("%.1f",Math.max(0f,o.deliverDay-FleetCommand.now()))+" days")+").",Misc.getHighlightColor(),1f);
-   t.addButton("Go to...","fc:send:"+f.id,140,22,4);
-   t.addButton("Patrol a system...","fc:patrol:"+f.id,140,22,2);
-   t.addButton("Mission...","fc:mission:"+f.id,140,22,2);
-   if(f.auto()){
+   {
     t.addButton("Recall to base and stand down","fc:recall:"+f.id,220,22,2);
     t.addButton(f.standDown?"Resume exploring":"Stand down at the base","fc:standdown:"+f.id,220,22,2);
     t.addButton("Move base... ("+(f.baseName==null?"none":f.baseName)+")","fc:base:"+f.id,220,22,2);
     t.addButton("Fleet keeps "+Math.round(f.cut*100)+"% of earnings (change)","fc:cut:"+f.id,260,22,2);
     t.addButton("Give 50,000","fc:purse50000:"+f.id,110,22,6);t.addButton("Give 100,000","fc:purse100000:"+f.id,110,22,2);t.addButton("Give 200,000","fc:purse200000:"+f.id,110,22,2);
-   }else{
-   t.addButton("Recall","fc:recall:"+f.id,140,22,2);
-   t.addButton("Set home... ("+(f.homeName==null?"none":f.homeName)+")","fc:home:"+f.id,220,22,2);
-   t.addButton("When done: "+("home".equals(f.standing)?"return home":"hold")+" (change)","fc:standing:"+f.id,220,22,2);
-   t.addButton("Send 10,000 credits","fc:fund:"+f.id,170,22,2);
    }
    if(FleetCommand.canReabsorb(f))t.addButton("Rejoin my fleet","fc:rejoin:"+f.id,170,22,2);
    else t.addPara("To take it back into your fleet, bring yours next to it.",gray,2f);
@@ -186,9 +173,6 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   if("fc:new".equals(s)){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.CREATE,null,ui));return false;}
   if("fc:past".equals(s)){if(togglePast!=null)togglePast.run();return true;}
   String[] p=s.split(":",3);if(p.length<3)return false;String fleet=p[2];
-  if("send".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.SEND,fleet,ui));return false;}
-  if("mission".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.MISSION,fleet,ui));return false;}
-  if("patrol".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.PATROL,fleet,ui));return false;}
   if("ent".equals(p[1])){SectorEntityToken target=FleetCommandWorld.entityOf(p[2]);if(target!=null&&!target.isExpired())ui.showOnMap(target);else FleetCommand.world.tell("Fleet Command: that place can no longer be found.");return false;}
   if("loc".equals(p[1])){
    int c=p[2].lastIndexOf(':');FleetCommand.Fleet lf=c<0?null:FleetCommand.get(p[2].substring(0,c));
@@ -197,14 +181,11 @@ public class FleetCommandIntel extends BaseIntelPlugin{
     if(target!=null&&!target.isExpired())ui.showOnMap(target);else FleetCommand.world.tell("Fleet Command: that place can no longer be found.");}catch(RuntimeException ignored){}
    return false;
   }
-  if("home".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.HOME,fleet,ui));return false;}
   if("base".equals(p[1])){ui.showDialog(Global.getSector().getPlayerFleet(),new FleetCommandDialog(FleetCommandDialog.BASE,fleet,ui));return false;}
   if("cut".equals(p[1])){FleetCommand.Fleet f=FleetCommand.get(fleet);String error=f==null?"That fleet cannot take orders.":FleetCommand.setCut(fleet,FleetBase.nextCut(f.cut));if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
   else if("standdown".equals(p[1])){FleetCommand.Fleet f=FleetCommand.get(fleet);String error=f==null?"That fleet cannot take orders.":FleetCommand.standDown(fleet,!f.standDown);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
   else if("recall".equals(p[1])){String error=FleetCommand.recall(fleet,null);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
-  else if("standing".equals(p[1])){FleetCommand.Fleet f=FleetCommand.get(fleet);String error=FleetCommand.standing(fleet,f!=null&&"home".equals(f.standing)?"hold":"home");if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
   else if(p[1].startsWith("purse")){String error=FleetCommand.fundPurse(fleet,Float.parseFloat(p[1].substring(5)));if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
-  else if("fund".equals(p[1])){String error=FleetCommand.fund(fleet,10000);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
   else if("rejoin".equals(p[1])){String error=FleetCommand.reabsorb(fleet);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);else{refresh(ui);return false;}}
   else if("hist".equals(p[1])){if(!fullHistory.remove(fleet))fullHistory.add(fleet);}
   return true;
