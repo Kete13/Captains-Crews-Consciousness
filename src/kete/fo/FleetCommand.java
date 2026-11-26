@@ -220,6 +220,8 @@ public final class FleetCommand {
   default boolean poiOpen(String entityId){return true;}
   /** Where the place is, in words, for the points of interest list. */
   default String poiWhere(String entityId){return null;}
+  /** The sprite the object is drawn with in campaign view (a derelict ship shows its hull), or null when there is none to show. */
+  default String poiIcon(String entityId){return null;}
   float days(float seconds);
   float credits();
   void charge(float credits);

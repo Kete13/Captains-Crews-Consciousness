@@ -28,7 +28,11 @@ public class PoiIntel extends BaseIntelPlugin{
   for(FleetCommand.Poi p:list){
    String where=null;try{where=FleetCommand.world.poiWhere(p.entityId);}catch(RuntimeException ignored){}
    t.addSectionHeading(where==null?p.why:where,Alignment.MID,8f);
-   t.addPara(p.why+(p.foundBy==null?"":". Found by "+p.foundBy)+".",3f);
+   String icon=null;try{icon=FleetCommand.world.poiIcon(p.entityId);}catch(RuntimeException ignored){}
+   String text=p.why+(p.foundBy==null?"":". Found by "+p.foundBy)+".";
+   if(icon!=null){// the object as it looks in campaign view
+    try{t.beginImageWithText(icon,56f).addPara(text,0f);t.addImageWithText(4f);}catch(Throwable e){t.addPara(text,3f);}
+   }else t.addPara(text,3f);
    t.addButton("Show on map","fc:ent:"+p.entityId,120,20,3);
   }
  }

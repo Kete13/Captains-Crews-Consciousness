@@ -327,6 +327,20 @@ final class FleetCommandWorld implements FleetCommand.World{
    SectorEntityToken e=id==null?null:Global.getSector().getEntityById(id);
    return e!=null&&!e.isExpired()&&!e.getMemoryWithoutUpdate().getBoolean(DONE_KEY);
   }
+  public String poiIcon(String id){
+   try{
+    SectorEntityToken e=id==null?null:Global.getSector().getEntityById(id);if(e==null)return null;
+    Object plugin=e.getCustomPlugin();
+    if(plugin instanceof DerelictShipEntityPlugin){// a derelict is drawn as the ship's own hull
+     DerelictShipEntityPlugin d=(DerelictShipEntityPlugin)plugin;
+     if(d.getData()!=null&&d.getData().ship!=null&&d.getData().ship.variant!=null&&d.getData().ship.variant.getHullSpec()!=null){
+      String hull=d.getData().ship.variant.getHullSpec().getSpriteName();if(hull!=null&&!hull.isEmpty())return hull;
+     }
+    }
+    if(e.getCustomEntitySpec()!=null){String sp=e.getCustomEntitySpec().getSpriteName();if(sp!=null&&!sp.isEmpty())return sp;}
+   }catch(Throwable ignored){}
+   return null;
+  }
   public String poiWhere(String id){
    SectorEntityToken e=id==null?null:Global.getSector().getEntityById(id);if(e==null)return null;
    return (e.getName()==null?"A derelict":e.getName())+" in "+(e.getContainingLocation()==null||e.getContainingLocation().getName()==null?"deep space":e.getContainingLocation().getName());
