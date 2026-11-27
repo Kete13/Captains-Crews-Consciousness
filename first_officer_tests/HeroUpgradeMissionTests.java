@@ -123,6 +123,7 @@ public final class HeroUpgradeMissionTests {
             api=proxy(MarketAPI.class,(p,m,a)->{
                 if(m.getName().equals("getId")||m.getName().equals("getName"))return id;
                 if(m.getName().equals("getPrimaryEntity"))return entity;
+                if(m.getName().equals("getSubmarketsCopy"))return Collections.emptyList();
                 if(m.getName().equals("getFaction"))return faction;
                 if(m.getName().equals("isHidden"))return hidden;
                 return empty(m.getReturnType());
@@ -188,6 +189,7 @@ public final class HeroUpgradeMissionTests {
             Global.setSector(sector);
             Global.setSettings(proxy(SettingsAPI.class,(p,m,a)->{
                 if(m.getName().equals("getHullSpec"))return Variant.spec((String)a[0]);
+                if(m.getName().equals("getModManager"))return proxy(m.getReturnType(),(q,method,args)->empty(method.getReturnType()));
                 if(m.getName().equals("getFloat"))return 2000f;
                 return empty(m.getReturnType());
             }));

@@ -34,7 +34,8 @@ release: **0.26.0**, without changing `mod_info.json` pending release approval.
 7. Travel to the indicated market and use **Contact captain / collect upgraded
    ship**. The fleet must be in its location and within docking/communications
    proximity (500 units or the market entity's radius plus 200). The same
-   captain returns commanding the converted donor. Collection has no deadline.
+   captain returns commanding the converted donor. Collection also unlocks the
+   matching standard-hull paintjob in MagicLib. Collection has no deadline.
 8. If another stage exists, roll a fresh 45–75-day service period from return.
    The 36 approved plans are finite; no extra cruiser/capital stages are invented.
 

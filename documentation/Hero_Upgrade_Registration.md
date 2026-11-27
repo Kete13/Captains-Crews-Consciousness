@@ -21,7 +21,9 @@ roster and locked recruitment paintjobs are retained.
   combat loadouts. They carry the existing always-recoverable tag. The manifest
   supplies the intended ship name for the future mission grant; ordinary engine
   spawning may still choose a random ship name.
-- The 36 new stock-hull liveries are automatically available with MagicLib.
+- The 36 new stock-hull liveries are earned when the corresponding custom upgrade
+  is collected. Completed stages and owned custom upgrades are backfilled on
+  load; previously unlocked liveries remain available.
   They are cosmetic only, with the stock alpha silhouette, mounts and exhausts.
   The 47 existing recruitment rewards remain locked under their existing rules.
   Without MagicLib the custom hull skins still exist, but the paintjob picker

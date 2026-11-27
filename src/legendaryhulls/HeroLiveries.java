@@ -9,7 +9,7 @@ import com.fs.starfarer.api.fleet.FleetMemberAPI;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.econ.SubmarketAPI;
 
-/** Optional library bridges: hero geometry is native; recruitment earns the original livery. */
+/** Optional library bridges: recruitment earns original liveries; upgrades earn donor-hull liveries. */
 public final class HeroLiveries {
     private static final Set<String> confirmed = new HashSet<String>();
     private static boolean unlockWarning;
@@ -50,10 +50,46 @@ public final class HeroLiveries {
             if (!earned(LegendRecruitment.recruited(i), state.shipGranted, state.shipGranted || LegendRecruitment.ownsShip(i))) continue;
             unlock(i);
         }
+        syncUpgradeUnlocks();
+    }
+
+    public static String upgradePaintjobId(HeroUpgradePlans.Plan plan) { return "ccc_upgrade_"+plan.hullId; }
+
+    /** Collection is durable evidence even after selling/loss; ownership covers older saves. */
+    public static boolean upgradeEarned(int completedStage,int stage,boolean owns) {
+        return completedStage>=stage || owns;
+    }
+
+    private static void syncUpgradeUnlocks() {
+        Set<String> owned=new HashSet<String>();
+        if(Global.getSector().getPlayerFleet()!=null)
+            addOwned(owned,Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy());
+        if(Global.getSector().getEconomy()!=null)
+            for(MarketAPI market:Global.getSector().getEconomy().getMarketsCopy())
+                for(SubmarketAPI sub:market.getSubmarketsCopy()) {
+                    if(!"storage".equals(sub.getSpecId())||sub.getCargo()==null||sub.getCargo().getMothballedShips()==null)continue;
+                    addOwned(owned,sub.getCargo().getMothballedShips().getMembersListCopy());
+                }
+        for(HeroUpgradePlans.Plan plan:HeroUpgradePlans.ALL) {
+            String id=upgradePaintjobId(plan);if(confirmed.contains(id))continue;
+            HeroUpgrades.Record progress=HeroUpgrades.record(plan.captain);
+            if(upgradeEarned(progress==null?1:progress.completedStage,plan.stage,owned.contains(plan.hullId)))unlock(id);
+        }
+    }
+
+    private static void addOwned(Set<String> owned,java.util.List<FleetMemberAPI> ships) {
+        for(FleetMemberAPI member:ships) {
+            String hull=member.getHullSpec().getHullId();
+            if(hull.endsWith("_default_D"))hull=hull.substring(0,hull.length()-10);
+            owned.add(hull);
+        }
     }
 
     private static boolean unlock(int i) {
-        String id = paintjobId(i);
+        return unlock(paintjobId(i));
+    }
+
+    private static boolean unlock(String id) {
         if (confirmed.contains(id)) return true;
         try {
             if (MagicLibBridge.unlock(id)) {
@@ -106,17 +142,16 @@ public final class HeroLiveries {
 
     private static final class MagicLibBridge {
         static boolean unlock(String id) {
-            org.magiclib.paintjobs.MagicPaintjobManager manager =
-                org.magiclib.paintjobs.MagicPaintjobManager.getInstance();
-            if (!manager.isPaintjobUnlocked(id))
+            if (!org.magiclib.paintjobs.MagicPaintjobManager.getUnlockedPaintjobIds().contains(id))
                 org.magiclib.paintjobs.MagicPaintjobManager.unlockPaintjob(id);
-            return manager.isPaintjobUnlocked(id);
+            return org.magiclib.paintjobs.MagicPaintjobManager.getUnlockedPaintjobIds().contains(id);
         }
     }
 
     private static void warnUnlock(Throwable ex) {
         if (unlockWarning) return;
         unlockWarning = true;
-        Global.getLogger(HeroLiveries.class).warn("Could not unlock original hero liveries; will retry", ex);
+        Global.getLogger(HeroLiveries.class).warn("Could not unlock earned hero liveries; will retry", ex);
     }
 }
+
