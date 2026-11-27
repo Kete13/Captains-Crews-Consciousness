@@ -108,3 +108,16 @@ Approved 27 November 2026. Each stem has `_paintjob_concept.png` and `_custom_co
 | Petra Korr | Undertow | Manticore → Dominator | individuals/petra/undertow_dominator |
 
 Juno: amethyst phase livery and matching crescent custom armour across both stages. Elias: weathered copper/slate storm livery and induction-vane custom hull. Petra: deep teal/copper artillery livery and broad reinforced artillery shoulders. Production fitting must preserve exact hardpoint, engine and phase-coil alignment. Concepts only; not game-ready or playtested.
+
+## Individual captains: Mei, Silas Wren, Ivo and Dacre (8 PNGs)
+
+Approved 27 November 2026. Each stem has `_paintjob_concept.png` and `_custom_concept.png` versions.
+
+| Captain | Ship | Upgrade | Stem |
+| --- | --- | --- | --- |
+| Mei Arakawa | Paper Tiger | Monitor → Eagle | individuals/mei/paper_tiger_eagle |
+| Dr. Silas Wren | Needle | Hyperion → Aurora | individuals/silas_wren/needle_aurora |
+| Dr. Ivo Reznik | The Last Witness | Harbinger → Doom | individuals/ivo/last_witness_doom |
+| Commander Tamsin Dacre | The Quietus | Shrike → Fury | individuals/dacre/quietus_fury |
+
+Paper Tiger: jade/ivory defensive folded armour. Needle: violet precision spatial-field vanes and split prow. Last Witness uses the final cohesive ivory research-hull revision with continuous faceted shells, recessed instrument channels and integrated archive housing; earlier bolted-on custom version is superseded. Quietus: slate-blue faceted signal-suppression fairings. Exact hardpoint, engine and phase-coil registration remains pending production fitting. Concepts only; not integrated or playtested.
