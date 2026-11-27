@@ -94,4 +94,17 @@ Approved 27 November 2026. Each stem has `_paintjob_concept.png` and `_custom_co
 | Mateo Rook | Red Ledger | Hammerhead → Eagle | individuals/mateo/red_ledger_eagle |
 | Nyx Serrano | Afterimage | Medusa → Aurora | individuals/nyx/afterimage_aurora |
 
-Sable: near-black, smoky violet and silver web markings; custom hulls have arachnid-inspired sensor fairings. Mateo: weathered crimson, silver spine, reinforced mercenary armour. Nyx: lavender with a cohesive, sleek sine-wave custom silhouette; the final approved slim integrated armour revision replaces all earlier blades, open ribbons and bulky wave variants. Exact hardpoint/engine alignment remains pending production fitting. Concepts only, no gameplay integration.
+Sable: near-black, smoky violet and silver web markings; custom hulls have arachnid-inspired sensor fairings. Mateo: weathered crimson, silver spine, reinforced mercenary armour. Nyx: lavender with offset layered blade-like armour and a split prow. Kete reselected the original layered custom Aurora after reviewing the wave variants; the exact selected image is now the approved custom asset. Sine-wave, bulky and slim wave revisions are superseded. Exact hardpoint/engine alignment remains pending production fitting. Concepts only, no gameplay integration.
+
+## Individual captains: Juno, Elias and Petra (8 PNGs)
+
+Approved 27 November 2026. Each stem has `_paintjob_concept.png` and `_custom_concept.png` versions.
+
+| Captain | Ship | Upgrade | Stem |
+| --- | --- | --- | --- |
+| Juno Rask | Last Laugh | Afflictor → Harbinger | individuals/juno/last_laugh_harbinger |
+| Juno Rask | Last Laugh | Harbinger → Doom | individuals/juno/last_laugh_doom |
+| Elias Finch | Saint Elmo | Tempest → Fury | individuals/elias/saint_elmo_fury |
+| Petra Korr | Undertow | Manticore → Dominator | individuals/petra/undertow_dominator |
+
+Juno: amethyst phase livery and matching crescent custom armour across both stages. Elias: weathered copper/slate storm livery and induction-vane custom hull. Petra: deep teal/copper artillery livery and broad reinforced artillery shoulders. Production fitting must preserve exact hardpoint, engine and phase-coil alignment. Concepts only; not game-ready or playtested.
