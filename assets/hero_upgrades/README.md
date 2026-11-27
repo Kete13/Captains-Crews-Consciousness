@@ -31,3 +31,18 @@ Olive green armour, worn ivory panels, burnt-orange markings. Broken Spear uses 
 | Gideon Shaw | Broken Spear | Condor → Heron | ironbound/broken_spear_heron |
 
 See `black_ledger/README.md` for the approved mission cycle. Upgrade timing and custom ship stats remain pending implementation. No mission code, version bump, build or playtest is included.
+
+## Ghost Convoy (8 PNGs)
+
+Approved on 27 November 2026. Navy panels, weathered sand/ivory framing, pale chevrons. Each stem has `_paintjob_concept.png` and `_custom_concept.png` versions.
+
+| Captain | Ship | Upgrade | Stem |
+| --- | --- | --- | --- |
+| Rhea Vance | Ghostrunner | Falcon → Conquest | ghost_convoy/ghostrunner_conquest |
+| Tomas Greaves | False Manifest | Mule → Venture | ghost_convoy/false_manifest_venture |
+| Jett Halden | Needle's Eye | Kite → Falcon | ghost_convoy/needles_eye_falcon |
+| Mavis Tolland | Dead Drop | Buffalo → Colossus | ghost_convoy/dead_drop_colossus |
+
+Venture and Colossus custom concepts use the approved second revisions: Venture has a long split prow and broad cargo shoulders; Colossus has a wedge cargo bow and large side cargo pods. Superseded subtle custom variants are omitted.
+
+The Conquest images retain a visible backdrop/halo and need background cleanup. All concepts require exact game-sprite fitting, original hardpoint/engine registration and edge/bounds checks before use. No claim of game readiness or playtesting.
