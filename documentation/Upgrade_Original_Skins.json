@@ -1,0 +1,555 @@
+{
+  "lh_black_ledger": {
+    "baseHullId": "fury",
+    "skinHullId": "lh_black_ledger",
+    "hullName": "Ledger Fury",
+    "descriptionId": "lh_black_ledger",
+    "tech": "Unique / The Black Ledger",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_black_ledger.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_group_black_ledger",
+      "lh_ship_of_legend"
+    ]
+  },
+  "lh_redacted": {
+    "baseHullId": "scarab",
+    "skinHullId": "lh_redacted",
+    "hullName": "Infiltrator Scarab",
+    "descriptionId": "lh_redacted",
+    "tech": "Unique / The Black Ledger",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_redacted.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_group_redacted",
+      "lh_ship_of_legend"
+    ]
+  },
+  "lh_final_notice": {
+    "baseHullId": "brawler",
+    "skinHullId": "lh_final_notice",
+    "hullName": "Collection Brawler",
+    "descriptionId": "lh_final_notice",
+    "tech": "Unique / The Black Ledger",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_final_notice.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_group_final_notice",
+      "lh_ship_of_legend"
+    ]
+  },
+  "lh_iron_oath": {
+    "baseHullId": "mora",
+    "skinHullId": "lh_iron_oath",
+    "hullName": "Veteran Mora",
+    "descriptionId": "lh_iron_oath",
+    "tech": "Unique / The Ironbound",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_iron_oath.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_group_iron_oath",
+      "lh_ship_of_legend"
+    ]
+  },
+  "lh_last_bastion": {
+    "baseHullId": "centurion",
+    "skinHullId": "lh_last_bastion",
+    "hullName": "Bastion Centurion",
+    "descriptionId": "lh_last_bastion",
+    "tech": "Unique / The Ironbound",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_last_bastion.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_group_last_bastion",
+      "lh_ship_of_legend"
+    ]
+  },
+  "lh_broken_spear": {
+    "baseHullId": "condor",
+    "skinHullId": "lh_broken_spear",
+    "hullName": "Counterstrike Condor",
+    "descriptionId": "lh_broken_spear",
+    "tech": "Unique / The Ironbound",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_broken_spear.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_group_broken_spear",
+      "lh_ship_of_legend"
+    ]
+  },
+  "lh_ghostrunner": {
+    "baseHullId": "falcon",
+    "skinHullId": "lh_ghostrunner",
+    "hullName": "Blockade Falcon",
+    "descriptionId": "lh_ghostrunner",
+    "tech": "Unique / The Ghost Convoy",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_ghostrunner.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_group_ghostrunner",
+      "lh_ship_of_legend"
+    ]
+  },
+  "lh_false_manifest": {
+    "baseHullId": "mule",
+    "skinHullId": "lh_false_manifest",
+    "hullName": "Concealed Mule",
+    "descriptionId": "lh_false_manifest",
+    "tech": "Unique / The Ghost Convoy",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_false_manifest.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_group_false_manifest",
+      "lh_ship_of_legend",
+      "shielded_holds"
+    ]
+  },
+  "lh_needles_eye": {
+    "baseHullId": "kite",
+    "skinHullId": "lh_needles_eye",
+    "hullName": "Courier Kite",
+    "descriptionId": "lh_needles_eye",
+    "tech": "Unique / The Ghost Convoy",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_needles_eye.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_group_needles_eye",
+      "lh_ship_of_legend"
+    ]
+  },
+  "lh_dead_drop": {
+    "baseHullId": "buffalo",
+    "skinHullId": "lh_dead_drop",
+    "hullName": "Network Buffalo",
+    "descriptionId": "lh_dead_drop",
+    "tech": "Unique / The Ghost Convoy",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_dead_drop.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_group_dead_drop",
+      "lh_ship_of_legend"
+    ]
+  },
+  "lh_first_voice": {
+    "baseHullId": "aurora",
+    "skinHullId": "lh_first_voice",
+    "hullName": "Resonant Aurora",
+    "descriptionId": "lh_first_voice",
+    "tech": "Unique / The Drowned Choir",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_first_voice.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_group_first_voice",
+      "lh_ship_of_legend"
+    ]
+  },
+  "lh_second_voice": {
+    "baseHullId": "manticore",
+    "skinHullId": "lh_second_voice",
+    "hullName": "Linked Manticore",
+    "descriptionId": "lh_second_voice",
+    "tech": "Unique / The Drowned Choir",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_second_voice.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_group_second_voice",
+      "lh_ship_of_legend"
+    ]
+  },
+  "lh_gallows": {
+    "baseHullId": "eagle",
+    "skinHullId": "lh_gallows",
+    "hullName": "Gallows Eagle",
+    "descriptionId": "lh_gallows",
+    "tech": "Murder of Crows",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_crows_gallows",
+      "lh_crows_tactics",
+      "lh_ship_of_legend"
+    ],
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_gallows.png"
+  },
+  "lh_carrion": {
+    "baseHullId": "wolf",
+    "skinHullId": "lh_carrion",
+    "hullName": "Crow Wolf",
+    "descriptionId": "lh_carrion",
+    "tech": "Murder of Crows",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_crows_carrion",
+      "lh_crows_tactics",
+      "lh_ship_of_legend"
+    ],
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_carrion.png"
+  },
+  "lh_raven": {
+    "baseHullId": "wolf",
+    "skinHullId": "lh_raven",
+    "hullName": "Crow Wolf",
+    "descriptionId": "lh_raven",
+    "tech": "Murder of Crows",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_crows_raven",
+      "lh_crows_tactics",
+      "lh_ship_of_legend"
+    ],
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_raven.png"
+  },
+  "lh_jackdaw": {
+    "baseHullId": "wolf",
+    "skinHullId": "lh_jackdaw",
+    "hullName": "Crow Wolf",
+    "descriptionId": "lh_jackdaw",
+    "tech": "Murder of Crows",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_crows_jackdaw",
+      "lh_crows_tactics",
+      "lh_ship_of_legend"
+    ],
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_jackdaw.png"
+  },
+  "lh_magpie": {
+    "baseHullId": "wolf",
+    "skinHullId": "lh_magpie",
+    "hullName": "Crow Wolf",
+    "descriptionId": "lh_magpie",
+    "tech": "Murder of Crows",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_crows_magpie",
+      "lh_crows_tactics",
+      "lh_ship_of_legend"
+    ],
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_magpie.png"
+  },
+  "lh_bloodhound": {
+    "baseHullId": "wolf",
+    "skinHullId": "lh_bloodhound",
+    "hullName": "Tracker Wolf",
+    "descriptionId": "lh_bloodhound",
+    "tech": "Unique / Independent",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_bloodhound.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_run_to_ground",
+      "lh_ship_of_legend",
+      "lh_hunting_pair"
+    ]
+  },
+  "lh_headsman": {
+    "baseHullId": "sunder",
+    "skinHullId": "lh_headsman",
+    "hullName": "Marksman Sunder",
+    "descriptionId": "lh_headsman",
+    "tech": "Unique / Independent",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_headsman.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_sentence_passed",
+      "lh_ship_of_legend",
+      "lh_hunting_pair"
+    ]
+  },
+  "lh_widows_wake": {
+    "baseHullId": "omen",
+    "skinHullId": "lh_widows_wake",
+    "hullName": "Custom Omen",
+    "descriptionId": "lh_widows_wake",
+    "tech": "Unique / Independent",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_widows_wake.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_widow",
+      "lh_ship_of_legend"
+    ],
+    "systemId": "lh_predatory_emp"
+  },
+  "lh_red_ledger": {
+    "baseHullId": "hammerhead",
+    "skinHullId": "lh_red_ledger",
+    "hullName": "Mercenary Hammerhead",
+    "descriptionId": "lh_red_ledger",
+    "tech": "Unique / Independent",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_red_ledger.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_ledger",
+      "lh_ship_of_legend"
+    ]
+  },
+  "lh_afterimage": {
+    "baseHullId": "medusa",
+    "skinHullId": "lh_afterimage",
+    "hullName": "Prototype Medusa",
+    "descriptionId": "lh_afterimage",
+    "tech": "Unique / Independent",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_afterimage.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_phase_echo",
+      "lh_ship_of_legend"
+    ]
+  },
+  "lh_last_laugh": {
+    "baseHullId": "afflictor",
+    "skinHullId": "lh_last_laugh",
+    "hullName": "Executioner Afflictor",
+    "descriptionId": "lh_last_laugh",
+    "tech": "Unique / Independent",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_last_laugh.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_ghost_machine",
+      "lh_ship_of_legend"
+    ],
+    "systemId": "lh_killing_window"
+  },
+  "lh_saint_elmo": {
+    "baseHullId": "tempest",
+    "skinHullId": "lh_saint_elmo",
+    "hullName": "Capacitor Tempest",
+    "descriptionId": "lh_saint_elmo",
+    "tech": "Unique / Independent",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_saint_elmo.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_capacitor",
+      "lh_ship_of_legend"
+    ],
+    "systemId": "lh_arc_cascade"
+  },
+  "lh_undertow": {
+    "baseHullId": "manticore",
+    "skinHullId": "lh_undertow",
+    "hullName": "Siege Manticore",
+    "descriptionId": "lh_undertow",
+    "tech": "Unique / Independent",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_undertow.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_siege",
+      "lh_ship_of_legend"
+    ],
+    "systemId": "lh_anchored_barrage"
+  },
+  "lh_paper_tiger": {
+    "baseHullId": "monitor",
+    "skinHullId": "lh_paper_tiger",
+    "hullName": "Survivor Monitor",
+    "descriptionId": "lh_paper_tiger",
+    "tech": "Unique / Independent",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_paper_tiger.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_defensive_obsession",
+      "lh_ship_of_legend"
+    ],
+    "systemId": "lh_guardian_field"
+  },
+  "lh_needle": {
+    "baseHullId": "hyperion",
+    "skinHullId": "lh_needle",
+    "hullName": "Spatial Hyperion",
+    "descriptionId": "lh_needle",
+    "tech": "Unique / Independent",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_needle.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_spatial_instability",
+      "lh_ship_of_legend"
+    ]
+  },
+  "lh_last_witness": {
+    "baseHullId": "harbinger",
+    "skinHullId": "lh_last_witness",
+    "hullName": "Mnemonic Harbinger",
+    "descriptionId": "lh_last_witness",
+    "tech": "Unique / Independent",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_last_witness.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_echo_protocol",
+      "lh_ship_of_legend"
+    ]
+  },
+  "lh_quietus": {
+    "baseHullId": "shrike",
+    "skinHullId": "lh_quietus",
+    "hullName": "Signal-Hunter Shrike",
+    "descriptionId": "lh_quietus",
+    "tech": "Unique / Independent",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_quietus.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_ghost_signal",
+      "lh_ship_of_legend"
+    ]
+  },
+  "lh_saint_of_ashes": {
+    "baseHullId": "vanguard",
+    "skinHullId": "lh_saint_of_ashes",
+    "hullName": "Ashen Vanguard",
+    "descriptionId": "lh_saint_of_ashes",
+    "tech": "Unique / Independent",
+    "spriteName": "graphics/ships/legendaryhulls/redesigns/lh_saint_of_ashes.png",
+    "incompatibleWithBaseHull": true,
+    "baseValueMult": 1.5,
+    "tags": [
+      "lh_hero",
+      "no_bp_drop"
+    ],
+    "builtInMods": [
+      "lh_purifying_flame",
+      "lh_ship_of_legend"
+    ]
+  }
+}

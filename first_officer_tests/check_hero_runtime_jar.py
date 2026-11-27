@@ -10,7 +10,8 @@ with zipfile.ZipFile(args.jar) as jar:
   'legendaryhulls/HeroLiveries$GraphicsLibBridge.class':(b'readTextureDataCSV',),
   'legendaryhulls/HeroLiveries$MagicLibBridge.class':(b'unlockPaintjob',b'isPaintjobUnlocked'),
   'legendaryhulls/HeroPlugin.class':(b'HeroLiveries',b'loadLighting'),
-  'legendaryhulls/HeroCampaign.class':(b'HeroLiveries',b'syncUnlocks'),
+  'legendaryhulls/HeroCampaign.class':(b'HeroLiveries',b'syncUnlocks',b'HeroUpgradeHulls'),
+  'legendaryhulls/HeroUpgradeHulls.class':(b'lh_black_ledger_ii',b'lh_saint_of_ashes_iii'),
   'legendaryhulls/LegendRecruitment.class':(b'HeroLiveries',b'syncUnlocks')}
  for name,refs in expected.items():
   assert name in jar.namelist(),f'Stale bundled jar: missing {name}'
@@ -22,3 +23,4 @@ with zipfile.ZipFile(args.jar) as jar:
  allowed_rule='com/fs/starfarer/api/impl/campaign/rulecmd/KeteBridgeCrew.class'
  assert not any(name.startswith(('org/magiclib/','org/dark/')) or (name.startswith('com/fs/') and name.endswith('.class') and name!=allowed_rule) or 'HeroLiveryTests' in name for name in jar.namelist()),'Runtime must not bundle API or test fixtures'
 print('PASS: bundled Java 8 jar contains load/recruitment hooks; temporary ownership backfill removed; no reflection/API/test fixtures')
+

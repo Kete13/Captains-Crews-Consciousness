@@ -1,0 +1,20 @@
+{
+  "tech": "Unique / The Ghost Convoy",
+  "baseValueMult": 1.5,
+  "builtInMods": [
+    "lh_group_false_manifest",
+    "lh_ship_of_legend",
+    "shielded_holds"
+  ],
+  "baseHullId": "venture",
+  "skinHullId": "lh_false_manifest_ii",
+  "hullName": "False Manifest II",
+  "descriptionId": "lh_false_manifest_ii",
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_false_manifest_ii.png",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "tech": "Unique / The Black Ledger",
+  "baseValueMult": 1.5,
+  "builtInMods": [
+    "lh_group_final_notice",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "eagle",
+  "skinHullId": "lh_final_notice_iii",
+  "hullName": "Final Notice III",
+  "descriptionId": "lh_final_notice_iii",
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_final_notice_iii.png",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ]
+}

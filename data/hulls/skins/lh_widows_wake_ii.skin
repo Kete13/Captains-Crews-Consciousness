@@ -1,0 +1,20 @@
+{
+  "tech": "Unique / Independent",
+  "baseValueMult": 1.5,
+  "builtInMods": [
+    "lh_widow",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "medusa",
+  "skinHullId": "lh_widows_wake_ii",
+  "hullName": "Widow's Wake II",
+  "descriptionId": "lh_widows_wake_ii",
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_widows_wake_ii.png",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ],
+  "systemId": "lh_predatory_emp"
+}

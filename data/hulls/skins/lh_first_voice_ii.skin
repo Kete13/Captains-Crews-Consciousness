@@ -1,0 +1,19 @@
+{
+  "tech": "Unique / The Drowned Choir",
+  "baseValueMult": 1.5,
+  "builtInMods": [
+    "lh_group_first_voice",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "odyssey",
+  "skinHullId": "lh_first_voice_ii",
+  "hullName": "First Voice II",
+  "descriptionId": "lh_first_voice_ii",
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_first_voice_ii.png",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ]
+}

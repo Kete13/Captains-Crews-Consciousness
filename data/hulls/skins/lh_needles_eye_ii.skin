@@ -1,0 +1,19 @@
+{
+  "tech": "Unique / The Ghost Convoy",
+  "baseValueMult": 1.5,
+  "builtInMods": [
+    "lh_group_needles_eye",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "falcon",
+  "skinHullId": "lh_needles_eye_ii",
+  "hullName": "Needle's Eye II",
+  "descriptionId": "lh_needles_eye_ii",
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_needles_eye_ii.png",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ]
+}

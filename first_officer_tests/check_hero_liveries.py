@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw
 import csv,json,re,numpy as np
 r=Path(__file__).resolve().parents[1]
 report=json.loads((r/'documentation/Hero_Default_Validation.json').read_text());assert len(report)==47
-rows=list(csv.DictReader((r/'data/config/paintjobs/magic_paintjobs.csv').open()));assert len(rows)==47
+rows=[row for row in csv.DictReader((r/'data/config/paintjobs/magic_paintjobs.csv').open()) if row['id'].startswith('ccc_legacy_')];assert len(rows)==47
 assert len({x['id'] for x in rows})==47
 assert len({x['hullId'] for x in report})==47
 source=(r/'src/legendaryhulls/HeroCampaign.java').read_text()
@@ -23,7 +23,7 @@ for item in report:
   assert np.array_equal(np.array(im)[:,:,3],alpha)
  normal=np.array(Image.open(r/f'graphics/ships/legendaryhulls/lighting/{hero}_normal.png'))[:,:,:3]/255*2-1
  norm=np.linalg.norm(normal,axis=2);assert np.all(np.abs(norm[alpha>32]-1)<.02)
-lighting=list(csv.DictReader((r/'data/lights/ccc_hero_texture_data.csv').open()));assert len(lighting)==47
+lighting=[row for row in csv.DictReader((r/'data/lights/ccc_hero_texture_data.csv').open()) if row['id'] in set(arr('HERO'))];assert len(lighting)==47
 for row in lighting:assert row['map']=='normal' and row['type']=='ship' and (r/row['path']).is_file()
 assert 'HeroLiveries.syncUnlocks();' in (r/'src/legendaryhulls/LegendRecruitment.java').read_text()
 assert 'HeroLiveries.onGameLoad();' in (r/'src/legendaryhulls/HeroPlugin.java').read_text()
@@ -47,3 +47,4 @@ for hero,region in regions.items():
 print(f'PASS: {len(regions)} prepared hulls retain selected original hardware pixels')
 
 runpy.run_path(str(r/'first_officer_tests/check_hero_runtime_jar.py'),run_name='__main__')
+

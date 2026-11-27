@@ -1,0 +1,19 @@
+{
+  "tech": "Unique / Independent",
+  "baseValueMult": 1.5,
+  "builtInMods": [
+    "lh_echo_protocol",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "doom",
+  "skinHullId": "lh_last_witness_ii",
+  "hullName": "The Last Witness II",
+  "descriptionId": "lh_last_witness_ii",
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_last_witness_ii.png",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ]
+}

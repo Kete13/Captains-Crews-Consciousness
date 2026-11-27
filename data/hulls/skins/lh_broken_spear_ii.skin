@@ -1,0 +1,19 @@
+{
+  "tech": "Unique / The Ironbound",
+  "baseValueMult": 1.5,
+  "builtInMods": [
+    "lh_group_broken_spear",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "heron",
+  "skinHullId": "lh_broken_spear_ii",
+  "hullName": "Broken Spear II",
+  "descriptionId": "lh_broken_spear_ii",
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_broken_spear_ii.png",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ]
+}

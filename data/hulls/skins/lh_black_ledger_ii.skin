@@ -1,0 +1,19 @@
+{
+  "tech": "Unique / The Black Ledger",
+  "baseValueMult": 1.5,
+  "builtInMods": [
+    "lh_group_black_ledger",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "odyssey",
+  "skinHullId": "lh_black_ledger_ii",
+  "hullName": "Black Ledger II",
+  "descriptionId": "lh_black_ledger_ii",
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_black_ledger_ii.png",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ]
+}

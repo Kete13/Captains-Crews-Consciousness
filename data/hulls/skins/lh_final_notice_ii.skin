@@ -1,0 +1,19 @@
+{
+  "tech": "Unique / The Black Ledger",
+  "baseValueMult": 1.5,
+  "builtInMods": [
+    "lh_group_final_notice",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "hammerhead",
+  "skinHullId": "lh_final_notice_ii",
+  "hullName": "Final Notice II",
+  "descriptionId": "lh_final_notice_ii",
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_final_notice_ii.png",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ]
+}

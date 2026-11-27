@@ -1,0 +1,19 @@
+{
+  "tech": "Unique / The Ghost Convoy",
+  "baseValueMult": 1.5,
+  "builtInMods": [
+    "lh_group_ghostrunner",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "conquest",
+  "skinHullId": "lh_ghostrunner_ii",
+  "hullName": "Ghostrunner II",
+  "descriptionId": "lh_ghostrunner_ii",
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_ghostrunner_ii.png",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ]
+}

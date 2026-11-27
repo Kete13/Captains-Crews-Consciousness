@@ -1,0 +1,254 @@
+[
+  {
+    "captainIndex": 29,
+    "originalName": "Black Ledger",
+    "baseHull": "odyssey",
+    "stage": 2,
+    "stem": "black_ledger/black_ledger_odyssey"
+  },
+  {
+    "captainIndex": 30,
+    "originalName": "Redacted",
+    "baseHull": "medusa",
+    "stage": 2,
+    "stem": "black_ledger/redacted_medusa"
+  },
+  {
+    "captainIndex": 30,
+    "originalName": "Redacted",
+    "baseHull": "fury",
+    "stage": 3,
+    "stem": "black_ledger/redacted_fury"
+  },
+  {
+    "captainIndex": 31,
+    "originalName": "Final Notice",
+    "baseHull": "hammerhead",
+    "stage": 2,
+    "stem": "black_ledger/final_notice_hammerhead"
+  },
+  {
+    "captainIndex": 31,
+    "originalName": "Final Notice",
+    "baseHull": "eagle",
+    "stage": 3,
+    "stem": "black_ledger/final_notice_eagle"
+  },
+  {
+    "captainIndex": 32,
+    "originalName": "Iron Oath",
+    "baseHull": "legion",
+    "stage": 2,
+    "stem": "ironbound/iron_oath_legion"
+  },
+  {
+    "captainIndex": 33,
+    "originalName": "Last Bastion",
+    "baseHull": "enforcer",
+    "stage": 2,
+    "stem": "ironbound/last_bastion_enforcer"
+  },
+  {
+    "captainIndex": 33,
+    "originalName": "Last Bastion",
+    "baseHull": "dominator",
+    "stage": 3,
+    "stem": "ironbound/last_bastion_dominator"
+  },
+  {
+    "captainIndex": 34,
+    "originalName": "Broken Spear",
+    "baseHull": "heron",
+    "stage": 2,
+    "stem": "ironbound/broken_spear_heron"
+  },
+  {
+    "captainIndex": 35,
+    "originalName": "Ghostrunner",
+    "baseHull": "conquest",
+    "stage": 2,
+    "stem": "ghost_convoy/ghostrunner_conquest"
+  },
+  {
+    "captainIndex": 36,
+    "originalName": "False Manifest",
+    "baseHull": "venture",
+    "stage": 2,
+    "stem": "ghost_convoy/false_manifest_venture"
+  },
+  {
+    "captainIndex": 37,
+    "originalName": "Needle's Eye",
+    "baseHull": "falcon",
+    "stage": 2,
+    "stem": "ghost_convoy/needles_eye_falcon"
+  },
+  {
+    "captainIndex": 38,
+    "originalName": "Dead Drop",
+    "baseHull": "colossus",
+    "stage": 2,
+    "stem": "ghost_convoy/dead_drop_colossus"
+  },
+  {
+    "captainIndex": 39,
+    "originalName": "First Voice",
+    "baseHull": "odyssey",
+    "stage": 2,
+    "stem": "drowned_choir/first_voice_odyssey"
+  },
+  {
+    "captainIndex": 40,
+    "originalName": "Second Voice",
+    "baseHull": "eagle",
+    "stage": 2,
+    "stem": "drowned_choir/second_voice_eagle"
+  },
+  {
+    "captainIndex": 41,
+    "originalName": "The Gallows",
+    "baseHull": "conquest",
+    "stage": 2,
+    "stem": "murder_of_crows/gallows_conquest"
+  },
+  {
+    "captainIndex": 42,
+    "originalName": "Carrion",
+    "baseHull": "fury",
+    "stage": 2,
+    "stem": "murder_of_crows/carrion_fury"
+  },
+  {
+    "captainIndex": 43,
+    "originalName": "Raven",
+    "baseHull": "falcon",
+    "stage": 2,
+    "stem": "murder_of_crows/raven_falcon"
+  },
+  {
+    "captainIndex": 44,
+    "originalName": "Jackdaw",
+    "baseHull": "fury",
+    "stage": 2,
+    "stem": "murder_of_crows/jackdaw_fury"
+  },
+  {
+    "captainIndex": 45,
+    "originalName": "Magpie",
+    "baseHull": "falcon",
+    "stage": 2,
+    "stem": "murder_of_crows/magpie_falcon"
+  },
+  {
+    "captainIndex": 7,
+    "originalName": "Bloodhound",
+    "baseHull": "fury",
+    "stage": 2,
+    "stem": "kade_and_holt/bloodhound_fury"
+  },
+  {
+    "captainIndex": 8,
+    "originalName": "Headsman",
+    "baseHull": "champion",
+    "stage": 2,
+    "stem": "kade_and_holt/headsman_champion"
+  },
+  {
+    "captainIndex": 1,
+    "originalName": "Widow's Wake",
+    "baseHull": "medusa",
+    "stage": 2,
+    "stem": "individuals/sable/widows_wake_medusa"
+  },
+  {
+    "captainIndex": 1,
+    "originalName": "Widow's Wake",
+    "baseHull": "aurora",
+    "stage": 3,
+    "stem": "individuals/sable/widows_wake_aurora"
+  },
+  {
+    "captainIndex": 2,
+    "originalName": "Red Ledger",
+    "baseHull": "eagle",
+    "stage": 2,
+    "stem": "individuals/mateo/red_ledger_eagle"
+  },
+  {
+    "captainIndex": 6,
+    "originalName": "Afterimage",
+    "baseHull": "aurora",
+    "stage": 2,
+    "stem": "individuals/nyx/afterimage_aurora"
+  },
+  {
+    "captainIndex": 18,
+    "originalName": "Last Laugh",
+    "baseHull": "harbinger",
+    "stage": 2,
+    "stem": "individuals/juno/last_laugh_harbinger"
+  },
+  {
+    "captainIndex": 18,
+    "originalName": "Last Laugh",
+    "baseHull": "doom",
+    "stage": 3,
+    "stem": "individuals/juno/last_laugh_doom"
+  },
+  {
+    "captainIndex": 19,
+    "originalName": "Saint Elmo",
+    "baseHull": "fury",
+    "stage": 2,
+    "stem": "individuals/elias/saint_elmo_fury"
+  },
+  {
+    "captainIndex": 20,
+    "originalName": "Undertow",
+    "baseHull": "dominator",
+    "stage": 2,
+    "stem": "individuals/petra/undertow_dominator"
+  },
+  {
+    "captainIndex": 21,
+    "originalName": "Paper Tiger",
+    "baseHull": "eagle",
+    "stage": 2,
+    "stem": "individuals/mei/paper_tiger_eagle"
+  },
+  {
+    "captainIndex": 22,
+    "originalName": "Needle",
+    "baseHull": "aurora",
+    "stage": 2,
+    "stem": "individuals/silas_wren/needle_aurora"
+  },
+  {
+    "captainIndex": 24,
+    "originalName": "The Last Witness",
+    "baseHull": "doom",
+    "stage": 2,
+    "stem": "individuals/ivo/last_witness_doom"
+  },
+  {
+    "captainIndex": 27,
+    "originalName": "The Quietus",
+    "baseHull": "fury",
+    "stage": 2,
+    "stem": "individuals/dacre/quietus_fury"
+  },
+  {
+    "captainIndex": 28,
+    "originalName": "Saint of Ashes",
+    "baseHull": "enforcer",
+    "stage": 2,
+    "stem": "individuals/ysabet/saint_of_ashes_enforcer"
+  },
+  {
+    "captainIndex": 28,
+    "originalName": "Saint of Ashes",
+    "baseHull": "dominator",
+    "stage": 3,
+    "stem": "individuals/ysabet/saint_of_ashes_dominator"
+  }
+]

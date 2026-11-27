@@ -1,0 +1,15 @@
+{
+  "variantId": "lh_ghostrunner_ii_Hull",
+  "hullId": "lh_ghostrunner_ii",
+  "displayName": "Refit-ready",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": false,
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

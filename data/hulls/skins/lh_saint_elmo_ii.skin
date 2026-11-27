@@ -1,0 +1,20 @@
+{
+  "tech": "Unique / Independent",
+  "baseValueMult": 1.5,
+  "builtInMods": [
+    "lh_capacitor",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "fury",
+  "skinHullId": "lh_saint_elmo_ii",
+  "hullName": "Saint Elmo II",
+  "descriptionId": "lh_saint_elmo_ii",
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_saint_elmo_ii.png",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ],
+  "systemId": "lh_arc_cascade"
+}

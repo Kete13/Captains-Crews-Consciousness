@@ -21,6 +21,8 @@ public class HeroCampaign implements EveryFrameScript {
     public static final String[] NAME={"The Unbroken","Widow's Wake","Red Ledger","Lamplighter","Far Horizon","Crown of Tides","Afterimage","Bloodhound","Headsman","Dead Reckoning","The Ark","King's Ransom","Iron Testament","Pale Equation","Gilded Lie","Penitent","Hollow Crown","Carrion Saint","Last Laugh","Saint Elmo","Undertow","Paper Tiger","Needle","Wretched", "The Last Witness", "Widowmaker", "The Carrion King", "The Quietus", "Saint of Ashes","Black Ledger","Redacted","Final Notice","Iron Oath","Last Bastion","Broken Spear","Ghostrunner","False Manifest","Needle's Eye","Dead Drop","First Voice","Second Voice","The Gallows","Carrion","Raven","Jackdaw","Magpie","The Last Meridian"};
     private float elapsed=1f;
     public static int heroIndex(String hull) {
+        int upgrade = HeroUpgradeHulls.heroIndex(hull);
+        if (upgrade >= 0) return upgrade;
         if (hull==null) return -1;
         if (hull.endsWith("_default_D")) hull=hull.substring(0,hull.length()-10);
         for(int i=0;i<HERO.length;i++) if(HERO[i].equals(hull)) return i;
@@ -53,4 +55,5 @@ public class HeroCampaign implements EveryFrameScript {
         }
     }
 }
+
 
