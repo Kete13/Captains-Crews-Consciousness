@@ -1,4 +1,5 @@
 0.25.0 - Commander Elian Voss, Medical roles and Explorer fleets
+- Fleet Command Intel page: hovering a ship icon now shows its name, class and captain, and the blue fleet heading holds only the fleet's name so it no longer overflows (the status line sits below it).
 - New notable captain (#78): Commander Elian Voss and her unique Apogee, The Last Meridian. Steady; level 5 build with the Dead Reckoning signature skill.
 - Dead Reckoning: after 6 seconds without firing or taking damage, the ship gains +20% sight range and steadier aim until it next attacks; that first hit spoils the target's accuracy for 3 seconds.
 - The Last Meridian carries the Survey Crest (+10% sensor strength) and is always recoverable like the other hero ships.

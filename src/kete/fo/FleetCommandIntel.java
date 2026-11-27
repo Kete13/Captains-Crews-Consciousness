@@ -105,7 +105,8 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   Color gray=Misc.getGrayColor(),hl=Misc.getHighlightColor();
   // The commander first, large, then the fleet's ships.
   if(f.commanderPortrait!=null&&!f.commanderPortrait.isEmpty())try{t.addImage(f.commanderPortrait,128f,128f,8f);}catch(Throwable ignored){}
-  t.addSectionHeading(f.name+" - "+statusText(f),Alignment.MID,6f);
+  t.addSectionHeading(f.name,Alignment.MID,6f);
+  t.addPara(f.name+" - "+statusText(f),Misc.getBasePlayerColor(),3f);
   ships(t,f);
   t.addPara("Commander: "+f.commanderName+". Ships: "+join(f.shipNames,f.shipIds)+".",3f);
   if(!f.lostShips.isEmpty())t.addPara("Lost: "+join(f.lostShips,new ArrayList<String>(f.lostShips.keySet()))+".",Misc.getNegativeHighlightColor(),3f);
@@ -140,16 +141,48 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   for(int i=n-1;i>=from;i--){FleetCommand.Event e=f.history.get(i);t.addPara(e.when+": "+e.text+(e.received==null?"":" (received "+e.received+")"),gray,1f);}
   if(n>8)t.addButton(full?"Show latest only":"Show full history","fc:hist:"+f.id,170,20,4);
  }
-/** Sprites of every ship in the fleet: live ones as the game draws a fleet list, otherwise the hull sprites last seen. */
+/** Sprites of every ship in the fleet, one cell each so hovering names the ship: live ones as the game draws a fleet list, otherwise the hull sprites last seen. */
  static void ships(TooltipMakerAPI t,FleetCommand.Fleet f){
   try{
    List<com.fs.starfarer.api.fleet.FleetMemberAPI> members=FleetCommandWorld.membersOf(f);
-   if(members!=null&&!members.isEmpty()){int cols=Math.min(members.size(),6);t.addShipList(cols,(members.size()+cols-1)/cols,56f,Misc.getBasePlayerColor(),members,4f);return;}
+   final float cell=56f,gap=4f;
+   if(members!=null&&!members.isEmpty()){
+    int cols=Math.min(members.size(),6),rows=(members.size()+cols-1)/cols;
+    com.fs.starfarer.api.ui.CustomPanelAPI panel=com.fs.starfarer.api.Global.getSettings().createCustom(cols*(cell+gap),rows*(cell+gap),null);
+    for(int i=0;i<members.size();i++){
+     com.fs.starfarer.api.fleet.FleetMemberAPI m=members.get(i);
+     TooltipMakerAPI e=panel.createUIElement(cell,cell,false);
+     e.addShipList(1,1,cell,Misc.getBasePlayerColor(),java.util.Collections.singletonList(m),0f);
+     String cap=m.getCaptain()==null||m.getCaptain().isDefault()?null:m.getCaptain().getNameString();
+     e.addTooltipToPrevious(nameTip(m.getShipName(),m.getHullSpec().getHullNameWithDashClass()+(cap==null?"":", captain "+cap)),TooltipMakerAPI.TooltipLocation.BELOW);
+     panel.addUIElement(e).inTL((i%cols)*(cell+gap),(i/cols)*(cell+gap));
+    }
+    t.addCustom(panel,4f);return;
+   }
    if(f.shipSprites!=null&&!f.shipSprites.isEmpty()){
-    List<String> sprites=new ArrayList<String>();for(String id:f.shipIds){String s=f.shipSprites.get(id);if(s!=null)sprites.add(s);}
-    for(int i=0;i<sprites.size();i+=6)t.addImages(380f,56f,4f,6f,sprites.subList(i,Math.min(sprites.size(),i+6)).toArray(new String[0]));
+    List<String> ids=new ArrayList<String>(),sprites=new ArrayList<String>();for(String id:f.shipIds){String sp=f.shipSprites.get(id);if(sp!=null){ids.add(id);sprites.add(sp);}}
+    int cols=Math.min(Math.max(sprites.size(),1),6),rows=(sprites.size()+cols-1)/cols;
+    com.fs.starfarer.api.ui.CustomPanelAPI panel=com.fs.starfarer.api.Global.getSettings().createCustom(cols*(cell+gap),rows*(cell+gap),null);
+    for(int i=0;i<sprites.size();i++){
+     TooltipMakerAPI e=panel.createUIElement(cell,cell,false);
+     e.addImage(sprites.get(i),cell,cell,0f);
+     String n=f.shipNames.get(ids.get(i));
+     e.addTooltipToPrevious(nameTip(n==null?"Ship":n,null),TooltipMakerAPI.TooltipLocation.BELOW);
+     panel.addUIElement(e).inTL((i%cols)*(cell+gap),(i/cols)*(cell+gap));
+    }
+    t.addCustom(panel,4f);
    }
   }catch(Throwable ignored){/* the ship names below still list them */}
+ }
+ /** Small hover tip: the ship's name, and its class and captain when known. */
+ static TooltipMakerAPI.TooltipCreator nameTip(final String name,final String detail){
+  return new com.fs.starfarer.api.ui.BaseTooltipCreator(){
+   public float getTooltipWidth(Object o){return 260f;}
+   public void createTooltip(TooltipMakerAPI tt,boolean expanded,Object o){
+    tt.addPara(name,Misc.getHighlightColor(),0f);
+    if(detail!=null)tt.addPara(detail,Misc.getGrayColor(),2f);
+   }
+  };
  }
  static String join(Map<String,String> names,List<String> ids){
   StringBuilder sb=new StringBuilder();for(String id:ids){if(sb.length()>0)sb.append(", ");String n=names.get(id);sb.append(n==null?"ship":n);}return sb.length()==0?"none":sb.toString();
