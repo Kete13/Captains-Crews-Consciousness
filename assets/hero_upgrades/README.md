@@ -82,3 +82,16 @@ Approved 27 November 2026. Oxblood-red panels, worn ivory framing and gunmetal m
 | Darius Holt | Headsman | Sunder → Champion | kade_and_holt/headsman_champion |
 
 Bloodhound uses the final approved canine revision: blunt muzzle-like prow, recessed sensor eyes and long swept ear-shaped fairings. Earlier long-spike Fury concept is superseded and omitted. Headsman uses broad axe-shaped shoulder armour. Exact hardpoint/engine alignment remains pending production sprite fitting. No gameplay integration or playtest is claimed.
+
+## Individual captains: Sable, Mateo and Nyx (8 PNGs)
+
+Approved 27 November 2026. Each stem has `_paintjob_concept.png` and `_custom_concept.png` versions.
+
+| Captain | Ship | Upgrade | Stem |
+| --- | --- | --- | --- |
+| Sable Okonkwo | Widow's Wake | Omen → Medusa | individuals/sable/widows_wake_medusa |
+| Sable Okonkwo | Widow's Wake | Medusa → Aurora | individuals/sable/widows_wake_aurora |
+| Mateo Rook | Red Ledger | Hammerhead → Eagle | individuals/mateo/red_ledger_eagle |
+| Nyx Serrano | Afterimage | Medusa → Aurora | individuals/nyx/afterimage_aurora |
+
+Sable: near-black, smoky violet and silver web markings; custom hulls have arachnid-inspired sensor fairings. Mateo: weathered crimson, silver spine, reinforced mercenary armour. Nyx: lavender with a cohesive, sleek sine-wave custom silhouette; the final approved slim integrated armour revision replaces all earlier blades, open ribbons and bulky wave variants. Exact hardpoint/engine alignment remains pending production fitting. Concepts only, no gameplay integration.
