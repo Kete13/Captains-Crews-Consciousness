@@ -57,9 +57,26 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
   FleetCommand.Fleet f=FleetCommand.get(fleetId);
   if(f==null||!f.active()){dialog.getTextPanel().addPara("There is nothing to say to that fleet.");dialog.getOptionPanel().addOption("Leave","close");return;}
   dialog.getTextPanel().addPara(f.name+" is under the command of "+f.commanderName+". Status: "+FleetCommandIntel.statusText(f)+". Funds: "+FleetCommand.fundsText(f)+".");
-  if(FleetCommand.canReabsorb(f))dialog.getOptionPanel().addOption("Reabsorb the fleet into mine","reabsorb");
+  if(FleetCommand.canReabsorb(f)){
+   dialog.getOptionPanel().addOption("Reabsorb the fleet into mine","reabsorb");
+   if(f.auto())dialog.getOptionPanel().addOption("Transfer ships and their captains to this fleet","transfer");
+  }
   else dialog.getTextPanel().addPara("It is too far from your fleet to be reabsorbed.");
   dialog.getOptionPanel().addOption("Leave it to carry on","close");
+ }
+ /** Gives ships (with whoever commands them) from your fleet to this one. */
+ private void pickTransfer(){
+  final List<FleetMemberAPI> pool=FleetCommand.available();
+  dialog.getOptionPanel().clearOptions();
+  if(pool.isEmpty()){dialog.getTextPanel().addPara("You have no ships that can be sent. The flagship, fighter wings and ships already in a fleet cannot be.");dialog.getOptionPanel().addOption("Close","close");return;}
+  dialog.getTextPanel().addPara("Choose the ships to hand over. Each keeps its captain; a captain you rescued from this fleet goes back aboard the ship of theirs that you recovered, if it has no captain now.");
+  dialog.showFleetMemberPickerDialog("Choose ships to transfer","Transfer","Cancel",6,4,64f,false,true,pool,new FleetMemberPickerListener(){
+   public void pickedFleetMembers(List<FleetMemberAPI> members){
+    String e=members==null||members.isEmpty()?"No ships chosen.":FleetCommand.transfer(fleetId,new ArrayList<FleetMemberAPI>(members));
+    dialog.getOptionPanel().clearOptions();dialog.getTextPanel().addPara(e==null?"The ships are now part of the fleet.":e);dialog.getOptionPanel().addOption("Done","close");
+   }
+   public void cancelledFleetMemberPicking(){dialog.getOptionPanel().clearOptions();dialog.getOptionPanel().addOption("Close","close");}
+  });
  }
  private void pickPlace(){
   FleetCommand.Fleet f=FleetCommand.get(fleetId);
@@ -96,6 +113,7 @@ public class FleetCommandDialog implements InteractionDialogPlugin{
   if("again".equals(s)){dialog.getOptionPanel().clearOptions();pickShips();return;}
   if(s.startsWith("cmd:")){List<FleetMemberAPI> who=FleetCommand.commanders(chosen);int i=Integer.parseInt(s.substring(4));if(i>=0&&i<who.size()){commander=who.get(i);pickRole();}return;}
   if(s.startsWith("role:")){role=s.substring(5);creatingAuto=true;places=new ArrayList<FleetCommand.Place>();page=0;pickPlace();return;}
+  if("transfer".equals(s)){pickTransfer();return;}
   if("reabsorb".equals(s)){String e=FleetCommand.reabsorb(fleetId);dialog.getOptionPanel().clearOptions();dialog.getTextPanel().addPara(e==null?"The ships rejoin your fleet. What is left of its purse is returned to you.":e);dialog.getOptionPanel().addOption("Done","close");return;}
   if("prev".equals(s)){page--;pickPlace();return;}
   if("next".equals(s)){page++;pickPlace();return;}

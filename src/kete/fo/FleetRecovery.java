@@ -32,6 +32,12 @@ public final class FleetRecovery{
   FleetCommand.note(f,text);
   world().announce(f.id,portrait!=null?portrait:f.commanderPortrait,"Fleet Command: "+f.name+" - "+text);
  }
+ /** The person of a captain this fleet lost and you have since rescued (or who came home), for the ship of that name; null if none. */
+ public static String returnedCaptainFor(String fleetId,String shipName){
+  if(fleetId==null||shipName==null)return null;
+  for(FleetCommand.Captain c:state().captains)if(fleetId.equals(c.fleetId)&&shipName.equals(c.shipName)&&(RESCUED.equals(c.state)||HOME.equals(c.state))&&c.personId!=null)return c.personId;
+  return null;
+ }
  static void say(String fleetId,String text){FleetCommand.Fleet f=FleetCommand.get(fleetId);if(f!=null)FleetCommand.note(f,text);else world().tell("Fleet Command: "+text);}
 
  // ---- watching the fleet ------------------------------------------------------------------------

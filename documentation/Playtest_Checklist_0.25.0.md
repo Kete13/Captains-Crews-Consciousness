@@ -30,6 +30,12 @@ Tick each box as you go. "FC" = Fleet Command. Everything about fleets here has 
 - [ ] Meeting a fleet in space and opening comms offers **Reabsorb the fleet into mine**; it works and returns the purse. Every captain is still in their ship afterwards.
 - [ ] Messages on the campaign screen come only for a fleet back at its base and for emergencies (loss, retreat, base lost, funds running out), with the commander's portrait; clicking one opens that fleet's page.
 
+- [ ] Meet a fleet and open comms: **Transfer ships and their captains to this fleet** offers your ships (not the flagship or wings). The ships join the fleet with their captains, the log says "Took on N ships from you", and a fleet at 30 ships refuses more.
+- [ ] Rescue a lost captain, recover their ship, strip it of any captain, then transfer it: the captain goes back aboard and the log says "Back aboard".
+- [ ] The Fleet Command overview no longer lists past fleets; disbanded fleets disappear from Intel.
+- [ ] After 60 days, a fleet's routine log entries (decision working, hunt progress, arrivals) are cleared when it docks; purchases, payouts and losses stay.
+- [ ] Finding a captain (distress call, rescue, return, joining) and finding a lost ship's wreck each pop up on the campaign screen with the portrait.
+
 ## 3. Explorer fleets
 - [ ] Before setting out the log shows a trip plan (fuel for the round trip, supplies, purse, base storage). If it cannot cover the trip it stays home and says what is missing.
 - [ ] It sweeps nearby systems, salvages unguarded finds, and unloads into the base's storage when it docks, keeping its share of their value.

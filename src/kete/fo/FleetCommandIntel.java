@@ -10,7 +10,7 @@ import com.fs.starfarer.api.ui.*;
 import com.fs.starfarer.api.util.Misc;
 
 /**
- * Intel > Fleet management > Fleet Command: the overview (create a fleet, summary, past fleets). Each active fleet also has its own
+ * Intel > Fleet management > Fleet Command: the overview (create a fleet, summary). Each active fleet also has its own
  * {@link FleetIntel} item, marked on the map at the fleet's position with its commander's portrait.
  */
 public class FleetCommandIntel extends BaseIntelPlugin{
@@ -27,7 +27,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   else{intel=new FleetCommandIntel();Global.getSector().getIntelManager().addIntel(intel,true);}
   sync();return intel;
  }
- /** One map-marked Intel item per active fleet; items of finished fleets are removed (they stay listed in the overview). */
+ /** One map-marked Intel item per active fleet; items of finished fleets are removed (their records are dropped from the save). */
  public static void sync(){
   try{
    if(Global.getSector()==null||Global.getSector().getIntelManager()==null)return;
@@ -95,16 +95,12 @@ public class FleetCommandIntel extends BaseIntelPlugin{
     if(wr.entityId!=null)t.addButton("Show on map","fc:ent:"+wr.entityId,120,20,1);}
    for(FleetCommand.Captain mc:missing)t.addPara(mc.name+" ("+mc.shipName+") is missing near "+(mc.locName==null?"an unknown place":mc.locName)+". Can be rescued.",Misc.getNegativeHighlightColor(),2f);
   }
-  List<FleetCommand.Fleet> active=new ArrayList<FleetCommand.Fleet>(),past=new ArrayList<FleetCommand.Fleet>();
-  for(FleetCommand.Fleet f:FleetCommand.fleets())(f.shownActive()?active:past).add(f);
+  List<FleetCommand.Fleet> active=new ArrayList<FleetCommand.Fleet>();
+  for(FleetCommand.Fleet f:FleetCommand.fleets())if(f.shownActive())active.add(f);
   if(active.isEmpty())t.addPara("No active fleets.",gray,10f);
   for(FleetCommand.Fleet f:active)t.addPara(f.name+": "+statusText(f)+", commanded by "+f.commanderName+", "+f.shipIds.size()+" ship"+(f.shipIds.size()==1?"":"s")+", "+FleetCommand.fundsText(f)+".",4f);
-  if(!past.isEmpty()){
-   t.addButton((showPast?"Hide":"Show")+" past fleets ("+past.size()+")","fc:past",220,22,10);
-   if(showPast)for(FleetCommand.Fleet f:past)describe(t,f,false,fullHistory);
-  }
  }
- /** Full description of one fleet; shared by the per-fleet item and the past-fleet list. */
+ /** Full description of one fleet; used by the per-fleet item. */
  static void describe(TooltipMakerAPI t,FleetCommand.Fleet f,boolean live,Set<String> fullHistory){
   Color gray=Misc.getGrayColor(),hl=Misc.getHighlightColor();
   // The commander first, large, then the fleet's ships.

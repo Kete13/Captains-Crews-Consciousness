@@ -51,6 +51,7 @@ final class FleetCommandWorld implements FleetCommand.World{
    else Global.getSector().getCampaignUI().addMessage(msg);
   }catch(Throwable t){tell(text);}
  }
+ public float daysSince(long ts){try{return Global.getSector().getClock().getElapsedDaysSince(ts);}catch(Throwable t){return 0f;}}
  public void tell(String text){try{Global.getSector().getCampaignUI().addMessage(text);}catch(Throwable ignored){}}
 
  // ---- places ----------------------------------------------------------------------------------------
@@ -1041,6 +1042,14 @@ final class FleetCommandWorld implements FleetCommand.World{
    if(tools>0){store.removeCommodity(Commodities.HEAVY_MACHINERY,tools);cargo.addCommodity(Commodities.HEAVY_MACHINERY,tools);}
    if(supplies<=0&&fuel<=0&&tools<=0)return "";
    return "Took "+(int)supplies+" supplies, "+(int)fuel+" fuel and "+(int)tools+" heavy machinery from the base's storage.";
+  }
+  public boolean addShips(List<FleetMemberAPI> ships){
+   try{
+    CampaignFleetAPI player=Global.getSector().getPlayerFleet();
+    for(FleetMemberAPI m:ships){PersonAPI c=m.getCaptain();if(c!=null&&!c.isDefault()&&!c.isAICore()&&!c.isPlayer())FleetCommand.world.keepPerson(c);}
+    move(player,fleet,ships);fleet.getFleetData().sort();fleet.forceSync();
+    return true;
+   }catch(Throwable t){return false;}
   }
   public boolean returnToPlayer(){
    CampaignFleetAPI player=Global.getSector().getPlayerFleet();

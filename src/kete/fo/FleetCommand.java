@@ -164,6 +164,8 @@ public final class FleetCommand {
   com.fs.starfarer.api.campaign.SectorEntityToken token();
   /** Moves every ship back into the player's fleet and removes the campaign fleet. */
   boolean returnToPlayer();
+  /** Moves ships (and the people aboard) from the player's fleet into this one. False if the game would not do it. */
+  default boolean addShips(List<FleetMemberAPI> ships){return true;}
   /** At the base: unloads the haul into the base's storage, keeping the given share of its value as credits. Working stock stays aboard. */
   default Dock dock(String baseId,float cut){return new Dock();}
   /** What a sweep of that system would cost this fleet from its base, or null when it cannot be worked out. */
@@ -215,6 +217,8 @@ public final class FleetCommand {
  public interface World{
   boolean enabled();
   long timestamp();
+  /** Days since a timestamp taken from timestamp(). */
+  default float daysSince(long ts){return 0f;}
   String date();
   /** Writes a line to the game log, so a fleet that goes missing can be traced afterwards. */
   default void warn(String text){}
@@ -387,6 +391,50 @@ public final class FleetCommand {
   while(f.history.size()>HISTORY_LIMIT)f.history.remove(0);
  }
  static void note(Fleet f,String text){log(f,text);}
+/** At the base: clears routine log entries older than FleetLogRules.KEEP_DAYS, so a long-lived fleet does not bloat the save. */
+ static void clearOldLog(Fleet f){
+  if(f.history==null||f.history.isEmpty())return;
+  int before=f.history.size();
+  for(java.util.Iterator<Event> it=f.history.iterator();it.hasNext();){Event e=it.next();if(FleetLogRules.expired(e.text,world.daysSince(e.ts)))it.remove();}
+  int cleared=before-f.history.size();
+  if(cleared>0)world.warn("Fleet Command: cleared "+cleared+" routine log entries older than "+(int)FleetLogRules.KEEP_DAYS+" days from "+f.name+".");
+ }
+ /** Drops the records of fleets that are over (disbanded, or lost and announced), so they stop taking space in the save. */
+ static void pruneFleets(){
+  State s=state();if(s==null)return;
+  for(java.util.Iterator<Fleet> it=s.fleets.iterator();it.hasNext();){Fleet f=it.next();if(!f.shownActive()&&(DISBANDED.equals(f.status)||f.lostAnnounced))it.remove();}
+ }
+ static float lastPrune=-10f;
+ /** Gives ships from your fleet to one of your fleets that is next to you. A returned captain goes back aboard their own ship. */
+ public static String transfer(String fleetId,List<FleetMemberAPI> ships){
+  Fleet f=get(fleetId);if(f==null||!f.active()||!f.auto())return "That fleet cannot take ships.";
+  if(!canReabsorb(f))return "The fleet must be next to your fleet to take ships.";
+  if(ships==null||ships.isEmpty())return "No ships chosen.";
+  List<FleetMemberAPI> open=available();
+  for(FleetMemberAPI m:ships)if(!open.contains(m))return m.getShipName()+" cannot be sent: it is the flagship, a wing, or already in a fleet.";
+  if(ownShips(f)+ships.size()>FleetShopping.MAX_SHIPS)return "The fleet can have at most "+FleetShopping.MAX_SHIPS+" ships; it has "+ownShips(f)+".";
+  Handle h=world.find(f.id);if(h==null||!h.alive())return "The fleet cannot be reached.";
+  List<String> reunited=new ArrayList<String>();
+  for(FleetMemberAPI m:ships){
+   PersonAPI c=m.getCaptain();
+   if(c!=null&&!c.isDefault()&&!c.isAICore()&&!c.isPlayer())continue;
+   String pid=FleetRecovery.returnedCaptainFor(f.id,m.getShipName());if(pid==null)continue;
+   PersonAPI p=world.person(pid);if(p==null)continue;
+   boolean busy=false;for(FleetMemberAPI o:world.playerShips())if(o!=m&&o.getCaptain()==p)busy=true;
+   if(busy)continue;
+   m.setCaptain(p);reunited.add(p.getNameString()+" with "+m.getShipName());
+  }
+  List<FleetMemberAPI> moving=new ArrayList<FleetMemberAPI>(ships);
+  if(!h.addShips(moving))return "The ships could not be transferred.";
+  StringBuilder names=new StringBuilder();
+  for(FleetMemberAPI m:moving){
+   PersonAPI c=m.getCaptain();if(c!=null&&!c.isDefault()&&!c.isAICore()&&!c.isPlayer()&&c.getId()!=null)f.captains.put(m.getId(),c.getId());
+   f.shipIds.add(m.getId());f.shipNames.put(m.getId(),m.getShipName());names.append(names.length()==0?"":", ").append(m.getShipName());
+  }
+  h.ensureCaptains(f.captains);
+  log(f,"Took on "+moving.size()+" ship"+(moving.size()==1?"":"s")+" from you: "+names+"."+(reunited.isEmpty()?"":" Back aboard: "+reunited.toString().replace("[","").replace("]","")+"."));
+  return null;
+ }
  static float due(Fleet f){return f.link.equals(FleetComms.DISCONNECTED)?-1f:now()+(f.link.equals(FleetComms.CONNECTED)?0f:f.delay);}
  /** A fleet-side event. It reaches the player only through the link: at once, after the delay, or when contact returns. */
  static void report(Fleet f,String text){report(f,text,false);}
@@ -563,6 +611,7 @@ public final class FleetCommand {
  /** Called from the Command Crew tick with raw campaign seconds. */
  public static void advance(float seconds){
   if(!enabled())return;
+  if(now()-lastPrune>=1f||now()<lastPrune){lastPrune=now();pruneFleets();}
   if(!intelChecked){intelChecked=true;try{FleetCommandIntel.ensure();}catch(Throwable ignored){}}// the setting may have been switched on after loading
   float days=world.days(seconds);if(days<=0)return;
   State s=state();if(s==null)return;
@@ -1030,6 +1079,7 @@ public final class FleetCommand {
  }
  /** At the base: unload, take the fleet's cut, restock from storage, buy the rest from the purse, then rest. */
  static void dockAtBase(Fleet f,Handle h){
+  clearOldLog(f);
   if(TRADER.equals(f.role)){dockTrader(f,h);return;}
   Dock d=h.dock(f.baseId,f.cut);if(d==null)d=new Dock();
   StringBuilder sb=new StringBuilder("Docked at "+f.baseName+".");

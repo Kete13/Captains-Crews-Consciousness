@@ -13,7 +13,7 @@ public class FleetCommandTests extends BridgeCrewTests{
  static class Man{
   final String id,name;boolean ai,player,def;PersonAPI captain;FleetMemberAPI api;
   Man(String name,boolean ai){this.id="m"+(ids++);this.name=name;this.ai=ai;newCaptain();
-   api=proxy(FleetMemberAPI.class,(n,t,a)->{if(n.equals("getId"))return id;if(n.equals("getShipName"))return this.name;if(n.equals("getCaptain"))return captain;return null;});}
+   api=proxy(FleetMemberAPI.class,(n,t,a)->{if(n.equals("getId"))return id;if(n.equals("getShipName"))return this.name;if(n.equals("getCaptain"))return captain;if(n.equals("setCaptain")){captain=(PersonAPI)a[0];return null;}return null;});}
   void newCaptain(){final String cid="c"+(ids++);final String nm="Cap "+name;captain=proxy(PersonAPI.class,(n,t,a)->{if(n.equals("getId"))return cid;if(n.equals("getNameString"))return nm;if(n.equals("isAICore"))return ai;if(n.equals("isPlayer"))return player;if(n.equals("isDefault"))return def;if(n.equals("getPortraitSprite"))return "graphics/portraits/"+nm+".png";return null;});}
  }
  static class H implements FleetCommand.Handle{
@@ -47,7 +47,7 @@ public class FleetCommandTests extends BridgeCrewTests{
  static final Map<String,H> live=new HashMap<String,H>();static final Set<String> hidden=new HashSet<String>();static List<String> told=new ArrayList<String>();
  static java.util.Set<String> dealtWith=new java.util.HashSet<String>();static List<FleetCommand.Place> places,systemList,stopList;static int spawned;static String marked;static List<String> sweepList=new ArrayList<String>();static java.util.Set<String> farIds=new java.util.HashSet<String>();
  static final FleetCommand.World fake=new FleetCommand.World(){
-  public boolean enabled(){return enabled;}public long timestamp(){return clock;}public String date(){return "day "+clock;}public float days(float s){return s;}
+  public boolean enabled(){return enabled;}public long timestamp(){return clock;}public float daysSince(long ts){return clock-ts;}public String date(){return "day "+clock;}public float days(float s){return s;}
   public float credits(){return credits;}public void charge(float c){credits-=c;}public void refund(float c){credits+=c;}
   public List<FleetMemberAPI> playerShips(){return player;}public FleetMemberAPI flagship(){return flagship;}
   public List<FleetCommand.Place> places(){return places;}public FleetCommand.Place nearestPlace(){return places.isEmpty()?null:places.get(0);}
