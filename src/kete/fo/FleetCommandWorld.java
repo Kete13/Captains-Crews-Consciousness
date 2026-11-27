@@ -881,16 +881,18 @@ final class FleetCommandWorld implements FleetCommand.World{
   static final String WON_KEY="$kete_fc_bountyWon";
   /** Watches a bounty target for the battle that kills it. It holds only ids, so it is safe in a save. */
   public static final class BountyWatch implements com.fs.starfarer.api.campaign.listeners.FleetEventListener{
-   final String ours;public BountyWatch(String ours){this.ours=ours;}
+   final String ours;boolean reported;public BountyWatch(String ours){this.ours=ours;}
    public void reportFleetDespawnedToListener(CampaignFleetAPI fleet,CampaignEventListener.FleetDespawnReason reason,Object param){}
    public void reportBattleOccurred(CampaignFleetAPI target,CampaignFleetAPI primaryWinner,BattleAPI battle){
+    if(reported)return;
     try{
      FleetCommand.Handle h=FleetCommand.world==null?null:FleetCommand.world.find(ours);
      if(!(h instanceof Handle))return;CampaignFleetAPI mine=((Handle)h).fleet;
      if(battle==null||!battle.isInvolved(mine)||!battle.isInvolved(target))return;
      if(primaryWinner!=null&&battle.onSameSide(mine,primaryWinner)&&!battle.onSameSide(target,primaryWinner)){
       mine.getMemoryWithoutUpdate().set(WON_KEY,target.getId());
-      target.removeEventListener(this);
+      // The engine may be iterating this live listener list. Stay attached but inert.
+      reported=true;
      }
     }catch(Throwable ignored){}
    }
@@ -1083,3 +1085,4 @@ final class FleetCommandWorld implements FleetCommand.World{
   }
  }
 }
+
