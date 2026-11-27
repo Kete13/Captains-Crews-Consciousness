@@ -46,3 +46,14 @@ Approved on 27 November 2026. Navy panels, weathered sand/ivory framing, pale ch
 Venture and Colossus custom concepts use the approved second revisions: Venture has a long split prow and broad cargo shoulders; Colossus has a wedge cargo bow and large side cargo pods. Superseded subtle custom variants are omitted.
 
 The Conquest images retain a visible backdrop/halo and need background cleanup. All concepts require exact game-sprite fitting, original hardpoint/engine registration and edge/bounds checks before use. No claim of game readiness or playtesting.
+
+## Drowned Choir (4 PNGs)
+
+Approved 27 November 2026. Worn ivory armour, dark teal insets and cyan lights. Each stem has `_paintjob_concept.png` and `_custom_concept.png` versions.
+
+| Captain | Ship | Upgrade | Stem |
+| --- | --- | --- | --- |
+| Selene Arct | First Voice | Aurora → Odyssey | drowned_choir/first_voice_odyssey |
+| Unit ECHO-7 | Second Voice | Manticore → Eagle | drowned_choir/second_voice_eagle |
+
+Custom Odyssey: split sensor prow and curved peripheral fairings. Custom Eagle: angular shoulder structures and neural-processing housing. Final sprite fitting must preserve original hardpoints/engines; these remain visual concepts, not tested game assets.
