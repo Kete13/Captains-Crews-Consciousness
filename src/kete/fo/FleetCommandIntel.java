@@ -141,13 +141,15 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   for(int i=n-1;i>=from;i--){FleetCommand.Event e=f.history.get(i);t.addPara(e.when+": "+e.text+(e.received==null?"":" (received "+e.received+")"),gray,1f);}
   if(n>8)t.addButton(full?"Show latest only":"Show full history","fc:hist:"+f.id,170,20,4);
  }
+/** Ship cells per row: four fit the narrow right-hand panel with room to spare (six ran off its edge). */
+ static final int MAX_COLS=4;
 /** Sprites of every ship in the fleet, one cell each so hovering names the ship: live ones as the game draws a fleet list, otherwise the hull sprites last seen. */
  static void ships(TooltipMakerAPI t,FleetCommand.Fleet f){
   try{
    List<com.fs.starfarer.api.fleet.FleetMemberAPI> members=FleetCommandWorld.membersOf(f);
-   final float cell=56f,gap=4f;
+   final float cell=56f,gap=6f;
    if(members!=null&&!members.isEmpty()){
-    int cols=Math.min(members.size(),6),rows=(members.size()+cols-1)/cols;
+    int cols=Math.min(members.size(),MAX_COLS),rows=(members.size()+cols-1)/cols;
     com.fs.starfarer.api.ui.CustomPanelAPI panel=com.fs.starfarer.api.Global.getSettings().createCustom(cols*(cell+gap),rows*(cell+gap),null);
     for(int i=0;i<members.size();i++){
      com.fs.starfarer.api.fleet.FleetMemberAPI m=members.get(i);
@@ -161,7 +163,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
    }
    if(f.shipSprites!=null&&!f.shipSprites.isEmpty()){
     List<String> ids=new ArrayList<String>(),sprites=new ArrayList<String>();for(String id:f.shipIds){String sp=f.shipSprites.get(id);if(sp!=null){ids.add(id);sprites.add(sp);}}
-    int cols=Math.min(Math.max(sprites.size(),1),6),rows=(sprites.size()+cols-1)/cols;
+    int cols=Math.min(Math.max(sprites.size(),1),MAX_COLS),rows=(sprites.size()+cols-1)/cols;
     com.fs.starfarer.api.ui.CustomPanelAPI panel=com.fs.starfarer.api.Global.getSettings().createCustom(cols*(cell+gap),rows*(cell+gap),null);
     for(int i=0;i<sprites.size();i++){
      TooltipMakerAPI e=panel.createUIElement(cell,cell,false);
