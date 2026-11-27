@@ -615,7 +615,9 @@ final class FleetCommandWorld implements FleetCommand.World{
    try{return fleet.getAI()!=null&&fleet.getAI().getCurrentAssignment()==null&&!fleet.isInHyperspaceTransition();}catch(Throwable t){return false;}
   }
   /** Drops the hunting state: the fleet no longer forces aggression or remembers how it was chasing. */
-  void endHunt(){fleet.getMemoryWithoutUpdate().unset(HUNT_KEY);Misc.setFlagWithReason(fleet.getMemoryWithoutUpdate(),MemFlags.MEMORY_KEY_MAKE_AGGRESSIVE,"kete_fc_hunt",false,-1f);}
+  void endHunt(){
+   try{String id=fleet.getMemoryWithoutUpdate().getString(TARGET_KEY);CampaignFleetAPI t=id==null?null:fleetById(id);if(t!=null)Misc.setFlagWithReason(t.getMemoryWithoutUpdate(),MemFlags.MEMORY_KEY_MAKE_HOSTILE,"kete_fc_hunt",false,-1f);}catch(Throwable ignored){}
+   fleet.getMemoryWithoutUpdate().unset(TARGET_KEY);fleet.getMemoryWithoutUpdate().unset(HUNT_KEY);Misc.setFlagWithReason(fleet.getMemoryWithoutUpdate(),MemFlags.MEMORY_KEY_MAKE_AGGRESSIVE,"kete_fc_hunt",false,-1f);}
   public void sendTo(FleetCommand.Place place){
    SectorEntityToken dest=entityOf(place.id);if(dest==null){hold();return;}
    fleet.getMemoryWithoutUpdate().set(DEST_KEY,place.id);endHunt();
@@ -915,7 +917,7 @@ final class FleetCommandWorld implements FleetCommand.World{
    }catch(Throwable t){try{Global.getLogger(FleetCommandWorld.class).warn("Fleet Command: could not list bounties: "+t);}catch(Throwable ignored){}}
    return out;
   }
-  static final String HUNT_KEY="$kete_fc_hunt",AIM_X="$kete_fc_aimX",AIM_Y="$kete_fc_aimY";
+  static final String HUNT_KEY="$kete_fc_hunt",TARGET_KEY="$kete_fc_hunt_target",AIM_X="$kete_fc_aimX",AIM_Y="$kete_fc_aimY";
   /** Inside this (in units) the fleet gives an intercept order; beyond it it steers for the target's position. A target that has moved this far from the aim point gets a new aim. */
   static final float CLOSE_RANGE=3500f,AIM_DRIFT=1500f;
   /**
@@ -939,6 +941,10 @@ final class FleetCommandWorld implements FleetCommand.World{
     boolean watched=false;String me=m.getString(ID_KEY);for(Object l:t.getEventListeners())if(l instanceof BountyWatch&&((BountyWatch)l).ours.equals(me))watched=true;
     if(!watched)t.addEventListener(new BountyWatch(me));
     Misc.setFlagWithReason(m,MemFlags.MEMORY_KEY_MAKE_AGGRESSIVE,"kete_fc_hunt",true,-1f);
+    // A bounty target need not be hostile to the player's faction (it is only wanted), and fleets of unfriendly-but-not-hostile factions never fight. Make the target
+    // fair game for this hunt: flagged hostile while it is hunted, for at most 20 days, and cleared when the hunt ends.
+    m.set(TARGET_KEY,targetId);
+    if(same&&!t.isHostileTo(fleet))Misc.setFlagWithReason(t.getMemoryWithoutUpdate(),MemFlags.MEMORY_KEY_MAKE_HOSTILE,"kete_fc_hunt",true,20f);
     fleet.clearAssignments();
     if(close)fleet.addAssignment(FleetAssignment.INTERCEPT,t,30f,"hunting "+t.getName());
     else if(same){
@@ -958,7 +964,7 @@ final class FleetCommandWorld implements FleetCommand.World{
     boolean same=t.getContainingLocation()==fleet.getContainingLocation();
     String where=t.getContainingLocation()==null?"somewhere unknown":t.getContainingLocation().getName();
     String ai="";try{com.fs.starfarer.api.campaign.ai.FleetAssignmentDataAPI cur=fleet.getAI()==null?null:fleet.getAI().getCurrentAssignment();ai=cur==null?"no orders from the game":String.valueOf(cur.getAssignment()).toLowerCase().replace('_',' ');}catch(Throwable ignored){}
-    return "the target is in "+where+(same?", "+Math.round(Misc.getDistance(fleet,t))+" units away":", not the system the fleet is in ("+(fleet.getContainingLocation()==null?"?":fleet.getContainingLocation().getName())+")")+"; the fleet is "+(same?(Misc.getDistance(fleet,t)<CLOSE_RANGE?"intercepting it":"steering for where it is"):"travelling to its system")+" (game order: "+ai+")"+(t.isVisibleToPlayerFleet()?"":"; the target is hidden from the player fleet's sensors")+".";
+    return "the target is in "+where+(same?", "+Math.round(Misc.getDistance(fleet,t))+" units away":", not the system the fleet is in ("+(fleet.getContainingLocation()==null?"?":fleet.getContainingLocation().getName())+")")+"; the fleet is "+(same?(Misc.getDistance(fleet,t)<CLOSE_RANGE?"intercepting it":"steering for where it is"):"travelling to its system")+" (game order: "+ai+")"+(same?"; the target ("+(t.getFaction()==null?"?":t.getFaction().getDisplayName())+") is "+(t.isHostileTo(fleet)?"hostile":"not hostile")+" to the fleet and "+(t.getVisibilityLevelTo(fleet)==com.fs.starfarer.api.campaign.SectorEntityToken.VisibilityLevel.NONE?"not visible":"visible")+" to it":"")+".";
    }catch(Throwable e){return "";}
   }
   public String bountyState(String targetId){
