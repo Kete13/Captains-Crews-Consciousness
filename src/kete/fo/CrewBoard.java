@@ -64,7 +64,7 @@ public class CrewBoard extends BaseIntelPlugin {
   CrewButtons tabButtons=new CrewButtons(()->viewGeneration==view,id->buttonPressConfirmed(id,intel));tabButtons.attach(panel);
   TooltipMakerAPI tabs=panel.createUIElement(w-8,36,false);
   if(activeTab==1&&rosterState().recruitment)activeTab=2;
-  String[] titles={"Fleet & Crew","AI Ships","Officer Roster","Recruit / promote"};String[] ids={"tab:fleet","tab:ai","tab:roster","tab:recruitment"};int[] tabIndex={0,3,1,2};float tabWidth=(w-32)/4;
+  String[] titles={"Fleet & Crew","AI Ships","Officer Roster","Recruitment & Missions"};String[] ids={"tab:fleet","tab:ai","tab:roster","tab:recruitment"};int[] tabIndex={0,3,1,2};float tabWidth=(w-32)/4;
   for(int i=0;i<titles.length;i++)tabButtons.add(tabs,activeTab==tabIndex[i]?"[ "+titles[i]+" ]":titles[i],ids[i],tabWidth,30,0).getPosition().inTL(i*(tabWidth+8),0);
   panel.addUIElement(tabs).inTL(0,0);panel.updateUIElementSizeAndMakeItProcessInput(tabs);
   CustomPanelAPI body=panel.createCustomPanel(w,h-42,null);panel.addComponent(body).inTL(0,42);
@@ -482,4 +482,5 @@ public class CrewBoard extends BaseIntelPlugin {
   public void processInput(List<InputEventAPI> events){if(pos==null)return;for(InputEventAPI e:events){if(e.isLMBDownEvent()&&e.getX()>=pos.getX()&&e.getX()<=pos.getX()+pos.getWidth()&&e.getY()>=pos.getY()&&e.getY()<=pos.getY()+pos.getHeight()){e.consume();click.run();break;}}}
  }
 }
+
 

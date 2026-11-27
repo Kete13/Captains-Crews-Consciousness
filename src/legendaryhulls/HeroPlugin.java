@@ -24,6 +24,7 @@ public class HeroPlugin extends BaseModPlugin {
         Global.getSector().getListenerManager().removeListenerOfClass(HeroOwnership.class);
         Global.getSector().removeTransientScriptsOfClass(LegendRecruitment.class);
         LegendRecruitment.syncLimit();
+        HeroUpgrades.install();
         HeroLiveries.onGameLoad();
         LegendRecruitment recruitment=new LegendRecruitment();
         Global.getSector().addTransientScript(recruitment);
@@ -49,4 +50,5 @@ public class HeroPlugin extends BaseModPlugin {
     }
     public PluginPick<ShipAIPlugin> pickShipAI(FleetMemberAPI member, ShipAPI ship){kete.fo.AiChatter.ensure();return kete.fo.AiVariety.pickShipAI(member,ship);}
 }
+
 
