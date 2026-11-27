@@ -71,3 +71,14 @@ Approved 27 November 2026. Charcoal armour, worn ivory wing markings, restrained
 | Tamsin Grey | Magpie | Wolf → Falcon | murder_of_crows/magpie_falcon |
 
 All custom hulls use the final approved raven-feather revisions: overlapping tapered metal feather armour, swept wing forms and beak-like prows inspired by the original Gallows Eagle. Earlier non-feather custom concepts are superseded and omitted. Hardpoints and engines must remain untouched during production fitting; exact alignment has not been validated. These are visual concepts, not game-ready sprites.
+
+## Kade and Holt (4 PNGs)
+
+Approved 27 November 2026. Oxblood-red panels, worn ivory framing and gunmetal mechanisms. Each stem has `_paintjob_concept.png` and `_custom_concept.png` versions.
+
+| Captain | Ship | Upgrade | Stem |
+| --- | --- | --- | --- |
+| Esme Kade | Bloodhound | Wolf → Fury | kade_and_holt/bloodhound_fury |
+| Darius Holt | Headsman | Sunder → Champion | kade_and_holt/headsman_champion |
+
+Bloodhound uses the final approved canine revision: blunt muzzle-like prow, recessed sensor eyes and long swept ear-shaped fairings. Earlier long-spike Fury concept is superseded and omitted. Headsman uses broad axe-shaped shoulder armour. Exact hardpoint/engine alignment remains pending production sprite fitting. No gameplay integration or playtest is claimed.
