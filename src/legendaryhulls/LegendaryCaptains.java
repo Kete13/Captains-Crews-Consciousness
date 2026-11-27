@@ -19,6 +19,4 @@ public class LegendaryCaptains {
   p.setName(new FullName(FIRST[i],LAST[i],g));p.setPortraitSprite(portrait(i));
  }
  public static PersonAPI create(int i){PersonAPI p=Global.getFactory().createPerson();p.setFaction("independent");identity(p,i);CaptainRoster.initialize(p,i);return p;}
- public static void setMissionCommander(com.fs.starfarer.api.mission.MissionDefinitionAPI api,int i){if(i<0||i>=CaptainRoster.NAMES.length)return;PersonAPI p=api.getDefaultCommander(com.fs.starfarer.api.mission.FleetSide.PLAYER);if(p!=null){identity(p,i);CaptainRoster.initialize(p,i);}}
- public static void assignForMission(FleetMemberAPI m,int i){if(m==null||i<0||i>=CaptainRoster.NAMES.length)return;m.setCaptain(create(i));CaptainTransfer.update(m);}
 }

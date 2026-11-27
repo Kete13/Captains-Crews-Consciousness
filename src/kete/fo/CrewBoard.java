@@ -43,12 +43,12 @@ public class CrewBoard extends BaseIntelPlugin {
   if(missionMap){final int mapView=++viewGeneration;CrewButtons controls=new CrewButtons(()->missionMap&&viewGeneration==mapView,id->buttonPressConfirmed(id,t.getIntelUI()));CustomPanelAPI input=Global.getSettings().createCustom(1,1,controls);t.addCustom(input,0);controls.add(t,"Back to crew","mission-map:back",Math.max(100,w-10),26,0);if(mapMission instanceof CrewIntelContent)OfficerRow.text(t,((CrewIntelContent)mapMission).getName(),6);OfficerRow.text(t,"Selected objective is marked on the map; routes show other active crew missions.",5);if(mapMission instanceof CrewIntelContent)((CrewIntelContent)mapMission).describeInHub(t,w,h,controls);return;}
 
   if(!Plugin.fleetReady()||Plugin.state()==null){OfficerRow.text(t,"Crew board unavailable.",0);return;}
-  int idle=0;for(Plugin.Officer o:Plugin.state().roster)if(o.ship==null||Plugin.member(o.ship)==null)idle++;
+  int idle=0;for(Plugin.Officer o:Plugin.state().roster)if((o.ship==null||Plugin.member(o.ship)==null)&&!Plugin.away(o))idle++;
   OfficerRow.text(t,"Assign Command Crew to ships by department. "+idle+" officer(s) unassigned.",0);
  }
 
  private Plugin.Officer find(String id){if(id!=null&&Plugin.state()!=null)for(Plugin.Officer o:Plugin.state().roster)if(id.equals(o.person.getId()))return o;return null;}
- private boolean idle(Plugin.Officer o){return o.ship==null||Plugin.member(o.ship)==null;}
+ private boolean idle(Plugin.Officer o){return (o.ship==null||Plugin.member(o.ship)==null)&&!Plugin.away(o);}
  private List<FleetMemberAPI> allShips(){List<FleetMemberAPI> l=new ArrayList<FleetMemberAPI>();for(FleetMemberAPI m:Plugin.members())if(!m.isFighterWing()&&Role.hullScale(m.getHullSpec().getHullSize())>0)l.add(m);Collections.sort(l,(a,b)->{int c=Role.hullScale(b.getHullSpec().getHullSize())-Role.hullScale(a.getHullSpec().getHullSize());return c!=0?c:a.getShipName().compareToIgnoreCase(b.getShipName());});return l;}
  private List<FleetMemberAPI> ships(){
   List<FleetMemberAPI> list=new ArrayList<FleetMemberAPI>();

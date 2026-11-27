@@ -42,11 +42,60 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
    for(int i=0;i<CaptainRoster.NAMES.length;i++){if(recruited(i)&&serving.contains(i))raiseLimit(stat,i,CaptainRoster.NAMES[i]);else dropLimit(stat,i);}
   }catch(RuntimeException ex){Global.getLogger(LegendRecruitment.class).warn("Could not update the officer limit",ex);}
  }
+ // ---- departure: a recruited captain who is dismissed from the fleet ------------------------------------------------------------
+ // The game has no dismissal event, so the mod notices it: a recruited captain who is no longer an officer or a ship's captain in the fleet,
+ // and is not away on Fleet Command business, for DEPART_CHECKS daily checks in a row has left service. They go back to the bar rotation and can be rehired.
+ public static final int DEPART_CHECKS=2;
+ private static final Map<Integer,Integer> absent=new HashMap<Integer,Integer>();
+ /** Pure rule: a captain has left service once missing and unaccounted for through enough consecutive checks. */
+ public static boolean hasDeparted(boolean serving,boolean accountedFor,int missedChecks){return !serving&&!accountedFor&&missedChecks>=DEPART_CHECKS;}
+ /** True when a Fleet Command fleet or its recovery records still account for this person (serving in a fleet, missing, being rescued). */
+ static boolean accountedFor(PersonAPI p){
+  if(p==null||p.getId()==null)return false;
+  try{
+   kete.fo.FleetCommand.State st=kete.fo.FleetCommand.state();if(st==null)return false;
+   for(kete.fo.FleetCommand.Fleet f:st.fleets)if(f.active()&&(p.getId().equals(f.commanderId)||(f.captains!=null&&f.captains.containsValue(p.getId()))))return true;
+   for(kete.fo.FleetCommand.Captain c:st.captains)if(p.getId().equals(c.personId)&&!kete.fo.FleetRecovery.DEAD.equals(c.state))return true;
+  }catch(RuntimeException|LinkageError ignored){return true;}// when in doubt, do not let a captain go
+  return false;
+ }
+ /** Daily check. Safe to call repeatedly; only acts after DEPART_CHECKS misses in a row. */
+ public static void checkDepartures(){
+  CampaignFleetAPI player=Global.getSector().getPlayerFleet();if(player==null)return;
+  Set<Integer> serving=new HashSet<Integer>();
+  for(OfficerDataAPI o:player.getFleetData().getOfficersCopy()){int i=CaptainRoster.index(o.getPerson());if(i>=0)serving.add(i);}
+  for(FleetMemberAPI m:player.getFleetData().getMembersListCopy()){int i=CaptainRoster.index(m.getCaptain());if(i>=0)serving.add(i);}
+  for(int i=0;i<CaptainRoster.NAMES.length;i++){
+   if(!recruited(i)){absent.remove(i);continue;}
+   LegendState s=state(i);
+   if(serving.contains(i)||s.person==null||accountedFor(s.person)){absent.remove(i);continue;}
+   Integer was=absent.get(i);int n=was==null?1:was+1;absent.put(i,n);
+   if(hasDeparted(false,false,n))depart(i);
+  }
+ }
+ /** The captain has left. They return to the bar rotation (no commission needed) and no longer count against the notable captain limit. */
+ static void depart(int i){
+  LegendState s=state(i);s.phase=LegendState.READY;s.departed=true;s.joinedUnassigned=false;absent.remove(i);
+  syncLimit();
+  String msg=CaptainRoster.NAMES[i]+" has left your service. You may find them at a bar and rehire them.";
+  try{Global.getSector().getCampaignUI().addMessage(msg);}catch(RuntimeException ignored){}
+  try{LegendBarEvent.refresh();LegendReturnBarEvent.refresh();CaptainConversations.refresh();}catch(RuntimeException ignored){}
+ }
+ /** Rehires a departed captain: same person, skills and ship. Honours the notable captain limit. */
+ public static boolean rehire(int i){
+  LegendState s=state(i);if(!s.departed||s.betrayed)return false;
+  if(!recruit(i,false))return false;
+  CampaignFleetAPI player=Global.getSector().getPlayerFleet();
+  if(player!=null)for(FleetMemberAPI m:player.getFleetData().getMembersListCopy())
+   if(HeroCampaign.heroIndex(m.getHullSpec().getHullId())==i&&(m.getCaptain()==null||m.getCaptain().isDefault())){m.setCaptain(person(i));CaptainTransfer.update(m);}
+  try{LegendBarEvent.refresh();LegendReturnBarEvent.refresh();}catch(RuntimeException ignored){}
+  return true;
+ }
  public static int job(int i){return i==8?7:HeroGroups.lead(i);}
  public static PersonAPI person(int i){LegendState s=state(i);if(s.person==null)s.person=LegendaryCaptains.create(i);CaptainRoster.initialize(s.person,i);return s.person;}
  public static boolean recruited(int i){return state(i).phase==LegendState.RECRUITED;}
  public static void discover(int i){i=job(i);LegendState s=state(i);s.known=true;if(s.intel==null){s.intel=new LegendIntel(i);Global.getSector().getIntelManager().addIntel(s.intel);}}
- public static boolean recruit(int i){return recruit(i,false);}
+ public static boolean recruit(int i){return !state(i).departed&&recruit(i,false);}
  private static boolean recruit(int i,boolean debug){
   LegendState s=state(i);if(((i==14||i==17)&&!s.archiveResolved)||s.betrayed||recruited(i)||state(job(i)).phase<LegendState.READY)return false;
   if(!debug&&atHeroLimit())return false;
@@ -55,7 +104,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   PersonAPI p=person(i);p.setFaction(player.getFaction().getId());p.setFleet(player);data.addOfficer(p);s.phase=LegendState.RECRUITED;remove(s.contact);s.contact=null;
   for(LocationAPI loc:Global.getSector().getAllLocations())for(CampaignFleetAPI f:loc.getFleets())if(f!=player&&!f.isPlayerFleet())
    for(FleetMemberAPI m:f.getFleetData().getMembersListCopy())if(CaptainRoster.index(m.getCaptain())==i){m.setCaptain(null);CaptainTransfer.update(m);}
-  dropGuest(state(job(i)),player);s.joinedUnassigned=false;s.shipGranted=grantShip(i,p);HeroLiveries.syncUnlocks();syncLimit();s.dataCore=false;kete.fo.NamedCrew.recruitedWith(i);
+  dropGuest(state(job(i)),player);s.joinedUnassigned=false;s.departed=false;absent.remove(i);s.shipGranted=grantShip(i,p);HeroLiveries.syncUnlocks();syncLimit();s.dataCore=false;kete.fo.NamedCrew.recruitedWith(i);
   return true;
  }
  /** Explicit debug action: skips the commission and officer cap, but retains unique reward checks. */
@@ -205,7 +254,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   // Always start from fresh ships: a stale guest from an earlier battle may carry reduced readiness.
   dropGuest(s,player);
   if(HeroGroups.group(i)>=0){s.groupGuests=new ArrayList<FleetMemberAPI>();for(int member:i==41?CrowsMission.guests():HeroGroups.members(i))s.groupGuests.add(makeGuest(member,s,player));
-   if(i==32){s.groupTransports=new ArrayList<FleetMemberAPI>();for(int n=0;n<Math.max(1,s.convoyAlive);n++){FleetMemberAPI transport=Global.getFactory().createFleetMember(FleetMemberType.SHIP,"buffalo_Standard");transport.setShipName("Evacuation Transport "+(n+1));int crew=(int)Math.ceil(transport.getMaxCrew());s.guestCrew+=crew;player.getCargo().addCrew(crew);player.getFleetData().addFleetMember(transport);transport.getCrewComposition().setCrew(transport.getMaxCrew());transport.getRepairTracker().setCR(0.9f);s.groupGuests.add(transport);s.groupTransports.add(transport);}}return;}
+   return;}
   s.guest=makeGuest(i,s,player);
   if(i==7)s.guest2=makeGuest(8,s,player);
  }
@@ -305,12 +354,13 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   if(i==7&&recruited(7)&&!recruited(8))return "Esme and Bloodhound are yours. Darius and Headsman can be recruited at any bar.";
   if(s.betrayed)return i==17?"You accepted Sol's salvage payment instead of recruitment. The agreement is settled.":"Thorne was surrendered to the punitive expedition. His recruitment is permanently closed.";
   if(HeroGroups.group(i)>=0&&s.phase>=LegendState.READY)return HeroGroups.allRecruited(i)?"Every group member is serving in your fleet.":"The shared commission is complete. Recruit remaining group members at any bar.";
+  if(s.departed)return who+" has left your service. Watch the bars: they may be willing to be rehired.";
   if(s.phase==LegendState.RECRUITED)return who+" is serving in your fleet.";
   if(s.phase==LegendState.READY)return CaptainText.hasItem(i)&&s.dataCore?CaptainText.readyHint(i):"The job is done. Speak with "+who+" at an Independent or pirate bar, or through this intel entry, and they will join you with "+HeroCampaign.NAME[i]+".";
   if(s.phase==LegendState.RETURN)return CaptainText.DONE[i]+" Now go to any port and speak with "+who+" at the bar, or through this intel entry."+(CaptainText.hasItem(i)&&s.dataCore?CaptainText.itemHint(i):"");
   if(s.phase==LegendState.AVAILABLE&&locked(i))return who+" has gone to ground and cannot be reached for now.";
   if(s.phase==LegendState.AVAILABLE)return "Not yet accepted. Contact "+who+" through this intel entry to take the job, or watch for another offer in a bar.";
-  if(i==21&&s.records==1)return "Escort Paper Tiger to "+where(i,s)+". Keep both fleets within 1000 units of the rendezvous. Destroying pursuers is optional; reaching it alive completes the escape.";
+  if(i==21&&s.records==1)return "Escort Paper Tiger to "+where(i,s)+". Fly to the rendezvous; Paper Tiger slips away behind you. Destroying pursuers is optional; reaching it completes the escape.";
   if(i==18&&s.records==2)return "Return to "+where(i,s)+" and capture the executive alive through the relay.";if(i==20&&s.records==2)return "Return to "+where(i,s)+" and authorise Korr's bombardment.";
   if(HeroGroups.group(i)>=0)return GroupMissions.instructions(i,s);
   if(FiveMissions.isNew(i))return FiveMissions.instructions(i,s);
@@ -327,6 +377,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   for(FleetMemberAPI m:player.getFleetData().getMembersListCopy())CaptainTransfer.update(m);
   for(OfficerDataAPI o:player.getFleetData().getOfficersCopy()){int i=CaptainRoster.index(o.getPerson());if(i>=0)CaptainRoster.initialize(o.getPerson(),i);}
   elapsed+=Global.getSector().getClock().convertToDays(amount);if(elapsed<1f)return;elapsed=0f;
+  checkDepartures();
   for(int i=0;i<CaptainRoster.NAMES.length;i++)if(job(i)==i){LegendState s=state(i);if(s.origin==null||s.origin.getContainingLocation()==null)s.origin=port();
    if(s.phase==LegendState.ACTIVE&&(s.objective==null||s.objective.getContainingLocation()==null)){StarSystemAPI sys=chooseSystem(i);if(sys!=null)s.objective=beacon(sys,i,VossMission.is(i)?VossMission.siteName(s.records):CaptainText.RELAY[i],false);}
    if(s.opposition!=null&&s.opposition.getContainingLocation()==null)s.opposition=null;
@@ -348,6 +399,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   for(CampaignFleetAPI f:result.getBattle().getNonPlayerSideSnapshot())if(f.getMemoryWithoutUpdate().contains(ENEMY)){
    int i=f.getMemoryWithoutUpdate().getInt(ENEMY);LegendState s=state(i);boolean alive=false;
    for(FleetMemberAPI m:f.getFleetData().getMembersListCopy())if(!m.isFighterWing()&&!lost.contains(m.getId()))alive=true;
+   if(i==32)try{Global.getLogger(LegendRecruitment.class).info("Ironbound opposition after engagement: alive="+alive+", ships="+f.getFleetData().getMembersListCopy().size()+", lostThisEngagement="+lost.size()+", phase="+s.phase);}catch(Throwable ignored){}
    if((!alive||(i==13&&lost.contains(f.getMemoryWithoutUpdate().getString("$lh_command_id"))))&&s.phase==LegendState.ACTIVE){if(i==13){f.getMemoryWithoutUpdate().unset(ENEMY);f.getMemoryWithoutUpdate().unset("$makeHostile");f.getMemoryWithoutUpdate().unset("$makeAggressive");f.clearAssignments();f.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN,s.objective.getStarSystem().getStar(),5f,"losing coordination");}s.opposition=null;if(GroupMissions.won(i,result))continue;if(FiveMissions.won(i))continue;if(VossMission.won(i))continue;if(i==21){discover(i);continue;}if(i==23)s.dataCore=true;if(i==18||i==20){s.records=2;Global.getSector().getCampaignUI().addMessage(i==18?"Guards defeated. Return to the relay to capture the executive alive.":"Screening ships defeated. Return to the Orpheus relay to authorise the bombardment.");discover(i);continue;}if(i==2||i==3||i==11){s.dataCore=true;Global.getSector().getCampaignUI().addMessage(i==2?"Courier's evidence recovered from the wreckage.":i==3?"Hana Imani's pilots are aboard your ships.":"Shipping records recovered from the warehouse.");}returned(i);discover(i);}
   }
  }

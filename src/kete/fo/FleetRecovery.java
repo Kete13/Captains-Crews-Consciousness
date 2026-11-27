@@ -25,6 +25,19 @@ public final class FleetRecovery{
  static FleetCommand.World world(){return FleetCommand.world;}
  static float now(){return FleetCommand.now();}
  static FleetCommand.State state(){return FleetCommand.state();}
+ /** News the player must not miss (a captain found, rescued or home, a wreck found): in the fleet log and on the campaign screen, with the captain's portrait when there is one, opening the fleet in Intel. */
+ static void announce(String fleetId,String portrait,String text){
+  FleetCommand.Fleet f=FleetCommand.get(fleetId);
+  if(f==null){world().tell("Fleet Command: "+text);return;}
+  FleetCommand.note(f,text);
+  world().announce(f.id,portrait!=null?portrait:f.commanderPortrait,"Fleet Command: "+f.name+" - "+text);
+ }
+ /** The person of a captain this fleet lost and you have since rescued (or who came home), for the ship of that name; null if none. */
+ public static String returnedCaptainFor(String fleetId,String shipName){
+  if(fleetId==null||shipName==null)return null;
+  for(FleetCommand.Captain c:state().captains)if(fleetId.equals(c.fleetId)&&shipName.equals(c.shipName)&&(RESCUED.equals(c.state)||HOME.equals(c.state))&&c.personId!=null)return c.personId;
+  return null;
+ }
  static void say(String fleetId,String text){FleetCommand.Fleet f=FleetCommand.get(fleetId);if(f!=null)FleetCommand.note(f,text);else world().tell("Fleet Command: "+text);}
 
  // ---- watching the fleet ------------------------------------------------------------------------
@@ -77,22 +90,6 @@ public final class FleetRecovery{
   s.st.captains.add(c);
   return c.name+" is unaccounted for.";
  }
- /** A fleet was lost with captains aboard: they are missing again where the fleet was last seen. */
- static void fleetLost(FleetCommand.Fleet f){
-  for(FleetCommand.Captain c:state().captains)if(ABOARD.equals(c.state)&&f.id.equals(c.aboard)){
-   c.state=MISSING;c.aboard=null;c.locId=f.lastLoc;c.locName=f.lastLocName;c.x=f.lastX;c.y=f.lastY;c.circumstance="damaged";c.hideUntil=now()+HIDE_MIN;
-  }
- }
- /** Captains carried by a fleet that rejoins the player are handed over. */
- static String handOver(FleetCommand.Fleet f){
-  StringBuilder sb=new StringBuilder();
-  for(FleetCommand.Captain c:state().captains)if(ABOARD.equals(c.state)&&f.id.equals(c.aboard)){
-   c.state=RESCUED;c.aboard=null;c.returnedDay=now();c.waiting=!world().giveOfficer(c.personId);
-   sb.append(sb.length()==0?"":", ").append(c.name).append(c.waiting?" (waiting for a berth)":"");
-  }
-  return sb.toString();
- }
-
  // ---- the world moves on --------------------------------------------------------------------------
  /** Daily upkeep of wrecks and captains, whether or not the player knows about them. */
  static void advance(){
@@ -104,24 +101,24 @@ public final class FleetRecovery{
   if(!WRECK.equals(w.state))return;
   String st=world().wreckStatus(w.entityId);
   if("gone".equals(st)){w.state=RECOVERED;if(w.knownDay>=0)say(w.fleetId,w.shipName+" has been recovered.");return;}
-  if("found".equals(st)&&w.knownDay<0){w.knownDay=t;say(w.fleetId,"Found the wreck of "+w.shipName+" ("+(w.locName==null?"unknown location":w.locName)+"), lost by "+w.fleetName+". It can be recovered.");}
+  if("found".equals(st)&&w.knownDay<0){w.knownDay=t;announce(w.fleetId,null,"Found the wreck of "+w.shipName+" ("+(w.locName==null?"unknown location":w.locName)+"), lost by "+w.fleetName+". It can be recovered.");}
  }
  static float detectRange(String circumstance){return "shelter".equals(circumstance)?DETECT_SHELTER:"damaged".equals(circumstance)?DETECT_DAMAGED:DETECT_POD;}
  static void tickCaptain(FleetCommand.Captain c,float t){
   if(MISSING.equals(c.state)){
    if(world().playerNear(c.locId,c.x,c.y,RESCUE_RANGE)){
     c.state=RESCUED;c.returnedDay=t;c.knownDay=c.knownDay<0?t:c.knownDay;c.waiting=!world().giveOfficer(c.personId);
-    say(c.fleetId,Text.line("rescued",c.personality,c.circumstance,c.name,c.shipName)+(c.waiting?" "+c.name+" will join you as soon as there is a berth.":" "+c.name+" has joined your fleet."));
+    announce(c.fleetId,c.portrait,Text.line("rescued",c.personality,c.circumstance,c.name,c.shipName)+(c.waiting?" "+c.name+" will join you as soon as there is a berth.":" "+c.name+" has joined your fleet."));
     return;
    }
    if(c.knownDay<0&&world().playerNear(c.locId,c.x,c.y,detectRange(c.circumstance))){
-    c.knownDay=t;say(c.fleetId,Text.line("distress",c.personality,c.circumstance,c.name,c.shipName));
+    c.knownDay=t;announce(c.fleetId,c.portrait,Text.line("distress",c.personality,c.circumstance,c.name,c.shipName));
    }
    if(t>=c.hideUntil){c.state=RETURNING;c.eta=t+Math.max(1f,world().journeyDays(c.locId,c.x,c.y));}
   }else if(RETURNING.equals(c.state)){
    if(t>=c.eta)arrive(c,t);
   }else if((HOME.equals(c.state)||RESCUED.equals(c.state))&&c.waiting){
-   if(world().giveOfficer(c.personId)){c.waiting=false;say(c.fleetId,c.name+" has joined your fleet.");}
+   if(world().giveOfficer(c.personId)){c.waiting=false;announce(c.fleetId,c.portrait,c.name+" has joined your fleet.");}
   }
  }
  static void arrive(FleetCommand.Captain c,float t){
@@ -132,7 +129,7 @@ public final class FleetRecovery{
    if(w.knownDay<0)w.knownDay=t;n++;codes.append(codes.length()==0?"":"; ").append(w.shipName).append(" at ").append(w.locName==null?"an unknown place":w.locName);
   }
   c.waiting=!world().giveOfficer(c.personId);
-  say(c.fleetId,Text.line("home",c.personality,c.circumstance,c.name,c.shipName)+(n==0?"":" Tracking codes for "+n+" unrecovered ship"+(n==1?"":"s")+": "+codes+".")+(c.waiting?" "+c.name+" will join you as soon as there is a berth.":" "+c.name+" has rejoined your fleet."));
+  announce(c.fleetId,c.portrait,Text.line("home",c.personality,c.circumstance,c.name,c.shipName)+(n==0?"":" Tracking codes for "+n+" unrecovered ship"+(n==1?"":"s")+": "+codes+".")+(c.waiting?" "+c.name+" will join you as soon as there is a berth.":" "+c.name+" has rejoined your fleet."));
  }
 
  // ---- search and rescue ---------------------------------------------------------------------------
@@ -142,31 +139,6 @@ public final class FleetRecovery{
  /** What the player knows and can act on: wrecks not yet recovered and captains still out there. */
  public static List<FleetCommand.Wreck> knownWrecks(){List<FleetCommand.Wreck> out=new ArrayList<FleetCommand.Wreck>();for(FleetCommand.Wreck w:state().wrecks)if(WRECK.equals(w.state)&&w.knownDay>=0)out.add(w);return out;}
  public static List<FleetCommand.Captain> knownMissing(){List<FleetCommand.Captain> out=new ArrayList<FleetCommand.Captain>();for(FleetCommand.Captain c:state().captains)if(MISSING.equals(c.state)&&c.knownDay>=0)out.add(c);return out;}
- /** Where to send a fleet for this target, or null when it is not available. */
- static FleetCommand.Place place(String kind,String id){
-  if("recover".equals(kind)){FleetCommand.Wreck w=wreck(id);return w==null||!WRECK.equals(w.state)||w.knownDay<0||w.entityId==null?null:world().place(w.entityId);}
-  if("rescue".equals(kind)){FleetCommand.Captain c=captain(id);return c==null||!MISSING.equals(c.state)||c.knownDay<0?null:new FleetCommand.Place("pos:"+c.locId+":"+c.x+":"+c.y,"the last known position of "+c.name);}
-  return null;
- }
- static String targetName(String kind,String id){
-  if("recover".equals(kind)){FleetCommand.Wreck w=wreck(id);return w==null?id:"the wreck of "+w.shipName;}
-  FleetCommand.Captain c=captain(id);return c==null?id:c.name;
- }
- /** The fleet is at the target: do the job once. Returns what happened. */
- static String carryOut(FleetCommand.Fleet f,FleetCommand.Handle h,String kind,String id){
-  if("recover".equals(kind)){
-   FleetCommand.Wreck w=wreck(id);if(w==null||!WRECK.equals(w.state))return "There was nothing left to recover; someone else got there first.";
-   FleetCommand.Outcome o=h.visit("recover",w.entityId);
-   if(o==null||!o.done)return o==null?"Nothing could be done.":o.text;
-   w.state=RECOVERED;
-   if(o.shipId!=null){f.shipIds.add(o.shipId);f.shipNames.put(o.shipId,o.shipName==null?w.shipName:o.shipName);}
-   return o.text;
-  }
-  FleetCommand.Captain c=captain(id);if(c==null||!MISSING.equals(c.state))return "There was nobody left to rescue; they had already been picked up.";
-  c.state=ABOARD;c.aboard=f.id;if(c.knownDay<0)c.knownDay=now();
-  return Text.line("aboard",c.personality,c.circumstance,c.name,c.shipName)+" "+c.name+" is aboard and comes back with the fleet.";
- }
-
  // ---- helper for passing the registry around ------------------------------------------------------
  private static final class State{final FleetCommand.State st;State(FleetCommand.State st){this.st=st;}}
 

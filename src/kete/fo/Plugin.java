@@ -94,8 +94,10 @@ public class Plugin extends BaseModPlugin {
  public static FleetMemberAPI member(String id){if(id==null)return null;FleetSnapshot snapshot=refreshFleet.get();if(snapshot!=null)return snapshot.byId.get(id);for(FleetMemberAPI m:members())if(id.equals(m.getId()))return m;return null;}
  public static boolean captain(FleetMemberAPI m){return m!=null&&m.getCaptain()!=null&&!m.getCaptain().isDefault()&&!m.getCaptain().isAICore()&&!com.fs.starfarer.api.util.Misc.isAutomated(m.getVariant());}
  public static int slots(FleetMemberAPI m){return m==null||m.isFighterWing()?0:Role.slots(m.getHullSpec().getHullSize());}
+ /** True while this officer's ship is away in a Fleet Command fleet: the crew went with it and return with it. */
+ public static boolean away(Officer o){return o!=null&&o.ship!=null&&member(o.ship)==null&&FleetCommand.holds(o.ship);}
  public static List<Officer> assigned(String ship){List<Officer> found=new ArrayList<Officer>();State s=state();if(s!=null&&ship!=null)for(Officer o:s.roster)if(ship.equals(o.ship))found.add(o);return found;}
- public static List<Officer> active(FleetMemberAPI m){if(!fleetReady()||state()==null||m==null)return Collections.emptyList();if(member(m.getId())==null)return NpcCrew.active(m);if(m.isMothballed()||!captain(m))return Collections.emptyList();List<Officer> list=assigned(m.getId());List<Officer> eligible=new ArrayList<Officer>();for(Officer o:list.subList(0,Math.min(slots(m),list.size())))if(o.role!=null&&(!o.role.phaseRole()||m.getHullSpec().isPhase()))eligible.add(o);return eligible;}
+ public static List<Officer> active(FleetMemberAPI m){if(!fleetReady()||state()==null||m==null)return Collections.emptyList();if(member(m.getId())==null&&!FleetCommand.holds(m.getId()))return NpcCrew.active(m);if(m.isMothballed()||!captain(m))return Collections.emptyList();List<Officer> list=assigned(m.getId());List<Officer> eligible=new ArrayList<Officer>();for(Officer o:list.subList(0,Math.min(slots(m),list.size())))if(o.role!=null&&(!o.role.phaseRole()||m.getHullSpec().isPhase()))eligible.add(o);return eligible;}
  public static boolean has(FleetMemberAPI m,Role r){for(Officer o:active(m))if(o.role==r)return true;return false;}
  public static String validateAssignment(Officer officer,FleetMemberAPI m){
   if(officer==null||!state().roster.contains(officer))return "Officer is no longer on your roster.";

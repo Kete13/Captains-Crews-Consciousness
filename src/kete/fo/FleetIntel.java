@@ -17,7 +17,10 @@ public class FleetIntel extends BaseIntelPlugin{
  public boolean hasLargeDescription(){return false;}
  public boolean isEnded(){return false;}
  public boolean isEnding(){return false;}
- public String getName(){FleetCommand.Fleet f=fleet();return f==null?"Fleet":f.name;}
+ /** Prefixed so the fleets sort together in the Intel list rather than among everything else alphabetically. */
+ public String getName(){FleetCommand.Fleet f=fleet();return prefix(f)+": "+(f==null?"unknown":f.name);}
+ /** "Active explorer fleet", and later "Active trader fleet" and so on, so each kind of fleet groups together. A fleet you direct yourself is just "Active fleet". */
+ static String prefix(FleetCommand.Fleet f){return f!=null&&f.auto()&&f.role!=null&&!f.role.isEmpty()?"Active "+f.role.toLowerCase()+" fleet":"Active fleet";}
  /** The commander's portrait, so the map marker and list entry show who leads the fleet. */
  public String getIcon(){FleetCommand.Fleet f=fleet();return f!=null&&f.commanderPortrait!=null&&!f.commanderPortrait.isEmpty()?f.commanderPortrait:FleetCommandIntel.defaultIcon();}
  public Set<String> getIntelTags(SectorMapAPI map){Set<String> tags=super.getIntelTags(map);tags.add(FleetCommandIntel.SECTION);return tags;}

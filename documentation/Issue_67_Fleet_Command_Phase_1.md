@@ -3,7 +3,7 @@
 Part of the Fleet Command epic (#66). This phase builds the foundation only: no communications delays, threat judgement, missions or rescue yet (#68–#71).
 
 ## Switching it on
-LunaLib, tab **Command Crew**: `kete_fc_enabled` (default **off**) and `kete_fc_minBudget` (default 10,000 credits). Off hides the Intel page and stops all simulation, orders and spending. Nothing is deleted: fleets and records are kept and resume if it is switched back on.
+LunaLib, tab **Command Crew**: `kete_fc_enabled` (default **off**; the minimum-budget setting was removed with directed fleets). Off hides the Intel page and stops all simulation, orders and spending. Nothing is deleted: fleets and records are kept and resume if it is switched back on.
 
 ## Where it lives
 A new Intel section (filter) called **Fleet management** holds both **Command Crew** and **Fleet Command**. Command Crew no longer appears under "Fleet log" or "Personal"; it keeps "Missions" while mission objectives exist. Other mod items are unchanged.

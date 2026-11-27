@@ -14,7 +14,8 @@ public class LegendReturnBarEvent extends BaseBarEvent {
   if(i<0||i>=CaptainRoster.NAMES.length||LegendRecruitment.job(i)!=i)return false;
   if(HeroGroups.group(i)>=0)return HeroGroups.pending(i);
   LegendState s=LegendRecruitment.state(i);if(s.betrayed)return false;
-  return s.phase==LegendState.RETURN||s.phase==LegendState.READY||(i==7&&s.phase==LegendState.RECRUITED&&!LegendRecruitment.recruited(8));
+  if(s.departed)return false;// a captain who left is met again through the bar rotation, not here
+  return s.phase==LegendState.RETURN||s.phase==LegendState.READY||(i==7&&s.phase==LegendState.RECRUITED&&!LegendRecruitment.recruited(8)&&!LegendRecruitment.state(8).departed);
  }
  public static List<Integer> contacts(){List<Integer> all=new ArrayList<Integer>();for(int i=0;i<CaptainRoster.NAMES.length;i++)if(pending(i))all.add(i);return all;}
  public static void install(){

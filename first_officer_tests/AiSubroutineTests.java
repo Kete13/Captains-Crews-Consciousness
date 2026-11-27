@@ -264,6 +264,11 @@ public class AiSubroutineTests extends BridgeCrewTests {
   AiSub.reconcile();ok(AiSub.state().records.isEmpty()&&told("ship was lost"),"destroying the ship destroys its subroutines");
   Ship rescued=aiShip("rescued_elsewhere",survivor);AiSub.reconcile();ok(AiSub.count(rescued.api)==0,"recovering the core onto another ship gives it nothing");
   // Fleet view: a ship picked up and held while the game is paused is absent for many paused checks and must lose nothing.
+  world();Ship away=aiShip("away",core("away_core","gamma_core"));days(1);AiSub.find(away.api).subs.addAll(Arrays.asList("tactical","repair"));fleet.remove(away.api);
+  FleetCommand.Fleet fc=new FleetCommand.Fleet();fc.id="fcA";fc.shipIds.add(away.id);FleetCommand.state().fleets.add(fc);
+  ok(AiSub.subsFor(away.api).size()==2,"subroutines stay active on a ship away in a Fleet Command fleet");
+  fleet.add(away.api);fc.shipIds.clear();ok(AiSub.subsFor(away.api).size()==2,"the same two subroutines are there when the ship returns");
+  fleet.remove(away.api);FleetCommand.state().fleets.remove(fc);
   world();Ship held=aiShip("held",core("held_core","gamma_core"));days(1);AiSub.find(held.api).subs.addAll(Arrays.asList("tactical","repair"));fleet.remove(held.api);AiSub.storage=x->AiSub.NOT_FOUND;
   for(int i=0;i<50;i++)AiSub.reconcile(false);ok(AiSub.state().records.size()==1&&AiSub.find(held.api)!=null&&AiSub.find(held.api).subs.size()==2&&AiSub.find(held.api).missing==0,"a ship held in the fleet view for 50 paused checks keeps its subroutines");
   fleet.add(held.api);AiSub.reconcile(false);ok(AiSub.count(held.api)==2,"and has them when it is put back");
