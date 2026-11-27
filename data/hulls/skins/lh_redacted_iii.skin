@@ -1,0 +1,19 @@
+{
+  "tech": "Unique / The Black Ledger",
+  "baseValueMult": 1.5,
+  "builtInMods": [
+    "lh_group_redacted",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "fury",
+  "skinHullId": "lh_redacted_iii",
+  "hullName": "Redacted III",
+  "descriptionId": "lh_redacted_iii",
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_redacted_iii.png",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ]
+}

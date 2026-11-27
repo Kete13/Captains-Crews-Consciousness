@@ -1,0 +1,19 @@
+{
+  "tech": "Unique / The Black Ledger",
+  "baseValueMult": 1.5,
+  "builtInMods": [
+    "lh_group_redacted",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "medusa",
+  "skinHullId": "lh_redacted_ii",
+  "hullName": "Redacted II",
+  "descriptionId": "lh_redacted_ii",
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_redacted_ii.png",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ]
+}

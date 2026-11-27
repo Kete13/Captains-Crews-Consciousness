@@ -1,0 +1,19 @@
+{
+  "tech": "Unique / The Ironbound",
+  "baseValueMult": 1.5,
+  "builtInMods": [
+    "lh_group_iron_oath",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "legion",
+  "skinHullId": "lh_iron_oath_ii",
+  "hullName": "Iron Oath II",
+  "descriptionId": "lh_iron_oath_ii",
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_iron_oath_ii.png",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ]
+}

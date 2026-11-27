@@ -1,0 +1,19 @@
+{
+  "tech": "Unique / The Ironbound",
+  "baseValueMult": 1.5,
+  "builtInMods": [
+    "lh_group_last_bastion",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "dominator",
+  "skinHullId": "lh_last_bastion_iii",
+  "hullName": "Last Bastion III",
+  "descriptionId": "lh_last_bastion_iii",
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_last_bastion_iii.png",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "tech": "Unique / The Ghost Convoy",
+  "baseValueMult": 1.5,
+  "builtInMods": [
+    "lh_group_dead_drop",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "colossus",
+  "skinHullId": "lh_dead_drop_ii",
+  "hullName": "Dead Drop II",
+  "descriptionId": "lh_dead_drop_ii",
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_dead_drop_ii.png",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ]
+}

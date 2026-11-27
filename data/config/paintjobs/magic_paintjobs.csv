@@ -46,3 +46,39 @@ ccc_legacy_lh_raven,wolf,Raven — Original,,graphics/ships/legendaryhulls/lh_ra
 ccc_legacy_lh_jackdaw,wolf,Jackdaw — Original,,graphics/ships/legendaryhulls/lh_jackdaw.png,false,,"Recruit the captain and their ship, Jackdaw.",Original Jackdaw livery for the wolf hull. Recruitment unlocks this cosmetic paintjob.
 ccc_legacy_lh_magpie,wolf,Magpie — Original,,graphics/ships/legendaryhulls/lh_magpie.png,false,,"Recruit the captain and their ship, Magpie.",Original Magpie livery for the wolf hull. Recruitment unlocks this cosmetic paintjob.
 ccc_legacy_lh_last_meridian,apogee,The Last Meridian — Original,,graphics/ships/legendaryhulls/lh_last_meridian.png,false,,"Recruit the captain and their ship, The Last Meridian.",Original The Last Meridian livery for the apogee hull. Recruitment unlocks this cosmetic paintjob.
+ccc_upgrade_lh_black_ledger_ii,odyssey,Black Ledger II,,graphics/ships/legendaryhulls/upgrades/lh_black_ledger_ii_paintjob.png,true,,,Black Ledger II livery for the standard Odyssey hull. Cosmetic only.
+ccc_upgrade_lh_redacted_ii,medusa,Redacted II,,graphics/ships/legendaryhulls/upgrades/lh_redacted_ii_paintjob.png,true,,,Redacted II livery for the standard Medusa hull. Cosmetic only.
+ccc_upgrade_lh_redacted_iii,fury,Redacted III,,graphics/ships/legendaryhulls/upgrades/lh_redacted_iii_paintjob.png,true,,,Redacted III livery for the standard Fury hull. Cosmetic only.
+ccc_upgrade_lh_final_notice_ii,hammerhead,Final Notice II,,graphics/ships/legendaryhulls/upgrades/lh_final_notice_ii_paintjob.png,true,,,Final Notice II livery for the standard Hammerhead hull. Cosmetic only.
+ccc_upgrade_lh_final_notice_iii,eagle,Final Notice III,,graphics/ships/legendaryhulls/upgrades/lh_final_notice_iii_paintjob.png,true,,,Final Notice III livery for the standard Eagle hull. Cosmetic only.
+ccc_upgrade_lh_iron_oath_ii,legion,Iron Oath II,,graphics/ships/legendaryhulls/upgrades/lh_iron_oath_ii_paintjob.png,true,,,Iron Oath II livery for the standard Legion hull. Cosmetic only.
+ccc_upgrade_lh_last_bastion_ii,enforcer,Last Bastion II,,graphics/ships/legendaryhulls/upgrades/lh_last_bastion_ii_paintjob.png,true,,,Last Bastion II livery for the standard Enforcer hull. Cosmetic only.
+ccc_upgrade_lh_last_bastion_iii,dominator,Last Bastion III,,graphics/ships/legendaryhulls/upgrades/lh_last_bastion_iii_paintjob.png,true,,,Last Bastion III livery for the standard Dominator hull. Cosmetic only.
+ccc_upgrade_lh_broken_spear_ii,heron,Broken Spear II,,graphics/ships/legendaryhulls/upgrades/lh_broken_spear_ii_paintjob.png,true,,,Broken Spear II livery for the standard Heron hull. Cosmetic only.
+ccc_upgrade_lh_ghostrunner_ii,conquest,Ghostrunner II,,graphics/ships/legendaryhulls/upgrades/lh_ghostrunner_ii_paintjob.png,true,,,Ghostrunner II livery for the standard Conquest hull. Cosmetic only.
+ccc_upgrade_lh_false_manifest_ii,venture,False Manifest II,,graphics/ships/legendaryhulls/upgrades/lh_false_manifest_ii_paintjob.png,true,,,False Manifest II livery for the standard Venture hull. Cosmetic only.
+ccc_upgrade_lh_needles_eye_ii,falcon,Needle's Eye II,,graphics/ships/legendaryhulls/upgrades/lh_needles_eye_ii_paintjob.png,true,,,Needle's Eye II livery for the standard Falcon hull. Cosmetic only.
+ccc_upgrade_lh_dead_drop_ii,colossus,Dead Drop II,,graphics/ships/legendaryhulls/upgrades/lh_dead_drop_ii_paintjob.png,true,,,Dead Drop II livery for the standard Colossus hull. Cosmetic only.
+ccc_upgrade_lh_first_voice_ii,odyssey,First Voice II,,graphics/ships/legendaryhulls/upgrades/lh_first_voice_ii_paintjob.png,true,,,First Voice II livery for the standard Odyssey hull. Cosmetic only.
+ccc_upgrade_lh_second_voice_ii,eagle,Second Voice II,,graphics/ships/legendaryhulls/upgrades/lh_second_voice_ii_paintjob.png,true,,,Second Voice II livery for the standard Eagle hull. Cosmetic only.
+ccc_upgrade_lh_gallows_ii,conquest,The Gallows II,,graphics/ships/legendaryhulls/upgrades/lh_gallows_ii_paintjob.png,true,,,The Gallows II livery for the standard Conquest hull. Cosmetic only.
+ccc_upgrade_lh_carrion_ii,fury,Carrion II,,graphics/ships/legendaryhulls/upgrades/lh_carrion_ii_paintjob.png,true,,,Carrion II livery for the standard Fury hull. Cosmetic only.
+ccc_upgrade_lh_raven_ii,falcon,Raven II,,graphics/ships/legendaryhulls/upgrades/lh_raven_ii_paintjob.png,true,,,Raven II livery for the standard Falcon hull. Cosmetic only.
+ccc_upgrade_lh_jackdaw_ii,fury,Jackdaw II,,graphics/ships/legendaryhulls/upgrades/lh_jackdaw_ii_paintjob.png,true,,,Jackdaw II livery for the standard Fury hull. Cosmetic only.
+ccc_upgrade_lh_magpie_ii,falcon,Magpie II,,graphics/ships/legendaryhulls/upgrades/lh_magpie_ii_paintjob.png,true,,,Magpie II livery for the standard Falcon hull. Cosmetic only.
+ccc_upgrade_lh_bloodhound_ii,fury,Bloodhound II,,graphics/ships/legendaryhulls/upgrades/lh_bloodhound_ii_paintjob.png,true,,,Bloodhound II livery for the standard Fury hull. Cosmetic only.
+ccc_upgrade_lh_headsman_ii,champion,Headsman II,,graphics/ships/legendaryhulls/upgrades/lh_headsman_ii_paintjob.png,true,,,Headsman II livery for the standard Champion hull. Cosmetic only.
+ccc_upgrade_lh_widows_wake_ii,medusa,Widow's Wake II,,graphics/ships/legendaryhulls/upgrades/lh_widows_wake_ii_paintjob.png,true,,,Widow's Wake II livery for the standard Medusa hull. Cosmetic only.
+ccc_upgrade_lh_widows_wake_iii,aurora,Widow's Wake III,,graphics/ships/legendaryhulls/upgrades/lh_widows_wake_iii_paintjob.png,true,,,Widow's Wake III livery for the standard Aurora hull. Cosmetic only.
+ccc_upgrade_lh_red_ledger_ii,eagle,Red Ledger II,,graphics/ships/legendaryhulls/upgrades/lh_red_ledger_ii_paintjob.png,true,,,Red Ledger II livery for the standard Eagle hull. Cosmetic only.
+ccc_upgrade_lh_afterimage_ii,aurora,Afterimage II,,graphics/ships/legendaryhulls/upgrades/lh_afterimage_ii_paintjob.png,true,,,Afterimage II livery for the standard Aurora hull. Cosmetic only.
+ccc_upgrade_lh_last_laugh_ii,harbinger,Last Laugh II,,graphics/ships/legendaryhulls/upgrades/lh_last_laugh_ii_paintjob.png,true,,,Last Laugh II livery for the standard Harbinger hull. Cosmetic only.
+ccc_upgrade_lh_last_laugh_iii,doom,Last Laugh III,,graphics/ships/legendaryhulls/upgrades/lh_last_laugh_iii_paintjob.png,true,,,Last Laugh III livery for the standard Doom hull. Cosmetic only.
+ccc_upgrade_lh_saint_elmo_ii,fury,Saint Elmo II,,graphics/ships/legendaryhulls/upgrades/lh_saint_elmo_ii_paintjob.png,true,,,Saint Elmo II livery for the standard Fury hull. Cosmetic only.
+ccc_upgrade_lh_undertow_ii,dominator,Undertow II,,graphics/ships/legendaryhulls/upgrades/lh_undertow_ii_paintjob.png,true,,,Undertow II livery for the standard Dominator hull. Cosmetic only.
+ccc_upgrade_lh_paper_tiger_ii,eagle,Paper Tiger II,,graphics/ships/legendaryhulls/upgrades/lh_paper_tiger_ii_paintjob.png,true,,,Paper Tiger II livery for the standard Eagle hull. Cosmetic only.
+ccc_upgrade_lh_needle_ii,aurora,Needle II,,graphics/ships/legendaryhulls/upgrades/lh_needle_ii_paintjob.png,true,,,Needle II livery for the standard Aurora hull. Cosmetic only.
+ccc_upgrade_lh_last_witness_ii,doom,The Last Witness II,,graphics/ships/legendaryhulls/upgrades/lh_last_witness_ii_paintjob.png,true,,,The Last Witness II livery for the standard Doom hull. Cosmetic only.
+ccc_upgrade_lh_quietus_ii,fury,The Quietus II,,graphics/ships/legendaryhulls/upgrades/lh_quietus_ii_paintjob.png,true,,,The Quietus II livery for the standard Fury hull. Cosmetic only.
+ccc_upgrade_lh_saint_of_ashes_ii,enforcer,Saint of Ashes II,,graphics/ships/legendaryhulls/upgrades/lh_saint_of_ashes_ii_paintjob.png,true,,,Saint of Ashes II livery for the standard Enforcer hull. Cosmetic only.
+ccc_upgrade_lh_saint_of_ashes_iii,dominator,Saint of Ashes III,,graphics/ships/legendaryhulls/upgrades/lh_saint_of_ashes_iii_paintjob.png,true,,,Saint of Ashes III livery for the standard Dominator hull. Cosmetic only.

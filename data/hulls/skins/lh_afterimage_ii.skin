@@ -1,0 +1,20 @@
+{
+  "tech": "Unique / Independent",
+  "baseValueMult": 1.5,
+  "builtInMods": [
+    "lh_phase_echo",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "aurora",
+  "skinHullId": "lh_afterimage_ii",
+  "hullName": "Afterimage II",
+  "descriptionId": "lh_afterimage_ii",
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_afterimage_ii.png",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ],
+  "systemId": "displacer"
+}

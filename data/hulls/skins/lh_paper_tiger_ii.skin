@@ -1,0 +1,20 @@
+{
+  "tech": "Unique / Independent",
+  "baseValueMult": 1.5,
+  "builtInMods": [
+    "lh_defensive_obsession",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "eagle",
+  "skinHullId": "lh_paper_tiger_ii",
+  "hullName": "Paper Tiger II",
+  "descriptionId": "lh_paper_tiger_ii",
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_paper_tiger_ii.png",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ],
+  "systemId": "lh_guardian_field"
+}

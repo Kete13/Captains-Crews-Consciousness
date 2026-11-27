@@ -1,3 +1,7 @@
+# Runtime registration
+
+All 36 approved upgrade stages now have native custom hull skins and standard-hull MagicLib paintjobs. See [registration notes](../../documentation/Hero_Upgrade_Registration.md) and the [stage manifest](../../data/config/ccc_hero_upgrades.json). Earlier approval notes below describe the artwork at concept review; full-size source masters are preserved. In-game acceptance and timed upgrade missions remain outstanding.
+
 # Approved hero upgrade ship concepts
 
 Kete approved the Black Ledger and Ironbound pairs on 27 November 2026. Each upgraded ship requires TWO assets:
@@ -121,3 +125,8 @@ Approved 27 November 2026. Each stem has `_paintjob_concept.png` and `_custom_co
 | Commander Tamsin Dacre | The Quietus | Shrike → Fury | individuals/dacre/quietus_fury |
 
 Paper Tiger: jade/ivory defensive folded armour. Needle: violet precision spatial-field vanes and split prow. Last Witness uses the final cohesive ivory research-hull revision with continuous faceted shells, recessed instrument channels and integrated archive housing; earlier bolted-on custom version is superseded. Quietus: slate-blue faceted signal-suppression fairings. Exact hardpoint, engine and phase-coil registration remains pending production fitting. Concepts only; not integrated or playtested.
+
+
+## Ysabet: Saint of Ashes (4 PNGs)
+
+Approved Enforcer II and Dominator III standard paintjobs and custom rescue hulls are under `individuals/ysabet/`. The Enforcer custom master is the final revision with clear aft exhausts; the superseded obstructed version is excluded. Native preparation retains stock weapon mounts and exhaust regions.

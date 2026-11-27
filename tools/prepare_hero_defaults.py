@@ -65,15 +65,26 @@ for ident in list(ready)+list(manifest):
     skin=ROOT/'data/hulls/skins'/f'{ident}.skin';s=json.loads(skin.read_text())
     s['spriteName']=f'graphics/ships/legendaryhulls/redesigns/{ident}.png';skin.write_text(json.dumps(s,indent=2)+'\n')
     report.append(dict(hullId=ident,size=list(im.size),fixedRegionPixels=restored,heightmap=f'{ident}_height.png',normalmap=f'{ident}_normal.png',alphaMatches=True,sha256=hashlib.sha256((out/f'{ident}.png').read_bytes()).hexdigest()))
-with (ROOT/'data/lights/ccc_hero_texture_data.csv').open('w') as f:
+# Preserve the separately registered upgrade maps when refreshing the originals.
+upgrade_manifest=ROOT/'data/config/ccc_hero_upgrades.json'
+upgrade_ids={x['hullId'] for x in json.loads(upgrade_manifest.read_text())} if upgrade_manifest.exists() else set()
+light_path=ROOT/'data/lights/ccc_hero_texture_data.csv'
+with light_path.open(newline='') as f:
+    upgrade_lights=[row for row in csv.reader(f) if row and row[0] in upgrade_ids]
+with light_path.open('w') as f:
     w=csv.writer(f);w.writerow(['id','type','frame','magnitude','map','path'])
     for item in report:w.writerow([item['hullId'],'ship','',1,'normal',f"graphics/ships/legendaryhulls/lighting/{item['normalmap']}"])
+    w.writerows(upgrade_lights)
 # Every captain's original livery is a locked reward on the corresponding base hull.
 source=(ROOT/'src/legendaryhulls/HeroCampaign.java').read_text()
 def arr(name):return re.findall(r'"([^"]+)"',re.search(r'String\[\] '+name+r'=\{(.*?)\};',source,re.S).group(1))
-with (ROOT/'data/config/paintjobs/magic_paintjobs.csv').open('w') as f:
+paint_path=ROOT/'data/config/paintjobs/magic_paintjobs.csv'
+with paint_path.open(newline='') as f:
+    upgrade_liveries=[row for row in csv.reader(f) if row and row[0].startswith('ccc_upgrade_')]
+with paint_path.open('w') as f:
     w=csv.writer(f);w.writerow(['id','hullIds','name','paintjobFamily','spriteId','unlockedAutomatically','tags','unlockConditions','description'])
     for hero,base,name in zip(arr('HERO'),arr('BASE'),arr('NAME')):
         w.writerow(['ccc_legacy_'+hero,base,name+' — Original','',f'graphics/ships/legendaryhulls/{hero}.png','false','','Recruit the captain and their ship, '+name+'.','Original '+name+' livery for the '+base+' hull. Recruitment unlocks this cosmetic paintjob.'])
+    w.writerows(upgrade_liveries)
 (ROOT/'documentation/Hero_Default_Validation.json').write_text(json.dumps(report,indent=2)+'\n')
 print('Prepared',len(report),'approved native defaults with matching height and normal maps; registered',len(arr('HERO')),'locked base-hull liveries')
