@@ -124,6 +124,7 @@ public class PrivateerFleetTests extends ExplorerFleetTests{
   quiet();a1=add("A");f=ready(a1,hs);h=hs[0];f.objType="sweep";f.objId="sys";f.phase="out";f.status=FleetCommand.TRAVELLING;h.threat=new FleetDoctrine.Threat(.7f,1);h.engage=true;FleetCommand.advance(1);
   ok(!h.engage,"an explorer in the same position still holds back");
   String world=AiVarietyTests.read("src/kete/fo/FleetCommandWorld.java");
+  ok(world.contains("\"approach\"")&&world.contains("CLOSE_RANGE")&&world.contains("closing in on ")&&world.contains("createToken(t.getLocation().x"),"away from the target it steers for its position, re-aimed as it moves, and only intercepts when close");
   ok(world.contains("\"travel:\"")&&world.contains("FleetAssignment.INTERCEPT")&&world.contains("MEMORY_KEY_MAKE_AGGRESSIVE")&&world.contains("getCenter()"),"the chase intercepts in the target's location, travels to the target's system from elsewhere, and is aggressive");
   ok(world.indexOf("void endHunt")>0&&world.indexOf("endHunt();fleet.clearAssignments()")>0,"other orders end the hunt state");
  }

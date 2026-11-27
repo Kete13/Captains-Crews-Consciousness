@@ -915,7 +915,9 @@ final class FleetCommandWorld implements FleetCommand.World{
    }catch(Throwable t){try{Global.getLogger(FleetCommandWorld.class).warn("Fleet Command: could not list bounties: "+t);}catch(Throwable ignored){}}
    return out;
   }
-  static final String HUNT_KEY="$kete_fc_hunt";
+  static final String HUNT_KEY="$kete_fc_hunt",AIM_X="$kete_fc_aimX",AIM_Y="$kete_fc_aimY";
+  /** Inside this (in units) the fleet gives an intercept order; beyond it it steers for the target's position. A target that has moved this far from the aim point gets a new aim. */
+  static final float CLOSE_RANGE=3500f,AIM_DRIFT=1500f;
   /**
    * Keeps the fleet after the target. In the target's own location it intercepts; from anywhere else it first travels to the target's system (or to the target
    * itself in hyperspace), because an intercept order does not take a fleet to another system. Called every tick, it only gives new orders when the target has
@@ -926,15 +928,24 @@ final class FleetCommandWorld implements FleetCommand.World{
    try{
     com.fs.starfarer.api.campaign.rules.MemoryAPI m=fleet.getMemoryWithoutUpdate();
     boolean same=t.getContainingLocation()==fleet.getContainingLocation();
-    String mode=same?"intercept":"travel:"+t.getContainingLocation().getId();
-    if(mode.equals(m.getString(HUNT_KEY))&&!idle())return true;
+    // An intercept order only works on a target the fleet can see, and a bounty fleet sits hidden beyond sensor range. So the fleet steers for where the target is
+    // (re-aimed as it moves) and switches to an intercept once it is close enough to see it.
+    boolean close=same&&Misc.getDistance(fleet,t)<CLOSE_RANGE;
+    String mode=!same?"travel:"+t.getContainingLocation().getId():close?"intercept":"approach";
+    boolean stale=false;
+    if("approach".equals(mode))stale=!m.contains(AIM_X)||Misc.getDistance(new org.lwjgl.util.vector.Vector2f(m.getFloat(AIM_X),m.getFloat(AIM_Y)),t.getLocation())>AIM_DRIFT;
+    if(mode.equals(m.getString(HUNT_KEY))&&!idle()&&!stale)return true;
     m.unset(DEST_KEY);m.unset(WON_KEY);m.set(HUNT_KEY,mode);
     boolean watched=false;String me=m.getString(ID_KEY);for(Object l:t.getEventListeners())if(l instanceof BountyWatch&&((BountyWatch)l).ours.equals(me))watched=true;
     if(!watched)t.addEventListener(new BountyWatch(me));
     Misc.setFlagWithReason(m,MemFlags.MEMORY_KEY_MAKE_AGGRESSIVE,"kete_fc_hunt",true,-1f);
     fleet.clearAssignments();
-    if(same)fleet.addAssignment(FleetAssignment.INTERCEPT,t,30f,"hunting "+t.getName());
-    else{
+    if(close)fleet.addAssignment(FleetAssignment.INTERCEPT,t,30f,"hunting "+t.getName());
+    else if(same){
+     SectorEntityToken aim=t.getContainingLocation().createToken(t.getLocation().x,t.getLocation().y);
+     m.set(AIM_X,t.getLocation().x);m.set(AIM_Y,t.getLocation().y);
+     fleet.addAssignment(FleetAssignment.GO_TO_LOCATION,aim,10f,"closing in on "+t.getName());
+    }else{
      SectorEntityToken dest=t.getContainingLocation() instanceof StarSystemAPI?((StarSystemAPI)t.getContainingLocation()).getCenter():t;
      fleet.addAssignment(FleetAssignment.GO_TO_LOCATION,dest,100f,"travelling to where "+t.getName()+" was last seen");
     }
@@ -947,7 +958,7 @@ final class FleetCommandWorld implements FleetCommand.World{
     boolean same=t.getContainingLocation()==fleet.getContainingLocation();
     String where=t.getContainingLocation()==null?"somewhere unknown":t.getContainingLocation().getName();
     String ai="";try{com.fs.starfarer.api.campaign.ai.FleetAssignmentDataAPI cur=fleet.getAI()==null?null:fleet.getAI().getCurrentAssignment();ai=cur==null?"no orders from the game":String.valueOf(cur.getAssignment()).toLowerCase().replace('_',' ');}catch(Throwable ignored){}
-    return "the target is in "+where+(same?", "+Math.round(Misc.getDistance(fleet,t))+" units away":", not the system the fleet is in ("+(fleet.getContainingLocation()==null?"?":fleet.getContainingLocation().getName())+")")+"; the fleet is "+(same?"intercepting it":"travelling to its system")+" (game order: "+ai+")"+(t.isVisibleToPlayerFleet()?"":"; the target is hidden from the player fleet's sensors")+".";
+    return "the target is in "+where+(same?", "+Math.round(Misc.getDistance(fleet,t))+" units away":", not the system the fleet is in ("+(fleet.getContainingLocation()==null?"?":fleet.getContainingLocation().getName())+")")+"; the fleet is "+(same?(Misc.getDistance(fleet,t)<CLOSE_RANGE?"intercepting it":"steering for where it is"):"travelling to its system")+" (game order: "+ai+")"+(t.isVisibleToPlayerFleet()?"":"; the target is hidden from the player fleet's sensors")+".";
    }catch(Throwable e){return "";}
   }
   public String bountyState(String targetId){
