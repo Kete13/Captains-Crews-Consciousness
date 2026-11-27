@@ -13,9 +13,11 @@ javac -implicit:none -sourcepath '' -Xlint:-options -source 8 -target 8 -cp "$cp
  src/kete/fo/CrewIntelView.java src/kete/fo/CrewBoard.java \
  first_officer_tests/HeroUpgradeProgressTests.java \
  first_officer_tests/HeroUpgradeMissionTests.java \
+ first_officer_tests/HeroUpgradeIntelTests.java \
  first_officer_tests/HeroUpgradeSaveTests.java
 java -cp "$test_classes:$cp" legendaryhulls.HeroUpgradeProgressTests
 java -cp "$test_classes:$cp" legendaryhulls.HeroUpgradeMissionTests
+java -cp "$test_classes:$cp" legendaryhulls.HeroUpgradeIntelTests
 # On JDK 17+ this old game XStream needs --add-opens for the serializer test.
 # The game itself uses its supported Java runtime; do not change game VM flags.
 java ${HERO_UPGRADE_TEST_JAVA_OPTS:-} -cp "$test_classes:$cp" legendaryhulls.HeroUpgradeSaveTests

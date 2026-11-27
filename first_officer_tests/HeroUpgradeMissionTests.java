@@ -209,10 +209,10 @@ public final class HeroUpgradeMissionTests {
         TooltipMakerAPI tooltip=proxy(TooltipMakerAPI.class,(p,m,a)->{if(a.length>0&&a[0] instanceof String)labels.add((String)a[0]);return empty(m.getReturnType());});
         deferred.intel.describeInHub(tooltip,600,800,null);
         check(labels.contains("Contact captain / hand over donor"),"Deferred request has actionable Intel button");
-        final List<Object> reopened=new ArrayList<Object>();
-        IntelUIAPI ui=proxy(IntelUIAPI.class,(p,m,a)->{if(m.getName().equals("showDialog"))reopened.add(a[1]);return empty(m.getReturnType());});
+        final List<Object> reopened=new ArrayList<Object>();final int[] refreshes={0};
+        IntelUIAPI ui=proxy(IntelUIAPI.class,(p,m,a)->{if(m.getName().equals("showDialog"))reopened.add(a[1]);if(m.getName().equals("updateUIForItem"))refreshes[0]++;return empty(m.getReturnType());});
         deferred.intel.buttonPressConfirmed("contact",ui);
-        check(reopened.size()==1&&reopened.get(0) instanceof HeroUpgradeDialog,"Can reopen missing-hull request through Intel");
+        check(reopened.isEmpty()&&refreshes[0]>0,"Intel contact opens an inline conversation without a nested modal");
         try {
             Method index=Class.forName("kete.fo.CrewIntelView").getDeclaredMethod("records");index.setAccessible(true);
             pending.cards.clear();Map<?,?> hub=(Map<?,?>)index.invoke(null);
