@@ -17,6 +17,8 @@ release: **0.26.0**, without changing `mod_info.json` pending release approval.
 3. The request remains in **Command Crew → Recruitment & Missions → Missions**.
    Missing the hull or choosing to wait takes nothing and has no deadline.
    Acquire it and reopen **Contact captain / hand over donor** in that card.
+   This opens the portrait conversation inside Intel, where donor selection and
+   confirmation work without launching a second game dialog.
 4. Select a particular ship and explicitly confirm. **The cost is that donor
    ship and this captain's 30-day absence. There is no credit fee.** Other
    officers and Command Crew stay; the old hero ship is left in the fleet.
@@ -64,7 +66,8 @@ to the consolidated hub, not an inaccessible hidden standalone entry.
 Requirements are checked at the final confirmation, including captain presence,
 exact donor identity and stage. Failed handovers/collections roll back their
 fleet/roster edits. Repeated or stale callbacks cannot take a second donor or
-grant another ship. The dialog's UI reference and callback are transient, so
+grant another ship. The automatic dialog's UI reference/callback and the inline Intel conversation
+selection are transient, so
 the persistent state does not serialize an Intel panel/lambda graph.
 
 ## Verification performed

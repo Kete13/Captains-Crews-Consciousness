@@ -38,12 +38,13 @@ final class CrewIntelView {
   BaseIntelPlugin card=records().get(key);if(!(card instanceof CrewIntelContent)||completed(card))return false;
   navigation.add(t,"Back to Recruitment & Missions","roster:reportsBack",Math.max(80,w-14),24,4);
   t.addSectionHeading(((CrewIntelContent)card).getName(),Alignment.MID,8);
-  CrewButtons actions=new CrewButtons(current,id->{Object action=card instanceof legendaryhulls.CaptainConversations?Integer.valueOf(id):id;if("hub:map".equals(id)||"map".equals(id)||"nc_yara_map".equals(id)){board.locateMission(card,ui);}else if(ui!=null){card.buttonPressConfirmed(action,ui);if(!"map".equals(id)&&!"nc_yara_map".equals(id)&&!"speak".equals(id)&&!"contact".equals(id)&&!(card instanceof legendaryhulls.CaptainConversations))ui.updateUIForItem(board);}});
+  CrewButtons actions=new CrewButtons(current,id->{Object action=card instanceof legendaryhulls.CaptainConversations?Integer.valueOf(id):id;if("hub:map".equals(id)||"map".equals(id)||"nc_yara_map".equals(id)){board.locateMission(card,ui);}else if(ui!=null){card.buttonPressConfirmed(action,ui);if(!"map".equals(id)&&!"nc_yara_map".equals(id)&&!"speak".equals(id)&&!"contact".equals(id)&&!(card instanceof legendaryhulls.CaptainConversations)&&!(card instanceof legendaryhulls.HeroUpgradeIntel))ui.updateUIForItem(board);}});
   actions.attach(panel);((CrewIntelContent)card).describeInHub(t,w,h,actions);
   return true;
  }
  private CrewIntelView(){}
 }
+
 
 
 
