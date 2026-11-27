@@ -210,7 +210,7 @@ public final class HeroUpgradeMissionTests {
         List<String> labels=new ArrayList<String>();
         TooltipMakerAPI tooltip=proxy(TooltipMakerAPI.class,(p,m,a)->{if(a.length>0&&a[0] instanceof String)labels.add((String)a[0]);return empty(m.getReturnType());});
         deferred.intel.describeInHub(tooltip,600,800,null);
-        check(labels.contains("Contact captain / hand over donor"),"Deferred request has actionable Intel button");
+        check(labels.contains("Discuss refit / choose donor"),"Deferred request has actionable Intel button");
         final List<Object> reopened=new ArrayList<Object>();final int[] refreshes={0};
         IntelUIAPI ui=proxy(IntelUIAPI.class,(p,m,a)->{if(m.getName().equals("showDialog"))reopened.add(a[1]);if(m.getName().equals("updateUIForItem"))refreshes[0]++;return empty(m.getReturnType());});
         deferred.intel.buttonPressConfirmed("contact",ui);

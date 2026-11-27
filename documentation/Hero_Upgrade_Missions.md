@@ -16,7 +16,7 @@ release: **0.26.0**, without changing `mod_info.json` pending release approval.
    eligible captains queue instead of opening overlapping conversations.
 3. The request remains in **Command Crew → Recruitment & Missions → Missions**.
    Missing the hull or choosing to wait takes nothing and has no deadline.
-   Acquire it and reopen **Contact captain / hand over donor** in that card.
+   Acquire it and reopen **Discuss refit / choose donor** in that card.
    This opens the portrait conversation inside Intel, where donor selection and
    confirmation work without launching a second game dialog.
 4. Select a particular ship and explicitly confirm. **The cost is that donor

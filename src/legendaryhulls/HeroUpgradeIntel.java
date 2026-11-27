@@ -48,7 +48,7 @@ public class HeroUpgradeIntel extends BaseIntelPlugin implements CrewIntelConten
         if(r.phase==HeroUpgradeProgress.REQUEST) {
             t.addPara("The request waits indefinitely. If you did not have the hull during the conversation, acquire it, bring it into your fleet and return here. Handover requires your captain to be aboard; select the donor and confirm it in the conversation.",8);
             t.addPara("Available matching donors: "+HeroUpgrades.donors(r).size()+". Faction skins/custom hulls, flagships and AI-piloted hulls do not qualify. Stock damaged hulls do.",5);
-            CrewButtons.add(buttons,t,"Contact captain / hand over donor","contact",width,26,10);
+            CrewButtons.add(buttons,t,"Discuss refit / choose donor","contact",width,26,10);
         } else if(r.phase==HeroUpgradeProgress.READY) {
             t.addPara("Travel to the marked market and contact the captain below to collect the ship. No deadline. If the market becomes hostile or disappears, the rendezvous moves to a nearby safe port.",8);
             if(getMapLocation(null)!=null)CrewButtons.add(buttons,t,"Show rendezvous on map","map",width,26,8);

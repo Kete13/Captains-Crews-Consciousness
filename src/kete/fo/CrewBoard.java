@@ -418,6 +418,12 @@ public class CrewBoard extends BaseIntelPlugin {
   if(id.equals("mission-map:back")){missionMap=false;if(ui!=null){ui.recreateIntelUI();ui.selectItem(this);}return;}
   if(!missionMap&&(id.equals("map")||id.equals("nc_yara_map")||id.equals("hub:map"))){locateMission(selectedMapMission(),ui);return;}
   if(missionMap&&mapMission!=null){if(id.equals("map")||id.equals("nc_yara_map")||id.equals("hub:map"))locateMission(mapMission,ui);else{viewGeneration++;mapMission.buttonPressConfirmed(data,ui);}return;}
+  // Native tooltip buttons call the owning Intel item directly. Report actions
+  // must reach the selected card even when no checked-state poll is delivered.
+  if(activeTab==2&&(id.equals("contact")||id.startsWith("upgrade:"))){
+   BaseIntelPlugin selected=selectedMapMission();
+   if(selected!=null){selected.buttonPressConfirmed(data,ui);return;}
+  }
 
   if(id.startsWith("tab:")||id.startsWith("profile:")){if(activeTab==0){rememberScroll();shipList=null;officerList=null;scrollCaptured=true;}else if(rosterView!=null)rosterView.suspend();if(id.startsWith("profile:"))openOfficer(id.substring(8));else{activeTab=id.equals("tab:recruitment")?2:id.equals("tab:roster")?1:id.equals("tab:ai")?3:0;rosterState().recruitment=activeTab==2;}if(ui!=null)ui.updateUIForItem(this);return;}
   if(id.startsWith("roster:")){if(rosterView==null)rosterView=new CrewRosterView(this,rosterState());rosterView.action(id,ui);return;}
