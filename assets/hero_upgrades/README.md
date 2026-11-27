@@ -57,3 +57,17 @@ Approved 27 November 2026. Worn ivory armour, dark teal insets and cyan lights. 
 | Unit ECHO-7 | Second Voice | Manticore → Eagle | drowned_choir/second_voice_eagle |
 
 Custom Odyssey: split sensor prow and curved peripheral fairings. Custom Eagle: angular shoulder structures and neural-processing housing. Final sprite fitting must preserve original hardpoints/engines; these remain visual concepts, not tested game assets.
+
+## Murder of Crows (10 PNGs)
+
+Approved 27 November 2026. Charcoal armour, worn ivory wing markings, restrained crimson on Corvin/Vesper. Each stem has `_paintjob_concept.png` and `_custom_concept.png` versions.
+
+| Captain | Ship | Upgrade | Stem |
+| --- | --- | --- | --- |
+| Corvin Rook | The Gallows | Eagle → Conquest | murder_of_crows/gallows_conquest |
+| Vesper Kade | Carrion | Wolf → Fury | murder_of_crows/carrion_fury |
+| Silas Venn | Raven | Wolf → Falcon | murder_of_crows/raven_falcon |
+| Mira Quill | Jackdaw | Wolf → Fury | murder_of_crows/jackdaw_fury |
+| Tamsin Grey | Magpie | Wolf → Falcon | murder_of_crows/magpie_falcon |
+
+All custom hulls use the final approved raven-feather revisions: overlapping tapered metal feather armour, swept wing forms and beak-like prows inspired by the original Gallows Eagle. Earlier non-feather custom concepts are superseded and omitted. Hardpoints and engines must remain untouched during production fitting; exact alignment has not been validated. These are visual concepts, not game-ready sprites.
