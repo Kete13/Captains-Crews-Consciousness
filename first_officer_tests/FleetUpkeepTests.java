@@ -10,7 +10,7 @@ public class FleetUpkeepTests extends ExplorerFleetTests{
  }
  static FleetCommand.Event ev(String text,long ts){FleetCommand.Event e=new FleetCommand.Event();e.ts=ts;e.when="day "+ts;e.text=text;return e;}
  public static void main(String[] a)throws Exception{
-  rules();transfer();finished();clearing();
+  rules();transfer();finished();clearing();military();
   System.out.println("PASS FleetUpkeepTests ("+checks+" checks)");
  }
  static void rules(){
@@ -54,6 +54,23 @@ public class FleetUpkeepTests extends ExplorerFleetTests{
   ok(!intel.contains("past fleets"),"the overview no longer lists past fleets");
   prep();a1=add("A");f=explorer(a1);Man b1=add("B");FleetCommand.Fleet g=explorer(b1);
   ok(FleetCommand.get(f.id)!=null&&FleetCommand.get(g.id)!=null,"active fleets are untouched");
+ }
+ /** A fleet of 10 to 29 ships, lacking nothing, adds a military ship when it can pay for one. */
+ static void military()throws Exception{
+  for(int ships:new int[]{12,29,30}){
+   prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);h.docked=true;f.purse=400000;
+   for(int i=f.shipIds.size();i<ships;i++)f.shipIds.add("pad"+i);
+   h.offerList=new ArrayList<FleetShopping.Candidate>(Arrays.asList(cand("cruiser",50f,50f,500f,true,80000f,4000f,900f)));
+   h.nextBought=new FleetCommand.Bought();h.nextBought.id="mil"+ships;h.nextBought.name="Warship";h.nextBought.hull="Cruiser";
+   f.nextShopping=0;f.nextGrow=0;f.lastFullness=0f;
+   FleetCommand.shop(f,h,false);
+   ok(ships<FleetShopping.MAX_SHIPS?h.buys==1&&"cruiser".equals(h.boughtKey):h.buys==0,"a fleet of "+ships+" ships with nothing lacking and money in the purse "+(ships<FleetShopping.MAX_SHIPS?"buys a military ship":"is full and buys nothing"));
+  }
+  prep();Man b1=add("B");FleetCommand.Fleet g=explorer(b1);H hg=live.get(g.id);hg.docked=true;g.purse=100f;
+  for(int i=g.shipIds.size();i<15;i++)g.shipIds.add("pad"+i);
+  hg.offerList=new ArrayList<FleetShopping.Candidate>(Arrays.asList(cand("cruiser",50f,50f,500f,true,80000f,4000f,900f)));g.nextShopping=0;g.nextGrow=0;
+  FleetCommand.shop(g,hg,false);
+  ok(hg.buys==0,"it does not buy a military ship it cannot afford");
  }
  static void clearing()throws Exception{
   prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);

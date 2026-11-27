@@ -1014,7 +1014,11 @@ public final class FleetCommand {
   int recent=0;
   if(f.retreatDays!=null){for(java.util.Iterator<Float> it=f.retreatDays.iterator();it.hasNext();){if(now()-it.next()>FleetShopping.RETREAT_DAYS)it.remove();else recent++;}}
   int need=FleetShopping.need(f.role,outOfTargets,f.lastFullness,recent);
-  if(need==FleetShopping.NONE&&ownShips(f)<FleetShopping.SMALL_FLEET)grow(f,h);else shopFor(f,h,need);
+  if(need==FleetShopping.NONE){
+   int own=ownShips(f);
+   if(own<FleetShopping.SMALL_FLEET)grow(f,h);// a small fleet buys for whichever need comes first for its role
+   else if(own<FleetShopping.MAX_SHIPS)grow(f,h,new int[]{FleetShopping.POWER});// otherwise, if it can afford a military ship, it adds one
+  }else shopFor(f,h,need);
  }
  /** Ships in the fleet that are its own, not salvage it is carrying or ships waiting to be sold. */
  static int ownShips(Fleet f){return f.shipIds.size()-(f.salvaged==null?0:f.salvaged.size())-(f.forSale==null?0:f.forSale.size());}
@@ -1022,11 +1026,12 @@ public final class FleetCommand {
   * Buys for the first need, in the role's priority order, that a ship on offer can answer within the purse. Used by a small fleet that is lacking nothing in
   * particular, and by a trader with nothing to trade. Says nothing when nothing is affordable.
   */
- static void grow(Fleet f,Handle h){
+ static void grow(Fleet f,Handle h){grow(f,h,FleetShopping.priority(f.role));}
+ static void grow(Fleet f,Handle h,int[] needs){
   if(now()<f.nextShopping||now()<f.nextGrow)return;
   f.nextGrow=now()+SHOP_DAYS;
   List<FleetShopping.Candidate> offers=h.offers(f.baseId,h.rangeLY());
-  for(int need:FleetShopping.priority(f.role)){
+  for(int need:needs){
    if(FleetShopping.choose(need,offers,f.purse,h.upkeepMonth())!=null){shopFor(f,h,need);return;}
   }
  }

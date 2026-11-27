@@ -75,7 +75,7 @@ Tick each box as you go. "FC" = Fleet Command. Everything about fleets here has 
 - [ ] Any fleet with fewer than 10 ships of its own buys a ship even when nothing is lacking, taking the first need in its role's order (Explorer: range, cargo, power; Trader: cargo, power, range; Privateer: power, range, cargo).
 - [ ] Explorers buy fuel capacity when they run out of targets, cargo capacity when the hold comes home nearly full, military power after repeated retreats.
 - [ ] Ships are bought from open markets in range, in standard fit with crew, from the purse, keeping a month's upkeep in hand. The fleet stops at 30 ships and then swaps one for a clearly better one (at least 25 percent more for the need, not losing more than half in the others, difference affordable).
-- [ ] Please check that a fleet at 10 or more ships does not keep buying with nothing lacking.
+- [ ] A fleet of 10 to 29 ships with nothing lacking and enough in the purse adds a military ship (power), and stops at 30. One that cannot afford a military ship buys nothing.
 
 ## 8. Voss, Medical roles and the officer cap
 - [x] "Where the Compass Breaks" appears as a recruitment commission and plays through: abandoned probe, damaged Last Meridian, the survey shuttle, the anomalous beacon, and the defence. A retreat never counts and the Last Meridian fights beside you.
