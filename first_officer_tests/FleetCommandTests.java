@@ -245,6 +245,8 @@ public class FleetCommandTests extends BridgeCrewTests{
   // The game side: resolved once, supported targets only, nothing hidden.
   String world=AiVarietyTests.read("src/kete/fo/FleetCommandWorld.java");
   String poi=AiVarietyTests.read("src/kete/fo/PoiIntel.java");
+  String rec=AiVarietyTests.read("src/kete/fo/FleetRecovery.java");
+  ok(rec.contains("announce(c.fleetId,c.portrait,Text.line(\"rescued\"")&&rec.contains("announce(c.fleetId,c.portrait,Text.line(\"distress\"")&&rec.contains("announce(c.fleetId,c.portrait,Text.line(\"home\"")&&rec.contains("has joined your fleet.\");}")&&rec.contains("world().announce(f.id"),"a captain found, rescued, home or joined, and a wreck found, are announced on the campaign screen and not only logged");
   ok(poi.contains("poiIcon")&&poi.contains("beginImageWithText")&&world.contains("DerelictShipEntityPlugin)plugin")&&world.contains("ship.getVariant()")&&!world.contains("ship.variant!=null")&&world.contains("getCustomEntitySpec().getSpriteName()"),"the points-of-interest report shows each object with its campaign-view sprite (a derelict as its hull), and still lists it without one when none is found");
   int mark=world.indexOf("m.set(DONE_KEY,true)"),add=world.indexOf("fleet.getCargo().addAll(loot)"),gen=world.indexOf("generateSalvage("),guard=world.indexOf("||!recoverable(e)){");
   ok(mark>0&&add>mark&&gen>0&&gen<mark,"the target is marked done before any reward is added, so it can never pay out twice");

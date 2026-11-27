@@ -25,6 +25,13 @@ public final class FleetRecovery{
  static FleetCommand.World world(){return FleetCommand.world;}
  static float now(){return FleetCommand.now();}
  static FleetCommand.State state(){return FleetCommand.state();}
+ /** News the player must not miss (a captain found, rescued or home, a wreck found): in the fleet log and on the campaign screen, with the captain's portrait when there is one, opening the fleet in Intel. */
+ static void announce(String fleetId,String portrait,String text){
+  FleetCommand.Fleet f=FleetCommand.get(fleetId);
+  if(f==null){world().tell("Fleet Command: "+text);return;}
+  FleetCommand.note(f,text);
+  world().announce(f.id,portrait!=null?portrait:f.commanderPortrait,"Fleet Command: "+f.name+" - "+text);
+ }
  static void say(String fleetId,String text){FleetCommand.Fleet f=FleetCommand.get(fleetId);if(f!=null)FleetCommand.note(f,text);else world().tell("Fleet Command: "+text);}
 
  // ---- watching the fleet ------------------------------------------------------------------------
@@ -88,24 +95,24 @@ public final class FleetRecovery{
   if(!WRECK.equals(w.state))return;
   String st=world().wreckStatus(w.entityId);
   if("gone".equals(st)){w.state=RECOVERED;if(w.knownDay>=0)say(w.fleetId,w.shipName+" has been recovered.");return;}
-  if("found".equals(st)&&w.knownDay<0){w.knownDay=t;say(w.fleetId,"Found the wreck of "+w.shipName+" ("+(w.locName==null?"unknown location":w.locName)+"), lost by "+w.fleetName+". It can be recovered.");}
+  if("found".equals(st)&&w.knownDay<0){w.knownDay=t;announce(w.fleetId,null,"Found the wreck of "+w.shipName+" ("+(w.locName==null?"unknown location":w.locName)+"), lost by "+w.fleetName+". It can be recovered.");}
  }
  static float detectRange(String circumstance){return "shelter".equals(circumstance)?DETECT_SHELTER:"damaged".equals(circumstance)?DETECT_DAMAGED:DETECT_POD;}
  static void tickCaptain(FleetCommand.Captain c,float t){
   if(MISSING.equals(c.state)){
    if(world().playerNear(c.locId,c.x,c.y,RESCUE_RANGE)){
     c.state=RESCUED;c.returnedDay=t;c.knownDay=c.knownDay<0?t:c.knownDay;c.waiting=!world().giveOfficer(c.personId);
-    say(c.fleetId,Text.line("rescued",c.personality,c.circumstance,c.name,c.shipName)+(c.waiting?" "+c.name+" will join you as soon as there is a berth.":" "+c.name+" has joined your fleet."));
+    announce(c.fleetId,c.portrait,Text.line("rescued",c.personality,c.circumstance,c.name,c.shipName)+(c.waiting?" "+c.name+" will join you as soon as there is a berth.":" "+c.name+" has joined your fleet."));
     return;
    }
    if(c.knownDay<0&&world().playerNear(c.locId,c.x,c.y,detectRange(c.circumstance))){
-    c.knownDay=t;say(c.fleetId,Text.line("distress",c.personality,c.circumstance,c.name,c.shipName));
+    c.knownDay=t;announce(c.fleetId,c.portrait,Text.line("distress",c.personality,c.circumstance,c.name,c.shipName));
    }
    if(t>=c.hideUntil){c.state=RETURNING;c.eta=t+Math.max(1f,world().journeyDays(c.locId,c.x,c.y));}
   }else if(RETURNING.equals(c.state)){
    if(t>=c.eta)arrive(c,t);
   }else if((HOME.equals(c.state)||RESCUED.equals(c.state))&&c.waiting){
-   if(world().giveOfficer(c.personId)){c.waiting=false;say(c.fleetId,c.name+" has joined your fleet.");}
+   if(world().giveOfficer(c.personId)){c.waiting=false;announce(c.fleetId,c.portrait,c.name+" has joined your fleet.");}
   }
  }
  static void arrive(FleetCommand.Captain c,float t){
@@ -116,7 +123,7 @@ public final class FleetRecovery{
    if(w.knownDay<0)w.knownDay=t;n++;codes.append(codes.length()==0?"":"; ").append(w.shipName).append(" at ").append(w.locName==null?"an unknown place":w.locName);
   }
   c.waiting=!world().giveOfficer(c.personId);
-  say(c.fleetId,Text.line("home",c.personality,c.circumstance,c.name,c.shipName)+(n==0?"":" Tracking codes for "+n+" unrecovered ship"+(n==1?"":"s")+": "+codes+".")+(c.waiting?" "+c.name+" will join you as soon as there is a berth.":" "+c.name+" has rejoined your fleet."));
+  announce(c.fleetId,c.portrait,Text.line("home",c.personality,c.circumstance,c.name,c.shipName)+(n==0?"":" Tracking codes for "+n+" unrecovered ship"+(n==1?"":"s")+": "+codes+".")+(c.waiting?" "+c.name+" will join you as soon as there is a berth.":" "+c.name+" has rejoined your fleet."));
  }
 
  // ---- search and rescue ---------------------------------------------------------------------------
