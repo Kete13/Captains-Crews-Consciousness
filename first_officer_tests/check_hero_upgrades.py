@@ -51,7 +51,7 @@ for d in manifest:
                 assert Image.open(companion).size==base.size;phase_count+=1
     row=next(r for r in paintjobs if r['id']=='ccc_upgrade_'+ident)
     assert row['hullIds']==d['baseHull'] and row['spriteId']==d['assets']['paintjob']['sprite']
-    assert row['unlockedAutomatically']=='true'
+    assert row['unlockedAutomatically']=='false'
     assert skin['spriteName']==d['assets']['custom']['sprite']
     custom=np.array(Image.open(root/skin['spriteName']))
     for kind in ['height','normal']:

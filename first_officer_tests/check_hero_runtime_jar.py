@@ -8,7 +8,7 @@ with zipfile.ZipFile(args.jar) as jar:
  expected={
   'legendaryhulls/HeroLiveries.class':(b'syncUnlocks',b'MagicLibBridge'),
   'legendaryhulls/HeroLiveries$GraphicsLibBridge.class':(b'readTextureDataCSV',),
-  'legendaryhulls/HeroLiveries$MagicLibBridge.class':(b'unlockPaintjob',b'isPaintjobUnlocked'),
+  'legendaryhulls/HeroLiveries$MagicLibBridge.class':(b'unlockPaintjob',b'getUnlockedPaintjobIds'),
   'legendaryhulls/HeroPlugin.class':(b'HeroLiveries',b'loadLighting'),
   'legendaryhulls/HeroCampaign.class':(b'HeroLiveries',b'syncUnlocks',b'HeroUpgradeHulls'),
   'legendaryhulls/HeroUpgradeHulls.class':(b'lh_black_ledger_ii',b'lh_saint_of_ashes_iii'),

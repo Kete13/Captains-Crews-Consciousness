@@ -220,7 +220,9 @@ public final class HeroUpgrades implements EveryFrameScript {
         boolean more=HeroUpgradePlans.next(captain,plan.stage)!=null;
         r.returned(more,HeroUpgradeProgress.threshold(new Random().nextFloat()));
         r.ship=null;r.officer=null;r.marketId=null;
+        HeroLiveries.syncUnlocks();
         LegendRecruitment.syncLimit();kete.fo.Plugin.sync(true);notify(r);
         return null;
     }
 }
+

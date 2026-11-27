@@ -137,8 +137,8 @@ def main():
         (ROOT/f'data/variants/{ident}_Hull.variant').write_text(json.dumps(variant,indent=2)+'\n')
         paintjobs.append(dict(id='ccc_upgrade_'+ident,hullIds=hull,name=name,
                              paintjobFamily='',spriteId=entries['paintjob']['sprite'],
-                             unlockedAutomatically='true',tags='',unlockConditions='',
-                             description=f'{name} livery for the standard {hull.title()} hull. Cosmetic only.'))
+                             unlockedAutomatically='false',tags='',unlockConditions='Receive the corresponding upgraded hero ship.',
+                             description=f'{name} livery for the standard {hull.title()} hull. Cosmetic only. Unlocked by receiving the corresponding upgraded hero ship.'))
         lights.append(dict(id=ident,type='ship',frame='',magnitude='1',map='normal',path=str(LIGHTS/f'{ident}_normal.png')))
         manifest.append(dict(design,hullId=ident,originalHeroId=hero,shipName=name,
                              variantId=ident+'_Hull',size=list(base.size),assets=entries))
