@@ -1,6 +1,6 @@
 # Runtime registration
 
-All 36 approved upgrade stages now have native custom hull skins and standard-hull MagicLib paintjobs. See [registration notes](../../documentation/Hero_Upgrade_Registration.md) and the [stage manifest](../../data/config/ccc_hero_upgrades.json). Earlier approval notes below describe the artwork at concept review; full-size source masters are preserved. In-game acceptance and timed upgrade missions remain outstanding.
+All 36 approved upgrade stages now have native custom hull skins and standard-hull MagicLib paintjobs. See [registration notes](../../documentation/Hero_Upgrade_Registration.md) and the [stage manifest](../../data/config/ccc_hero_upgrades.json). Earlier approval notes below describe the artwork at concept review; full-size source masters are preserved. Timed missions are implemented in the follow-on #122 branch; see [mission notes](../../documentation/Hero_Upgrade_Missions.md). In-game acceptance remains outstanding.
 
 # Approved hero upgrade ship concepts
 
@@ -130,3 +130,4 @@ Paper Tiger: jade/ivory defensive folded armour. Needle: violet precision spatia
 ## Ysabet: Saint of Ashes (4 PNGs)
 
 Approved Enforcer II and Dominator III standard paintjobs and custom rescue hulls are under `individuals/ysabet/`. The Enforcer custom master is the final revision with clear aft exhausts; the superseded obstructed version is excluded. Native preparation retains stock weapon mounts and exhaust regions.
+

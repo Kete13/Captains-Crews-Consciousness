@@ -29,10 +29,9 @@ roster and locked recruitment paintjobs are retained.
 - Phase glow companions exist beside both sprites for the three phase stages.
   No existing hero IDs or sprites are replaced.
 
-This implements ship/livery registration. It does **not** implement the
-45–75-day request, donor transfer, captain absence, 30-day rendezvous or second
-upgrade mission progression. No new ships are granted automatically and no
-new faction blueprints or market spawn lists are added.
+Timed upgrade missions are now implemented on the follow-on #122 branch; see
+[mission flow and verification](Hero_Upgrade_Missions.md). The manifest supplies
+the donor/custom hull and II/III name mappings. In-game acceptance remains pending.
 
 ## Reproduce the artwork
 
@@ -52,10 +51,12 @@ collision geometry has not been redrawn. Full-size masters remain unchanged.
 ## Runtime jar and checks
 
 A complete SDK source build uses the existing `build.sh` with Starsector,
-LunaLib, MagicLib and GraphicsLib API jars. Those SDKs were unavailable in this
-workspace, so a full source build and game launch have **not** been performed.
+LunaLib, MagicLib and GraphicsLib API jars. At initial registration those SDKs were unavailable. The follow-on mission
+work located real API dependencies and recompiles the changed classes, including
+the hero lookup, normally. A clean build of every unmodified source and a game
+launch have **not** been performed.
 
-The bundled Java 8 runtime was updated incrementally from the existing reviewed
+The original registration Java 8 runtime was updated incrementally from the existing reviewed
 jar: compile the dependency-free registry, then prepend its lookup to the
 existing `HeroCampaign.heroIndex` method. All unrelated jar entries, all other
 HeroCampaign methods, and its original roster initializer were checked to be

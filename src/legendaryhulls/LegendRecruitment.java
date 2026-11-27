@@ -39,7 +39,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
    stat.unmodifyFlat(CATCH_UP_ID);
    java.util.Set<Integer> serving=new java.util.HashSet<Integer>();
    for(OfficerDataAPI o:Global.getSector().getPlayerFleet().getFleetData().getOfficersCopy()){int i=CaptainRoster.index(o.getPerson());if(i>=0)serving.add(i);}
-   for(int i=0;i<CaptainRoster.NAMES.length;i++){if(recruited(i)&&serving.contains(i))raiseLimit(stat,i,CaptainRoster.NAMES[i]);else dropLimit(stat,i);}
+   for(int i=0;i<CaptainRoster.NAMES.length;i++){if(recruited(i)&&(serving.contains(i)||HeroUpgrades.away(i)))raiseLimit(stat,i,CaptainRoster.NAMES[i]);else dropLimit(stat,i);}
   }catch(RuntimeException ex){Global.getLogger(LegendRecruitment.class).warn("Could not update the officer limit",ex);}
  }
  // ---- departure: a recruited captain who is dismissed from the fleet ------------------------------------------------------------
@@ -52,6 +52,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
  /** True when a Fleet Command fleet or its recovery records still account for this person (serving in a fleet, missing, being rescued). */
  static boolean accountedFor(PersonAPI p){
   if(p==null||p.getId()==null)return false;
+  if(HeroUpgrades.away(CaptainRoster.index(p)))return true;
   try{
    kete.fo.FleetCommand.State st=kete.fo.FleetCommand.state();if(st==null)return false;
    for(kete.fo.FleetCommand.Fleet f:st.fleets)if(f.active()&&(p.getId().equals(f.commanderId)||(f.captains!=null&&f.captains.containsValue(p.getId()))))return true;
@@ -411,5 +412,6 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   for(FleetMemberAPI m:((CampaignFleetAPI)d.getInteractionTarget()).getFleetData().getMembersListCopy()){int i=CaptainRoster.index(m.getCaptain());if(i>=0&&!recruited(i)){LegendFleetWrapper wrapper=new LegendFleetWrapper(d.getPlugin(),i);d.setPlugin(wrapper);wrapper.bind(d);return;}}
  }
 }
+
 
 

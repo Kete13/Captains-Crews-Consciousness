@@ -1,0 +1,63 @@
+package legendaryhulls;
+
+/** Approved progression, separate from the encounter roster and game state. */
+public final class HeroUpgradePlans {
+    private HeroUpgradePlans() {}
+    public static final class Plan {
+        public final int captain,stage;
+        public final String baseHull,hullId,variantId,shipName;
+        public Plan(int captain,int stage,String baseHull,String hullId,String variantId,String shipName) {
+            this.captain=captain;this.stage=stage;this.baseHull=baseHull;
+            this.hullId=hullId;this.variantId=variantId;this.shipName=shipName;
+        }
+    }
+    public static final Plan[] ALL = {
+        new Plan(29, 2, "odyssey", "lh_black_ledger_ii", "lh_black_ledger_ii_Hull", "Black Ledger II"),
+        new Plan(30, 2, "medusa", "lh_redacted_ii", "lh_redacted_ii_Hull", "Redacted II"),
+        new Plan(30, 3, "fury", "lh_redacted_iii", "lh_redacted_iii_Hull", "Redacted III"),
+        new Plan(31, 2, "hammerhead", "lh_final_notice_ii", "lh_final_notice_ii_Hull", "Final Notice II"),
+        new Plan(31, 3, "eagle", "lh_final_notice_iii", "lh_final_notice_iii_Hull", "Final Notice III"),
+        new Plan(32, 2, "legion", "lh_iron_oath_ii", "lh_iron_oath_ii_Hull", "Iron Oath II"),
+        new Plan(33, 2, "enforcer", "lh_last_bastion_ii", "lh_last_bastion_ii_Hull", "Last Bastion II"),
+        new Plan(33, 3, "dominator", "lh_last_bastion_iii", "lh_last_bastion_iii_Hull", "Last Bastion III"),
+        new Plan(34, 2, "heron", "lh_broken_spear_ii", "lh_broken_spear_ii_Hull", "Broken Spear II"),
+        new Plan(35, 2, "conquest", "lh_ghostrunner_ii", "lh_ghostrunner_ii_Hull", "Ghostrunner II"),
+        new Plan(36, 2, "venture", "lh_false_manifest_ii", "lh_false_manifest_ii_Hull", "False Manifest II"),
+        new Plan(37, 2, "falcon", "lh_needles_eye_ii", "lh_needles_eye_ii_Hull", "Needle's Eye II"),
+        new Plan(38, 2, "colossus", "lh_dead_drop_ii", "lh_dead_drop_ii_Hull", "Dead Drop II"),
+        new Plan(39, 2, "odyssey", "lh_first_voice_ii", "lh_first_voice_ii_Hull", "First Voice II"),
+        new Plan(40, 2, "eagle", "lh_second_voice_ii", "lh_second_voice_ii_Hull", "Second Voice II"),
+        new Plan(41, 2, "conquest", "lh_gallows_ii", "lh_gallows_ii_Hull", "The Gallows II"),
+        new Plan(42, 2, "fury", "lh_carrion_ii", "lh_carrion_ii_Hull", "Carrion II"),
+        new Plan(43, 2, "falcon", "lh_raven_ii", "lh_raven_ii_Hull", "Raven II"),
+        new Plan(44, 2, "fury", "lh_jackdaw_ii", "lh_jackdaw_ii_Hull", "Jackdaw II"),
+        new Plan(45, 2, "falcon", "lh_magpie_ii", "lh_magpie_ii_Hull", "Magpie II"),
+        new Plan(7, 2, "fury", "lh_bloodhound_ii", "lh_bloodhound_ii_Hull", "Bloodhound II"),
+        new Plan(8, 2, "champion", "lh_headsman_ii", "lh_headsman_ii_Hull", "Headsman II"),
+        new Plan(1, 2, "medusa", "lh_widows_wake_ii", "lh_widows_wake_ii_Hull", "Widow's Wake II"),
+        new Plan(1, 3, "aurora", "lh_widows_wake_iii", "lh_widows_wake_iii_Hull", "Widow's Wake III"),
+        new Plan(2, 2, "eagle", "lh_red_ledger_ii", "lh_red_ledger_ii_Hull", "Red Ledger II"),
+        new Plan(6, 2, "aurora", "lh_afterimage_ii", "lh_afterimage_ii_Hull", "Afterimage II"),
+        new Plan(18, 2, "harbinger", "lh_last_laugh_ii", "lh_last_laugh_ii_Hull", "Last Laugh II"),
+        new Plan(18, 3, "doom", "lh_last_laugh_iii", "lh_last_laugh_iii_Hull", "Last Laugh III"),
+        new Plan(19, 2, "fury", "lh_saint_elmo_ii", "lh_saint_elmo_ii_Hull", "Saint Elmo II"),
+        new Plan(20, 2, "dominator", "lh_undertow_ii", "lh_undertow_ii_Hull", "Undertow II"),
+        new Plan(21, 2, "eagle", "lh_paper_tiger_ii", "lh_paper_tiger_ii_Hull", "Paper Tiger II"),
+        new Plan(22, 2, "aurora", "lh_needle_ii", "lh_needle_ii_Hull", "Needle II"),
+        new Plan(24, 2, "doom", "lh_last_witness_ii", "lh_last_witness_ii_Hull", "The Last Witness II"),
+        new Plan(27, 2, "fury", "lh_quietus_ii", "lh_quietus_ii_Hull", "The Quietus II"),
+        new Plan(28, 2, "enforcer", "lh_saint_of_ashes_ii", "lh_saint_of_ashes_ii_Hull", "Saint of Ashes II"),
+        new Plan(28, 3, "dominator", "lh_saint_of_ashes_iii", "lh_saint_of_ashes_iii_Hull", "Saint of Ashes III")
+    };
+    public static Plan next(int captain,int completedStage) {
+        for(Plan plan:ALL)if(plan.captain==captain && plan.stage==completedStage+1)return plan;
+        return null;
+    }
+    public static boolean prerequisites(int captain,int chenStage,int mercerStage) {
+        return captain!=29 || chenStage>=2 && mercerStage>=2;
+    }
+    /** Accept stock hulls and their generated damaged form, never skins/hero hulls. */
+    public static boolean matchesDonor(String required,String actual) {
+        return required!=null && (required.equals(actual) || (required+"_default_D").equals(actual));
+    }
+}
