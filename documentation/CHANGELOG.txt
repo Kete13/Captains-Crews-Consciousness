@@ -1,4 +1,5 @@
 0.25.0 - Commander Elian Voss, Medical roles and Explorer fleets
+- Missions no longer ask you to field or keep civilian ships alive, and no escort depends on an NPC fleet finding its way. The Ironbound evacuation (Irena Voss's arc) is now three pirate waves won by beating the pirates: the evacuees shelter out of range and the transports are cleared to leave after the last wave. Paper Tiger's escort and the Ghost Convoy escort now only need your own fleet to reach each marked point (within 1500 units); the escorted ships ride in your wake and cannot be lost. Old saves clear any leftover escort fleet. Missions that field warship guests (the Voices, Murder of Crows) are unchanged.
 - Fleet Command Intel page: the ship icons are laid out four to a row so none run off the edge of the right-hand panel.
 - Fleet Command Intel page: hovering a ship icon now shows its name, class and captain, and the blue fleet heading holds only the fleet's name so it no longer overflows (the status line sits below it).
 - New notable captain (#78): Commander Elian Voss and her unique Apogee, The Last Meridian. Steady; level 5 build with the Dead Reckoning signature skill.

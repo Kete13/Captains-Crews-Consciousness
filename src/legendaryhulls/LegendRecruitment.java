@@ -254,7 +254,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   // Always start from fresh ships: a stale guest from an earlier battle may carry reduced readiness.
   dropGuest(s,player);
   if(HeroGroups.group(i)>=0){s.groupGuests=new ArrayList<FleetMemberAPI>();for(int member:i==41?CrowsMission.guests():HeroGroups.members(i))s.groupGuests.add(makeGuest(member,s,player));
-   if(i==32){s.groupTransports=new ArrayList<FleetMemberAPI>();for(int n=0;n<Math.max(1,s.convoyAlive);n++){FleetMemberAPI transport=Global.getFactory().createFleetMember(FleetMemberType.SHIP,"buffalo_Standard");transport.setShipName("Evacuation Transport "+(n+1));int crew=(int)Math.ceil(transport.getMaxCrew());s.guestCrew+=crew;player.getCargo().addCrew(crew);player.getFleetData().addFleetMember(transport);transport.getCrewComposition().setCrew(transport.getMaxCrew());transport.getRepairTracker().setCR(0.9f);s.groupGuests.add(transport);s.groupTransports.add(transport);}}return;}
+   return;}
   s.guest=makeGuest(i,s,player);
   if(i==7)s.guest2=makeGuest(8,s,player);
  }
@@ -360,7 +360,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   if(s.phase==LegendState.RETURN)return CaptainText.DONE[i]+" Now go to any port and speak with "+who+" at the bar, or through this intel entry."+(CaptainText.hasItem(i)&&s.dataCore?CaptainText.itemHint(i):"");
   if(s.phase==LegendState.AVAILABLE&&locked(i))return who+" has gone to ground and cannot be reached for now.";
   if(s.phase==LegendState.AVAILABLE)return "Not yet accepted. Contact "+who+" through this intel entry to take the job, or watch for another offer in a bar.";
-  if(i==21&&s.records==1)return "Escort Paper Tiger to "+where(i,s)+". Keep both fleets within 1000 units of the rendezvous. Destroying pursuers is optional; reaching it alive completes the escape.";
+  if(i==21&&s.records==1)return "Escort Paper Tiger to "+where(i,s)+". Fly to the rendezvous; Paper Tiger slips away behind you. Destroying pursuers is optional; reaching it completes the escape.";
   if(i==18&&s.records==2)return "Return to "+where(i,s)+" and capture the executive alive through the relay.";if(i==20&&s.records==2)return "Return to "+where(i,s)+" and authorise Korr's bombardment.";
   if(HeroGroups.group(i)>=0)return GroupMissions.instructions(i,s);
   if(FiveMissions.isNew(i))return FiveMissions.instructions(i,s);
