@@ -1,0 +1,33 @@
+# Approved hero upgrade ship concepts
+
+Kete approved the Black Ledger and Ironbound pairs on 27 November 2026. Each upgraded ship requires TWO assets:
+
+1. Standard-hull paintjob: preserve the existing base silhouette.
+2. Captain-specific custom hull: may alter nonfunctional armour, fairings and silhouette. Every weapon hardpoint and engine must remain untouched, including position, orientation and size.
+
+All supplied PNGs are source-resolution visual concepts, not final game sprites. Final implementation must register against the original hull and verify every weapon and engine location, bounds, sprite dimensions, transparency and lighting. Approval is visual; no in-game validation is claimed. No active gameplay files are modified here.
+
+## Black Ledger (10 PNGs)
+
+The five existing `*_concept.png` files without `_custom` are the standard-hull paintjob concepts. Chen uses the approved stronger crimson revision.
+
+| Captain | Hull | Paintjob | Custom hull |
+| --- | --- | --- | --- |
+| Octavian Rehn | Odyssey | black_ledger/black_ledger_odyssey_concept.png | black_ledger/black_ledger_odyssey_custom_concept.png |
+| Ilya Chen | Medusa | black_ledger/redacted_medusa_concept.png | black_ledger/redacted_medusa_custom_concept.png |
+| Ilya Chen | Fury | black_ledger/redacted_fury_concept.png | black_ledger/redacted_fury_custom_concept.png |
+| Dax Mercer | Hammerhead | black_ledger/final_notice_hammerhead_concept.png | black_ledger/final_notice_hammerhead_custom_concept.png |
+| Dax Mercer | Eagle | black_ledger/final_notice_eagle_concept.png | black_ledger/final_notice_eagle_custom_concept.png |
+
+## Ironbound (8 PNGs)
+
+Olive green armour, worn ivory panels, burnt-orange markings. Broken Spear uses the approved stronger-green Heron revision.
+
+| Captain | Ship | Progression | Asset stem (both `_paintjob_concept.png` and `_custom_concept.png`) |
+| --- | --- | --- | --- |
+| Roland Harker | Iron Oath | Mora → Legion | ironbound/iron_oath_legion |
+| Branka Drazic | Last Bastion | Centurion → Enforcer | ironbound/last_bastion_enforcer |
+| Branka Drazic | Last Bastion | Enforcer → Dominator | ironbound/last_bastion_dominator |
+| Gideon Shaw | Broken Spear | Condor → Heron | ironbound/broken_spear_heron |
+
+See `black_ledger/README.md` for the approved mission cycle. Upgrade timing and custom ship stats remain pending implementation. No mission code, version bump, build or playtest is included.
