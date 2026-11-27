@@ -6,12 +6,12 @@ import com.fs.starfarer.api.campaign.SectorEntityToken;
 import com.fs.starfarer.api.campaign.comm.IntelInfoPlugin;
 import com.fs.starfarer.api.impl.campaign.intel.BaseIntelPlugin;
 import com.fs.starfarer.api.ui.*;
-/** One index for the mod's missions, reports and captain conversations; underlying records stay alive. */
+/** One index for the mod's missions and captain conversations; underlying records stay alive. */
 final class CrewIntelView {
  static Map<String,BaseIntelPlugin> records(){
   Map<String,BaseIntelPlugin> result=new LinkedHashMap<String,BaseIntelPlugin>();
   if(Global.getSector()==null||Global.getSector().getIntelManager()==null)return result;
-  for(Class type:new Class[]{DossierQuestIntel.class,DossierMissionIntel.class,NamedCrewMissionIntel.class,legendaryhulls.LegendIntel.class,legendaryhulls.HeroUpgradeIntel.class,legendaryhulls.CaptainConversations.class,DossierDiscoveryIntel.class,OfficerSiteReport.class,OfficerFleetReport.class,DossierNotice.class,OfficerEventIntel.class}){
+  for(Class type:new Class[]{DossierQuestIntel.class,DossierMissionIntel.class,NamedCrewMissionIntel.class,legendaryhulls.LegendIntel.class,legendaryhulls.HeroUpgradeIntel.class,legendaryhulls.CaptainConversations.class}){
    for(IntelInfoPlugin item:Global.getSector().getIntelManager().getIntel(type)){
     BaseIntelPlugin card=(BaseIntelPlugin)item;if(card.isEnded())continue;
     String base=type.getName()+":"+((CrewIntelContent)card).getName(),key=base;int duplicate=1;while(result.containsKey(key))key=base+":"+(duplicate++);
@@ -30,21 +30,21 @@ final class CrewIntelView {
  static int group(BaseIntelPlugin card){return card instanceof legendaryhulls.CaptainConversations?1:card instanceof DossierQuestIntel||card instanceof DossierMissionIntel||card instanceof NamedCrewMissionIntel||card instanceof legendaryhulls.LegendIntel||card instanceof legendaryhulls.HeroUpgradeIntel?0:2;}
  static boolean completed(BaseIntelPlugin card){return !(card instanceof legendaryhulls.HeroUpgradeIntel)&&group(card)==0&&card.getIntelTags(null).contains("Completed");}
  static String distance(BaseIntelPlugin card){SectorEntityToken target=CrewMissionMap.location(card);if(target==null&&card instanceof legendaryhulls.HeroUpgradeIntel)return "";if(target==null)return group(card)==0?"Destination unavailable":"";if(Global.getSector().getPlayerFleet()==null||Global.getSector().getPlayerFleet().getLocationInHyperspace()==null||target.getLocationInHyperspace()==null)return "Distance unavailable";return String.format(java.util.Locale.ROOT,"%.1f LY",com.fs.starfarer.api.util.Misc.getDistanceLY(Global.getSector().getPlayerFleet(),target));}
- static void index(TooltipMakerAPI t,float w,CrewButtons buttons){Map<String,BaseIntelPlugin> records=records();String[] headings={"Missions","Conversations","Reports"};for(int group=0;group<headings.length;group++){t.addSectionHeading(headings[group],Alignment.MID,8);int count=0;for(Map.Entry<String,BaseIntelPlugin> entry:records.entrySet()){if(group(entry.getValue())!=group||completed(entry.getValue()))continue;count++;missionRow(t,w,buttons,entry);if(entry.getValue() instanceof legendaryhulls.LegendIntel){String status=((legendaryhulls.LegendIntel)entry.getValue()).getStatusSummary();if(status!=null&&!status.isEmpty())OfficerRow.text(t,status,2);}if(entry.getValue() instanceof legendaryhulls.HeroUpgradeIntel)OfficerRow.text(t,((legendaryhulls.HeroUpgradeIntel)entry.getValue()).status(),2);String range=distance(entry.getValue());if(!range.isEmpty())OfficerRow.text(t,range,2);}if(count==0)OfficerRow.text(t,"No "+headings[group].toLowerCase(java.util.Locale.ROOT)+" yet.",5);}}
+ static void index(TooltipMakerAPI t,float w,CrewButtons buttons){Map<String,BaseIntelPlugin> records=records();String[] headings={"Missions","Conversations"};for(int group=0;group<headings.length;group++){t.addSectionHeading(headings[group],Alignment.MID,8);int count=0;for(Map.Entry<String,BaseIntelPlugin> entry:records.entrySet()){if(group(entry.getValue())!=group||completed(entry.getValue()))continue;count++;missionRow(t,w,buttons,entry);if(entry.getValue() instanceof legendaryhulls.LegendIntel){String status=((legendaryhulls.LegendIntel)entry.getValue()).getStatusSummary();if(status!=null&&!status.isEmpty())OfficerRow.text(t,status,2);}if(entry.getValue() instanceof legendaryhulls.HeroUpgradeIntel)OfficerRow.text(t,((legendaryhulls.HeroUpgradeIntel)entry.getValue()).status(),2);String range=distance(entry.getValue());if(!range.isEmpty())OfficerRow.text(t,range,2);}if(count==0)OfficerRow.text(t,"No "+headings[group].toLowerCase(java.util.Locale.ROOT)+" yet.",5);}}
  /** A button label that fits: long names are cut with an ellipsis (the full name is the heading of the page it opens). */
  static String fit(String name){return name==null?"":name.length()>44?name.substring(0,43).trim()+"\u2026":name;}
  static void missionRow(TooltipMakerAPI t,float w,CrewButtons buttons,Map.Entry<String,BaseIntelPlugin> entry){BaseIntelPlugin card=entry.getValue();String label=fit(((CrewIntelContent)card).getName());if(!CrewMissionActions.canRestart(card)){buttons.add(t,label,"roster:report:"+entry.getKey(),Math.max(80,w-14),28,5);return;}float width=Math.max(180,w-14);CustomPanelAPI row=Global.getSettings().createCustom(width,30,null);TooltipMakerAPI line=row.createUIElement(width,30,false);buttons.add(line,label,"roster:report:"+entry.getKey(),width-88,28,0).getPosition().inTL(0,0);buttons.add(line,"Restart","roster:restart:"+entry.getKey(),82,28,0).getPosition().inTL(width-82,0);row.addUIElement(line).inTL(0,0);row.updateUIElementSizeAndMakeItProcessInput(line);t.addCustom(row,5);}
  static boolean detail(String key,TooltipMakerAPI t,float w,float h,CustomPanelAPI panel,BooleanSupplier current,IntelUIAPI ui,CrewBoard board,CrewButtons navigation){
   BaseIntelPlugin card=records().get(key);if(!(card instanceof CrewIntelContent)||completed(card))return false;
-  navigation.add(t,"Back to recruitment & reports","roster:reportsBack",Math.max(80,w-14),24,4);
+  navigation.add(t,"Back to Recruitment & Missions","roster:reportsBack",Math.max(80,w-14),24,4);
   t.addSectionHeading(((CrewIntelContent)card).getName(),Alignment.MID,8);
   CrewButtons actions=new CrewButtons(current,id->{Object action=card instanceof legendaryhulls.CaptainConversations?Integer.valueOf(id):id;if("hub:map".equals(id)||"map".equals(id)||"nc_yara_map".equals(id)){board.locateMission(card,ui);}else if(ui!=null){card.buttonPressConfirmed(action,ui);if(!"map".equals(id)&&!"nc_yara_map".equals(id)&&!"speak".equals(id)&&!"contact".equals(id)&&!(card instanceof legendaryhulls.CaptainConversations))ui.updateUIForItem(board);}});
   actions.attach(panel);((CrewIntelContent)card).describeInHub(t,w,h,actions);
-  if(card instanceof OfficerSiteReport||card instanceof OfficerFleetReport){SectorEntityToken location=card.getMapLocation(null);if(location!=null&&!location.isExpired())actions.add(t,"Show report location on map","hub:map",Math.max(80,w-14),24,5);}
   return true;
  }
  private CrewIntelView(){}
 }
+
 
 
 
