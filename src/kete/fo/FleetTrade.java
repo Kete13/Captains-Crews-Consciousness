@@ -42,7 +42,7 @@ public final class FleetTrade{
  public static Map<String,Integer> shortages(Map<String,Integer> stored,int fleets){
   Map<String,Integer> out=new LinkedHashMap<String,Integer>();
   for(int i=0;i<STOCK.length;i++){
-   int want=PER_FLEET[i]*Math.max(1,fleets),have=stored==null||stored.get(STOCK[i])==null?0:stored.get(STOCK[i]);
+   int want=FleetSettings.perFleet(i)*Math.max(1,fleets),have=stored==null||stored.get(STOCK[i])==null?0:stored.get(STOCK[i]);
    if(have<want)out.put(STOCK[i],want-have);
   }
   return out;
@@ -61,14 +61,14 @@ public final class FleetTrade{
   for(String c:order){
    Quote best=null;
    for(Quote q:quotes){
-    if(!q.commodity.equals(c)||q.canBuy<MIN_STOCK_UNITS||q.buy<=0)continue;
+    if(!q.commodity.equals(c)||q.canBuy<FleetSettings.minStockUnits()||q.buy<=0)continue;
     Float base=basePrice==null?null:basePrice.get(c);
-    if(base!=null&&base>0&&q.buy>base*MAX_STOCK_PRICE)continue;
+    if(base!=null&&base>0&&q.buy>base*FleetSettings.maxStockPrice())continue;
     if(best==null||q.buy<best.buy||(q.buy==best.buy&&q.ly<best.ly))best=q;
    }
    if(best==null)continue;
-   int qty=Math.min(Math.min(short_.get(c),room),Math.min(best.canBuy,(int)(purse*MAX_SPEND/best.buy)));
-   if(qty<MIN_STOCK_UNITS)continue;
+   int qty=Math.min(Math.min(short_.get(c),room),Math.min(best.canBuy,(int)(purse*FleetSettings.maxSpend()/best.buy)));
+   if(qty<FleetSettings.minStockUnits())continue;
    Run r=new Run();r.stock=true;r.commodity=c;r.buyId=best.marketId;r.buyName=best.marketName;r.qty=qty;r.unitBuy=best.buy;
    r.why="the base is "+short_.get(c)+" "+c.replace('_',' ')+" short";
    return r;
@@ -76,7 +76,7 @@ public final class FleetTrade{
   return null;
  }
  static float urgency(String commodity,int shortBy){
-  for(int i=0;i<STOCK.length;i++)if(STOCK[i].equals(commodity))return shortBy/(float)PER_FLEET[i];
+  for(int i=0;i<STOCK.length;i++)if(STOCK[i].equals(commodity))return shortBy/(float)FleetSettings.perFleet(i);
   return 0f;
  }
 
@@ -84,15 +84,15 @@ public final class FleetTrade{
  public static Run chooseProfit(List<Quote> quotes,int room,float purse){
   Run best=null;
   for(Quote b:quotes){
-   if(b.canBuy<MIN_PROFIT_UNITS||b.buy<=0)continue;
+   if(b.canBuy<FleetSettings.minProfitUnits()||b.buy<=0)continue;
    for(Quote s:quotes){
-    if(s==b||!s.commodity.equals(b.commodity)||s.marketId.equals(b.marketId)||s.canSell<MIN_PROFIT_UNITS)continue;
+    if(s==b||!s.commodity.equals(b.commodity)||s.marketId.equals(b.marketId)||s.canSell<FleetSettings.minProfitUnits())continue;
     float margin=(s.sell-b.buy)/b.buy;
-    if(margin<MIN_MARGIN)continue;
-    int qty=Math.min(Math.min(room,b.canBuy),Math.min(s.canSell,(int)(purse*MAX_SPEND/b.buy)));
-    if(qty<MIN_PROFIT_UNITS)continue;
+    if(margin<FleetSettings.minMargin())continue;
+    int qty=Math.min(Math.min(room,b.canBuy),Math.min(s.canSell,(int)(purse*FleetSettings.maxSpend()/b.buy)));
+    if(qty<FleetSettings.minProfitUnits())continue;
     float profit=qty*(s.sell-b.buy);
-    if(profit<MIN_PROFIT)continue;
+    if(profit<FleetSettings.minProfit())continue;
     // nearer runs win when the profit is close: profit per light year of travelling, with a floor so a short hop is not infinitely good
     float score=profit/(2f+b.ly+s.ly);
     if(best==null||score>best.score){

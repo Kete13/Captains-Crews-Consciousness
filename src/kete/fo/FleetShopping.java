@@ -26,7 +26,7 @@ public final class FleetShopping {
  }
  /** Whether the fleet is short of that thing: out of targets is a lack of range, a hold that came home nearly full a lack of cargo room, repeated retreats a lack of strength. */
  static boolean short_(int what,boolean outOfTargets,float cargoFullness,int recentRetreats){
-  return what==RANGE?outOfTargets:what==CARGO?cargoFullness>=FULL:what==POWER&&recentRetreats>=FREQUENT_RETREATS;
+  return what==RANGE?outOfTargets:what==CARGO?cargoFullness>=FleetSettings.cargoFull():what==POWER&&recentRetreats>=FleetSettings.frequentRetreats();
  }
  /** What the fleet most needs, taking the shortages that apply in the role's order of priority. */
  public static int need(String role,boolean outOfTargets,float cargoFullness,int recentRetreats){
@@ -73,7 +73,7 @@ public final class FleetShopping {
    if(o==null)continue;float old=score(need,o);
    for(Candidate c:offers){
     if(c==null)continue;float now=score(need,c);
-    if(now<=0f||now<old*MIN_GAIN||now<=old)continue;
+    if(now<=0f||now<old*FleetSettings.minGain()||now<=old)continue;
     if(!keeps(c,o,need))continue;
     float net=c.total()-o.price;
     if(purse-net<Math.max(0f,fleetUpkeepMonth+c.upkeepMonth-o.upkeepMonth))continue;

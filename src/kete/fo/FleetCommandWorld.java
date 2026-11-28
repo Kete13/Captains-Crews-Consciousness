@@ -509,7 +509,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   }
   public FleetDoctrine.Threat threat(){
    float mine=Math.max(1f,fleet.getFleetPoints()),hostile=0;int n=0;
-   for(CampaignFleetAPI other:Misc.getNearbyFleets(fleet,THREAT_RANGE)){
+   for(CampaignFleetAPI other:Misc.getNearbyFleets(fleet,FleetSettings.threatRange())){
     if(other==fleet||other.isPlayerFleet()||!other.isHostileTo(fleet)||other.getBattle()!=null&&other.getBattle().isPlayerInvolved())continue;
     hostile+=other.getFleetPoints();n++;
    }
@@ -949,10 +949,10 @@ final class FleetCommandWorld implements FleetCommand.World{
     FleetCommand.Trip t=new FleetCommand.Trip();
     t.ly=Misc.getDistanceLY(m.getPrimaryEntity(),s.getHyperspaceAnchor());
     com.fs.starfarer.api.fleet.FleetLogisticsAPI log=fleet.getLogistics();
-    t.fuel=(float)Math.ceil(t.ly*2f*log.getFuelCostPerLightYear()*TRIP_MARGIN);
+    t.fuel=(float)Math.ceil(t.ly*2f*log.getFuelCostPerLightYear()*FleetSettings.tripMargin());
     float speed=Math.max(10f,fleet.getTravelSpeed()),secondsPerDay=Math.max(1f,Global.getSector().getClock().getSecondsPerDay());
-    t.days=Math.min(120f,t.ly*2f*Misc.getUnitsPerLightYear()/speed/secondsPerDay+SWEEP_DAYS);
-    t.supplies=(float)Math.ceil(t.days*log.getTotalSuppliesPerDay()*TRIP_MARGIN);
+    t.days=Math.min(120f,t.ly*2f*Misc.getUnitsPerLightYear()/speed/secondsPerDay+FleetSettings.sweepDays());
+    t.supplies=(float)Math.ceil(t.days*log.getTotalSuppliesPerDay()*FleetSettings.tripMargin());
     t.fuelHave=fleet.getCargo().getFuel();t.suppliesHave=fleet.getCargo().getSupplies();t.fuelCap=fleet.getCargo().getMaxFuel();
     return t;
    }catch(Throwable e){return null;}

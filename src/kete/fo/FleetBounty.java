@@ -36,14 +36,14 @@ public final class FleetBounty{
   boolean far=false;
   if(targets==null)return FleetShopping.NONE;
   for(Target t:targets){
-   if(t.reward<MIN_REWARD)continue;
+   if(t.reward<FleetSettings.minReward())continue;
    if(t.ratio>limit)return FleetShopping.POWER;
    if(t.ly>range)far=true;
   }
   return far?FleetShopping.RANGE:FleetShopping.NONE;
  }
  /** The highest target-to-fleet strength ratio the fleet will take on. */
- public static float limit(float retreatRatio){return retreatRatio*ACCEPT_SHARE;}
+ public static float limit(float retreatRatio){return retreatRatio*FleetSettings.acceptShare();}
 
  /** Why a target is not taken, or null when it is acceptable. */
  public static String refusal(Target t,float limit){
@@ -53,7 +53,7 @@ public final class FleetBounty{
  public static String refusal(Target t,float limit,float range){
   if(t.ly>range)return "out of reach: "+Math.round(t.ly)+" ly from the base against a range of "+Math.round(range)+" ly";
   if(t.ratio>limit)return "too strong: "+pct(t.ratio)+" of the fleet's strength against a limit of "+pct(limit);
-  if(t.reward<MIN_REWARD)return "the reward of "+Math.round(t.reward)+" is under the "+Math.round(MIN_REWARD)+" minimum";
+  if(t.reward<FleetSettings.minReward())return "the reward of "+Math.round(t.reward)+" is under the "+Math.round(FleetSettings.minReward())+" minimum";
   return null;
  }
  static String pct(float r){return Math.round(r*100)+"%";}
@@ -78,7 +78,7 @@ public final class FleetBounty{
   return describe(targets,limit,Float.MAX_VALUE,chosen);
  }
  public static String describe(List<Target> targets,float limit,float range,Target chosen){
-  StringBuilder sb=new StringBuilder("Bounty decision: a target is only taken if its strength is at most "+pct(limit)+" of the fleet's (75% of this commander's retreat point) and it pays at least "+Math.round(MIN_REWARD)+"; of those, the best reward for the distance wins. ");
+  StringBuilder sb=new StringBuilder("Bounty decision: a target is only taken if its strength is at most "+pct(limit)+" of the fleet's ("+pct(FleetSettings.acceptShare())+" of this commander's retreat point) and it pays at least "+Math.round(FleetSettings.minReward())+"; of those, the best reward for the distance wins. ");
   if(targets==null||targets.isEmpty())return sb.append("No bounties are on offer within reach of the base.").toString();
   List<Target> sorted=new ArrayList<Target>(targets);
   Collections.sort(sorted,new Comparator<Target>(){public int compare(Target a,Target b){return Float.compare(b.reward/(2f+b.ly),a.reward/(2f+a.ly));}});

@@ -82,10 +82,10 @@ public final class FleetRecovery{
   PersonAPI person=world().person(si.captainId);
   try{c.personality=person==null||person.getPersonalityAPI()==null?null:person.getPersonalityAPI().getId();}catch(RuntimeException e){c.personality=null;}
   try{c.portrait=person==null?null:person.getPortraitSprite();}catch(RuntimeException e){c.portrait=null;}
-  boolean lives=si.prot||rng.nextFloat()<SURVIVE;
+  boolean lives=si.prot||rng.nextFloat()<FleetSettings.surviveChance();
   float pick=rng.nextFloat();
   c.circumstance=pick<.55f?"pod":pick<.8f||"hyperspace".equals(c.locId)?(pick<.8f?"damaged":"pod"):"shelter";
-  c.hideUntil=now()+HIDE_MIN+rng.nextFloat()*(HIDE_MAX-HIDE_MIN);
+  c.hideUntil=now()+FleetSettings.hideMin()+rng.nextFloat()*(FleetSettings.hideSpan()-FleetSettings.hideMin());
   c.state=lives&&c.locId!=null?MISSING:DEAD;
   s.st.captains.add(c);
   return c.name+" is unaccounted for.";

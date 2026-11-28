@@ -1,68 +1,142 @@
 fieldID,fieldName,fieldType,defaultValue,secondaryValue,fieldDescription,minValue,maxValue,tab
-lh_missionHeader,Recruitment missions,Header,Recruitment missions,,,,,Hero missions
+lh_missionHeader,Recruitment missions,Header,Recruitment missions,,How often the bars offer notable captain missions.,,,Hero missions
 lh_barsPerMission,Offer 1 hero mission per X bars,Int,8,,"One offer out of X eligible bars on average. Default 8 = 1 out of 8 (12.5 percent). Lower values mean more frequent offers; 1 means every eligible bar. Rolled per market per month, so re-entering does not reroll. Completed-mission debrief and recruitment contacts remain guaranteed.",1,1000,Hero missions
-lh_debugMode,Enable debug mode,Boolean,false,,Shows the hero debug console in bars. Includes instant recruitment with ships and conversation testing. Off by default. Close and reopen the bar after changing this setting.,,,Debug
-lh_addMillionCredits,"Add 1,000,000 credits (toggle and save)",Boolean,false,,Enable debug mode in a loaded campaign. Change this button in either direction and save settings to add exactly 1 million credits once. Saving without changing it does nothing. No credits are granted on loading a campaign or changing settings from the main menu.,,,Debug
-kete_crewHeader,Command Crew,Header,Command Crew,,,,,Command Crew
-kete_officersPerShip,Officers per ship,Int,6,,Maximum Command Crew that can serve on one ship (one per department). Default 6. Lowering it keeps existing assignments but only the first N assigned officers are active on each ship.,1,6,Command Crew
-kete_portraitMode,New crew portraits,Radio,Crew and captain portraits,"Crew portraits only,Crew and captain portraits,Captain portraits only","Which portraits newly generated Command Crew can use. Crew portraits only: the Command Crew-only set. Crew and captain portraits: both sets (default). Captain portraits only: regular faction captain portraits. Existing crew keep their portraits, and the manual portrait picker still lists everything.",,,Command Crew
-kete_aiHeader,AI Subroutines,Header,AI Subroutines,,,,,Command Crew
-kete_ai_eligibleDays,Service days before a subroutine can be developed,Int,60,,Active days an AI core must serve on one ship before each development can be authorised. Resets after each authorisation.,1,730,Command Crew
-kete_ai_devDays1,Development days: first subroutine,Int,30,,Days to develop the first subroutine.,1,730,Command Crew
-kete_ai_devDays2,Development days: second subroutine,Int,60,,Days to develop the second subroutine.,1,730,Command Crew
-kete_ai_devDays3,Development days: third subroutine,Int,90,,Days to develop the third subroutine.,1,730,Command Crew
-kete_ai_credits1,Credits: first subroutine,Int,15000,,Credits charged up front. Also costs 1 Gamma Core.,0,10000000,Command Crew
-kete_ai_credits2,Credits: second subroutine,Int,30000,,Credits charged up front. Also costs 1 Gamma Core.,0,10000000,Command Crew
-kete_ai_credits3,Credits: third subroutine,Int,60000,,Credits charged up front. Also costs 1 Beta Core.,0,10000000,Command Crew
-kete_ai_upkeepPct,Supply upkeep per subroutine (percent),Int,10,,Added to supply maintenance per installed subroutine on automated hulls only. Default 10.,0,50,Command Crew
-kete_ai_mitigationPct,Automation penalty reduction per subroutine (percent),Int,10,,Share of the original Automation penalty removed per subroutine. The total is capped at 30 percent.,0,30,Command Crew
-kete_rec_header,Generic recruitment,Header,Generic recruitment,,One offer per fleet activity. Changes affect future unclaimed events and visits.,,,Recruitment
+kete_heroHeader,Notable captains,Header,Notable captains,,Notable captains are the named hero captains you recruit from missions.,,,Hero missions
+kete_heroLimit,Notable captain limit,Int,0,,"Most notable captains you can have recruited at once. 0 = unlimited (default). Notable captains do not use your normal officer slots: each adds one slot while serving in your fleet, so regular officers keep the vanilla limit. Lowering this does not remove captains you already have; it only blocks further recruitment.",0,100,Hero missions
+kete_rec_header,Chances,Header,Chances,,One offer per fleet activity. Changes affect future unclaimed events and visits.,,,Recruitment
 kete_rec_battleChance,Base battle recruitment chance (percent),Double,30,,"Effective recruitment chance is twice this base percentage (maximum 100 percent). Applies to existing saved settings and future rolls. Percentage for future decisions only. Station chance is shared across bar, office and contacts; bar share selects the primary venue.",0,100,Recruitment
 kete_rec_salvageChance,Base salvage recruitment chance (percent),Double,25,,"Effective recruitment chance is half this base percentage (maximum 100 percent). Applies to existing saved settings and future rolls. Percentage for future decisions only. Station chance is shared across bar, office and contacts; bar share selects the primary venue.",0,100,Recruitment
 kete_rec_surveyChance,Base survey recruitment chance (percent),Double,25,,"Effective recruitment chance is half this base percentage (maximum 100 percent). Applies to existing saved settings and future rolls. Percentage for future decisions only. Station chance is shared across bar, office and contacts; bar share selects the primary venue.",0,100,Recruitment
 kete_rec_explorationChance,Base discovery recruitment chance (percent),Double,20,,"Effective recruitment chance is half this base percentage (maximum 100 percent). Applies to existing saved settings and future rolls. Percentage for future decisions only. Station chance is shared across bar, office and contacts; bar share selects the primary venue.",0,100,Recruitment
-kete_rec_cooldownDays,Shared recruitment cooldown (days),Double,1.5,,Campaign days; saved offers and decisions do not reroll.,0,60,Recruitment
 kete_rec_stationChance,Base combined station offer chance (percent),Double,10,,"Effective recruitment chance is half this base percentage (maximum 100 percent). Applies to existing saved settings and future rolls. Percentage for future decisions only. Station chance is shared across bar, office and contacts; bar share selects the primary venue.",0,100,Recruitment
 kete_rec_barShare,Bar primary venue share (percent),Double,50,,"Percentage for future decisions only. Station chance is shared across bar, office and contacts; bar share selects the primary venue.",0,100,Recruitment
+kete_rec_hdrTiming,Timing,Header,Timing,,How often offers can come.,,,Recruitment
+kete_rec_cooldownDays,Shared recruitment cooldown (days),Double,1.5,,Campaign days; saved offers and decisions do not reroll.,0,60,Recruitment
 kete_rec_revisitDays,Same-market revisit interval (days),Double,30,,Campaign days; saved offers and decisions do not reroll.,1,365,Recruitment
+kete_rec_hdr_battle,Battle recruits: department weights,Header,Battle recruits: department weights,,Which department the officer offered after a battle activity is likely to belong to. All six weights for this activity are normalised together.,,,Recruitment
 kete_rec_battle_COMMAND,Battle: Command and Tactics weight,Double,30,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_battle_ENGINEERING,Battle: Engineering weight,Double,11,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_battle_SCIENCE,Battle: Science and Intelligence weight,Double,13,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_battle_NAVIGATION,Battle: Navigation weight,Double,17,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_battle_OPERATIONS,Battle: Operations and Logistics weight,Double,9,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_battle_PERSONNEL,Battle: Medical and Personnel weight,Double,20,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_hdr_salvage,Salvage recruits: department weights,Header,Salvage recruits: department weights,,Which department the officer offered after a salvage activity is likely to belong to. All six weights for this activity are normalised together.,,,Recruitment
 kete_rec_salvage_COMMAND,Salvage: Command and Tactics weight,Double,8,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_salvage_ENGINEERING,Salvage: Engineering weight,Double,22,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_salvage_SCIENCE,Salvage: Science and Intelligence weight,Double,13,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_salvage_NAVIGATION,Salvage: Navigation weight,Double,16,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_salvage_OPERATIONS,Salvage: Operations and Logistics weight,Double,25,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_salvage_PERSONNEL,Salvage: Medical and Personnel weight,Double,16,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_hdr_survey,Survey recruits: department weights,Header,Survey recruits: department weights,,Which department the officer offered after a survey activity is likely to belong to. All six weights for this activity are normalised together.,,,Recruitment
 kete_rec_survey_COMMAND,Survey: Command and Tactics weight,Double,8,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_survey_ENGINEERING,Survey: Engineering weight,Double,16,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_survey_SCIENCE,Survey: Science and Intelligence weight,Double,35,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_survey_NAVIGATION,Survey: Navigation weight,Double,14,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_survey_OPERATIONS,Survey: Operations and Logistics weight,Double,15,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_survey_PERSONNEL,Survey: Medical and Personnel weight,Double,12,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
+kete_rec_hdr_exploration,Exploration recruits: department weights,Header,Exploration recruits: department weights,,Which department the officer offered after a exploration activity is likely to belong to. All six weights for this activity are normalised together.,,,Recruitment
 kete_rec_exploration_COMMAND,Exploration: Command and Tactics weight,Double,10,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_exploration_ENGINEERING,Exploration: Engineering weight,Double,15,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_exploration_SCIENCE,Exploration: Science and Intelligence weight,Double,35,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_exploration_NAVIGATION,Exploration: Navigation weight,Double,20,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_exploration_OPERATIONS,Exploration: Operations and Logistics weight,Double,10,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
 kete_rec_exploration_PERSONNEL,Exploration: Medical and Personnel weight,Double,10,,Positive department weight; all six weights for this activity are normalised together. New rolls only.,1,100,Recruitment
-kete_aipvHeader,AI Portrait Variety,Header,AI Portrait Variety,,,,,Command Crew
-kete_aipv_enabled,AI personalities,Boolean,true,,"Personalities develop on AI cores after service and enemy AI captains receive one. Turn off to stop new personalities; existing ones stay.",,,Command Crew
-kete_aip_developDays,Service days before a personality develops,Int,30,,Days an AI core must serve on one ship without a personality before you can steer one into being.,1,365,Command Crew
-kete_aip_recoverGamma,Recover enemy personality: Gamma (percent),Int,15,,"Chance (percent) that a defeated enemy Gamma AI captain leaves a Neural Network Matrix in the salvage. 0 turns it off for this tier.",0,100,Command Crew
-kete_aip_recoverBeta,Recover enemy personality: Beta (percent),Int,25,,"Chance (percent) for a defeated enemy Beta AI captain.",0,100,Command Crew
-kete_aip_recoverAlpha,Recover enemy personality: Alpha and above (percent),Int,40,,"Chance (percent) for Alpha, Omega and modded AI captains. Named story cores never drop a matrix.",0,100,Command Crew
-kete_aipv_personality,Personality temperaments,Boolean,true,,"A personality applies its temperament to the core. Turn off to leave the core's own temperament.",,,Command Crew
-kete_aipv_combat,Personality temperament in combat,Boolean,true,,"Ship AI follows the personality temperament (player and enemy). Needs personality temperaments.",,,Command Crew
-kete_aipc_mode,AI personality chatter,Int,0,,"Combat chatter from your AI personalities: 0 off (default), 1 sparse, 2 normal. Short text lines on the combat message area, player-side personalities only.",0,2,Command Crew
-kete_aipv_debug,AI personality debug log,Boolean,false,,"Write combat personality lines to starsector.log.",,,Command Crew
-kete_fc_enabled,Fleet Command,Boolean,false,,"Optional module (in development, phase 1): create autonomous fleets from Intel > Fleet Command. Off by default. Turning it off stops fleet simulation and hides the page; existing fleets and records are kept.",,,Command Crew
-kete_fc_horizonMargin,Fleet keeps clear of event horizons by (units),Int,2000,,"How close an autonomous fleet may go to a black hole's event horizon on a sweep, in game units. Targets inside it, or whose route crosses it, are skipped. 0 turns the limit off.",0,20000,Command Crew
-kete_fc_salvageThreshold,Fleets recover derelicts worth at least (credits),Int,70000,,"An autonomous fleet recovers a derelict ship worth at least this much (as it stands, D-mods included) for base storage, and salvages anything cheaper the way the game does. Cruisers and capitals are always recovered. The default is about the dearer destroyers. 0 recovers every ship.",0,10000000,Command Crew
-kete_fc_salvageFundsPct,Always recover ships worth more than (percent of your credits),Int,50,,"A derelict ship worth more than this share of your credits is always recovered, however cheap, so a fleet still brings home ships that matter while you are short of money. 0 turns this rule off.",0,100,Command Crew
-kete_fc_saleDockCommissionPct,Trader commission on Sale Dock ships (percent),Int,10,,"When a Trader fleet sells ships you left in a Sale Dock it keeps this share of the price in its purse; the rest is paid to you.",0,100,Command Crew
-kete_heroLimit,Notable captain limit,Int,0,,"Most notable captains you can have recruited at once. 0 = unlimited (default). Notable captains do not use your normal officer slots: each adds one slot while serving in your fleet, so regular officers keep the vanilla limit. Lowering this does not remove captains you already have; it only blocks further recruitment.",0,100,Hero missions
-
+kete_crewHeader,Command Crew,Header,Command Crew,,,,,Command Crew
+kete_officersPerShip,Officers per ship,Int,6,,Maximum Command Crew that can serve on one ship (one per department). Default 6. Lowering it keeps existing assignments but only the first N assigned officers are active on each ship.,1,6,Command Crew
+kete_portraitMode,New crew portraits,Radio,Crew and captain portraits,"Crew portraits only,Crew and captain portraits,Captain portraits only","Which portraits newly generated Command Crew can use. Crew portraits only: the Command Crew-only set. Crew and captain portraits: both sets (default). Captain portraits only: regular faction captain portraits. Existing crew keep their portraits, and the manual portrait picker still lists everything.",,,Command Crew
+kete_crewHdrFam,Familiarity,Header,Familiarity,,"Crew grow familiar with the ship they serve on, which raises their bonuses.",,,Command Crew
+kete_familiarityDays,Days of service per familiarity step,Int,50,,"Active days an officer must serve on one ship for each step of familiarity (a step is worth 0.5 of the bonus multiplier, up to 3). Default 50. Changing it moves everyone along the same curve.",5,365,Command Crew
+kete_crewHdrCombat,Combat display,Header,Combat display,,,,,Command Crew
+kete_pipOpacity,Command Crew pip opacity,Int,55,,"How solid the small Command Crew pips beside a ship look in combat, in percent. Default 55.",10,100,Command Crew
+kete_aiHeader,AI subroutines,Header,AI subroutines,,Subroutines developed on AI cores after they have served on a ship.,,,AI cores
+kete_ai_eligibleDays,Service days before a subroutine can be developed,Int,60,,Active days an AI core must serve on one ship before each development can be authorised. Resets after each authorisation.,1,730,AI cores
+kete_ai_devDays1,Development days: first subroutine,Int,30,,Days to develop the first subroutine.,1,730,AI cores
+kete_ai_devDays2,Development days: second subroutine,Int,60,,Days to develop the second subroutine.,1,730,AI cores
+kete_ai_devDays3,Development days: third subroutine,Int,90,,Days to develop the third subroutine.,1,730,AI cores
+kete_ai_credits1,Credits: first subroutine,Int,15000,,Credits charged up front. Also costs 1 Gamma Core.,0,10000000,AI cores
+kete_ai_credits2,Credits: second subroutine,Int,30000,,Credits charged up front. Also costs 1 Gamma Core.,0,10000000,AI cores
+kete_ai_credits3,Credits: third subroutine,Int,60000,,Credits charged up front. Also costs 1 Beta Core.,0,10000000,AI cores
+kete_ai_upkeepPct,Supply upkeep per subroutine (percent),Int,10,,Added to supply maintenance per installed subroutine on automated hulls only. Default 10.,0,50,AI cores
+kete_ai_mitigationPct,Automation penalty reduction per subroutine (percent),Int,10,,Share of the original Automation penalty removed per subroutine. The total is capped at 30 percent.,0,30,AI cores
+kete_aipvHeader,AI personalities,Header,AI personalities,,"Personalities develop on AI cores after service, and enemy AI captains receive one.",,,AI cores
+kete_aipv_enabled,AI personalities,Boolean,true,,Personalities develop on AI cores after service and enemy AI captains receive one. Turn off to stop new personalities; existing ones stay.,,,AI cores
+kete_aip_developDays,Service days before a personality develops,Int,30,,Days an AI core must serve on one ship without a personality before you can steer one into being.,1,365,AI cores
+kete_aipv_personality,Personality temperaments,Boolean,true,,A personality applies its temperament to the core. Turn off to leave the core's own temperament.,,,AI cores
+kete_aipv_combat,Personality temperament in combat,Boolean,true,,Ship AI follows the personality temperament (player and enemy). Needs personality temperaments.,,,AI cores
+kete_aipHdrRecover,Recovering enemy personalities,Header,Recovering enemy personalities,,Chance that a defeated enemy AI captain leaves a Neural Network Matrix in the salvage.,,,AI cores
+kete_aip_recoverGamma,Recover enemy personality: Gamma (percent),Int,15,,Chance (percent) that a defeated enemy Gamma AI captain leaves a Neural Network Matrix in the salvage. 0 turns it off for this tier.,0,100,AI cores
+kete_aip_recoverBeta,Recover enemy personality: Beta (percent),Int,25,,Chance (percent) for a defeated enemy Beta AI captain.,0,100,AI cores
+kete_aip_recoverAlpha,Recover enemy personality: Alpha and above (percent),Int,40,,"Chance (percent) for Alpha, Omega and modded AI captains. Named story cores never drop a matrix.",0,100,AI cores
+kete_aipHdrChatter,Chatter,Header,Chatter,,,,,AI cores
+kete_aipc_mode,AI personality chatter,Int,0,,"Combat chatter from your AI personalities: 0 off (default), 1 sparse, 2 normal. Short text lines on the combat message area, player-side personalities only.",0,2,AI cores
+kete_fcHdrMain,Fleet Command,Header,Fleet Command,,"Autonomous Explorer, Trader and Privateer fleets that work from a base. Settings for each role are on their own tabs.",,,Fleet Command
+kete_fc_enabled,Fleet Command,Boolean,false,,"Optional module (in development, phase 1): create autonomous fleets from Intel > Fleet Command. Off by default. Turning it off stops fleet simulation and hides the page; existing fleets and records are kept.",,,Fleet Command
+kete_fcHdrComms,Communications,Header,Communications,,"Reports and orders travel at a delay that grows with distance, and stop altogether beyond the link range.",,,Fleet Command
+kete_fc_commRange,Link range (light years),Int,18,,How far from you a fleet can be and still keep contact. Beyond this its reports wait until it is back in range. Default 18.,1,500,Fleet Command
+kete_fc_commDaysPerLY,Link delay per light year (days),Double,0.25,,Each light year between you and a fleet adds this many days to every report and order. Default 0.25.,0,2,Fleet Command
+kete_fc_commMinDelay,Shortest link delay (days),Double,0.25,,"The least delay on any report or order while a link exists, however close the fleet is. Default 0.25.",0,10,Fleet Command
+kete_fc_silenceDays,Days of silence before a fleet is presumed lost,Int,10,,A fleet that stops reporting for this many days is treated as lost. Default 10.,1,60,Fleet Command
+kete_fc_missingLimit,Failed contact checks before a fleet is declared lost,Int,3,,How many times in a row a fleet may fail to be found in the game world before it is declared lost. Default 3.,1,20,Fleet Command
+kete_fcHdrRecords,Reports and records,Header,Reports and records,,What a fleet reports and how much of its history is saved.,,,Fleet Command
+kete_fc_logKeepDays,Days to keep routine log entries,Int,60,,"Routine entries (trip plans, bounty choices, arrivals and similar) older than this are cleared when the fleet docks at its base. Purchases, payouts, losses and joining are never cleared. Default 60. Lower it to keep saves small.",10,3650,Fleet Command
+kete_fc_historyLimit,Most log entries kept per fleet,Int,500,,"When a fleet has more entries than this, the oldest are dropped. Default 500.",100,5000,Fleet Command
+kete_fc_remindDays,Days between repeated reminders,Int,5,,How long a fleet waits before repeating a note such as not having the fuel for a trip. Default 5.,1,30,Fleet Command
+kete_fcHdrMoney,Money,Header,Money,,"Each fleet works from its own purse, and the share it keeps is set per fleet in its Intel page.",,,Fleet Command
+kete_fc_defaultCut,Share a new fleet keeps,Radio,50,"10,25,40,50","The share of its earnings a new fleet keeps, in percent. You can change it for each fleet afterwards. Default 50.",0,0,Fleet Command
+kete_fc_baseSpendPct,Share of its purse spent on each docking,Int,50,,"The most of its purse a fleet spends on supplies and repairs each time it docks at its base, in percent. Default 50.",0,100,Fleet Command
+kete_fc_resupplySharePct,Most of its budget spent on one resupply stop,Int,25,,"When a fleet breaks off to resupply away from its base, one stop may spend at most this share of what it has left, in percent. Default 25.",1,100,Fleet Command
+kete_fc_resupplyCooldown,Days between resupply stops,Int,10,,How long a fleet waits before it will stop to resupply again. Default 10.,0,60,Fleet Command
+kete_fcHdrRoutine,Routine,Header,Routine,,,,,Fleet Command
+kete_fc_restDays,Days a fleet rests at its base between trips,Double,1,,Default 1.,0,30,Fleet Command
+kete_fc_idleDays,Days before it looks again when nothing is worth doing,Double,10,,A fleet with no target it can take waits this many days before checking again. Default 10.,1,60,Fleet Command
+kete_fc_avoidDays,Days it keeps away from a system it retreated from,Double,30,,Default 30.,1,365,Fleet Command
+kete_fcHdrSafety,Safety,Header,Safety,,"When a fleet breaks off. A cautious or reckless commander moves these limits, but nobody passes the hard limits below.",,,Fleet Command
+kete_fc_hardRatioPct,Always retreat when hostiles are this strong (percent of the fleet),Int,175,,"Whatever its commander is like, a fleet retreats from hostile ships at least this strong compared with itself. Default 175.",50,1000,Fleet Command
+kete_fc_hardHullPct,Always retreat when hulls fall to (percent),Int,35,,Default 35.,5,90,Fleet Command
+kete_fc_hardCrPct,Always resupply when combat readiness falls to (percent),Int,30,,Default 30.,5,90,Fleet Command
+kete_fc_hardSuppliesPct,Always resupply when supplies fall to (percent),Int,10,,Default 10.,0,90,Fleet Command
+kete_fc_hardFuelPct,Always resupply when fuel falls to (percent),Int,10,,Default 10.,0,90,Fleet Command
+kete_fc_threatRange,Distance at which a hostile fleet counts as a threat (units),Int,2500,,Hostile fleets nearer than this are weighed against the fleet. Default 2500.,500,20000,Fleet Command
+kete_fc_horizonMargin,Fleet keeps clear of event horizons by (units),Int,2000,,"How close an autonomous fleet may go to a black hole's event horizon on a sweep, in game units. Targets inside it, or whose route crosses it, are skipped. 0 turns the limit off.",0,20000,Fleet Command
+kete_fcHdrRescue,Lost ships and captains,Header,Lost ships and captains,,What happens to the captains of ships a fleet loses.,,,Fleet Command
+kete_fc_surviveChancePct,Chance a captain of a lost ship survives (percent),Int,80,,Survivors hide and send a distress call you can answer from Intel. Default 80.,0,100,Fleet Command
+kete_fc_hideMinDays,Shortest time a survivor hides (days),Double,3,,Default 3.,0,60,Fleet Command
+kete_fc_hideMaxDays,Longest time a survivor hides (days),Double,6,,Default 6. Raised to the shortest time if set lower.,0,60,Fleet Command
+kete_expHdrTrips,Trips,Header,Trips,,How an Explorer plans a sweep of a system.,,,Explorers
+kete_fc_sweepDays,Days allowed to sweep each system,Double,10,,Added to the travel time when an Explorer works out how many supplies a trip needs. Default 10.,1,60,Explorers
+kete_fc_tripMarginPct,Fuel and supplies carried compared with the estimate (percent),Int,125,,An Explorer will not set out without this much of the fuel and supplies it estimates a trip needs. Default 125.,100,300,Explorers
+kete_fc_legFailLimit,Times it turns back from a target before giving up on it,Int,2,,Default 2.,1,10,Explorers
+kete_fc_skipDays,Days it then leaves that target alone,Int,180,,Default 180.,10,720,Explorers
+kete_expHdrSalvage,Salvage,Header,Salvage,,Which derelict ships an Explorer recovers as hulls and which it salvages for goods.,,,Explorers
+kete_fc_salvageThreshold,Fleets recover derelicts worth at least (credits),Int,70000,,"An autonomous fleet recovers a derelict ship worth at least this much (as it stands, D-mods included) for base storage, and salvages anything cheaper the way the game does. Cruisers and capitals are always recovered. The default is about the dearer destroyers. 0 recovers every ship.",0,10000000,Explorers
+kete_fc_salvageFundsPct,Always recover ships worth more than (percent of your credits),Int,50,,"A derelict ship worth more than this share of your credits is always recovered, however cheap, so a fleet still brings home ships that matter while you are short of money. 0 turns this rule off.",0,100,Explorers
+kete_trHdrRuns,Profit runs,Header,Profit runs,,When a Trader thinks a run is worth making.,,,Traders
+kete_fc_minMarginPct,Smallest profit margin worth a run (percent),Int,15,,The sale price must beat the buying price by this much. Default 15.,0,500,Traders
+kete_fc_minProfit,Smallest profit worth a run (credits),Int,1000,,Default 1000.,0,1000000,Traders
+kete_fc_maxSpendPct,Most of its purse put into one run (percent),Int,60,,Default 60.,5,100,Traders
+kete_fc_minProfitUnits,Smallest profit haul (units),Int,10,,Fewer units than this are not worth a profit run. Default 10.,1,1000,Traders
+kete_trHdrStock,Stocking the base,Header,Stocking the base,,A Trader keeps the base supplied for every fleet that works from it.,,,Traders
+kete_fc_stockSupplies,Supplies to keep at the base for each fleet,Int,150,,Default 150.,0,10000,Traders
+kete_fc_stockFuel,Fuel to keep at the base for each fleet,Int,200,,Default 200.,0,10000,Traders
+kete_fc_stockMachinery,Heavy machinery to keep at the base for each fleet,Int,15,,Default 15.,0,1000,Traders
+kete_fc_minStockUnits,Smallest stocking haul (units),Int,20,,Fewer units than this are not worth a stocking run. Default 20.,1,1000,Traders
+kete_fc_maxStockPricePct,Highest price paid when stocking the base (percent of base price),Int,160,,"A stocking run will not buy a commodity dearer than this, as a share of its base price. Default 160.",100,1000,Traders
+kete_trHdrDock,Sale Docks,Header,Sale Docks,,A Trader can collect ships you leave in a Sale Dock and sell them at the nearest open market.,,,Traders
+kete_fc_saleDockCommissionPct,Trader commission on Sale Dock ships (percent),Int,10,,When a Trader fleet sells ships you left in a Sale Dock it keeps this share of the price in its purse; the rest is paid to you.,0,100,Traders
+kete_fc_saleDockPerRun,Most ships taken on one run,Int,8,,Default 8.,1,30,Traders
+kete_pvHdrBounty,Choosing bounties,Header,Choosing bounties,,"A Privateer takes only a bounty it expects to win, then the best reward for the distance.",,,Privateers
+kete_fc_acceptSharePct,Strongest target it will take (percent of its retreat limit),Int,75,,A target is taken only if its strength compared with the fleet is at most this share of the strength at which its commander would retreat. Lower is more cautious. Default 75.,10,200,Privateers
+kete_fc_minReward,Smallest reward worth a hunt (credits),Int,5000,,Default 5000.,0,10000000,Privateers
+kete_fc_maxChaseDays,Days it chases one target before giving up,Int,25,,Default 25.,2,120,Privateers
+kete_shipHdr,Buying ships,Header,Buying ships,,"Fleets buy ships at their base market when something is lacking: range, cargo space or fighting power.",,,Fleet ships
+kete_fc_smallFleet,Fleets under this many ships keep buying,Int,10,,A fleet this small tries to grow even when nothing is lacking. Default 10.,0,100,Fleet ships
+kete_fc_maxShips,Fleets stop buying and start swapping at (ships),Int,30,,At this size a fleet sells a ship to buy a better one instead of adding more. Default 30.,1,100,Fleet ships
+kete_fc_shopDays,Days between shopping attempts,Double,5,,Default 5.,1,60,Fleet ships
+kete_fc_minGainPct,Improvement a replacement ship must bring (percent),Int,125,,"When swapping, the new ship must do at least this much for the need compared with the one it replaces. Default 125.",101,500,Fleet ships
+kete_fc_cargoFullPct,Cargo space counts as lacking when filled to (percent),Int,90,,Default 90.,50,100,Fleet ships
+kete_fc_frequentRetreats,Retreats that count as running often,Int,2,,This many retreats within the window below mean the fleet lacks fighting power. Default 2.,1,10,Fleet ships
+kete_fc_retreatDays,Window for counting retreats (days),Double,60,,Default 60.,5,365,Fleet ships
+kete_dbgHdr,Debug,Header,Debug,,Leave these off unless you are testing.,,,Debug
+lh_debugMode,Enable debug mode,Boolean,false,,Shows the hero debug console in bars. Includes instant recruitment with ships and conversation testing. Off by default. Close and reopen the bar after changing this setting.,,,Debug
+lh_addMillionCredits,"Add 1,000,000 credits (toggle and save)",Boolean,false,,Enable debug mode in a loaded campaign. Change this button in either direction and save settings to add exactly 1 million credits once. Saving without changing it does nothing. No credits are granted on loading a campaign or changing settings from the main menu.,,,Debug
+kete_aipv_debug,AI personality debug log,Boolean,false,,Write combat personality lines to starsector.log.,,,Debug

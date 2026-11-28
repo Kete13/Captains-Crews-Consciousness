@@ -22,5 +22,5 @@ public final class FleetLogRules{
   return false;
  }
  /** True when an entry this many days old should be cleared. */
- public static boolean expired(String text,float ageDays){return ageDays>KEEP_DAYS&&routine(text);}
+ public static boolean expired(String text,float ageDays){return ageDays>FleetSettings.logKeepDays()&&routine(text);}
 }

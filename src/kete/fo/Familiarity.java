@@ -9,8 +9,8 @@ public final class Familiarity {
  public static final float MIN=.5f,MAX=3f,STEP=.5f,DAYS_PER_TIER=50f;
  private static final int LINEAR_MODEL=1;
  public static FleetMemberAPI member(Plugin.Officer officer){FleetMemberAPI m=officer==null?null:Plugin.member(officer.ship);return m!=null?m:officer==null?null:NpcCrew.member(officer.ship);}
- public static float curve(float days){return Math.min(MAX,MIN+Math.max(0,days)*STEP/DAYS_PER_TIER);}
- public static float daysFor(float multiplier){return (Math.max(MIN,Math.min(MAX,multiplier))-MIN)*DAYS_PER_TIER/STEP;}
+ public static float curve(float days){return Math.min(MAX,MIN+Math.max(0,days)*STEP/FleetSettings.familiarityDays());}
+ public static float daysFor(float multiplier){return (Math.max(MIN,Math.min(MAX,multiplier))-MIN)*FleetSettings.familiarityDays()/STEP;}
  private static float legacyProgress(float days){return (float)(MIN+(MAX-MIN)*(1-Math.exp(-Math.max(0,days)/120f)));}
 
  public static String captainKey(PersonAPI captain){return captain==null||captain.isDefault()||captain.isAICore()?null:captain.getId();}
