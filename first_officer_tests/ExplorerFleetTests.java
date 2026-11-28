@@ -166,16 +166,19 @@ public class ExplorerFleetTests extends FleetCommandTests{
   FleetCommandTests.dealtWith.clear();
  }
  static void salvageRules(){
-  String l1=FleetSalvage.describe("Wolf",16000f,20000f,25000f,FleetSalvage.SELL),l2=FleetSalvage.describe("Hulk",5000f,20000f,25000f,FleetSalvage.SCRAP),l3=FleetSalvage.describe("Eagle",30000f,32000f,25000f,FleetSalvage.STORE);
-  ok(l1.contains("worth 16000")&&l1.contains("75% of pristine is 15000")&&l1.contains("fleet median is 25000")&&l1.contains("worth selling")&&l1.contains("recovered to sell"),"the log line gives the three values and why a ship is sold");
-  ok(l2.contains("not worth carrying")&&l2.contains("salvaged instead")&&l3.contains("worth at least the fleet median")&&l3.contains("base storage"),"and why a ship is stripped or kept");
-  ok(l1.contains("Rules:")&&l1.contains("pristine 20000")&&l1.contains("Here:"),"each decision log states the rules as well as the numbers");
+  String l1=FleetSalvage.describe("Wolf",16000f,200000f,false,70000f,.5f,FleetSalvage.SCRAP),l2=FleetSalvage.describe("Onslaught",40000f,200000f,true,70000f,.5f,FleetSalvage.STORE),l3=FleetSalvage.describe("Medusa",80000f,1000000f,false,70000f,.5f,FleetSalvage.STORE),l4=FleetSalvage.describe("Lasher",15000f,20000f,false,70000f,.5f,FleetSalvage.STORE);
+  ok(l1.contains("worth 16000")&&l1.contains("50% of your credits is 100000")&&l1.contains("recovery threshold is 70000")&&l1.contains("not worth carrying")&&l1.contains("salvaged instead"),"the log line gives the values and why a small ship is salvaged");
+  ok(l2.contains("a cruiser or capital ship")&&l3.contains("worth at least the recovery threshold")&&l4.contains("worth more than 50% of your credits")&&l3.contains("base storage"),"and which rule recovered a ship");
+  ok(l1.contains("Rules:")&&l1.contains("Here:"),"each decision log states the rules as well as the numbers");
   prep();Man sa=add("S");FleetCommand.Fleet sf=explorer(sa);FleetCommand.Outcome so=new FleetCommand.Outcome(true,"Recovered.",null);so.decisions.add(l1);so.decisions.add("Salvage of Hulk: taken aboard: 5 supplies.");FleetCommand.absorb(sf,so);
   ok(said(sf,"Salvage decision for Wolf")&&said(sf,"Salvage of Hulk"),"every salvage decision goes into the fleet log as its own entry");
-  ok(FleetSalvage.decide(78f,100f,80f).equals(FleetSalvage.SELL),"fleet median above the ship, ship above 75% of pristine: recover and sell");
-  ok(FleetSalvage.decide(75f,100f,80f).equals(FleetSalvage.SELL),"a ship worth exactly 75% of pristine still sells");
-  ok(FleetSalvage.decide(50f,100f,80f).equals(FleetSalvage.SCRAP),"fleet median above the ship, ship below 75% of pristine: salvage it for parts");
-  ok(FleetSalvage.decide(90f,100f,80f).equals(FleetSalvage.STORE)&&FleetSalvage.decide(80f,100f,80f).equals(FleetSalvage.STORE),"a ship worth at least the fleet median is recovered and stored at the base");
+  ok(FleetSalvage.decide(15000f,20000f,false,70000f,.5f).equals(FleetSalvage.STORE),"a ship worth more than half your credits is recovered, however small");
+  ok(FleetSalvage.decide(10000f,20000f,false,70000f,.5f).equals(FleetSalvage.SCRAP),"exactly half your credits is not more than half: salvaged");
+  ok(FleetSalvage.decide(30000f,200000f,true,70000f,.5f).equals(FleetSalvage.STORE),"cruisers and capitals are always recovered");
+  ok(FleetSalvage.decide(70000f,1000000f,false,70000f,.5f).equals(FleetSalvage.STORE)&&FleetSalvage.decide(69999f,1000000f,false,70000f,.5f).equals(FleetSalvage.SCRAP),"the threshold is inclusive");
+  ok(FleetSalvage.decide(15000f,20000f,false,70000f,0f).equals(FleetSalvage.SCRAP),"a share of 0 turns the credits rule off");
+  ok(FleetSalvage.decide(1f,1000000f,false,0f,.5f).equals(FleetSalvage.STORE),"a threshold of 0 recovers everything");
+  ok(FleetSalvage.decide(0f,0f,false,70000f,.5f).equals(FleetSalvage.SCRAP),"a worthless ship is not recovered just because you have no credits");
   ok(FleetSalvage.median(Arrays.asList(5f,1f,3f))==3f&&FleetSalvage.median(Arrays.asList(1f,2f,3f,10f))==2.5f&&FleetSalvage.median(new ArrayList<Float>())==0f,"median of odd, even and empty lists");
   // a ship marked to sell is carried, then sold at the dock for the fleet's cut
   prep();Man a1=add("A");FleetCommand.Fleet f=explorer(a1);H h=live.get(f.id);h.docked=true;dockWith(f,h,1000f,250f);

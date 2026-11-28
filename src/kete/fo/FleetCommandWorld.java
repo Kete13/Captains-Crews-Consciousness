@@ -241,6 +241,16 @@ final class FleetCommandWorld implements FleetCommand.World{
   SectorEntityToken e=targetId==null?null:Global.getSector().getEntityById(targetId);
   return e!=null&&e.getContainingLocation() instanceof StarSystemAPI&&(e.getLocation().length()>SWEEP_RADIUS||nearHorizon(e));
  }
+ /** Value (credits) a ship must be worth for an autonomous fleet to recover it whatever your credits (mod menu; default about the dearer destroyers). */
+ static float salvageThreshold(){
+  try{Integer v=lunalib.lunaSettings.LunaSettings.getInt("legendary_hero_hulls","kete_fc_salvageThreshold");if(v!=null)return Math.max(0,Math.min(10000000,v));}catch(Throwable ignored){}
+  return FleetSalvage.DEFAULT_THRESHOLD;
+ }
+ /** Share of your credits above which a ship is always recovered, as a fraction; 0 turns the rule off. */
+ static float salvageFundsShare(){
+  try{Integer v=lunalib.lunaSettings.LunaSettings.getInt("legendary_hero_hulls","kete_fc_salvageFundsPct");if(v!=null)return Math.max(0,Math.min(100,v))/100f;}catch(Throwable ignored){}
+  return FleetSalvage.DEFAULT_FUNDS_PCT/100f;
+ }
  /** How close a sweep may come to a black hole's event horizon, in game units (Luna setting; 0 turns the limit off). */
  static int horizonMargin(){
   try{Integer v=lunalib.lunaSettings.LunaSettings.getInt("legendary_hero_hulls","kete_fc_horizonMargin");if(v!=null)return Math.max(0,Math.min(20000,v));}catch(Throwable ignored){}
@@ -279,6 +289,58 @@ final class FleetCommandWorld implements FleetCommand.World{
  }
  // ---- autonomous fleets: bases and exploration (#83, #88) ------------------------------------------------
   /** A base must be a friendly market where the player can use storage: that is where the fleet unloads and restocks. */
+ // ---- Sale Docks -------------------------------------------------------------------------------------
+ /** The Sale Dock's ships at the market, or null when it has none. */
+ static FleetDataAPI saleDockShips(MarketAPI m,boolean create){
+  try{
+   if(m==null)return null;
+   com.fs.starfarer.api.campaign.econ.SubmarketAPI sub=m.getSubmarket(FleetSaleDock.SUBMARKET_ID);if(sub==null||sub.getCargo()==null)return null;
+   CargoAPI c=sub.getCargo();if(c.getMothballedShips()==null&&create)c.initMothballedShips(Factions.PLAYER);
+   return c.getMothballedShips();
+  }catch(Throwable t){return null;}
+ }
+ public List<FleetSaleDock.Dock> saleDocks(String baseId,float maxLY){
+  List<FleetSaleDock.Dock> out=new ArrayList<FleetSaleDock.Dock>();
+  try{
+   MarketAPI base=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);if(base==null||base.getPrimaryEntity()==null)return out;
+   for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
+    if(!m.hasSubmarket(FleetSaleDock.SUBMARKET_ID)||!validBase(m))continue;
+    float ly=m==base?0f:Misc.getDistanceLY(base.getPrimaryEntity(),m.getPrimaryEntity());if(ly>maxLY)continue;
+    FleetDataAPI ships=saleDockShips(m,false);if(ships==null)continue;
+    int n=0;float value=0f;
+    for(FleetMemberAPI mem:ships.getMembersListCopy())if(SaleDockPlugin.sellable(mem)){n++;value+=mem.getBaseSellValue();}
+    if(n>0)out.add(new FleetSaleDock.Dock(m.getId(),placeOf(m).name,n,value,ly));
+   }
+  }catch(Throwable t){}
+  return out;
+ }
+ public FleetCommand.Place saleMarket(String fromId,float maxLY){
+  try{
+   MarketAPI from=fromId==null?null:Global.getSector().getEconomy().getMarket(fromId);if(from==null||from.getPrimaryEntity()==null)return null;
+   MarketAPI best=null;float bestLY=Float.MAX_VALUE;
+   for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
+    if(!friendly(m))continue;
+    com.fs.starfarer.api.campaign.econ.SubmarketAPI sub=m.getSubmarket(com.fs.starfarer.api.impl.campaign.ids.Submarkets.SUBMARKET_OPEN);
+    if(sub==null||sub.getCargo()==null||sub.getCargo().getMothballedShips()==null)continue;
+    float ly=m==from?0f:Misc.getDistanceLY(from.getPrimaryEntity(),m.getPrimaryEntity());
+    if(ly>maxLY||ly>=bestLY)continue;bestLY=ly;best=m;
+   }
+   return best==null?null:placeOf(best);
+  }catch(Throwable t){return null;}
+ }
+ public void ensureSaleDocks(boolean want){
+  try{
+   for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
+    boolean has=m.hasSubmarket(FleetSaleDock.SUBMARKET_ID);
+    if(want&&!has&&validBase(m))m.addSubmarket(FleetSaleDock.SUBMARKET_ID);
+    else if(!want&&has){FleetDataAPI ships=saleDockShips(m,false);if(ships==null||ships.getMembersListCopy().isEmpty())m.removeSubmarket(FleetSaleDock.SUBMARKET_ID);}// never remove a dock that still holds ships
+   }
+  }catch(Throwable t){}
+ }
+ public float saleCommission(){
+  try{Integer v=lunalib.lunaSettings.LunaSettings.getInt("legendary_hero_hulls","kete_fc_saleDockCommissionPct");if(v!=null)return Math.max(0,Math.min(100,v))/100f;}catch(Throwable ignored){}
+  return FleetSaleDock.DEFAULT_COMMISSION_PCT/100f;
+ }
  static boolean validBase(MarketAPI m){
   try{return baseCandidate(m)&&Misc.playerHasStorageAccess(m)&&Misc.getStorageCargo(m)!=null;}catch(Throwable t){return false;}
  }
@@ -454,7 +516,7 @@ final class FleetCommandWorld implements FleetCommand.World{
    return new FleetDoctrine.Threat(hostile/mine,n);
   }
   public FleetDoctrine.Condition condition(){
-   List<FleetMemberAPI> ms=members();if(ms.isEmpty())return FleetDoctrine.Condition.FINE;
+   List<FleetMemberAPI> ms=working();if(ms.isEmpty())return FleetDoctrine.Condition.FINE;
    float hull=0,cr=0;for(FleetMemberAPI m:ms){hull+=m.getStatus().getHullFraction();cr+=m.getRepairTracker().getCR();}
    CargoAPI cargo=fleet.getCargo();
    float supplies=cargo.getSupplies()/supplyTarget(fleet),fuel=cargo.getFuel()/fuelTarget(fleet);
@@ -482,11 +544,11 @@ final class FleetCommandWorld implements FleetCommand.World{
    CargoAPI cargo=fleet.getCargo();
    float supplyPrice=Global.getSettings().getCommoditySpec("supplies").getBasePrice()*1.3f,fuelPrice=Global.getSettings().getCommoditySpec("fuel").getBasePrice()*1.3f;
    float wantSupplies=Math.max(0,supplyTarget(fleet)-cargo.getSupplies()),wantFuel=Math.max(0,fuelTarget(fleet)-cargo.getFuel());
-   float repair=0;for(FleetMemberAPI m:members())repair+=(1f-m.getStatus().getHullFraction())*m.getBaseValue()*.1f+(m.getRepairTracker().getMaxCR()-m.getRepairTracker().getCR())*m.getBaseValue()*.05f;
+   float repair=0;for(FleetMemberAPI m:working())repair+=(1f-m.getStatus().getHullFraction())*m.getBaseValue()*.1f+(m.getRepairTracker().getMaxCR()-m.getRepairTracker().getCR())*m.getBaseValue()*.05f;
    float total=wantSupplies*supplyPrice+wantFuel*fuelPrice+repair;if(total<=0)return 0f;
    float share=Math.min(1f,maxCredits/total);
    cargo.addSupplies(wantSupplies*share);cargo.addFuel(wantFuel*share);
-   for(FleetMemberAPI m:members()){
+   for(FleetMemberAPI m:working()){
     m.getStatus().repairFraction(share);
     float max=m.getRepairTracker().getMaxCR(),cr=m.getRepairTracker().getCR();m.getRepairTracker().setCR(cr+(max-cr)*share);
    }
@@ -535,22 +597,26 @@ final class FleetCommandWorld implements FleetCommand.World{
     return SalvageEntity.generateSalvage(new Random(seed),1f,1f,1f,spec.getDropValue(),spec.getDropRandom());
    }catch(Throwable t){why[0]="it could not be salvaged";return null;}
   }
+  /** Cruisers and capitals are always worth recovering, whatever a mod prices them at. */
+  static boolean isLarge(FleetMemberAPI m){
+   try{com.fs.starfarer.api.combat.ShipAPI.HullSize hs=m.getHullSpec().getHullSize();return hs==com.fs.starfarer.api.combat.ShipAPI.HullSize.CRUISER||hs==com.fs.starfarer.api.combat.ShipAPI.HullSize.CAPITAL_SHIP;}catch(Throwable t){return false;}
+  }
   /** Takes the intact ships of a derelict into the fleet, once. Condition decides how many D-mods they come with. */
   private FleetCommand.Outcome recoverShips(SectorEntityToken e,List<ShipRecoverySpecial.PerShipData> hulls,List<String> held){
    e.getMemoryWithoutUpdate().set(DONE_KEY,true);// flagged first: the ships can only ever be taken once
    FleetCommand.Outcome o=new FleetCommand.Outcome(true,"",null);StringBuilder names=new StringBuilder(),scrap=new StringBuilder();List<String> decisions=new ArrayList<String>();int n=0,gone=0;
-   // An autonomous fleet weighs each ship against the ships it already has (held = ships it carries as stock, not counted).
-   float sif=0f;
-   if(held!=null){List<Float> values=new ArrayList<Float>();for(FleetMemberAPI m:fleet.getFleetData().getMembersListCopy())if(!m.isFighterWing()&&!held.contains(m.getId()))values.add(m.getBaseValue());sif=FleetSalvage.median(values);}
+   // An autonomous fleet weighs each ship by its value against your credits, its size and the recovery threshold (held != null).
+   float credits=0f;try{credits=Global.getSector().getPlayerFleet().getCargo().getCredits().get();}catch(Throwable ignored){}
+   float threshold=salvageThreshold(),share=salvageFundsShare();
    for(ShipRecoverySpecial.PerShipData d:hulls){
     ShipVariantAPI v=d.getVariant();if(v==null)continue;
     FleetMemberAPI member=Global.getFactory().createFleetMember(FleetMemberType.SHIP,v.clone());
     if(d.shipName!=null)member.setShipName(d.shipName);
-    float pristine=member.getBaseValue();
     int dmods=d.condition==null?2:d.condition==ShipRecoverySpecial.ShipCondition.PRISTINE?0:d.condition==ShipRecoverySpecial.ShipCondition.GOOD?1:d.condition==ShipRecoverySpecial.ShipCondition.AVERAGE?2:d.condition==ShipRecoverySpecial.ShipCondition.BATTERED?3:4;
     if(d.addDmods||dmods>0)try{com.fs.starfarer.api.impl.campaign.DModManager.addDMods(member,true,dmods,new Random(e.getId().hashCode()+n+gone));member.updateStats();}catch(Throwable ignored){}
-    String what=held==null||sif<=0f?FleetSalvage.STORE:FleetSalvage.decide(member.getBaseValue(),pristine,sif);
-    if(held!=null)decisions.add(FleetSalvage.describe(member.getShipName()+" ("+member.getHullSpec().getHullNameWithDashClass()+")",member.getBaseValue(),pristine,sif,what));
+    boolean large=isLarge(member);
+    String what=held==null?FleetSalvage.STORE:FleetSalvage.decide(member.getBaseValue(),credits,large,threshold,share);
+    if(held!=null)decisions.add(FleetSalvage.describe(member.getShipName()+" ("+member.getHullSpec().getHullNameWithDashClass()+")",member.getBaseValue(),credits,large,threshold,share,what));
     if(FleetSalvage.SCRAP.equals(what)){
      // Not worth a place in the hold: the hull stays, and the derelict is salvaged the way the game does it.
      gone++;scrap.append(scrap.length()==0?"":", ").append(member.getShipName()).append(" (").append(member.getHullSpec().getHullNameWithDashClass()).append(")");
@@ -781,6 +847,53 @@ final class FleetCommandWorld implements FleetCommand.World{
     if(per<=0f||cap<=0f)return 0f;
     return cap/per/2f*.75f;}catch(Throwable e){return 12f;}
   }
+  /** Ships aboard as Sale Dock cargo: they are left out of the fleet's condition and repairs, so a run never turns back or spends its purse over ships it is selling. */
+  static final String CARGO_SHIPS_KEY="$kete_fc_cargo_ships";
+  Set<String> cargoShips(){
+   Set<String> out=new HashSet<String>();
+   try{String v=fleet.getMemoryWithoutUpdate().getString(CARGO_SHIPS_KEY);if(v!=null)for(String id:v.split(","))if(!id.isEmpty())out.add(id);}catch(Throwable ignored){}
+   return out;
+  }
+  void cargoShips(Set<String> ids){
+   try{if(ids.isEmpty())fleet.getMemoryWithoutUpdate().unset(CARGO_SHIPS_KEY);else{StringBuilder sb=new StringBuilder();for(String id:ids)sb.append(sb.length()==0?"":",").append(id);fleet.getMemoryWithoutUpdate().set(CARGO_SHIPS_KEY,sb.toString());}}catch(Throwable ignored){}
+  }
+  /** The fleet's own ships: everything but Sale Dock cargo. */
+  List<FleetMemberAPI> working(){
+   Set<String> cargo=cargoShips();if(cargo.isEmpty())return members();
+   List<FleetMemberAPI> out=new ArrayList<FleetMemberAPI>();for(FleetMemberAPI m:members())if(!cargo.contains(m.getId()))out.add(m);return out;
+  }
+  public FleetCommand.ShipDrop collectShips(String marketId,int max){
+   FleetCommand.ShipDrop out=new FleetCommand.ShipDrop();
+   try{
+    MarketAPI m=marketId==null?null:Global.getSector().getEconomy().getMarket(marketId);
+    FleetDataAPI dock=saleDockShips(m,false);if(dock==null)return out;
+    FleetDataAPI data=fleet.getFleetData();Set<String> cargo=cargoShips();
+    for(FleetMemberAPI mem:dock.getMembersListCopy()){
+     if(out.ids.size()>=FleetSaleDock.take(max))break;
+     if(!SaleDockPlugin.sellable(mem))continue;
+     dock.removeFleetMember(mem);mem.getRepairTracker().setMothballed(true);data.addFleetMember(mem);
+     cargo.add(mem.getId());out.ids.add(mem.getId());out.names.add(mem.getShipName()+" ("+mem.getHullSpec().getHullName()+"-class)");out.credits+=mem.getBaseSellValue();
+    }
+    cargoShips(cargo);data.setSyncNeeded();
+   }catch(Throwable e){}
+   return out;
+  }
+  public FleetCommand.ShipDrop returnShips(String marketId,List<String> ids){
+   FleetCommand.ShipDrop out=new FleetCommand.ShipDrop();
+   try{
+    MarketAPI m=marketId==null?null:Global.getSector().getEconomy().getMarket(marketId);
+    if(m!=null&&!m.hasSubmarket(FleetSaleDock.SUBMARKET_ID)&&validBase(m))m.addSubmarket(FleetSaleDock.SUBMARKET_ID);
+    FleetDataAPI dock=saleDockShips(m,true);if(dock==null)return out;
+    FleetDataAPI data=fleet.getFleetData();Set<String> cargo=cargoShips();
+    for(FleetMemberAPI mem:data.getMembersListCopy()){
+     if(!ids.contains(mem.getId())||data.getMembersListCopy().size()<=1)continue;
+     data.removeFleetMember(mem);mem.getRepairTracker().setMothballed(true);dock.addFleetMember(mem);
+     cargo.remove(mem.getId());out.ids.add(mem.getId());out.names.add(mem.getShipName()+" ("+mem.getHullSpec().getHullName()+"-class)");
+    }
+    cargoShips(cargo);data.setSyncNeeded();
+   }catch(Throwable e){}
+   return out;
+  }
   public FleetCommand.ShipDrop unloadShips(String baseId,List<String> ids){
    FleetCommand.ShipDrop out=new FleetCommand.ShipDrop();
    try{
@@ -796,6 +909,7 @@ final class FleetCommandWorld implements FleetCommand.World{
      data.removeFleetMember(mem);mem.getRepairTracker().setMothballed(true);mb.addFleetMember(mem);
      out.ids.add(mem.getId());out.names.add(mem.getShipName()+" ("+mem.getHullSpec().getHullName()+"-class)");
     }
+    {Set<String> c=cargoShips();if(c.removeAll(out.ids))cargoShips(c);}
     data.setSyncNeeded();
    }catch(Throwable e){}
    return out;
@@ -822,6 +936,7 @@ final class FleetCommandWorld implements FleetCommand.World{
      data.removeFleetMember(mem);mem.getRepairTracker().setMothballed(true);stock.addFleetMember(mem);
      out.credits+=price;out.ids.add(mem.getId());out.names.add(mem.getShipName()+" ("+mem.getHullSpec().getHullName()+"-class)");
     }
+    {Set<String> c=cargoShips();if(c.removeAll(out.ids))cargoShips(c);}
     if(out.credits>0f&&cut<1f)Global.getSector().getPlayerFleet().getCargo().getCredits().add(out.credits*(1f-cut));
     out.where=where.getName();
     data.setSyncNeeded();
