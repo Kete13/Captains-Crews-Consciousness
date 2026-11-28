@@ -985,8 +985,8 @@
       "custom": {
         "source": "assets/hero_upgrades/individuals/silas_wren/needle_aurora_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_needle_ii.png",
-        "sourceSHA256": "d3618f45fc5271fb621236fcfd73a6967bb834b51f787d7d47cf0340fff9ed3d",
-        "spriteSHA256": "93261ad3a0c68a50a5d4f1a91adedecf0bfa842ac17818222ce2c385f05c4684",
+        "sourceSHA256": "7c2e4897e0301f726b24f2ed8b839b43e32ad0041042907c339fd582dae5c92e",
+        "spriteSHA256": "ee79f84118c3154588f3c3aaa131c3333542a7c886c2a047394006f4510c497f",
         "fixedRegionPixels": 6067
       }
     }
