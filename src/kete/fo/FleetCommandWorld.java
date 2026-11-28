@@ -616,7 +616,6 @@ final class FleetCommandWorld implements FleetCommand.World{
     if(d.addDmods||dmods>0)try{com.fs.starfarer.api.impl.campaign.DModManager.addDMods(member,true,dmods,new Random(e.getId().hashCode()+n+gone));member.updateStats();}catch(Throwable ignored){}
     boolean large=isLarge(member);
     String what=held==null?FleetSalvage.STORE:FleetSalvage.decide(member.getBaseValue(),credits,large,threshold,share);
-    if(held!=null)decisions.add(FleetSalvage.describe(member.getShipName()+" ("+member.getHullSpec().getHullNameWithDashClass()+")",member.getBaseValue(),credits,large,threshold,share,what));
     if(FleetSalvage.SCRAP.equals(what)){
      // Not worth a place in the hold: the hull stays, and the derelict is salvaged the way the game does it.
      gone++;scrap.append(scrap.length()==0?"":", ").append(member.getShipName()).append(" (").append(member.getHullSpec().getHullNameWithDashClass()).append(")");
@@ -632,7 +631,7 @@ final class FleetCommandWorld implements FleetCommand.World{
     decisions.add("Salvage of "+e.getName()+" (the game's own salvage, used for ships not worth carrying): "+(got!=null?"taken aboard: "+got+".":"not done because "+why[0]+"."));}
    if(n==0&&gone>0&&got==null){// nothing recovered and the game salvage was out of reach: leave the derelict as it was
     e.getMemoryWithoutUpdate().unset(DONE_KEY);e.getMemoryWithoutUpdate().set(SCOUTED_KEY,true);
-    FleetCommand.Outcome left=new FleetCommand.Outcome(false,"Scouted "+e.getName()+". Not worth recovering as a hull, and "+why[0]+", so it was left as it was.",null);left.decisions.addAll(decisions);left.decisions.add("The derelict "+e.getName()+" was left as it was, with nothing taken: every ship was below the bar for carrying and the game salvage could not be done. The fleet will not try it again.");
+    FleetCommand.Outcome left=new FleetCommand.Outcome(false,"Scouted "+e.getName()+". Not worth recovering as a hull, and "+why[0]+", so it was left as it was.",null);left.decisions.addAll(decisions);
     left.request=e.getName()+" in "+(e.getContainingLocation()==null||e.getContainingLocation().getName()==null?"deep space":e.getContainingLocation().getName())+" ("+why[0]+")";left.requestId=e.getId();
     return left;
    }

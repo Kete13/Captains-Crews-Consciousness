@@ -166,12 +166,9 @@ public class ExplorerFleetTests extends FleetCommandTests{
   FleetCommandTests.dealtWith.clear();
  }
  static void salvageRules(){
-  String l1=FleetSalvage.describe("Wolf",16000f,200000f,false,70000f,.5f,FleetSalvage.SCRAP),l2=FleetSalvage.describe("Onslaught",40000f,200000f,true,70000f,.5f,FleetSalvage.STORE),l3=FleetSalvage.describe("Medusa",80000f,1000000f,false,70000f,.5f,FleetSalvage.STORE),l4=FleetSalvage.describe("Lasher",15000f,20000f,false,70000f,.5f,FleetSalvage.STORE);
-  ok(l1.contains("worth 16000")&&l1.contains("50% of your credits is 100000")&&l1.contains("recovery threshold is 70000")&&l1.contains("not worth carrying")&&l1.contains("salvaged instead"),"the log line gives the values and why a small ship is salvaged");
-  ok(l2.contains("a cruiser or capital ship")&&l3.contains("worth at least the recovery threshold")&&l4.contains("worth more than 50% of your credits")&&l3.contains("base storage"),"and which rule recovered a ship");
-  ok(l1.contains("Rules:")&&l1.contains("Here:"),"each decision log states the rules as well as the numbers");
-  prep();Man sa=add("S");FleetCommand.Fleet sf=explorer(sa);FleetCommand.Outcome so=new FleetCommand.Outcome(true,"Recovered.",null);so.decisions.add(l1);so.decisions.add("Salvage of Hulk: taken aboard: 5 supplies.");FleetCommand.absorb(sf,so);
-  ok(said(sf,"Salvage decision for Wolf")&&said(sf,"Salvage of Hulk"),"every salvage decision goes into the fleet log as its own entry");
+  prep();Man sa=add("S");FleetCommand.Fleet sf=explorer(sa);FleetCommand.Outcome so=new FleetCommand.Outcome(true,"Recovered.",null);so.decisions.add("Salvage of Hulk: taken aboard: 5 supplies.");FleetCommand.absorb(sf,so);
+  ok(said(sf,"Salvage of Hulk"),"the game's own salvage of a derelict is still logged as an outcome");
+  ok(!AiVarietyTests.read("src/kete/fo/FleetCommandWorld.java").contains("FleetSalvage.describe")&&!AiVarietyTests.read("src/kete/fo/FleetSalvage.java").contains("Salvage decision for"),"the per-ship 'Salvage decision' explanations are no longer written to the fleet log");
   ok(FleetSalvage.decide(15000f,20000f,false,70000f,.5f).equals(FleetSalvage.STORE),"a ship worth more than half your credits is recovered, however small");
   ok(FleetSalvage.decide(10000f,20000f,false,70000f,.5f).equals(FleetSalvage.SCRAP),"exactly half your credits is not more than half: salvaged");
   ok(FleetSalvage.decide(30000f,200000f,true,70000f,.5f).equals(FleetSalvage.STORE),"cruisers and capitals are always recovered");

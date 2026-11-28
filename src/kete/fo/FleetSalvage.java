@@ -32,15 +32,6 @@ public final class FleetSalvage{
   if(s>=threshold)return "worth at least the recovery threshold";
   return null;
  }
- /** The fleet log entry saying exactly how a ship was weighed: the numbers, the rules, which rule applied and what was done. */
- public static String describe(String ship,float s,float credits,boolean large,float threshold,float fundsShare,String decision){
-  String why=reason(s,credits,large,threshold,fundsShare);
-  String verdict=STORE.equals(decision)?"recovered for base storage":SELL.equals(decision)?"recovered to sell":"not recovered, salvaged instead";
-  String funds=fundsShare>0f?pct(fundsShare)+" of your credits is "+Math.round(credits*fundsShare):"the credits rule is off";
-  return "Salvage decision for "+ship+": worth "+Math.round(s)+" now; "+funds+"; recovery threshold is "+Math.round(threshold)+"; "+(large?"cruiser or capital":"smaller than a cruiser")+"."
-   +" Rules: worth more than "+(fundsShare>0f?pct(fundsShare):"a share")+" of your credits, or a cruiser or capital, or worth at least the threshold, means recover it for base storage; otherwise leave the hull and salvage the derelict the way the game does."
-   +" Here: "+(why==null?"none of those apply, so it is not worth carrying":why)+" ("+verdict+").";
- }
  static String pct(float share){return Math.round(share*100f)+"%";}
  /** Median of the values; 0 for none. */
  public static float median(List<Float> values){
