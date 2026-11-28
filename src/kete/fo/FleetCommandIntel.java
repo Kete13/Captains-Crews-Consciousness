@@ -84,7 +84,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
  /** A line of fleet text with its dates and times (and how long ago they were) picked out in the highlight colour. */
  static void dated(TooltipMakerAPI t,String text,float pad,Color color,String... stamps){
   List<String> hs=new ArrayList<String>();for(String x:stamps)if(x!=null&&!x.isEmpty()&&text.contains(x)&&!hs.contains(x))hs.add(x);
-  if(hs.isEmpty())t.addPara(text,color,pad);else t.addPara(text,pad,color,Misc.getHighlightColor(),hs.toArray(new String[0]));
+  LabelAPI l=t.addPara(text,color,pad);if(!hs.isEmpty()){l.setHighlightColor(Misc.getHighlightColor());l.setHighlight(hs.toArray(new String[0]));}
  }
  static String age(float days){
   if(days<0.05f)return "just now";if(days<1.5f)return "1 day ago";return (int)Math.round(days)+" days ago";
