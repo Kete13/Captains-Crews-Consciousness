@@ -11,3 +11,7 @@ Validation: all 36 upgrade asset checks pass, including exact protected hardware
 Version remains unchanged under the pending combined release plan. Projects tools were unavailable; no status was edited.
 
 Master edit prompt: restore the original approved Needle II concept's forked prow, hooked side blades and sharp violet edges around a fixed Aurora mechanical layout, with no extra decorative weapon sockets and a transparent top-down sprite. Built-in image editing produced the master; the repository preparation pipeline registers the game sprite to the inherited hardware.
+
+## Expanded geometry follow-up (#141)
+
+The native-canvas compromise above is superseded. Needle II now uses a 160 × 336 canvas and private Aurora-stat frame, retaining its existing skin ID. See `Expanded_Needle_And_Hull_Names.md`.

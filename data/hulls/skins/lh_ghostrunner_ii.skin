@@ -7,7 +7,7 @@
   ],
   "baseHullId": "conquest",
   "skinHullId": "lh_ghostrunner_ii",
-  "hullName": "Ghostrunner II",
+  "hullName": "Blockade Conquest",
   "descriptionId": "lh_ghostrunner_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_ghostrunner_ii.png",
   "incompatibleWithBaseHull": true,

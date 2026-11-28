@@ -7,7 +7,7 @@
   ],
   "baseHullId": "dominator",
   "skinHullId": "lh_saint_of_ashes_iii",
-  "hullName": "Saint of Ashes III",
+  "hullName": "Ashen Dominator",
   "descriptionId": "lh_saint_of_ashes_iii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_saint_of_ashes_iii.png",
   "incompatibleWithBaseHull": true,

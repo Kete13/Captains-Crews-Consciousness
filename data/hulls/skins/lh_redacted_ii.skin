@@ -7,7 +7,7 @@
   ],
   "baseHullId": "medusa",
   "skinHullId": "lh_redacted_ii",
-  "hullName": "Redacted II",
+  "hullName": "Infiltrator Medusa",
   "descriptionId": "lh_redacted_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_redacted_ii.png",
   "incompatibleWithBaseHull": true,

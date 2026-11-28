@@ -5,9 +5,9 @@
     "lh_spatial_instability",
     "lh_ship_of_legend"
   ],
-  "baseHullId": "aurora",
+  "baseHullId": "ccc_needle_ii_frame",
   "skinHullId": "lh_needle_ii",
-  "hullName": "Needle II",
+  "hullName": "Spatial Aurora",
   "descriptionId": "lh_needle_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_needle_ii.png",
   "incompatibleWithBaseHull": true,

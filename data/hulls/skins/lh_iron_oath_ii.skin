@@ -7,7 +7,7 @@
   ],
   "baseHullId": "legion",
   "skinHullId": "lh_iron_oath_ii",
-  "hullName": "Iron Oath II",
+  "hullName": "Veteran Legion",
   "descriptionId": "lh_iron_oath_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_iron_oath_ii.png",
   "incompatibleWithBaseHull": true,

@@ -7,7 +7,7 @@
   ],
   "baseHullId": "dominator",
   "skinHullId": "lh_last_bastion_iii",
-  "hullName": "Last Bastion III",
+  "hullName": "Bastion Dominator",
   "descriptionId": "lh_last_bastion_iii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_last_bastion_iii.png",
   "incompatibleWithBaseHull": true,

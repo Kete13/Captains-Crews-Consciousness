@@ -7,7 +7,7 @@
   ],
   "baseHullId": "dominator",
   "skinHullId": "lh_undertow_ii",
-  "hullName": "Undertow II",
+  "hullName": "Siege Dominator",
   "descriptionId": "lh_undertow_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_undertow_ii.png",
   "incompatibleWithBaseHull": true,

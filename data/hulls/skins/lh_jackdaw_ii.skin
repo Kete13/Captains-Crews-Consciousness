@@ -8,7 +8,7 @@
   ],
   "baseHullId": "fury",
   "skinHullId": "lh_jackdaw_ii",
-  "hullName": "Jackdaw II",
+  "hullName": "Crow Fury",
   "descriptionId": "lh_jackdaw_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_jackdaw_ii.png",
   "incompatibleWithBaseHull": true,

@@ -7,7 +7,7 @@
   ],
   "baseHullId": "doom",
   "skinHullId": "lh_last_witness_ii",
-  "hullName": "The Last Witness II",
+  "hullName": "Mnemonic Doom",
   "descriptionId": "lh_last_witness_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_last_witness_ii.png",
   "incompatibleWithBaseHull": true,

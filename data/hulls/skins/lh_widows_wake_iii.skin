@@ -7,7 +7,7 @@
   ],
   "baseHullId": "aurora",
   "skinHullId": "lh_widows_wake_iii",
-  "hullName": "Widow's Wake III",
+  "hullName": "Custom Aurora",
   "descriptionId": "lh_widows_wake_iii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_widows_wake_iii.png",
   "incompatibleWithBaseHull": true,

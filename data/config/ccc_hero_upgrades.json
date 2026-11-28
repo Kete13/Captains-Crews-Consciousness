@@ -28,7 +28,8 @@
         "spriteSHA256": "25b842fa5735e5a5d6098fa19dec3ef539043f2eaa6e3fb9ec4742786c077597",
         "fixedRegionPixels": 17091
       }
-    }
+    },
+    "hullClassName": "Ledger Odyssey"
   },
   {
     "captainIndex": 30,
@@ -59,7 +60,8 @@
         "spriteSHA256": "568e4467d871b3bb4c21992d821d3d90cde55508fe856bb9db994362a673e7c2",
         "fixedRegionPixels": 3137
       }
-    }
+    },
+    "hullClassName": "Infiltrator Medusa"
   },
   {
     "captainIndex": 30,
@@ -90,7 +92,8 @@
         "spriteSHA256": "379e5fe1cf6016d2275799addb6c1a6bb39d54a0747d0a1b177683df9314afa4",
         "fixedRegionPixels": 8803
       }
-    }
+    },
+    "hullClassName": "Infiltrator Fury"
   },
   {
     "captainIndex": 31,
@@ -121,7 +124,8 @@
         "spriteSHA256": "1a18f07e2d9385a365784642e356b123cbe6789768bc796bdbd8639165a1c1ec",
         "fixedRegionPixels": 3622
       }
-    }
+    },
+    "hullClassName": "Collection Hammerhead"
   },
   {
     "captainIndex": 31,
@@ -152,7 +156,8 @@
         "spriteSHA256": "4054ee0ab6037ca6c4dc16fd8e91a518b804583365f8d23a878a1a4840c7f75f",
         "fixedRegionPixels": 7742
       }
-    }
+    },
+    "hullClassName": "Collection Eagle"
   },
   {
     "captainIndex": 32,
@@ -183,7 +188,8 @@
         "spriteSHA256": "12d006b9f6a0641b27bb08cef06df5a4e032f5d745fb91caa10f1e83fe336c3f",
         "fixedRegionPixels": 23558
       }
-    }
+    },
+    "hullClassName": "Veteran Legion"
   },
   {
     "captainIndex": 33,
@@ -214,7 +220,8 @@
         "spriteSHA256": "e8cd84e1dfe1b2467301d17ea45f64c664e3c646f647c3908f476012021b47f9",
         "fixedRegionPixels": 4223
       }
-    }
+    },
+    "hullClassName": "Bastion Enforcer"
   },
   {
     "captainIndex": 33,
@@ -245,7 +252,8 @@
         "spriteSHA256": "1ef353292feb30c45d1a488b20d30dbac2811f2d4e5baa9c3c23b61622e6e14e",
         "fixedRegionPixels": 12160
       }
-    }
+    },
+    "hullClassName": "Bastion Dominator"
   },
   {
     "captainIndex": 34,
@@ -276,7 +284,8 @@
         "spriteSHA256": "a28447e52b8b4f613c15d7cc23f70afcfee2b404e7431fee441f11d92cca8857",
         "fixedRegionPixels": 5905
       }
-    }
+    },
+    "hullClassName": "Counterstrike Heron"
   },
   {
     "captainIndex": 35,
@@ -307,7 +316,8 @@
         "spriteSHA256": "322fb6922b38061752d1abb83e26f5dbe54ff9e439944d8190fb02940a227ada",
         "fixedRegionPixels": 17415
       }
-    }
+    },
+    "hullClassName": "Blockade Conquest"
   },
   {
     "captainIndex": 36,
@@ -338,7 +348,8 @@
         "spriteSHA256": "a2c0bfe3dda6153262e485313904382e6d4085b7eeb377cb8ae0afb98be7018b",
         "fixedRegionPixels": 4561
       }
-    }
+    },
+    "hullClassName": "Concealed Venture"
   },
   {
     "captainIndex": 37,
@@ -369,7 +380,8 @@
         "spriteSHA256": "ff926fa77394981af83713c38c7b609b04dccdc6a9dd196783fa7a439013559d",
         "fixedRegionPixels": 7440
       }
-    }
+    },
+    "hullClassName": "Courier Falcon"
   },
   {
     "captainIndex": 38,
@@ -400,7 +412,8 @@
         "spriteSHA256": "6b6ff3bc0a976a22165de796f628e616a97a7adf6157b707a99806cb5c44a8bc",
         "fixedRegionPixels": 4058
       }
-    }
+    },
+    "hullClassName": "Network Colossus"
   },
   {
     "captainIndex": 39,
@@ -431,7 +444,8 @@
         "spriteSHA256": "22cf0ee426b8001d193dfb88fafb740f6afb89375218e515f2ec04e1d659c357",
         "fixedRegionPixels": 17091
       }
-    }
+    },
+    "hullClassName": "Resonant Odyssey"
   },
   {
     "captainIndex": 40,
@@ -462,7 +476,8 @@
         "spriteSHA256": "c986b442e2fe6fe3ba58d05a678100d0aed67ba6791daa7fcfba0e32dd02d167",
         "fixedRegionPixels": 7742
       }
-    }
+    },
+    "hullClassName": "Linked Eagle"
   },
   {
     "captainIndex": 41,
@@ -493,7 +508,8 @@
         "spriteSHA256": "9ee2ea5f3cacbb1df6cd7901ad676eb9c8723eb9dae6ecb64c5f75244b04d345",
         "fixedRegionPixels": 17415
       }
-    }
+    },
+    "hullClassName": "Gallows Conquest"
   },
   {
     "captainIndex": 42,
@@ -524,7 +540,8 @@
         "spriteSHA256": "d6cbb292040f5a74ca7b07e5b7d9e78d99bc7b6e7b5f58ff973b17d737e75956",
         "fixedRegionPixels": 8803
       }
-    }
+    },
+    "hullClassName": "Crow Fury"
   },
   {
     "captainIndex": 43,
@@ -555,7 +572,8 @@
         "spriteSHA256": "8ecd273cd0ab0f522d0e4473cbb9b191c4c7defad6d29b896c3730a6044f2785",
         "fixedRegionPixels": 7440
       }
-    }
+    },
+    "hullClassName": "Crow Falcon"
   },
   {
     "captainIndex": 44,
@@ -586,7 +604,8 @@
         "spriteSHA256": "cd1745765bf76531d5b56c384ed630d913f62a4dafec9eacbf3f38fa6a9840c3",
         "fixedRegionPixels": 8803
       }
-    }
+    },
+    "hullClassName": "Crow Fury"
   },
   {
     "captainIndex": 45,
@@ -617,7 +636,8 @@
         "spriteSHA256": "b03bcc66192d802b1e666bdef885fd99b47171559230cbf5fa0360edc1c00290",
         "fixedRegionPixels": 7440
       }
-    }
+    },
+    "hullClassName": "Crow Falcon"
   },
   {
     "captainIndex": 7,
@@ -648,7 +668,8 @@
         "spriteSHA256": "69b0f1be07585bb2d8004526273f105feeca13629faeb3e264ca93c5df5a0d16",
         "fixedRegionPixels": 8803
       }
-    }
+    },
+    "hullClassName": "Tracker Fury"
   },
   {
     "captainIndex": 8,
@@ -679,7 +700,8 @@
         "spriteSHA256": "5ce9ea5bcdefb6a7fc4676747a4e7ba1cf9bc920823225e056f69a172c28f758",
         "fixedRegionPixels": 9763
       }
-    }
+    },
+    "hullClassName": "Marksman Champion"
   },
   {
     "captainIndex": 1,
@@ -710,7 +732,8 @@
         "spriteSHA256": "635393a4c4495d16757e61dea6eb316e2dfffe1a3903c2635e0e3893c6a225b4",
         "fixedRegionPixels": 3137
       }
-    }
+    },
+    "hullClassName": "Custom Medusa"
   },
   {
     "captainIndex": 1,
@@ -741,7 +764,8 @@
         "spriteSHA256": "4adb04a642680fc23e37c5e674084074abfb0dfd66aa857f63b96deb443d75c6",
         "fixedRegionPixels": 6067
       }
-    }
+    },
+    "hullClassName": "Custom Aurora"
   },
   {
     "captainIndex": 2,
@@ -772,7 +796,8 @@
         "spriteSHA256": "4cac27c1e8305488c138195d6bc76ce4012678d23b9cf2a31eac372d3ac43f29",
         "fixedRegionPixels": 7742
       }
-    }
+    },
+    "hullClassName": "Mercenary Eagle"
   },
   {
     "captainIndex": 6,
@@ -803,7 +828,8 @@
         "spriteSHA256": "b1a1a19f1b046fcbac0d89ec4e9fc3fe3dd03859a1d0212d63e47fc2ad6eef1a",
         "fixedRegionPixels": 6067
       }
-    }
+    },
+    "hullClassName": "Prototype Aurora"
   },
   {
     "captainIndex": 18,
@@ -834,7 +860,8 @@
         "spriteSHA256": "69593af3ff19b7f77c67a5e9a3e8840cb9b3e112d90721b14be5af2d17b8f5f9",
         "fixedRegionPixels": 4693
       }
-    }
+    },
+    "hullClassName": "Executioner Harbinger"
   },
   {
     "captainIndex": 18,
@@ -865,7 +892,8 @@
         "spriteSHA256": "d837d3f0a949ba364b653060c4a93b95fa6f2a13034a83f02e8fa212f54190f9",
         "fixedRegionPixels": 12860
       }
-    }
+    },
+    "hullClassName": "Executioner Doom"
   },
   {
     "captainIndex": 19,
@@ -896,7 +924,8 @@
         "spriteSHA256": "a12b8c3305961210dcf6ccbb2b95cf39f1a421a1f05a096fd090960e266dac5b",
         "fixedRegionPixels": 8803
       }
-    }
+    },
+    "hullClassName": "Capacitor Fury"
   },
   {
     "captainIndex": 20,
@@ -927,7 +956,8 @@
         "spriteSHA256": "103f90038babab35a9203408822f1e53c522509a02b9816cf13176154621628c",
         "fixedRegionPixels": 12160
       }
-    }
+    },
+    "hullClassName": "Siege Dominator"
   },
   {
     "captainIndex": 21,
@@ -958,7 +988,8 @@
         "spriteSHA256": "235fa7adc506feb4b47e1dc40adbd0d00cd4f569673abbdd984efa693ad3af1f",
         "fixedRegionPixels": 7742
       }
-    }
+    },
+    "hullClassName": "Survivor Eagle"
   },
   {
     "captainIndex": 22,
@@ -971,8 +1002,8 @@
     "shipName": "Needle II",
     "variantId": "lh_needle_ii_Hull",
     "size": [
-      128,
-      280
+      160,
+      336
     ],
     "assets": {
       "paintjob": {
@@ -986,10 +1017,16 @@
         "source": "assets/hero_upgrades/individuals/silas_wren/needle_aurora_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_needle_ii.png",
         "sourceSHA256": "ad9ac409e05327a020560af742d8a79e2b4a4d2b083a04b97a02ee7583b1328e",
-        "spriteSHA256": "268c3bde8f801b643146b78f5c565b49a7be3415260f8df7fcfd0e5bc202ed1c",
+        "spriteSHA256": "ed0c8c088383e6c08659f28c32ccc8d0ac4d88f2c463f1fea5165feef0934d93",
         "fixedRegionPixels": 6067
       }
-    }
+    },
+    "geometryHullId": "ccc_needle_ii_frame",
+    "hardwareOffset": [
+      16,
+      52
+    ],
+    "hullClassName": "Spatial Aurora"
   },
   {
     "captainIndex": 24,
@@ -1020,7 +1057,8 @@
         "spriteSHA256": "ee5f1fb8e524f8c0946163c2cb58543628d54fbf3975e23eadebc999cfaa282f",
         "fixedRegionPixels": 12860
       }
-    }
+    },
+    "hullClassName": "Mnemonic Doom"
   },
   {
     "captainIndex": 27,
@@ -1051,7 +1089,8 @@
         "spriteSHA256": "19d4db80f65e3cdd70837a60e1fa70a75ab4ee61f6d6323198f0f32c3c5876c0",
         "fixedRegionPixels": 8803
       }
-    }
+    },
+    "hullClassName": "Signal-Hunter Fury"
   },
   {
     "captainIndex": 28,
@@ -1082,7 +1121,8 @@
         "spriteSHA256": "79c2cf726bf0fd0b4aa8efab0669cd536f96e11c8a32c32d8d9df1823e3ee454",
         "fixedRegionPixels": 4223
       }
-    }
+    },
+    "hullClassName": "Ashen Enforcer"
   },
   {
     "captainIndex": 28,
@@ -1113,6 +1153,7 @@
         "spriteSHA256": "fc418503e53ac07d143ebd0036e6f6245fb2ba2f69716f5b54f9fc4cc3a6cdcf",
         "fixedRegionPixels": 12160
       }
-    }
+    },
+    "hullClassName": "Ashen Dominator"
   }
 ]

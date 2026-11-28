@@ -7,7 +7,7 @@
   ],
   "baseHullId": "hammerhead",
   "skinHullId": "lh_final_notice_ii",
-  "hullName": "Final Notice II",
+  "hullName": "Collection Hammerhead",
   "descriptionId": "lh_final_notice_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_final_notice_ii.png",
   "incompatibleWithBaseHull": true,

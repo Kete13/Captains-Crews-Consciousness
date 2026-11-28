@@ -8,7 +8,7 @@
   ],
   "baseHullId": "champion",
   "skinHullId": "lh_headsman_ii",
-  "hullName": "Headsman II",
+  "hullName": "Marksman Champion",
   "descriptionId": "lh_headsman_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_headsman_ii.png",
   "incompatibleWithBaseHull": true,
