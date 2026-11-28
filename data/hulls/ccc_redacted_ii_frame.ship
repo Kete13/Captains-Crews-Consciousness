@@ -1,0 +1,349 @@
+{
+  "bounds": [
+    68.58,
+    7.46,
+    68.58,
+    -6.54,
+    57.08,
+    -18.04,
+    44.58,
+    -22.54,
+    52.58,
+    -25.54,
+    52.58,
+    -28.54,
+    50.58,
+    -29.54,
+    52.58,
+    -30.54,
+    52.58,
+    -33.54,
+    39.58,
+    -38.54,
+    43.08,
+    -41.04,
+    49.58,
+    -40.54,
+    45.58,
+    -46.54,
+    36.08,
+    -55.04,
+    8.08,
+    -68.04,
+    6.58,
+    -66.54,
+    8.58,
+    -63.54,
+    2.08,
+    -56.04,
+    -5.92,
+    -68.04,
+    -7.92,
+    -63.04,
+    -12.92,
+    -64.04,
+    -25.92,
+    -61.04,
+    -46.92,
+    -47.04,
+    -48.42,
+    -44.54,
+    -44.42,
+    -43.54,
+    -49.42,
+    -41.54,
+    -49.42,
+    -35.54,
+    -40.42,
+    -30.54,
+    -48.92,
+    -31.04,
+    -56.92,
+    -28.04,
+    -62.42,
+    -23.54,
+    -60.42,
+    -21.54,
+    -59.42,
+    -10.54,
+    -57.42,
+    -9.54,
+    -59.42,
+    -8.54,
+    -60.42,
+    9.46,
+    -58.42,
+    11.46,
+    -60.42,
+    23.46,
+    -62.42,
+    25.46,
+    -50.92,
+    31.96,
+    -40.42,
+    32.46,
+    -49.42,
+    37.46,
+    -49.42,
+    42.46,
+    -43.42,
+    45.46,
+    -48.42,
+    47.46,
+    -25.92,
+    62.96,
+    -11.92,
+    65.96,
+    -7.92,
+    64.96,
+    -5.92,
+    69.96,
+    2.08,
+    57.96,
+    8.58,
+    65.46,
+    6.58,
+    69.46,
+    8.08,
+    69.96,
+    40.08,
+    53.96,
+    49.58,
+    42.46,
+    43.08,
+    42.96,
+    39.58,
+    40.46,
+    44.08,
+    36.96,
+    48.08,
+    37.96,
+    52.58,
+    34.46,
+    52.58,
+    27.46,
+    46.58,
+    23.46,
+    57.08,
+    19.96
+  ],
+  "center": [
+    73.46,
+    66.919
+  ],
+  "collisionRadius": 73,
+  "coversColor": "255,255,255,255",
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 64,
+      "location": [
+        -49.765,
+        41.683
+      ],
+      "style": "HIGH_TECH",
+      "width": 12
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 64,
+      "location": [
+        -50.843,
+        -40.852
+      ],
+      "style": "HIGH_TECH",
+      "width": 12
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 32,
+      "location": [
+        -62.703,
+        24.698
+      ],
+      "style": "HIGH_TECH",
+      "width": 8
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 32,
+      "location": [
+        -61.555,
+        17.445
+      ],
+      "style": "HIGH_TECH",
+      "width": 8
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 32,
+      "location": [
+        -61.256,
+        -15.463
+      ],
+      "style": "HIGH_TECH",
+      "width": 8
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 32,
+      "location": [
+        -62.457,
+        -22.894
+      ],
+      "style": "HIGH_TECH",
+      "width": 8
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 64,
+      "location": [
+        -60.054,
+        5.768
+      ],
+      "style": "HIGH_TECH",
+      "width": 12
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 64,
+      "location": [
+        -60.054,
+        -3.786
+      ],
+      "style": "HIGH_TECH",
+      "width": 12
+    }
+  ],
+  "height": 139,
+  "hullId": "ccc_redacted_ii_frame",
+  "hullName": "Infiltrator Medusa",
+  "hullSize": "DESTROYER",
+  "shieldCenter": [
+    -0.0,
+    0.0
+  ],
+  "shieldRadius": 110,
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_redacted_ii.png",
+  "style": "HIGH_TECH",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 120,
+      "arc": 210,
+      "id": "WS 001",
+      "locations": [
+        -19.036,
+        50.129
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 60,
+      "arc": 210,
+      "id": "WS 002",
+      "locations": [
+        18.016,
+        47.58
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": -60,
+      "arc": 210,
+      "id": "WS 003",
+      "locations": [
+        18.171,
+        -47.573
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 240,
+      "arc": 210,
+      "id": "WS 004",
+      "locations": [
+        -18.908,
+        -49.289
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 180,
+      "arc": 150,
+      "id": "WS 005",
+      "locations": [
+        -29.061,
+        0.46
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 45,
+      "arc": 150,
+      "id": "WS 006",
+      "locations": [
+        0.026,
+        24.971
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "ENERGY"
+    },
+    {
+      "angle": -45,
+      "arc": 150,
+      "id": "WS 007",
+      "locations": [
+        0.046,
+        -24.974
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 008",
+      "locations": [
+        42.646,
+        30.53
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "UNIVERSAL"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 009",
+      "locations": [
+        42.539,
+        -30.307
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "UNIVERSAL"
+    }
+  ],
+  "width": 146
+}

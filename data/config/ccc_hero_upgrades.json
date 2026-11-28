@@ -9,9 +9,10 @@
     "originalHeroId": "lh_black_ledger",
     "shipName": "Black Ledger II",
     "variantId": "lh_black_ledger_ii_Hull",
+    "hullClassName": "Ledger Odyssey",
     "size": [
-      168,
-      400
+      162,
+      388
     ],
     "assets": {
       "paintjob": {
@@ -25,11 +26,12 @@
         "source": "assets/hero_upgrades/black_ledger/black_ledger_odyssey_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_black_ledger_ii.png",
         "sourceSHA256": "4e3ae070106b1b38fc310081b3df9e63be865ed5eecbaa7c1f73e97635212678",
-        "spriteSHA256": "25b842fa5735e5a5d6098fa19dec3ef539043f2eaa6e3fb9ec4742786c077597",
-        "fixedRegionPixels": 17091
+        "spriteSHA256": "0891cb5f1993284444175c399f20a031acc16a24cabf373cdbb84464eb42981b",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Ledger Odyssey"
+    "geometryHullId": "ccc_black_ledger_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 30,
@@ -41,9 +43,10 @@
     "originalHeroId": "lh_redacted",
     "shipName": "Redacted II",
     "variantId": "lh_redacted_ii_Hull",
+    "hullClassName": "Infiltrator Medusa",
     "size": [
-      134,
-      138
+      146,
+      139
     ],
     "assets": {
       "paintjob": {
@@ -57,11 +60,12 @@
         "source": "assets/hero_upgrades/black_ledger/redacted_medusa_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_redacted_ii.png",
         "sourceSHA256": "1d9ee1fc05ba5602909de83df1651ec10bf030eafd9a1287060f83c3e4c13bc1",
-        "spriteSHA256": "568e4467d871b3bb4c21992d821d3d90cde55508fe856bb9db994362a673e7c2",
-        "fixedRegionPixels": 3137
+        "spriteSHA256": "66fdb41be8d1275c8b33cd31555d759405d7f8128274eae0b24a5119a7fb05a6",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Infiltrator Medusa"
+    "geometryHullId": "ccc_redacted_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 30,
@@ -73,9 +77,10 @@
     "originalHeroId": "lh_redacted",
     "shipName": "Redacted III",
     "variantId": "lh_redacted_iii_Hull",
+    "hullClassName": "Infiltrator Fury",
     "size": [
-      140,
-      230
+      147,
+      233
     ],
     "assets": {
       "paintjob": {
@@ -89,11 +94,12 @@
         "source": "assets/hero_upgrades/black_ledger/redacted_fury_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_redacted_iii.png",
         "sourceSHA256": "2864e040d2f05d2ec30fb282f5bacbfcef266ff33aa9cdc1919c5bed8b93720b",
-        "spriteSHA256": "379e5fe1cf6016d2275799addb6c1a6bb39d54a0747d0a1b177683df9314afa4",
-        "fixedRegionPixels": 8803
+        "spriteSHA256": "8431853fb73ada9a4f87ecba58a1312ee5ac34cb83f42581f821f12dcc5ee0bd",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Infiltrator Fury"
+    "geometryHullId": "ccc_redacted_iii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 31,
@@ -105,9 +111,10 @@
     "originalHeroId": "lh_final_notice",
     "shipName": "Final Notice II",
     "variantId": "lh_final_notice_ii_Hull",
+    "hullClassName": "Collection Hammerhead",
     "size": [
-      108,
-      164
+      109,
+      166
     ],
     "assets": {
       "paintjob": {
@@ -121,11 +128,12 @@
         "source": "assets/hero_upgrades/black_ledger/final_notice_hammerhead_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_final_notice_ii.png",
         "sourceSHA256": "31fc3f8713985f24617852fc931046aaf7a924aae09639d6c5091993fa4aadd4",
-        "spriteSHA256": "1a18f07e2d9385a365784642e356b123cbe6789768bc796bdbd8639165a1c1ec",
-        "fixedRegionPixels": 3622
+        "spriteSHA256": "3f299fc801644399da4c95f2e7e0607c6ea5fbf9d801887a71fdf6976ef4b99b",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Collection Hammerhead"
+    "geometryHullId": "ccc_final_notice_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 31,
@@ -137,9 +145,10 @@
     "originalHeroId": "lh_final_notice",
     "shipName": "Final Notice III",
     "variantId": "lh_final_notice_iii_Hull",
+    "hullClassName": "Collection Eagle",
     "size": [
-      168,
-      218
+      162,
+      207
     ],
     "assets": {
       "paintjob": {
@@ -153,11 +162,12 @@
         "source": "assets/hero_upgrades/black_ledger/final_notice_eagle_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_final_notice_iii.png",
         "sourceSHA256": "da260400c22add9696b82e16ea183ba25065a2b6ff8ca9e40baedfda2eec0949",
-        "spriteSHA256": "4054ee0ab6037ca6c4dc16fd8e91a518b804583365f8d23a878a1a4840c7f75f",
-        "fixedRegionPixels": 7742
+        "spriteSHA256": "a4fd36c3f0d1b7aac3948c63a94717c379349be01df673348d9247b3f68c56ef",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Collection Eagle"
+    "geometryHullId": "ccc_final_notice_iii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 32,
@@ -169,9 +179,10 @@
     "originalHeroId": "lh_iron_oath",
     "shipName": "Iron Oath II",
     "variantId": "lh_iron_oath_ii_Hull",
+    "hullClassName": "Veteran Legion",
     "size": [
-      300,
-      308
+      294,
+      296
     ],
     "assets": {
       "paintjob": {
@@ -185,11 +196,12 @@
         "source": "assets/hero_upgrades/ironbound/iron_oath_legion_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_iron_oath_ii.png",
         "sourceSHA256": "153bcfc4380a0a9ddc4c726837e09e67544d970876a6d84624276eac7d1cafd8",
-        "spriteSHA256": "12d006b9f6a0641b27bb08cef06df5a4e032f5d745fb91caa10f1e83fe336c3f",
-        "fixedRegionPixels": 23558
+        "spriteSHA256": "1571507dbb4b5f7bf3699fdf6c3f6de56762ab9ff0bda38c6fb296002d16d035",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Veteran Legion"
+    "geometryHullId": "ccc_iron_oath_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 33,
@@ -201,9 +213,10 @@
     "originalHeroId": "lh_last_bastion",
     "shipName": "Last Bastion II",
     "variantId": "lh_last_bastion_ii_Hull",
+    "hullClassName": "Bastion Enforcer",
     "size": [
-      136,
-      136
+      151,
+      141
     ],
     "assets": {
       "paintjob": {
@@ -217,11 +230,12 @@
         "source": "assets/hero_upgrades/ironbound/last_bastion_enforcer_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_last_bastion_ii.png",
         "sourceSHA256": "7130ceba58728f7b2dc8814a4a05a95997de6a9fe4bc5c06f412c242930c3561",
-        "spriteSHA256": "e8cd84e1dfe1b2467301d17ea45f64c664e3c646f647c3908f476012021b47f9",
-        "fixedRegionPixels": 4223
+        "spriteSHA256": "aeecbb6b90574050ae799631779784dbb8f70e6199b7d74c7d80074f6047ee8b",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Bastion Enforcer"
+    "geometryHullId": "ccc_last_bastion_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 33,
@@ -233,9 +247,10 @@
     "originalHeroId": "lh_last_bastion",
     "shipName": "Last Bastion III",
     "variantId": "lh_last_bastion_iii_Hull",
+    "hullClassName": "Bastion Dominator",
     "size": [
-      220,
-      180
+      215,
+      177
     ],
     "assets": {
       "paintjob": {
@@ -249,11 +264,12 @@
         "source": "assets/hero_upgrades/ironbound/last_bastion_dominator_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_last_bastion_iii.png",
         "sourceSHA256": "fa6ba0fdbd98a57279a1b5b76bbacdde22a4b819d7103c356afc710bdd28d9a7",
-        "spriteSHA256": "1ef353292feb30c45d1a488b20d30dbac2811f2d4e5baa9c3c23b61622e6e14e",
-        "fixedRegionPixels": 12160
+        "spriteSHA256": "430f3f7e048848f7ceed5059e010ca0ee84e38ea3725868afeaa0a526c191d9e",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Bastion Dominator"
+    "geometryHullId": "ccc_last_bastion_iii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 34,
@@ -265,9 +281,10 @@
     "originalHeroId": "lh_broken_spear",
     "shipName": "Broken Spear II",
     "variantId": "lh_broken_spear_ii_Hull",
+    "hullClassName": "Counterstrike Heron",
     "size": [
-      140,
-      250
+      148,
+      266
     ],
     "assets": {
       "paintjob": {
@@ -281,11 +298,12 @@
         "source": "assets/hero_upgrades/ironbound/broken_spear_heron_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_broken_spear_ii.png",
         "sourceSHA256": "2b2b1c4d7b62dae1252dbbd1c8ca611ee134cbccf2380a3ef4eb72674ad3ae93",
-        "spriteSHA256": "a28447e52b8b4f613c15d7cc23f70afcfee2b404e7431fee441f11d92cca8857",
-        "fixedRegionPixels": 5905
+        "spriteSHA256": "11650e9081f27ac34053fbc5973d7b983da7eac88f7a4d60455696a7bbf8492a",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Counterstrike Heron"
+    "geometryHullId": "ccc_broken_spear_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 35,
@@ -297,9 +315,10 @@
     "originalHeroId": "lh_ghostrunner",
     "shipName": "Ghostrunner II",
     "variantId": "lh_ghostrunner_ii_Hull",
+    "hullClassName": "Blockade Conquest",
     "size": [
-      190,
-      400
+      198,
+      390
     ],
     "assets": {
       "paintjob": {
@@ -313,11 +332,12 @@
         "source": "assets/hero_upgrades/ghost_convoy/ghostrunner_conquest_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_ghostrunner_ii.png",
         "sourceSHA256": "f81e6b4362485ff0caa7b1c0e6f54bd5c95015763d409445eac99a0532f7b86d",
-        "spriteSHA256": "322fb6922b38061752d1abb83e26f5dbe54ff9e439944d8190fb02940a227ada",
-        "fixedRegionPixels": 17415
+        "spriteSHA256": "103f9baeba0b42b04b9fe0f9a79eeb296509230e4fd5e0928339d19c12aad8c8",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Blockade Conquest"
+    "geometryHullId": "ccc_ghostrunner_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 36,
@@ -329,9 +349,10 @@
     "originalHeroId": "lh_false_manifest",
     "shipName": "False Manifest II",
     "variantId": "lh_false_manifest_ii_Hull",
+    "hullClassName": "Concealed Venture",
     "size": [
-      194,
-      190
+      201,
+      205
     ],
     "assets": {
       "paintjob": {
@@ -345,11 +366,12 @@
         "source": "assets/hero_upgrades/ghost_convoy/false_manifest_venture_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_false_manifest_ii.png",
         "sourceSHA256": "93a22d3fb8c4d21f9afaaf032d6bd82ff0eaa0d1f9b5591515eceefdd1aa9f38",
-        "spriteSHA256": "a2c0bfe3dda6153262e485313904382e6d4085b7eeb377cb8ae0afb98be7018b",
-        "fixedRegionPixels": 4561
+        "spriteSHA256": "96588c1056fbc45cbf40fd08a5adaf43a702101c83c87782aa5b571e15556967",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Concealed Venture"
+    "geometryHullId": "ccc_false_manifest_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 37,
@@ -361,9 +383,10 @@
     "originalHeroId": "lh_needles_eye",
     "shipName": "Needle's Eye II",
     "variantId": "lh_needles_eye_ii_Hull",
+    "hullClassName": "Courier Falcon",
     "size": [
-      162,
-      222
+      163,
+      226
     ],
     "assets": {
       "paintjob": {
@@ -377,11 +400,12 @@
         "source": "assets/hero_upgrades/ghost_convoy/needles_eye_falcon_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_needles_eye_ii.png",
         "sourceSHA256": "2977431b9e332925a7eb1d10fad065742a52d5e7faa85c2a9b70aaa57c798243",
-        "spriteSHA256": "ff926fa77394981af83713c38c7b609b04dccdc6a9dd196783fa7a439013559d",
-        "fixedRegionPixels": 7440
+        "spriteSHA256": "c4fc79ffe79449872cfeae1431d348f235f55a004d4235799bb8413e114b1a5a",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Courier Falcon"
+    "geometryHullId": "ccc_needles_eye_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 38,
@@ -393,9 +417,10 @@
     "originalHeroId": "lh_dead_drop",
     "shipName": "Dead Drop II",
     "variantId": "lh_dead_drop_ii_Hull",
+    "hullClassName": "Network Colossus",
     "size": [
-      184,
-      224
+      275,
+      213
     ],
     "assets": {
       "paintjob": {
@@ -409,11 +434,12 @@
         "source": "assets/hero_upgrades/ghost_convoy/dead_drop_colossus_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_dead_drop_ii.png",
         "sourceSHA256": "e6f33cde2078ece9ec16bf07ad1b7617937deeadca2894a78ff3bcc10b54e3c3",
-        "spriteSHA256": "6b6ff3bc0a976a22165de796f628e616a97a7adf6157b707a99806cb5c44a8bc",
-        "fixedRegionPixels": 4058
+        "spriteSHA256": "7661d59c76bb87cbb9ca4e690e547279ae4e6b37032638fc65e3fa6618083f6c",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Network Colossus"
+    "geometryHullId": "ccc_dead_drop_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 39,
@@ -425,9 +451,10 @@
     "originalHeroId": "lh_first_voice",
     "shipName": "First Voice II",
     "variantId": "lh_first_voice_ii_Hull",
+    "hullClassName": "Resonant Odyssey",
     "size": [
-      168,
-      400
+      164,
+      398
     ],
     "assets": {
       "paintjob": {
@@ -441,11 +468,12 @@
         "source": "assets/hero_upgrades/drowned_choir/first_voice_odyssey_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_first_voice_ii.png",
         "sourceSHA256": "3d1e8dbebd27dc5864c751656aea7376c3815fdb674ca70ad0f557792311fd28",
-        "spriteSHA256": "22cf0ee426b8001d193dfb88fafb740f6afb89375218e515f2ec04e1d659c357",
-        "fixedRegionPixels": 17091
+        "spriteSHA256": "9e323094619e44e87f1421571bc0e43a9c1c22fed518fd9949cac3a964788d8a",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Resonant Odyssey"
+    "geometryHullId": "ccc_first_voice_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 40,
@@ -457,9 +485,10 @@
     "originalHeroId": "lh_second_voice",
     "shipName": "Second Voice II",
     "variantId": "lh_second_voice_ii_Hull",
+    "hullClassName": "Linked Eagle",
     "size": [
       168,
-      218
+      208
     ],
     "assets": {
       "paintjob": {
@@ -473,11 +502,12 @@
         "source": "assets/hero_upgrades/drowned_choir/second_voice_eagle_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_second_voice_ii.png",
         "sourceSHA256": "6d757bb88fa17e8dae2b75871db34899737ef178ac2fa52f6588a5bb03da9401",
-        "spriteSHA256": "c986b442e2fe6fe3ba58d05a678100d0aed67ba6791daa7fcfba0e32dd02d167",
-        "fixedRegionPixels": 7742
+        "spriteSHA256": "18078e6c490dd229ddf55efb5feed6a91591aa599a5f16310677a5f8edf7e84d",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Linked Eagle"
+    "geometryHullId": "ccc_second_voice_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 41,
@@ -489,9 +519,10 @@
     "originalHeroId": "lh_gallows",
     "shipName": "The Gallows II",
     "variantId": "lh_gallows_ii_Hull",
+    "hullClassName": "Gallows Conquest",
     "size": [
-      190,
-      400
+      194,
+      374
     ],
     "assets": {
       "paintjob": {
@@ -505,11 +536,12 @@
         "source": "assets/hero_upgrades/murder_of_crows/gallows_conquest_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_gallows_ii.png",
         "sourceSHA256": "58de5e299ad56b21a6d244332b916ad3921543cba6f2e2c60b9c644ed08d6b9b",
-        "spriteSHA256": "9ee2ea5f3cacbb1df6cd7901ad676eb9c8723eb9dae6ecb64c5f75244b04d345",
-        "fixedRegionPixels": 17415
+        "spriteSHA256": "28102552d591a5dae4ee96e48bd5913ed1465b1117e3ada098dee0b82238e517",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Gallows Conquest"
+    "geometryHullId": "ccc_gallows_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 42,
@@ -521,9 +553,10 @@
     "originalHeroId": "lh_carrion",
     "shipName": "Carrion II",
     "variantId": "lh_carrion_ii_Hull",
+    "hullClassName": "Crow Fury",
     "size": [
       140,
-      230
+      226
     ],
     "assets": {
       "paintjob": {
@@ -537,11 +570,12 @@
         "source": "assets/hero_upgrades/murder_of_crows/carrion_fury_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_carrion_ii.png",
         "sourceSHA256": "dc51a3dfa533c996d9cf74a4a8284a2340fe29056b3ed0f3e29466a57bd77735",
-        "spriteSHA256": "d6cbb292040f5a74ca7b07e5b7d9e78d99bc7b6e7b5f58ff973b17d737e75956",
-        "fixedRegionPixels": 8803
+        "spriteSHA256": "6675809890d41d2c14cfb54802e328a1259a5deeb8c972b603b0a99d209cdb81",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Crow Fury"
+    "geometryHullId": "ccc_carrion_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 43,
@@ -553,9 +587,10 @@
     "originalHeroId": "lh_raven",
     "shipName": "Raven II",
     "variantId": "lh_raven_ii_Hull",
+    "hullClassName": "Crow Falcon",
     "size": [
-      162,
-      222
+      160,
+      217
     ],
     "assets": {
       "paintjob": {
@@ -569,11 +604,12 @@
         "source": "assets/hero_upgrades/murder_of_crows/raven_falcon_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_raven_ii.png",
         "sourceSHA256": "ef3536340c0517ff04475cb0f43ec49906648c5e598494149c7476b3025db75c",
-        "spriteSHA256": "8ecd273cd0ab0f522d0e4473cbb9b191c4c7defad6d29b896c3730a6044f2785",
-        "fixedRegionPixels": 7440
+        "spriteSHA256": "0cebfe8885ba7118b03458d9d14e0fac8d823ff9ba18a47294ff8377825fb6d0",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Crow Falcon"
+    "geometryHullId": "ccc_raven_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 44,
@@ -585,9 +621,10 @@
     "originalHeroId": "lh_jackdaw",
     "shipName": "Jackdaw II",
     "variantId": "lh_jackdaw_ii_Hull",
+    "hullClassName": "Crow Fury",
     "size": [
-      140,
-      230
+      161,
+      214
     ],
     "assets": {
       "paintjob": {
@@ -601,11 +638,12 @@
         "source": "assets/hero_upgrades/murder_of_crows/jackdaw_fury_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_jackdaw_ii.png",
         "sourceSHA256": "07fbacd81e8a5b0a139611fa66f77556d675942363f2694a380c8ac0a3d58aaa",
-        "spriteSHA256": "cd1745765bf76531d5b56c384ed630d913f62a4dafec9eacbf3f38fa6a9840c3",
-        "fixedRegionPixels": 8803
+        "spriteSHA256": "2d741e829fadf43f93821bf1eee5cb517235e20403b126e254751b95cba389ac",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Crow Fury"
+    "geometryHullId": "ccc_jackdaw_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 45,
@@ -617,9 +655,10 @@
     "originalHeroId": "lh_magpie",
     "shipName": "Magpie II",
     "variantId": "lh_magpie_ii_Hull",
+    "hullClassName": "Crow Falcon",
     "size": [
-      162,
-      222
+      151,
+      202
     ],
     "assets": {
       "paintjob": {
@@ -633,11 +672,12 @@
         "source": "assets/hero_upgrades/murder_of_crows/magpie_falcon_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_magpie_ii.png",
         "sourceSHA256": "7c04dc8cd8a5af60080aac8d4377be261ceaa6ffc3adb40190ae7e62d4d2d274",
-        "spriteSHA256": "b03bcc66192d802b1e666bdef885fd99b47171559230cbf5fa0360edc1c00290",
-        "fixedRegionPixels": 7440
+        "spriteSHA256": "8ae837ce6f91ed3e7cf54fcfcb573cb1387c4f8c85d5a62fa0d08b2f3be4194c",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Crow Falcon"
+    "geometryHullId": "ccc_magpie_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 7,
@@ -649,9 +689,10 @@
     "originalHeroId": "lh_bloodhound",
     "shipName": "Bloodhound II",
     "variantId": "lh_bloodhound_ii_Hull",
+    "hullClassName": "Tracker Fury",
     "size": [
-      140,
-      230
+      139,
+      219
     ],
     "assets": {
       "paintjob": {
@@ -665,11 +706,12 @@
         "source": "assets/hero_upgrades/kade_and_holt/bloodhound_fury_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_bloodhound_ii.png",
         "sourceSHA256": "441c3e69300bd065221399f6ec12505b4c3dcd11de74c3c6378a29cb0de576c7",
-        "spriteSHA256": "69b0f1be07585bb2d8004526273f105feeca13629faeb3e264ca93c5df5a0d16",
-        "fixedRegionPixels": 8803
+        "spriteSHA256": "408764301d12590a6a5a26af564287651df0bed60584ecfccbde32d895ac4a84",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Tracker Fury"
+    "geometryHullId": "ccc_bloodhound_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 8,
@@ -681,9 +723,10 @@
     "originalHeroId": "lh_headsman",
     "shipName": "Headsman II",
     "variantId": "lh_headsman_ii_Hull",
+    "hullClassName": "Marksman Champion",
     "size": [
-      180,
-      240
+      176,
+      232
     ],
     "assets": {
       "paintjob": {
@@ -697,11 +740,12 @@
         "source": "assets/hero_upgrades/kade_and_holt/headsman_champion_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_headsman_ii.png",
         "sourceSHA256": "1e84cf286c2e31cacd820f94f1b2422fa1660deb279879532b472395e9889ad2",
-        "spriteSHA256": "5ce9ea5bcdefb6a7fc4676747a4e7ba1cf9bc920823225e056f69a172c28f758",
-        "fixedRegionPixels": 9763
+        "spriteSHA256": "fbee47590ffc81a04328b59a0e8fe899f1e560e112c0e7e054874bb848e7d087",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Marksman Champion"
+    "geometryHullId": "ccc_headsman_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 1,
@@ -713,9 +757,10 @@
     "originalHeroId": "lh_widows_wake",
     "shipName": "Widow's Wake II",
     "variantId": "lh_widows_wake_ii_Hull",
+    "hullClassName": "Custom Medusa",
     "size": [
-      134,
-      138
+      150,
+      143
     ],
     "assets": {
       "paintjob": {
@@ -729,11 +774,12 @@
         "source": "assets/hero_upgrades/individuals/sable/widows_wake_medusa_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_widows_wake_ii.png",
         "sourceSHA256": "e0f615c1883ac197aa0a9a74ab761bff6e3627da685b8e16c6a8da3bd689221e",
-        "spriteSHA256": "635393a4c4495d16757e61dea6eb316e2dfffe1a3903c2635e0e3893c6a225b4",
-        "fixedRegionPixels": 3137
+        "spriteSHA256": "71679a825c703e74b7211827a6e7eff7e0894548f41d078259a3583a328a77cd",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Custom Medusa"
+    "geometryHullId": "ccc_widows_wake_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 1,
@@ -745,9 +791,10 @@
     "originalHeroId": "lh_widows_wake",
     "shipName": "Widow's Wake III",
     "variantId": "lh_widows_wake_iii_Hull",
+    "hullClassName": "Custom Aurora",
     "size": [
-      128,
-      280
+      138,
+      289
     ],
     "assets": {
       "paintjob": {
@@ -761,11 +808,12 @@
         "source": "assets/hero_upgrades/individuals/sable/widows_wake_aurora_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_widows_wake_iii.png",
         "sourceSHA256": "59171734b3075feb0f335952a5c0745fc2f8b6ce2dc782a856c5cdf15740241a",
-        "spriteSHA256": "4adb04a642680fc23e37c5e674084074abfb0dfd66aa857f63b96deb443d75c6",
-        "fixedRegionPixels": 6067
+        "spriteSHA256": "007c7a26277e0af8eb3ce39ea9345f8af727d07a47422317e935f8f009411eb9",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Custom Aurora"
+    "geometryHullId": "ccc_widows_wake_iii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 2,
@@ -777,9 +825,10 @@
     "originalHeroId": "lh_red_ledger",
     "shipName": "Red Ledger II",
     "variantId": "lh_red_ledger_ii_Hull",
+    "hullClassName": "Mercenary Eagle",
     "size": [
-      168,
-      218
+      155,
+      198
     ],
     "assets": {
       "paintjob": {
@@ -793,11 +842,12 @@
         "source": "assets/hero_upgrades/individuals/mateo/red_ledger_eagle_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_red_ledger_ii.png",
         "sourceSHA256": "0f1f17b4091ffe32975798fe8d46ef8964734b497e1197cf382f17de6016b888",
-        "spriteSHA256": "4cac27c1e8305488c138195d6bc76ce4012678d23b9cf2a31eac372d3ac43f29",
-        "fixedRegionPixels": 7742
+        "spriteSHA256": "ede441c94a95c42c7cf389c12e892b398071771568ab6d2091b38f13a77dc137",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Mercenary Eagle"
+    "geometryHullId": "ccc_red_ledger_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 6,
@@ -809,9 +859,10 @@
     "originalHeroId": "lh_afterimage",
     "shipName": "Afterimage II",
     "variantId": "lh_afterimage_ii_Hull",
+    "hullClassName": "Prototype Aurora",
     "size": [
-      128,
-      280
+      135,
+      258
     ],
     "assets": {
       "paintjob": {
@@ -825,11 +876,12 @@
         "source": "assets/hero_upgrades/individuals/nyx/afterimage_aurora_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_afterimage_ii.png",
         "sourceSHA256": "9b117ccdf5865f4be4d51eeed0eeabe27728196813b434832460aeb2b672a6ed",
-        "spriteSHA256": "b1a1a19f1b046fcbac0d89ec4e9fc3fe3dd03859a1d0212d63e47fc2ad6eef1a",
-        "fixedRegionPixels": 6067
+        "spriteSHA256": "717f1f00f6271d1bccca1d86422396dc0748c94154f185db29f8d5829a1c4aea",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Prototype Aurora"
+    "geometryHullId": "ccc_afterimage_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 18,
@@ -841,8 +893,9 @@
     "originalHeroId": "lh_last_laugh",
     "shipName": "Last Laugh II",
     "variantId": "lh_last_laugh_ii_Hull",
+    "hullClassName": "Executioner Harbinger",
     "size": [
-      134,
+      130,
       152
     ],
     "assets": {
@@ -857,11 +910,12 @@
         "source": "assets/hero_upgrades/individuals/juno/last_laugh_harbinger_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_last_laugh_ii.png",
         "sourceSHA256": "261c6272f86cb4a22e565c694b128810027402d9f0c64941defa861d0a461a9d",
-        "spriteSHA256": "69593af3ff19b7f77c67a5e9a3e8840cb9b3e112d90721b14be5af2d17b8f5f9",
-        "fixedRegionPixels": 4693
+        "spriteSHA256": "6ba4670bbaa597ed1d78ed211d117970be2e27df2cddb1af35a99d25cf9fb945",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Executioner Harbinger"
+    "geometryHullId": "ccc_last_laugh_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 18,
@@ -873,9 +927,10 @@
     "originalHeroId": "lh_last_laugh",
     "shipName": "Last Laugh III",
     "variantId": "lh_last_laugh_iii_Hull",
+    "hullClassName": "Executioner Doom",
     "size": [
-      200,
-      238
+      206,
+      232
     ],
     "assets": {
       "paintjob": {
@@ -889,11 +944,12 @@
         "source": "assets/hero_upgrades/individuals/juno/last_laugh_doom_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_last_laugh_iii.png",
         "sourceSHA256": "5a7e57bcd0a5858809db8afa017cbecf4a664b6507755a53569ec438a1736250",
-        "spriteSHA256": "d837d3f0a949ba364b653060c4a93b95fa6f2a13034a83f02e8fa212f54190f9",
-        "fixedRegionPixels": 12860
+        "spriteSHA256": "84e5f713fca32ebd6ce0ef3b3b355ebb1367710be15377be94db7ac86d9cbe87",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Executioner Doom"
+    "geometryHullId": "ccc_last_laugh_iii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 19,
@@ -905,9 +961,10 @@
     "originalHeroId": "lh_saint_elmo",
     "shipName": "Saint Elmo II",
     "variantId": "lh_saint_elmo_ii_Hull",
+    "hullClassName": "Capacitor Fury",
     "size": [
-      140,
-      230
+      139,
+      231
     ],
     "assets": {
       "paintjob": {
@@ -921,11 +978,12 @@
         "source": "assets/hero_upgrades/individuals/elias/saint_elmo_fury_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_saint_elmo_ii.png",
         "sourceSHA256": "e288f1c4e56a8e196fa3745bb7cc5245bf72f4c57982be4f8e7243baff6f151b",
-        "spriteSHA256": "a12b8c3305961210dcf6ccbb2b95cf39f1a421a1f05a096fd090960e266dac5b",
-        "fixedRegionPixels": 8803
+        "spriteSHA256": "9cd6a28daff4e6719772ca58bd9d2cecd28c50bad9b8092ddc39247d340fa530",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Capacitor Fury"
+    "geometryHullId": "ccc_saint_elmo_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 20,
@@ -937,9 +995,10 @@
     "originalHeroId": "lh_undertow",
     "shipName": "Undertow II",
     "variantId": "lh_undertow_ii_Hull",
+    "hullClassName": "Siege Dominator",
     "size": [
-      220,
-      180
+      221,
+      172
     ],
     "assets": {
       "paintjob": {
@@ -953,11 +1012,12 @@
         "source": "assets/hero_upgrades/individuals/petra/undertow_dominator_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_undertow_ii.png",
         "sourceSHA256": "f60d1704b201b68de846d6923f573892149a4b74084759dabbc452cf9c6ae9d2",
-        "spriteSHA256": "103f90038babab35a9203408822f1e53c522509a02b9816cf13176154621628c",
-        "fixedRegionPixels": 12160
+        "spriteSHA256": "a778bba5cc7521fd3559d5892f83842e91f280c4e7cc69e2a6e9a6d86789a57b",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Siege Dominator"
+    "geometryHullId": "ccc_undertow_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 21,
@@ -969,9 +1029,10 @@
     "originalHeroId": "lh_paper_tiger",
     "shipName": "Paper Tiger II",
     "variantId": "lh_paper_tiger_ii_Hull",
+    "hullClassName": "Survivor Eagle",
     "size": [
-      168,
-      218
+      165,
+      203
     ],
     "assets": {
       "paintjob": {
@@ -985,11 +1046,12 @@
         "source": "assets/hero_upgrades/individuals/mei/paper_tiger_eagle_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_paper_tiger_ii.png",
         "sourceSHA256": "49474e731f7e925df2a4b3f0306f96f642751d670bcd3bfc6bc96a5a25d87e60",
-        "spriteSHA256": "235fa7adc506feb4b47e1dc40adbd0d00cd4f569673abbdd984efa693ad3af1f",
-        "fixedRegionPixels": 7742
+        "spriteSHA256": "8f9530bba8abbd3408107d0936e9ae500c243bf9b05ab3e7513756f4eb4699d3",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Survivor Eagle"
+    "geometryHullId": "ccc_paper_tiger_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 22,
@@ -1001,6 +1063,7 @@
     "originalHeroId": "lh_needle",
     "shipName": "Needle II",
     "variantId": "lh_needle_ii_Hull",
+    "hullClassName": "Spatial Aurora",
     "size": [
       160,
       336
@@ -1025,8 +1088,7 @@
     "hardwareOffset": [
       16,
       52
-    ],
-    "hullClassName": "Spatial Aurora"
+    ]
   },
   {
     "captainIndex": 24,
@@ -1038,9 +1100,10 @@
     "originalHeroId": "lh_last_witness",
     "shipName": "The Last Witness II",
     "variantId": "lh_last_witness_ii_Hull",
+    "hullClassName": "Mnemonic Doom",
     "size": [
-      200,
-      238
+      209,
+      239
     ],
     "assets": {
       "paintjob": {
@@ -1054,11 +1117,12 @@
         "source": "assets/hero_upgrades/individuals/ivo/last_witness_doom_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_last_witness_ii.png",
         "sourceSHA256": "b4613bd84d5b528007682b59583a870121b672686309021fd8b700496193e43a",
-        "spriteSHA256": "ee5f1fb8e524f8c0946163c2cb58543628d54fbf3975e23eadebc999cfaa282f",
-        "fixedRegionPixels": 12860
+        "spriteSHA256": "181ed11299009ee28faae771b2039765cabc380618a42a4bbb379b7d8d4252a7",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Mnemonic Doom"
+    "geometryHullId": "ccc_last_witness_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 27,
@@ -1070,9 +1134,10 @@
     "originalHeroId": "lh_quietus",
     "shipName": "The Quietus II",
     "variantId": "lh_quietus_ii_Hull",
+    "hullClassName": "Signal-Hunter Fury",
     "size": [
-      140,
-      230
+      144,
+      222
     ],
     "assets": {
       "paintjob": {
@@ -1086,11 +1151,12 @@
         "source": "assets/hero_upgrades/individuals/dacre/quietus_fury_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_quietus_ii.png",
         "sourceSHA256": "b8840cbfe10033a568fa36e568fd327ae952d6a5a9a70fabdc453c17f57e569e",
-        "spriteSHA256": "19d4db80f65e3cdd70837a60e1fa70a75ab4ee61f6d6323198f0f32c3c5876c0",
-        "fixedRegionPixels": 8803
+        "spriteSHA256": "b6408f90c948946b2aaab6d292fdce6cf45e9fe8e3b5e8afc0846deb50f92467",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Signal-Hunter Fury"
+    "geometryHullId": "ccc_quietus_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 28,
@@ -1102,9 +1168,10 @@
     "originalHeroId": "lh_saint_of_ashes",
     "shipName": "Saint of Ashes II",
     "variantId": "lh_saint_of_ashes_ii_Hull",
+    "hullClassName": "Ashen Enforcer",
     "size": [
-      136,
-      136
+      153,
+      132
     ],
     "assets": {
       "paintjob": {
@@ -1118,11 +1185,12 @@
         "source": "assets/hero_upgrades/individuals/ysabet/saint_of_ashes_enforcer_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_saint_of_ashes_ii.png",
         "sourceSHA256": "759b85fceb46cc208cbe05c949a052a2dbad547704f8d57d36dcdd39215ca0e9",
-        "spriteSHA256": "79c2cf726bf0fd0b4aa8efab0669cd536f96e11c8a32c32d8d9df1823e3ee454",
-        "fixedRegionPixels": 4223
+        "spriteSHA256": "d60042b29d598863d3f6dbd164da26fe94dda3ed189427de669407aace79fc9f",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Ashen Enforcer"
+    "geometryHullId": "ccc_saint_of_ashes_ii_frame",
+    "artworkPreparation": "proportional"
   },
   {
     "captainIndex": 28,
@@ -1134,9 +1202,10 @@
     "originalHeroId": "lh_saint_of_ashes",
     "shipName": "Saint of Ashes III",
     "variantId": "lh_saint_of_ashes_iii_Hull",
+    "hullClassName": "Ashen Dominator",
     "size": [
-      220,
-      180
+      223,
+      179
     ],
     "assets": {
       "paintjob": {
@@ -1150,10 +1219,11 @@
         "source": "assets/hero_upgrades/individuals/ysabet/saint_of_ashes_dominator_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_saint_of_ashes_iii.png",
         "sourceSHA256": "d5c127f48e58f33a4b1226cb47f089150d2e3a879cb9b24e7a5690db1baf6499",
-        "spriteSHA256": "fc418503e53ac07d143ebd0036e6f6245fb2ba2f69716f5b54f9fc4cc3a6cdcf",
-        "fixedRegionPixels": 12160
+        "spriteSHA256": "ff21de011ba4ac8fb5257b75a85e759d29f00a7c979bb8f83953aecfc2ca6927",
+        "fixedRegionPixels": 0
       }
     },
-    "hullClassName": "Ashen Dominator"
+    "geometryHullId": "ccc_saint_of_ashes_iii_frame",
+    "artworkPreparation": "proportional"
   }
 ]

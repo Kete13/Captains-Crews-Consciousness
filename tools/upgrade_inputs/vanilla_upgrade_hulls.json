@@ -1,0 +1,6512 @@
+{
+  "statFields": [
+    "name",
+    "id",
+    "designation",
+    "tech/manufacturer",
+    "system id",
+    "fleet pts",
+    "hitpoints",
+    "armor rating",
+    "max flux",
+    "8/6/5/4%",
+    "flux dissipation",
+    "ordnance points",
+    "fighter bays",
+    "max speed",
+    "acceleration",
+    "deceleration",
+    "max turn rate",
+    "turn acceleration",
+    "mass",
+    "shield type",
+    "defense id",
+    "shield arc",
+    "shield upkeep",
+    "shield efficiency",
+    "phase cost",
+    "phase upkeep",
+    "min crew",
+    "max crew",
+    "cargo",
+    "fuel",
+    "fuel/ly",
+    "range",
+    "max burn",
+    "base value",
+    "cr %/day",
+    "CR to deploy",
+    "peak CR sec",
+    "CR loss/sec",
+    "supplies/rec",
+    "supplies/mo",
+    "c/s",
+    "c/f",
+    "f/s",
+    "f/f",
+    "crew/s",
+    "crew/f",
+    "hints",
+    "tags",
+    "logistics n/a reason",
+    "codex variant id",
+    "rarity",
+    "breakProb",
+    "minPieces",
+    "maxPieces",
+    "travel drive",
+    "number"
+  ],
+  "hulls": {
+    "aurora": {
+      "geometry": {
+        "bounds": [
+          -106,
+          60,
+          4,
+          38,
+          23,
+          62,
+          54,
+          68,
+          140,
+          -16,
+          86,
+          -49,
+          16,
+          -49,
+          15,
+          -30,
+          -105,
+          -52,
+          -114,
+          1
+        ],
+        "center": [
+          70,
+          123
+        ],
+        "collisionRadius": 200,
+        "coversColor": "230,245,255,255",
+        "engineSlots": [
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 64,
+            "location": [
+              -115,
+              27
+            ],
+            "style": "HIGH_TECH",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 64,
+            "location": [
+              -117,
+              -23
+            ],
+            "style": "HIGH_TECH",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -116,
+              21
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -117,
+              16
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -116,
+              1
+            ],
+            "style": "HIGH_TECH",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -117,
+              -5
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -115,
+              -14
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -115,
+              -18
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -111,
+              40
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -112,
+              35
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -112,
+              -30
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -111,
+              -36
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 160,
+            "contrailSize": 128,
+            "length": 24,
+            "location": [
+              16,
+              56
+            ],
+            "style": "HIGH_TECH",
+            "width": 8
+          },
+          {
+            "angle": 190,
+            "contrailSize": 128,
+            "length": 24,
+            "location": [
+              11,
+              -46
+            ],
+            "style": "HIGH_TECH",
+            "width": 8
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -117,
+              8
+            ],
+            "style": "HIGH_TECH",
+            "width": 13
+          }
+        ],
+        "height": 280,
+        "hullId": "aurora",
+        "hullName": "Aurora",
+        "hullSize": "CRUISER",
+        "shieldCenter": [
+          8,
+          1
+        ],
+        "shieldRadius": 190,
+        "spriteName": "graphics/ships/aurora/aurora.png",
+        "style": "HIGH_TECH",
+        "viewOffset": 0,
+        "weaponSlots": [
+          {
+            "angle": 180,
+            "arc": 210,
+            "id": "WS 001",
+            "locations": [
+              -94,
+              -10
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 90,
+            "arc": 150,
+            "id": "WS 002",
+            "locations": [
+              -39,
+              33
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 45,
+            "arc": 150,
+            "id": "WS 003",
+            "locations": [
+              62,
+              33
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 0,
+            "arc": 250,
+            "id": "WS 004",
+            "locations": [
+              116,
+              -15
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -80,
+            "arc": 180,
+            "id": "WS 005",
+            "locations": [
+              76,
+              -37
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 240,
+            "arc": 159,
+            "id": "WS 006",
+            "locations": [
+              -29,
+              -20
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "SYNERGY"
+          },
+          {
+            "angle": 80,
+            "arc": 210,
+            "id": "WS 007",
+            "locations": [
+              35,
+              39
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -60,
+            "arc": 150,
+            "id": "WS 008",
+            "locations": [
+              45,
+              -33
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 009",
+            "locations": [
+              103,
+              17
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "SYNERGY"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 010",
+            "locations": [
+              141,
+              -10
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "SYNERGY"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 011",
+            "locations": [
+              64,
+              58
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "SYNERGY"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 012",
+            "locations": [
+              97,
+              35
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "SYNERGY"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 013",
+            "locations": [
+              98,
+              -42
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "SYNERGY"
+          },
+          {
+            "angle": 180,
+            "arc": 5,
+            "id": "WS 014",
+            "locations": [
+              -115,
+              1
+            ],
+            "mount": "HIDDEN",
+            "size": "SMALL",
+            "type": "SYSTEM"
+          }
+        ],
+        "width": 128
+      },
+      "stats": {
+        "name": "Aurora",
+        "id": "aurora",
+        "designation": "Cruiser",
+        "tech/manufacturer": "High Tech",
+        "system id": "plasmajets",
+        "fleet pts": "17",
+        "hitpoints": "8000",
+        "armor rating": "800",
+        "max flux": "11000",
+        "8/6/5/4%": "16000",
+        "flux dissipation": "800",
+        "ordnance points": "165",
+        "fighter bays": "",
+        "max speed": "80",
+        "acceleration": "50",
+        "deceleration": "25",
+        "max turn rate": "25",
+        "turn acceleration": "25",
+        "mass": "1800",
+        "shield type": "OMNI",
+        "defense id": "",
+        "shield arc": "180",
+        "shield upkeep": "0.5",
+        "shield efficiency": "0.6",
+        "phase cost": "",
+        "phase upkeep": "",
+        "min crew": "75",
+        "max crew": "200",
+        "cargo": "150",
+        "fuel": "90",
+        "fuel/ly": "3",
+        "range": "30",
+        "max burn": "8",
+        "base value": "200000",
+        "cr %/day": "4",
+        "CR to deploy": "20",
+        "peak CR sec": "420",
+        "CR loss/sec": "0.25",
+        "supplies/rec": "30",
+        "supplies/mo": "30",
+        "c/s": "",
+        "c/f": "",
+        "f/s": "",
+        "f/f": "",
+        "crew/s": "",
+        "crew/f": "",
+        "hints": "",
+        "tags": "rare_bp, hist2t, merc, ind",
+        "logistics n/a reason": "",
+        "codex variant id": "",
+        "rarity": "",
+        "breakProb": "0.6",
+        "minPieces": "2",
+        "maxPieces": "3",
+        "travel drive": "",
+        "number": "405"
+      }
+    },
+    "champion": {
+      "geometry": {
+        "bounds": [
+          85,
+          75,
+          109,
+          25,
+          109,
+          -24,
+          85,
+          -75,
+          46,
+          -71,
+          44,
+          -49,
+          33,
+          -40,
+          15,
+          -66,
+          -1,
+          -67,
+          -10,
+          -46,
+          -25,
+          -42,
+          -51,
+          -68,
+          -93,
+          -81,
+          -110,
+          -32,
+          -101,
+          -26,
+          -101,
+          -10,
+          -80,
+          -6,
+          -80,
+          7,
+          -102,
+          11,
+          -102,
+          25,
+          -110,
+          33,
+          -94,
+          82,
+          -51,
+          69,
+          -26,
+          43,
+          -11,
+          46,
+          -1,
+          67,
+          16,
+          66,
+          33,
+          41,
+          43,
+          48,
+          46,
+          71
+        ],
+        "center": [
+          90,
+          113
+        ],
+        "collisionRadius": 170,
+        "coversColor": "",
+        "engineSlots": [
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -110,
+              59
+            ],
+            "style": "MIDLINE",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -111,
+              48
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -112,
+              34
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -112,
+              -33
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -111,
+              -47
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -110,
+              -59
+            ],
+            "style": "MIDLINE",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -104,
+              17
+            ],
+            "style": "MIDLINE",
+            "width": 20
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -104,
+              -16
+            ],
+            "style": "MIDLINE",
+            "width": 20
+          }
+        ],
+        "height": 240,
+        "hullId": "champion",
+        "hullName": "Champion",
+        "hullSize": "CRUISER",
+        "shieldCenter": [
+          3,
+          0
+        ],
+        "shieldRadius": 160,
+        "spriteName": "graphics/ships/champion/champion_base.png",
+        "style": "MIDLINE",
+        "viewOffset": 0,
+        "weaponSlots": [
+          {
+            "angle": 50,
+            "arc": 150,
+            "id": "WS 000",
+            "locations": [
+              95,
+              48
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -50,
+            "arc": 150,
+            "id": "WS 001",
+            "locations": [
+              95,
+              -48
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 90,
+            "arc": 150,
+            "id": "WS 002",
+            "locations": [
+              10,
+              55
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -90,
+            "arc": 150,
+            "id": "WS 003",
+            "locations": [
+              10,
+              -55
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 130,
+            "arc": 210,
+            "id": "WS 004",
+            "locations": [
+              -70,
+              48
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 230,
+            "arc": 210,
+            "id": "WS 005",
+            "locations": [
+              -70,
+              -48
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 45,
+            "arc": 220,
+            "id": "WS 006",
+            "locations": [
+              63,
+              50
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "HYBRID"
+          },
+          {
+            "angle": -45,
+            "arc": 220,
+            "id": "WS 007",
+            "locations": [
+              63,
+              -50
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "HYBRID"
+          },
+          {
+            "angle": 0,
+            "arc": 130,
+            "id": "WS 008",
+            "locations": [
+              58,
+              0
+            ],
+            "mount": "TURRET",
+            "size": "LARGE",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 009",
+            "locations": [
+              105,
+              0
+            ],
+            "mount": "HARDPOINT",
+            "size": "LARGE",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 20,
+            "arc": 150,
+            "id": "WS 010",
+            "locations": [
+              87,
+              28
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -20,
+            "arc": 150,
+            "id": "WS 011",
+            "locations": [
+              87,
+              -28
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          }
+        ],
+        "width": 180
+      },
+      "stats": {
+        "name": "Champion",
+        "id": "champion",
+        "designation": "Heavy Cruiser",
+        "tech/manufacturer": "Midline",
+        "system id": "highenergyfocus",
+        "fleet pts": "15",
+        "hitpoints": "10000",
+        "armor rating": "1250",
+        "max flux": "10000",
+        "8/6/5/4%": "11000",
+        "flux dissipation": "550",
+        "ordnance points": "165",
+        "fighter bays": "",
+        "max speed": "60",
+        "acceleration": "40",
+        "deceleration": "30",
+        "max turn rate": "15",
+        "turn acceleration": "20",
+        "mass": "1500",
+        "shield type": "FRONT",
+        "defense id": "",
+        "shield arc": "210",
+        "shield upkeep": "0.4",
+        "shield efficiency": "0.8",
+        "phase cost": "",
+        "phase upkeep": "",
+        "min crew": "200",
+        "max crew": "300",
+        "cargo": "150",
+        "fuel": "150",
+        "fuel/ly": "4",
+        "range": "38",
+        "max burn": "8",
+        "base value": "125000",
+        "cr %/day": "4",
+        "CR to deploy": "12",
+        "peak CR sec": "480",
+        "CR loss/sec": "0.25",
+        "supplies/rec": "25",
+        "supplies/mo": "25",
+        "c/s": "",
+        "c/f": "",
+        "f/s": "",
+        "f/f": "",
+        "crew/s": "",
+        "crew/f": "",
+        "hints": "",
+        "tags": "rare_bp, merc, ind",
+        "logistics n/a reason": "",
+        "codex variant id": "",
+        "rarity": "",
+        "breakProb": "0.5",
+        "minPieces": "2",
+        "maxPieces": "4",
+        "travel drive": "",
+        "number": "401.5"
+      }
+    },
+    "colossus": {
+      "geometry": {
+        "bounds": [
+          87,
+          87,
+          88,
+          -86,
+          -16,
+          -85,
+          -26,
+          -35,
+          -31,
+          -63,
+          -60,
+          -79,
+          -108,
+          -81,
+          -123,
+          -67,
+          -123,
+          -39,
+          -69,
+          -41,
+          -85,
+          -26,
+          -85,
+          29,
+          -66,
+          45,
+          -122,
+          45,
+          -122,
+          70,
+          -110,
+          83,
+          -63,
+          82,
+          -31,
+          65,
+          -26,
+          38,
+          -16,
+          86
+        ],
+        "builtInMods": [
+          "civgrade"
+        ],
+        "center": [
+          93,
+          128
+        ],
+        "collisionRadius": 180,
+        "coversColor": "",
+        "engineSlots": [
+          {
+            "angle": 180,
+            "contrailSize": 62,
+            "length": 56,
+            "location": [
+              -124,
+              64
+            ],
+            "style": "LOW_TECH",
+            "width": 15
+          },
+          {
+            "angle": 180,
+            "contrailSize": 62,
+            "length": 56,
+            "location": [
+              -124,
+              56
+            ],
+            "style": "LOW_TECH",
+            "width": 15
+          },
+          {
+            "angle": 180,
+            "contrailSize": 62,
+            "length": 56,
+            "location": [
+              -124,
+              49
+            ],
+            "style": "LOW_TECH",
+            "width": 15
+          },
+          {
+            "angle": 180,
+            "contrailSize": 62,
+            "length": 56,
+            "location": [
+              -124,
+              -61
+            ],
+            "style": "LOW_TECH",
+            "width": 15
+          },
+          {
+            "angle": 180,
+            "contrailSize": 62,
+            "length": 56,
+            "location": [
+              -124,
+              -54
+            ],
+            "style": "LOW_TECH",
+            "width": 15
+          },
+          {
+            "angle": 180,
+            "contrailSize": 62,
+            "length": 56,
+            "location": [
+              -124,
+              -46
+            ],
+            "style": "LOW_TECH",
+            "width": 15
+          }
+        ],
+        "height": 224,
+        "hullId": "colossus",
+        "hullName": "Colossus",
+        "hullSize": "CRUISER",
+        "shieldCenter": [
+          -6,
+          1
+        ],
+        "shieldRadius": 170,
+        "spriteName": "graphics/ships/colossus/colossus.png",
+        "style": "LOW_TECH",
+        "viewOffset": 0,
+        "weaponSlots": [
+          {
+            "angle": 80,
+            "arc": 140,
+            "id": "WS 001",
+            "locations": [
+              69,
+              75
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 90,
+            "arc": 130,
+            "id": "WS 002",
+            "locations": [
+              3,
+              75
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": -80,
+            "arc": 140,
+            "id": "WS 003",
+            "locations": [
+              70,
+              -74
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": -90,
+            "arc": 130,
+            "id": "WS 004",
+            "locations": [
+              4,
+              -73
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 45,
+            "arc": 20,
+            "id": "WS 005",
+            "locations": [
+              87,
+              83
+            ],
+            "mount": "HIDDEN",
+            "size": "SMALL",
+            "type": "SYSTEM"
+          },
+          {
+            "angle": -45,
+            "arc": 20,
+            "id": "WS 006",
+            "locations": [
+              86,
+              -83
+            ],
+            "mount": "HIDDEN",
+            "size": "SMALL",
+            "type": "SYSTEM"
+          },
+          {
+            "angle": 100,
+            "arc": 20,
+            "id": "WS 007",
+            "locations": [
+              -83,
+              83
+            ],
+            "mount": "HIDDEN",
+            "size": "SMALL",
+            "type": "SYSTEM"
+          },
+          {
+            "angle": 260,
+            "arc": 20,
+            "id": "WS 008",
+            "locations": [
+              -84,
+              -81
+            ],
+            "mount": "HIDDEN",
+            "size": "SMALL",
+            "type": "SYSTEM"
+          }
+        ],
+        "width": 184
+      },
+      "stats": {
+        "name": "Colossus",
+        "id": "colossus",
+        "designation": "Heavy Freighter",
+        "tech/manufacturer": "Low Tech",
+        "system id": "flarelauncher",
+        "fleet pts": "7",
+        "hitpoints": "6000",
+        "armor rating": "300",
+        "max flux": "2750",
+        "8/6/5/4%": "2000",
+        "flux dissipation": "100",
+        "ordnance points": "55",
+        "fighter bays": "",
+        "max speed": "40",
+        "acceleration": "20",
+        "deceleration": "10",
+        "max turn rate": "10",
+        "turn acceleration": "10",
+        "mass": "1500",
+        "shield type": "FRONT",
+        "defense id": "",
+        "shield arc": "150",
+        "shield upkeep": "0.5",
+        "shield efficiency": "1",
+        "phase cost": "",
+        "phase upkeep": "",
+        "min crew": "40",
+        "max crew": "200",
+        "cargo": "900",
+        "fuel": "120",
+        "fuel/ly": "4",
+        "range": "30",
+        "max burn": "7",
+        "base value": "40000",
+        "cr %/day": "3",
+        "CR to deploy": "20",
+        "peak CR sec": "480",
+        "CR loss/sec": "0.25",
+        "supplies/rec": "6",
+        "supplies/mo": "6",
+        "c/s": "150",
+        "c/f": "225",
+        "f/s": "",
+        "f/f": "",
+        "crew/s": "",
+        "crew/f": "",
+        "hints": "CIVILIAN, FREIGHTER",
+        "tags": "base_bp, merc, ind",
+        "logistics n/a reason": "",
+        "codex variant id": "",
+        "rarity": "",
+        "breakProb": "0.6",
+        "minPieces": "2",
+        "maxPieces": "3",
+        "travel drive": "",
+        "number": "411"
+      }
+    },
+    "conquest": {
+      "geometry": {
+        "bounds": [
+          214,
+          56,
+          155,
+          72,
+          148,
+          60,
+          126,
+          81,
+          95,
+          61,
+          9,
+          66,
+          -21,
+          80,
+          -40,
+          50,
+          -60,
+          53,
+          -58,
+          68,
+          -90,
+          89,
+          -138,
+          93,
+          -162,
+          81,
+          -172,
+          36,
+          -157,
+          13,
+          -142,
+          0,
+          -157,
+          -13,
+          -171,
+          -33,
+          -162,
+          -80,
+          -139,
+          -91,
+          -93,
+          -89,
+          -59,
+          -68,
+          -60,
+          -51,
+          -43,
+          -48,
+          -20,
+          -80,
+          11,
+          -66,
+          98,
+          -64,
+          128,
+          -80,
+          145,
+          -57,
+          157,
+          -69,
+          215,
+          -56,
+          210,
+          -33,
+          182,
+          -16,
+          135,
+          -17,
+          130,
+          -3,
+          21,
+          -17,
+          15,
+          1,
+          21,
+          17,
+          130,
+          3,
+          135,
+          18,
+          156,
+          18,
+          185,
+          17,
+          206,
+          36
+        ],
+        "builtInMods": [
+          "hbi"
+        ],
+        "center": [
+          95,
+          178
+        ],
+        "collisionRadius": 300,
+        "coversColor": "255,255,255,255",
+        "engineSlots": [
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 96,
+            "location": [
+              -147,
+              0
+            ],
+            "style": "MIDLINE",
+            "width": 24
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 72,
+            "location": [
+              -169,
+              22
+            ],
+            "style": "MIDLINE",
+            "width": 20
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 72,
+            "location": [
+              -169,
+              -21
+            ],
+            "style": "MIDLINE",
+            "width": 20
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -174,
+              64
+            ],
+            "style": "MIDLINE",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 128,
+            "length": 48,
+            "location": [
+              -175,
+              53
+            ],
+            "style": "MIDLINE",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 128,
+            "length": 48,
+            "location": [
+              -176,
+              39
+            ],
+            "style": "MIDLINE",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 128,
+            "length": 48,
+            "location": [
+              -176,
+              -39
+            ],
+            "style": "MIDLINE",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 128,
+            "length": 48,
+            "location": [
+              -175,
+              -53
+            ],
+            "style": "MIDLINE",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -174,
+              -63
+            ],
+            "style": "MIDLINE",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -173,
+              78
+            ],
+            "style": "MIDLINE",
+            "width": 20
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -173,
+              -77
+            ],
+            "style": "MIDLINE",
+            "width": 20
+          },
+          {
+            "angle": 165,
+            "contrailSize": 128,
+            "length": 32,
+            "location": [
+              110,
+              77
+            ],
+            "style": "MIDLINE",
+            "width": 12
+          },
+          {
+            "angle": 195,
+            "contrailSize": 128,
+            "length": 32,
+            "location": [
+              110,
+              -76
+            ],
+            "style": "MIDLINE",
+            "width": 12
+          }
+        ],
+        "height": 400,
+        "hullId": "conquest",
+        "hullName": "Conquest",
+        "hullSize": "CAPITAL_SHIP",
+        "shieldCenter": [
+          26,
+          0
+        ],
+        "shieldRadius": 250,
+        "spriteName": "graphics/ships/conquest/conquest.png",
+        "style": "MIDLINE",
+        "viewOffset": 0,
+        "weaponSlots": [
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 001",
+            "locations": [
+              186,
+              20
+            ],
+            "mount": "HARDPOINT",
+            "size": "LARGE",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 002",
+            "locations": [
+              186,
+              -20
+            ],
+            "mount": "HARDPOINT",
+            "size": "LARGE",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 30,
+            "arc": 150,
+            "id": "WS 003",
+            "locations": [
+              200,
+              42
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -30,
+            "arc": 150,
+            "id": "WS 004",
+            "locations": [
+              200,
+              -42
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 90,
+            "arc": 170,
+            "id": "WS 005",
+            "locations": [
+              128,
+              71
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -90,
+            "arc": 170,
+            "id": "WS 006",
+            "locations": [
+              128,
+              -71
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 80,
+            "arc": 170,
+            "id": "WS 007",
+            "locations": [
+              -87,
+              78
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -80,
+            "arc": 170,
+            "id": "WS 008",
+            "locations": [
+              -87,
+              -78
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 160,
+            "arc": 150,
+            "id": "WS 009",
+            "locations": [
+              -135,
+              53
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 200,
+            "arc": 150,
+            "id": "WS 010",
+            "locations": [
+              -135,
+              -53
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 90,
+            "arc": 120,
+            "id": "WS 011",
+            "locations": [
+              113,
+              42
+            ],
+            "mount": "TURRET",
+            "size": "LARGE",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 90,
+            "arc": 120,
+            "id": "WS 012",
+            "locations": [
+              36,
+              42
+            ],
+            "mount": "TURRET",
+            "size": "LARGE",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": -90,
+            "arc": 120,
+            "id": "WS 013",
+            "locations": [
+              113,
+              -42
+            ],
+            "mount": "TURRET",
+            "size": "LARGE",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": -90,
+            "arc": 120,
+            "id": "WS 014",
+            "locations": [
+              36,
+              -41
+            ],
+            "mount": "TURRET",
+            "size": "LARGE",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 90,
+            "arc": 120,
+            "id": "WS 015",
+            "locations": [
+              71,
+              45
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 90,
+            "arc": 120,
+            "id": "WS 016",
+            "locations": [
+              -6,
+              52
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": -90,
+            "arc": 120,
+            "id": "WS 017",
+            "locations": [
+              71,
+              -45
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": -90,
+            "arc": 120,
+            "id": "WS 018",
+            "locations": [
+              -6,
+              -51
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 90,
+            "arc": 5,
+            "id": "WS 019",
+            "locations": [
+              -44,
+              66
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "MISSILE"
+          },
+          {
+            "angle": -90,
+            "arc": 5,
+            "id": "WS 020",
+            "locations": [
+              -44,
+              -66
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 60,
+            "arc": 120,
+            "id": "WS 022",
+            "locations": [
+              162,
+              48
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -60,
+            "arc": 120,
+            "id": "WS 023",
+            "locations": [
+              162,
+              -48
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "ENERGY"
+          }
+        ],
+        "width": 190
+      },
+      "stats": {
+        "name": "Conquest",
+        "id": "conquest",
+        "designation": "Battlecruiser",
+        "tech/manufacturer": "Midline",
+        "system id": "maneuveringjets",
+        "fleet pts": "24",
+        "hitpoints": "12000",
+        "armor rating": "1200",
+        "max flux": "20000",
+        "8/6/5/4%": "30000",
+        "flux dissipation": "1200",
+        "ordnance points": "315",
+        "fighter bays": "",
+        "max speed": "45",
+        "acceleration": "20",
+        "deceleration": "15",
+        "max turn rate": "6",
+        "turn acceleration": "4",
+        "mass": "2500",
+        "shield type": "OMNI",
+        "defense id": "",
+        "shield arc": "90",
+        "shield upkeep": "0.4",
+        "shield efficiency": "1.4",
+        "phase cost": "",
+        "phase upkeep": "",
+        "min crew": "400",
+        "max crew": "500",
+        "cargo": "300",
+        "fuel": "300",
+        "fuel/ly": "10",
+        "range": "30",
+        "max burn": "8",
+        "base value": "300000",
+        "cr %/day": "3",
+        "CR to deploy": "15",
+        "peak CR sec": "600",
+        "CR loss/sec": "0.25",
+        "supplies/rec": "40",
+        "supplies/mo": "40",
+        "c/s": "",
+        "c/f": "",
+        "f/s": "",
+        "f/f": "",
+        "crew/s": "",
+        "crew/f": "",
+        "hints": "",
+        "tags": "rare_bp, merc",
+        "logistics n/a reason": "",
+        "codex variant id": "",
+        "rarity": "",
+        "breakProb": "0.5",
+        "minPieces": "2",
+        "maxPieces": "4",
+        "travel drive": "",
+        "number": "503"
+      }
+    },
+    "dominator": {
+      "geometry": {
+        "bounds": [
+          96,
+          75,
+          84,
+          28,
+          45,
+          18,
+          79,
+          1,
+          46,
+          -18,
+          85,
+          -29,
+          98,
+          -76,
+          72,
+          -78,
+          47,
+          -102,
+          23,
+          -102,
+          11,
+          -85,
+          -28,
+          -92,
+          -47,
+          -84,
+          -60,
+          -21,
+          -72,
+          0,
+          -60,
+          27,
+          -48,
+          83,
+          10,
+          86,
+          23,
+          104,
+          49,
+          103,
+          71,
+          82
+        ],
+        "center": [
+          110,
+          79
+        ],
+        "collisionRadius": 180,
+        "coversColor": "",
+        "engineSlots": [
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 32,
+            "location": [
+              -52,
+              77
+            ],
+            "style": "LOW_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 32,
+            "location": [
+              -52,
+              -76
+            ],
+            "style": "LOW_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 64,
+            "location": [
+              -58,
+              56
+            ],
+            "style": "LOW_TECH",
+            "width": 24
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 64,
+            "location": [
+              -58,
+              -56
+            ],
+            "style": "LOW_TECH",
+            "width": 24
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 24,
+            "location": [
+              -72,
+              24
+            ],
+            "style": "LOW_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 24,
+            "location": [
+              -72,
+              -23
+            ],
+            "style": "LOW_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -75,
+              6
+            ],
+            "style": "LOW_TECH",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -75,
+              -6
+            ],
+            "style": "LOW_TECH",
+            "width": 16
+          }
+        ],
+        "height": 180,
+        "hullId": "dominator",
+        "hullName": "Dominator",
+        "hullSize": "CRUISER",
+        "shieldCenter": [
+          10,
+          0
+        ],
+        "shieldRadius": 170,
+        "spriteName": "graphics/ships/dominator/dominator_base.png",
+        "style": "LOW_TECH",
+        "viewOffset": 0,
+        "weaponSlots": [
+          {
+            "angle": 120,
+            "arc": 210,
+            "id": "WS 001",
+            "locations": [
+              -30,
+              77
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 90,
+            "arc": 180,
+            "id": "WS 002",
+            "locations": [
+              22,
+              86
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 45,
+            "arc": 210,
+            "id": "WS 003",
+            "locations": [
+              49,
+              81
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 0,
+            "arc": 120,
+            "id": "WS 004",
+            "locations": [
+              56,
+              0
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": -45,
+            "arc": 210,
+            "id": "WS 005",
+            "locations": [
+              49,
+              -81
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": -90,
+            "arc": 180,
+            "id": "WS 006",
+            "locations": [
+              22,
+              -86
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 240,
+            "arc": 210,
+            "id": "WS 007",
+            "locations": [
+              -30,
+              -77
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 210,
+            "arc": 150,
+            "id": "WS 008",
+            "locations": [
+              -54,
+              -18
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 150,
+            "arc": 150,
+            "id": "WS 009",
+            "locations": [
+              -54,
+              18
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 30,
+            "arc": 150,
+            "id": "WS 010",
+            "locations": [
+              26,
+              66
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": -30,
+            "arc": 150,
+            "id": "WS 011",
+            "locations": [
+              26,
+              -66
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 012",
+            "locations": [
+              80,
+              61
+            ],
+            "mount": "HARDPOINT",
+            "size": "LARGE",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 013",
+            "locations": [
+              80,
+              -61
+            ],
+            "mount": "HARDPOINT",
+            "size": "LARGE",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 014",
+            "locations": [
+              79,
+              35
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 015",
+            "locations": [
+              72,
+              0
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 016",
+            "locations": [
+              79,
+              -35
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "MISSILE"
+          }
+        ],
+        "width": 220
+      },
+      "stats": {
+        "name": "Dominator",
+        "id": "dominator",
+        "designation": "Heavy Cruiser",
+        "tech/manufacturer": "Low Tech",
+        "system id": "burndrive",
+        "fleet pts": "15",
+        "hitpoints": "14000",
+        "armor rating": "1500",
+        "max flux": "10000",
+        "8/6/5/4%": "10000",
+        "flux dissipation": "500",
+        "ordnance points": "200",
+        "fighter bays": "",
+        "max speed": "30",
+        "acceleration": "20",
+        "deceleration": "10",
+        "max turn rate": "12",
+        "turn acceleration": "12",
+        "mass": "2250",
+        "shield type": "FRONT",
+        "defense id": "",
+        "shield arc": "150",
+        "shield upkeep": "0.4",
+        "shield efficiency": "1",
+        "phase cost": "",
+        "phase upkeep": "",
+        "min crew": "200",
+        "max crew": "300",
+        "cargo": "150",
+        "fuel": "150",
+        "fuel/ly": "5",
+        "range": "30",
+        "max burn": "8",
+        "base value": "125000",
+        "cr %/day": "4",
+        "CR to deploy": "12",
+        "peak CR sec": "540",
+        "CR loss/sec": "0.25",
+        "supplies/rec": "25",
+        "supplies/mo": "25",
+        "c/s": "",
+        "c/f": "",
+        "f/s": "",
+        "f/f": "",
+        "crew/s": "",
+        "crew/f": "",
+        "hints": "",
+        "tags": "lowtech_bp, merc, ind",
+        "logistics n/a reason": "",
+        "codex variant id": "",
+        "rarity": "",
+        "breakProb": "0.4",
+        "minPieces": "2",
+        "maxPieces": "3",
+        "travel drive": "",
+        "number": "404"
+      }
+    },
+    "doom": {
+      "geometry": {
+        "bounds": [
+          -21,
+          75,
+          -50,
+          66,
+          -96,
+          65,
+          -99,
+          30,
+          -91,
+          29,
+          -91,
+          13,
+          -50,
+          7,
+          -50,
+          -7,
+          -91,
+          -14,
+          -91,
+          -29,
+          -99,
+          -30,
+          -97,
+          -66,
+          -42,
+          -66,
+          -22,
+          -75,
+          -19,
+          -63,
+          -2,
+          -49,
+          -9,
+          -31,
+          12,
+          -30,
+          29,
+          -40,
+          25,
+          -58,
+          35,
+          -68,
+          26,
+          -81,
+          55,
+          -97,
+          109,
+          -78,
+          123,
+          -22,
+          103,
+          -11,
+          90,
+          -22,
+          57,
+          -16,
+          51,
+          1,
+          58,
+          16,
+          90,
+          20,
+          103,
+          12,
+          123,
+          23,
+          106,
+          81,
+          51,
+          97,
+          26,
+          80,
+          33,
+          65,
+          23,
+          59,
+          29,
+          37,
+          14,
+          32,
+          -8,
+          33,
+          -4,
+          56,
+          -20,
+          65
+        ],
+        "builtInMods": [
+          "phasefield",
+          "delicate"
+        ],
+        "center": [
+          100,
+          105
+        ],
+        "collisionRadius": 170,
+        "coversColor": "",
+        "engineSlots": [
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 32,
+            "location": [
+              -99,
+              63
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 32,
+            "location": [
+              -99,
+              -62
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -102,
+              53
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -102,
+              34
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -102,
+              -33
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -102,
+              -52
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 64,
+            "location": [
+              -94,
+              17
+            ],
+            "style": "HIGH_TECH",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 64,
+            "location": [
+              -94,
+              -17
+            ],
+            "style": "HIGH_TECH",
+            "width": 16
+          }
+        ],
+        "height": 238,
+        "hullId": "doom",
+        "hullName": "Doom",
+        "hullSize": "CRUISER",
+        "shieldCenter": [
+          13,
+          0
+        ],
+        "shieldRadius": 155,
+        "spriteName": "graphics/ships/phase/phase_ca.png",
+        "style": "HIGH_TECH",
+        "viewOffset": 0,
+        "weaponSlots": [
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 001",
+            "locations": [
+              115,
+              31
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 002",
+            "locations": [
+              115,
+              -30
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 003",
+            "locations": [
+              109,
+              70
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "UNIVERSAL"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 004",
+            "locations": [
+              114,
+              47
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "UNIVERSAL"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 005",
+            "locations": [
+              114,
+              -47
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "UNIVERSAL"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 006",
+            "locations": [
+              109,
+              -70
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "UNIVERSAL"
+          },
+          {
+            "angle": 45,
+            "arc": 210,
+            "id": "WS 007",
+            "locations": [
+              90,
+              68
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -45,
+            "arc": 210,
+            "id": "WS 008",
+            "locations": [
+              90,
+              -68
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 90,
+            "arc": 210,
+            "id": "WS 009",
+            "locations": [
+              -58,
+              66
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -90,
+            "arc": 210,
+            "id": "WS 010",
+            "locations": [
+              -58,
+              -66
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 90,
+            "arc": 225,
+            "id": "WS 011",
+            "locations": [
+              63,
+              80
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -90,
+            "arc": 225,
+            "id": "WS 012",
+            "locations": [
+              63,
+              -80
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          }
+        ],
+        "width": 200
+      },
+      "stats": {
+        "name": "Doom",
+        "id": "doom",
+        "designation": "Phase Cruiser",
+        "tech/manufacturer": "High Tech",
+        "system id": "mine_strike",
+        "fleet pts": "22",
+        "hitpoints": "8000",
+        "armor rating": "1250",
+        "max flux": "10000",
+        "8/6/5/4%": "18000",
+        "flux dissipation": "900",
+        "ordnance points": "145",
+        "fighter bays": "",
+        "max speed": "75",
+        "acceleration": "55",
+        "deceleration": "40",
+        "max turn rate": "20",
+        "turn acceleration": "25",
+        "mass": "1200",
+        "shield type": "PHASE",
+        "defense id": "phasecloak",
+        "shield arc": "",
+        "shield upkeep": "",
+        "shield efficiency": "",
+        "phase cost": "0.05",
+        "phase upkeep": "0.05",
+        "min crew": "50",
+        "max crew": "100",
+        "cargo": "120",
+        "fuel": "150",
+        "fuel/ly": "3",
+        "range": "50",
+        "max burn": "8",
+        "base value": "250000",
+        "cr %/day": "4",
+        "CR to deploy": "30",
+        "peak CR sec": "420",
+        "CR loss/sec": "0.25",
+        "supplies/rec": "35",
+        "supplies/mo": "35",
+        "c/s": "",
+        "c/f": "",
+        "f/s": "",
+        "f/f": "",
+        "crew/s": "",
+        "crew/f": "",
+        "hints": "",
+        "tags": "rare_bp, hist2t, merc, kanta_gift",
+        "logistics n/a reason": "",
+        "codex variant id": "",
+        "rarity": "",
+        "breakProb": "0.5",
+        "minPieces": "2",
+        "maxPieces": "3",
+        "travel drive": "",
+        "number": "406"
+      }
+    },
+    "eagle": {
+      "geometry": {
+        "bounds": [
+          -16,
+          80,
+          -11,
+          65,
+          4,
+          68,
+          131,
+          29,
+          129,
+          9,
+          118,
+          7,
+          118,
+          -8,
+          127,
+          -9,
+          129,
+          -28,
+          6,
+          -68,
+          -12,
+          -66,
+          -14,
+          -78,
+          -29,
+          -78,
+          -47,
+          -48,
+          -76,
+          -52,
+          -81,
+          -11,
+          -45,
+          -9,
+          -45,
+          9,
+          -79,
+          11,
+          -76,
+          53,
+          -45,
+          46,
+          -29,
+          79
+        ],
+        "center": [
+          84,
+          86
+        ],
+        "collisionRadius": 182,
+        "engineSlots": [
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -82,
+              42
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -84,
+              31
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -85,
+              20
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -85,
+              -20
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -84,
+              -31
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -83,
+              -41
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 160,
+            "contrailSize": 128,
+            "length": 24,
+            "location": [
+              -37,
+              78
+            ],
+            "style": "MIDLINE",
+            "width": 8
+          },
+          {
+            "angle": 165,
+            "contrailSize": 128,
+            "length": 28,
+            "location": [
+              -42,
+              67
+            ],
+            "style": "MIDLINE",
+            "width": 8
+          },
+          {
+            "angle": 170,
+            "contrailSize": 128,
+            "length": 32,
+            "location": [
+              -48,
+              55
+            ],
+            "style": "MIDLINE",
+            "width": 8
+          },
+          {
+            "angle": 200,
+            "contrailSize": 128,
+            "length": 24,
+            "location": [
+              -37,
+              -78
+            ],
+            "style": "MIDLINE",
+            "width": 8
+          },
+          {
+            "angle": 195,
+            "contrailSize": 128,
+            "length": 28,
+            "location": [
+              -42,
+              -67
+            ],
+            "style": "MIDLINE",
+            "width": 8
+          },
+          {
+            "angle": 190,
+            "contrailSize": 128,
+            "length": 32,
+            "location": [
+              -48,
+              -55
+            ],
+            "style": "MIDLINE",
+            "width": 8
+          }
+        ],
+        "height": 218,
+        "hullId": "eagle",
+        "hullName": "Eagle",
+        "hullSize": "CRUISER",
+        "shieldCenter": [
+          25,
+          0
+        ],
+        "shieldRadius": 155,
+        "spriteName": "graphics/ships/eagle/eagle_base.png",
+        "style": "MIDLINE",
+        "viewOffset": 0,
+        "weaponSlots": [
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 001",
+            "locations": [
+              -15,
+              73
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 002",
+            "locations": [
+              -15,
+              -73
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 155,
+            "arc": 190,
+            "id": "WS 003",
+            "locations": [
+              -62,
+              30
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 205,
+            "arc": 190,
+            "id": "WS 004",
+            "locations": [
+              -62,
+              -30
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 60,
+            "arc": 170,
+            "id": "WS 005",
+            "locations": [
+              13,
+              42
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -60,
+            "arc": 170,
+            "id": "WS 006",
+            "locations": [
+              13,
+              -42
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 007",
+            "locations": [
+              119,
+              26
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 008",
+            "locations": [
+              119,
+              -25
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 0,
+            "arc": 210,
+            "id": "WS 009",
+            "locations": [
+              34,
+              0
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 65,
+            "arc": 180,
+            "id": "WS 010",
+            "locations": [
+              53,
+              33
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 0,
+            "arc": 150,
+            "id": "WS 011",
+            "locations": [
+              70,
+              0
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -65,
+            "arc": 180,
+            "id": "WS 012",
+            "locations": [
+              53,
+              -33
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 013",
+            "locations": [
+              110,
+              0
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          }
+        ],
+        "width": 168
+      },
+      "stats": {
+        "name": "Eagle",
+        "id": "eagle",
+        "designation": "Cruiser",
+        "tech/manufacturer": "Midline",
+        "system id": "maneuveringjets",
+        "fleet pts": "14",
+        "hitpoints": "8000",
+        "armor rating": "1000",
+        "max flux": "11000",
+        "8/6/5/4%": "14000",
+        "flux dissipation": "700",
+        "ordnance points": "155",
+        "fighter bays": "",
+        "max speed": "60",
+        "acceleration": "40",
+        "deceleration": "30",
+        "max turn rate": "15",
+        "turn acceleration": "20",
+        "mass": "1200",
+        "shield type": "FRONT",
+        "defense id": "",
+        "shield arc": "270",
+        "shield upkeep": "0.4",
+        "shield efficiency": "0.8",
+        "phase cost": "",
+        "phase upkeep": "",
+        "min crew": "150",
+        "max crew": "250",
+        "cargo": "150",
+        "fuel": "100",
+        "fuel/ly": "3",
+        "range": "33",
+        "max burn": "8",
+        "base value": "100000",
+        "cr %/day": "3",
+        "CR to deploy": "12",
+        "peak CR sec": "480",
+        "CR loss/sec": "0.25",
+        "supplies/rec": "20",
+        "supplies/mo": "20",
+        "c/s": "",
+        "c/f": "",
+        "f/s": "",
+        "f/f": "",
+        "crew/s": "",
+        "crew/f": "",
+        "hints": "",
+        "tags": "rare_bp, merc, ind",
+        "logistics n/a reason": "",
+        "codex variant id": "",
+        "rarity": "",
+        "breakProb": "0.5",
+        "minPieces": "2",
+        "maxPieces": "3",
+        "travel drive": "",
+        "number": "401"
+      }
+    },
+    "enforcer": {
+      "geometry": {
+        "bounds": [
+          37,
+          56,
+          1,
+          60,
+          -21,
+          66,
+          -41,
+          48,
+          -61,
+          42,
+          -63,
+          17,
+          -45,
+          14,
+          -29,
+          0,
+          -44,
+          -12,
+          -61,
+          -16,
+          -62,
+          -40,
+          -40,
+          -47,
+          -22,
+          -64,
+          0,
+          -60,
+          37,
+          -56,
+          35,
+          -41,
+          46,
+          -39,
+          44,
+          -24,
+          33,
+          -22,
+          36,
+          -14,
+          49,
+          -19,
+          65,
+          -20,
+          68,
+          -6,
+          68,
+          8,
+          64,
+          21,
+          49,
+          21,
+          39,
+          15,
+          34,
+          22,
+          45,
+          24,
+          45,
+          40,
+          35,
+          39
+        ],
+        "center": [
+          68,
+          67
+        ],
+        "collisionRadius": 105,
+        "coversColor": "255,188,175,255",
+        "engineSlots": [
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 64,
+            "location": [
+              -66,
+              29
+            ],
+            "style": "LOW_TECH",
+            "width": 24
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 64,
+            "location": [
+              -66,
+              -28
+            ],
+            "style": "LOW_TECH",
+            "width": 24
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 32,
+            "location": [
+              -66,
+              38
+            ],
+            "style": "LOW_TECH",
+            "width": 8
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 32,
+            "location": [
+              -65,
+              20
+            ],
+            "style": "LOW_TECH",
+            "width": 8
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 32,
+            "location": [
+              -65,
+              -20
+            ],
+            "style": "LOW_TECH",
+            "width": 8
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 32,
+            "location": [
+              -66,
+              -37
+            ],
+            "style": "LOW_TECH",
+            "width": 8
+          }
+        ],
+        "height": 136,
+        "hullId": "enforcer",
+        "hullName": "Enforcer",
+        "hullSize": "DESTROYER",
+        "shieldCenter": [
+          -5,
+          0
+        ],
+        "shieldRadius": 96,
+        "spriteName": "graphics/ships/enforcer/enforcer_base.png",
+        "style": "LOW_TECH",
+        "viewOffset": 0,
+        "weaponSlots": [
+          {
+            "angle": 90,
+            "arc": 210,
+            "id": "WS 001",
+            "locations": [
+              -15,
+              44
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 30,
+            "arc": 125,
+            "id": "WS 002",
+            "locations": [
+              12,
+              29
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 0,
+            "arc": 125,
+            "id": "WS 003",
+            "locations": [
+              19,
+              0
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": -30,
+            "arc": 125,
+            "id": "WS 004",
+            "locations": [
+              12,
+              -29
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": -90,
+            "arc": 210,
+            "id": "WS 005",
+            "locations": [
+              -15,
+              -44
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 006",
+            "locations": [
+              29,
+              49
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 007",
+            "locations": [
+              38,
+              30
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 008",
+            "locations": [
+              38,
+              -30
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 009",
+            "locations": [
+              29,
+              -49
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "MISSILE"
+          }
+        ],
+        "width": 136
+      },
+      "stats": {
+        "name": "Enforcer",
+        "id": "enforcer",
+        "designation": "Destroyer",
+        "tech/manufacturer": "Low Tech",
+        "system id": "burndrive",
+        "fleet pts": "10",
+        "hitpoints": "6000",
+        "armor rating": "900",
+        "max flux": "4000",
+        "8/6/5/4%": "3333",
+        "flux dissipation": "200",
+        "ordnance points": "110",
+        "fighter bays": "",
+        "max speed": "60",
+        "acceleration": "40",
+        "deceleration": "20",
+        "max turn rate": "30",
+        "turn acceleration": "20",
+        "mass": "500",
+        "shield type": "OMNI",
+        "defense id": "",
+        "shield arc": "150",
+        "shield upkeep": "0.4",
+        "shield efficiency": "1",
+        "phase cost": "",
+        "phase upkeep": "",
+        "min crew": "60",
+        "max crew": "100",
+        "cargo": "90",
+        "fuel": "90",
+        "fuel/ly": "3",
+        "range": "30",
+        "max burn": "9",
+        "base value": "38000",
+        "cr %/day": "5",
+        "CR to deploy": "12",
+        "peak CR sec": "420",
+        "CR loss/sec": "0.25",
+        "supplies/rec": "9",
+        "supplies/mo": "9",
+        "c/s": "",
+        "c/f": "",
+        "f/s": "",
+        "f/f": "",
+        "crew/s": "",
+        "crew/f": "",
+        "hints": "",
+        "tags": "lowtech_bp, merc, ind",
+        "logistics n/a reason": "",
+        "codex variant id": "",
+        "rarity": "",
+        "breakProb": "0.4",
+        "minPieces": "2",
+        "maxPieces": "3",
+        "travel drive": "",
+        "number": "303"
+      }
+    },
+    "falcon": {
+      "geometry": {
+        "bounds": [
+          -21,
+          79,
+          -17,
+          65,
+          127,
+          29,
+          128,
+          10,
+          15,
+          12,
+          15,
+          -12,
+          128,
+          -9,
+          127,
+          -28,
+          -15,
+          -65,
+          -21,
+          -78,
+          -30,
+          -78,
+          -46,
+          -46,
+          -25,
+          -34,
+          -76,
+          -45,
+          -80,
+          -10,
+          -46,
+          -8,
+          -46,
+          8,
+          -80,
+          10,
+          -75,
+          46,
+          -31,
+          35,
+          -45,
+          47,
+          -30,
+          79
+        ],
+        "center": [
+          81,
+          88
+        ],
+        "collisionRadius": 182,
+        "coversColor": "",
+        "engineSlots": [
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -81,
+              38
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -83,
+              27
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -84,
+              16
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -83,
+              -16
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -83,
+              -27
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -82,
+              -38
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 160,
+            "contrailSize": 128,
+            "length": 24,
+            "location": [
+              -34,
+              75
+            ],
+            "style": "MIDLINE",
+            "width": 8
+          },
+          {
+            "angle": 165,
+            "contrailSize": 128,
+            "length": 28,
+            "location": [
+              -39,
+              65
+            ],
+            "style": "MIDLINE",
+            "width": 8
+          },
+          {
+            "angle": 170,
+            "contrailSize": 128,
+            "length": 32,
+            "location": [
+              -44,
+              55
+            ],
+            "style": "MIDLINE",
+            "width": 8
+          },
+          {
+            "angle": 200,
+            "contrailSize": 128,
+            "length": 24,
+            "location": [
+              -34,
+              -75
+            ],
+            "style": "MIDLINE",
+            "width": 8
+          },
+          {
+            "angle": 195,
+            "contrailSize": 128,
+            "length": 28,
+            "location": [
+              -39,
+              -65
+            ],
+            "style": "MIDLINE",
+            "width": 8
+          },
+          {
+            "angle": 190,
+            "contrailSize": 128,
+            "length": 32,
+            "location": [
+              -44,
+              -55
+            ],
+            "style": "MIDLINE",
+            "width": 8
+          }
+        ],
+        "height": 222,
+        "hullId": "falcon",
+        "hullName": "Falcon",
+        "hullSize": "CRUISER",
+        "shieldCenter": [
+          23,
+          0
+        ],
+        "shieldRadius": 155,
+        "spriteName": "graphics/ships/falcon/falcon_base.png",
+        "style": "MIDLINE",
+        "viewOffset": 0,
+        "weaponSlots": [
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 001",
+            "locations": [
+              -17,
+              69
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 002",
+            "locations": [
+              -17,
+              -68
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 155,
+            "arc": 190,
+            "id": "WS 003",
+            "locations": [
+              -61,
+              26
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 205,
+            "arc": 190,
+            "id": "WS 004",
+            "locations": [
+              -61,
+              -26
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 60,
+            "arc": 170,
+            "id": "WS 005",
+            "locations": [
+              14,
+              38
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -60,
+            "arc": 170,
+            "id": "WS 006",
+            "locations": [
+              14,
+              -38
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 007",
+            "locations": [
+              119,
+              22
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 008",
+            "locations": [
+              119,
+              -21
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 65,
+            "arc": 180,
+            "id": "WS 009",
+            "locations": [
+              55,
+              29
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -65,
+            "arc": 180,
+            "id": "WS 010",
+            "locations": [
+              55,
+              -29
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          }
+        ],
+        "width": 162
+      },
+      "stats": {
+        "name": "Falcon",
+        "id": "falcon",
+        "designation": "Light Cruiser",
+        "tech/manufacturer": "Midline",
+        "system id": "maneuveringjets",
+        "fleet pts": "12",
+        "hitpoints": "6000",
+        "armor rating": "750",
+        "max flux": "7000",
+        "8/6/5/4%": "8000",
+        "flux dissipation": "400",
+        "ordnance points": "125",
+        "fighter bays": "",
+        "max speed": "80",
+        "acceleration": "70",
+        "deceleration": "50",
+        "max turn rate": "20",
+        "turn acceleration": "25",
+        "mass": "650",
+        "shield type": "FRONT",
+        "defense id": "",
+        "shield arc": "270",
+        "shield upkeep": "0.4",
+        "shield efficiency": "0.8",
+        "phase cost": "",
+        "phase upkeep": "",
+        "min crew": "100",
+        "max crew": "180",
+        "cargo": "120",
+        "fuel": "100",
+        "fuel/ly": "3",
+        "range": "33",
+        "max burn": "9",
+        "base value": "80000",
+        "cr %/day": "4",
+        "CR to deploy": "12",
+        "peak CR sec": "480",
+        "CR loss/sec": "0.25",
+        "supplies/rec": "14",
+        "supplies/mo": "14",
+        "c/s": "",
+        "c/f": "",
+        "f/s": "",
+        "f/f": "",
+        "crew/s": "",
+        "crew/f": "",
+        "hints": "",
+        "tags": "midline_bp, merc, ind",
+        "logistics n/a reason": "",
+        "codex variant id": "",
+        "rarity": "",
+        "breakProb": "0.5",
+        "minPieces": "2",
+        "maxPieces": "3",
+        "travel drive": "",
+        "number": "400"
+      }
+    },
+    "fury": {
+      "geometry": {
+        "bounds": [
+          -88,
+          69,
+          -28,
+          44,
+          16,
+          61,
+          77,
+          24,
+          64,
+          13,
+          119,
+          -14,
+          -5,
+          -61,
+          -27,
+          -43,
+          -86,
+          -68,
+          -105,
+          -9,
+          -88,
+          2,
+          -106,
+          8
+        ],
+        "center": [
+          70,
+          110
+        ],
+        "collisionRadius": 154,
+        "coversColor": "",
+        "engineSlots": [
+          {
+            "angle": 180,
+            "contrailSize": 40,
+            "length": 36,
+            "location": [
+              -95,
+              43
+            ],
+            "style": "HIGH_TECH",
+            "width": 8
+          },
+          {
+            "angle": 180,
+            "contrailSize": 40,
+            "length": 36,
+            "location": [
+              -95,
+              -43
+            ],
+            "style": "HIGH_TECH",
+            "width": 8
+          },
+          {
+            "angle": 180,
+            "contrailSize": 40,
+            "length": 64,
+            "location": [
+              -104,
+              -33
+            ],
+            "style": "HIGH_TECH",
+            "width": 14
+          },
+          {
+            "angle": 180,
+            "contrailSize": 40,
+            "length": 64,
+            "location": [
+              -104,
+              34
+            ],
+            "style": "HIGH_TECH",
+            "width": 14
+          },
+          {
+            "angle": 180,
+            "contrailSize": 44,
+            "length": 72,
+            "location": [
+              -108,
+              12
+            ],
+            "style": "HIGH_TECH",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 44,
+            "length": 72,
+            "location": [
+              -108,
+              -10
+            ],
+            "style": "HIGH_TECH",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 40,
+            "length": 36,
+            "location": [
+              -99,
+              22
+            ],
+            "style": "HIGH_TECH",
+            "width": 8
+          },
+          {
+            "angle": 180,
+            "contrailSize": 40,
+            "length": 36,
+            "location": [
+              -99,
+              -21
+            ],
+            "style": "HIGH_TECH",
+            "width": 8
+          }
+        ],
+        "height": 230,
+        "hullId": "fury",
+        "hullName": "Fury",
+        "hullSize": "CRUISER",
+        "shieldCenter": [
+          0,
+          1
+        ],
+        "shieldRadius": 144,
+        "spriteName": "graphics/ships/fury/fury.png",
+        "style": "HIGH_TECH",
+        "viewOffset": 0,
+        "weaponSlots": [
+          {
+            "angle": -30,
+            "arc": 210,
+            "id": "WS 000",
+            "locations": [
+              77,
+              -12
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -70,
+            "arc": 180,
+            "id": "WS 001",
+            "locations": [
+              41,
+              -37
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "SYNERGY"
+          },
+          {
+            "angle": 0,
+            "arc": 12,
+            "id": "WS 002",
+            "locations": [
+              72,
+              26
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 40,
+            "arc": 150,
+            "id": "WS 003",
+            "locations": [
+              33,
+              32
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 70,
+            "arc": 200,
+            "id": "WS 004",
+            "locations": [
+              17,
+              50
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 95,
+            "arc": 140,
+            "id": "WS 005",
+            "locations": [
+              -8,
+              44
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -90,
+            "arc": 150,
+            "id": "WS 006",
+            "locations": [
+              -8,
+              -46
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 120,
+            "arc": 210,
+            "id": "WS 007",
+            "locations": [
+              -77,
+              54
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 240,
+            "arc": 210,
+            "id": "WS 008",
+            "locations": [
+              -77,
+              -54
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          }
+        ],
+        "width": 140
+      },
+      "stats": {
+        "name": "Fury",
+        "id": "fury",
+        "designation": "Light Cruiser",
+        "tech/manufacturer": "High Tech",
+        "system id": "microburn",
+        "fleet pts": "14",
+        "hitpoints": "5000",
+        "armor rating": "600",
+        "max flux": "9000",
+        "8/6/5/4%": "12000",
+        "flux dissipation": "600",
+        "ordnance points": "130",
+        "fighter bays": "",
+        "max speed": "95",
+        "acceleration": "100",
+        "deceleration": "80",
+        "max turn rate": "30",
+        "turn acceleration": "60",
+        "mass": "1650",
+        "shield type": "OMNI",
+        "defense id": "",
+        "shield arc": "180",
+        "shield upkeep": "0.3",
+        "shield efficiency": "0.7",
+        "phase cost": "",
+        "phase upkeep": "",
+        "min crew": "60",
+        "max crew": "120",
+        "cargo": "60",
+        "fuel": "80",
+        "fuel/ly": "3",
+        "range": "27",
+        "max burn": "9",
+        "base value": "115000",
+        "cr %/day": "4",
+        "CR to deploy": "12",
+        "peak CR sec": "420",
+        "CR loss/sec": "0.25",
+        "supplies/rec": "20",
+        "supplies/mo": "20",
+        "c/s": "",
+        "c/f": "",
+        "f/s": "",
+        "f/f": "",
+        "crew/s": "",
+        "crew/f": "",
+        "hints": "",
+        "tags": "hightech_bp, merc, ind",
+        "logistics n/a reason": "",
+        "codex variant id": "",
+        "rarity": "",
+        "breakProb": "0.7",
+        "minPieces": "2",
+        "maxPieces": "3",
+        "travel drive": "",
+        "number": "415"
+      }
+    },
+    "hammerhead": {
+      "geometry": {
+        "bounds": [
+          43,
+          17,
+          58,
+          50,
+          72,
+          51,
+          80,
+          39,
+          86,
+          0,
+          80,
+          -39,
+          74,
+          -50,
+          58,
+          -49,
+          45,
+          -16,
+          13,
+          -14,
+          14,
+          -31,
+          -13,
+          -52,
+          -41,
+          -39,
+          -68,
+          -44,
+          -62,
+          -7,
+          -31,
+          -1,
+          -62,
+          8,
+          -68,
+          44,
+          -40,
+          41,
+          -12,
+          53,
+          13,
+          30,
+          13,
+          14
+        ],
+        "center": [
+          54,
+          71
+        ],
+        "collisionRadius": 130,
+        "coversColor": "255,255,255,255",
+        "engineSlots": [
+          {
+            "angle": 180,
+            "contrailSize": 80,
+            "length": 75,
+            "location": [
+              -70,
+              38
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 60,
+            "length": 65,
+            "location": [
+              -69,
+              27
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 80,
+            "length": 55,
+            "location": [
+              -68,
+              15
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 80,
+            "length": 55,
+            "location": [
+              -68,
+              -15
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 80,
+            "length": 65,
+            "location": [
+              -69,
+              -26
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 80,
+            "length": 75,
+            "location": [
+              -70,
+              -38
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          }
+        ],
+        "height": 164,
+        "hullId": "hammerhead",
+        "hullName": "Hammerhead",
+        "hullSize": "DESTROYER",
+        "shieldCenter": [
+          11,
+          1
+        ],
+        "shieldRadius": 120,
+        "spriteName": "graphics/ships/hammerhead/hammerhead_base.png",
+        "style": "MIDLINE",
+        "viewOffset": 0,
+        "weaponSlots": [
+          {
+            "angle": 0,
+            "arc": 10,
+            "id": "WS 001",
+            "locations": [
+              84,
+              31
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 0,
+            "arc": 10,
+            "id": "WS 002",
+            "locations": [
+              84,
+              -31
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 003",
+            "locations": [
+              87,
+              11
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 004",
+            "locations": [
+              87,
+              -11
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 45,
+            "arc": 215,
+            "id": "WS 005",
+            "locations": [
+              57,
+              16
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "HYBRID"
+          },
+          {
+            "angle": -45,
+            "arc": 215,
+            "id": "WS 006",
+            "locations": [
+              57,
+              -16
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "HYBRID"
+          },
+          {
+            "angle": 115,
+            "arc": 215,
+            "id": "WS 007",
+            "locations": [
+              -16,
+              39
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "HYBRID"
+          },
+          {
+            "angle": 245,
+            "arc": 215,
+            "id": "WS 008",
+            "locations": [
+              -16,
+              -39
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "HYBRID"
+          }
+        ],
+        "width": 108
+      },
+      "stats": {
+        "name": "Hammerhead",
+        "id": "hammerhead",
+        "designation": "Destroyer",
+        "tech/manufacturer": "Midline",
+        "system id": "ammofeed",
+        "fleet pts": "10",
+        "hitpoints": "5000",
+        "armor rating": "500",
+        "max flux": "4200",
+        "8/6/5/4%": "4167",
+        "flux dissipation": "250",
+        "ordnance points": "95",
+        "fighter bays": "",
+        "max speed": "90",
+        "acceleration": "60",
+        "deceleration": "40",
+        "max turn rate": "30",
+        "turn acceleration": "60",
+        "mass": "400",
+        "shield type": "FRONT",
+        "defense id": "",
+        "shield arc": "300",
+        "shield upkeep": "0.4",
+        "shield efficiency": "0.8",
+        "phase cost": "",
+        "phase upkeep": "",
+        "min crew": "50",
+        "max crew": "100",
+        "cargo": "100",
+        "fuel": "60",
+        "fuel/ly": "2",
+        "range": "30",
+        "max burn": "9",
+        "base value": "40000",
+        "cr %/day": "5",
+        "CR to deploy": "12",
+        "peak CR sec": "360",
+        "CR loss/sec": "0.25",
+        "supplies/rec": "10",
+        "supplies/mo": "10",
+        "c/s": "",
+        "c/f": "",
+        "f/s": "",
+        "f/f": "",
+        "crew/s": "",
+        "crew/f": "",
+        "hints": "",
+        "tags": "midline_bp, merc, ind",
+        "logistics n/a reason": "",
+        "codex variant id": "",
+        "rarity": "",
+        "breakProb": "0.5",
+        "minPieces": "2",
+        "maxPieces": "3",
+        "travel drive": "",
+        "number": "300"
+      }
+    },
+    "harbinger": {
+      "geometry": {
+        "bounds": [
+          61,
+          40,
+          61,
+          -39,
+          23,
+          -57,
+          -17,
+          -34,
+          -40,
+          -44,
+          -74,
+          -41,
+          -76,
+          -17,
+          -64,
+          0,
+          -76,
+          18,
+          -74,
+          41,
+          -39,
+          45,
+          -17,
+          34,
+          21,
+          56
+        ],
+        "builtInMods": [
+          "phasefield",
+          "delicate"
+        ],
+        "center": [
+          67,
+          81
+        ],
+        "collisionRadius": 120,
+        "coversColor": "",
+        "engineSlots": [
+          {
+            "angle": 180,
+            "contrailSize": 32,
+            "length": 32,
+            "location": [
+              -77,
+              36
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 44,
+            "length": 44,
+            "location": [
+              -79,
+              28
+            ],
+            "style": "HIGH_TECH",
+            "width": 14
+          },
+          {
+            "angle": 180,
+            "contrailSize": 46,
+            "length": 46,
+            "location": [
+              -80,
+              20
+            ],
+            "style": "HIGH_TECH",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 32,
+            "length": 32,
+            "location": [
+              -77,
+              -36
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 44,
+            "length": 44,
+            "location": [
+              -80,
+              -28
+            ],
+            "style": "HIGH_TECH",
+            "width": 14
+          },
+          {
+            "angle": 180,
+            "contrailSize": 46,
+            "length": 46,
+            "location": [
+              -80,
+              -20
+            ],
+            "style": "HIGH_TECH",
+            "width": 16
+          }
+        ],
+        "height": 152,
+        "hullId": "harbinger",
+        "hullName": "Harbinger",
+        "hullSize": "DESTROYER",
+        "shieldCenter": [
+          1,
+          0
+        ],
+        "shieldRadius": 107,
+        "spriteName": "graphics/ships/harbinger/harbinger.png",
+        "style": "HIGH_TECH",
+        "viewOffset": 0,
+        "weaponSlots": [
+          {
+            "angle": 0,
+            "arc": 6,
+            "id": "WS 001",
+            "locations": [
+              50,
+              0
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 0,
+            "arc": 6,
+            "id": "WS 002",
+            "locations": [
+              60,
+              24
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 0,
+            "arc": 6,
+            "id": "WS 003",
+            "locations": [
+              60,
+              -23
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 120,
+            "arc": 200,
+            "id": "WS 004",
+            "locations": [
+              -41,
+              36
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "UNIVERSAL"
+          },
+          {
+            "angle": 240,
+            "arc": 200,
+            "id": "WS 005",
+            "locations": [
+              -41,
+              -36
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "UNIVERSAL"
+          }
+        ],
+        "width": 134
+      },
+      "stats": {
+        "name": "Harbinger",
+        "id": "harbinger",
+        "designation": "Phase Destroyer",
+        "tech/manufacturer": "High Tech",
+        "system id": "acausaldisruptor",
+        "fleet pts": "15",
+        "hitpoints": "4000",
+        "armor rating": "650",
+        "max flux": "5000",
+        "8/6/5/4%": "10000",
+        "flux dissipation": "500",
+        "ordnance points": "95",
+        "fighter bays": "",
+        "max speed": "100",
+        "acceleration": "75",
+        "deceleration": "50",
+        "max turn rate": "30",
+        "turn acceleration": "30",
+        "mass": "400",
+        "shield type": "PHASE",
+        "defense id": "phasecloak",
+        "shield arc": "90",
+        "shield upkeep": "",
+        "shield efficiency": "",
+        "phase cost": "0.05",
+        "phase upkeep": "0.04",
+        "min crew": "25",
+        "max crew": "50",
+        "cargo": "60",
+        "fuel": "100",
+        "fuel/ly": "2",
+        "range": "50",
+        "max burn": "9",
+        "base value": "120000",
+        "cr %/day": "5",
+        "CR to deploy": "30",
+        "peak CR sec": "300",
+        "CR loss/sec": "0.25",
+        "supplies/rec": "18",
+        "supplies/mo": "18",
+        "c/s": "",
+        "c/f": "",
+        "f/s": "",
+        "f/f": "",
+        "crew/s": "",
+        "crew/f": "",
+        "hints": "",
+        "tags": "rare_bp, merc, ind",
+        "logistics n/a reason": "",
+        "codex variant id": "",
+        "rarity": "",
+        "breakProb": "0.5",
+        "minPieces": "2",
+        "maxPieces": "3",
+        "travel drive": "",
+        "number": "314"
+      }
+    },
+    "heron": {
+      "geometry": {
+        "bounds": [
+          161,
+          0,
+          140,
+          16,
+          92,
+          19,
+          83,
+          31,
+          115,
+          45,
+          46,
+          54,
+          -32,
+          66,
+          -46,
+          50,
+          -81,
+          52,
+          -81,
+          15,
+          -46,
+          10,
+          -46,
+          -7,
+          -78,
+          -14,
+          -81,
+          -50,
+          -48,
+          -47,
+          -31,
+          -68,
+          44,
+          -45,
+          91,
+          -31,
+          115,
+          -25
+        ],
+        "center": [
+          70,
+          89
+        ],
+        "collisionRadius": 205,
+        "coversColor": "255,255,255,255",
+        "engineSlots": [
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -89,
+              44
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -88,
+              36
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -87,
+              24
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -86,
+              14
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -86,
+              -13
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -87,
+              -24
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -88,
+              -35
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 80,
+            "location": [
+              -89,
+              -44
+            ],
+            "style": "MIDLINE",
+            "width": 16
+          }
+        ],
+        "height": 250,
+        "hullId": "heron",
+        "hullName": "Heron",
+        "hullSize": "CRUISER",
+        "shieldCenter": [
+          35,
+          0
+        ],
+        "shieldRadius": 160,
+        "spriteName": "graphics/ships/heron/heron.png",
+        "style": "MIDLINE",
+        "viewOffset": 0,
+        "weaponSlots": [
+          {
+            "angle": 90,
+            "arc": 210,
+            "id": "WS 001",
+            "locations": [
+              -12,
+              48
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -90,
+            "arc": 210,
+            "id": "WS 002",
+            "locations": [
+              -12,
+              -48
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 70,
+            "arc": 210,
+            "id": "WS 003",
+            "locations": [
+              57,
+              47
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 0,
+            "arc": 270,
+            "id": "WS 004",
+            "locations": [
+              125,
+              -3
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -30,
+            "arc": 245,
+            "id": "WS 005",
+            "locations": [
+              88,
+              -14
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "UNIVERSAL"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 007",
+            "locations": [
+              92,
+              39,
+              75,
+              33,
+              68,
+              20,
+              91,
+              21
+            ],
+            "mount": "HIDDEN",
+            "size": "LARGE",
+            "type": "LAUNCH_BAY"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 008",
+            "locations": [
+              79,
+              -37,
+              62,
+              -41,
+              44,
+              -41,
+              25,
+              -36
+            ],
+            "mount": "HIDDEN",
+            "size": "LARGE",
+            "type": "LAUNCH_BAY"
+          },
+          {
+            "angle": 155,
+            "arc": 190,
+            "id": "WS 009",
+            "locations": [
+              -63,
+              29
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 205,
+            "arc": 190,
+            "id": "WS 010",
+            "locations": [
+              -63,
+              -29
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 010",
+            "locations": [
+              82,
+              31
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "SYSTEM"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 011",
+            "locations": [
+              29,
+              -37
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "SYSTEM"
+          }
+        ],
+        "width": 140
+      },
+      "stats": {
+        "name": "Heron",
+        "id": "heron",
+        "designation": "Fast Carrier",
+        "tech/manufacturer": "Midline",
+        "system id": "targetingfeed",
+        "fleet pts": "14",
+        "hitpoints": "6000",
+        "armor rating": "750",
+        "max flux": "5000",
+        "8/6/5/4%": "6000",
+        "flux dissipation": "300",
+        "ordnance points": "100",
+        "fighter bays": "3",
+        "max speed": "80",
+        "acceleration": "60",
+        "deceleration": "40",
+        "max turn rate": "20",
+        "turn acceleration": "25",
+        "mass": "800",
+        "shield type": "OMNI",
+        "defense id": "",
+        "shield arc": "180",
+        "shield upkeep": "0.5",
+        "shield efficiency": "0.8",
+        "phase cost": "",
+        "phase upkeep": "",
+        "min crew": "150",
+        "max crew": "250",
+        "cargo": "90",
+        "fuel": "60",
+        "fuel/ly": "3",
+        "range": "20",
+        "max burn": "8",
+        "base value": "120000",
+        "cr %/day": "3",
+        "CR to deploy": "12",
+        "peak CR sec": "360",
+        "CR loss/sec": "0.25",
+        "supplies/rec": "20",
+        "supplies/mo": "20",
+        "c/s": "",
+        "c/f": "",
+        "f/s": "",
+        "f/f": "",
+        "crew/s": "",
+        "crew/f": "",
+        "hints": "CARRIER",
+        "tags": "midline_bp, merc, ind",
+        "logistics n/a reason": "",
+        "codex variant id": "",
+        "rarity": "",
+        "breakProb": "0.5",
+        "minPieces": "2",
+        "maxPieces": "3",
+        "travel drive": "",
+        "number": "407"
+      }
+    },
+    "legion": {
+      "geometry": {
+        "bounds": [
+          74,
+          119,
+          108,
+          76,
+          86,
+          70,
+          144,
+          36,
+          154,
+          0,
+          144,
+          -36,
+          87,
+          -68,
+          107,
+          -76,
+          75,
+          -118,
+          19,
+          -138,
+          -17,
+          -135,
+          -70,
+          -146,
+          -93,
+          -138,
+          -94,
+          -125,
+          -58,
+          -107,
+          -74,
+          -86,
+          -124,
+          -75,
+          -127,
+          -65,
+          -117,
+          -63,
+          -126,
+          -4,
+          -137,
+          0,
+          -126,
+          7,
+          -117,
+          63,
+          -126,
+          68,
+          -127,
+          76,
+          -75,
+          86,
+          -60,
+          108,
+          -96,
+          126,
+          -92,
+          139,
+          -70,
+          147,
+          -18,
+          136,
+          20,
+          138
+        ],
+        "center": [
+          150,
+          149
+        ],
+        "collisionRadius": 200,
+        "coversColor": "",
+        "engineSlots": [
+          {
+            "angle": 180,
+            "contrailSize": 26,
+            "length": 24,
+            "location": [
+              -118,
+              62
+            ],
+            "style": "LOW_TECH",
+            "width": 6
+          },
+          {
+            "angle": 180,
+            "contrailSize": 26,
+            "length": 24,
+            "location": [
+              -118,
+              57
+            ],
+            "style": "LOW_TECH",
+            "width": 6
+          },
+          {
+            "angle": 180,
+            "contrailSize": 26,
+            "length": 24,
+            "location": [
+              -117,
+              -56
+            ],
+            "style": "LOW_TECH",
+            "width": 6
+          },
+          {
+            "angle": 180,
+            "contrailSize": 26,
+            "length": 24,
+            "location": [
+              -118,
+              -61
+            ],
+            "style": "LOW_TECH",
+            "width": 6
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 100,
+            "location": [
+              -123,
+              44
+            ],
+            "style": "LOW_TECH",
+            "width": 24
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 100,
+            "location": [
+              -124,
+              -44
+            ],
+            "style": "LOW_TECH",
+            "width": 24
+          },
+          {
+            "angle": 180,
+            "contrailSize": 40,
+            "length": 64,
+            "location": [
+              -128,
+              26
+            ],
+            "style": "LOW_TECH",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 40,
+            "length": 64,
+            "location": [
+              -128,
+              -26
+            ],
+            "style": "LOW_TECH",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 34,
+            "length": 32,
+            "location": [
+              -123,
+              13
+            ],
+            "style": "LOW_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 34,
+            "length": 32,
+            "location": [
+              -123,
+              -12
+            ],
+            "style": "LOW_TECH",
+            "width": 12
+          }
+        ],
+        "height": 308,
+        "hullId": "legion",
+        "hullName": "Legion",
+        "hullSize": "CAPITAL_SHIP",
+        "shieldCenter": [
+          0,
+          0
+        ],
+        "shieldRadius": 190,
+        "spriteName": "graphics/ships/legion/legion.png",
+        "style": "LOW_TECH",
+        "viewOffset": 0,
+        "weaponSlots": [
+          {
+            "angle": 30,
+            "arc": 160,
+            "id": "WS 000",
+            "locations": [
+              42,
+              56
+            ],
+            "mount": "TURRET",
+            "size": "LARGE",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": -30,
+            "arc": 160,
+            "id": "WS 001",
+            "locations": [
+              42,
+              -56
+            ],
+            "mount": "TURRET",
+            "size": "LARGE",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 55,
+            "arc": 180,
+            "id": "WS 002",
+            "locations": [
+              13,
+              107
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "COMPOSITE"
+          },
+          {
+            "angle": -55,
+            "arc": 180,
+            "id": "WS 003",
+            "locations": [
+              13,
+              -107
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "COMPOSITE"
+          },
+          {
+            "angle": 20,
+            "arc": 160,
+            "id": "WS 004",
+            "locations": [
+              80,
+              34
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "COMPOSITE"
+          },
+          {
+            "angle": 0,
+            "arc": 180,
+            "id": "WS 005",
+            "locations": [
+              104,
+              0
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "COMPOSITE"
+          },
+          {
+            "angle": -20,
+            "arc": 160,
+            "id": "WS 007",
+            "locations": [
+              80,
+              -34
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "COMPOSITE"
+          },
+          {
+            "angle": 90,
+            "arc": 180,
+            "id": "WS 008",
+            "locations": [
+              -58,
+              130
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": -90,
+            "arc": 180,
+            "id": "WS 009",
+            "locations": [
+              -58,
+              -130
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 170,
+            "arc": 180,
+            "id": "WS 010",
+            "locations": [
+              -27,
+              103,
+              -35,
+              91,
+              -44,
+              105,
+              -51,
+              92
+            ],
+            "mount": "HIDDEN",
+            "size": "MEDIUM",
+            "type": "LAUNCH_BAY"
+          },
+          {
+            "angle": 190,
+            "arc": 180,
+            "id": "WS 011",
+            "locations": [
+              -35,
+              -90,
+              -26,
+              -102,
+              -50,
+              -92,
+              -40,
+              -104
+            ],
+            "mount": "HIDDEN",
+            "size": "MEDIUM",
+            "type": "LAUNCH_BAY"
+          },
+          {
+            "angle": 10,
+            "arc": 180,
+            "id": "WS 012",
+            "locations": [
+              47,
+              104,
+              59,
+              92,
+              63,
+              105,
+              72,
+              90
+            ],
+            "mount": "HIDDEN",
+            "size": "MEDIUM",
+            "type": "LAUNCH_BAY"
+          },
+          {
+            "angle": -10,
+            "arc": 180,
+            "id": "WS 013",
+            "locations": [
+              59,
+              -92,
+              48,
+              -104,
+              72,
+              -90,
+              64,
+              -105
+            ],
+            "mount": "HIDDEN",
+            "size": "MEDIUM",
+            "type": "LAUNCH_BAY"
+          },
+          {
+            "angle": 82,
+            "arc": 156,
+            "id": "WS 014",
+            "locations": [
+              -8,
+              118
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": -82,
+            "arc": 156,
+            "id": "WS 015",
+            "locations": [
+              -8,
+              -118
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 24,
+            "arc": 100,
+            "id": "WS 018",
+            "locations": [
+              36,
+              91
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": -24,
+            "arc": 100,
+            "id": "WS 019",
+            "locations": [
+              36,
+              -91
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 39,
+            "arc": 160,
+            "id": "WS 020",
+            "locations": [
+              76,
+              60
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": -39,
+            "arc": 160,
+            "id": "WS 021",
+            "locations": [
+              76,
+              -60
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "BALLISTIC"
+          }
+        ],
+        "width": 300
+      },
+      "stats": {
+        "name": "Legion",
+        "id": "legion",
+        "designation": "Battlecarrier",
+        "tech/manufacturer": "Low Tech",
+        "system id": "burndrive",
+        "fleet pts": "28",
+        "hitpoints": "18000",
+        "armor rating": "1650",
+        "max flux": "12000",
+        "8/6/5/4%": "12500",
+        "flux dissipation": "500",
+        "ordnance points": "300",
+        "fighter bays": "4",
+        "max speed": "30",
+        "acceleration": "15",
+        "deceleration": "15",
+        "max turn rate": "6",
+        "turn acceleration": "6",
+        "mass": "3500",
+        "shield type": "FRONT",
+        "defense id": "",
+        "shield arc": "180",
+        "shield upkeep": "0.4",
+        "shield efficiency": "1",
+        "phase cost": "",
+        "phase upkeep": "",
+        "min crew": "700",
+        "max crew": "1500",
+        "cargo": "300",
+        "fuel": "300",
+        "fuel/ly": "15",
+        "range": "20",
+        "max burn": "7",
+        "base value": "375000",
+        "cr %/day": "3",
+        "CR to deploy": "12",
+        "peak CR sec": "720",
+        "CR loss/sec": "0.25",
+        "supplies/rec": "40",
+        "supplies/mo": "40",
+        "c/s": "",
+        "c/f": "",
+        "f/s": "",
+        "f/f": "",
+        "crew/s": "",
+        "crew/f": "",
+        "hints": "CARRIER, COMBAT, NO_AUTO_ESCORT",
+        "tags": "rare_bp, merc",
+        "logistics n/a reason": "",
+        "codex variant id": "",
+        "rarity": "",
+        "breakProb": "0.4",
+        "minPieces": "2",
+        "maxPieces": "4",
+        "travel drive": "",
+        "number": "507"
+      }
+    },
+    "medusa": {
+      "geometry": {
+        "bounds": [
+          44,
+          51,
+          48,
+          21,
+          73,
+          0,
+          49,
+          -21,
+          43,
+          -47,
+          -7,
+          -62,
+          -40,
+          -47,
+          -55,
+          -24,
+          -55,
+          25,
+          -43,
+          46,
+          -6,
+          62
+        ],
+        "center": [
+          67,
+          63
+        ],
+        "collisionRadius": 110,
+        "coversColor": "255,255,255,255",
+        "engineSlots": [
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 64,
+            "location": [
+              -48,
+              40
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 64,
+            "location": [
+              -49,
+              -40
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 32,
+            "location": [
+              -60,
+              23
+            ],
+            "style": "HIGH_TECH",
+            "width": 8
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 32,
+            "location": [
+              -59,
+              16
+            ],
+            "style": "HIGH_TECH",
+            "width": 8
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 32,
+            "location": [
+              -59,
+              -15
+            ],
+            "style": "HIGH_TECH",
+            "width": 8
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 32,
+            "location": [
+              -60,
+              -22
+            ],
+            "style": "HIGH_TECH",
+            "width": 8
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 64,
+            "location": [
+              -58,
+              5
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 64,
+            "location": [
+              -58,
+              -4
+            ],
+            "style": "HIGH_TECH",
+            "width": 12
+          }
+        ],
+        "height": 138,
+        "hullId": "medusa",
+        "hullName": "Medusa",
+        "hullSize": "DESTROYER",
+        "shieldCenter": [
+          0,
+          0
+        ],
+        "shieldRadius": 110,
+        "spriteName": "graphics/ships/medusa/medusa.png",
+        "style": "HIGH_TECH",
+        "viewOffset": 0,
+        "weaponSlots": [
+          {
+            "angle": 120,
+            "arc": 210,
+            "id": "WS 001",
+            "locations": [
+              -18,
+              49
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 60,
+            "arc": 210,
+            "id": "WS 002",
+            "locations": [
+              19,
+              47
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -60,
+            "arc": 210,
+            "id": "WS 003",
+            "locations": [
+              19,
+              -47
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 240,
+            "arc": 210,
+            "id": "WS 004",
+            "locations": [
+              -18,
+              -49
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 180,
+            "arc": 150,
+            "id": "WS 005",
+            "locations": [
+              -28,
+              0
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 45,
+            "arc": 150,
+            "id": "WS 006",
+            "locations": [
+              0,
+              25
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -45,
+            "arc": 150,
+            "id": "WS 007",
+            "locations": [
+              0,
+              -25
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 008",
+            "locations": [
+              46,
+              30
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "UNIVERSAL"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 009",
+            "locations": [
+              46,
+              -30
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "UNIVERSAL"
+          }
+        ],
+        "width": 134
+      },
+      "stats": {
+        "name": "Medusa",
+        "id": "medusa",
+        "designation": "Destroyer",
+        "tech/manufacturer": "High Tech",
+        "system id": "displacer",
+        "fleet pts": "12",
+        "hitpoints": "3000",
+        "armor rating": "300",
+        "max flux": "6000",
+        "8/6/5/4%": "6667",
+        "flux dissipation": "400",
+        "ordnance points": "100",
+        "fighter bays": "",
+        "max speed": "100",
+        "acceleration": "90",
+        "deceleration": "60",
+        "max turn rate": "40",
+        "turn acceleration": "100",
+        "mass": "300",
+        "shield type": "OMNI",
+        "defense id": "",
+        "shield arc": "120",
+        "shield upkeep": "0.3",
+        "shield efficiency": "0.6",
+        "phase cost": "",
+        "phase upkeep": "",
+        "min crew": "35",
+        "max crew": "50",
+        "cargo": "50",
+        "fuel": "40",
+        "fuel/ly": "2",
+        "range": "20",
+        "max burn": "9",
+        "base value": "60000",
+        "cr %/day": "5",
+        "CR to deploy": "20",
+        "peak CR sec": "300",
+        "CR loss/sec": "0.25",
+        "supplies/rec": "12",
+        "supplies/mo": "12",
+        "c/s": "",
+        "c/f": "",
+        "f/s": "",
+        "f/f": "",
+        "crew/s": "",
+        "crew/f": "",
+        "hints": "",
+        "tags": "rare_bp, hist1t, merc, ind",
+        "logistics n/a reason": "",
+        "codex variant id": "",
+        "rarity": "",
+        "breakProb": "0.7",
+        "minPieces": "2",
+        "maxPieces": "3",
+        "travel drive": "",
+        "number": "309"
+      }
+    },
+    "odyssey": {
+      "geometry": {
+        "bounds": [
+          216,
+          2,
+          178,
+          23,
+          140,
+          53,
+          122,
+          51,
+          112,
+          62,
+          96,
+          51,
+          53,
+          57,
+          29,
+          72,
+          -15,
+          51,
+          -48,
+          63,
+          -78,
+          45,
+          -117,
+          46,
+          -123,
+          73,
+          -171,
+          58,
+          -158,
+          36,
+          -168,
+          27,
+          -169,
+          -25,
+          -157,
+          -37,
+          -171,
+          -52,
+          -122,
+          -71,
+          -113,
+          -47,
+          -74,
+          -46,
+          -50,
+          -63,
+          -26,
+          -65,
+          -11,
+          -80,
+          6,
+          -63,
+          47,
+          -51,
+          59,
+          -35,
+          84,
+          -52,
+          115,
+          -32,
+          139,
+          -35,
+          150,
+          -21,
+          166,
+          -27,
+          178,
+          -19
+        ],
+        "builtInMods": [
+          "hiressensors",
+          "eccm"
+        ],
+        "center": [
+          83,
+          177
+        ],
+        "collisionRadius": 300,
+        "coversColor": "",
+        "engineSlots": [
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 90,
+            "location": [
+              -172,
+              23
+            ],
+            "style": "HIGH_TECH",
+            "width": 22
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 110,
+            "location": [
+              -172,
+              12
+            ],
+            "style": "HIGH_TECH",
+            "width": 22
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 70,
+            "location": [
+              -174,
+              0
+            ],
+            "style": "HIGH_TECH",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 110,
+            "location": [
+              -172,
+              -11
+            ],
+            "style": "HIGH_TECH",
+            "width": 22
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 90,
+            "location": [
+              -172,
+              -22
+            ],
+            "style": "HIGH_TECH",
+            "width": 22
+          }
+        ],
+        "height": 400,
+        "hullId": "odyssey",
+        "hullName": "Odyssey",
+        "hullSize": "CAPITAL_SHIP",
+        "shieldCenter": [
+          14,
+          0
+        ],
+        "shieldRadius": 270,
+        "spriteName": "graphics/ships/odyssey.png",
+        "style": "HIGH_TECH",
+        "viewOffset": 0,
+        "weaponSlots": [
+          {
+            "angle": -75,
+            "arc": 150,
+            "id": "WS 001",
+            "locations": [
+              86,
+              -26
+            ],
+            "mount": "TURRET",
+            "size": "LARGE",
+            "type": "SYNERGY"
+          },
+          {
+            "angle": 90,
+            "arc": 150,
+            "id": "WS 002",
+            "locations": [
+              27,
+              39
+            ],
+            "mount": "TURRET",
+            "size": "LARGE",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 90,
+            "arc": 150,
+            "id": "WS 003",
+            "locations": [
+              -42,
+              27
+            ],
+            "mount": "TURRET",
+            "size": "LARGE",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 0,
+            "arc": 210,
+            "id": "WS 004",
+            "locations": [
+              172,
+              1
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 60,
+            "arc": 150,
+            "id": "WS 005",
+            "locations": [
+              136,
+              26
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 250,
+            "arc": 150,
+            "id": "WS 006",
+            "locations": [
+              -45,
+              -39
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 0,
+            "arc": 270,
+            "id": "WS 007",
+            "locations": [
+              199,
+              1
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -60,
+            "arc": 170,
+            "id": "WS 008",
+            "locations": [
+              160,
+              -15
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -70,
+            "arc": 170,
+            "id": "WS 009",
+            "locations": [
+              131,
+              -28
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 90,
+            "arc": 210,
+            "id": "WS 010",
+            "locations": [
+              110,
+              51
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 70,
+            "arc": 150,
+            "id": "WS 011",
+            "locations": [
+              63,
+              45
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -90,
+            "arc": 150,
+            "id": "WS 012",
+            "locations": [
+              39,
+              -21
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 100,
+            "arc": 150,
+            "id": "WS 013",
+            "locations": [
+              -7,
+              40
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -90,
+            "arc": 210,
+            "id": "WS 014",
+            "locations": [
+              -10,
+              -69
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 260,
+            "arc": 150,
+            "id": "WS 015",
+            "locations": [
+              -87,
+              -41
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 100,
+            "arc": 150,
+            "id": "WS 016",
+            "locations": [
+              -87,
+              41
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 170,
+            "arc": 120,
+            "id": "WS 017",
+            "locations": [
+              -122,
+              35
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": 190,
+            "arc": 120,
+            "id": "WS 018",
+            "locations": [
+              -122,
+              -35
+            ],
+            "mount": "TURRET",
+            "size": "SMALL",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -45,
+            "arc": 90,
+            "id": "WS 019",
+            "locations": [
+              24,
+              -34,
+              15,
+              -47,
+              0,
+              -34,
+              0,
+              -51
+            ],
+            "mount": "HIDDEN",
+            "size": "LARGE",
+            "type": "LAUNCH_BAY"
+          }
+        ],
+        "width": 168
+      },
+      "stats": {
+        "name": "Odyssey",
+        "id": "odyssey",
+        "designation": "Battlecruiser",
+        "tech/manufacturer": "High Tech",
+        "system id": "microburn",
+        "fleet pts": "25",
+        "hitpoints": "10000",
+        "armor rating": "1000",
+        "max flux": "15000",
+        "8/6/5/4%": "25000",
+        "flux dissipation": "1000",
+        "ordnance points": "280",
+        "fighter bays": "2",
+        "max speed": "70",
+        "acceleration": "50",
+        "deceleration": "40",
+        "max turn rate": "8",
+        "turn acceleration": "12",
+        "mass": "2500",
+        "shield type": "OMNI",
+        "defense id": "",
+        "shield arc": "180",
+        "shield upkeep": "0.25",
+        "shield efficiency": "1",
+        "phase cost": "",
+        "phase upkeep": "",
+        "min crew": "400",
+        "max crew": "800",
+        "cargo": "400",
+        "fuel": "450",
+        "fuel/ly": "8",
+        "range": "56",
+        "max burn": "8",
+        "base value": "330000",
+        "cr %/day": "4",
+        "CR to deploy": "20",
+        "peak CR sec": "600",
+        "CR loss/sec": "0.25",
+        "supplies/rec": "45",
+        "supplies/mo": "45",
+        "c/s": "",
+        "c/f": "",
+        "f/s": "",
+        "f/f": "",
+        "crew/s": "",
+        "crew/f": "",
+        "hints": "",
+        "tags": "rare_bp, hist3t, merc",
+        "logistics n/a reason": "",
+        "codex variant id": "",
+        "rarity": "",
+        "breakProb": "0.6",
+        "minPieces": "2",
+        "maxPieces": "4",
+        "travel drive": "",
+        "number": "505"
+      }
+    },
+    "venture": {
+      "geometry": {
+        "bounds": [
+          97,
+          19,
+          97,
+          -17,
+          77,
+          -35,
+          49,
+          -35,
+          49,
+          -67,
+          24,
+          -67,
+          -11,
+          -94,
+          -46,
+          -94,
+          -77,
+          -91,
+          -86,
+          -49,
+          -49,
+          -49,
+          -28,
+          -38,
+          -64,
+          -26,
+          -55,
+          -1,
+          -62,
+          26,
+          -27,
+          39,
+          -84,
+          50,
+          -78,
+          88,
+          -46,
+          95,
+          -10,
+          95,
+          25,
+          69,
+          48,
+          69,
+          48,
+          35,
+          77,
+          35
+        ],
+        "builtInMods": [
+          "civgrade",
+          "surveying_equipment"
+        ],
+        "builtInWings": [
+          "mining_drone_wing"
+        ],
+        "center": [
+          97,
+          89
+        ],
+        "collisionRadius": 135,
+        "coversColor": "",
+        "engineSlots": [
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 64,
+            "location": [
+              -87,
+              63
+            ],
+            "style": "LOW_TECH",
+            "width": 20
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 64,
+            "location": [
+              -87,
+              -62
+            ],
+            "style": "LOW_TECH",
+            "width": 20
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -87,
+              55
+            ],
+            "style": "LOW_TECH",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 48,
+            "location": [
+              -87,
+              -54
+            ],
+            "style": "LOW_TECH",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 96,
+            "location": [
+              -83,
+              77
+            ],
+            "style": "LOW_TECH",
+            "width": 16
+          },
+          {
+            "angle": 180,
+            "contrailSize": 64,
+            "length": 96,
+            "location": [
+              -83,
+              -77
+            ],
+            "style": "LOW_TECH",
+            "width": 16
+          }
+        ],
+        "height": 190,
+        "hullId": "venture",
+        "hullName": "Venture",
+        "hullSize": "CRUISER",
+        "shieldCenter": [
+          1,
+          0
+        ],
+        "shieldRadius": 135,
+        "spriteName": "graphics/ships/venture/venture.png",
+        "style": "LOW_TECH",
+        "viewOffset": 0,
+        "weaponSlots": [
+          {
+            "angle": 90,
+            "arc": 215,
+            "id": "WS 001",
+            "locations": [
+              -28,
+              68
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 0,
+            "arc": 215,
+            "id": "WS 002",
+            "locations": [
+              38,
+              0
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "ENERGY"
+          },
+          {
+            "angle": -90,
+            "arc": 215,
+            "id": "WS 003",
+            "locations": [
+              -28,
+              -68
+            ],
+            "mount": "TURRET",
+            "size": "MEDIUM",
+            "type": "BALLISTIC"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 004",
+            "locations": [
+              19,
+              80
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 005",
+            "locations": [
+              47,
+              60
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 006",
+            "locations": [
+              47,
+              -60
+            ],
+            "mount": "HARDPOINT",
+            "size": "MEDIUM",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 0,
+            "arc": 5,
+            "id": "WS 007",
+            "locations": [
+              19,
+              -80
+            ],
+            "mount": "HARDPOINT",
+            "size": "SMALL",
+            "type": "MISSILE"
+          },
+          {
+            "angle": 180,
+            "arc": 5,
+            "id": "WS 008",
+            "locations": [
+              -50,
+              20,
+              -48,
+              10,
+              -48,
+              -9,
+              -50,
+              -19,
+              -47,
+              0
+            ],
+            "mount": "HIDDEN",
+            "size": "LARGE",
+            "type": "LAUNCH_BAY"
+          },
+          {
+            "angle": 180,
+            "arc": 5,
+            "id": "WS 009",
+            "locations": [
+              -43,
+              0
+            ],
+            "mount": "HARDPOINT",
+            "size": "LARGE",
+            "type": "DECORATIVE"
+          },
+          {
+            "angle": 180,
+            "arc": 5,
+            "id": "WS 010",
+            "locations": [
+              -73,
+              0
+            ],
+            "mount": "HIDDEN",
+            "size": "SMALL",
+            "type": "SYSTEM"
+          },
+          {
+            "angle": 180,
+            "arc": 5,
+            "id": "WS 011",
+            "locations": [
+              -45,
+              0
+            ],
+            "mount": "TURRET",
+            "size": "LARGE",
+            "type": "DECORATIVE"
+          }
+        ],
+        "width": 194
+      },
+      "stats": {
+        "name": "Venture",
+        "id": "venture",
+        "designation": "Cruiser",
+        "tech/manufacturer": "Low Tech",
+        "system id": "fastmissileracks",
+        "fleet pts": "10",
+        "hitpoints": "10000",
+        "armor rating": "1250",
+        "max flux": "7000",
+        "8/6/5/4%": "6000",
+        "flux dissipation": "300",
+        "ordnance points": "115",
+        "fighter bays": "1",
+        "max speed": "40",
+        "acceleration": "15",
+        "deceleration": "10",
+        "max turn rate": "12",
+        "turn acceleration": "6",
+        "mass": "1500",
+        "shield type": "OMNI",
+        "defense id": "",
+        "shield arc": "120",
+        "shield upkeep": "0.4",
+        "shield efficiency": "1",
+        "phase cost": "",
+        "phase upkeep": "",
+        "min crew": "80",
+        "max crew": "300",
+        "cargo": "600",
+        "fuel": "180",
+        "fuel/ly": "3",
+        "range": "60",
+        "max burn": "7",
+        "base value": "70000",
+        "cr %/day": "5",
+        "CR to deploy": "10",
+        "peak CR sec": "540",
+        "CR loss/sec": "0.25",
+        "supplies/rec": "14",
+        "supplies/mo": "14",
+        "c/s": "",
+        "c/f": "",
+        "f/s": "",
+        "f/f": "",
+        "crew/s": "",
+        "crew/f": "",
+        "hints": "",
+        "tags": "base_bp, merc, ind",
+        "logistics n/a reason": "",
+        "codex variant id": "",
+        "rarity": "",
+        "breakProb": "0.4",
+        "minPieces": "2",
+        "maxPieces": "3",
+        "travel drive": "",
+        "number": "402"
+      }
+    }
+  }
+}

@@ -5,7 +5,7 @@
     "lh_capacitor",
     "lh_ship_of_legend"
   ],
-  "baseHullId": "fury",
+  "baseHullId": "ccc_saint_elmo_ii_frame",
   "skinHullId": "lh_saint_elmo_ii",
   "hullName": "Capacitor Fury",
   "descriptionId": "lh_saint_elmo_ii",

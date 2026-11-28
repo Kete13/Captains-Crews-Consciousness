@@ -5,7 +5,7 @@
     "lh_ghost_signal",
     "lh_ship_of_legend"
   ],
-  "baseHullId": "fury",
+  "baseHullId": "ccc_quietus_ii_frame",
   "skinHullId": "lh_quietus_ii",
   "hullName": "Signal-Hunter Fury",
   "descriptionId": "lh_quietus_ii",

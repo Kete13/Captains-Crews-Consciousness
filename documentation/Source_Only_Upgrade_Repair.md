@@ -1,0 +1,13 @@
+# Approved proportional upgrade hulls (#143)
+
+All 35 revised artwork sprites are approved and integrated. Their production PNGs exactly match the approved proportional previews, recorded in `Approved_Proportional_Sprites.json`. Each sprite is produced by one uniform resize of its cropped concept master plus transparent padding. No local pixel warping, stock RGB, pasted pads or replacement hull fragments enter this path. Separately approved Needle II and all standard paintjobs remain unchanged.
+
+Each custom skin retains its existing `lh_*_ii`/`lh_*_iii` identity and now uses a private donor-stat frame with its own canvas, centre, collision polygon and radii. Weapon positions and engine positions are remapped to the artwork. Slot IDs, slot types, sizes, arcs, firing angles, engine styles/angles and donor combat/logistics statistics remain unchanged. Existing fitting IDs, mission records, personal ship names, class descriptors and unlock identities are retained. These are new geometry coordinates; the bitmap is never distorted to fit the old geometry.
+
+`Upgrade_Custom_Registration.json` is now used only as measured coordinate correspondences. It does not render artwork. `Approved_Upgrade_Geometry_Overrides.json` records a few final fitting corrections: front pads on False Manifest, Widow's Wake II, The Last Witness, and Widow's Wake III's stern engine bank. The rejected pixel-warping entry point raises an error, preventing accidental reuse.
+
+`prepare_proportional_upgrades.py` regenerates the 35 approved sprites, private hull definitions and stat rows, lighting, manifest hashes and skin references. The full upgrade-preparation entry point finishes with this generator too. The source-only compatibility command delegates to it. The three phase hulls have new glow companions derived from their own artwork on their own canvases.
+
+Validation checks exact approved PNG hashes, proportional rendering with deliberately corrupted stock RGB, every mount/engine definition, visible pad/nozzle proximity to the bitmap, collision polygons without self crossings, donor statistics, custom phase alpha, all 36 upgrade registrations, and the approved Needle geometry. The four sheets in `reviews/issue-143/upgrades-1.png` through `upgrades-4.png` contain the approved proportions.
+
+No game renderer or real-save load was run. After a full restart, verify existing upgraded ships retain their weapons and captains, inspect mounts and exhausts in refit/simulation, and check collision/shield coverage and phase effects. Artwork approval is complete; issue #143 remains open for gameplay acceptance. No jar change or version bump. Pending 0.26.0 remains the release target; Projects tools are unavailable.

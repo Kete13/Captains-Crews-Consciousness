@@ -1,0 +1,289 @@
+{
+  "bounds": [
+    66.32,
+    32.54,
+    66.32,
+    26.54,
+    63.32,
+    25.54,
+    66.32,
+    12.55,
+    60.82,
+    11.05,
+    60.32,
+    8.55,
+    57.32,
+    7.55,
+    59.82,
+    7.05,
+    64.32,
+    0.55,
+    60.32,
+    -6.45,
+    57.32,
+    -7.45,
+    59.82,
+    -7.95,
+    60.82,
+    -10.95,
+    66.32,
+    -12.45,
+    66.32,
+    -17.45,
+    63.32,
+    -22.46,
+    63.32,
+    -25.46,
+    66.32,
+    -26.46,
+    66.32,
+    -32.46,
+    60.32,
+    -34.46,
+    63.32,
+    -36.46,
+    58.32,
+    -45.46,
+    45.82,
+    -55.96,
+    32.82,
+    -60.96,
+    21.82,
+    -59.96,
+    2.82,
+    -51.96,
+    -10.18,
+    -38.96,
+    -16.18,
+    -36.96,
+    -23.18,
+    -36.96,
+    -28.68,
+    -45.46,
+    -34.18,
+    -48.96,
+    -41.18,
+    -48.96,
+    -50.18,
+    -43.96,
+    -66.18,
+    -42.96,
+    -75.18,
+    -37.96,
+    -75.68,
+    -31.46,
+    -77.68,
+    -29.46,
+    -77.68,
+    -16.45,
+    -70.68,
+    -11.45,
+    -73.68,
+    -7.45,
+    -69.68,
+    -4.45,
+    -67.68,
+    0.55,
+    -73.68,
+    7.55,
+    -70.68,
+    10.55,
+    -77.68,
+    16.55,
+    -77.68,
+    29.54,
+    -75.68,
+    31.54,
+    -75.68,
+    37.54,
+    -66.18,
+    43.04,
+    -50.18,
+    44.04,
+    -41.18,
+    49.04,
+    -34.18,
+    49.04,
+    -27.68,
+    44.54,
+    -23.18,
+    37.04,
+    -16.18,
+    37.04,
+    -10.18,
+    39.04,
+    -1.18,
+    49.04,
+    10.82,
+    56.04,
+    25.82,
+    61.04,
+    32.82,
+    61.04,
+    45.82,
+    56.04,
+    52.82,
+    51.04,
+    62.32,
+    39.54,
+    63.32,
+    35.54,
+    60.82,
+    36.04,
+    60.32,
+    34.54
+  ],
+  "builtInMods": [
+    "phasefield",
+    "delicate"
+  ],
+  "center": [
+    64.545,
+    82.182
+  ],
+  "collisionRadius": 88,
+  "coversColor": "",
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 32,
+      "length": 32,
+      "location": [
+        -75.382,
+        37.024
+      ],
+      "style": "HIGH_TECH",
+      "width": 12
+    },
+    {
+      "angle": 180,
+      "contrailSize": 44,
+      "length": 44,
+      "location": [
+        -76.188,
+        28.256
+      ],
+      "style": "HIGH_TECH",
+      "width": 14
+    },
+    {
+      "angle": 180,
+      "contrailSize": 46,
+      "length": 46,
+      "location": [
+        -77.222,
+        20.223
+      ],
+      "style": "HIGH_TECH",
+      "width": 16
+    },
+    {
+      "angle": 180,
+      "contrailSize": 32,
+      "length": 32,
+      "location": [
+        -74.245,
+        -36.626
+      ],
+      "style": "HIGH_TECH",
+      "width": 12
+    },
+    {
+      "angle": 180,
+      "contrailSize": 44,
+      "length": 44,
+      "location": [
+        -77.222,
+        -29.404
+      ],
+      "style": "HIGH_TECH",
+      "width": 14
+    },
+    {
+      "angle": 180,
+      "contrailSize": 46,
+      "length": 46,
+      "location": [
+        -77.222,
+        -21.133
+      ],
+      "style": "HIGH_TECH",
+      "width": 16
+    }
+  ],
+  "height": 152,
+  "hullId": "ccc_last_laugh_ii_frame",
+  "hullName": "Executioner Harbinger",
+  "hullSize": "DESTROYER",
+  "shieldCenter": [
+    0.941,
+    -0.021
+  ],
+  "shieldRadius": 107,
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_last_laugh_ii.png",
+  "style": "HIGH_TECH",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 0,
+      "arc": 6,
+      "id": "WS 001",
+      "locations": [
+        46.852,
+        -0.148
+      ],
+      "mount": "HARDPOINT",
+      "size": "MEDIUM",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 0,
+      "arc": 6,
+      "id": "WS 002",
+      "locations": [
+        56.298,
+        21.989
+      ],
+      "mount": "HARDPOINT",
+      "size": "MEDIUM",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 0,
+      "arc": 6,
+      "id": "WS 003",
+      "locations": [
+        56.298,
+        -21.865
+      ],
+      "mount": "HARDPOINT",
+      "size": "MEDIUM",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 120,
+      "arc": 200,
+      "id": "WS 004",
+      "locations": [
+        -51.147,
+        39.555
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "UNIVERSAL"
+    },
+    {
+      "angle": 240,
+      "arc": 200,
+      "id": "WS 005",
+      "locations": [
+        -51.147,
+        -40.357
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "UNIVERSAL"
+    }
+  ],
+  "width": 130
+}

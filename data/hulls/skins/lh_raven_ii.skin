@@ -6,7 +6,7 @@
     "lh_crows_tactics",
     "lh_ship_of_legend"
   ],
-  "baseHullId": "falcon",
+  "baseHullId": "ccc_raven_ii_frame",
   "skinHullId": "lh_raven_ii",
   "hullName": "Crow Falcon",
   "descriptionId": "lh_raven_ii",

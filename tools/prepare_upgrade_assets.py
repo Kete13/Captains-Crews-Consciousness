@@ -1,12 +1,12 @@
 """Prepare approved upgrade concepts on native inherited hull canvases.
 
 Run from any directory. Requires Pillow, NumPy and SciPy. Source concepts stay
-unchanged. Hardware masks restore original RGBA, including engine clearances.
+unchanged. Custom art is resized proportionally without stock overlays or pixel warping; standard paintjobs
+retain their original masking path. Needle II has its own approved expanded path.
 """
 from pathlib import Path
 from PIL import Image, ImageDraw
-from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinates
-from scipy.interpolate import LinearNDInterpolator
+from scipy.ndimage import distance_transform_edt, gaussian_filter
 import csv, hashlib, json, shutil
 import numpy as np
 
@@ -33,26 +33,17 @@ def mask_for(base):
     mask = Image.new('L', base.size)
     return mask, ImageDraw.Draw(mask)
 
-def prepare(source, base, region, standard, register_colossus=False):
+def prepare(source, base, region, standard, custom_id=None):
+    if not standard and custom_id!='lh_needle_ii':
+        if custom_id is None:raise ValueError('Custom registration ID required')
+        from prepare_proportional_upgrades import proportional_sprite
+        return proportional_sprite(source,base),Image.new('L',base.size)
     master = Image.open(source).convert('RGBA')
     box = master.getchannel('A').point(lambda a: 255 if a > 32 else 0).getbbox()
     target = base.getchannel('A').getbbox()
     fitted = master.crop(box).resize((target[2]-target[0], target[3]-target[1]), Image.Resampling.LANCZOS)
     result = Image.new('RGBA', base.size)
     result.paste(fitted, target[:2])
-    if register_colossus:
-        # Register the approved transport's moved shoulder mounts and narrower
-        # aft pods to stock coordinates. Piecewise affine registration moves the
-        # surrounding hull with the hardware rather than leaving floating pads.
-        fixed=[(0,0),(183,0),(0,223),(183,223),(92,0),(92,130),
-               (92,183),(72,55),(112,55),(72,105),(112,105)]
-        source_points=fixed+[(48,48),(132,48),(48,106),(132,106),(58,214),(126,214)]
-        target_points=fixed+[(15,26),(168,26),(15,92),(168,92),(32,216),(149,216)]
-        yy,xx=np.mgrid[:base.height,:base.width]
-        mapping=LinearNDInterpolator(np.array(target_points),np.array(source_points))(xx,yy)
-        a=np.array(result)
-        warped=np.stack([map_coordinates(a[:,:,c], [mapping[:,:,1],mapping[:,:,0]],order=1,mode='constant') for c in range(4)],axis=2)
-        result=Image.fromarray(warped.astype('uint8'))
     a = np.array(result); original = np.array(base)
     if standard:
         # Livery alpha is exactly the stock alpha; fill any unsupported concept
@@ -117,7 +108,7 @@ def main():
         for kind,source in [('paintjob',paint),('custom',custom)]:
             sprite_id=ident+('_paintjob' if kind=='paintjob' else '')
             im,mask=prepare(source,base,REGIONS[hull],kind=='paintjob',
-                            hull=='colossus' and kind=='custom')
+                            custom_id=ident)
             path=SPRITES/f'{sprite_id}.png';im.save(ROOT/path)
             if kind=='custom':lighting(im,ident)
             if hull in ['doom','harbinger']:
@@ -187,6 +178,8 @@ public final class HeroUpgradeHulls {
     (ROOT/'src/legendaryhulls/HeroUpgradeHulls.java').write_text(java)
     from prepare_needle_expanded import prepare as prepare_expanded_needle
     prepare_expanded_needle()
+    from prepare_proportional_upgrades import rebuild as rebuild_proportional
+    rebuild_proportional()
     print(f'Prepared {len(manifest)} custom hulls, {len(paintjobs)} standard liveries, and native lighting/phase companions.')
 
 if __name__=='__main__':main()

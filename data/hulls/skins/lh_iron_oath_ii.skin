@@ -5,7 +5,7 @@
     "lh_group_iron_oath",
     "lh_ship_of_legend"
   ],
-  "baseHullId": "legion",
+  "baseHullId": "ccc_iron_oath_ii_frame",
   "skinHullId": "lh_iron_oath_ii",
   "hullName": "Veteran Legion",
   "descriptionId": "lh_iron_oath_ii",

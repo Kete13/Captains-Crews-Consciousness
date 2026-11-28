@@ -5,7 +5,7 @@
     "lh_group_broken_spear",
     "lh_ship_of_legend"
   ],
-  "baseHullId": "heron",
+  "baseHullId": "ccc_broken_spear_ii_frame",
   "skinHullId": "lh_broken_spear_ii",
   "hullName": "Counterstrike Heron",
   "descriptionId": "lh_broken_spear_ii",

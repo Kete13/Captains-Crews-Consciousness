@@ -1,0 +1,420 @@
+{
+  "bounds": [
+    122.05,
+    6.47,
+    121.55,
+    2.97,
+    115.05,
+    1.47,
+    116.55,
+    -2.03,
+    122.05,
+    -3.53,
+    117.55,
+    -10.03,
+    90.55,
+    -26.03,
+    82.55,
+    -28.03,
+    71.05,
+    -36.53,
+    74.05,
+    -42.54,
+    74.05,
+    -51.54,
+    67.05,
+    -62.54,
+    67.05,
+    -67.54,
+    60.05,
+    -81.54,
+    53.55,
+    -85.04,
+    41.55,
+    -96.04,
+    32.55,
+    -95.04,
+    20.05,
+    -84.54,
+    15.55,
+    -77.04,
+    1.55,
+    -76.04,
+    -0.45,
+    -80.04,
+    -3.45,
+    -80.04,
+    -10.45,
+    -85.04,
+    -33.45,
+    -85.04,
+    -40.45,
+    -82.04,
+    -45.45,
+    -77.04,
+    -47.45,
+    -79.04,
+    -57.45,
+    -80.04,
+    -66.45,
+    -79.04,
+    -71.95,
+    -69.54,
+    -69.95,
+    -58.54,
+    -74.95,
+    -56.54,
+    -74.95,
+    -43.54,
+    -69.45,
+    -41.04,
+    -44.45,
+    -42.04,
+    -34.45,
+    -35.03,
+    -26.95,
+    -35.53,
+    -27.45,
+    -32.03,
+    -41.45,
+    -33.03,
+    -50.45,
+    -25.03,
+    -55.45,
+    -25.03,
+    -57.95,
+    -20.53,
+    -56.95,
+    -13.53,
+    -53.95,
+    -10.53,
+    -52.95,
+    8.47,
+    -56.95,
+    14.47,
+    -57.95,
+    22.47,
+    -54.45,
+    25.97,
+    -50.45,
+    25.97,
+    -45.45,
+    28.97,
+    -40.45,
+    33.97,
+    -27.45,
+    31.97,
+    -26.95,
+    35.47,
+    -35.45,
+    35.97,
+    -38.45,
+    39.97,
+    -41.45,
+    39.97,
+    -44.45,
+    42.96,
+    -60.45,
+    42.96,
+    -65.45,
+    40.96,
+    -74.95,
+    44.46,
+    -74.95,
+    57.46,
+    -69.95,
+    59.46,
+    -71.95,
+    63.46,
+    -71.95,
+    70.46,
+    -68.95,
+    73.46,
+    -67.95,
+    78.46,
+    -58.45,
+    80.96,
+    -44.45,
+    77.96,
+    -41.45,
+    81.96,
+    -35.45,
+    84.96,
+    -27.45,
+    83.96,
+    -10.45,
+    85.96,
+    -2.45,
+    79.96,
+    0.55,
+    79.96,
+    1.55,
+    76.96,
+    15.55,
+    76.96,
+    16.05,
+    80.46,
+    21.55,
+    86.96,
+    32.55,
+    95.96,
+    37.55,
+    96.96,
+    41.55,
+    96.96,
+    53.55,
+    85.96,
+    60.05,
+    82.46,
+    67.05,
+    68.46,
+    67.05,
+    63.46,
+    74.05,
+    52.46,
+    74.05,
+    43.46,
+    71.05,
+    37.47,
+    83.55,
+    27.97,
+    91.55,
+    25.97
+  ],
+  "builtInMods": [
+    "civgrade",
+    "surveying_equipment"
+  ],
+  "builtInWings": [
+    "mining_drone_wing"
+  ],
+  "center": [
+    100.465,
+    79.449
+  ],
+  "collisionRadius": 125,
+  "coversColor": "",
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 64,
+      "location": [
+        -74.517,
+        62.61
+      ],
+      "style": "LOW_TECH",
+      "width": 20
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 64,
+      "location": [
+        -74.517,
+        -61.594
+      ],
+      "style": "LOW_TECH",
+      "width": 20
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 48,
+      "location": [
+        -74.517,
+        54.568
+      ],
+      "style": "LOW_TECH",
+      "width": 16
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 48,
+      "location": [
+        -74.517,
+        -53.552
+      ],
+      "style": "LOW_TECH",
+      "width": 16
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 96,
+      "location": [
+        -70.732,
+        74.255
+      ],
+      "style": "LOW_TECH",
+      "width": 16
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 96,
+      "location": [
+        -70.659,
+        -74.399
+      ],
+      "style": "LOW_TECH",
+      "width": 16
+    }
+  ],
+  "height": 205,
+  "hullId": "ccc_false_manifest_ii_frame",
+  "hullName": "Concealed Venture",
+  "hullSize": "CRUISER",
+  "shieldCenter": [
+    0.858,
+    -0.001
+  ],
+  "shieldRadius": 135,
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_false_manifest_ii.png",
+  "style": "LOW_TECH",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 90,
+      "arc": 215,
+      "id": "WS 001",
+      "locations": [
+        -23.344,
+        59.285
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 0,
+      "arc": 215,
+      "id": "WS 002",
+      "locations": [
+        32.583,
+        -0.035
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "ENERGY"
+    },
+    {
+      "angle": -90,
+      "arc": 215,
+      "id": "WS 003",
+      "locations": [
+        -24.382,
+        -60.321
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 004",
+      "locations": [
+        35.31,
+        72.872
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 005",
+      "locations": [
+        68.551,
+        50.465
+      ],
+      "mount": "HARDPOINT",
+      "size": "MEDIUM",
+      "type": "MISSILE"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 006",
+      "locations": [
+        68.551,
+        -49.535
+      ],
+      "mount": "HARDPOINT",
+      "size": "MEDIUM",
+      "type": "MISSILE"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 007",
+      "locations": [
+        40.145,
+        -74.577
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": 180,
+      "arc": 5,
+      "id": "WS 008",
+      "locations": [
+        -42.68,
+        17.482,
+        -41.063,
+        8.768,
+        -41.21,
+        -7.945,
+        -42.984,
+        -16.822,
+        -40.3,
+        0.044
+      ],
+      "mount": "HIDDEN",
+      "size": "LARGE",
+      "type": "LAUNCH_BAY"
+    },
+    {
+      "angle": 180,
+      "arc": 5,
+      "id": "WS 009",
+      "locations": [
+        -36.87,
+        0.04
+      ],
+      "mount": "HARDPOINT",
+      "size": "LARGE",
+      "type": "DECORATIVE"
+    },
+    {
+      "angle": 180,
+      "arc": 5,
+      "id": "WS 010",
+      "locations": [
+        -62.593,
+        0.068
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "SYSTEM"
+    },
+    {
+      "angle": 180,
+      "arc": 5,
+      "id": "WS 011",
+      "locations": [
+        -38.585,
+        0.042
+      ],
+      "mount": "TURRET",
+      "size": "LARGE",
+      "type": "DECORATIVE"
+    }
+  ],
+  "width": 201
+}
