@@ -59,7 +59,7 @@ for d in manifest:
         if d['baseHull'] in ['doom','harbinger']:
             for frame in [1,2]:
                 companion=path.with_name(path.stem+f'_glow{frame}.png')
-                assert Image.open(companion).size==base.size;phase_count+=1
+                assert Image.open(companion).size==expected_size;phase_count+=1
     row=next(r for r in paintjobs if r['id']=='ccc_upgrade_'+ident)
     assert row['hullIds']==d['baseHull'] and row['spriteId']==d['assets']['paintjob']['sprite']
     assert row['unlockedAutomatically']=='false'

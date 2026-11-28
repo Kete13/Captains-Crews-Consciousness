@@ -5,7 +5,7 @@
     "lh_group_ghostrunner",
     "lh_ship_of_legend"
   ],
-  "baseHullId": "conquest",
+  "baseHullId": "ccc_ghostrunner_ii_frame",
   "skinHullId": "lh_ghostrunner_ii",
   "hullName": "Blockade Conquest",
   "descriptionId": "lh_ghostrunner_ii",

@@ -6,7 +6,7 @@
     "lh_ship_of_legend",
     "lh_hunting_pair"
   ],
-  "baseHullId": "fury",
+  "baseHullId": "ccc_bloodhound_ii_frame",
   "skinHullId": "lh_bloodhound_ii",
   "hullName": "Tracker Fury",
   "descriptionId": "lh_bloodhound_ii",

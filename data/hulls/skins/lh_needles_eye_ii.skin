@@ -5,7 +5,7 @@
     "lh_group_needles_eye",
     "lh_ship_of_legend"
   ],
-  "baseHullId": "falcon",
+  "baseHullId": "ccc_needles_eye_ii_frame",
   "skinHullId": "lh_needles_eye_ii",
   "hullName": "Courier Falcon",
   "descriptionId": "lh_needles_eye_ii",

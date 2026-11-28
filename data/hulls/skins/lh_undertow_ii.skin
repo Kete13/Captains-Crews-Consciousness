@@ -5,7 +5,7 @@
     "lh_siege",
     "lh_ship_of_legend"
   ],
-  "baseHullId": "dominator",
+  "baseHullId": "ccc_undertow_ii_frame",
   "skinHullId": "lh_undertow_ii",
   "hullName": "Siege Dominator",
   "descriptionId": "lh_undertow_ii",

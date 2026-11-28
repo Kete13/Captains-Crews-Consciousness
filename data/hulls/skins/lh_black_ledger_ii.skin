@@ -5,7 +5,7 @@
     "lh_group_black_ledger",
     "lh_ship_of_legend"
   ],
-  "baseHullId": "odyssey",
+  "baseHullId": "ccc_black_ledger_ii_frame",
   "skinHullId": "lh_black_ledger_ii",
   "hullName": "Ledger Odyssey",
   "descriptionId": "lh_black_ledger_ii",

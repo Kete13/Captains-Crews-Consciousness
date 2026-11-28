@@ -1,0 +1,526 @@
+{
+  "bounds": [
+    120.48,
+    33.73,
+    118.98,
+    30.23,
+    112.48,
+    29.73,
+    115.48,
+    27.73,
+    112.48,
+    23.73,
+    118.98,
+    23.23,
+    120.48,
+    19.73,
+    116.98,
+    18.23,
+    114.98,
+    14.23,
+    104.98,
+    15.23,
+    103.48,
+    13.73,
+    109.48,
+    8.73,
+    111.48,
+    -2.27,
+    109.48,
+    -8.27,
+    102.48,
+    -14.27,
+    114.98,
+    -13.77,
+    116.48,
+    -17.27,
+    120.48,
+    -19.27,
+    118.98,
+    -22.77,
+    112.48,
+    -23.27,
+    115.48,
+    -25.27,
+    112.48,
+    -29.27,
+    118.98,
+    -29.77,
+    120.48,
+    -33.27,
+    116.98,
+    -35.77,
+    106.98,
+    -34.77,
+    98.98,
+    -37.77,
+    95.48,
+    -44.27,
+    87.98,
+    -50.77,
+    76.98,
+    -52.77,
+    72.98,
+    -58.77,
+    65.98,
+    -61.77,
+    60.98,
+    -60.77,
+    54.98,
+    -62.77,
+    47.98,
+    -69.77,
+    34.98,
+    -70.77,
+    28.98,
+    -73.77,
+    22.98,
+    -73.77,
+    20.98,
+    -70.77,
+    6.98,
+    -76.77,
+    -4.02,
+    -69.77,
+    -7.02,
+    -64.77,
+    -13.52,
+    -68.27,
+    -10.02,
+    -69.77,
+    -9.52,
+    -72.27,
+    -14.02,
+    -75.77,
+    -29.02,
+    -76.77,
+    -38.02,
+    -59.77,
+    -47.02,
+    -56.77,
+    -52.02,
+    -50.77,
+    -58.02,
+    -49.77,
+    -63.02,
+    -51.77,
+    -67.02,
+    -49.77,
+    -68.52,
+    -46.27,
+    -74.02,
+    -43.77,
+    -77.52,
+    -39.27,
+    -77.52,
+    -35.27,
+    -74.52,
+    -32.27,
+    -78.52,
+    -29.27,
+    -78.52,
+    -25.27,
+    -75.52,
+    -22.27,
+    -78.52,
+    -20.27,
+    -78.52,
+    -13.27,
+    -68.02,
+    -7.77,
+    -47.02,
+    -7.77,
+    -45.52,
+    -6.27,
+    -45.52,
+    6.73,
+    -47.02,
+    8.23,
+    -69.02,
+    8.23,
+    -78.52,
+    13.73,
+    -78.52,
+    20.73,
+    -75.52,
+    22.73,
+    -78.52,
+    24.73,
+    -78.52,
+    29.73,
+    -74.52,
+    32.73,
+    -77.52,
+    34.73,
+    -77.52,
+    40.73,
+    -63.02,
+    52.23,
+    -59.02,
+    50.23,
+    -52.02,
+    51.23,
+    -47.02,
+    57.23,
+    -38.02,
+    60.23,
+    -29.02,
+    77.23,
+    -14.02,
+    76.23,
+    -9.52,
+    72.73,
+    -9.52,
+    70.73,
+    -13.52,
+    68.73,
+    -7.02,
+    65.23,
+    -4.02,
+    70.23,
+    6.98,
+    77.23,
+    20.98,
+    71.23,
+    22.98,
+    74.23,
+    27.98,
+    74.23,
+    42.98,
+    69.23,
+    47.98,
+    70.23,
+    54.98,
+    63.23,
+    60.98,
+    61.23,
+    65.98,
+    62.23,
+    72.98,
+    59.23,
+    76.98,
+    53.23,
+    88.98,
+    50.23,
+    90.98,
+    46.23,
+    95.48,
+    44.73,
+    98.98,
+    38.23,
+    106.98,
+    35.23,
+    116.98,
+    36.23
+  ],
+  "center": [
+    80.731,
+    83.017
+  ],
+  "collisionRadius": 128,
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 80,
+      "location": [
+        -74.893,
+        37.775
+      ],
+      "style": "MIDLINE",
+      "width": 16
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 80,
+      "location": [
+        -76.999,
+        27.964
+      ],
+      "style": "MIDLINE",
+      "width": 16
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 80,
+      "location": [
+        -78.1,
+        18.064
+      ],
+      "style": "MIDLINE",
+      "width": 16
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 80,
+      "location": [
+        -78.1,
+        -18.602
+      ],
+      "style": "MIDLINE",
+      "width": 16
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 80,
+      "location": [
+        -76.999,
+        -28.686
+      ],
+      "style": "MIDLINE",
+      "width": 16
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 80,
+      "location": [
+        -76.043,
+        -37.814
+      ],
+      "style": "MIDLINE",
+      "width": 16
+    },
+    {
+      "angle": 160,
+      "contrailSize": 128,
+      "length": 24,
+      "location": [
+        -33.864,
+        71.597
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    },
+    {
+      "angle": 165,
+      "contrailSize": 128,
+      "length": 28,
+      "location": [
+        -38.283,
+        61.246
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    },
+    {
+      "angle": 170,
+      "contrailSize": 128,
+      "length": 32,
+      "location": [
+        -43.61,
+        49.925
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    },
+    {
+      "angle": 200,
+      "contrailSize": 128,
+      "length": 24,
+      "location": [
+        -33.876,
+        -72.516
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    },
+    {
+      "angle": 195,
+      "contrailSize": 128,
+      "length": 28,
+      "location": [
+        -38.292,
+        -62.1
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    },
+    {
+      "angle": 190,
+      "contrailSize": 128,
+      "length": 32,
+      "location": [
+        -43.616,
+        -50.684
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    }
+  ],
+  "height": 207,
+  "hullId": "ccc_final_notice_iii_frame",
+  "hullName": "Collection Eagle",
+  "hullSize": "CRUISER",
+  "shieldCenter": [
+    22.234,
+    -0.264
+  ],
+  "shieldRadius": 155,
+  "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_final_notice_iii.png",
+  "style": "MIDLINE",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 001",
+      "locations": [
+        -13.703,
+        67.184
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 002",
+      "locations": [
+        -13.707,
+        -68.109
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": 155,
+      "arc": 190,
+      "id": "WS 003",
+      "locations": [
+        -56.098,
+        26.322
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 205,
+      "arc": 190,
+      "id": "WS 004",
+      "locations": [
+        -56.095,
+        -26.899
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 60,
+      "arc": 170,
+      "id": "WS 005",
+      "locations": [
+        11.753,
+        39.142
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "ENERGY"
+    },
+    {
+      "angle": -60,
+      "arc": 170,
+      "id": "WS 006",
+      "locations": [
+        11.731,
+        -39.721
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 007",
+      "locations": [
+        108.976,
+        26.692
+      ],
+      "mount": "HARDPOINT",
+      "size": "MEDIUM",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 008",
+      "locations": [
+        108.097,
+        -25.432
+      ],
+      "mount": "HARDPOINT",
+      "size": "MEDIUM",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 0,
+      "arc": 210,
+      "id": "WS 009",
+      "locations": [
+        30.112,
+        -0.269
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 65,
+      "arc": 180,
+      "id": "WS 010",
+      "locations": [
+        46.654,
+        32.678
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 0,
+      "arc": 150,
+      "id": "WS 011",
+      "locations": [
+        64.661,
+        -0.269
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": -65,
+      "arc": 180,
+      "id": "WS 012",
+      "locations": [
+        46.619,
+        -33.269
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 013",
+      "locations": [
+        110.615,
+        0.126
+      ],
+      "mount": "HARDPOINT",
+      "size": "MEDIUM",
+      "type": "BALLISTIC"
+    }
+  ],
+  "width": 162
+}

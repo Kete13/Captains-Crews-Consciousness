@@ -5,7 +5,7 @@
     "lh_group_second_voice",
     "lh_ship_of_legend"
   ],
-  "baseHullId": "eagle",
+  "baseHullId": "ccc_second_voice_ii_frame",
   "skinHullId": "lh_second_voice_ii",
   "hullName": "Linked Eagle",
   "descriptionId": "lh_second_voice_ii",

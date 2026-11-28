@@ -5,7 +5,7 @@
     "lh_ledger",
     "lh_ship_of_legend"
   ],
-  "baseHullId": "eagle",
+  "baseHullId": "ccc_red_ledger_ii_frame",
   "skinHullId": "lh_red_ledger_ii",
   "hullName": "Mercenary Eagle",
   "descriptionId": "lh_red_ledger_ii",

@@ -6,7 +6,7 @@
     "lh_crows_tactics",
     "lh_ship_of_legend"
   ],
-  "baseHullId": "fury",
+  "baseHullId": "ccc_jackdaw_ii_frame",
   "skinHullId": "lh_jackdaw_ii",
   "hullName": "Crow Fury",
   "descriptionId": "lh_jackdaw_ii",

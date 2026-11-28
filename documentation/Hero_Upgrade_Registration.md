@@ -8,9 +8,10 @@ roster and locked recruitment paintjobs are retained.
 
 ## Runtime setup
 
-- Most custom `.skin` files inherit the donor hull's native weapon slots, engines,
-  collision bounds, shields, stock statistics and built-ins. It has a separate
-  hull ID, description, approved custom sprite, normal map and height map.
+- Custom `.skin` files use private donor-stat frames with artwork-specific
+  canvases, collision bounds and remapped mount/engine positions. Slot IDs,
+  fitting types, arcs, firing angles and donor statistics are retained. Each has
+  a separate hull ID, description, approved sprite, normal map and height map.
   Existing hero hullmods and explicitly customised systems carry over. Nyx and
   Jackdaw retain Phase Skimmer; Needle retains Phase Teleporter so their jump
   mechanics remain meaningful on the new hulls.
@@ -37,18 +38,16 @@ the donor/custom hull and II/III name mappings. In-game acceptance remains pendi
 
 ## Reproduce the artwork
 
-Run `python tools/prepare_upgrade_assets.py` with Pillow, NumPy and SciPy.
-The script reads committed approved masters and native baseline sprites.
-It fits native canvases, restores the declared original hardware regions and
-clears aft exhaust regions. Standard liveries retain the exact stock alpha.
-The custom Colossus uses piecewise affine registration to place its supporting
-shoulders and narrower engine pods at the inherited mount/nozzle coordinates.
-Its custom art is not just overlaid with detached stock fittings.
+Run `python tools/prepare_upgrade_assets.py` with Pillow, NumPy, SciPy and matplotlib.
+The 35 revised custom sprites use proportional resizing of approved masters,
+with no local pixel warping and no stock artwork overlays. Private hull data
+maps weapon/engine coordinates to those sprites and follows their collision
+silhouettes. Needle II keeps its separately approved expanded preparation.
+Standard liveries retain their original stock-alpha preparation.
 
-Lighting is derived from silhouette and plate regions rather than painted
-brightness. The manifest records SHA-256 for all 72 masters and prepared sprites.
-Custom silhouettes may extend beyond the inherited stock collision polygon;
-collision geometry has not been redrawn. Full-size masters remain unchanged.
+Lighting is derived from each production sprite. Phase companions for custom
+phase hulls use their own artwork and canvas. The manifest records source and
+output hashes. See `Source_Only_Upgrade_Repair.md` for checks and approval state.
 
 ## Runtime jar and checks
 
