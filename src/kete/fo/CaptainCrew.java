@@ -44,7 +44,7 @@ public final class CaptainCrew {
    else{
     List<Plugin.Officer> crew=placed.get(target.getId());if(crew==null){crew=new ArrayList<Plugin.Officer>();placed.put(target.getId(),crew);}
     if(officer.role==null)reason="specialisation is unavailable";
-    else if(crew.size()>=Math.min(3,Plugin.slots(target)))reason="crew capacity is full";
+    else if(crew.size()>=Plugin.slots(target))reason="crew capacity is full";
     else if(officer.role.phaseRole()&&!target.getHullSpec().isPhase())reason="specialisation requires a phase ship";
     else if(officer.role.carrierRole()&&target.getStats().getNumFighterBays().getModifiedValue()<=0)reason="specialisation requires fighter bays";
     else for(Plugin.Officer resident:crew)if(resident.role!=null&&Department.of(resident.role)==Department.of(officer.role)){reason="specialisation category is already occupied";break;}
@@ -56,3 +56,4 @@ public final class CaptainCrew {
   }
  }
 }
+
