@@ -105,3 +105,7 @@ to maintainer approval; `mod_info.json` is unchanged at 0.25.0.
 ## Expanded hull exception and class names (#141)
 
 Needle II uses a private Aurora-stat frame on a larger canvas, keeping its existing skin ID and world-space weapon/engine geometry. The manifest records its `geometryHullId` and `hardwareOffset`; its stock Aurora paintjob remains unchanged. See `Expanded_Needle_And_Hull_Names.md`. Upgrade classes retain the original descriptor plus the new donor class; II/III suffixes remain on personal ship names.
+
+## Source-only custom rendering (#143)
+
+The 35 non-Needle custom sprites now use concept-only resampling and registration, with no stock hardware overlays. Standard paintjobs and approved Needle II keep their accepted artwork. Dead Drop has a private expanded Colossus frame to preserve its transport concept while aligning hardware. See `Source_Only_Upgrade_Repair.md` and the four review sheets.

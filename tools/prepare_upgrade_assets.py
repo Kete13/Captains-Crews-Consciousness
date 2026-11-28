@@ -1,7 +1,8 @@
 """Prepare approved upgrade concepts on native inherited hull canvases.
 
 Run from any directory. Requires Pillow, NumPy and SciPy. Source concepts stay
-unchanged. Hardware masks restore original RGBA, including engine clearances.
+unchanged. Custom art is registered without stock overlays; standard paintjobs
+retain their original masking path. Needle II has its own approved expanded path.
 """
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -33,7 +34,11 @@ def mask_for(base):
     mask = Image.new('L', base.size)
     return mask, ImageDraw.Draw(mask)
 
-def prepare(source, base, region, standard, register_colossus=False):
+def prepare(source, base, region, standard, register_colossus=False, custom_id=None):
+    if not standard and custom_id!='lh_needle_ii':
+        if custom_id is None:raise ValueError('Custom registration ID required')
+        from prepare_custom_upgrade_assets import prepare_custom
+        return prepare_custom(source,base,custom_id),Image.new('L',base.size)
     master = Image.open(source).convert('RGBA')
     box = master.getchannel('A').point(lambda a: 255 if a > 32 else 0).getbbox()
     target = base.getchannel('A').getbbox()
@@ -117,7 +122,7 @@ def main():
         for kind,source in [('paintjob',paint),('custom',custom)]:
             sprite_id=ident+('_paintjob' if kind=='paintjob' else '')
             im,mask=prepare(source,base,REGIONS[hull],kind=='paintjob',
-                            hull=='colossus' and kind=='custom')
+                            hull=='colossus' and kind=='custom',custom_id=ident)
             path=SPRITES/f'{sprite_id}.png';im.save(ROOT/path)
             if kind=='custom':lighting(im,ident)
             if hull in ['doom','harbinger']:
@@ -187,6 +192,8 @@ public final class HeroUpgradeHulls {
     (ROOT/'src/legendaryhulls/HeroUpgradeHulls.java').write_text(java)
     from prepare_needle_expanded import prepare as prepare_expanded_needle
     prepare_expanded_needle()
+    from prepare_source_only_upgrades import rebuild as rebuild_source_only
+    rebuild_source_only()
     print(f'Prepared {len(manifest)} custom hulls, {len(paintjobs)} standard liveries, and native lighting/phase companions.')
 
 if __name__=='__main__':main()

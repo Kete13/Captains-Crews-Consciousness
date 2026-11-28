@@ -51,7 +51,10 @@ for d in manifest:
         a=np.array(sprite)
         offset=d.get('hardwareOffset',[0,0]) if kind=='custom' else [0,0]
         hardware=a[offset[1]:offset[1]+base.height,offset[0]:offset[0]+base.width]
-        assert np.array_equal(hardware[selected],stock[selected]),f'Hardware: {ident}/{kind}'
+        if kind=='paintjob' or ident=='lh_needle_ii':
+            assert np.array_equal(hardware[selected],stock[selected]),f'Hardware: {ident}/{kind}'
+        else:
+            assert asset['fixedRegionPixels']==0,f'Stock patches forbidden: {ident}'
         if kind=='paintjob':assert np.array_equal(a[:,:,3],stock[:,:,3]),f'Stock silhouette: {ident}'
         if d['baseHull'] in ['doom','harbinger']:
             for frame in [1,2]:
@@ -81,4 +84,4 @@ with zipfile.ZipFile(root/'jars/HeroHulls.jar') as jar:
         assert b'HeroUpgradeHulls' in data
         assert b'java/lang/reflect/' not in data
     assert not any('UpgradeJarPatch' in name or 'CheckUpgradeRuntime' in name for name in jar.namelist())
-print('PASS: 36 named hulls + 36 stock paintjobs; registered native/expanded canvases, stock livery alpha, fixed hardware/exhaust pixels; 36 lighting pairs; 12 phase companions; Java 8 alias registry.')
+print('PASS: 36 named hulls + 36 stock paintjobs; registered native/expanded canvases, stock livery alpha, source-only custom artwork; approved Needle/stock-paint hardware; 36 lighting pairs; 12 phase companions; Java 8 alias registry.')

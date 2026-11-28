@@ -5,7 +5,7 @@
     "lh_group_dead_drop",
     "lh_ship_of_legend"
   ],
-  "baseHullId": "colossus",
+  "baseHullId": "ccc_dead_drop_ii_frame",
   "skinHullId": "lh_dead_drop_ii",
   "hullName": "Network Colossus",
   "descriptionId": "lh_dead_drop_ii",
