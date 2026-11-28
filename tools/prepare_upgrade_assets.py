@@ -26,14 +26,14 @@ def mask_for(base):
     mask = Image.new('L', base.size)
     return mask, ImageDraw.Draw(mask)
 
-def prepare(source, base, region, standard, register_colossus=False):
+def prepare(source, base, region, standard, register_colossus=False, register_needle=False):
     master = Image.open(source).convert('RGBA')
     box = master.getchannel('A').point(lambda a: 255 if a > 32 else 0).getbbox()
     target = base.getchannel('A').getbbox()
     fitted = master.crop(box).resize((target[2]-target[0], target[3]-target[1]), Image.Resampling.LANCZOS)
     result = Image.new('RGBA', base.size)
     result.paste(fitted, target[:2])
-    if register_colossus:
+    if register_colossus or register_needle:
         # Register the approved transport's moved shoulder mounts and narrower
         # aft pods to stock coordinates. Piecewise affine registration moves the
         # surrounding hull with the hardware rather than leaving floating pads.
@@ -41,6 +41,19 @@ def prepare(source, base, region, standard, register_colossus=False):
                (92,183),(72,55),(112,55),(72,105),(112,105)]
         source_points=fixed+[(48,48),(132,48),(48,106),(132,106),(58,214),(126,214)]
         target_points=fixed+[(15,26),(168,26),(15,92),(168,92),(32,216),(149,216)]
+        if register_needle:
+            # Fit the approved blade silhouette without leaving its drawn sockets
+            # behind when stock hardware is restored. Register every visible mount
+            # to the inherited Aurora coordinates, with stern and outline anchors.
+            fixed=[(0,0),(127,0),(0,279),(127,279),(0,140),(127,140),
+                   (0,200),(127,200),(64,279),(24,265),(104,265),
+                   (75,8),(82,8),(2,175),(12,244),(113,218)]
+            source_points=fixed+[(83.3,76.6),(101,111.4),(42,122.7),(98.7,140.3),
+                                 (38.6,143.8),(43.5,206.3),(87.7,195.9),(78.9,252.3),
+                                 (56.5,90),(76.6,53.2),(20.2,126.7),(38.3,94),(106.5,92.7)]
+            target_points=fixed+[(85,41),(108,82),(37,96),(103,112),
+                                 (30,123),(35,196),(89,187),(80,252),
+                                 (53,54),(80,16),(12,93),(35,60),(112,59)]
         yy,xx=np.mgrid[:base.height,:base.width]
         mapping=LinearNDInterpolator(np.array(target_points),np.array(source_points))(xx,yy)
         a=np.array(result)
@@ -110,7 +123,8 @@ def main():
         for kind,source in [('paintjob',paint),('custom',custom)]:
             sprite_id=ident+('_paintjob' if kind=='paintjob' else '')
             im,mask=prepare(source,base,REGIONS[hull],kind=='paintjob',
-                            hull=='colossus' and kind=='custom')
+                            hull=='colossus' and kind=='custom',
+                            ident=='lh_needle_ii' and kind=='custom')
             path=SPRITES/f'{sprite_id}.png';im.save(ROOT/path)
             if kind=='custom':lighting(im,ident)
             if hull in ['doom','harbinger']:
