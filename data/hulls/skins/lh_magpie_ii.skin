@@ -8,7 +8,7 @@
   ],
   "baseHullId": "falcon",
   "skinHullId": "lh_magpie_ii",
-  "hullName": "Magpie II",
+  "hullName": "Crow Falcon",
   "descriptionId": "lh_magpie_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_magpie_ii.png",
   "incompatibleWithBaseHull": true,

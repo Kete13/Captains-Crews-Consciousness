@@ -7,7 +7,7 @@
   ],
   "baseHullId": "doom",
   "skinHullId": "lh_last_laugh_iii",
-  "hullName": "Last Laugh III",
+  "hullName": "Executioner Doom",
   "descriptionId": "lh_last_laugh_iii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_last_laugh_iii.png",
   "incompatibleWithBaseHull": true,

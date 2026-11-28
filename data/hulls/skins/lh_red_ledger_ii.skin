@@ -7,7 +7,7 @@
   ],
   "baseHullId": "eagle",
   "skinHullId": "lh_red_ledger_ii",
-  "hullName": "Red Ledger II",
+  "hullName": "Mercenary Eagle",
   "descriptionId": "lh_red_ledger_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_red_ledger_ii.png",
   "incompatibleWithBaseHull": true,

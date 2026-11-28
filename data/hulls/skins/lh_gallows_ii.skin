@@ -8,7 +8,7 @@
   ],
   "baseHullId": "conquest",
   "skinHullId": "lh_gallows_ii",
-  "hullName": "The Gallows II",
+  "hullName": "Gallows Conquest",
   "descriptionId": "lh_gallows_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_gallows_ii.png",
   "incompatibleWithBaseHull": true,

@@ -7,7 +7,7 @@
   ],
   "baseHullId": "fury",
   "skinHullId": "lh_quietus_ii",
-  "hullName": "The Quietus II",
+  "hullName": "Signal-Hunter Fury",
   "descriptionId": "lh_quietus_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_quietus_ii.png",
   "incompatibleWithBaseHull": true,

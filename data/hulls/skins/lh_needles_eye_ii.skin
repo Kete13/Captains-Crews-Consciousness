@@ -7,7 +7,7 @@
   ],
   "baseHullId": "falcon",
   "skinHullId": "lh_needles_eye_ii",
-  "hullName": "Needle's Eye II",
+  "hullName": "Courier Falcon",
   "descriptionId": "lh_needles_eye_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_needles_eye_ii.png",
   "incompatibleWithBaseHull": true,

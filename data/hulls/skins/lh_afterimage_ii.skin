@@ -7,7 +7,7 @@
   ],
   "baseHullId": "aurora",
   "skinHullId": "lh_afterimage_ii",
-  "hullName": "Afterimage II",
+  "hullName": "Prototype Aurora",
   "descriptionId": "lh_afterimage_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_afterimage_ii.png",
   "incompatibleWithBaseHull": true,

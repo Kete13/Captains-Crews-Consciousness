@@ -7,7 +7,7 @@
   ],
   "baseHullId": "eagle",
   "skinHullId": "lh_second_voice_ii",
-  "hullName": "Second Voice II",
+  "hullName": "Linked Eagle",
   "descriptionId": "lh_second_voice_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_second_voice_ii.png",
   "incompatibleWithBaseHull": true,

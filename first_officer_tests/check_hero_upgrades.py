@@ -20,8 +20,12 @@ phase_count=0
 for d in manifest:
     ident=d['hullId'];base=Image.open(root/f"tools/upgrade_inputs/base/{d['baseHull']}.png").convert('RGBA')
     skin=json.loads((root/f'data/hulls/skins/{ident}.skin').read_text())
-    assert skin['baseHullId']==d['baseHull'] and skin['skinHullId']==ident
-    assert skin['hullName']==d['shipName']==d['originalName']+(' II' if d['stage']==2 else ' III')
+    assert skin['baseHullId']==d.get('geometryHullId',d['baseHull']) and skin['skinHullId']==ident
+    assert d['shipName']==d['originalName']+(' II' if d['stage']==2 else ' III')
+    original=originals[d['originalHeroId']]
+    base_name=original['baseHullId'].replace('_',' ').title()
+    assert original['hullName'].endswith(base_name)
+    assert skin['hullName']==d['hullClassName']==original['hullName'][:-len(base_name)]+d['baseHull'].title()
     assert skin['incompatibleWithBaseHull'] and skin['tags']==['lh_hero','lh_upgrade','no_bp_drop']
     old=originals[d['originalHeroId']]
     assert skin['builtInMods']==old['builtInMods']
@@ -40,10 +44,14 @@ for d in manifest:
     selected=np.array(mask)>0;stock=np.array(base)
     for kind,asset in d['assets'].items():
         source=root/asset['source'];path=root/asset['sprite'];sprite=Image.open(path)
-        assert sprite.mode=='RGBA' and sprite.size==base.size==tuple(d['size'])
+        expected_size=base.size if kind=='paintjob' else tuple(d['size'])
+        assert sprite.mode=='RGBA' and sprite.size==expected_size
         assert hashlib.sha256(source.read_bytes()).hexdigest()==asset['sourceSHA256']
         assert hashlib.sha256(path.read_bytes()).hexdigest()==asset['spriteSHA256']
-        a=np.array(sprite);assert np.array_equal(a[selected],stock[selected]),f'Hardware: {ident}/{kind}'
+        a=np.array(sprite)
+        offset=d.get('hardwareOffset',[0,0]) if kind=='custom' else [0,0]
+        hardware=a[offset[1]:offset[1]+base.height,offset[0]:offset[0]+base.width]
+        assert np.array_equal(hardware[selected],stock[selected]),f'Hardware: {ident}/{kind}'
         if kind=='paintjob':assert np.array_equal(a[:,:,3],stock[:,:,3]),f'Stock silhouette: {ident}'
         if d['baseHull'] in ['doom','harbinger']:
             for frame in [1,2]:
@@ -73,4 +81,4 @@ with zipfile.ZipFile(root/'jars/HeroHulls.jar') as jar:
         assert b'HeroUpgradeHulls' in data
         assert b'java/lang/reflect/' not in data
     assert not any('UpgradeJarPatch' in name or 'CheckUpgradeRuntime' in name for name in jar.namelist())
-print('PASS: 36 named hulls + 36 stock paintjobs; exact native canvases, stock livery alpha, fixed hardware/exhaust pixels; 36 lighting pairs; 12 phase companions; Java 8 alias registry.')
+print('PASS: 36 named hulls + 36 stock paintjobs; registered native/expanded canvases, stock livery alpha, fixed hardware/exhaust pixels; 36 lighting pairs; 12 phase companions; Java 8 alias registry.')

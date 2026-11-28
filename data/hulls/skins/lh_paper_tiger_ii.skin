@@ -7,7 +7,7 @@
   ],
   "baseHullId": "eagle",
   "skinHullId": "lh_paper_tiger_ii",
-  "hullName": "Paper Tiger II",
+  "hullName": "Survivor Eagle",
   "descriptionId": "lh_paper_tiger_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_paper_tiger_ii.png",
   "incompatibleWithBaseHull": true,

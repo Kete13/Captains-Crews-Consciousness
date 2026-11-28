@@ -8,7 +8,7 @@
   ],
   "baseHullId": "fury",
   "skinHullId": "lh_bloodhound_ii",
-  "hullName": "Bloodhound II",
+  "hullName": "Tracker Fury",
   "descriptionId": "lh_bloodhound_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_bloodhound_ii.png",
   "incompatibleWithBaseHull": true,

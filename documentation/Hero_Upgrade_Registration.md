@@ -8,7 +8,7 @@ roster and locked recruitment paintjobs are retained.
 
 ## Runtime setup
 
-- Each custom `.skin` inherits the donor hull's native weapon slots, engines,
+- Most custom `.skin` files inherit the donor hull's native weapon slots, engines,
   collision bounds, shields, stock statistics and built-ins. It has a separate
   hull ID, description, approved custom sprite, normal map and height map.
   Existing hero hullmods and explicitly customised systems carry over. Nyx and
@@ -101,3 +101,7 @@ null and unknown IDs. It does not simulate combat or a game load.
 
 Keep #120 open for this acceptance. Suggested next release: **0.26.0**, subject
 to maintainer approval; `mod_info.json` is unchanged at 0.25.0.
+
+## Expanded hull exception and class names (#141)
+
+Needle II uses a private Aurora-stat frame on a larger canvas, keeping its existing skin ID and world-space weapon/engine geometry. The manifest records its `geometryHullId` and `hardwareOffset`; its stock Aurora paintjob remains unchanged. See `Expanded_Needle_And_Hull_Names.md`. Upgrade classes retain the original descriptor plus the new donor class; II/III suffixes remain on personal ship names.

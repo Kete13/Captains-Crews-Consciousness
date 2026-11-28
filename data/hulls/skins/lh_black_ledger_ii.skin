@@ -7,7 +7,7 @@
   ],
   "baseHullId": "odyssey",
   "skinHullId": "lh_black_ledger_ii",
-  "hullName": "Black Ledger II",
+  "hullName": "Ledger Odyssey",
   "descriptionId": "lh_black_ledger_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_black_ledger_ii.png",
   "incompatibleWithBaseHull": true,

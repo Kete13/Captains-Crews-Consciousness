@@ -7,7 +7,7 @@
   ],
   "baseHullId": "enforcer",
   "skinHullId": "lh_saint_of_ashes_ii",
-  "hullName": "Saint of Ashes II",
+  "hullName": "Ashen Enforcer",
   "descriptionId": "lh_saint_of_ashes_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_saint_of_ashes_ii.png",
   "incompatibleWithBaseHull": true,

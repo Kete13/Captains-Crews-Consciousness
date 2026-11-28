@@ -7,7 +7,7 @@
   ],
   "baseHullId": "fury",
   "skinHullId": "lh_saint_elmo_ii",
-  "hullName": "Saint Elmo II",
+  "hullName": "Capacitor Fury",
   "descriptionId": "lh_saint_elmo_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_saint_elmo_ii.png",
   "incompatibleWithBaseHull": true,

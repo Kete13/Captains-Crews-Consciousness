@@ -8,7 +8,7 @@
   ],
   "baseHullId": "falcon",
   "skinHullId": "lh_raven_ii",
-  "hullName": "Raven II",
+  "hullName": "Crow Falcon",
   "descriptionId": "lh_raven_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_raven_ii.png",
   "incompatibleWithBaseHull": true,

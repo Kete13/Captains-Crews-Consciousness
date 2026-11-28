@@ -7,7 +7,7 @@
   ],
   "baseHullId": "heron",
   "skinHullId": "lh_broken_spear_ii",
-  "hullName": "Broken Spear II",
+  "hullName": "Counterstrike Heron",
   "descriptionId": "lh_broken_spear_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_broken_spear_ii.png",
   "incompatibleWithBaseHull": true,

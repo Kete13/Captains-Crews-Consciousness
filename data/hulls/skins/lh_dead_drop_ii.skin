@@ -7,7 +7,7 @@
   ],
   "baseHullId": "colossus",
   "skinHullId": "lh_dead_drop_ii",
-  "hullName": "Dead Drop II",
+  "hullName": "Network Colossus",
   "descriptionId": "lh_dead_drop_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_dead_drop_ii.png",
   "incompatibleWithBaseHull": true,

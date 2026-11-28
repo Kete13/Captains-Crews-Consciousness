@@ -7,7 +7,7 @@
   ],
   "baseHullId": "odyssey",
   "skinHullId": "lh_first_voice_ii",
-  "hullName": "First Voice II",
+  "hullName": "Resonant Odyssey",
   "descriptionId": "lh_first_voice_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_first_voice_ii.png",
   "incompatibleWithBaseHull": true,

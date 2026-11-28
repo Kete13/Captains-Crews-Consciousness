@@ -8,7 +8,7 @@
   ],
   "baseHullId": "fury",
   "skinHullId": "lh_carrion_ii",
-  "hullName": "Carrion II",
+  "hullName": "Crow Fury",
   "descriptionId": "lh_carrion_ii",
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_carrion_ii.png",
   "incompatibleWithBaseHull": true,
