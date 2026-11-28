@@ -2,7 +2,7 @@
 
 Silas Wren's refit screenshot showed isolated forward hardpoint pads and apparent empty weapon sockets away from the fitted weapons. The skin inherits the Aurora's weapon coordinates and engines, but the custom master added misleading mount shapes and omitted hull shoulders around some real hardware.
 
-Replace the custom master with a cohesive violet Aurora-derived hull. Remove extra decorative weapon sockets and connect the forward mounting areas to the main hull. Run only this sprite through the existing native asset preparation and lighting pipeline. The final canvas remains 128 × 280. The original weapon hardware and exhaust regions are restored pixel-for-pixel from the uploaded vanilla Aurora sprite. Update the custom asset's source/output hashes and source inventory, plus its height and normal maps.
+Replace the custom master with a cohesive violet Aurora-derived hull. Remove extra decorative weapon sockets and connect the forward mounting areas to the main hull. Run only this sprite through the existing native asset preparation and lighting pipeline. The final canvas remains 128 × 280. The original weapon hardware and exhaust regions are restored pixel-for-pixel from the uploaded vanilla Aurora sprite. Update the custom asset's source/output hashes plus its height and normal maps.
 
 The existing validation passes for all 36 upgrade registrations, hardware masks, lighting pairs and paintjobs. Hull IDs, slot definitions, engine positions, installed weapons and paintjob unlocks are unchanged. No jar update or save migration is required. The standard paintjob is unchanged.
 
