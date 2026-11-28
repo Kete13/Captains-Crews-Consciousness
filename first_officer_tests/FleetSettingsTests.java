@@ -47,6 +47,8 @@ public class FleetSettingsTests {
   // one place reads each value: no leftover hard-coded copies of the settings in the rules
   String doctrine=new String(Files.readAllBytes(Paths.get("src/kete/fo/FleetDoctrine.java")),"UTF-8");
   ok(doctrine.contains("FleetSettings.hardHull()")&&!doctrine.contains("c.hull<HARD_HULL"),"the safety limits come from the settings");
+  String intel=new String(Files.readAllBytes(Paths.get("src/kete/fo/FleetCommandIntel.java")),"UTF-8");
+  ok(intel.contains("dated(t,e.when+")&&intel.contains("Misc.getHighlightColor(),hs.toArray")&&intel.contains("age(FleetCommand.now()-k.day),k.when);"),"fleet log dates and times are highlighted yellow");
   System.out.println("PASS: "+checks+" settings-menu checks ("+n+" accessors, "+rows.size()+" rows)");
  }
 }

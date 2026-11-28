@@ -128,6 +128,8 @@ kete_pvHdrBounty,Choosing bounties,Header,Choosing bounties,,"A Privateer takes 
 kete_fc_acceptSharePct,Strongest target it will take (percent of its retreat limit),Int,75,,A target is taken only if its strength compared with the fleet is at most this share of the strength at which its commander would retreat. Lower is more cautious. Default 75.,10,200,Privateers
 kete_fc_minReward,Smallest reward worth a hunt (credits),Int,5000,,Default 5000.,0,10000000,Privateers
 kete_fc_maxChaseDays,Days it chases one target before giving up,Int,25,,Default 25.,2,120,Privateers
+kete_fc_minSystemDays,Fewest days left on a system bounty worth hunting,Int,15,,"System bounties pay per hostile ship destroyed in a system. One with fewer days than this left is not used, so the fleet is not caught out by it ending. Default 15.",1,365,Privateers
+kete_fc_perSystemTargets,Fleets offered from one system bounty,Int,3,,"A system bounty offers its most rewarding hostile fleets up to this many, so one bounty cannot fill the list. Default 3.",1,20,Privateers
 kete_shipHdr,Buying ships,Header,Buying ships,,"Fleets buy ships at their base market when something is lacking: range, cargo space or fighting power.",,,Fleet ships
 kete_fc_smallFleet,Fleets under this many ships keep buying,Int,10,,A fleet this small tries to grow even when nothing is lacking. Default 10.,0,100,Fleet ships
 kete_fc_maxShips,Fleets stop buying and start swapping at (ships),Int,30,,At this size a fleet sells a ship to buy a better one instead of adding more. Default 30.,1,100,Fleet ships

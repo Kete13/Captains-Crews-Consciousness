@@ -13,7 +13,7 @@ public class PrivateerFleetTests extends ExplorerFleetTests{
   FleetCommand.Fleet f=privateer(a1);H h=live.get(f.id);h.docked=true;h.arrived=true;FleetCommand.advance(1);f.restUntil=0;out[0]=h;return f;
  }
  public static void main(String[] a)throws Exception{
-  rules();hunt();losses();shopping();traderGrowth();aggression();safety();creationAndWiring();
+  rules();systemBounties();hunt();losses();shopping();traderGrowth();aggression();safety();creationAndWiring();
   System.out.println("PASS PrivateerFleetTests ("+checks+" checks)");
  }
  static boolean queued(FleetCommand.Fleet f,String part){for(FleetCommand.Msg m:f.outbox)if(m.text!=null&&m.text.contains(part))return true;return said(f,part);}
@@ -33,6 +33,17 @@ public class PrivateerFleetTests extends ExplorerFleetTests{
   ok(FleetBounty.describe(new ArrayList<FleetBounty.Target>(),.75f,null).contains("No bounties"),"an empty list is described plainly");
  }
  static FleetCommand.Fleet sendOut(H h,FleetCommand.Fleet f){h.bountyList=new ArrayList<FleetBounty.Target>(Arrays.asList(t("t1",20000f,.4f,2f)));FleetCommand.advance(1);return f;}
+ static void systemBounties()throws Exception{
+  ok(FleetBounty.systemReward(2000f,new float[]{1f,2f,3f})==12000f,"a system bounty pays the base amount times each ship's size number, as the game's own does");
+  ok(FleetBounty.systemReward(2000f,null)==0f&&FleetBounty.systemReward(-5f,new float[]{1f})==0f,"no ships or a bad base pays nothing");
+  ok(FleetBounty.enoughTime(15f)&&!FleetBounty.enoughTime(14f),"a system bounty needs "+(int)FleetBounty.MIN_SYSTEM_DAYS+" days left to be worth a hunt");
+  List<FleetBounty.Target> ts=new ArrayList<FleetBounty.Target>();for(int i=1;i<=6;i++)ts.add(t("f"+i,i*10000f,.3f,2f));
+  List<FleetBounty.Target> top=FleetBounty.topPerSystem(ts);
+  ok(top.size()==FleetBounty.PER_SYSTEM&&top.get(0).id.equals("f6")&&top.get(1).id.equals("f5"),"one system bounty offers its best "+FleetBounty.PER_SYSTEM+" fleets, most rewarding first");
+  ok(FleetBounty.topPerSystem(null).isEmpty(),"no fleets, no targets");
+  String w=AiVarietyTests.read("src/kete/fo/FleetCommandWorld.java");
+  ok(w.contains("SystemBountyIntel")&&w.contains("noBountyForDefeating")&&w.contains("FleetBounty.topPerSystem"),"system bounties are read from the game's intel, skipping factions that pay nothing, and offered as targets");
+ }
  static void hunt()throws Exception{
   quiet();Man a1=add("A");H[] hs=new H[1];
   FleetCommand.Fleet f=ready(a1,hs);H h=hs[0];f.purse=10000;

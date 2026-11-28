@@ -81,6 +81,11 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   return "holding position";
  }
  /** "3 days ago" style age of a report. */
+ /** A line of fleet text with its dates and times (and how long ago they were) picked out in the highlight colour. */
+ static void dated(TooltipMakerAPI t,String text,float pad,Color color,String... stamps){
+  List<String> hs=new ArrayList<String>();for(String x:stamps)if(x!=null&&!x.isEmpty()&&text.contains(x)&&!hs.contains(x))hs.add(x);
+  if(hs.isEmpty())t.addPara(text,color,pad);else t.addPara(text,pad,color,Misc.getHighlightColor(),hs.toArray(new String[0]));
+ }
  static String age(float days){
   if(days<0.05f)return "just now";if(days<1.5f)return "1 day ago";return (int)Math.round(days)+" days ago";
  }
@@ -119,7 +124,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
     t.addPara("Location: "+where+". Role: "+FleetCommand.roleName(f.role)+", working from "+f.baseName+(f.baseLost?" (base unavailable)":"")+". Purse: "+FleetCommand.fundsText(f)+".",3f);
    }else{
     FleetCommand.Known k=f.known;
-    t.addPara("Last report ("+age(FleetCommand.now()-k.day)+", "+k.when+"): "+(k.locName==null?"location unknown":k.locName)+", "+k.ships+" ship"+(k.ships==1?"":"s")+", about "+(int)k.budget+" credits left"+(k.rate>0?" (roughly "+Math.round(k.budget/k.rate)+" days)":"")+". The fleet may have changed since; this is what you were last told.",3f);
+    dated(t,"Last report ("+age(FleetCommand.now()-k.day)+", "+k.when+"): "+(k.locName==null?"location unknown":k.locName)+", "+k.ships+" ship"+(k.ships==1?"":"s")+", about "+(int)k.budget+" credits left"+(k.rate>0?" (roughly "+Math.round(k.budget/k.rate)+" days)":"")+". The fleet may have changed since; this is what you were last told.",3f,Misc.getTextColor(),age(FleetCommand.now()-k.day),k.when);
    }
    String obj=up?FleetCommand.objective(f):f.known.objective;
    t.addPara("Objective: "+(obj==null?(f.standDown?"standing down at the base":"working from its base"):obj)+". "+f.trips+" trip"+(f.trips==1?"":"s")+" completed; "+(FleetCommand.PRIVATEER.equals(f.role)?f.bounties+" bount"+(f.bounties==1?"y":"ies")+" collected, worth about "+(int)f.earned+" credits, of which it kept "+(int)f.kept+" and the rest came to you.":FleetCommand.TRADER.equals(f.role)?f.runs+" trading run"+(f.runs==1?"":"s")+" for a profit of about "+(int)f.tradeProfit+" credits, of which it kept "+(int)f.kept+" and the rest came to you; "+f.delivered+" units delivered to the base's storage."+(f.dockShipsSold>0?" Sold "+f.dockShipsSold+" of your ship"+(f.dockShipsSold==1?"":"s")+" from Sale Docks for "+(int)f.dockSales+" credits; commission kept "+(int)f.dockKept+".":""):"hauled about "+(int)f.earned+" credits' worth, of which it kept "+(int)f.kept+" credits and stored the rest at "+f.baseName+"."),3f);
@@ -138,7 +143,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   }
   boolean full=fullHistory.contains(f.id);int n=f.history.size(),from=full?0:Math.max(0,n-8);
   t.addPara("History"+(n>8?(full?" (all "+n+" entries)":" (latest 8 of "+n+")"):"")+":",hl,6f);
-  for(int i=n-1;i>=from;i--){FleetCommand.Event e=f.history.get(i);t.addPara(e.when+": "+e.text+(e.received==null?"":" (received "+e.received+")"),gray,1f);}
+  for(int i=n-1;i>=from;i--){FleetCommand.Event e=f.history.get(i);dated(t,e.when+": "+e.text+(e.received==null?"":" (received "+e.received+")"),1f,gray,e.when,e.received);}
   if(n>8)t.addButton(full?"Show latest only":"Show full history","fc:hist:"+f.id,170,20,4);
  }
 /** Ship cells per row: four fit the narrow right-hand panel with room to spare (six ran off its edge). */

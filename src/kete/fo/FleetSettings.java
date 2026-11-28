@@ -66,6 +66,8 @@ public final class FleetSettings{
  public static int frequentRetreats(){return i("kete_fc_frequentRetreats",FleetShopping.FREQUENT_RETREATS,1,10);}
  public static float retreatDays(){return f("kete_fc_retreatDays",FleetShopping.RETREAT_DAYS,5f,365f);}
 
+ public static float minSystemDays(){return fi("kete_fc_minSystemDays",FleetBounty.MIN_SYSTEM_DAYS,1,365);}
+ public static int perSystemTargets(){return i("kete_fc_perSystemTargets",FleetBounty.PER_SYSTEM,1,20);}
  /** Units of base stock to keep per fleet for supplies, fuel and heavy machinery, in that order. */
  public static int perFleet(int index){return index==0?stockSupplies():index==1?stockFuel():stockMachinery();}
  /** A survivor never hides for less time than the shortest. */

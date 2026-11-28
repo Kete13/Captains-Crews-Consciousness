@@ -309,6 +309,8 @@ A Privateer takes only a bounty it expects to win, then the best reward for the 
 | Strongest target it will take (percent of its retreat limit) | 75 | 10 to 200 |
 | Smallest reward worth a hunt (credits) | 5000 | 0 to 10000000 |
 | Days it chases one target before giving up | 25 | 2 to 120 |
+| Fewest days left on a system bounty worth hunting | 15 | 1 to 365 |
+| Fleets offered from one system bounty | 3 | 1 to 20 |
 
 ## Fleet ships
 
