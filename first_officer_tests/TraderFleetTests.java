@@ -22,7 +22,7 @@ public class TraderFleetTests extends ExplorerFleetTests{
   f.restUntil=0;hOut[0]=h;return f;
  }
  public static void main(String[] a)throws Exception{
-  rules();flow();stockRun();unsold();safety();creationAndWiring();
+  rules();flow();stockRun();unsold();safety();shipRuns();creationAndWiring();
   System.out.println("PASS TraderFleetTests ("+checks+" checks)");
  }
  static void rules()throws Exception{
@@ -128,6 +128,62 @@ public class TraderFleetTests extends ExplorerFleetTests{
   h.quoteList=new ArrayList<FleetTrade.Quote>(Arrays.asList(q("mktA","food",20f,15f,300,0,1),q("mktB","food",30f,28f,0,300,2)));h.buyUnit=1e9f;
   FleetCommand.advance(1);float p0=f.purse;h.arrived=true;FleetCommand.advance(1);
   ok(f.purse==p0&&said(f,"The run is off")&&FleetCommand.RECALLING.equals(f.status),"if nothing can be bought the run is called off and the fleet goes home");
+ }
+ static FleetCommand.ShipDrop drop(String credits,Man... ms){FleetCommand.ShipDrop d=new FleetCommand.ShipDrop();for(Man m:ms){d.ids.add(m.id);d.names.add(m.name+" (Hulk-class)");}d.credits=Float.parseFloat(credits);return d;}
+ /** Sale Docks: a Trader collects your ships, sells them at the nearest open market and keeps a commission. */
+ static void shipRuns()throws Exception{
+  // the rules on their own
+  List<FleetSaleDock.Dock> ds=Arrays.asList(new FleetSaleDock.Dock("far","Far",2,50000f,6f),new FleetSaleDock.Dock("near","Near",1,9000f,2f),new FleetSaleDock.Dock("empty","Empty",0,0f,0f),new FleetSaleDock.Dock("tie","Tie",3,90000f,2f));
+  ok("tie".equals(FleetSaleDock.choose(ds,10f).id),"the nearest dock with ships wins; on a tie, the one holding more");
+  ok(FleetSaleDock.choose(ds,1f)==null&&FleetSaleDock.choose(null,10f)==null,"nothing in reach, nothing chosen");
+  ok(FleetSaleDock.take(20)==FleetSaleDock.MAX_PER_RUN&&FleetSaleDock.take(3)==3&&FleetSaleDock.take(-1)==0,"a run takes at most "+FleetSaleDock.MAX_PER_RUN+" ships");
+  float[] sp=FleetSaleDock.split(100000f,.1f);ok(sp[0]==10000f&&sp[1]==90000f,"the commission goes to the fleet, the rest to you");
+  ok(FleetSaleDock.split(1000f,2f)[1]==0f&&FleetSaleDock.split(1000f,-1f)[1]==1000f,"the commission is clamped to 0..100%");
+  // the run
+  tprep();Man a1=add("A");H[] hs=new H[1];
+  FleetCommand.Fleet f=ready(a1,hs);H h=hs[0];f.purse=10000;h.storedMap.put("supplies",10000);h.storedMap.put("fuel",10000);h.storedMap.put("heavy_machinery",10000);
+  ok(Boolean.TRUE.equals(docksWanted),"Sale Docks are put up while you have a Trader");
+  dockList.add(new FleetSaleDock.Dock("mktA","Market mktA",3,90000f,2f));saleMkt=mktB;
+  FleetCommand.advance(1);
+  ok(FleetCommand.SHIP_RUN.equals(f.objType)&&"collect".equals(f.tradeLeg)&&"mktA".equals(f.destId)&&FleetCommand.TRAVELLING.equals(f.status),"with ships waiting in a Sale Dock it sets out to collect them");
+  ok(said(f,"from the Sale Dock at Market mktA")&&FleetCommand.objective(f).contains("Sale Dock"),"and says where it is going");
+  Man s1=new Man("Old Wolf",false),s2=new Man("Tired Hound",false),s3=new Man("Spare Lasher",false);h.members.add(s1.api);h.members.add(s2.api);h.members.add(s3.api);
+  h.nextCollect=drop("90000",s1,s2,s3);h.arrived=true;FleetCommand.advance(1);
+  ok(h.collects==1&&"mktA".equals(h.collectAt)&&f.saleCargo.size()==3&&f.shipIds.contains(s1.id),"it takes the ships aboard as cargo");
+  ok("sell".equals(f.tradeLeg)&&"mktB".equals(f.destId)&&said(f,"On to Market mktB to sell them"),"then heads for the nearest open market");
+  ok(FleetCommand.ownShips(f)==1,"ships it carries for sale are not counted as its own (no shopping or swapping them)");
+  h.nextSale=drop("100000",s1,s2);float purse0=f.purse;
+  h.arrived=true;FleetCommand.advance(1);h.members.remove(s1.api);h.members.remove(s2.api);// the sale itself takes them out of the fleet; a cargo ship already gone before the sale counts as lost and is dropped
+  ok("mktB".equals(h.saleAt)&&h.saleCut==.1f&&h.saleAsked.size()==3,"it sells at that market, at the commission set in the mod menu");
+  ok(Math.abs(f.purse-(purse0+10000f))<1f&&f.dockShipsSold==2&&f.dockSales==100000f&&f.dockKept==10000f,"the fleet keeps its commission");
+  ok(said(f,"Sold 2 of your ships")&&said(f,"90000 came to you")&&said(f,"1 could not be sold"),"the log says what sold, for how much, and what did not");
+  ok(f.saleCargo.size()==1&&f.saleCargo.contains(s3.id)&&!f.shipIds.contains(s1.id)&&FleetCommand.RECALLING.equals(f.status)&&f.objType==null,"sold ships leave the fleet and it heads home");
+  h.nextReturn=drop("0",s3);h.arrived=true;FleetCommand.advance(1);
+  ok("home".equals(h.returnAt)&&h.returnAsked.contains(s3.id)&&f.saleCargo.isEmpty()&&!f.shipIds.contains(s3.id),"at the base the unsold ship goes back into its Sale Dock");
+  ok(said(f,"back in the Sale Dock here")&&said(f,"Your ships sold from Sale Docks: 2"),"and the docking report says so");
+  ok(AiVarietyTests.read("src/kete/fo/FleetCommandIntel.java").contains("from Sale Docks"),"the fleet page reports Sale Dock sales");
+  // a short base still comes first
+  tprep();a1=add("A");f=ready(a1,hs);h=hs[0];f.purse=10000;h.storedMap.put("supplies",0);h.storedMap.put("fuel",10000);h.storedMap.put("heavy_machinery",10000);
+  h.quoteList=new ArrayList<FleetTrade.Quote>(Arrays.asList(q("mktA","supplies",100f,80f,500,0,1)));h.buyUnit=100f;dockList.add(new FleetSaleDock.Dock("mktA","Market mktA",3,90000f,2f));saleMkt=mktB;
+  FleetCommand.advance(1);ok("trade".equals(f.objType)&&f.tradeStock,"keeping the base stocked comes before a ship run");
+  // and a ship run comes before a profit run
+  tprep();a1=add("A");f=ready(a1,hs);h=hs[0];f.purse=10000;h.storedMap.put("supplies",10000);h.storedMap.put("fuel",10000);h.storedMap.put("heavy_machinery",10000);
+  h.quoteList=new ArrayList<FleetTrade.Quote>(Arrays.asList(q("mktA","food",20f,15f,300,0,1),q("mktB","food",30f,28f,0,300,2)));dockList.add(new FleetSaleDock.Dock("mktA","Market mktA",3,90000f,2f));saleMkt=mktB;
+  FleetCommand.advance(1);ok(FleetCommand.SHIP_RUN.equals(f.objType),"your ships come before trading for profit");
+  // hostile forces at the dock: nothing is collected
+  h.threat=new FleetDoctrine.Threat(5f,3);h.arrived=true;FleetCommand.advance(1);
+  ok(h.collects==0&&(f.objType==null||FleetCommand.SHIP_RUN.equals(f.objType)),"with hostiles about it collects nothing");
+  // an empty dock on arrival, or no market to sell at
+  tprep();a1=add("A");f=ready(a1,hs);h=hs[0];f.purse=10000;h.storedMap.put("supplies",10000);h.storedMap.put("fuel",10000);h.storedMap.put("heavy_machinery",10000);
+  dockList.add(new FleetSaleDock.Dock("mktA","Market mktA",1,9000f,2f));saleMkt=mktB;FleetCommand.advance(1);h.arrived=true;FleetCommand.advance(1);
+  ok(f.objType==null&&FleetCommand.RECALLING.equals(f.status)&&said(f,"Nothing to collect"),"a dock emptied before it arrives calls the run off");
+  tprep();a1=add("A");f=ready(a1,hs);h=hs[0];f.purse=10000;h.storedMap.put("supplies",10000);h.storedMap.put("fuel",10000);h.storedMap.put("heavy_machinery",10000);
+  dockList.add(new FleetSaleDock.Dock("mktA","Market mktA",1,9000f,2f));saleMkt=null;FleetCommand.advance(1);
+  Man s4=new Man("Lonely Kite",false);h.members.add(s4.api);h.nextCollect=drop("9000",s4);h.arrived=true;FleetCommand.advance(1);
+  ok(f.saleCargo.contains(s4.id)&&FleetCommand.RECALLING.equals(f.status)&&said(f,"no friendly market with an open market is within reach"),"with nowhere to sell it brings the ships home");
+  ok(!FleetCommand.shipRun(f,h),"and starts no new run while it still carries unsold ships");
+  // a lost cargo ship is forgotten from the run
+  h.members.remove(s4.api);FleetCommand.advance(1);ok(f.saleCargo.isEmpty(),"a ship lost on the way leaves the run's cargo list");
  }
  static void safety()throws Exception{
   tprep();Man a1=add("A");H[] hs=new H[1];

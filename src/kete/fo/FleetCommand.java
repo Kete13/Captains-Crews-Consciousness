@@ -30,6 +30,8 @@ public final class FleetCommand {
  public static final int ORDER_LIMIT=30;
  /** Autonomous fleets: the one role so far, how long a fleet rests at its base between trips, and how often it looks again when nothing is left to explore. */
  public static final String EXPLORER="explorer",TRADER="trader",PRIVATEER="privateer";
+ /** The objective type of a Trader's run to sell your ships from a Sale Dock. */
+ public static final String SHIP_RUN="shiprun";
  public static final float REST_DAYS=1f,IDLE_DAYS=10f,AVOID_DAYS=30f,BASE_SPEND=.5f;
  public static final int REQUEST_KEEP=12;
 
@@ -57,6 +59,8 @@ public final class FleetCommand {
   /** A Trader's current run: what it is hauling, where it buys and sells, what the goods cost, and whether they are for the base's storage (stock) or for sale. */
   public String tradeCommodity,tradeBuyId,tradeBuyName,tradeSellId,tradeSellName,tradeLeg;public int tradeQty,runs,delivered;public float tradeCost,tradeProfit;public boolean tradeStock;public float nextGrow;public String bountyName;public float bountyReward,bountyDays;public int bounties;
   public int patrolIndex;public float dwell,clearDays,lastSnap=-100f;public boolean engaged;
+  /** A Trader's ship run from a Sale Dock: the ships aboard to sell (not the fleet's own), the dock they came from, the market it sells at, and what it has sold for you. */
+  public List<String> saleCargo;public String saleDockId,saleDockName,saleMarketId,saleMarketName;public int dockShipsSold;public float dockSales,dockKept;
   /** Sweep mission: targets still to visit, the one being travelled to, things that need the player, and what was done. */
   public Map<String,String> captains=new HashMap<String,String>();public List<String> queue,requests=new ArrayList<String>(),requestIds=new ArrayList<String>();public String legId;public int swept,shipsTaken;
   public List<Order> orders=new ArrayList<Order>();public List<Msg> outbox=new ArrayList<Msg>();public Known known=new Known();
@@ -184,6 +188,10 @@ public final class FleetCommand {
   default ShipDrop unloadShips(String baseId,List<String> memberIds){return new ShipDrop();}
   /** Sells the named ships to a friendly market with an open submarket: the base's own, else the nearest in reach. The player gets (1 - cut) of the price; the returned credits are the whole price. */
   default ShipDrop sellShips(String baseId,List<String> memberIds,float maxLY,float cut){return new ShipDrop();}
+  /** Traders: takes up to max ships from the Sale Dock at the market into the fleet, as cargo to sell; credits is what they are worth. */
+  default ShipDrop collectShips(String marketId,int max){return new ShipDrop();}
+  /** Traders: puts the named ships from the fleet into the Sale Dock at the market (an unsold run); returns the ones that went. */
+  default ShipDrop returnShips(String marketId,List<String> memberIds){return new ShipDrop();}
   /** Brings fuel and supplies up to what a trip needs: from the base's storage, then from the purse (at most maxCredits). */
   default Provision provision(String baseId,float fuel,float supplies,float maxCredits){return new Provision();}
   /** Traders: what markets within reach of the base sell and buy, per commodity. */
@@ -273,6 +281,14 @@ public final class FleetCommand {
   /** Systems within reach of the base that still have something to explore, nearest the base first. */
   /** Systems with something left to explore, nearest first, within maxLY light years of the base. */
   default List<Place> exploreSystems(String baseId,float maxLY){return new ArrayList<Place>();}
+  /** Sale Docks within maxLY of the base that hold ships, with what they hold. */
+  default List<FleetSaleDock.Dock> saleDocks(String baseId,float maxLY){return new ArrayList<FleetSaleDock.Dock>();}
+  /** The nearest friendly market with an open market within maxLY of the place (the place itself if it has one), to sell ships at; null when none. */
+  default Place saleMarket(String fromId,float maxLY){return null;}
+  /** Adds a Sale Dock to every market where you can use storage while want is true; removes empty ones while it is false. */
+  default void ensureSaleDocks(boolean want){}
+  /** Share of a Sale Dock sale the Trader keeps (mod menu). */
+  default float saleCommission(){return FleetSaleDock.DEFAULT_COMMISSION_PCT/100f;}
  }
  public static World world=new FleetCommandWorld();
  /** Monthly upkeep in credits of one ship. Replaceable in tests. */
@@ -484,6 +500,7 @@ public final class FleetCommand {
   if("sweep".equals(f.objType))return "sweep "+(f.objName==null?"?":f.objName);
   if("trade".equals(f.objType))return (f.tradeStock?"stock the base with ":"trade ")+(f.tradeCommodity==null?"goods":f.tradeCommodity.replace('_',' '));
   if("bounty".equals(f.objType))return "hunt "+(f.bountyName==null?"a bounty target":f.bountyName);
+  if(SHIP_RUN.equals(f.objType))return "sell your ships from the Sale Dock at "+(f.saleDockName==null?"?":f.saleDockName);
   return null;
  }
  /** Pending orders, oldest first. */
@@ -611,7 +628,7 @@ public final class FleetCommand {
  /** Called from the Command Crew tick with raw campaign seconds. */
  public static void advance(float seconds){
   if(!enabled())return;
-  if(now()-lastPrune>=1f||now()<lastPrune){lastPrune=now();pruneFleets();}
+  if(now()-lastPrune>=1f||now()<lastPrune){lastPrune=now();pruneFleets();try{world.ensureSaleDocks(anyTrader());}catch(Throwable ignored){}}
   if(!intelChecked){intelChecked=true;try{FleetCommandIntel.ensure();}catch(Throwable ignored){}}// the setting may have been switched on after loading
   float days=world.days(seconds);if(days<=0)return;
   State s=state();if(s==null)return;
@@ -650,7 +667,7 @@ public final class FleetCommand {
   Set<String> present=new HashSet<String>();for(FleetMemberAPI m:h.members())present.add(m.getId());
   for(String id:new ArrayList<String>(f.shipIds)){
    if(present.contains(id))continue;
-   f.shipIds.remove(id);String name=f.shipNames.get(id);f.lostShips.put(id,name==null?"a ship":name);
+   f.shipIds.remove(id);if(f.saleCargo!=null)f.saleCargo.remove(id);String name=f.shipNames.get(id);f.lostShips.put(id,name==null?"a ship":name);
    world.warn("Fleet Command: "+f.name+" lost ship "+(name==null?id:name)+" near "+(f.lastLocName==null?"unknown":f.lastLocName)+" (status "+f.status+").");
    String note=FleetRecovery.shipLost(f,id,name);
    alert(f,(name==null?"A ship":name)+" was lost."+(note.isEmpty()?"":" "+note));
@@ -741,6 +758,7 @@ public final class FleetCommand {
   if("sweep".equals(f.objType)){Place p=f.legId!=null?world.place(f.legId):null;if(p==null)p=world.sweepPlace(f.objId);if(p!=null){head(f,h,p,TRAVELLING);report(f,text+" Back to the sweep of "+f.objName+".");return;}}
   if("bounty".equals(f.objType)){if("alive".equals(h.bountyState(f.objId))&&h.chase(f.objId)){f.status=TRAVELLING;f.destId=null;f.destName=null;report(f,text+" Back to the hunt for "+f.bountyName+".");return;}f.objType=null;f.objId=null;f.objName=null;}
   if("trade".equals(f.objType)){Place p=world.place("sell".equals(f.tradeLeg)?f.tradeSellId:f.tradeBuyId);if(p!=null){head(f,h,p,TRAVELLING);report(f,text+" Back to the trade run.");return;}}
+  if(SHIP_RUN.equals(f.objType)){Place p=world.place("sell".equals(f.tradeLeg)?f.saleMarketId:f.saleDockId);if(p!=null){head(f,h,p,TRAVELLING);report(f,text+" Back to the ship run.");return;}}
   f.status=HOLDING;f.destId=null;f.destName=null;h.hold();report(f,text+" Holding position.");
  }
  /** Adds what a visit brought: cargo noted for the report, and any ships taken into the fleet. */
@@ -806,6 +824,7 @@ public final class FleetCommand {
    if(recalled&&f.auto()&&arrivedId!=null&&arrivedId.equals(f.baseId))f.phase="dock";
    if(!recalled&&"sweep".equals(f.objType)){sweepArrive(f,h);return;}
    if(!recalled&&"trade".equals(f.objType)){tradeArrive(f,h);return;}
+   if(!recalled&&SHIP_RUN.equals(f.objType)){shipRunArrive(f,h);return;}
    report(f,"Arrived at "+at+".",f.homeName!=null&&f.homeName.equals(at));
   }
  }
@@ -888,6 +907,7 @@ public final class FleetCommand {
   int room=h.cargoRoom();
   Map<String,Integer> lack=FleetTrade.shortages(h.stored(f.baseId),fleetsAt(f.baseId));
   FleetTrade.Run run=FleetTrade.chooseStock(lack,quotes,h.basePrices(),room,f.purse);
+  if(run==null&&shipRun(f,h))return;// keeping the base stocked comes first, then your ships in Sale Docks, then trading for profit
   if(run==null&&lack.isEmpty())run=FleetTrade.chooseProfit(quotes,room,f.purse);
   if(run==null){
    if(!f.noTargets){f.noTargets=true;report(f,(lack.isEmpty()?"The base is stocked, and nothing worth trading is on offer within reach of "+f.baseName+".":"The base is short of "+join(new ArrayList<String>(lack.keySet()))+", but nothing affordable or worth buying is on offer within reach.")+" It waits at the base and looks again every "+(int)IDLE_DAYS+" days.");}
@@ -933,6 +953,65 @@ public final class FleetCommand {
   f.objType=null;f.objId=null;f.objName=null;f.tradeLeg=null;
   startRecall(f,h,why);
  }
+ // ---- Sale Dock ship runs ------------------------------------------------------------------------------
+ static boolean anyTrader(){for(Fleet g:fleets())if(g.active()&&TRADER.equals(g.role))return true;return false;}
+ /** Sets out for the nearest Sale Dock within reach that holds ships, if there is one. False when there is nothing to collect. */
+ static boolean shipRun(Fleet f,Handle h){
+  if(cargoShips(f)>0)return false;// still carrying ships from a run that did not sell: they go back to the dock when it docks
+  float range=h.rangeLY();
+  FleetSaleDock.Dock d=FleetSaleDock.choose(world.saleDocks(f.baseId,range),range);
+  if(d==null)return false;
+  Place p=world.place(d.id);if(p==null)return false;
+  f.objType=SHIP_RUN;f.objId=d.id;f.objName=d.name;f.saleDockId=d.id;f.saleDockName=d.name;f.saleMarketId=null;f.saleMarketName=null;f.tradeLeg="collect";f.phase="out";f.noTargets=false;
+  head(f,h,p,TRAVELLING);
+  report(f,"Setting out from "+f.baseName+" to collect "+d.ships+" ship"+(d.ships==1?"":"s")+" (about "+(int)d.value+" credits) from the Sale Dock at "+d.name+(d.ships>FleetSaleDock.MAX_PER_RUN?"; it takes "+FleetSaleDock.MAX_PER_RUN+" a run":"")+".");
+  return true;
+ }
+ /** The fleet has reached the Sale Dock (collect) or the market it sells at (sell). */
+ static void shipRunArrive(Fleet f,Handle h){
+  boolean selling="sell".equals(f.tradeLeg);
+  if(h.threat().ratio>FleetDoctrine.retreatRatio(h.personality())){tickerNext=true;report(f,"Hostile forces at "+(selling?f.saleMarketName:f.saleDockName)+": the ship run is abandoned"+(cargoShips(f)>0?" and the ships aboard go back to the Sale Dock at the base":"")+".");endShipRun(f,h,"Withdrawing.");return;}
+  if(!selling){
+   ShipDrop got=h.collectShips(f.saleDockId,FleetSaleDock.MAX_PER_RUN);
+   if(got==null||got.ids.isEmpty()){report(f,"Nothing to collect at the Sale Dock of "+f.saleDockName+": it was emptied, or what is there cannot be sold by a fleet. The run is off.");endShipRun(f,h,"Back to base.");return;}
+   if(f.saleCargo==null)f.saleCargo=new ArrayList<String>();
+   for(int i=0;i<got.ids.size();i++){String id=got.ids.get(i);f.saleCargo.add(id);f.shipIds.add(id);f.shipNames.put(id,i<got.names.size()?got.names.get(i):"a ship");}
+   String what=got.ids.size()+" ship"+(got.ids.size()==1?"":"s")+" (about "+(int)got.credits+" credits): "+join(got.names);
+   Place m=world.saleMarket(f.saleDockId,h.rangeLY());
+   if(m==null){report(f,"Collected "+what+" from the Sale Dock at "+f.saleDockName+", but no friendly market with an open market is within reach to sell them. Taking them to the base's Sale Dock.");endShipRun(f,h,"Back to base.");return;}
+   f.saleMarketId=m.id;f.saleMarketName=m.name;f.tradeLeg="sell";f.objId=m.id;
+   head(f,h,m,TRAVELLING);
+   report(f,"Collected "+what+" from the Sale Dock at "+f.saleDockName+". On to "+m.name+" to sell them.");
+   return;
+  }
+  float commission=world.saleCommission();
+  ShipDrop sd=h.sellShips(f.saleMarketId,new ArrayList<String>(f.saleCargo),0f,commission);
+  if(sd==null||sd.ids.isEmpty()){report(f,"Could not sell your ships at "+f.saleMarketName+"; they go back to the Sale Dock at the base.");endShipRun(f,h,"Back to base.");return;}
+  for(String id:sd.ids){f.shipIds.remove(id);f.shipNames.remove(id);f.saleCargo.remove(id);}
+  float[] share=FleetSaleDock.split(sd.credits,commission);// sellShips has already paid you share[1]
+  f.purse+=share[0];f.dockKept+=share[0];f.dockSales+=sd.credits;f.dockShipsSold+=sd.ids.size();
+  int left=cargoShips(f);
+  report(f,"Sold "+sd.ids.size()+" of your ship"+(sd.ids.size()==1?"":"s")+" at "+(sd.where==null?f.saleMarketName:sd.where)+" for "+(int)sd.credits+" credits: "+join(sd.names)+". The fleet kept "+(int)share[0]+" ("+Math.round(commission*100)+"% commission) and "+(int)share[1]+" came to you."+(left>0?" "+left+" could not be sold and go back to the Sale Dock at the base.":""));
+  endShipRun(f,h,"The run is done.");
+ }
+ static void endShipRun(Fleet f,Handle h,String why){
+  f.objType=null;f.objId=null;f.objName=null;f.tradeLeg=null;f.saleMarketId=null;f.saleMarketName=null;
+  startRecall(f,h,why);
+ }
+ /** At the base: ships from a run that did not sell go into the base's Sale Dock for the next run, else into its storage. Returns a report line. */
+ static String unloadSaleCargo(Fleet f,Handle h){
+  ShipDrop back=h.returnShips(f.baseId,new ArrayList<String>(f.saleCargo));
+  List<String> names=new ArrayList<String>();int toDock=0,toStore=0;
+  if(back!=null)for(int i=0;i<back.ids.size();i++){String id=back.ids.get(i);f.shipIds.remove(id);f.shipNames.remove(id);f.saleCargo.remove(id);toDock++;}
+  if(back!=null)names.addAll(back.names);
+  if(!f.saleCargo.isEmpty()){
+   ShipDrop st=h.unloadShips(f.baseId,new ArrayList<String>(f.saleCargo));
+   if(st!=null)for(String id:st.ids){f.shipIds.remove(id);f.shipNames.remove(id);f.saleCargo.remove(id);toStore++;}
+  }
+  String out=(toDock>0?"Put "+toDock+" unsold ship"+(toDock==1?"":"s")+" back in the Sale Dock here: "+join(names)+".":"")+(toStore>0?(toDock>0?" ":"")+"Put "+toStore+" unsold ship"+(toStore==1?"":"s")+" into storage here.":"");
+  if(!f.saleCargo.isEmpty())out+=(out.isEmpty()?"":" ")+f.saleCargo.size()+" unsold ship"+(f.saleCargo.size()==1?"":"s")+" could not be put ashore and stay aboard.";
+  return out;
+ }
  /** A Trader at the base: delivers any stock it carries into the base's storage, then restocks itself and rests. */
  static void dockTrader(Fleet f,Handle h){
   StringBuilder sb=new StringBuilder("Docked at "+f.baseName+".");f.trips++;
@@ -943,6 +1022,8 @@ public final class FleetCommand {
    if(n<f.tradeQty)sb.append(" "+(f.tradeQty-n)+" could not be stored and stay aboard.");
   }
   f.tradeStock=false;f.tradeQty=0;f.tradeCost=0;f.tradeCommodity=null;
+  if(cargoShips(f)>0)sb.append(" "+unloadSaleCargo(f,h));
+  if(f.dockShipsSold>0)sb.append(" Your ships sold from Sale Docks: "+f.dockShipsSold+" for "+(int)f.dockSales+" credits (commission kept "+(int)f.dockKept+").");
   String drew=h.restock(f.baseId);if(drew!=null&&!drew.isEmpty())sb.append(" "+drew);
   if(f.purse>0&&h.docked()){float spent=h.resupply(f.purse*BASE_SPEND);if(spent>0){f.purse=Math.max(0,f.purse-spent);f.spent+=spent;sb.append(" Bought supplies and repairs for "+(int)spent+" credits from its purse.");}}
   sb.append(" Purse: "+(int)f.purse+" credits (trading profit "+(int)f.tradeProfit+" over "+f.runs+" run"+(f.runs==1?"":"s")+", kept "+(int)f.kept+", spent "+(int)f.spent+"). Base storage: "+h.storageReport(f.baseId));
@@ -1021,7 +1102,9 @@ public final class FleetCommand {
   }else shopFor(f,h,need);
  }
  /** Ships in the fleet that are its own, not salvage it is carrying or ships waiting to be sold. */
- static int ownShips(Fleet f){return f.shipIds.size()-(f.salvaged==null?0:f.salvaged.size())-(f.forSale==null?0:f.forSale.size());}
+ static int ownShips(Fleet f){return f.shipIds.size()-(f.salvaged==null?0:f.salvaged.size())-(f.forSale==null?0:f.forSale.size())-cargoShips(f);}
+ /** Ships aboard from a Sale Dock, waiting to be sold. */
+ static int cargoShips(Fleet f){return f.saleCargo==null?0:f.saleCargo.size();}
  /**
   * Buys for the first need, in the role's priority order, that a ship on offer can answer within the purse. Used by a small fleet that is lacking nothing in
   * particular, and by a trader with nothing to trade. Says nothing when nothing is affordable.
@@ -1040,7 +1123,7 @@ public final class FleetCommand {
   if(need==FleetShopping.NONE||now()<f.nextShopping)return;
   f.nextShopping=now()+SHOP_DAYS;
   List<FleetShopping.Candidate> offers=h.offers(f.baseId,h.rangeLY());
-  int held=(f.salvaged==null?0:f.salvaged.size())+(f.forSale==null?0:f.forSale.size());
+  int held=(f.salvaged==null?0:f.salvaged.size())+(f.forSale==null?0:f.forSale.size())+cargoShips(f);
   if(f.shipIds.size()-held>=FleetShopping.MAX_SHIPS){swap(f,h,need,offers);return;}
   FleetShopping.Candidate c=FleetShopping.choose(need,offers,f.purse,h.upkeepMonth());
   if(c==null){
@@ -1058,7 +1141,7 @@ public final class FleetCommand {
  static void swap(Fleet f,Handle h,int need,List<FleetShopping.Candidate> offers){
   List<FleetShopping.Candidate> owned=new ArrayList<FleetShopping.Candidate>();
   List<FleetShopping.Candidate> mine=h.fleetShips();
-  if(mine!=null)for(FleetShopping.Candidate c:mine)if(c!=null&&!(f.salvaged!=null&&f.salvaged.contains(c.key))&&!(f.forSale!=null&&f.forSale.contains(c.key)))owned.add(c);
+  if(mine!=null)for(FleetShopping.Candidate c:mine)if(c!=null&&!(f.salvaged!=null&&f.salvaged.contains(c.key))&&!(f.forSale!=null&&f.forSale.contains(c.key))&&!(f.saleCargo!=null&&f.saleCargo.contains(c.key)))owned.add(c);
   FleetShopping.Swap s=FleetShopping.chooseSwap(need,offers,owned,f.purse,h.upkeepMonth());
   if(s==null){
    if(now()-f.lastShopNote>=20f){f.lastShopNote=now();report(f,"The fleet is at "+FleetShopping.MAX_SHIPS+" ships and wants more "+FleetShopping.needName(need)+", but no ship for sale would be a worthwhile swap it can afford.");}
