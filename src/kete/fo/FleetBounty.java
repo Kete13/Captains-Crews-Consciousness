@@ -19,6 +19,26 @@ public final class FleetBounty{
  public static final float MAX_CHASE_DAYS=25f;
  /** Candidates listed in the decision log. */
  public static final int LISTED=5;
+ /** A system bounty (paid per hostile ship destroyed in a system) is only taken with at least this many days left on it: a hunt can run for {@link #MAX_CHASE_DAYS}. */
+ public static final float MIN_SYSTEM_DAYS=15f;
+ /** At most this many fleets are offered from one system bounty, the most rewarding first, so one bounty cannot fill the list. */
+ public static final int PER_SYSTEM=3;
+ /**
+  * What the game's own system bounty would pay for destroying a fleet: for every ship, its size number (frigate up to capital, as the game rates it) times the
+  * bounty's base amount. The game pays only the player; a privateer pays itself the same sum.
+  */
+ public static float systemReward(float baseBounty,float[] sizeNums){
+  float sum=0f;if(sizeNums!=null)for(float n:sizeNums)sum+=Math.max(0f,n);
+  return Math.max(0f,baseBounty)*sum;
+ }
+ /** Whether a system bounty has enough time left to be worth a hunt. */
+ public static boolean enoughTime(float daysLeft){return daysLeft>=MIN_SYSTEM_DAYS;}
+ /** Keeps the best {@link #PER_SYSTEM} by reward. */
+ public static List<Target> topPerSystem(List<Target> ts){
+  List<Target> c=new ArrayList<Target>(ts==null?new ArrayList<Target>():ts);
+  Collections.sort(c,new Comparator<Target>(){public int compare(Target a,Target b){return Float.compare(b.reward,a.reward);}});
+  return c.size()>PER_SYSTEM?new ArrayList<Target>(c.subList(0,PER_SYSTEM)):c;
+ }
 
  /** A bounty on offer: ratio is the target's fleet points divided by the fleet's own; ly is the distance from the base. */
  public static final class Target{
