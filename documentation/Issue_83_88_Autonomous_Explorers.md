@@ -99,7 +99,7 @@ Tests: `TraderFleetTests` (62 checks) with the Fleet Command fakes: stock target
 ## Privateer (third slice)
 The creation dialog offers **Privateer** as a third role ("Active privateer fleet: ..." in Intel). It shares the base, purse, cut, resting, restocking, retreat and ship buying with the other roles.
 
-At the base, rested and restocked, it lists the active person bounties (`PersonBountyIntel`) within fuel range of the base and applies the rules in `FleetBounty` (pure, tested without the game):
+At the base, rested and restocked, it lists the active person bounties (`PersonBountyIntel`) and the hostile fleets in systems with an active system bounty (`SystemBountyIntel`; valued as the game values them, size number times base amount per ship, at most three per bounty, only with 15 or more days left) within fuel range of the base and applies the rules in `FleetBounty` (pure, tested without the game):
 - the target's fleet points divided by the fleet's own must be at most **75% of the commander's retreat ratio** (`FleetDoctrine.retreatRatio`: cautious .6, steady 1.0, aggressive 1.4, reckless 2.0), and the reward at least **5,000**;
 - of the targets that pass, the best reward per (2 + light years from the base) is taken;
 - the fleet log gets a "Bounty decision" entry listing up to five candidates, the limit, which was taken and why each other was refused.

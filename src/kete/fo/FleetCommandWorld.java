@@ -1030,6 +1030,31 @@ final class FleetCommandWorld implements FleetCommand.World{
      try{if(b.getFlagship()!=null)who+=" ("+b.getFlagship().getHullSpec().getHullNameWithDashClass()+")";}catch(Throwable ignored){}
      out.add(new FleetBounty.Target(t.getId(),who,b.getFaction()==null?null:b.getFaction().getDisplayName(),b.getBountyCredits(),t.getFleetPoints()/mine,ly));
     }
+    // System bounties: a market pays per hostile ship destroyed in its system. The game pays only the player, so the privateer works out the same sum and pays itself.
+    for(com.fs.starfarer.api.campaign.comm.IntelInfoPlugin i:Global.getSector().getIntelManager().getIntel(com.fs.starfarer.api.impl.campaign.intel.SystemBountyIntel.class)){
+     com.fs.starfarer.api.impl.campaign.intel.SystemBountyIntel b=(com.fs.starfarer.api.impl.campaign.intel.SystemBountyIntel)i;
+     if(b.isEnded()||b.isEnding()||b.getLocation()==null||b.getMarket()==null||b.getMarket().getFaction()==null)continue;
+     if(!FleetBounty.enoughTime(b.getDuration()-b.getElapsedDays()))continue;
+     org.lwjgl.util.vector.Vector2f at=b.getLocation().getLocation();if(at==null)continue;
+     float ly=Misc.getDistanceLY(base.getPrimaryEntity().getLocationInHyperspace(),at);
+     if(ly>maxLY)continue;
+     com.fs.starfarer.api.campaign.FactionAPI payer=b.getMarket().getFaction(),indep=Global.getSector().getFaction("independent");
+     List<FleetBounty.Target> here=new ArrayList<FleetBounty.Target>();
+     for(CampaignFleetAPI t:b.getLocation().getFleets()){
+      if(t==null||!t.isAlive()||t.isDespawning()||t.isPlayerFleet()||t==fleet||t.getBattle()!=null||t.getFaction()==null||t.getFleetPoints()<=0)continue;
+      if(t.getMemoryWithoutUpdate().contains(ID_KEY))continue;// another Fleet Command fleet
+      if(t.getFaction().getCustomBoolean("noBountyForDefeating"))continue;
+      boolean enemy=payer.isHostileTo(t.getFaction());
+      if(b.isCommerceMode()){enemy=enemy||(indep!=null&&indep.isHostileTo(t.getFaction()));if(Misc.isTrader(t)||"independent".equals(t.getFaction().getId()))enemy=false;}
+      if(!enemy)continue;
+      List<FleetMemberAPI> ms=t.getFleetData().getMembersListCopy();float[] sizes=new float[ms.size()];
+      for(int k=0;k<sizes.length;k++)sizes[k]=Misc.getSizeNum(ms.get(k).getHullSpec().getHullSize());
+      float reward=FleetBounty.systemReward(b.getBaseBounty(),sizes);if(reward<=0f)continue;
+      String where=b.getLocation().getName()==null?"a system":b.getLocation().getName();
+      here.add(new FleetBounty.Target(t.getId(),t.getName()+" ("+t.getFaction().getDisplayName()+", system bounty at "+where+" paid by "+payer.getDisplayName()+")",t.getFaction().getDisplayName(),reward,t.getFleetPoints()/mine,ly));
+     }
+     out.addAll(FleetBounty.topPerSystem(here));
+    }
    }catch(Throwable t){try{Global.getLogger(FleetCommandWorld.class).warn("Fleet Command: could not list bounties: "+t);}catch(Throwable ignored){}}
    return out;
   }
