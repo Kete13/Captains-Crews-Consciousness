@@ -11,13 +11,13 @@ import org.json.JSONObject;
 import java.util.*;
 
 /**
- * Issue #79: after a victory, a defeated enemy AI captain that has a personality may leave a Personality Chip in the
- * salvage. The chip is one unique cargo item (never stacks) holding a copy of the identity: name, portrait, temperament and
+ * Issue #79: after a victory, a defeated enemy AI captain that has a personality may leave a Neural Network Matrix in the
+ * salvage. The matrix is one unique cargo item (never stacks) holding a copy of the identity: name, portrait, temperament and
  * core type. Right-clicking it in cargo adds that personality to the roster, where the normal invoke flow applies.
  *
  * <p>Rules: one roll per enemy captain, ever (marked on the captain, and the roll is seeded from its id, so reopening salvage
- * or reloading cannot reroll); a chip can be absorbed once (claimed ids are saved); named and story cores never drop one;
- * the chip carries no subroutines and no physical core, so ship recovery and core salvage are unaffected and nothing is duplicated.
+ * or reloading cannot reroll); a matrix can be absorbed once (claimed ids are saved); named and story cores never drop one;
+ * the matrix carries no subroutines and no physical core, so ship recovery and core salvage are unaffected and nothing is duplicated.
  */
 public final class AiRecovery{
  private AiRecovery(){}
@@ -32,7 +32,7 @@ public final class AiRecovery{
   if("beta_core".equals(coreId))return AiSub.setting("kete_aip_recoverBeta",25,0,100);
   return AiSub.setting("kete_aip_recoverAlpha",40,0,100);
  }
- /** An enemy captain that could still drop a chip. */
+ /** An enemy captain that could still drop a matrix. */
  static boolean eligible(PersonAPI p){
   if(p==null||!AiVariety.master||!AiSub.eligibleCore(p)||AiVariety.named(p)||p.getMemoryWithoutUpdate()==null)return false;
   MemoryAPI mem=p.getMemoryWithoutUpdate();
@@ -52,7 +52,7 @@ public final class AiRecovery{
    return o.toString();
   }catch(Exception e){return null;}
  }
- /** Decides one defeated captain and, on success, adds the chip to the loot. Returns true when a chip was added. */
+ /** Decides one defeated captain and, on success, adds the matrix to the loot. Returns true when a matrix was added. */
  public static boolean consider(PersonAPI p,String from,CargoAPI loot){
   if(loot==null||p==null)return false;
   if(p.getMemoryWithoutUpdate()!=null&&!p.getMemoryWithoutUpdate().contains(AiPersonality.NPC_DONE))AiPersonality.npc(p);
@@ -61,7 +61,7 @@ public final class AiRecovery{
   if(!roll(p))return false;
   String data=payload(p,from);if(data==null)return false;
   loot.addSpecial(new SpecialItemData(ITEM,data),1f);
-  AiSub.tell("AI Personality: the personality of "+p.getNameString()+" ("+AiSub.coreName(p.getAICoreId())+") survived the battle. A Personality Chip is in the salvage; take it to keep it.");
+  AiSub.tell("AI Personality: the personality of "+p.getNameString()+" ("+AiSub.coreName(p.getAICoreId())+") survived the battle. A Neural Network Matrix is in the salvage; take it to keep it.");
   return true;
  }
  /** Entry point from the loot callback. Only a victory over destroyed or disabled ships counts. */
@@ -79,7 +79,7 @@ public final class AiRecovery{
   return found;
  }
 
- // ---- using a chip ---------------------------------------------------------------------------------
+ // ---- using a matrix ---------------------------------------------------------------------------------
  static List<String> claimed(){
   if(Global.getSector()==null)return new ArrayList<String>();
   Map<String,Object> data=Global.getSector().getPersistentData();Object v=data.get(CLAIMED_KEY);
@@ -87,11 +87,11 @@ public final class AiRecovery{
   @SuppressWarnings("unchecked") List<String> list=(List<String>)v;return list;
  }
  public static JSONObject parse(String data){try{return data==null?null:new JSONObject(data);}catch(Exception e){return null;}}
- /** Adds the chip's personality to the roster once. Returns an error text, or null on success. */
+ /** Adds the matrix's personality to the roster once. Returns an error text, or null on success. */
  public static String absorb(String data){
-  JSONObject o=parse(data);if(o==null)return "This chip is unreadable.";
+  JSONObject o=parse(data);if(o==null)return "This matrix is unreadable.";
   String uid=o.optString("uid",null),core=o.optString("core",null),name=o.optString("name","");
-  if(uid==null||core==null||name.isEmpty())return "This chip is unreadable.";
+  if(uid==null||core==null||name.isEmpty())return "This matrix is unreadable.";
   if(AiPersonality.state()==null)return "No campaign is loaded.";
   List<String> done=claimed();if(done.contains(uid))return name+" is already on your roster.";
   AiPersonality.Candidate c=new AiPersonality.Candidate();
@@ -106,3 +106,4 @@ public final class AiRecovery{
   return null;
  }
 }
+

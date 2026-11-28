@@ -451,7 +451,7 @@
       "lh_portrait_elian_voss": "graphics/portraits/legendaryhulls/elian_voss.png"
     },
     "kete_icons": {
-      "kete_personality_chip": "graphics/notablecrews/icons/personality_chip.png",
+      "kete_personality_chip": "graphics/notablecrews/icons/neural_network_matrix.png",
       "kete_ic_ai_tactical": "graphics/notablecrews/icons/ai_tactical.png",
       "kete_ic_ai_navigation": "graphics/notablecrews/icons/ai_navigation.png",
       "kete_ic_ai_repair": "graphics/notablecrews/icons/ai_repair.png",
@@ -496,3 +496,4 @@
     }
   }
 }
+

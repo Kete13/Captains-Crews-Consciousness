@@ -46,7 +46,7 @@
 - Fixed a crash when opening the Command Crew tab of the LunaLib mod settings: the three "Recover enemy personality" settings had a % sign in their names, which LunaLib cannot display. They now say "(percent)".
 
 0.24.0 - Recovered personalities, clearer AI screens and automated points
-- Enemy AI personalities can be recovered (#79): a defeated enemy AI captain with a personality may leave a Personality Chip in the salvage (Gamma 15%, Beta 25%, Alpha and above 40%; set in the mod menu). Right-click the chip in cargo to add the personality to your roster. One roll per captain, named story cores never drop one, and no core or subroutines come with it.
+- Enemy AI personalities can be recovered (#79): a defeated enemy AI captain with a personality may leave a Neural Network Matrix in the salvage (Gamma 15%, Beta 25%, Alpha and above 40%; set in the mod menu). Right-click the matrix in cargo to add the personality to your roster. One roll per captain, named story cores never drop one, and no core or subroutines come with it.
 - AI subroutine development is clearer (#52): each slot is labelled Developed, Developing, Available or Locked; the Begin development button is always visible and says why it is unavailable; starting asks you to confirm the price and consequences first.
 - AI subroutines now reduce the fleet's automated ship points (#96): each subroutine lowers what an AI-cored automated ship counts towards the Automated Ships skill by 10% (cap 30%), which raises the skill's combat readiness bonus. This replaces the old max-CR offset, which had no effect.
 - Fixed AI ships losing their subroutines or personality when moved around in the fleet view: nothing is judged lost or detached while a screen is open, only as time passes.
@@ -414,3 +414,4 @@ Changed permanent once-issued suppression to permanent suppression after player 
 Added sector-wide live-copy checks, immediate ownership events and storage migration.
 Preserved hero identities on damaged hulls and original variant references for battle wreck generation.
 No artwork, hullmod balance values, loadouts or ship descriptions changed.
+

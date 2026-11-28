@@ -8,6 +8,8 @@ import com.fs.starfarer.api.impl.campaign.intel.BaseIntelPlugin;
 import com.fs.starfarer.api.ui.*;
 /** One persistent journal; progression is independent of recruitment mission flags. */
 public class CaptainConversations extends BaseIntelPlugin implements CrewIntelContent {
+ /** Temporarily disabled in Intel while conversations are reworked; saved progress is retained. */
+ public static boolean intelVisible(){return false;}
  public boolean isHidden(){return true;}
  static final String KEY="lh_captain_conversations_v1";
  int[] completed=new int[3],battles=new int[3];boolean[] ready=new boolean[3];
@@ -22,14 +24,14 @@ public class CaptainConversations extends BaseIntelPlugin implements CrewIntelCo
   CaptainConversations log=get();Set<Integer> ids=aboard();boolean notify=false;
   for(int a=0;a<3;a++)if(log.completed[a]<3&&hasCast(a,ids)&&log.battles[a]>=required(log.completed[a])&&!log.ready[a]){log.ready[a]=true;notify=true;}
   if(!log.listed){for(boolean value:log.ready)if(value){Global.getSector().getIntelManager().addIntel(log);log.listed=true;break;}}
-  if(notify&&Global.getSector().getCampaignUI()!=null)Global.getSector().getCampaignUI().addMessage("A captain conversation is available. Open Command Crew > Recruit / promote in Intel.");
+  if(intelVisible()&&notify&&Global.getSector().getCampaignUI()!=null)Global.getSector().getCampaignUI().addMessage("A captain conversation is available. Open Command Crew > Recruit / promote in Intel.");
  }
  public static int stage(int arc){if(Global.getSector()==null)return 0;Object old=Global.getSector().getPersistentData().get(KEY);return old instanceof CaptainConversations?((CaptainConversations)old).completed[arc]:0;}
  public static boolean debugUnlock(int arc){if(!LegendSettings.debugMode()||arc<0||arc>=3||!hasCast(arc,aboard()))return false;CaptainConversations log=get();if(log.completed[arc]>=3)return false;log.battles[arc]=required(log.completed[arc]);refresh();return log.ready[arc];}
  public boolean available(int arc){return arc>=0&&arc<3&&completed[arc]<3&&ready[arc]&&hasCast(arc,aboard());}
  public boolean complete(int arc,int scene,int choice){if(!available(arc)||completed[arc]!=scene||choice<0||choice>1)return false;choices[arc][scene]=choice;completed[arc]++;battles[arc]=0;ready[arc]=false;return true;}
  public int unreadCount(){int n=0;for(int a=0;a<3;a++)if(completed[a]<3&&ready[a])n++;return n;}
- public boolean isNew(){return unreadCount()>0;}
+ public boolean isNew(){return intelVisible()&&unreadCount()>0;}
  public String getName(){int n=unreadCount();return "Captain Conversations"+(n>0?" [NEW: "+n+"]":"");}
  static void portraitLine(TooltipMakerAPI t,String encoded){int who=speaker(encoded);LegendaryCaptains.loadPortrait(who);TooltipMakerAPI row=t.beginImageWithText(LegendaryCaptains.portrait(who),48);row.addPara(display(encoded),0);t.addImageWithText(8);}
  static void playerLine(TooltipMakerAPI t,String text){String portrait=Global.getSector().getPlayerPerson().getPortraitSprite();if(portrait==null){t.addPara("You: "+text,5);return;}TooltipMakerAPI row=t.beginImageWithText(portrait,48);row.addPara("You: "+text,0);t.addImageWithText(8);}
@@ -40,6 +42,7 @@ public class CaptainConversations extends BaseIntelPlugin implements CrewIntelCo
  public void createIntelInfo(TooltipMakerAPI t,ListInfoMode mode){t.addPara(getName(),0);int n=0;for(int a=0;a<3;a++)if(available(a))n++;t.addPara(n+" conversations available",5);}
  public void createSmallDescription(TooltipMakerAPI t,float width,float height){describeInHub(t,width,height,null);}
  public void describeInHub(TooltipMakerAPI t,float width,float height,CrewButtons buttons){
+  if(!intelVisible())return;
   t.addPara("Private discussions and records from your notable captains. Conversations wait until you choose to hear them. Completed transcripts remain here.",10);
   Set<Integer> ids=aboard();
   for(int a=0;a<3;a++){
@@ -60,5 +63,6 @@ public class CaptainConversations extends BaseIntelPlugin implements CrewIntelCo
  static String words(String line){return line.substring(line.indexOf('|')+1);}
  static String display(String line){return CaptainRoster.NAMES[speaker(line)]+": "+words(line);}
  public boolean doesButtonHaveConfirmDialog(Object id){return false;}
- public void buttonPressConfirmed(Object id,IntelUIAPI ui){if(!(id instanceof Integer))return;int a=(Integer)id;if(!available(a))return;CampaignFleetAPI p=Global.getSector().getPlayerFleet();if(p.getBattle()!=null)return;ui.showDialog(p,new ConversationDialog(a,completed[a]));}
+ public void buttonPressConfirmed(Object id,IntelUIAPI ui){if(!intelVisible())return;if(!(id instanceof Integer))return;int a=(Integer)id;if(!available(a))return;CampaignFleetAPI p=Global.getSector().getPlayerFleet();if(p.getBattle()!=null)return;ui.showDialog(p,new ConversationDialog(a,completed[a]));}
 }
+

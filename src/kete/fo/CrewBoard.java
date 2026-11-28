@@ -29,7 +29,7 @@ public class CrewBoard extends BaseIntelPlugin {
  private String aiShip;private int aiMode;private boolean aiConfirm;private transient List<AiPersonality.Candidate> aiCandidates;private boolean expandedSummaries;private boolean freeOnly;private int sizeFilter;private boolean sortBySize=true;
  private static final String[] SIZES={"All sizes","Frigates","Destroyers","Cruisers","Capitals"};
 
- public String getName(){return "Command Crew"+(Plugin.state()!=null&&!Plugin.state().promotions.isEmpty()?" ["+Plugin.state().promotions.size()+" recommendations]":"")+(CrewHistory.unread()>0?" [NEW conversations]":"");}
+ public String getName(){return "Command Crew"+(Plugin.state()!=null&&!Plugin.state().promotions.isEmpty()?" ["+Plugin.state().promotions.size()+" recommendations]":"");}
  public String getIcon(){return Global.getSettings().getSkillSpec("helmsmanship").getSpriteName();}
  public boolean hasLargeDescription(){return !missionMap;}
  public com.fs.starfarer.api.campaign.SectorEntityToken getMapLocation(SectorMapAPI map){BaseIntelPlugin card=selectedMapMission();com.fs.starfarer.api.campaign.SectorEntityToken selected=CrewMissionMap.location(card);if(card!=null||rosterState().selectedReport!=null)return CrewMissionMap.sector(selected);List<com.fs.starfarer.api.campaign.SectorEntityToken> targets=CrewMissionMap.objectives();return targets.isEmpty()?null:CrewMissionMap.sector(targets.get(0));}
@@ -488,5 +488,6 @@ public class CrewBoard extends BaseIntelPlugin {
   public void processInput(List<InputEventAPI> events){if(pos==null)return;for(InputEventAPI e:events){if(e.isLMBDownEvent()&&e.getX()>=pos.getX()&&e.getX()<=pos.getX()+pos.getWidth()&&e.getY()>=pos.getY()&&e.getY()<=pos.getY()+pos.getHeight()){e.consume();click.run();break;}}}
  }
 }
+
 
 
