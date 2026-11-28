@@ -1,0 +1,2 @@
+id,name,faction,desc,script,icon,order
+kete_sale_dock,Sale Dock,player,"Ships left here are collected by one of your Trader fleets within reach of its base and sold at the nearest friendly market with an open market. The Trader keeps a commission and the rest is paid to you. Ships only; hero hulls and ships with an officer aboard cannot be left. Taking a ship back costs nothing.",kete.fo.SaleDockPlugin,graphics/ui/nc_fleet_command_icon.png,850
