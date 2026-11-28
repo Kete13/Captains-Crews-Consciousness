@@ -152,8 +152,8 @@ public class TraderFleetTests extends ExplorerFleetTests{
   ok(h.collects==1&&"mktA".equals(h.collectAt)&&f.saleCargo.size()==3&&f.shipIds.contains(s1.id),"it takes the ships aboard as cargo");
   ok("sell".equals(f.tradeLeg)&&"mktB".equals(f.destId)&&said(f,"On to Market mktB to sell them"),"then heads for the nearest open market");
   ok(FleetCommand.ownShips(f)==1,"ships it carries for sale are not counted as its own (no shopping or swapping them)");
-  h.members.remove(s1.api);h.members.remove(s2.api);h.nextSale=drop("100000",s1,s2);float purse0=f.purse;
-  h.arrived=true;FleetCommand.advance(1);
+  h.nextSale=drop("100000",s1,s2);float purse0=f.purse;
+  h.arrived=true;FleetCommand.advance(1);h.members.remove(s1.api);h.members.remove(s2.api);// the sale itself takes them out of the fleet; a cargo ship already gone before the sale counts as lost and is dropped
   ok("mktB".equals(h.saleAt)&&h.saleCut==.1f&&h.saleAsked.size()==3,"it sells at that market, at the commission set in the mod menu");
   ok(Math.abs(f.purse-(purse0+10000f))<1f&&f.dockShipsSold==2&&f.dockSales==100000f&&f.dockKept==10000f,"the fleet keeps its commission");
   ok(said(f,"Sold 2 of your ships")&&said(f,"90000 came to you")&&said(f,"1 could not be sold"),"the log says what sold, for how much, and what did not");
