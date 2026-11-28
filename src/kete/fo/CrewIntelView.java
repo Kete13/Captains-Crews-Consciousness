@@ -24,8 +24,17 @@ final class CrewIntelView {
   // Hidden cards may be absent from a filtered manager view; saved mission state is authoritative.
   for(int index=0;index<legendaryhulls.CaptainRoster.NAMES.length;index++){legendaryhulls.LegendState state=legendaryhulls.LegendRecruitment.state(index);if((state.known||state.phase>legendaryhulls.LegendState.AVAILABLE)&&state.intel!=null&&!state.intel.isEnded()&&!result.containsValue(state.intel))result.put(legendaryhulls.LegendIntel.class.getName()+":"+state.intel.getName(),state.intel);}
   for(legendaryhulls.HeroUpgrades.Record upgrade:legendaryhulls.HeroUpgrades.records().values())if(upgrade.intel!=null&&!upgrade.intel.isEnded()&&!result.containsValue(upgrade.intel))result.put(legendaryhulls.HeroUpgradeIntel.class.getName()+":"+upgrade.intel.getName(),upgrade.intel);
-  for(Iterator<BaseIntelPlugin> it=result.values().iterator();it.hasNext();)if(!CrewMissionActions.accepted(it.next()))it.remove();
+  for(Iterator<BaseIntelPlugin> it=result.values().iterator();it.hasNext();){
+   BaseIntelPlugin card=it.next();
+   if(!CrewMissionActions.accepted(card)||inactiveUpgrade(card))it.remove();
+  }
   return result;
+ }
+ // A collected stage stays in saved history, but is no longer an active mission.
+ static boolean inactiveUpgrade(BaseIntelPlugin card){
+  if(!(card instanceof legendaryhulls.HeroUpgradeIntel))return false;
+  legendaryhulls.HeroUpgrades.Record r=legendaryhulls.HeroUpgrades.record(((legendaryhulls.HeroUpgradeIntel)card).captain);
+  return r==null||r.phase==legendaryhulls.HeroUpgradeProgress.DONE||r.phase==legendaryhulls.HeroUpgradeProgress.WAITING;
  }
  static int group(BaseIntelPlugin card){return card instanceof legendaryhulls.CaptainConversations?1:card instanceof DossierQuestIntel||card instanceof DossierMissionIntel||card instanceof NamedCrewMissionIntel||card instanceof legendaryhulls.LegendIntel||card instanceof legendaryhulls.HeroUpgradeIntel?0:2;}
  static boolean completed(BaseIntelPlugin card){return !(card instanceof legendaryhulls.HeroUpgradeIntel)&&group(card)==0&&card.getIntelTags(null).contains("Completed");}
@@ -44,6 +53,7 @@ final class CrewIntelView {
  }
  private CrewIntelView(){}
 }
+
 
 
 
