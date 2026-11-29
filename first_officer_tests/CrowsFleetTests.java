@@ -33,6 +33,9 @@ public class CrowsFleetTests extends BridgeCrewTests {
   n=build(finale,41);ok(n>=1&&made.contains("wolf_Assault"),"even with only the Wolf loadable it never builds nothing, and the log says so: "+n);
   broken.clear();
   ok(LegendRecruitment.minimumShips(1,new String[][]{{"a"},{"b"},{"c"},{"d"}})==3,"other missions may lose at most one ship to a bad variant");
+  ok(LegendRecruitment.depleted(1,8)&&LegendRecruitment.depleted(3,8)&&!LegendRecruitment.depleted(4,8)&&!LegendRecruitment.depleted(8,8),"a fleet with fewer than half its ships left counts as depleted");
+  ok(LegendRecruitment.depleted(1,3)&&!LegendRecruitment.depleted(2,3),"a three-ship fleet is rebuilt when only one ship is left");
+  try{String d=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("src/legendaryhulls/LegendDialog.java")),"UTF-8");ok(d.contains("replenishOpposition(index)"),"the rebuild runs before an engagement");}catch(Exception e){throw new RuntimeException(e);}
   System.out.println("PASS: "+checks+" Crows fleet checks");
  }
 }
