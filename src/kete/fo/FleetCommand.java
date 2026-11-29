@@ -1106,8 +1106,7 @@ public final class FleetCommand {
   int need=FleetShopping.need(f.role,outOfTargets,f.lastFullness,recent);
   if(need==FleetShopping.NONE){
    int own=ownShips(f);
-   if(own<FleetSettings.smallFleet())grow(f,h);// a small fleet buys for whichever need comes first for its role
-   else if(own<FleetSettings.maxShips())grow(f,h,new int[]{FleetShopping.POWER});// otherwise, if it can afford a military ship, it adds one
+   if(own<FleetSettings.smallFleet())grow(f,h);// a small fleet buys for whichever need comes first for its role; a bigger one buys only for a real shortage
   }else shopFor(f,h,need);
  }
  /** Ships in the fleet that are its own, not salvage it is carrying or ships waiting to be sold. */

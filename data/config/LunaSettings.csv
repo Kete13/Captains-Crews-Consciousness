@@ -140,5 +140,4 @@ kete_fc_frequentRetreats,Retreats that count as running often,Int,2,,This many r
 kete_fc_retreatDays,Window for counting retreats (days),Double,60,,Default 60.,5,365,Fleet ships
 kete_dbgHdr,Debug,Header,Debug,,Leave these off unless you are testing.,,,Debug
 lh_debugMode,Enable debug mode,Boolean,false,,Shows the hero debug console in bars. Includes instant recruitment with ships and conversation testing. Off by default. Close and reopen the bar after changing this setting.,,,Debug
-lh_addMillionCredits,"Add 1,000,000 credits (toggle and save)",Boolean,false,,Enable debug mode in a loaded campaign. Change this button in either direction and save settings to add exactly 1 million credits once. Saving without changing it does nothing. No credits are granted on loading a campaign or changing settings from the main menu.,,,Debug
 kete_aipv_debug,AI personality debug log,Boolean,false,,Write combat personality lines to starsector.log.,,,Debug

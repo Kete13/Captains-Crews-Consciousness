@@ -337,5 +337,4 @@ Leave these off unless you are testing.
 | Setting | Default | Range |
 |---|---|---|
 | Enable debug mode | false | on or off |
-| Add 1,000,000 credits (toggle and save) | false | on or off |
 | AI personality debug log | false | on or off |
