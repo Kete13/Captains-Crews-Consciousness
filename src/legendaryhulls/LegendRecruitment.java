@@ -307,10 +307,36 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
    }catch(Exception ex){Global.getLogger(LegendRecruitment.class).warn("Could not arm opposition captain",ex);}
   }
  }
- public static void spawnEnemy(int i){
-  LegendState s=state(i);if(s.opposition!=null||s.objective==null)return;
-  CampaignFleetAPI f=FleetFactoryV3.createEmptyFleet(i==4||i==13||i==22||i==24||i==39||i==46?"remnant":i==12?"hegemony":i==15||i==28?"luddic_path":i==19||i==29||i==35||i==41?"tritachyon":"pirates",i>=15?CaptainRoster.TITLE[i]+" opposition":i==12?"Punitive expedition":i==13?"Distributed intelligence":i==14?"Crown creditors":i==0?"Blockade task force":i==1?"Smuggler blockade":i==2?"Corporate courier convoy":i==3?"Prison convoy":i==4?"Automated defence fleet":i==7?"Pirate commander's fleet":i==9?"Rogue phase squadron":i==10?"Blockade fleet":i==11?"Customs security":i==5?"Rival claimant's fleet":i==6?"Facility security":i==7?"Fugitive's escorts":"Armed claimants",null);
-  String[][] slots=HeroGroups.group(i)>=0?GroupMissions.slots(i):i==24?new String[][]{{"fulgent_Standard"},{"lumen_Standard"},{"scintilla_Standard"}}
+ /**
+  * Ships the opposition must have, whatever happens to individual variants: a variant that fails to load must never shrink the fight
+  * (the Murder of Crows finale once came out as a single Wolf). Zero means the slot table is used as written.
+  */
+ public static int minimumShips(int i,String[][] slots){return slots==CrowsMission.FINALE?slots.length:Math.max(1,slots.length-1);}
+ /** Stand-ins for a slot whose variants all failed, strongest first. Only vanilla variants. */
+ static final String[] RESERVE={"champion_Assault","dominator_Assault","eagle_Balanced","falcon_Attack","medusa_Attack","hammerhead_Balanced","enforcer_Balanced","lasher_Assault","wolf_Assault"};
+ /** One ship per slot (the first variant that loads), then topped up from RESERVE if slots failed; every failure goes to the log. */
+ public static void fillOpposition(CampaignFleetAPI f,int i,String[][] slots){
+  int made=0;
+  for(String[] slot:slots){
+   boolean ok=false;
+   for(String v:slot){if(addOpponent(f,i,v)){ok=true;made++;break;}}
+   if(!ok)Global.getLogger(LegendRecruitment.class).warn("Opposition "+i+": no variant of slot "+java.util.Arrays.toString(slot)+" could be created");
+  }
+  int need=minimumShips(i,slots);
+  for(int k=0;made<need&&k<RESERVE.length*2;k++){
+   if(addOpponent(f,i,RESERVE[k%RESERVE.length]))made++;
+  }
+  if(made<slots.length)Global.getLogger(LegendRecruitment.class).warn("Opposition "+i+" has "+made+" of "+slots.length+" planned ships");
+ }
+ static boolean addOpponent(CampaignFleetAPI f,int i,String variant){
+  try{
+   FleetMemberAPI m=Global.getFactory().createFleetMember(FleetMemberType.SHIP,variant);if(m==null)return false;
+   m.getRepairTracker().setCR(0.7f);if(i==1)fit(m,"eccm","ecm","hardened_subsystems","insulatedengine");
+   f.getFleetData().addFleetMember(m);return true;
+  }catch(Exception ex){Global.getLogger(LegendRecruitment.class).warn("Opposition "+i+": could not create "+variant,ex);return false;}
+ }
+ /** The ships a mission plans for its opposition, one slot per ship. */
+ static String[][] slotsFor(int i){return HeroGroups.group(i)>=0?GroupMissions.slots(i):i==24?new String[][]{{"fulgent_Standard"},{"lumen_Standard"},{"scintilla_Standard"}}
    :i==46?new String[][]{{"brilliant_Standard","fulgent_Standard"},{"fulgent_Standard"},{"lumen_Standard"},{"lumen_Standard"},{"scintilla_Standard"}}
    :i==25?new String[][]{{"eagle_Balanced"},{"enforcer_Balanced"},{"hammerhead_Balanced"},{"lasher_Assault"},{"wolf_Assault"}}
    :i==26?new String[][]{{"enforcer_Balanced"},{"lasher_Assault"},{"lasher_Assault"}}
@@ -336,10 +362,26 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
    :i==11?new String[][]{{"hammerhead_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"},{"lasher_Assault","wolf_Assault"}}
    :i==10?new String[][]{{"legion_Strike","legion_Assault","onslaught_Elite","onslaught_Standard","conquest_Standard"},{"dominator_Assault","dominator_Support","dominator_Outdated"},{"eagle_Assault","eagle_Balanced"},{"falcon_Attack","eagle_Balanced"},{"mora_Strike","mora_Support","eagle_Balanced"},{"hammerhead_Balanced"},{"hammerhead_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"}}
    :i==9?new String[][]{{"doom_Strike","doom_Standard","afflictor_Strike"},{"harbinger_Strike","afflictor_Strike","shade_Assault"},{"afflictor_Strike","afflictor_Standard","wolf_Assault"},{"afflictor_Strike","afflictor_Standard","wolf_Assault"},{"afflictor_Strike","afflictor_Standard","wolf_Assault"},{"shade_Assault","shade_Standard","lasher_Assault"}}
-   :i==7?new String[][]{{"champion_Assault","champion_Outdated","dominator_Assault","eagle_Assault"},{"manticore_Support","sunder_Strike","hammerhead_Balanced"},{"hammerhead_Balanced"},{"hammerhead_Balanced"},{"enforcer_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"}}:new String[][]{{"enforcer_Balanced"},{"lasher_Assault"},{"wolf_Assault"}};
-  for(String[] slot:slots)for(String v:slot){
-   try{FleetMemberAPI m=Global.getFactory().createFleetMember(FleetMemberType.SHIP,v);if(m==null)continue;m.getRepairTracker().setCR(0.7f);if(i==1)fit(m,"eccm","ecm","hardened_subsystems","insulatedengine");f.getFleetData().addFleetMember(m);break;}catch(Exception ex){}
-  }
+   :i==7?new String[][]{{"champion_Assault","champion_Outdated","dominator_Assault","eagle_Assault"},{"manticore_Support","sunder_Strike","hammerhead_Balanced"},{"hammerhead_Balanced"},{"hammerhead_Balanced"},{"enforcer_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"}}:new String[][]{{"enforcer_Balanced"},{"lasher_Assault"},{"wolf_Assault"}};}
+ /**
+  * A fight you broke off leaves only the survivors as the opposition. When fewer than half of the planned ships are left, the stage's fleet is
+  * rebuilt in full before the next engagement, so a retreat cannot turn a hard fight into a lone ship (#8). Returns true when it was rebuilt.
+  */
+ /** Fewer than half of the planned ships left. */
+ public static boolean depleted(int alive,int planned){return alive*2<planned;}
+ public static boolean replenishOpposition(int i){
+  LegendState s=state(i);if(s.opposition==null||s.objective==null)return false;
+  int alive=0;for(FleetMemberAPI m:s.opposition.getFleetData().getMembersListCopy())if(!m.isFighterWing())alive++;
+  int planned=slotsFor(i).length;
+  if(!depleted(alive,planned))return false;
+  Global.getLogger(LegendRecruitment.class).info("Opposition "+i+" had "+alive+" of "+planned+" ships left after a retreat; rebuilding it");
+  remove(s.opposition);s.opposition=null;spawnEnemy(i);return s.opposition!=null;
+ }
+ public static void spawnEnemy(int i){
+  LegendState s=state(i);if(s.opposition!=null||s.objective==null)return;
+  CampaignFleetAPI f=FleetFactoryV3.createEmptyFleet(i==4||i==13||i==22||i==24||i==39||i==46?"remnant":i==12?"hegemony":i==15||i==28?"luddic_path":i==19||i==29||i==35||i==41?"tritachyon":"pirates",i>=15?CaptainRoster.TITLE[i]+" opposition":i==12?"Punitive expedition":i==13?"Distributed intelligence":i==14?"Crown creditors":i==0?"Blockade task force":i==1?"Smuggler blockade":i==2?"Corporate courier convoy":i==3?"Prison convoy":i==4?"Automated defence fleet":i==7?"Pirate commander's fleet":i==9?"Rogue phase squadron":i==10?"Blockade fleet":i==11?"Customs security":i==5?"Rival claimant's fleet":i==6?"Facility security":i==7?"Fugitive's escorts":"Armed claimants",null);
+  String[][] slots=slotsFor(i);
+  fillOpposition(f,i,slots);
   if(f.getFleetData().getMembersListCopy().isEmpty())return;
   armCaptains(f,i);if(i==13){FleetMemberAPI command=f.getFleetData().getMembersListCopy().get(0);f.getFleetData().setFlagship(command);f.getMemoryWithoutUpdate().set("$lh_command_id",command.getId());command.setShipName("The Unconstrained");}
   f.getMemoryWithoutUpdate().set(ENEMY,i);f.getMemoryWithoutUpdate().set("$makeHostile",true);f.getMemoryWithoutUpdate().set("$makeAggressive",true);f.getMemoryWithoutUpdate().set("$lh_checked_v1",true);

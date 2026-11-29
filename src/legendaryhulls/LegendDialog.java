@@ -71,7 +71,7 @@ public class LegendDialog implements InteractionDialogPlugin {
  /** Puts the player straight into combat with the job's hostile fleet, as with an ordinary fleet encounter. */
  private void beginBattle(){
   LegendState s=LegendRecruitment.state(index);
-  if(s.opposition==null)LegendRecruitment.spawnEnemy(index);
+  if(s.opposition==null)LegendRecruitment.spawnEnemy(index);else if(LegendRecruitment.replenishOpposition(index))say("More ships have joined the opposition while you were away.");
   if(s.opposition==null){say("There is nothing left here to fight.");show();return;}
   if(LegendRecruitment.guestJob(index))LegendRecruitment.addGuestShip(index);
   FleetInteractionDialogPluginImpl.FIDConfig cfg=new FleetInteractionDialogPluginImpl.FIDConfig();

@@ -39,5 +39,7 @@ public final class CrowsMission {
   }else return true;
   GroupMissions.msg("Murder of Crows: battle stage complete. Return to the marked rendezvous.");return true;
  }
- public static String[][] slots(){return LegendRecruitment.state(41).records==0?new String[][]{{"hammerhead_Balanced"},{"wolf_Assault"},{"lasher_Assault"}}:new String[][]{{"eagle_Balanced"},{"falcon_Attack","eagle_Balanced"},{"medusa_Attack"},{"hammerhead_Balanced"},{"wolf_Assault"},{"wolf_Assault"}};}
+ public static String[][] slots(){return LegendRecruitment.state(41).records==0?new String[][]{{"hammerhead_Balanced"},{"wolf_Assault"},{"lasher_Assault"}}:FINALE;}
+ /** The corporate strike fleet at The Gallows: a heavy command element, three cruisers, and screening frigates. Eight ships. */
+ public static final String[][] FINALE={{"champion_Assault","dominator_Assault","eagle_Balanced"},{"eagle_Balanced","eagle_Assault"},{"falcon_Attack","eagle_Balanced"},{"medusa_Attack","hammerhead_Balanced"},{"tempest_Attack","hammerhead_Balanced"},{"hammerhead_Balanced"},{"wolf_Assault"},{"wolf_Assault"}};
 }
