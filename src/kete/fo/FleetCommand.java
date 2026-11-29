@@ -1037,9 +1037,18 @@ public final class FleetCommand {
   * At the base, rested and restocked: list the active bounties in reach, take the best one the fleet expects to win (FleetBounty) and chase it.
   * Every choice is written to the fleet log with the reason for each candidate.
   */
+ /** Bounty targets no other Privateer is already hunting: two fleets never go after the same named target. */
+ static List<FleetBounty.Target> unclaimed(Fleet self,List<FleetBounty.Target> ts){
+  if(ts==null)return ts;
+  Set<String> taken=new HashSet<String>();
+  for(Fleet o:fleets())if(o!=self&&"bounty".equals(o.objType)&&o.objId!=null)taken.add(o.objId);
+  List<FleetBounty.Target> out=new ArrayList<FleetBounty.Target>();
+  for(FleetBounty.Target t:ts)if(!taken.contains(t.id))out.add(t);
+  return out;
+ }
  static void privateerTick(Fleet f,Handle h){
   float limit=FleetBounty.limit(FleetDoctrine.retreatRatio(h.personality())),range=h.rangeLY();
-  List<FleetBounty.Target> ts=h.bounties(f.baseId,range*FleetBounty.LOOK_FACTOR);
+  List<FleetBounty.Target> ts=unclaimed(f,h.bounties(f.baseId,range*FleetBounty.LOOK_FACTOR));
   FleetBounty.Target t=FleetBounty.choose(ts,limit,range);
   if(t==null){
    int need=FleetBounty.shortfall(ts,limit,range);
