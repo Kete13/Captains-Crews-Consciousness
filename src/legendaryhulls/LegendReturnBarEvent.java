@@ -26,6 +26,12 @@ public class LegendReturnBarEvent extends BaseBarEvent {
   return all;
  }
  private MarketAPI here(){return dialog==null||dialog.getInteractionTarget()==null?null:dialog.getInteractionTarget().getMarket();}
+ /** Contacts waiting at this market's bar: at their chosen rendezvous, or at any bar when none is set or it is no longer open. */
+ public static List<Integer> contacts(MarketAPI market){
+  List<Integer> here=new ArrayList<Integer>();if(market==null)return here;
+  for(int i:contacts()){MarketAPI at=LegendRecruitment.rendezvous(i);if(at==null||at.getId().equals(market.getId()))here.add(i);}
+  return here;
+ }
  public static List<Integer> contacts(){List<Integer> all=new ArrayList<Integer>();for(int i=0;i<CaptainRoster.NAMES.length;i++)if(pending(i))all.add(i);return all;}
  public static void install(){
   PortsideBarData data=PortsideBarData.getInstance();if(data==null){data=new PortsideBarData();Global.getSector().addScript(data);}
@@ -38,22 +44,22 @@ public class LegendReturnBarEvent extends BaseBarEvent {
   List<Object> ids=new ArrayList<Object>(old);while(ids.remove(ID)){}if(visible)ids.add(ID);
   float expire=memory.getExpire(CACHE);if(expire>0)memory.set(CACHE,ids,expire);else memory.set(CACHE,ids);
  }
- public static void ensureMarket(MarketAPI market){if(market==null)return;install();syncCache(market.getMemoryWithoutUpdate(),!market.isHidden()&&(!contacts().isEmpty()||!upgrades(market).isEmpty()));}
+ public static void ensureMarket(MarketAPI market){if(market==null)return;install();syncCache(market.getMemoryWithoutUpdate(),!market.isHidden()&&(!contacts(market).isEmpty()||!upgrades(market).isEmpty()));}
  public static void refresh(){install();if(Global.getSector().getEconomy()!=null)for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy())ensureMarket(m);}
  public String getBarEventId(){return ID;}
  public boolean isAlwaysShow(){return true;}
  public boolean shouldRemoveEvent(){return false;}
- public boolean shouldShowAtMarket(MarketAPI m){return m!=null&&!m.isHidden()&&(!contacts().isEmpty()||!upgrades(m).isEmpty());}
+ public boolean shouldShowAtMarket(MarketAPI m){return m!=null&&!m.isHidden()&&(!contacts(m).isEmpty()||!upgrades(m).isEmpty());}
  public void addPromptAndOption(InteractionDialogAPI d,Map<String,MemoryAPI> memory){
   MarketAPI market=d.getInteractionTarget()==null?null:d.getInteractionTarget().getMarket();List<Integer> up=upgrades(market);
   if(!up.isEmpty()){String who=CaptainRoster.NAMES[up.get(0)];d.getTextPanel().addPara((up.size()==1?who+" is":up.size()+" captains are")+" waiting at a quiet table with the upgraded ship"+(up.size()==1?"":"s")+" you arranged.");d.getOptionPanel().addOption(up.size()==1?"Meet "+who+" about the finished upgrade":"Meet the captains with finished upgrades",this);}
-  List<Integer> all=contacts();if(all.isEmpty())return;
+  List<Integer> all=contacts(market);if(all.isEmpty())return;
   if(all.size()==1){String who=HeroGroups.name(all.get(0));d.getTextPanel().addPara("A message from "+who+" is waiting at a private comm terminal. They are ready to discuss the commission you completed.");d.getOptionPanel().addOption("Meet "+who+" about the completed commission",this);}
   else{d.getTextPanel().addPara("Messages from "+all.size()+" notable contacts await you at a private comm terminal. They are ready to discuss your completed commissions.");d.getOptionPanel().addOption("Meet your returning notable contacts",this);}
  }
  public void init(InteractionDialogAPI d,Map<String,MemoryAPI> memory){super.init(d,memory);done=false;noContinue=false;talk=null;upgrade=null;menu();}
  private void menu(){
-  talk=null;upgrade=null;options.clearOptions();List<Integer> all=contacts();List<Integer> up=upgrades(here());
+  talk=null;upgrade=null;options.clearOptions();List<Integer> all=contacts(here());List<Integer> up=upgrades(here());
   if(all.isEmpty()&&!up.isEmpty()){text.addPara("Your captains are ready to hand over their upgraded ships.");for(int i:up)options.addOption("Speak with "+CaptainRoster.NAMES[i]+" about "+HeroUpgrades.plan(HeroUpgrades.record(i)).shipName,"lh_upgrade_choose_"+i);options.addOption("Return to the bar","lh_return_leave");return;}
   if(all.isEmpty()){text.addPara("No notable contacts are awaiting a debrief or recruitment. Your existing contacts remain available through their intel entries.");options.addOption("Return to the bar","lh_return_leave");return;}
   text.addPara("Your contacts are ready to discuss their completed commissions. Any recovered evidence and officer-slot requirements still apply.");
@@ -74,7 +80,7 @@ public class LegendReturnBarEvent extends BaseBarEvent {
   }
   if(!id.startsWith("lh_return_choose_"))return;
   int i;try{i=Integer.parseInt(id.substring("lh_return_choose_".length()));}catch(NumberFormatException ex){return;}
-  if(!pending(i)){menu();return;}
+  if(!pending(i)||!contacts(here()).contains(i)){menu();return;}
   talk=new LegendDialog(i,false);talk.setClose(new Runnable(){public void run(){LegendReturnBarEvent.refresh();menu();}});talk.init(dialog);
  }
 }

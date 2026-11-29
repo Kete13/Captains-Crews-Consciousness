@@ -80,6 +80,22 @@ public class HeroDepartureTests extends CrewHubTests {
   }
   ok(shown,"a bar can offer a departed captain");
   Global.setSector(original);
+  // a returning contact waits at the market chosen when the mission concluded, not at every bar
+  persistent.remove("lh_captains_v1");LegendState wait=LegendRecruitment.state(H);wait.phase=LegendState.READY;wait.rendezvous="portA";
+  final boolean[] hostile={false};final com.fs.starfarer.api.campaign.LocationAPI where=proxy(com.fs.starfarer.api.campaign.LocationAPI.class,(n,t,a)->null);
+  final Map<String,MarketAPI> markets=new HashMap<String,MarketAPI>();
+  for(final String id:new String[]{"portA","portB"}){
+   final com.fs.starfarer.api.campaign.SectorEntityToken entity=proxy(com.fs.starfarer.api.campaign.SectorEntityToken.class,(n,t,a)->n.equals("isExpired")?false:n.equals("getContainingLocation")?where:null);
+   final com.fs.starfarer.api.campaign.FactionAPI faction=proxy(com.fs.starfarer.api.campaign.FactionAPI.class,(n,t,a)->n.equals("isHostileTo")?(id.equals("portA")&&hostile[0]):null);
+   markets.put(id,proxy(MarketAPI.class,(n,t,a)->n.equals("getId")?id:n.equals("isHidden")?false:n.equals("getPrimaryEntity")?entity:n.equals("getFaction")?faction:null));
+  }
+  final com.fs.starfarer.api.campaign.econ.EconomyAPI economy=proxy(com.fs.starfarer.api.campaign.econ.EconomyAPI.class,(n,t,a)->n.equals("getMarket")?markets.get(a[0]):null);
+  Global.setSector(proxy(SectorAPI.class,(n,t,a)->n.equals("getEconomy")?economy:DossierRecruitmentTests.invoke(original,n,t,a)));
+  ok(LegendReturnBarEvent.contacts(markets.get("portA")).contains(H),"the contact is at the chosen market's bar");
+  ok(!LegendReturnBarEvent.contacts(markets.get("portB")).contains(H),"the contact is not at any other bar");
+  hostile[0]=true;ok(LegendReturnBarEvent.contacts(markets.get("portB")).contains(H),"if the chosen market is no longer open the contact can be met at any bar");
+  hostile[0]=false;wait.rendezvous=null;ok(LegendReturnBarEvent.contacts(markets.get("portB")).contains(H),"a mission concluded before this rule still shows at every bar");
+  Global.setSector(original);
   // a group member who left does not keep the whole group's contact open
   int g=HeroGroups.group(29);int[] ms=HeroGroups.MEMBERS[g];persistent.remove("lh_captains_v1");
   for(int m:ms)LegendRecruitment.state(m).phase=LegendState.RECRUITED;

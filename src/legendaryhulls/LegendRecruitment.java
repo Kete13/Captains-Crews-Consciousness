@@ -2,6 +2,7 @@ package legendaryhulls;
 import java.util.*;
 import com.fs.starfarer.api.*;
 import com.fs.starfarer.api.campaign.*;
+import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.characters.*;
 import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.fleet.*;
@@ -211,7 +212,24 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
  public static boolean canRestart(int i){i=job(i);LegendState s=state(i);if(s.betrayed||s.phase<LegendState.ACTIVE||s.phase>=LegendState.RECRUITED)return false;for(int n=0;n<CaptainRoster.NAMES.length;n++)if(job(n)==i&&(recruited(n)||state(n).shipGranted))return false;return true;}
  public static boolean restart(int i){i=job(i);CampaignFleetAPI player=Global.getSector().getPlayerFleet();if(player==null||player.getBattle()!=null||!canRestart(i))return false;StarSystemAPI sys=chooseSystem(i);if(sys==null)return false;SectorEntityToken next=beacon(sys,i,CaptainText.RELAY[i],false);if(next==null)return false;LegendState s=state(i);dropGuest(s,player);GroupMissions.removeConvoy(s);if(s.opposition!=null){s.opposition.getMemoryWithoutUpdate().unset(ENEMY);s.opposition.clearAssignments();remove(s.opposition);s.opposition=null;}remove(s.objective);remove(s.escortStart);s.escortStart=null;s.objective=next;s.records=0;s.dataCore=false;s.deviceKept=false;s.convoyAlive=0;s.phase=LegendState.ACTIVE;discover(i);return true;}
  public static void remove(SectorEntityToken t){if(t!=null&&t.getContainingLocation()!=null)t.getContainingLocation().removeEntity(t);}
- public static void returned(int i){i=job(i);LegendState s=state(i);if(s.phase==LegendState.RETURN)return;s.phase=LegendState.RETURN;remove(s.objective);s.objective=null;Global.getSector().getCampaignUI().addMessage(CaptainRoster.NAMES[i]+": "+CaptainText.DONE[i]+" Visit any bar and select the returning hero contact to debrief and recruit.");LegendReturnBarEvent.refresh();kete.fo.CrewMissionNotice.send(i);}
+ /** The nearest market a player could dock at: not hidden, with a primary entity, and not hostile to the player. */
+ public static MarketAPI nearestPort(){
+  CampaignFleetAPI player=Global.getSector().getPlayerFleet();if(player==null||Global.getSector().getEconomy()==null)return null;
+  MarketAPI best=null;float distance=Float.MAX_VALUE;
+  for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
+   if(!validPort(m))continue;
+   float d=com.fs.starfarer.api.util.Misc.getDistanceLY(player,m.getPrimaryEntity());if(d<distance){distance=d;best=m;}
+  }
+  return best;
+ }
+ public static boolean validPort(MarketAPI m){return m!=null&&!m.isHidden()&&m.getPrimaryEntity()!=null&&!m.getPrimaryEntity().isExpired()&&m.getPrimaryEntity().getContainingLocation()!=null&&!m.getFaction().isHostileTo(Global.getSector().getPlayerFaction());}
+ /** The market whose bar the returning contact waits at, or null (any bar) when none was chosen or it is no longer open to the player. */
+ public static MarketAPI rendezvous(int i){
+  String id=state(job(i)).rendezvous;if(id==null||Global.getSector().getEconomy()==null)return null;
+  MarketAPI m=Global.getSector().getEconomy().getMarket(id);return validPort(m)?m:null;
+ }
+ static String where(int i){MarketAPI m=rendezvous(i);return m==null?"any port":"the bar on "+m.getName()+(m.getStarSystem()==null?"":" ("+m.getStarSystem().getNameWithLowercaseType()+")");}
+ public static void returned(int i){i=job(i);LegendState s=state(i);if(s.phase==LegendState.RETURN)return;s.phase=LegendState.RETURN;remove(s.objective);s.objective=null;MarketAPI port=nearestPort();s.rendezvous=port==null?null:port.getId();Global.getSector().getCampaignUI().addMessage(CaptainRoster.NAMES[i]+": "+CaptainText.DONE[i]+(port==null?" Visit any bar and select the returning hero contact to debrief and recruit.":" Meet them at the bar on "+port.getName()+(port.getStarSystem()==null?"":" ("+port.getStarSystem().getNameWithLowercaseType()+")")+" to debrief and recruit."));LegendReturnBarEvent.refresh();kete.fo.CrewMissionNotice.send(i);}
  /** Voss's damaged Unbroken fights beside the player: it joins the player's fleet for the battle under her own AI command, then is removed. */
  private static final float GUEST_CR=0.9f;
  /** Jobs where the captain fights beside the player in their own ship (Voss, Valcourt). */
@@ -400,7 +418,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   if(s.departed)return who+" has left your service. Watch the bars: they may be willing to be rehired.";
   if(s.phase==LegendState.RECRUITED)return who+" is serving in your fleet.";
   if(s.phase==LegendState.READY)return CaptainText.hasItem(i)&&s.dataCore?CaptainText.readyHint(i):"The job is done. Speak with "+who+" at an Independent or pirate bar, or through this intel entry, and they will join you with "+HeroCampaign.NAME[i]+".";
-  if(s.phase==LegendState.RETURN)return CaptainText.DONE[i]+" Now go to any port and speak with "+who+" at the bar, or through this intel entry."+(CaptainText.hasItem(i)&&s.dataCore?CaptainText.itemHint(i):"");
+  if(s.phase==LegendState.RETURN)return CaptainText.DONE[i]+" Now go to "+where(i)+" and speak with "+who+" at the bar, or through this intel entry."+(CaptainText.hasItem(i)&&s.dataCore?CaptainText.itemHint(i):"");
   if(s.phase==LegendState.AVAILABLE&&locked(i))return who+" has gone to ground and cannot be reached for now.";
   if(s.phase==LegendState.AVAILABLE)return "Not yet accepted. Contact "+who+" through this intel entry to take the job, or watch for another offer in a bar.";
   if(i==21&&s.records==1)return "Escort Paper Tiger to "+where(i,s)+". Fly to the rendezvous; Paper Tiger slips away behind you. Destroying pursuers is optional; reaching it completes the escape.";

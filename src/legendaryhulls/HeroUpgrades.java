@@ -78,7 +78,7 @@ public final class HeroUpgrades implements EveryFrameScript {
             if(r.phase==HeroUpgradeProgress.DONE)continue;
             if(r.advance(days,officer!=null,prerequisites(captain))) {
                 if(r.phase==HeroUpgradeProgress.REQUEST)notify(r);
-                else if(r.phase==HeroUpgradeProgress.READY){r.marketId=null;relocate(r);notify(r);LegendReturnBarEvent.refresh();}
+                else if(r.phase==HeroUpgradeProgress.READY){relocate(r);notify(r);LegendReturnBarEvent.refresh();}
             }
             if(r.phase==HeroUpgradeProgress.READY)relocate(r);
         }
@@ -194,6 +194,7 @@ public final class HeroUpgrades implements EveryFrameScript {
             ship.getStatus().setHullFraction(hull);ship.getRepairTracker().setCR(cr);
             r.ship=ship;r.officer=officer;r.marketId=null;
             if(!r.begin())throw new IllegalStateException("Upgrade phase changed during handover");
+            relocate(r);// the rendezvous is the nearest qualifying market to where the captain leaves
         } catch(RuntimeException ex) {
             ship.setVariant(old,false,true);ship.setShipName(oldName);ship.getStatus().setHullFraction(hull);ship.getRepairTracker().setCR(cr);
             if(member(memberId)==null)player.getFleetData().addFleetMember(ship);

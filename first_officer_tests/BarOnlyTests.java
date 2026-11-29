@@ -16,6 +16,9 @@ public class BarOnlyTests extends BridgeCrewTests {
   ok(upgrades.contains("shipyard(market))")&&upgrades.contains("HEAVYINDUSTRY")&&upgrades.contains("ORBITALWORKS")&&upgrades.contains("pass==1"),"the rendezvous is the nearest safe market with a shipyard, with any safe market as the fallback");
   ok(bar.contains("upgrades(MarketAPI market)")&&bar.contains("lh_upgrade_choose_")&&bar.contains(".embedded()"),"a finished upgrade is a bar option at its rendezvous market");
   ok(read("src/legendaryhulls/HeroUpgradeDialog.java").contains("if(!embedded)dialog.dismiss();"),"the upgrade conversation does not dismiss the bar when it ends");
+  ok(upgrades.contains("relocate(r);// the rendezvous is the nearest qualifying market to where the captain leaves")&&!upgrades.contains("r.marketId=null;relocate(r);notify(r);LegendReturnBarEvent"),"the upgrade rendezvous is chosen where the captain departs, not when the ship is finished");
+  String rec=read("src/legendaryhulls/LegendRecruitment.java");
+  ok(rec.contains("s.rendezvous=port==null?null:port.getId();"),"a concluded hero mission picks the nearest open market as its rendezvous");
   System.out.println("PASS: "+checks+" bar-only checks");
  }
 }
