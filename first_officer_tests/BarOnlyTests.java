@@ -13,7 +13,7 @@ public class BarOnlyTests extends BridgeCrewTests {
   ok(!menu.contains("kete_rec_barShare"),"the bar share setting no longer exists");
   String upgrades=read("src/legendaryhulls/HeroUpgrades.java"),bar=read("src/legendaryhulls/LegendReturnBarEvent.java");
   ok(upgrades.contains("boolean ready=r.phase==HeroUpgradeProgress.READY&&!r.returnPresented&&market(r)!=null;"),"a finished upgrade still opens its conversation when you are at the rendezvous");
-  ok(upgrades.contains("military(market))")&&upgrades.contains("MILITARYBASE")&&upgrades.contains("pass==1"),"the rendezvous is the nearest safe military market, with any safe market as the fallback");
+  ok(upgrades.contains("shipyard(market))")&&upgrades.contains("HEAVYINDUSTRY")&&upgrades.contains("ORBITALWORKS")&&upgrades.contains("pass==1"),"the rendezvous is the nearest safe market with a shipyard, with any safe market as the fallback");
   ok(bar.contains("upgrades(MarketAPI market)")&&bar.contains("lh_upgrade_choose_")&&bar.contains(".embedded()"),"a finished upgrade is a bar option at its rendezvous market");
   ok(read("src/legendaryhulls/HeroUpgradeDialog.java").contains("if(!embedded)dialog.dismiss();"),"the upgrade conversation does not dismiss the bar when it ends");
   System.out.println("PASS: "+checks+" bar-only checks");

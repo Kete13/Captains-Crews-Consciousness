@@ -108,23 +108,24 @@ public final class HeroUpgrades implements EveryFrameScript {
         MarketAPI market=Global.getSector().getEconomy().getMarket(r.marketId);
         return safe(market)?market:null;
     }
-    /** A market with a military base, high command or patrol headquarters (or the game's own military flag). */
-    public static boolean military(MarketAPI market) {
+    /** A market that can convert and refit ships: a working Heavy Industry or Orbital Works. */
+    public static boolean shipyard(MarketAPI market) {
         if(market==null)return false;
         try{
-            return market.getMemoryWithoutUpdate().getBoolean(com.fs.starfarer.api.impl.campaign.ids.MemFlags.MARKET_MILITARY)
-                ||market.hasIndustry(com.fs.starfarer.api.impl.campaign.ids.Industries.MILITARYBASE)
-                ||market.hasIndustry(com.fs.starfarer.api.impl.campaign.ids.Industries.HIGHCOMMAND)
-                ||market.hasIndustry(com.fs.starfarer.api.impl.campaign.ids.Industries.PATROLHQ);
+            for(String id:new String[]{com.fs.starfarer.api.impl.campaign.ids.Industries.HEAVYINDUSTRY,com.fs.starfarer.api.impl.campaign.ids.Industries.ORBITALWORKS}) {
+                com.fs.starfarer.api.campaign.econ.Industry industry=market.getIndustry(id);
+                if(industry!=null&&industry.isFunctional())return true;
+            }
+            return false;
         }catch(RuntimeException ex){return false;}
     }
     static void relocate(Record r) {
         if(market(r)!=null||Global.getSector().getEconomy()==null)return;
         String previous=r.marketId;r.marketId=null;
         MarketAPI closest=null;float distance=Float.MAX_VALUE;
-        // The rendezvous is the nearest safe military market; any safe market only when no military one is open to the player.
+        // The rendezvous is the nearest safe market with a shipyard (the ship is converted there); any safe market only when none is open to the player.
         for(int pass=0;pass<2&&closest==null;pass++)
-        for(MarketAPI market:Global.getSector().getEconomy().getMarketsCopy())if(safe(market)&&(pass==1||military(market))) {
+        for(MarketAPI market:Global.getSector().getEconomy().getMarketsCopy())if(safe(market)&&(pass==1||shipyard(market))) {
             float candidate=Misc.getDistanceLY(Global.getSector().getPlayerFleet(),market.getPrimaryEntity());
             if(candidate<distance){distance=candidate;closest=market;}
         }
