@@ -28,11 +28,11 @@ public final class FleetBase{
  /** The nearest allowed share to the one asked for (an unknown value falls back to the default). */
  public static float clampCut(float cut){
   for(float c:CUTS)if(Math.abs(c-cut)<1e-4f)return c;
-  return DEFAULT_CUT;
+  return FleetSettings.defaultCut();
  }
  /** The next share in the list, wrapping round. */
  public static float nextCut(float cut){
-  float c=clampCut(cut);for(int i=0;i<CUTS.length;i++)if(CUTS[i]==c)return CUTS[(i+1)%CUTS.length];return DEFAULT_CUT;
+  float c=clampCut(cut);for(int i=0;i<CUTS.length;i++)if(CUTS[i]==c)return CUTS[(i+1)%CUTS.length];return FleetSettings.defaultCut();
  }
  /** The units the fleet keeps: cheapest items first, whole units only, total value never above cut times the haul's value. */
  public static List<Take> cut(List<Row> haul,float cut){

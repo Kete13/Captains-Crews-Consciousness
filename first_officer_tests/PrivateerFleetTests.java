@@ -88,6 +88,12 @@ public class PrivateerFleetTests extends ExplorerFleetTests{
   FleetCommand.advance(1);
   ok(f.objType==null&&f.noTargets&&h.chases==0&&said(f,"too strong")&&queued(f,"No bounty worth taking"),"a bounty it cannot beat is refused, and the log says why");
   int k=f.history.size();FleetCommand.advance(1);ok(f.history.size()==k,"and it does not repeat itself");
+  // two Privateers never hunt the same named target
+  quiet();a1=add("A");Man b1=add("B");f=ready(a1,hs);h=hs[0];FleetCommand.Fleet f2=ready(b1,hs);H h2=hs[0];
+  h.bountyList=new ArrayList<FleetBounty.Target>(Arrays.asList(t("same",20000f,.4f,2f)));h2.bountyList=new ArrayList<FleetBounty.Target>(h.bountyList);f.restUntil=0;f2.restUntil=0;
+  FleetCommand.advance(1);
+  ok(("same".equals(f.objId))!=("same".equals(f2.objId)),"only one of two Privateers takes the same bounty target");
+  FleetCommand.Fleet loser="same".equals(f.objId)?f2:f;ok(loser.objType==null&&loser.noTargets,"the other one waits instead of joining the same hunt");
   // chase refused by the game
   quiet();a1=add("A");f=ready(a1,hs);h=hs[0];h.chaseFails=true;h.bountyList=new ArrayList<FleetBounty.Target>(Arrays.asList(t("t1",20000f,.4f,2f)));FleetCommand.advance(1);
   ok(f.objType==null&&f.restUntil>FleetCommand.now(),"if the target cannot be chased it stays home and tries again later");

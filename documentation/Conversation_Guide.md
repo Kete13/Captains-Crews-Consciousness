@@ -18,12 +18,6 @@ Debug testing: enable LunaLib debug mode, reopen any ordinary bar, open **Hero d
 
 Validation uses the installed 0.98a-RC7 API and API proxies; target mod metadata is 0.98.5a-RC4. Full in-game UI and save compatibility still require playtesting.
 
-## Debug credits (0.12.1)
-
-LunaLib > Hero Hulls > Debug > Add 1,000,000 credits (toggle and save). Enable debug mode in a loaded campaign, change this toggle in either direction, then save settings. Each saved change grants exactly 1,000,000 credits. Unchanged saves do not grant again. Main-menu changes and attempts with debug disabled are discarded, never queued for the next campaign. LunaLib's settings cards expose toggle buttons rather than one-shot action buttons, so the label explains the change-and-save operation.
-
-0.13.0: the Hear button opens through the intel UI directly; the intel overlay no longer blocks it.
-
 ## Journal presentation (0.14.0)
 
 Unread scenes are marked NEW in the intel title, arc heading and Hear button. Selecting the intel entry does not clear the flag; finish the conversation to mark it read. Completed scenes remain as a full scrollable transcript, with each captain's portrait beside each line, and the player's portrait beside the selected response. Reading transcripts requires no dialogue clicks.

@@ -31,7 +31,7 @@ public final class FleetSaleDock{
   return best;
  }
  /** How many ships to take from a dock holding this many. */
- public static int take(int docked){return Math.max(0,Math.min(docked,MAX_PER_RUN));}
+ public static int take(int docked){return Math.max(0,Math.min(docked,FleetSettings.saleDockPerRun()));}
  /** A sale's price split into {kept by the fleet, paid to you}. Commission is a fraction, clamped to 0..1. */
  public static float[] split(float credits,float commission){
   float c=Math.max(0f,Math.min(1f,commission)),p=Math.max(0f,credits);

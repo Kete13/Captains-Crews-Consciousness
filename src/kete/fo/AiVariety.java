@@ -150,6 +150,7 @@ public final class AiVariety {
  // ---- combat AI ---------------------------------------------------------------------------------
  /** Called from {@code HeroPlugin.pickShipAI}. Special ships (fighters, stations, modules, Threat, Dwellers) are left alone. */
  public static PluginPick<ShipAIPlugin> pickShipAI(FleetMemberAPI member,ShipAPI ship){
+  giveEnemyPersonality(ship);
   if(!active()||!personalityOn||!combatOn||ship==null||ship.isFighter())return null;
   if(ship.isStation()||ship.getParentStation()!=null||ship.getHullSpec().hasTag("threat")||ship.getHullSpec().hasTag("dweller"))return null;
   PersonAPI captain=ship.getCaptain();
@@ -157,6 +158,18 @@ public final class AiVariety {
   ShipAIConfig config=new ShipAIConfig(ship);config.personalityOverride=temperament;
   if(debug)Global.getLogger(AiVariety.class).info("[AIPortraitPersonality] "+ship.getName()+" | "+captain.getNameString()+" -> "+temperament);
   return new PluginPick<ShipAIPlugin>(Global.getSettings().createDefaultShipAI(ship,config),PickPriority.MOD_SET);
+ }
+
+ /**
+  * Enemy ships in a fight get a personality for their AI captain if they have none yet. Guardian fleets of probes, ruins and other points
+  * of interest are made when you arrive and never sit in the system's fleet list, so the once-a-second scan in {@link Updater} cannot see them.
+  */
+ static void giveEnemyPersonality(ShipAPI ship){
+  try{
+   if(!master||ship==null||ship.isFighter()||ship.getOwner()!=1)return;
+   PersonAPI captain=ship.getCaptain();if(captain==null||!AiSub.eligibleCore(captain))return;
+   AiPersonality.npc(captain);
+  }catch(Throwable ex){if(!npcFailed){npcFailed=true;Global.getLogger(AiVariety.class).warn("Could not give an enemy AI captain a personality",ex);}}
  }
 
  // ---- hooks -------------------------------------------------------------------------------------
@@ -171,6 +184,7 @@ public final class AiVariety {
  }
 
  /** Gives enemy and other non-player AI captains in the current location a personality, once each. */
+ static boolean npcFailed;
  public static class Updater implements EveryFrameScript {
   private float elapsed;
   public boolean isDone(){return false;}
@@ -181,7 +195,7 @@ public final class AiVariety {
    CampaignFleetAPI player=Global.getSector().getPlayerFleet();
    for(CampaignFleetAPI fleet:Global.getSector().getCurrentLocation().getFleets()){
     if(fleet==player||fleet.getFleetData()==null)continue;
-    for(FleetMemberAPI member:fleet.getFleetData().getMembersListCopy())AiPersonality.npc(member.getCaptain());
+    for(FleetMemberAPI member:fleet.getFleetData().getMembersListCopy())try{AiPersonality.npc(member.getCaptain());}catch(RuntimeException ex){if(!npcFailed){npcFailed=true;Global.getLogger(AiVariety.class).warn("Could not give an enemy AI captain a personality",ex);}}
    }
   }
  }

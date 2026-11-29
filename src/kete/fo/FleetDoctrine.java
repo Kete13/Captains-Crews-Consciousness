@@ -41,7 +41,7 @@ public final class FleetDoctrine{
   String n=normalise(p);return "cautious".equals(n)?.6f:"aggressive".equals(n)?1.4f:"reckless".equals(n)?2.0f:1.0f;
  }
  /** The ratio below which a retreating fleet may resume its mission. */
- public static float resumeRatio(String p){return Math.min(retreatRatio(p),HARD_RATIO)*.7f;}
+ public static float resumeRatio(String p){return Math.min(retreatRatio(p),FleetSettings.hardRatio())*.7f;}
  public static float softHull(String p){
   String n=normalise(p);return "cautious".equals(n)?.6f:"aggressive".equals(n)?.3f:"reckless".equals(n)?.2f:.45f;
  }
@@ -58,17 +58,17 @@ public final class FleetDoctrine{
  public static Decision decide(String personality,float ratio,Condition c){
   float retreatAt=retreatRatio(personality);
   boolean wantsRetreat=ratio>retreatAt||c.hull<softHull(personality);
-  boolean mustRetreat=ratio>=HARD_RATIO||c.hull<HARD_HULL;
+  boolean mustRetreat=ratio>=FleetSettings.hardRatio()||c.hull<FleetSettings.hardHull();
   if(mustRetreat||wantsRetreat){
    boolean override=mustRetreat&&!wantsRetreat;
-   String why=ratio>=HARD_RATIO||ratio>retreatAt?"hostile strength is "+Math.round(ratio*100)+"% of ours":"hulls are down to "+Math.round(c.hull*100)+"%";
+   String why=ratio>=FleetSettings.hardRatio()||ratio>retreatAt?"hostile strength is "+Math.round(ratio*100)+"% of ours":"hulls are down to "+Math.round(c.hull*100)+"%";
    return new Decision(RETREAT,override,false,why);
   }
-  boolean hardStock=c.supplies<HARD_SUPPLIES||c.fuel<HARD_FUEL||c.cr<HARD_CR;
+  boolean hardStock=c.supplies<FleetSettings.hardSupplies()||c.fuel<FleetSettings.hardFuel()||c.cr<FleetSettings.hardCr();
   boolean softStock=c.supplies<resupplyAt(personality)||c.fuel<resupplyAt(personality)||c.cr<repairAt(personality);
   boolean engage=ratio<retreatAt*.6f;
   if(hardStock||softStock){
-   String what=c.supplies<HARD_SUPPLIES||(softStock&&c.supplies<resupplyAt(personality))?"supplies are at "+Math.round(c.supplies*100)+"%":c.fuel<HARD_FUEL||c.fuel<resupplyAt(personality)?"fuel is at "+Math.round(c.fuel*100)+"%":"combat readiness is "+Math.round(c.cr*100)+"%";
+   String what=c.supplies<FleetSettings.hardSupplies()||(softStock&&c.supplies<resupplyAt(personality))?"supplies are at "+Math.round(c.supplies*100)+"%":c.fuel<FleetSettings.hardFuel()||c.fuel<resupplyAt(personality)?"fuel is at "+Math.round(c.fuel*100)+"%":"combat readiness is "+Math.round(c.cr*100)+"%";
    return new Decision(RESUPPLY,hardStock&&!softStock,engage,what);
   }
   return new Decision(CONTINUE,false,engage,null);

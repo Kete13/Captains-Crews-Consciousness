@@ -49,7 +49,7 @@ public final class CombatCrewPips {
   float[] position=anchor(ship,view);
   AiIcons.row(specs,specs.size(),position[0],position[1],SIZE/2,SPACING,sideColor(ship.getOwner(),ship.isAlly()),opacity);
  }
- static float alpha(float viewportAlpha){return ALPHA*Math.max(0,Math.min(1,viewportAlpha));}
+ static float alpha(float viewportAlpha){return FleetSettings.pipOpacity()*Math.max(0,Math.min(1,viewportAlpha));}
  static void draw(CombatEngineAPI engine,ShipAPI ship,ViewportAPI view,List<Plugin.Officer> crew){
   List<Department> marks=departments(crew);if(marks.isEmpty())return;
   float[] position=anchor(ship,view);float x=position[0],y=position[1];

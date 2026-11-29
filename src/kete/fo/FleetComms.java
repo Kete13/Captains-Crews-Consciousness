@@ -20,8 +20,8 @@ public final class FleetComms{
  public static final Link UP=new Link(CONNECTED,0f);
  public static Link classify(boolean nearPlayer,boolean relayInSystem,float lightYearsFromPlayer){
   if(nearPlayer||relayInSystem)return UP;
-  if(lightYearsFromPlayer>RANGE_LY)return new Link(DISCONNECTED,0f);
-  return new Link(DELAYED,Math.max(MIN_DELAY,lightYearsFromPlayer*DAYS_PER_LY));
+  if(lightYearsFromPlayer>FleetSettings.commRangeLY())return new Link(DISCONNECTED,0f);
+  return new Link(DELAYED,Math.max(FleetSettings.commMinDelay(),lightYearsFromPlayer*FleetSettings.commDaysPerLY()));
  }
  public static String describe(String state,float delay){
   if(CONNECTED.equals(state))return "in contact";
