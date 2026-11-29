@@ -15,10 +15,13 @@ public class HeroUpgradeDialog implements InteractionDialogPlugin {
     private int page;
     private boolean finished;
     private transient Runnable closed;
+    private boolean embedded;
     public HeroUpgradeDialog(int captain,int stage,boolean returning){this.captain=captain;this.stage=stage;this.returning=returning;}
     public void setClose(Runnable callback){closed=callback;}
+    /** Run inside another dialog (the bar): closing hands control back instead of dismissing the whole screen. */
+    public HeroUpgradeDialog embedded(){embedded=true;return this;}
     public void init(InteractionDialogAPI dialog){this.dialog=dialog;show(true);}
-    private void close(){dialog.dismiss();if(closed!=null)closed.run();}
+    private void close(){if(!embedded)dialog.dismiss();if(closed!=null)closed.run();}
     private boolean valid() {
         HeroUpgrades.Record record=HeroUpgrades.record(captain);
         HeroUpgradePlans.Plan plan=HeroUpgrades.plan(record);

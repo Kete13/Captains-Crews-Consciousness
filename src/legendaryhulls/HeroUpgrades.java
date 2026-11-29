@@ -78,7 +78,7 @@ public final class HeroUpgrades implements EveryFrameScript {
             if(r.phase==HeroUpgradeProgress.DONE)continue;
             if(r.advance(days,officer!=null,prerequisites(captain))) {
                 if(r.phase==HeroUpgradeProgress.REQUEST)notify(r);
-                else if(r.phase==HeroUpgradeProgress.READY){r.marketId=null;relocate(r);notify(r);}
+                else if(r.phase==HeroUpgradeProgress.READY){relocate(r);notify(r);LegendReturnBarEvent.refresh();}
             }
             if(r.phase==HeroUpgradeProgress.READY)relocate(r);
         }
@@ -108,17 +108,30 @@ public final class HeroUpgrades implements EveryFrameScript {
         MarketAPI market=Global.getSector().getEconomy().getMarket(r.marketId);
         return safe(market)?market:null;
     }
+    /** A market that can convert and refit ships: a working Heavy Industry or Orbital Works. */
+    public static boolean shipyard(MarketAPI market) {
+        if(market==null)return false;
+        try{
+            for(String id:new String[]{com.fs.starfarer.api.impl.campaign.ids.Industries.HEAVYINDUSTRY,com.fs.starfarer.api.impl.campaign.ids.Industries.ORBITALWORKS}) {
+                com.fs.starfarer.api.campaign.econ.Industry industry=market.getIndustry(id);
+                if(industry!=null&&industry.isFunctional())return true;
+            }
+            return false;
+        }catch(RuntimeException ex){return false;}
+    }
     static void relocate(Record r) {
         if(market(r)!=null||Global.getSector().getEconomy()==null)return;
         String previous=r.marketId;r.marketId=null;
         MarketAPI closest=null;float distance=Float.MAX_VALUE;
-        for(MarketAPI market:Global.getSector().getEconomy().getMarketsCopy())if(safe(market)) {
+        // The rendezvous is the nearest safe market with a shipyard (the ship is converted there); any safe market only when none is open to the player.
+        for(int pass=0;pass<2&&closest==null;pass++)
+        for(MarketAPI market:Global.getSector().getEconomy().getMarketsCopy())if(safe(market)&&(pass==1||shipyard(market))) {
             float candidate=Misc.getDistanceLY(Global.getSector().getPlayerFleet(),market.getPrimaryEntity());
             if(candidate<distance){distance=candidate;closest=market;}
         }
         if(closest!=null)r.marketId=closest.getId();
         if(previous!=null&&!Objects.equals(previous,r.marketId)) {
-            r.returnPresented=false;notify(r);
+            r.returnPresented=false;notify(r);LegendReturnBarEvent.refresh();
         }
     }
     public static boolean atRendezvous(Record r) {
@@ -181,6 +194,7 @@ public final class HeroUpgrades implements EveryFrameScript {
             ship.getStatus().setHullFraction(hull);ship.getRepairTracker().setCR(cr);
             r.ship=ship;r.officer=officer;r.marketId=null;
             if(!r.begin())throw new IllegalStateException("Upgrade phase changed during handover");
+            relocate(r);// the rendezvous is the nearest qualifying market to where the captain leaves
         } catch(RuntimeException ex) {
             ship.setVariant(old,false,true);ship.setShipName(oldName);ship.getStatus().setHullFraction(hull);ship.getRepairTracker().setCR(cr);
             if(member(memberId)==null)player.getFleetData().addFleetMember(ship);
