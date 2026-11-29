@@ -25,7 +25,7 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  private CoreUITabId lastTab;private int scansOnTab,frames;
  private final Set<CoreUITabId> dumped=EnumSet.noneOf(CoreUITabId.class),announced=EnumSet.noneOf(CoreUITabId.class);
  static class Attached {UIPanelAPI parent;CustomPanelAPI panel;String memberId;Attached(UIPanelAPI p,CustomPanelAPI c,String id){parent=p;panel=c;memberId=id;}}
- public FleetOfficerIndicators(){Global.getLogger(FleetOfficerIndicators.class).info("Crew markers script created (0.18.7)");}
+ public FleetOfficerIndicators(){}
  public boolean isDone(){return false;}public boolean runWhilePaused(){return true;}
 
  /** Department colours of the assigned command crew, up to the board limit. */

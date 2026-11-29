@@ -22,7 +22,6 @@ public class LegendDebugBarEvent extends BaseBarEvent {
  public static void ensureMarket(MarketAPI m){
   if(m==null)return;install();syncCache(m.getMemoryWithoutUpdate(),enabledAt(m));
  }
- public static void includeCachedEvent(MemoryAPI memory){syncCache(memory,true);}
  public static void syncCache(MemoryAPI memory,boolean visible){
   Object value=memory.get(CACHE);if(!(value instanceof List))return;
   List<Object> ids=new ArrayList<Object>((List<?>)value);boolean changed=false;

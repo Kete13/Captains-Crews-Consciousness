@@ -196,15 +196,6 @@ final class FleetCommandWorld implements FleetCommand.World{
   try{Global.getLogger(FleetCommandWorld.class).warn("Fleet Command: target gone: "+why);}catch(Throwable ignored){}
   return why;
  }
- /** A picture for a target tile: the derelict's hull sprite, or the entity's own, or none. */
- static String iconOf(SectorEntityToken e){
-  try{
-   List<ShipRecoverySpecial.PerShipData> hulls=shipData(e);
-   if(!hulls.isEmpty())return hulls.get(0).getVariant().getHullSpec().getSpriteName();
-   if(e instanceof CustomCampaignEntityAPI)return ((CustomCampaignEntityAPI)e).getCustomEntitySpec().getSpriteName();
-  }catch(Throwable ignored){}
-  return null;
- }
  static boolean known(SectorEntityToken e){return e!=null&&!e.isExpired()&&e.getId()!=null&&!e.isDiscoverable()&&e.getContainingLocation()!=null;}
  /** Where a sweep starts: the system's jump point nearest the player in hyperspace (where a fleet arriving from outside comes in); any gate, then the star, only if there is none. */
  static SectorEntityToken sweepStart(StarSystemAPI s){
