@@ -29,7 +29,7 @@ Every day the fleet compares hostile strength nearby (within 2,500 units, summed
 - **When the budget runs out** there is a **30-day grace period**: the fleet goes to the nearest friendly market (its safe place), keeps its objective, stops spending and sends a message that it needs funds, repeated every 5 days with the days left. Funds that cover at least 5 days of running costs make it resume its objective. If none arrive within 30 days it is recalled home (the trip is free) and the objective ends. You can also meet it and rejoin while it waits. Messages and top-ups follow the normal comm delays.
 
 ## Settings
-No new settings. Fleet Command stays off by default (`kete_fc_enabled`).
+No new settings. Fleet Command was off by default when this was written; it is now on by default (`kete_fc_enabled`).
 
 ## Saves
 State version 2 (`nc_fleet_command_v1`): adds orders in flight, held reports, last-known snapshot, objective, standing order and a day counter. Phase 1 saves load with defaults. Still ids, names and numbers only.
