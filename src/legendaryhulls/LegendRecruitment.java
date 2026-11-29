@@ -228,8 +228,8 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   String id=state(job(i)).rendezvous;if(id==null||Global.getSector().getEconomy()==null)return null;
   MarketAPI m=Global.getSector().getEconomy().getMarket(id);return validPort(m)?m:null;
  }
- static String where(int i){MarketAPI m=rendezvous(i);return m==null?"any port":"the bar on "+m.getName()+(m.getStarSystem()==null?"":" ("+m.getStarSystem().getNameWithLowercaseType()+")");}
- public static void returned(int i){i=job(i);LegendState s=state(i);if(s.phase==LegendState.RETURN)return;s.phase=LegendState.RETURN;remove(s.objective);s.objective=null;MarketAPI port=nearestPort();s.rendezvous=port==null?null:port.getId();Global.getSector().getCampaignUI().addMessage(CaptainRoster.NAMES[i]+": "+CaptainText.DONE[i]+(port==null?" Visit any bar and select the returning hero contact to debrief and recruit.":" Meet them at the bar on "+port.getName()+(port.getStarSystem()==null?"":" ("+port.getStarSystem().getNameWithLowercaseType()+")")+" to debrief and recruit."));LegendReturnBarEvent.refresh();kete.fo.CrewMissionNotice.send(i);}
+ public static String where(int i){MarketAPI m=rendezvous(i);return m==null?"any port":"the bar on "+m.getName()+(m.getStarSystem()==null?"":" ("+m.getStarSystem().getNameWithLowercaseType()+")");}
+ public static void returned(int i){i=job(i);LegendState s=state(i);if(s.phase==LegendState.RETURN)return;s.phase=LegendState.RETURN;s.debriefPending=true;remove(s.objective);s.objective=null;MarketAPI port=nearestPort();s.rendezvous=port==null?null:port.getId();Global.getSector().getCampaignUI().addMessage(CaptainRoster.NAMES[i]+": "+CaptainText.DONE[i]+(port==null?" Visit any bar and select the returning hero contact to debrief and recruit.":" Meet them at the bar on "+port.getName()+(port.getStarSystem()==null?"":" ("+port.getStarSystem().getNameWithLowercaseType()+")")+" to debrief and recruit."));LegendReturnBarEvent.refresh();kete.fo.CrewMissionNotice.send(i);}
  /** Voss's damaged Unbroken fights beside the player: it joins the player's fleet for the battle under her own AI command, then is removed. */
  private static final float GUEST_CR=0.9f;
  /** Jobs where the captain fights beside the player in their own ship (Voss, Valcourt). */
@@ -434,6 +434,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
  public void advance(float amount){
   CampaignFleetAPI player=Global.getSector().getPlayerFleet();if(player==null)return;
   FinalEscort.advance();GroupMissions.advance();
+  LegendDebriefNotice.advance(player);
   releaseGuest(player);
   for(FleetMemberAPI m:player.getFleetData().getMembersListCopy())CaptainTransfer.update(m);
   for(OfficerDataAPI o:player.getFleetData().getOfficersCopy()){int i=CaptainRoster.index(o.getPerson());if(i>=0)CaptainRoster.initialize(o.getPerson(),i);}
