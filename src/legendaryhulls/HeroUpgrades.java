@@ -88,7 +88,7 @@ public final class HeroUpgrades implements EveryFrameScript {
             ||Global.getSector().getCampaignUI().isShowingMenu())return;
         for(Record r:records().values()) {
             boolean request=r.phase==HeroUpgradeProgress.REQUEST&&!r.requestPresented&&serving(r.captain)!=null;
-            boolean ready=false;// a finished upgrade is met at the rendezvous bar (LegendReturnBarEvent), not by an unsolicited popup
+            boolean ready=r.phase==HeroUpgradeProgress.READY&&!r.returnPresented&&market(r)!=null;
             if(!request&&!ready)continue;
             HeroUpgradePlans.Plan next=plan(r);if(next==null)continue;
             if(Global.getSector().getCampaignUI().showInteractionDialog(new HeroUpgradeDialog(r.captain,next.stage,ready),player)) {
@@ -108,11 +108,23 @@ public final class HeroUpgrades implements EveryFrameScript {
         MarketAPI market=Global.getSector().getEconomy().getMarket(r.marketId);
         return safe(market)?market:null;
     }
+    /** A market with a military base, high command or patrol headquarters (or the game's own military flag). */
+    public static boolean military(MarketAPI market) {
+        if(market==null)return false;
+        try{
+            return market.getMemoryWithoutUpdate().getBoolean(com.fs.starfarer.api.impl.campaign.ids.MemFlags.MARKET_MILITARY)
+                ||market.hasIndustry(com.fs.starfarer.api.impl.campaign.ids.Industries.MILITARYBASE)
+                ||market.hasIndustry(com.fs.starfarer.api.impl.campaign.ids.Industries.HIGHCOMMAND)
+                ||market.hasIndustry(com.fs.starfarer.api.impl.campaign.ids.Industries.PATROLHQ);
+        }catch(RuntimeException ex){return false;}
+    }
     static void relocate(Record r) {
         if(market(r)!=null||Global.getSector().getEconomy()==null)return;
         String previous=r.marketId;r.marketId=null;
         MarketAPI closest=null;float distance=Float.MAX_VALUE;
-        for(MarketAPI market:Global.getSector().getEconomy().getMarketsCopy())if(safe(market)) {
+        // The rendezvous is the nearest safe military market; any safe market only when no military one is open to the player.
+        for(int pass=0;pass<2&&closest==null;pass++)
+        for(MarketAPI market:Global.getSector().getEconomy().getMarketsCopy())if(safe(market)&&(pass==1||military(market))) {
             float candidate=Misc.getDistanceLY(Global.getSector().getPlayerFleet(),market.getPrimaryEntity());
             if(candidate<distance){distance=candidate;closest=market;}
         }
