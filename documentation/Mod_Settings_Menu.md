@@ -36,7 +36,6 @@ One offer per fleet activity. Changes affect future unclaimed events and visits.
 | Base survey recruitment chance (percent) | 25 | 0 to 100 |
 | Base discovery recruitment chance (percent) | 20 | 0 to 100 |
 | Base combined station offer chance (percent) | 10 | 0 to 100 |
-| Bar primary venue share (percent) | 50 | 0 to 100 |
 
 ### Timing
 

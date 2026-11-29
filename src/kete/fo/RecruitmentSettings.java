@@ -15,6 +15,5 @@ public final class RecruitmentSettings {
  public static float cooldown(){return (float)read("cooldownDays",1.5,0,60);}
  public static float revisit(){return (float)read("revisitDays",30,1,365);}
  public static double stationChance(){return read("stationChance",10,0,100)/200;}
- public static double barShare(){return read("barShare",50,0,100)/100;}
  private RecruitmentSettings(){}
 }

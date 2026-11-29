@@ -20,7 +20,6 @@
     "explorationChance": 20,
     "cooldownDays": 1.5,
     "stationChance": 10,
-    "barShare": 50,
     "revisitDays": 30,
     "battle_COMMAND": 30,
     "battle_ENGINEERING": 11,

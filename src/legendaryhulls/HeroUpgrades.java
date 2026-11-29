@@ -78,7 +78,7 @@ public final class HeroUpgrades implements EveryFrameScript {
             if(r.phase==HeroUpgradeProgress.DONE)continue;
             if(r.advance(days,officer!=null,prerequisites(captain))) {
                 if(r.phase==HeroUpgradeProgress.REQUEST)notify(r);
-                else if(r.phase==HeroUpgradeProgress.READY){r.marketId=null;relocate(r);notify(r);}
+                else if(r.phase==HeroUpgradeProgress.READY){r.marketId=null;relocate(r);notify(r);LegendReturnBarEvent.refresh();}
             }
             if(r.phase==HeroUpgradeProgress.READY)relocate(r);
         }
@@ -88,7 +88,7 @@ public final class HeroUpgrades implements EveryFrameScript {
             ||Global.getSector().getCampaignUI().isShowingMenu())return;
         for(Record r:records().values()) {
             boolean request=r.phase==HeroUpgradeProgress.REQUEST&&!r.requestPresented&&serving(r.captain)!=null;
-            boolean ready=r.phase==HeroUpgradeProgress.READY&&!r.returnPresented&&market(r)!=null;
+            boolean ready=false;// a finished upgrade is met at the rendezvous bar (LegendReturnBarEvent), not by an unsolicited popup
             if(!request&&!ready)continue;
             HeroUpgradePlans.Plan next=plan(r);if(next==null)continue;
             if(Global.getSector().getCampaignUI().showInteractionDialog(new HeroUpgradeDialog(r.captain,next.stage,ready),player)) {
@@ -118,7 +118,7 @@ public final class HeroUpgrades implements EveryFrameScript {
         }
         if(closest!=null)r.marketId=closest.getId();
         if(previous!=null&&!Objects.equals(previous,r.marketId)) {
-            r.returnPresented=false;notify(r);
+            r.returnPresented=false;notify(r);LegendReturnBarEvent.refresh();
         }
     }
     public static boolean atRendezvous(Record r) {

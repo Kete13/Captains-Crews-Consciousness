@@ -1,11 +1,6 @@
 id,trigger,conditions,script,text,options,notes
-keteBridgeMarketOption,PopulateOptions,"$hasMarket
-$menuState == main
-!$isPerson
-KeteBridgeCrew canMarket",,,12:kete_bridge_market:Open the Command Crew directory,
 keteBridgeContactOption,PopulateOptions,"$isPerson
 KeteBridgeCrew canContact",,,7:kete_bridge_contact:Ask for Command Crew recommendations,
-keteBridgeMarketOpen,DialogOptionSelected,$option == kete_bridge_market,KeteBridgeCrew market,,,
 keteBridgeContactOpen,DialogOptionSelected,$option == kete_bridge_contact,KeteBridgeCrew contact,,,
 keteBridgeDebugOption,PopulateOptions,"$hasMarket
 $menuState == main
