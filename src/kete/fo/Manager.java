@@ -5,7 +5,6 @@ import com.fs.starfarer.api.characters.*;
 import com.fs.starfarer.api.fleet.*;
 import com.fs.starfarer.api.impl.campaign.intel.BaseIntelPlugin;
 import com.fs.starfarer.api.ui.*;
-import com.fs.starfarer.api.util.Misc;
 import java.util.*;
 public class Manager extends BaseIntelPlugin {
  private int generation;private Plugin.Officer selected;private String message="";private boolean portraitMode;private transient PortraitGrid portraitGrid;

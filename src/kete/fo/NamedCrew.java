@@ -5,7 +5,6 @@ import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.characters.*;
 import com.fs.starfarer.api.characters.FullName.Gender;
-import com.fs.starfarer.api.impl.campaign.intel.bar.PortsideBarData;
 import legendaryhulls.*;
 /** Stable identities share the original Command Crew roster, assignments and advancement. */
 public final class NamedCrew {

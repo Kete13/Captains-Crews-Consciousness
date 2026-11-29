@@ -2,7 +2,6 @@ package legendaryhulls;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.characters.*;
 import com.fs.starfarer.api.characters.FullName.Gender;
-import com.fs.starfarer.api.fleet.FleetMemberAPI;
 public class LegendaryCaptains {
  private static final String[] FIRST={"Irena","Sable","Mateo","Hana","Lin","Lucien","Nyx","Esme","Darius","Sevrin","Amara","Basilio","Cassian","Elian","Seraphine","Mara","Elias","Nadiya","Juno","Elias","Petra","Mei","Silas","Orin", "Ivo", "Zora", "Balthazar", "Tamsin", "Ysabet","Octavian","Ilya","Dax","Roland","Branka","Gideon","Rhea","Tomas","Jett","Mavis","Selene","Unit","Corvin","Vesper","Silas","Mira","Tamsin","Elian"};
  private static final String[] LAST={"Voss","Okonkwo","Rook","Imani","Qadir","Valcourt","Serrano","Kade","Holt","Vale","Sayegh","Quill","Thorne","Vey","Marr","Venn","Corven","Sol","Rask","Finch","Korr","Arakawa","Wren","Black", "Reznik", "Flint", "Pike", "Dacre", "","Rehn","Chen","Mercer","Harker","Drazic","Shaw","Vance","Greaves","Halden","Tolland","Arct","ECHO-7","Rook","Kade","Venn","Quill","Grey","Voss"};

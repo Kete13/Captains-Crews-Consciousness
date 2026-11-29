@@ -9,7 +9,6 @@ public final class Progression {
  private Progression(){}
  public static float factor(int stage){return 1+.1f*Math.max(0,Math.min(2,stage));}
  public static String rank(Plugin.Officer o){return o.advancement>=2?"Distinguished":o.advancement==1?"Veteran":"Experienced";}
- public static float roleFactor(FleetMemberAPI m,Role role){for(Plugin.Officer o:Plugin.active(m))if(o.role==role)return Affinity.factor(o,m);return 1;}
  private static String scaled(String text,float factor){if(factor==1)return text;Matcher matcher=Pattern.compile("\\d+(?:\\.\\d+)?").matcher(text);StringBuffer result=new StringBuffer();while(matcher.find()){float value=Float.parseFloat(matcher.group())*factor;String number=String.format(Locale.ROOT,"%.2f",value).replaceAll("0+$", "").replaceAll("\\.$","");matcher.appendReplacement(result,number);}matcher.appendTail(result);return result.toString();}
  public static String bonusAt(Plugin.Officer o,float factor){return scaled(o.role.bonus,factor);}
  public static String bonus(Plugin.Officer o){return scaled(o.role.bonus,Affinity.factor(o,Familiarity.member(o))*Familiarity.factor(o,Familiarity.member(o)));}

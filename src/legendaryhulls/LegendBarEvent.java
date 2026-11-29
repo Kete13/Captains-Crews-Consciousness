@@ -13,7 +13,6 @@ public class LegendBarEvent extends BaseBarEvent {
  private transient MarketAPI market;
  public static float chance(){return 1f/LegendSettings.barsPerMission();}
  public static long bucket(){return Global.getSector().getClock().getCycle()*12L+Global.getSector().getClock().getMonth();}
- public static boolean passesRoll(String marketId,long month,int every){return new Random(marketId.hashCode()*7919L+month).nextFloat()<1f/LegendSettings.clamp(every);}
  public static void install(){
   com.fs.starfarer.api.impl.campaign.intel.bar.PortsideBarData data=com.fs.starfarer.api.impl.campaign.intel.bar.PortsideBarData.getInstance();
   if(data==null){data=new com.fs.starfarer.api.impl.campaign.intel.bar.PortsideBarData();Global.getSector().addScript(data);}

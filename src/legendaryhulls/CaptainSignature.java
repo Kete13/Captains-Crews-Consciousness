@@ -1,6 +1,5 @@
 package legendaryhulls;
 import com.fs.starfarer.api.combat.*;
-import com.fs.starfarer.api.combat.ShipAPI.HullSize;
 import com.fs.starfarer.api.combat.listeners.*;
 import org.lwjgl.util.vector.Vector2f;
 public class CaptainSignature extends BaseHullMod {

@@ -1,6 +1,5 @@
 package kete.fo;
 import java.util.*;
-import java.awt.Color;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CustomUIPanelPlugin;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;

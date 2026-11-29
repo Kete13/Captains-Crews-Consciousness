@@ -433,10 +433,6 @@ public class AiSub {
  public static float mitigation(int n){return Math.max(0,Math.min(MAX_MITIGATION,mitigationPercent()/100f*n));}
  public static float upkeep(int n){return Math.max(0,upkeepPercent()*Math.min(MAX_SUBS,n));}
 
- /** Mirrors the vanilla Automated hullmod's own test for when the max-CR penalty is applied. */
- static boolean penaltyApplies(MutableShipStatsAPI s,boolean inPlayerFleet){
-  try{return inPlayerFleet?(!Automated.isAutomatedNoPenalty(s)||Automated.isAutomatedPenalty(s)):Automated.isAutomatedPenalty(s);}catch(Throwable t){return false;}
- }
 
  public static void clear(MutableShipStatsAPI s){
   for(Spec sp:Spec.values()){

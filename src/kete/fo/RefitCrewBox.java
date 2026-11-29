@@ -4,7 +4,6 @@ import com.fs.starfarer.api.*;
 import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.combat.ShipVariantAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
-import com.fs.starfarer.api.graphics.SpriteAPI;
 import com.fs.starfarer.api.input.InputEventAPI;
 import com.fs.starfarer.api.ui.*;
 import lunalib.backend.ui.refit.RefitButtonAdder;
@@ -88,7 +87,6 @@ public class RefitCrewBox implements EveryFrameScript {
         attachedTo=panel;captain=portrait;size=portrait.getPosition().getWidth()*.8f;
         BoxPlugin plugin=new BoxPlugin();box=Global.getSettings().createCustom(size,size+20,plugin);
         attachedTo.addComponent(box).rightOfTop(portrait,8);
-        Global.getLogger(RefitCrewBox.class).info("Command Crew box attached for "+member.getShipName());
         TooltipMakerAPI label=box.createUIElement(size,size+20,false);label.addSpacer(size+2);
         plugin.label=label.addPara(""+Plugin.assigned(member.getId()).size()+"/"+Plugin.slots(member),0);plugin.label.setAlignment(Alignment.MID);
         box.addUIElement(label).inTL(0,0);

@@ -1,5 +1,4 @@
 package kete.fo;
-import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.input.InputEventAPI;
 import com.fs.starfarer.api.ui.*;
 import lunalib.lunaUI.elements.LunaElement;
