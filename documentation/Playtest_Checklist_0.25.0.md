@@ -3,7 +3,7 @@
 Tick each box as you go. "FC" = Fleet Command. Everything about fleets here has only been tested against a fake game, so please report anything that looks wrong, even if small. When something goes wrong, send the fleet's log (the history on its Intel page) and the lines containing "Fleet Command" from `starsector.log`.
 
 ## 0. Setup
-- [ ] Luna settings > Command Crew: **Fleet Command enabled** is on (it is off by default).
+- [ ] Luna settings > Command Crew: **Fleet Command enabled** is on (it is on by default since 0.26.0).
 - [x] Load an existing save: it loads with no errors, existing notable captains, crews and any old fleets are intact. Start a new campaign too if you can.
 - [x] The main menu's **Missions** list no longer has any Hero Hull test missions.
 - [ ] Intel > Fleet management shows Fleet Command, Points of interest and Command Crew.

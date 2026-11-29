@@ -32,10 +32,10 @@ One offer per fleet activity. Changes affect future unclaimed events and visits.
 | Setting | Default | Range |
 |---|---|---|
 | Base battle recruitment chance (percent) | 30 | 0 to 100 |
-| Base salvage recruitment chance (percent) | 25 | 0 to 100 |
-| Base survey recruitment chance (percent) | 25 | 0 to 100 |
-| Base discovery recruitment chance (percent) | 20 | 0 to 100 |
-| Base combined station offer chance (percent) | 10 | 0 to 100 |
+| Base salvage recruitment chance (percent) | 12.5 | 0 to 100 |
+| Base survey recruitment chance (percent) | 12.5 | 0 to 100 |
+| Base discovery recruitment chance (percent) | 10 | 0 to 100 |
+| Base combined station offer chance (percent) | 5 | 0 to 100 |
 | Bar primary venue share (percent) | 50 | 0 to 100 |
 
 ### Timing
@@ -175,7 +175,7 @@ Autonomous Explorer, Trader and Privateer fleets that work from a base. Settings
 
 | Setting | Default | Range |
 |---|---|---|
-| Fleet Command | false | on or off |
+| Fleet Command | true | on or off |
 
 ### Communications
 

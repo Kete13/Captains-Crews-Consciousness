@@ -32,7 +32,7 @@ final class FleetCommandWorld implements FleetCommand.World{
  private static final Map<String,WeakReference<CampaignFleetAPI>> cache=new HashMap<String,WeakReference<CampaignFleetAPI>>();
 
  public boolean enabled(){
-  try{Boolean v=lunalib.lunaSettings.LunaSettings.getBoolean("legendary_hero_hulls","kete_fc_enabled");return v!=null&&v;}catch(Throwable t){return false;}
+  try{Boolean v=lunalib.lunaSettings.LunaSettings.getBoolean("legendary_hero_hulls","kete_fc_enabled");return v==null||v;}catch(Throwable t){return true;}
  }
  public void warn(String text){try{Global.getLogger(FleetCommandWorld.class).warn(text);}catch(Throwable ignored){}}
  public long timestamp(){return Global.getSector().getClock().getTimestamp();}
