@@ -18,9 +18,9 @@ public class PersonalityChipPlugin extends BaseSpecialItemPlugin{
   try{info=AiRecovery.parse(stack.getSpecialDataIfSpecial().getData());}catch(Throwable t){info=null;}
  }
  public String getName(){return info==null?"Neural Network Matrix":"Neural Network Matrix: "+info.optString("name","unknown");}
- /** The badge: a square one fifth of the icon wide, in the bottom right corner with a small inset. Returns {x, y, size}. */
+ /** The badge: a square two fifths of the icon wide, in the bottom right corner with a small inset. Returns {x, y, size}. */
  public static float[] badge(float x,float y,float w,float h){
-  float size=Math.min(w,h)/5f,inset=Math.max(1f,Math.min(w,h)/40f);
+  float size=Math.min(w,h)*2f/5f,inset=Math.max(1f,Math.min(w,h)/40f);
   return new float[]{x+w-size-inset,y+inset,size};
  }
  /** Draws the personality's portrait in the icon's bottom right corner with a thin border. Never throws: an item with no portrait keeps its plain icon. */
