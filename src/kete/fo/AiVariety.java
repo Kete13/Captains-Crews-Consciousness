@@ -171,6 +171,7 @@ public final class AiVariety {
  }
 
  /** Gives enemy and other non-player AI captains in the current location a personality, once each. */
+ static boolean npcFailed;
  public static class Updater implements EveryFrameScript {
   private float elapsed;
   public boolean isDone(){return false;}
@@ -181,7 +182,7 @@ public final class AiVariety {
    CampaignFleetAPI player=Global.getSector().getPlayerFleet();
    for(CampaignFleetAPI fleet:Global.getSector().getCurrentLocation().getFleets()){
     if(fleet==player||fleet.getFleetData()==null)continue;
-    for(FleetMemberAPI member:fleet.getFleetData().getMembersListCopy())AiPersonality.npc(member.getCaptain());
+    for(FleetMemberAPI member:fleet.getFleetData().getMembersListCopy())try{AiPersonality.npc(member.getCaptain());}catch(RuntimeException ex){if(!npcFailed){npcFailed=true;Global.getLogger(AiVariety.class).warn("Could not give an enemy AI captain a personality",ex);}}
    }
   }
  }

@@ -22,6 +22,7 @@ public class FleetSettingsTests {
   List<String[]> rows=rows();rows.remove(0);
   Map<String,String[]> byId=new LinkedHashMap<String,String[]>();
   for(String[] r:rows){ok(r.length==9,"a row has nine columns: "+r[0]);ok(byId.put(r[0],r)==null,"unique setting id "+r[0]);}
+  Set<String> names=new HashSet<String>();for(String[] r:rows)ok(names.add(r[1]),"unique setting name (a header may not share its name with a setting): "+r[1]);
   // organisation: every tab opens with a header, and every tab is one of the planned ones
   List<String> tabs=new ArrayList<String>();String last=null;boolean first=true;
   for(String[] r:rows){if(!r[8].equals(last)){ok(!tabs.contains(r[8]),"tab "+r[8]+" is in one block, not split");tabs.add(r[8]);last=r[8];ok("Header".equals(r[2]),"tab "+r[8]+" opens with a header");}}
