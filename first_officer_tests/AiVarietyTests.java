@@ -24,7 +24,7 @@ public class AiVarietyTests extends BridgeCrewTests {
   Core(String coreId){id=coreId;
    MemoryAPI m=proxy(MemoryAPI.class,(n,t,a)->{if(n.equals("get"))return mem.get(a[0]);if(n.equals("getString"))return (String)mem.get(a[0]);if(n.equals("contains"))return mem.containsKey(a[0]);if(n.equals("set")){mem.put((String)a[0],a[1]);return null;}if(n.equals("unset")){mem.remove(a[0]);return null;}return null;});
    com.fs.starfarer.api.characters.PersonalityAPI p=proxy(com.fs.starfarer.api.characters.PersonalityAPI.class,(n,t,a)->n.equals("getId")?personality:n.equals("getDisplayName")?personality:n.equals("getDescription")?"d":null);
-   api=proxy(PersonAPI.class,(n,t,a)->{if(n.equals("getAICoreId"))return id;if(n.equals("getPortraitSprite"))return portrait;if(n.equals("setPortraitSprite")){portrait=(String)a[0];return null;}if(n.equals("getPersonalityAPI"))return p;if(n.equals("setPersonality")){personality=(String)a[0];return null;}if(n.equals("getMemoryWithoutUpdate"))return m;return null;});}
+   api=proxy(PersonAPI.class,(n,t,a)->{if(n.equals("getAICoreId"))return id;if(n.equals("isAICore"))return true;if(n.equals("getId"))return "core-"+System.identityHashCode(mem);if(n.equals("getNameString"))return "Core";if(n.equals("getPortraitSprite"))return portrait;if(n.equals("setPortraitSprite")){portrait=(String)a[0];return null;}if(n.equals("getPersonalityAPI"))return p;if(n.equals("setPersonality")){personality=(String)a[0];return null;}if(n.equals("getMemoryWithoutUpdate"))return m;return null;});}
  }
  static ShipAPI ship(PersonAPI captain,boolean fighter,boolean station,boolean module,String tag){
   com.fs.starfarer.api.combat.ShipHullSpecAPI spec=proxy(com.fs.starfarer.api.combat.ShipHullSpecAPI.class,(n,t,a)->n.equals("hasTag")?(a[0].equals(tag)):n.equals("getHints")?java.util.EnumSet.noneOf(com.fs.starfarer.api.combat.ShipHullSpecAPI.ShipTypeHints.class):null);
@@ -106,6 +106,15 @@ public class AiVarietyTests extends BridgeCrewTests {
   Core c=new Core("gamma_core");c.mem.put(AiPersonality.NPC_DONE,true);c.mem.put(AiPersonality.NPC_TEMP,"reckless");
   ShipAPI plain=ship(c.api,false,false,false,"none");int before=shipAiCalls;
   PluginPick<ShipAIPlugin> pick=AiVariety.pickShipAI(null,plain);ok(pick!=null&&pick.priority==PickPriority.MOD_SET&&shipAiCalls==before+1&&"reckless".equals(lastConfig.personalityOverride),"a personality's temperament drives the combat AI at MOD_SET");
+  // fleets made on arrival (probe, ruin and other guardians) are not in the system's fleet list: the enemy ship's own captain gets a personality at the start of the fight
+  Core guard=new Core("gamma_core");PersonAPI gp=guard.api;
+  com.fs.starfarer.api.combat.ShipHullSpecAPI plainSpec=proxy(com.fs.starfarer.api.combat.ShipHullSpecAPI.class,(n2,t2,a2)->n2.equals("hasTag")?false:n2.equals("getHints")?java.util.EnumSet.noneOf(com.fs.starfarer.api.combat.ShipHullSpecAPI.ShipTypeHints.class):null);
+  ShipAPI foe=proxy(ShipAPI.class,(n,t,a)->n.equals("getOwner")?1:n.equals("getCaptain")?gp:n.equals("isFighter")||n.equals("isStation")?false:n.equals("getName")?"foe":n.equals("getHullSpec")?plainSpec:null);
+  AiVariety.pickShipAI(null,foe);
+  ok(guard.mem.containsKey(AiPersonality.NPC_DONE)&&guard.mem.get(AiPersonality.NPC_TEMP)!=null,"an enemy AI captain that no scan reached gets a personality when the fight starts");
+  Core ownCore=new Core("gamma_core");PersonAPI op=ownCore.api;
+  ShipAPI own=proxy(ShipAPI.class,(n,t,a)->n.equals("getOwner")?0:n.equals("getCaptain")?op:n.equals("isFighter")||n.equals("isStation")?false:n.equals("getName")?"own":n.equals("getHullSpec")?plainSpec:null);
+  AiVariety.pickShipAI(null,own);ok(!ownCore.mem.containsKey(AiPersonality.NPC_DONE),"your own side's cores are never given an enemy personality");
   Core plainCore=new Core("gamma_core");ok(AiVariety.pickShipAI(null,ship(plainCore.api,false,false,false,"none"))==null,"an unbound core keeps vanilla combat AI");
   Core modded=new Core("rat_chronos_core");modded.mem.put(AiPersonality.NPC_TEMP,"reckless");ok(AiVariety.pickShipAI(null,ship(modded.api,false,false,false,"none"))!=null&&"reckless".equals(lastConfig.personalityOverride),"modded core personalities drive combat too");
   ok(AiVariety.pickShipAI(null,ship(c.api,true,false,false,"none"))==null,"fighters excluded");
