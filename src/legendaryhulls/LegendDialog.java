@@ -69,6 +69,12 @@ public class LegendDialog implements InteractionDialogPlugin {
   else option("Search the debris for the missing pilots","recover");option("Leave for now","leave");
  }
  /** Puts the player straight into combat with the job's hostile fleet, as with an ordinary fleet encounter. */
+ /** Opposition in a hero mission fights to the end: the AI never pulls ships out, so the objective cannot be dodged by waiting for them to flee. */
+ public static FleetInteractionDialogPluginImpl.FIDDelegate noRetreat(){
+  return new FleetInteractionDialogPluginImpl.BaseFIDDelegate(){
+   public void battleContextCreated(InteractionDialogAPI d,com.fs.starfarer.api.combat.BattleCreationContext bcc){if(bcc!=null)bcc.aiRetreatAllowed=false;}
+  };
+ }
  private void beginBattle(){
   LegendState s=LegendRecruitment.state(index);
   if(s.opposition==null)LegendRecruitment.spawnEnemy(index);else if(LegendRecruitment.replenishOpposition(index))say("More ships have joined the opposition while you were away.");
@@ -77,6 +83,7 @@ public class LegendDialog implements InteractionDialogPlugin {
   FleetInteractionDialogPluginImpl.FIDConfig cfg=new FleetInteractionDialogPluginImpl.FIDConfig();
   cfg.showCommLinkOption=false;cfg.showEngageText=false;cfg.alwaysAttackVsAttack=true;cfg.straightToEngage=true;cfg.dismissOnLeave=true;
   cfg.pullInAllies=false;cfg.pullInEnemies=false;cfg.noSalvageLeaveOptionText="Continue";
+  cfg.delegate=noRetreat();
   dialog.setInteractionTarget(s.opposition);
   FleetInteractionDialogPluginImpl plugin=new FleetInteractionDialogPluginImpl(cfg);
   dialog.setPlugin(plugin);plugin.init(dialog);
