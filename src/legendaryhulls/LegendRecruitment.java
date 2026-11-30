@@ -83,24 +83,6 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   try{Global.getSector().getCampaignUI().addMessage(msg);}catch(RuntimeException ignored){}
   try{LegendBarEvent.refresh();LegendReturnBarEvent.refresh();CaptainConversations.refresh();}catch(RuntimeException ignored){}
  }
- /**
-  * A captain who left your service only because their ship was lost with a whole fleet (nobody was keeping track of them)
-  * is counted as missing instead. Returns true when a departed captain was put back. Betrayed captains are never put back.
-  */
- public static boolean reinstate(String personId){
-  if(personId==null||Global.getSector()==null)return false;
-  for(int i=0;i<CaptainRoster.NAMES.length;i++){
-   LegendState s=state(i);
-   if(s.person==null||!personId.equals(s.person.getId()))continue;
-   if(!s.departed||s.betrayed)return false;
-   s.departed=false;s.phase=LegendState.RECRUITED;absent.remove(i);
-   syncLimit();
-   try{LegendBarEvent.refresh();LegendReturnBarEvent.refresh();CaptainConversations.refresh();}catch(RuntimeException|LinkageError ignored){}
-   try{Global.getSector().getCampaignUI().addMessage(CaptainRoster.NAMES[i]+" was lost with the fleet and is missing, not gone. Find them to bring them home.");}catch(RuntimeException ignored){}
-   return true;
-  }
-  return false;
- }
  /** Rehires a departed captain: same person, skills and ship. Honours the notable captain limit. */
  public static boolean rehire(int i){
   LegendState s=state(i);if(!s.departed||s.betrayed)return false;
