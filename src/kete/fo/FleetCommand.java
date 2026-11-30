@@ -87,7 +87,12 @@ public final class FleetCommand {
   public String id,personId,name,portrait,shipName,fleetId,fleetName,personality,state="missing",circumstance,locId,locName,aboard,homeName;
   public float x,y,day,hideUntil,eta,knownDay=-1,returnedDay=-1;public boolean waiting,prot;
  }
- public static class State{public int version=3,next=1,nextOrder=1,nextWreck=1,nextCaptain=1;public float day;public List<Fleet> fleets=new ArrayList<Fleet>();public List<Wreck> wrecks=new ArrayList<Wreck>();public List<Captain> captains=new ArrayList<Captain>();public List<Poi> pois=new ArrayList<Poi>();}
+ public static class State{public int version=3,next=1,nextOrder=1,nextWreck=1,nextCaptain=1;public float day;public List<Fleet> fleets=new ArrayList<Fleet>();public List<Wreck> wrecks=new ArrayList<Wreck>();public List<Captain> captains=new ArrayList<Captain>();public List<Poi> pois=new ArrayList<Poi>();public List<Fallen> fallen=new ArrayList<Fallen>();}
+ /** What is kept of a lost fleet: its final service record and last log entries, shown under Fallen fleets (see FleetMemorial). */
+ public static class Fallen{
+  public String id,name,role,commanderName,commanderPortrait,baseName,lostWhen,lostText,lastLocName;public float lostDay,earned,kept,tradeProfit,dockSales,dockKept,fundedByYou;
+  public int trips,swept,shipsTaken,bounties,runs,delivered,dockShipsSold,shipsStored,shipsSold,shipsScrapped,shipsLost;public List<String> ships;public List<Event> entries;
+ }
 
 /** A place a fleet found and left for the player to decide about. It stays listed until it is dealt with. */
  public static final class Poi{public String entityId,name,why,foundBy;public float day;}
@@ -420,7 +425,7 @@ public final class FleetCommand {
  /** Drops the records of fleets that are over (disbanded, or lost and announced), so they stop taking space in the save. */
  static void pruneFleets(){
   State s=state();if(s==null)return;
-  for(java.util.Iterator<Fleet> it=s.fleets.iterator();it.hasNext();){Fleet f=it.next();if(!f.shownActive()&&(DISBANDED.equals(f.status)||f.lostAnnounced))it.remove();}
+  for(java.util.Iterator<Fleet> it=s.fleets.iterator();it.hasNext();){Fleet f=it.next();if(!f.shownActive()&&(DISBANDED.equals(f.status)||f.lostAnnounced)){if(LOST.equals(f.status))FleetMemorial.record(f);it.remove();}}
  }
  static float lastPrune=-10f;
  /** Gives ships from your fleet to one of your fleets that is next to you. A returned captain goes back aboard their own ship. */
@@ -643,6 +648,7 @@ public final class FleetCommand {
     for(Order o:f.orders)if("pending".equals(o.status))o.status="void";
     Event e=new Event();e.ts=world.timestamp();e.when=world.date();e.text=f.lostText==null?"Contact lost.":f.lostText;
     e.received=world.date();f.history.add(e);world.announce(f.id,f.commanderPortrait,"Fleet Command: "+f.name+" - "+e.text);
+    FleetMemorial.record(f);
    }
   }
   FleetRecovery.advance();
@@ -667,6 +673,9 @@ public final class FleetCommand {
    f.shipIds.remove(id);if(f.saleCargo!=null)f.saleCargo.remove(id);f.lostShips.put(id,name==null?"a ship":name);
    String note=FleetRecovery.shipLost(f,id,name);n++;
    if(!note.isEmpty())said.append(" ").append(name==null?"A ship":name).append(": ").append(note);
+  }
+  for(Captain c:state().captains)if(f.id.equals(c.fleetId)&&c.personId!=null&&!FleetRecovery.DEAD.equals(c.state)){
+   try{if(legendaryhulls.LegendRecruitment.reinstate(c.personId))world.warn("Fleet Command: "+c.name+" had already left your service; counted as missing instead, so they can be found.");}catch(Throwable ignored){}
   }
   world.warn("Fleet Command: "+f.name+" was lost with "+n+" ship(s) still aboard; each is treated as lost where the fleet was last seen.");
   note(f,"Lost with the fleet: "+n+" ship"+(n==1?"":"s")+"."+said);
