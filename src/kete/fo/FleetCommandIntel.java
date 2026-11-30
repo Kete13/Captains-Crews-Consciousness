@@ -104,6 +104,24 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   for(FleetCommand.Fleet f:FleetCommand.fleets())if(f.shownActive())active.add(f);
   if(active.isEmpty())t.addPara("No active fleets.",gray,10f);
   for(FleetCommand.Fleet f:active)t.addPara(f.name+": "+statusText(f)+", commanded by "+f.commanderName+", "+f.shipIds.size()+" ship"+(f.shipIds.size()==1?"":"s")+", "+FleetCommand.fundsText(f)+".",4f);
+  fallen(t,fullHistory);
+ }
+ /** Fleets that were lost, kept after their own Intel entry is gone: final service record and the last few log entries. */
+ static final int SHOWN_FALLEN=10,SHOWN_ENTRIES=3;
+ static void fallen(TooltipMakerAPI t,Set<String> open){
+  List<FleetCommand.Fallen> all=FleetMemorial.list();if(all.isEmpty())return;
+  Color gray=Misc.getGrayColor();
+  t.addSectionHeading("Fallen fleets",Alignment.MID,10f);
+  for(int k=0;k<all.size()&&k<SHOWN_FALLEN;k++){
+   FleetCommand.Fallen d=all.get(k);
+   t.addPara(d.name+" ("+FleetCommand.roleName(d.role)+"), commanded by "+d.commanderName+". Lost "+(d.lostWhen==null?"":d.lostWhen)+(d.lastLocName==null?"":", last seen near "+d.lastLocName)+".",Misc.getNegativeHighlightColor(),6f);
+   t.addPara(FleetMemorial.serviceRecord(d),gray,2f);
+   List<FleetCommand.Event> es=d.entries==null?new ArrayList<FleetCommand.Event>():d.entries;boolean all6=open.contains("fallen:"+d.id);
+   int from=all6?0:Math.max(0,es.size()-SHOWN_ENTRIES);
+   for(int i=es.size()-1;i>=from;i--){FleetCommand.Event e=es.get(i);dated(t,e.when+": "+e.text,1f,gray,e.when);}
+   if(es.size()>SHOWN_ENTRIES)t.addButton(all6?"Show fewer entries":"Show all "+es.size()+" saved entries","fc:fallen:"+d.id,170,20,2);
+  }
+  if(all.size()>SHOWN_FALLEN)t.addPara((all.size()-SHOWN_FALLEN)+" older fallen fleet"+(all.size()-SHOWN_FALLEN==1?"":"s")+" not shown.",gray,4f);
  }
  /** Full description of one fleet; used by the per-fleet item. */
  static void describe(TooltipMakerAPI t,FleetCommand.Fleet f,boolean live,Set<String> fullHistory){
@@ -213,6 +231,7 @@ public class FleetCommandIntel extends BaseIntelPlugin{
   else if(p[1].startsWith("purse")){String error=FleetCommand.fundPurse(fleet,Float.parseFloat(p[1].substring(5)));if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);}
   else if("rejoin".equals(p[1])){String error=FleetCommand.reabsorb(fleet);if(error!=null)FleetCommand.world.tell("Fleet Command: "+error);else{refresh(ui);return false;}}
   else if("hist".equals(p[1])){if(!fullHistory.remove(fleet))fullHistory.add(fleet);}
+  else if("fallen".equals(p[1])){if(!fullHistory.remove("fallen:"+fleet))fullHistory.add("fallen:"+fleet);}
   return true;
  }
  public void buttonPressConfirmed(Object id,IntelUIAPI ui){

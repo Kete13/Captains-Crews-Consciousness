@@ -344,6 +344,25 @@ public class FleetCommandTests extends BridgeCrewTests{
   ok(FleetCommand.state().captains.size()==3,"and every captained ship leaves a captain record, so nobody is unaccounted for");
   int wr=FleetCommand.state().wrecks.size(),cp=FleetCommand.state().captains.size();for(int i=0;i<5;i++)FleetCommand.advance(1);
   ok(FleetCommand.state().wrecks.size()==wr&&FleetCommand.state().captains.size()==cp,"settled once only");
+  // The lost fleet's record stays on the Fleet Command page after its own entry is gone.
+  rsetup();Man ra=add("Alpha"),rb=add("Beta");FleetCommand.Fleet lf=make(ra,rb);H lh=live.get(lf.id);FleetCommand.advance(1);
+  lf.role=FleetCommand.PRIVATEER;lf.trips=4;lf.bounties=3;lf.earned=12345f;lf.kept=2469f;
+  for(int i=0;i<10;i++)FleetCommand.note(lf,"Entry "+i);
+  lh.alive=false;for(int i=0;i<FleetCommand.MISSING_LIMIT+3;i++)FleetCommand.advance(1);
+  FleetCommand.pruneFleets();
+  ok(FleetCommand.get(lf.id)==null,"the lost fleet's own entry is removed");
+  List<FleetCommand.Fallen> fl=FleetMemorial.list();
+  ok(fl.size()==1&&lf.id.equals(fl.get(0).id)&&"Test".equals(fl.get(0).name)&&fl.get(0).trips==4&&fl.get(0).bounties==3,"but its record is kept with its figures");
+  ok(fl.get(0).entries.size()==FleetMemorial.KEEP_ENTRIES&&fl.get(0).entries.get(fl.get(0).entries.size()-1).text.contains("Contact lost")&&fl.get(0).lostWhen!=null,"with the last few log entries, ending with the loss");
+  String rec=FleetMemorial.serviceRecord(fl.get(0));
+  ok(rec.contains("4 trips")&&rec.contains("3 bounties")&&rec.contains("12345")&&rec.contains("2469")&&rec.contains("Alpha")&&rec.contains("Beta"),"and the service record in words: "+rec);
+  FleetMemorial.record(lf);ok(FleetMemorial.list().size()==1,"recording twice keeps one entry");
+  FleetCommand.state().fallen=null;FleetMemorial.record(lf);ok(FleetMemorial.list().size()==1,"a save with no fallen list is handled");
+  for(int i=0;i<FleetMemorial.MAX_FALLEN+5;i++){FleetCommand.Fleet z=new FleetCommand.Fleet();z.id="zz"+i;z.name="Z"+i;FleetMemorial.record(z);}
+  ok(FleetMemorial.list().size()==FleetMemorial.MAX_FALLEN&&FleetMemorial.list().get(0).name.equals("Z"+(FleetMemorial.MAX_FALLEN+4)),"the oldest are forgotten beyond the cap, newest listed first");
+  String page=AiVarietyTests.read("src/kete/fo/FleetCommandIntel.java");
+  ok(page.contains("Fallen fleets")&&page.contains("fc:fallen:")&&page.contains("FleetMemorial.list()"),"the Fleet Command page lists fallen fleets");
+  rsetup();
   // Ships that are back in your own fleet are never treated as lost with it.
   rsetup();hA=add("Hero");pB=add("Plain");f=make(hA,pB);h=live.get(f.id);protectedIds.add(hA.id);FleetCommand.advance(1);
   h.members.remove(hA.api);player.add(hA.api);h.alive=false;for(int i=0;i<FleetCommand.MISSING_LIMIT+1;i++)FleetCommand.advance(1);
