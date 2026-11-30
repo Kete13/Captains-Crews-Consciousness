@@ -7,6 +7,7 @@ import com.fs.starfarer.api.campaign.SpecialItemData;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
 import com.fs.starfarer.api.characters.PersonAPI;
 import org.json.JSONObject;
+import com.fs.starfarer.api.campaign.CargoStackAPI;
 import java.util.*;
 
 /**
@@ -51,6 +52,40 @@ public final class AiRecovery{
    return o.toString();
   }catch(Exception e){return null;}
  }
+ // ---- one personality per portrait (issue #161) --------------------------------------------------------
+ /** The cargo holds that count as "owned": the player's fleet cargo and every storage. Replaced in tests. */
+ static java.util.function.Supplier<List<CargoAPI>> holds=new java.util.function.Supplier<List<CargoAPI>>(){public List<CargoAPI> get(){
+  List<CargoAPI> out=new ArrayList<CargoAPI>();
+  try{
+   if(Global.getSector()==null)return out;
+   if(Global.getSector().getPlayerFleet()!=null&&Global.getSector().getPlayerFleet().getCargo()!=null)out.add(Global.getSector().getPlayerFleet().getCargo());
+   for(com.fs.starfarer.api.campaign.econ.MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
+    com.fs.starfarer.api.campaign.econ.SubmarketAPI sub=m.getSubmarket(com.fs.starfarer.api.impl.campaign.ids.Submarkets.SUBMARKET_STORAGE);
+    if(sub!=null&&sub.getCargo()!=null)out.add(sub.getCargo());
+   }
+  }catch(Throwable ignored){}
+  return out;
+ }};
+ /** Portraits of the matrices in one hold. */
+ static void matrixPortraits(CargoAPI cargo,Set<String> into){
+  if(cargo==null)return;
+  List<CargoStackAPI> stacks;try{stacks=cargo.getStacksCopy();}catch(RuntimeException e){return;}
+  if(stacks==null)return;
+  for(CargoStackAPI st:stacks){
+   if(st==null||!st.isSpecialStack())continue;
+   SpecialItemData d=st.getSpecialDataIfSpecial();if(d==null||!ITEM.equals(d.getId()))continue;
+   JSONObject o=parse(d.getData());String portrait=o==null?"":o.optString("portrait","");
+   if(!portrait.isEmpty())into.add(portrait);
+  }
+ }
+ /** Every portrait the player already has: on the roster (invoked or not), or on a matrix in cargo, storage or this loot. */
+ public static Set<String> ownedPortraits(CargoAPI loot){
+  Set<String> owned=new HashSet<String>();
+  for(AiPersonality.Person p:AiPersonality.all())if(p.portrait!=null&&!p.portrait.isEmpty())owned.add(p.portrait);
+  List<CargoAPI> all=holds.get();if(all!=null)for(CargoAPI c:all)matrixPortraits(c,owned);
+  matrixPortraits(loot,owned);
+  return owned;
+ }
  /** Decides one defeated captain and, on success, adds the matrix to the loot. Returns true when a matrix was added. */
  public static boolean consider(PersonAPI p,String from,CargoAPI loot){
   if(loot==null||p==null)return false;
@@ -58,6 +93,8 @@ public final class AiRecovery{
   if(!eligible(p)||!p.getMemoryWithoutUpdate().contains(AiPersonality.NPC_DONE))return false;
   p.getMemoryWithoutUpdate().set(ROLLED,true);
   if(!roll(p))return false;
+  String face=p.getPortraitSprite();
+  if(face!=null&&!face.isEmpty()&&ownedPortraits(loot).contains(face))return false;   // one personality per portrait: no duplicate matrix
   String data=payload(p,from);if(data==null)return false;
   loot.addSpecial(new SpecialItemData(ITEM,data),1f);
   AiSub.tell("AI Personality: the personality of "+p.getNameString()+" ("+AiSub.coreName(p.getAICoreId())+") survived the battle. A Neural Network Matrix is in the salvage; take it to keep it.");
@@ -93,6 +130,8 @@ public final class AiRecovery{
   if(uid==null||core==null||name.isEmpty())return "This matrix is unreadable.";
   if(AiPersonality.state()==null)return "No campaign is loaded.";
   List<String> done=claimed();if(done.contains(uid))return name+" is already on your roster.";
+  String face=o.optString("portrait","");
+  if(!face.isEmpty())for(AiPersonality.Person q:AiPersonality.all())if(face.equals(q.portrait))return "A personality with this portrait ("+q.name+") is already on your roster. This matrix can only be sold.";
   AiPersonality.Candidate c=new AiPersonality.Candidate();
   Set<String> taken=new HashSet<String>();for(AiPersonality.Person p:AiPersonality.all())taken.add(p.name);
   c.name=taken.contains(name)?AiPersonality.freshName(new Random(AiPersonality.seed(uid)),taken):name;
