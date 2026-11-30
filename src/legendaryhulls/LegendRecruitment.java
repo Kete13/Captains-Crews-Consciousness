@@ -170,8 +170,13 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   if(ownsShip(i))return false;
   CampaignFleetAPI player=Global.getSector().getPlayerFleet();
   retireOtherCopies(i,player);
-  FleetMemberAPI m=Global.getFactory().createFleetMember(FleetMemberType.SHIP,HeroCampaign.HERO[i]+"_Standard");
-  ShipOfLegend.protect(m.getVariant());m.setShipName(HeroCampaign.NAME[i]);
+  // A captain comes back with the ship stage they left with (Undertow II, not the original Undertow), as an empty refit-ready hull.
+  HeroUpgradePlans.Plan stage=HeroUpgradePlans.reached(i,HeroUpgrades.completed(i));
+  FleetMemberAPI m=null;
+  if(stage!=null){try{m=Global.getFactory().createFleetMember(FleetMemberType.SHIP,stage.variantId);}catch(RuntimeException ignored){m=null;}}
+  if(m!=null&&m.getVariant()!=null)m.setShipName(stage.shipName);
+  else{m=Global.getFactory().createFleetMember(FleetMemberType.SHIP,HeroCampaign.HERO[i]+"_Standard");m.setShipName(HeroCampaign.NAME[i]);}
+  ShipOfLegend.protect(m.getVariant());
   player.getFleetData().addFleetMember(m);
   m.setCaptain(captain);CaptainTransfer.update(m);m.getRepairTracker().setCR(0.7f);HeroOwnership.mark(m);player.getFleetData().setSyncNeeded();
   return true;
