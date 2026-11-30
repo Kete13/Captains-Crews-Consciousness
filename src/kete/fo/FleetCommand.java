@@ -80,7 +80,7 @@ public final class FleetCommand {
  public static class ShipInfo{public String hull,variant,captainId,captainName,name;public boolean prot;}
  /** A protected ship lost by a fleet and left as a persistent derelict. state: wreck, recovered or lost. knownDay is -1 until the player learns of it. */
  public static class Wreck{
-  public String id,shipId,shipName,hull,variant,fleetId,fleetName,state="wreck",entityId,locId,locName,how;public float x,y,day=-1,knownDay=-1;public boolean prot;
+  public String id,shipId,shipName,hull,variant,fleetId,fleetName,state="wreck",entityId,locId,locName,how;public float x,y,day=-1,knownDay=-1;public boolean prot;public int spawnTries;
  }
  /** A captain left behind by a lost ship. state: missing, returning, home, aboard, rescued, dead; waiting = no berth in the player's fleet yet. */
  public static class Captain{
