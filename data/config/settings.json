@@ -452,6 +452,7 @@
     },
     "kete_icons": {
       "kete_personality_chip": "graphics/notablecrews/icons/neural_network_matrix.png",
+      "kete_matrix_front": "graphics/notablecrews/icons/neural_network_matrix_front.png",
       "kete_ic_ai_tactical": "graphics/notablecrews/icons/ai_tactical.png",
       "kete_ic_ai_navigation": "graphics/notablecrews/icons/ai_navigation.png",
       "kete_ic_ai_repair": "graphics/notablecrews/icons/ai_repair.png",

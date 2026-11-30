@@ -68,6 +68,11 @@ kete_aip_recoverBeta,Recover enemy personality: Beta (percent),Int,25,,Chance (p
 kete_aip_recoverAlpha,Recover enemy personality: Alpha and above (percent),Int,40,,"Chance (percent) for Alpha, Omega and modded AI captains. Named story cores never drop a matrix.",0,100,AI cores
 kete_aipHdrChatter,Chatter,Header,Chatter,,,,,AI cores
 kete_aipc_mode,AI personality chatter,Int,0,,"Combat chatter from your AI personalities: 0 off (default), 1 sparse, 2 normal. Short text lines on the combat message area, player-side personalities only.",0,2,AI cores
+kete_matrixHdr,Neural Network Matrix colours,Header,Neural Network Matrix colours,,The colour of the portrait shown inside each Neural Network Matrix icon: colour means core type.,,,AI cores
+kete_matrix_tintGamma,Gamma core colour,Color,#FF4036,,Tint of the portrait in a Gamma core matrix.,,,AI cores
+kete_matrix_tintBeta,Beta core colour,Color,#80C7FF,,Tint of the portrait in a Beta core matrix.,,,AI cores
+kete_matrix_tintAlpha,Alpha core colour,Color,#FFE03B,,Tint of the portrait in an Alpha core matrix.,,,AI cores
+kete_matrix_autoTint,Automatic colours for modded cores,Boolean,true,,Tint the portrait in a modded core's matrix with a colour taken from that core's own icon (saved once in the common data folder and shared by all saves). Off gives them a white tint.,,,AI cores
 kete_fcHdrMain,Fleet Command basics,Header,Fleet Command basics,,"Autonomous Explorer, Trader and Privateer fleets that work from a base. Settings for each role are on their own tabs.",,,Fleet Command
 kete_fc_enabled,Fleet Command,Boolean,true,,"Create autonomous fleets from Intel > Fleet Command. On by default. Turning it off stops fleet simulation and hides the page; existing fleets and records are kept.",,,Fleet Command
 kete_fcHdrComms,Communications,Header,Communications,,"Reports and orders travel at a delay that grows with distance, and stop altogether beyond the link range.",,,Fleet Command
