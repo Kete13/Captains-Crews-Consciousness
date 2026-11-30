@@ -157,6 +157,13 @@ final class FleetCommandWorld implements FleetCommand.World{
   }
   return best==Float.MAX_VALUE?30f:Math.min(120f,3f+best*4f);// a lone captain is slow: about four days a light year
  }
+ public boolean withPlayer(String shipId){
+  try{
+   if(shipId==null||Global.getSector().getPlayerFleet()==null)return false;
+   for(FleetMemberAPI m:Global.getSector().getPlayerFleet().getFleetData().getMembersListCopy())if(shipId.equals(m.getId()))return true;
+  }catch(RuntimeException ignored){}
+  return false;
+ }
  public boolean protectedShip(FleetMemberAPI m){
   try{
    if(m==null||m.getVariant()==null)return false;
