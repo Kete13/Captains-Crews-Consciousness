@@ -53,22 +53,12 @@ public class HeroDepartureTests extends CrewHubTests {
   persistent.remove("lh_captains_v1");recruitedHero(H);PersonAPI p=LegendRecruitment.state(H).person;
   members.add(proxy(FleetMemberAPI.class,(n,t,a)->n.equals("getCaptain")?p:null));
   for(int i=0;i<4;i++)LegendRecruitment.checkDepartures();ok(!LegendRecruitment.state(H).departed,"a ship's captain counts as serving");members.clear();
-<<<<<<< HEAD
   // A rehired captain gets the ship stage they left with.
   ok(HeroUpgradePlans.reached(20,1)==null&&HeroUpgradePlans.reached(20,0)==null,"stage 1 is the original hull");
   ok(HeroUpgradePlans.reached(20,2)!=null&&"lh_undertow_ii_Hull".equals(HeroUpgradePlans.reached(20,2).variantId)&&"Undertow II".equals(HeroUpgradePlans.reached(20,2).shipName),"Undertow stage 2 is Undertow II");
   ok(HeroUpgradePlans.reached(30,3)!=null&&"Redacted III".equals(HeroUpgradePlans.reached(30,3).shipName)&&HeroUpgradePlans.reached(20,3)==null&&HeroUpgradePlans.reached(999,2)==null,"a third stage is found where it exists, and nothing is invented where it does not");
   String grant=new String(Files.readAllBytes(Paths.get("src/legendaryhulls/LegendRecruitment.java")),"UTF-8");
   ok(grant.contains("HeroUpgradePlans.reached(i,HeroUpgrades.completed(i))")&&grant.contains("stage.variantId")&&grant.contains("stage.shipName"),"granting a hero ship uses the stage the captain reached, falling back to the original hull");
-=======
-  // A captain who left only because their ship was lost with a whole fleet is put back as missing.
-  persistent.remove("lh_captains_v1");recruitedHero(H);LegendState rs=LegendRecruitment.state(H);rs.departed=true;rs.phase=LegendState.READY;
-  ok(LegendRecruitment.reinstate("hero"+H)&&!rs.departed&&rs.phase==LegendState.RECRUITED,"a departed captain is put back as recruited");
-  ok(!LegendRecruitment.reinstate("hero"+H),"one who has not left is left alone");
-  rs.departed=true;rs.betrayed=true;ok(!LegendRecruitment.reinstate("hero"+H)&&rs.departed,"a captain who betrayed you is never put back");
-  ok(!LegendRecruitment.reinstate("nobody")&&!LegendRecruitment.reinstate(null),"an unknown person changes nothing");
-  persistent.remove("lh_captains_v1");recruitedHero(H);
->>>>>>> origin/main
   // away in a Fleet Command fleet, or being rescued: not departed
   FleetCommand.State st=FleetCommand.state();FleetCommand.Fleet f=new FleetCommand.Fleet();f.id="fc1";f.captains.put("ship1","hero"+H);st.fleets.add(f);
   for(int i=0;i<4;i++)LegendRecruitment.checkDepartures();ok(!LegendRecruitment.state(H).departed,"a captain serving in a Fleet Command fleet is not counted as gone");

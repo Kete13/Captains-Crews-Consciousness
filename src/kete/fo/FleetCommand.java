@@ -674,9 +674,6 @@ public final class FleetCommand {
    String note=FleetRecovery.shipLost(f,id,name);n++;
    if(!note.isEmpty())said.append(" ").append(name==null?"A ship":name).append(": ").append(note);
   }
-  for(Captain c:state().captains)if(f.id.equals(c.fleetId)&&c.personId!=null&&!FleetRecovery.DEAD.equals(c.state)){
-   try{if(legendaryhulls.LegendRecruitment.reinstate(c.personId))world.warn("Fleet Command: "+c.name+" had already left your service; counted as missing instead, so they can be found.");}catch(Throwable ignored){}
-  }
   world.warn("Fleet Command: "+f.name+" was lost with "+n+" ship(s) still aboard; each is treated as lost where the fleet was last seen.");
   note(f,"Lost with the fleet: "+n+" ship"+(n==1?"":"s")+"."+said);
  }
