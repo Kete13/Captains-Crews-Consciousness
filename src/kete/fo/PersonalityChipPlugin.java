@@ -3,7 +3,6 @@ package kete.fo;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.CargoStackAPI;
 import com.fs.starfarer.api.graphics.SpriteAPI;
-import org.lwjgl.opengl.GL11;
 import com.fs.starfarer.api.campaign.CargoTransferHandlerAPI;
 import com.fs.starfarer.api.campaign.impl.items.BaseSpecialItemPlugin;
 import com.fs.starfarer.api.ui.TooltipMakerAPI;
@@ -18,26 +17,27 @@ public class PersonalityChipPlugin extends BaseSpecialItemPlugin{
   try{info=AiRecovery.parse(stack.getSpecialDataIfSpecial().getData());}catch(Throwable t){info=null;}
  }
  public String getName(){return info==null?"Neural Network Matrix":"Neural Network Matrix: "+info.optString("name","unknown");}
- /** The badge: a square two fifths of the icon wide, in the bottom right corner with a small inset. Returns {x, y, size}. */
- public static float[] badge(float x,float y,float w,float h){
-  float size=Math.min(w,h)*2f/5f,inset=Math.max(1f,Math.min(w,h)/40f);
-  return new float[]{x+w-size-inset,y+inset,size};
- }
- /** Draws the personality's portrait in the icon's bottom right corner with a thin border. Never throws: an item with no portrait keeps its plain icon. */
+ /**
+  * Draws the personality's portrait inside the opal (issue #158): the portrait, baked in its core's tint, goes into the opal's
+  * window, then the icon's front overlay (frame and glass glare) goes over it. Never throws: on any failure, or for an item
+  * with no portrait, the plain opal icon stays.
+  */
  public void render(float x,float y,float w,float h,float alphaMult,float glowMult,SpecialItemRendererAPI renderer){
   super.render(x,y,w,h,alphaMult,glowMult,renderer);
   try{
    String portrait=info==null?"":info.optString("portrait","");
-   if(portrait.isEmpty()||!AiVariety.ensureTexture(portrait))return;
-   SpriteAPI sprite=Global.getSettings().getSprite(portrait);if(sprite==null)return;
-   float[] b=badge(x,y,w,h);
-   sprite.setSize(b[2],b[2]);sprite.setAlphaMult(alphaMult);sprite.render(b[0],b[1]);
-   GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glColor4f(.78f,.88f,.98f,alphaMult);GL11.glLineWidth(1f);
-   GL11.glBegin(GL11.GL_LINE_LOOP);
-   GL11.glVertex2f(b[0],b[1]);GL11.glVertex2f(b[0]+b[2],b[1]);GL11.glVertex2f(b[0]+b[2],b[1]+b[2]);GL11.glVertex2f(b[0],b[1]+b[2]);
-   GL11.glEnd();GL11.glEnable(GL11.GL_TEXTURE_2D);GL11.glColor4f(1f,1f,1f,1f);
-  }catch(Throwable t){/* no portrait badge */}
+   if(portrait.isEmpty())return;
+   int texture=MatrixPortrait.texture(portrait,MatrixTint.forCore(info.optString("core","")));
+   if(texture==0)return;
+   // The game draws the icon at its own size, centred in the slot: line up with that, not with the slot.
+   float[] box=MatrixPortrait.iconBox(x,y,w,h,iconSize());
+   MatrixPortrait.draw(box[0],box[1],box[2],box[3],alphaMult,texture);
+   SpriteAPI front=Global.getSettings().getSprite("kete_icons","kete_matrix_front");
+   if(front!=null){front.setSize(box[2],box[3]);front.setAlphaMult(alphaMult);front.render(box[0],box[1]);}
+  }catch(Throwable t){MatrixPortrait.fail(t);}
  }
+ /** The icon's own size in pixels, or null if it cannot be read. */
+ static float[] iconSize(){try{SpriteAPI i=Global.getSettings().getSprite("kete_icons","kete_personality_chip");if(i!=null&&i.getWidth()>0&&i.getHeight()>0)return new float[]{i.getWidth(),i.getHeight()};}catch(Throwable t){}return null;}
  public boolean hasRightClickAction(){return true;}
  public boolean shouldRemoveOnRightClickAction(){return true;}
  public void performRightClickAction(){
