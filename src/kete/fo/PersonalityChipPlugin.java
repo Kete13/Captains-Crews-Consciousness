@@ -39,9 +39,10 @@ public class PersonalityChipPlugin extends BaseSpecialItemPlugin{
  /** The icon's own size in pixels, or null if it cannot be read. */
  static float[] iconSize(){try{SpriteAPI i=Global.getSettings().getSprite("kete_icons","kete_personality_chip");if(i!=null&&i.getWidth()>0&&i.getHeight()>0)return new float[]{i.getWidth(),i.getHeight()};}catch(Throwable t){}return null;}
  public boolean hasRightClickAction(){return true;}
- /** The matrix is used up only when its personality was added; a refused one (a portrait already on the roster) stays in cargo to be sold. */
+ /** The matrix is used up only when its personality is added; a refused one (a portrait already on the roster) stays in cargo to be sold.
+  * The game may ask before or after the click runs, so both are answered: a matrix that would be accepted, or one just absorbed. */
  boolean absorbed;
- public boolean shouldRemoveOnRightClickAction(){return absorbed;}
+ public boolean shouldRemoveOnRightClickAction(){return absorbed||(info!=null&&AiRecovery.refusal(info.toString())==null);}
  public void performRightClickAction(){
   String error=info==null?"This matrix is unreadable.":AiRecovery.absorb(info.toString());
   absorbed=error==null;
