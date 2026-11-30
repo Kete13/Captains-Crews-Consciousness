@@ -39,9 +39,12 @@ public class PersonalityChipPlugin extends BaseSpecialItemPlugin{
  /** The icon's own size in pixels, or null if it cannot be read. */
  static float[] iconSize(){try{SpriteAPI i=Global.getSettings().getSprite("kete_icons","kete_personality_chip");if(i!=null&&i.getWidth()>0&&i.getHeight()>0)return new float[]{i.getWidth(),i.getHeight()};}catch(Throwable t){}return null;}
  public boolean hasRightClickAction(){return true;}
- public boolean shouldRemoveOnRightClickAction(){return true;}
+ /** The matrix is used up only when its personality was added; a refused one (a portrait already on the roster) stays in cargo to be sold. */
+ boolean absorbed;
+ public boolean shouldRemoveOnRightClickAction(){return absorbed;}
  public void performRightClickAction(){
   String error=info==null?"This matrix is unreadable.":AiRecovery.absorb(info.toString());
+  absorbed=error==null;
   if(error!=null)AiSub.tell("AI Personality: "+error);
  }
  public void createTooltip(TooltipMakerAPI t,boolean expanded,CargoTransferHandlerAPI transfer,Object stackSource){

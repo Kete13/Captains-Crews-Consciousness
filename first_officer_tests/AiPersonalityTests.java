@@ -24,6 +24,8 @@ public class AiPersonalityTests extends AiSubroutineTests {
     if(a.equals("getNameString"))return (this.first+" "+this.last).trim();if(a.equals("getName"))return new FullName(this.first,this.last,FullName.Gender.ANY);if(a.equals("setName")){FullName f=(FullName)x[0];this.first=f.getFirst();this.last=f.getLast();return null;}
     if(a.equals("getPortraitSprite"))return this.portrait;if(a.equals("setPortraitSprite")){this.portrait=(String)x[0];return null;}if(a.equals("getPersonalityAPI"))return pa;if(a.equals("setPersonality")){this.personality=(String)x[0];return null;}return null;});}
  }
+ /** A core that has already been given its enemy personality, then made to wear this portrait. */
+ static Core face(Core c,String portrait){AiPersonality.npc(c.api);c.portrait=portrait;return c;}
  static Core gamma(String name){return new Core("gamma_core",name,"graphics/portraits/core_generic.png","steady");}
  static Ship ship(String id,Core c){Ship s=new Ship(id,HullSize.CRUISER);s.captain=c==null?person(false):c.api;return s;}
  static void setup()throws Exception{
@@ -426,6 +428,32 @@ public class AiPersonalityTests extends AiSubroutineTests {
   ok(got!=null&&AiPersonality.ROSTER.equals(got.status)&&"gamma_core".equals(got.coreType)&&src.portrait.equals(got.portrait)&&got.temperament.equals(src.mem.get(AiPersonality.NPC_TEMP)),"it arrives on the roster, free, with the enemy's identity");
   String again=AiRecovery.absorb(data);ok(again!=null&&again.contains("already")&&AiPersonality.all().size()==before+1,"the same matrix cannot be absorbed twice: "+again);
   ok(AiRecovery.absorb("not json")!=null&&AiRecovery.absorb(null)!=null,"unreadable chips are refused safely");
+  // One personality per portrait (issue #161).
+  int rosterNow=AiPersonality.all().size();
+  String sameFace="{\"uid\":\"u_face\",\"name\":\"Twin\",\"portrait\":\""+got.portrait+"\",\"core\":\"gamma_core\",\"temp\":\"steady\"}";
+  String refused=AiRecovery.absorb(sameFace);
+  ok(refused!=null&&refused.contains("can only be sold")&&AiPersonality.all().size()==rosterNow&&!AiRecovery.claimed().contains("u_face"),"a matrix whose portrait is already on the roster is refused and not used up: "+refused);
+  AiRecovery.forced=100;dropped.clear();Core.n=1200;
+  Core twin=face(new Core("gamma_core","TwinFoe","x","steady"),got.portrait);
+  ok(!AiRecovery.consider(twin.api,"CSS Twin",loot)&&dropped.isEmpty()&&twin.mem.containsKey(AiRecovery.ROLLED),"a captain wearing a portrait already on the roster drops nothing, and is still marked as decided");
+  Core.n=1210;Core fresh=face(new Core("gamma_core","FreshFoe","x","steady"),"graphics/portraits/unique_fresh.png");
+  ok(AiRecovery.consider(fresh.api,"CSS Fresh",loot)&&dropped.size()==1,"a portrait nobody has yet still drops");
+  final List<com.fs.starfarer.api.campaign.CargoStackAPI> stacks=new ArrayList<com.fs.starfarer.api.campaign.CargoStackAPI>();
+  com.fs.starfarer.api.campaign.CargoAPI held=proxy(com.fs.starfarer.api.campaign.CargoAPI.class,(m,t,x)->m.equals("getStacksCopy")?stacks:null);
+  com.fs.starfarer.api.campaign.CargoStackAPI st=proxy(com.fs.starfarer.api.campaign.CargoStackAPI.class,(m,t,x)->m.equals("isSpecialStack")?Boolean.TRUE:m.equals("getSpecialDataIfSpecial")?new com.fs.starfarer.api.campaign.SpecialItemData(AiRecovery.ITEM,"{\"portrait\":\"graphics/portraits/in_cargo.png\"}"):null);
+  stacks.add(st);
+  java.util.function.Supplier<List<com.fs.starfarer.api.campaign.CargoAPI>> realHolds=AiRecovery.holds;
+  AiRecovery.holds=()->new ArrayList<com.fs.starfarer.api.campaign.CargoAPI>(Arrays.asList(held));
+  dropped.clear();Core.n=1220;Core inCargo=face(new Core("gamma_core","CargoFoe","x","steady"),"graphics/portraits/in_cargo.png");
+  ok(!AiRecovery.consider(inCargo.api,"CSS Cargo",loot)&&dropped.isEmpty(),"a portrait already on a matrix in your cargo or storage drops nothing");
+  AiRecovery.holds=realHolds;
+  Core.n=1230;Core inLoot=face(new Core("gamma_core","LootFoe","x","steady"),"graphics/portraits/in_loot.png");Core.n=1231;Core inLoot2=face(new Core("gamma_core","LootFoe2","x","steady"),"graphics/portraits/in_loot.png");
+  dropped.clear();final List<com.fs.starfarer.api.campaign.CargoStackAPI> lootStacks=new ArrayList<com.fs.starfarer.api.campaign.CargoStackAPI>();
+  com.fs.starfarer.api.campaign.CargoAPI loot2=proxy(com.fs.starfarer.api.campaign.CargoAPI.class,(m,t,x)->{if(m.equals("addSpecial")){dropped.add(x);com.fs.starfarer.api.campaign.SpecialItemData d=(com.fs.starfarer.api.campaign.SpecialItemData)x[0];lootStacks.add(proxy(com.fs.starfarer.api.campaign.CargoStackAPI.class,(m2,t2,x2)->m2.equals("isSpecialStack")?Boolean.TRUE:m2.equals("getSpecialDataIfSpecial")?d:null));}return m.equals("getStacksCopy")?lootStacks:null;});
+  AiRecovery.holds=()->new ArrayList<com.fs.starfarer.api.campaign.CargoAPI>();
+  ok(AiRecovery.consider(inLoot.api,"CSS A",loot2)&&!AiRecovery.consider(inLoot2.api,"CSS B",loot2)&&dropped.size()==1,"two captains with one portrait in the same battle drop one matrix between them");
+  AiRecovery.holds=realHolds;
+  ok(read("src/kete/fo/PersonalityChipPlugin.java").contains("return absorbed;"),"a refused matrix stays in cargo (removed only when absorbed)");
   // Invoking keeps the identity and carries no subroutines.
   Core mineCore=gamma("Plain");Ship ship=ship("recship",mineCore);
   ok(AiPersonality.invoke(got.id,ship.api)==null&&got.name.equals(mineCore.api.getNameString())&&got.portrait.equals(mineCore.portrait)&&got.temperament.equals(mineCore.personality),"invoking it on a compatible core keeps name, portrait and temperament");
