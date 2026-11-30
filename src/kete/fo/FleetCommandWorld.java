@@ -160,9 +160,24 @@ final class FleetCommandWorld implements FleetCommand.World{
  public boolean protectedShip(FleetMemberAPI m){
   try{
    if(m==null||m.getVariant()==null)return false;
-   return m.getVariant().hasTag(Tags.VARIANT_ALWAYS_RECOVERABLE)||legendaryhulls.HeroCampaign.heroIndex(m.getVariant().getHullSpec().getHullId())>=0;
-  }catch(RuntimeException e){return false;}
+   if(m.getVariant().hasTag(Tags.VARIANT_ALWAYS_RECOVERABLE))return true;
+   return heroHull(m)!=null;
+  }catch(RuntimeException e){why("ship check failed: "+e);return false;}
  }
+ /** The id by which a ship is a legendary hero hull (any of its hull ids, its base hull, its variant, or the built-in Recoverable Frame), or null. Hull ids differ between a ship and its variant for skins and D-mod hulls, so every one is tried. */
+ public static String heroHull(FleetMemberAPI m){
+  java.util.List<String> ids=new java.util.ArrayList<String>();
+  if(m.getHullSpec()!=null){ids.add(m.getHullSpec().getHullId());ids.add(m.getHullSpec().getBaseHullId());}
+  if(m.getVariant()!=null){
+   if(m.getVariant().getHullSpec()!=null){ids.add(m.getVariant().getHullSpec().getHullId());ids.add(m.getVariant().getHullSpec().getBaseHullId());}
+   String v=m.getVariant().getHullVariantId();
+   if(v!=null){int cut=v.lastIndexOf('_');while(cut>0){ids.add(v.substring(0,cut));cut=v.lastIndexOf('_',cut-1);}}
+  }
+  for(String id:ids)if(id!=null&&legendaryhulls.HeroCampaign.heroIndex(id)>=0)return id;
+  try{if(m.getVariant()!=null&&m.getVariant().hasHullMod("lh_ship_of_legend"))return "lh_ship_of_legend";}catch(RuntimeException ignored){}
+  return null;
+ }
+ static void why(String reason){try{Global.getLogger(FleetCommandWorld.class).warn("Fleet Command: "+reason);}catch(Throwable ignored){}}
  /** Leaves a persistent, discoverable derelict where the ship was lost: the same pattern the legendary hull wrecks use. */
  public String spawnWreck(FleetCommand.Wreck w,FleetMemberAPI live){
   try{

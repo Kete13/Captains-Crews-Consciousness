@@ -84,6 +84,7 @@ public final class FleetRecovery{
   State s=new State(state());FleetCommand.ShipInfo si=f.info.remove(id);FleetMemberAPI snap=live.remove(id);
   if(si==null)return "";
   Random rng=rng(id);
+  if(si.captainId!=null||si.prot)warn("lost ship "+(name==null?si.name:name)+" of "+f.name+": hull "+si.hull+", variant "+si.variant+", protected "+si.prot+", captain "+si.captainName+", last seen "+f.lastLoc+".");
   if(si.prot){
    FleetCommand.Wreck w=new FleetCommand.Wreck();w.id="w"+s.st.nextWreck++;w.shipId=id;w.shipName=name==null?si.name:name;w.hull=si.hull;w.variant=si.variant;w.prot=true;
    w.fleetId=f.id;w.fleetName=f.name;w.locId=f.lastLoc;w.locName=f.lastLocName;w.x=f.lastX;w.y=f.lastY;w.day=now();
