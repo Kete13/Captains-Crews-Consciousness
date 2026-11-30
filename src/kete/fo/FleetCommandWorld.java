@@ -166,24 +166,26 @@ final class FleetCommandWorld implements FleetCommand.World{
  /** Leaves a persistent, discoverable derelict where the ship was lost: the same pattern the legendary hull wrecks use. */
  public String spawnWreck(FleetCommand.Wreck w,FleetMemberAPI live){
   try{
-   LocationAPI loc=location(w.locId);if(loc==null)return null;
+   LocationAPI loc=location(w.locId);if(loc==null){why("no location with id "+w.locId,w);return null;}
    ShipVariantAPI v=live!=null&&live.getVariant()!=null?live.getVariant().clone():(w.variant==null?null:Global.getSettings().getVariant(w.variant));
-   if(v==null)return null;
+   if(v==null){why("no variant for "+w.variant,w);return null;}
    legendaryhulls.ShipOfLegend.protect(v);
    ShipRecoverySpecial.PerShipData ship=new ShipRecoverySpecial.PerShipData(v,ShipRecoverySpecial.ShipCondition.AVERAGE,w.shipName,null,0f);
    ship.nameAlwaysKnown=true;
    DerelictShipEntityPlugin.DerelictShipData params=new DerelictShipEntityPlugin.DerelictShipData(ship,false);
    params.durationDays=Float.MAX_VALUE;
    SectorEntityToken e=BaseThemeGenerator.addSalvageEntity(new Random(w.id.hashCode()),loc,Entities.WRECK,Factions.NEUTRAL,params);
-   if(e==null)return null;
+   if(e==null){why("the game returned no entity",w);return null;}
    e.setLocation(w.x,w.y);e.setDiscoverable(true);e.removeTag(Tags.EXPIRES);e.addTag("kete_fc_wreck");
    if(w.hull!=null&&legendaryhulls.HeroCampaign.heroIndex(w.hull)>=0)e.addTag("lh_persistent_hero_wreck");
    ShipRecoverySpecial.ShipRecoverySpecialData special=new ShipRecoverySpecial.ShipRecoverySpecialData("The wreck of "+w.shipName+", lost by "+w.fleetName+", drifts here. Its beacon is still faintly active.");
    special.addShip(ship);special.storyPointRecovery=false;special.notNowOptionExits=true;
    Misc.setSalvageSpecial(e,special);
    return e.getId();
-  }catch(RuntimeException ex){return null;}
+  }catch(RuntimeException ex){why("exception "+ex,w);try{Global.getLogger(FleetCommandWorld.class).warn("Fleet Command: wreck exception",ex);}catch(Throwable ignored){}return null;}
  }
+ /** Says in the game log why a wreck could not be placed: this used to fail silently. */
+ static void why(String reason,FleetCommand.Wreck w){try{Global.getLogger(FleetCommandWorld.class).warn("Fleet Command: could not place the wreck of "+w.shipName+": "+reason);}catch(Throwable ignored){}}
  public String wreckStatus(String entityId){
   SectorEntityToken e=entityId==null?null:Global.getSector().getEntityById(entityId);
   if(e==null||e.isExpired()||e.getMemoryWithoutUpdate().getBoolean(DONE_KEY)){gone(entityId,e);return "gone";}

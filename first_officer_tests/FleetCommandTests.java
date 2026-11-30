@@ -307,6 +307,35 @@ public class FleetCommandTests extends BridgeCrewTests{
   // A failed wreck is recorded as lost and never offered.
   rsetup();wreckFails=true;a1=add("Hero");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,true,f,h);
   ok(FleetCommand.state().wrecks.get(0).state.equals(FleetRecovery.LOST)&&FleetRecovery.knownWrecks().isEmpty(),"if the game cannot place the wreck it is recorded as lost, not left half-made");
+  // A hero ship whose wreck could not be placed is tried again, and the player is told once it exists.
+  rsetup();wreckFails=true;a1=add("Hero");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,true,f,h);w=FleetCommand.state().wrecks.get(0);c=FleetCommand.state().captains.get(0);
+  ok(FleetRecovery.LOST.equals(w.state)&&w.entityId==null,"a failed protected wreck is recorded as lost");
+  int tries=w.spawnTries;FleetCommand.advance(1);ok(FleetRecovery.LOST.equals(w.state)&&w.spawnTries==tries+1&&w.entityId==null,"each day it is tried again while the game still refuses");
+  wreckFails=false;FleetCommand.advance(1);
+  ok(FleetRecovery.WRECK.equals(w.state)&&w.entityId!=null&&spawnedWrecks.size()==1,"once the game accepts it the wreck exists after all");
+  for(int i=0;i<25;i++)FleetCommand.advance(1);
+  ok(FleetRecovery.HOME.equals(c.state)&&w.knownDay>=0&&said(f,"Tracking codes for 1 unrecovered ship: Hero")&&FleetRecovery.knownWrecks().size()==1,"and the captain's return then reports it");
+  rsetup();wreckFails=true;a1=add("Hero");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,true,f,h);w=FleetCommand.state().wrecks.get(0);
+  for(int i=0;i<FleetRecovery.MAX_SPAWN_TRIES+4;i++)FleetCommand.advance(1);
+  ok(w.spawnTries==FleetRecovery.MAX_SPAWN_TRIES&&FleetRecovery.LOST.equals(w.state)&&spawnedWrecks.isEmpty(),"the retries stop after a few tries");
+  rsetup();wreckFails=true;a1=add("Plain");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,false,f,h);
+  ok(FleetCommand.state().wrecks.isEmpty(),"an ordinary ship never gets a wreck, so nothing is retried");
+  // Rescue: the captain tells you where the ship went down.
+  rsetup();a1=add("Hero");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,true,f,h);c=FleetCommand.state().captains.get(0);w=FleetCommand.state().wrecks.get(0);c.circumstance="pod";c.hideUntil=999f;
+  playerLoc="sys";playerX=10f;playerY=20f+100f;FleetCommand.advance(1);
+  ok(FleetRecovery.RESCUED.equals(c.state)&&w.knownDay>=0&&FleetRecovery.knownWrecks().size()==1,"rescuing the captain makes the wreck known (it used to wait for the captain to reach home)");
+  ok(said(f,"was picked up")&&said(f,"Tracking codes for 1 unrecovered ship: Hero at "),"and the rescue report carries the tracking codes");
+  float told=w.knownDay;int hist=f.history.size();for(int i=0;i<30;i++)FleetCommand.advance(1);
+  ok(w.knownDay==told&&f.history.size()==hist,"nothing is said twice");
+  // A captain rescued before this was fixed: the wreck is revealed the next day.
+  rsetup();a1=add("Hero");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,true,f,h);c=FleetCommand.state().captains.get(0);w=FleetCommand.state().wrecks.get(0);
+  c.state=FleetRecovery.RESCUED;c.returnedDay=FleetCommand.state().wrecks.get(0).day+1f;c.hideUntil=999f;c.knownDay=1f;
+  FleetCommand.advance(1);ok(w.knownDay>=0&&said(f,"has told you where the ship went down")&&said(f,"Tracking codes for 1"),"an earlier rescue with no marker is put right");
+  // Only ships lost before the captain was back are told of.
+  rsetup();a1=add("Hero");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,true,f,h);c=FleetCommand.state().captains.get(0);
+  for(int i=0;i<25;i++)FleetCommand.advance(1);
+  FleetCommand.Wreck later=new FleetCommand.Wreck();later.id="later";later.shipId="x";later.shipName="Later";later.fleetId=f.id;later.state=FleetRecovery.WRECK;later.entityId="entL";later.day=FleetCommand.state().wrecks.get(0).day+500f;later.locName="Elsewhere";FleetCommand.state().wrecks.add(later);wreckStates.put("entL","present");
+  FleetCommand.advance(1);ok(later.knownDay<0,"a ship lost after the captain returned is not revealed by that return");
   // Captain's own journey home with tracking codes.
   rsetup();a1=add("Hero");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,true,f,h);c=FleetCommand.state().captains.get(0);w=FleetCommand.state().wrecks.get(0);
   for(int i=0;i<7;i++)FleetCommand.advance(1);
