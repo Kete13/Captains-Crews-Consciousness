@@ -67,7 +67,7 @@ public final class FleetCommand {
   /** Link to the player as last assessed: connected, delayed or disconnected, and the one-way delay in days. */
   public String link=FleetComms.CONNECTED;public float delay,lastContact;
   /** The registry knows a fleet is lost at lostDay; the player learns at lostKnownDay (at once in contact, otherwise after a silence). */
-  public float lostDay=-1,lostKnownDay=-1;public boolean lostAnnounced;public String lostText;
+  public float lostDay=-1,lostKnownDay=-1;public boolean lostAnnounced,settled;public String lostText;
   /** Autonomous fleets (#83, #88): role is null for a prepaid, directed fleet. phase is "out", "home" or "rest"; purse is the fleet's own money. */
   public String role,baseId,baseName,phase;public float cut=FleetSettings.defaultCut(),purse,restUntil,earned,kept;public int trips;public boolean baseLost,standDown,noTargets;public Map<String,Float> avoid=new HashMap<String,Float>();
   public boolean auto(){return role!=null;}
@@ -266,6 +266,8 @@ public final class FleetCommand {
   float journeyDays(String locId,float x,float y);
   /** True for ships that must never be lost for good. */
   boolean protectedShip(FleetMemberAPI m);
+  /** True when this ship is now in the player's own fleet (a fleet that merged back is not a fleet that was destroyed). */
+  default boolean withPlayer(String shipId){return false;}
   /** A map token at the given spot, for the last-known marker. */
   com.fs.starfarer.api.campaign.SectorEntityToken markerAt(String locId,float x,float y);
   /** Takes the ships out of the player's fleet into a new campaign fleet carrying the id. Returns null if that failed. */
@@ -635,6 +637,7 @@ public final class FleetCommand {
   s.day+=days;
   for(Fleet f:new ArrayList<Fleet>(s.fleets)){
    if(f.active())tick(f,days);
+   if(LOST.equals(f.status)&&!f.settled)settleLost(f);
    if(LOST.equals(f.status)&&!f.lostAnnounced&&f.lostKnownDay>=0&&s.day+1e-4f>=f.lostKnownDay){
     f.lostAnnounced=true;deliverMessages(f);
     for(Order o:f.orders)if("pending".equals(o.status))o.status="void";
@@ -644,6 +647,29 @@ public final class FleetCommand {
   }
   FleetRecovery.advance();
   FleetCommandIntel.sync();
+ }
+ /** How long after a fleet was lost its remaining ships are still worked out (older losses are only marked as settled). */
+ static final float SETTLE_DAYS=60f;
+ /**
+  * A fleet that vanishes whole (every ship destroyed in one fight, so the game fleet is simply gone) never reported its
+  * remaining ships one by one. They are lost with it: each gets the usual loss rules (a wreck for a protected ship, a
+  * missing captain who may be found or come home), so a hero ship is not simply forgotten and its captain is not left
+  * unaccounted for (which made them leave your service). Done once; also catches fleets lost before this was done.
+  */
+ static void settleLost(Fleet f){
+  f.settled=true;
+  if(f.shipIds==null||f.shipIds.isEmpty())return;
+  if(f.lostDay>=0&&now()-f.lostDay>SETTLE_DAYS){world.warn("Fleet Command: "+f.name+" was lost long ago ("+(int)(now()-f.lostDay)+" days); its "+f.shipIds.size()+" remaining ship(s) are not worked out.");return;}
+  StringBuilder said=new StringBuilder();int n=0;
+  for(String id:new ArrayList<String>(f.shipIds)){
+   if(world.withPlayer(id))continue;
+   String name=f.shipNames==null?null:f.shipNames.get(id);
+   f.shipIds.remove(id);if(f.saleCargo!=null)f.saleCargo.remove(id);f.lostShips.put(id,name==null?"a ship":name);
+   String note=FleetRecovery.shipLost(f,id,name);n++;
+   if(!note.isEmpty())said.append(" ").append(name==null?"A ship":name).append(": ").append(note);
+  }
+  world.warn("Fleet Command: "+f.name+" was lost with "+n+" ship(s) still aboard; each is treated as lost where the fleet was last seen.");
+  note(f,"Lost with the fleet: "+n+" ship"+(n==1?"":"s")+"."+said);
  }
  static void markLost(Fleet f,String why){
   world.warn("Fleet Command: LOST "+f.name+" (id "+f.id+"): "+why+" Last seen "+(f.lastLocName==null?"unknown":f.lastLocName)+" at "+(int)f.lastX+","+(int)f.lastY+"; was "+f.status+(f.objType==null?"":" ("+f.objType+" "+f.objName+")")+"; ships left "+f.shipIds.size()+", lost "+f.lostShips.size()+".");

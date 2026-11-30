@@ -59,7 +59,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   public PersonAPI person(String id){return kept.get(id);}public void keepPerson(PersonAPI p){kept.put(p.getId(),p);}
   public boolean giveOfficer(String id){if(!berth)return false;given.add(id);return true;}
   public boolean playerNear(String loc,float x,float y,float range){if(loc==null||!loc.equals(playerLoc))return false;float dx=playerX-x,dy=playerY-y;return dx*dx+dy*dy<=range*range;}
-  public float journeyDays(String loc,float x,float y){return 10f;}public boolean protectedShip(FleetMemberAPI m){return protectedIds.contains(m.getId());}
+  public float journeyDays(String loc,float x,float y){return 10f;}public boolean withPlayer(String id){for(FleetMemberAPI m:player)if(id.equals(m.getId()))return true;return false;}public boolean protectedShip(FleetMemberAPI m){return protectedIds.contains(m.getId());}
   public FleetCommand.Place place(String id){if(id!=null&&id.startsWith("ent"))return new FleetCommand.Place(id,"Wreck site");if(id!=null&&id.startsWith("pos:"))return new FleetCommand.Place(id,"a last known position");for(FleetCommand.Place p:places)if(p.id.equals(id))return p;return null;}
   public boolean poiOpen(String id){return !dealtWith.contains(id);}
   public List<FleetCommand.Place> sweepSystems(){return systemList;}public FleetCommand.Place sweepPlace(String id){return "bad".equals(id)?null:new FleetCommand.Place("pos:"+id+":0:0",id);}public List<String> sweepTargets(String id){return new ArrayList<String>(sweepList);}public boolean tooFar(String id){return farIds.contains(id);}
@@ -134,7 +134,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   FleetCommand.advance(1);FleetCommand.advance(1);ok(k.active()&&k.missing==2,"two missed lookups do not end a fleet");
   hidden.clear();FleetCommand.advance(1);ok(k.active()&&k.missing==0,"finding it again resets the count");
   H kh=live.get(k.id);kh.alive=false;for(int i=0;i<FleetCommand.MISSING_LIMIT;i++)FleetCommand.advance(1);
-  ok(FleetCommand.LOST.equals(k.status)&&k.shipIds.contains(d1.id),"repeated misses mark it lost but keep its ship list for recovery");
+  ok(FleetCommand.LOST.equals(k.status)&&(k.shipIds.contains(d1.id)||k.lostShips.containsKey(d1.id)),"repeated misses mark it lost, and its ships are accounted for (still with you, or recorded as lost)");
  }
 
  static void reabsorb()throws Exception{
@@ -336,6 +336,25 @@ public class FleetCommandTests extends BridgeCrewTests{
   for(int i=0;i<25;i++)FleetCommand.advance(1);
   FleetCommand.Wreck later=new FleetCommand.Wreck();later.id="later";later.shipId="x";later.shipName="Later";later.fleetId=f.id;later.state=FleetRecovery.WRECK;later.entityId="entL";later.day=FleetCommand.state().wrecks.get(0).day+500f;later.locName="Elsewhere";FleetCommand.state().wrecks.add(later);wreckStates.put("entL","present");
   FleetCommand.advance(1);ok(later.knownDay<0,"a ship lost after the captain returned is not revealed by that return");
+  // A fleet that vanishes whole: its remaining ships are lost with it and are not forgotten.
+  rsetup();Man hA=add("Hero");Man pB=add("Plain");Man pC=add("Third");f=make(hA,pB,pC);h=live.get(f.id);protectedIds.add(hA.id);FleetCommand.advance(1);
+  h.alive=false;for(int i=0;i<FleetCommand.MISSING_LIMIT+1;i++)FleetCommand.advance(1);
+  ok(FleetCommand.LOST.equals(f.status)&&f.settled&&f.shipIds.isEmpty()&&f.lostShips.size()==3,"a fleet that vanishes whole has every ship recorded as lost");
+  ok(FleetCommand.state().wrecks.size()==1&&FleetRecovery.WRECK.equals(FleetCommand.state().wrecks.get(0).state)&&"Hero".equals(FleetCommand.state().wrecks.get(0).shipName),"its protected ship leaves a wreck");
+  ok(FleetCommand.state().captains.size()==3,"and every captained ship leaves a captain record, so nobody is unaccounted for");
+  int wr=FleetCommand.state().wrecks.size(),cp=FleetCommand.state().captains.size();for(int i=0;i<5;i++)FleetCommand.advance(1);
+  ok(FleetCommand.state().wrecks.size()==wr&&FleetCommand.state().captains.size()==cp,"settled once only");
+  // Ships that are back in your own fleet are never treated as lost with it.
+  rsetup();hA=add("Hero");pB=add("Plain");f=make(hA,pB);h=live.get(f.id);protectedIds.add(hA.id);FleetCommand.advance(1);
+  h.members.remove(hA.api);player.add(hA.api);h.alive=false;for(int i=0;i<FleetCommand.MISSING_LIMIT+1;i++)FleetCommand.advance(1);
+  ok(FleetCommand.state().wrecks.isEmpty()&&FleetCommand.state().captains.size()==1&&f.shipIds.contains(hA.id),"a ship now in your fleet is left alone when its old fleet is lost");
+  // A fleet lost before this was done (not settled, recently): settled on the next day.
+  rsetup();hA=add("Hero");pB=add("Plain");f=make(hA,pB);h=live.get(f.id);protectedIds.add(hA.id);FleetCommand.advance(1);
+  f.status=FleetCommand.LOST;f.lostDay=FleetCommand.state().day-5f;f.settled=false;FleetCommand.advance(1);
+  ok(f.settled&&FleetCommand.state().wrecks.size()==1&&FleetCommand.state().captains.size()==2,"a fleet already lost in an old save is settled on the next day");
+  rsetup();hA=add("Hero");pB=add("Plain");f=make(hA,pB);h=live.get(f.id);protectedIds.add(hA.id);FleetCommand.advance(1);
+  FleetCommand.state().day=300f;f.status=FleetCommand.LOST;f.lostDay=FleetCommand.state().day-200f;f.settled=false;FleetCommand.advance(1);
+  ok(f.settled&&FleetCommand.state().wrecks.isEmpty()&&FleetCommand.state().captains.isEmpty(),"a fleet lost long ago is only marked, not reworked");
   // Captain's own journey home with tracking codes.
   rsetup();a1=add("Hero");a2b=add("Other");f=make(a1,a2b);h=live.get(f.id);loseShip(a1,true,f,h);c=FleetCommand.state().captains.get(0);w=FleetCommand.state().wrecks.get(0);
   for(int i=0;i<7;i++)FleetCommand.advance(1);
