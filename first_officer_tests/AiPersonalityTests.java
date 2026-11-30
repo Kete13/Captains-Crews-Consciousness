@@ -453,7 +453,13 @@ public class AiPersonalityTests extends AiSubroutineTests {
   AiRecovery.holds=()->new ArrayList<com.fs.starfarer.api.campaign.CargoAPI>();
   ok(AiRecovery.consider(inLoot.api,"CSS A",loot2)&&!AiRecovery.consider(inLoot2.api,"CSS B",loot2)&&dropped.size()==1,"two captains with one portrait in the same battle drop one matrix between them");
   AiRecovery.holds=realHolds;
-  ok(read("src/kete/fo/PersonalityChipPlugin.java").contains("return absorbed;"),"a refused matrix stays in cargo (removed only when absorbed)");
+  ok(AiRecovery.refusal(sameFace)!=null&&AiRecovery.refusal("junk")!=null&&AiRecovery.refusal(null)!=null,"duplicate portraits and junk are refused");
+  String freshMatrix="{\"uid\":\"u_fresh_m\",\"name\":\"Newcomer\",\"portrait\":\"graphics/portraits/brand_new_face.png\",\"core\":\"gamma_core\",\"temp\":\"steady\"}";
+  int beforeCheck=AiPersonality.all().size();
+  ok(AiRecovery.refusal(freshMatrix)==null&&AiPersonality.all().size()==beforeCheck&&!AiRecovery.claimed().contains("u_fresh_m"),"asking whether a matrix would be accepted changes nothing");
+  ok(AiRecovery.absorb(freshMatrix)==null&&AiRecovery.refusal(freshMatrix)!=null,"once absorbed it is refused if offered again, so the plugin must remember it was absorbed");
+  String plug=read("src/kete/fo/PersonalityChipPlugin.java");
+  ok(plug.contains("absorbed||(info!=null&&AiRecovery.refusal(info.toString())==null)"),"removal is right whether the game asks before or after the click (a matrix that would be accepted, or one just absorbed)");
   // Invoking keeps the identity and carries no subroutines.
   Core mineCore=gamma("Plain");Ship ship=ship("recship",mineCore);
   ok(AiPersonality.invoke(got.id,ship.api)==null&&got.name.equals(mineCore.api.getNameString())&&got.portrait.equals(mineCore.portrait)&&got.temperament.equals(mineCore.personality),"invoking it on a compatible core keeps name, portrait and temperament");

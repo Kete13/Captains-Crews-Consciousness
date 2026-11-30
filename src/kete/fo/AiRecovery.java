@@ -123,15 +123,22 @@ public final class AiRecovery{
   @SuppressWarnings("unchecked") List<String> list=(List<String>)v;return list;
  }
  public static JSONObject parse(String data){try{return data==null?null:new JSONObject(data);}catch(Exception e){return null;}}
- /** Adds the matrix's personality to the roster once. Returns an error text, or null on success. */
- public static String absorb(String data){
+ /** Why this matrix cannot be absorbed, or null when it can. Changes nothing. */
+ public static String refusal(String data){
   JSONObject o=parse(data);if(o==null)return "This matrix is unreadable.";
   String uid=o.optString("uid",null),core=o.optString("core",null),name=o.optString("name","");
   if(uid==null||core==null||name.isEmpty())return "This matrix is unreadable.";
   if(AiPersonality.state()==null)return "No campaign is loaded.";
-  List<String> done=claimed();if(done.contains(uid))return name+" is already on your roster.";
+  if(claimed().contains(uid))return name+" is already on your roster.";
   String face=o.optString("portrait","");
   if(!face.isEmpty())for(AiPersonality.Person q:AiPersonality.all())if(face.equals(q.portrait))return "A personality with this portrait ("+q.name+") is already on your roster. This matrix can only be sold.";
+  return null;
+ }
+ /** Adds the matrix's personality to the roster once. Returns an error text, or null on success. */
+ public static String absorb(String data){
+  String why=refusal(data);if(why!=null)return why;
+  JSONObject o=parse(data);String uid=o.optString("uid",null),core=o.optString("core",null),name=o.optString("name","");
+  List<String> done=claimed();
   AiPersonality.Candidate c=new AiPersonality.Candidate();
   Set<String> taken=new HashSet<String>();for(AiPersonality.Person p:AiPersonality.all())taken.add(p.name);
   c.name=taken.contains(name)?AiPersonality.freshName(new Random(AiPersonality.seed(uid)),taken):name;
