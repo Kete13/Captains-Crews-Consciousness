@@ -29,11 +29,15 @@ public class PersonalityChipPlugin extends BaseSpecialItemPlugin{
    if(portrait.isEmpty())return;
    int texture=MatrixPortrait.texture(portrait,MatrixTint.forCore(info.optString("core","")));
    if(texture==0)return;
-   MatrixPortrait.draw(x,y,w,h,alphaMult,texture);
+   // The game draws the icon at its own size, centred in the slot: line up with that, not with the slot.
+   float[] box=MatrixPortrait.iconBox(x,y,w,h,iconSize());
+   MatrixPortrait.draw(box[0],box[1],box[2],box[3],alphaMult,texture);
    SpriteAPI front=Global.getSettings().getSprite("kete_icons","kete_matrix_front");
-   if(front!=null){front.setSize(w,h);front.setAlphaMult(alphaMult);front.render(x,y);}
+   if(front!=null){front.setSize(box[2],box[3]);front.setAlphaMult(alphaMult);front.render(box[0],box[1]);}
   }catch(Throwable t){MatrixPortrait.fail(t);}
  }
+ /** The icon's own size in pixels, or null if it cannot be read. */
+ static float[] iconSize(){try{SpriteAPI i=Global.getSettings().getSprite("kete_icons","kete_personality_chip");if(i!=null&&i.getWidth()>0&&i.getHeight()>0)return new float[]{i.getWidth(),i.getHeight()};}catch(Throwable t){}return null;}
  public boolean hasRightClickAction(){return true;}
  public boolean shouldRemoveOnRightClickAction(){return true;}
  public void performRightClickAction(){

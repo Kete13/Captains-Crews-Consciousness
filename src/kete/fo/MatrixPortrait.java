@@ -23,9 +23,16 @@ public final class MatrixPortrait {
  static final float[] WINDOW={421/1254f,100/1254f+0.03f, 1035/1254f,190/1254f+0.03f, 958/1254f,948/1254f+0.03f, 125/1254f,885/1254f+0.03f};
  /** How much of the portrait's own colour is removed, and how strongly it is blended. */
  static final float MONO=0.75f,STRENGTH=0.95f;
+ /** Softening of the portrait, in pixels of a 256 pixel portrait (scaled for other sizes): it sits behind the glass, not on it. */
+ static final float BLUR=2.5f;
  static final int GRID=8,MAX_TEXTURES=128;
 
  // ---- pure maths (tested) ------------------------------------------------------------------------
+ /** The box the icon really occupies: its own size centred in the slot, or the whole slot when its size is unknown. Returns {x, y, w, h}. */
+ public static float[] iconBox(float x,float y,float w,float h,float[] size){
+  if(size==null||size[0]<=0f||size[1]<=0f)return new float[]{x,y,w,h};
+  return new float[]{x+(w-size[0])/2f,y+(h-size[1])/2f,size[0],size[1]};
+ }
  /** Window corners in screen coordinates (y up) for an icon whose lower left corner is at x,y: tl, tr, br, bl as x,y pairs. */
  public static float[] corners(float x,float y,float w,float h){
   float[] c=new float[8];
@@ -35,14 +42,28 @@ public final class MatrixPortrait {
  static float smooth(float t){t=Math.max(0f,Math.min(1f,t));return t*t*(3f-2f*t);}
  /** Fade of the portrait's own edges: u across from the left, v down from the top, both 0 to 1. */
  public static float fade(float u,float v){return smooth(u/0.14f)*smooth((1f-u)/0.14f)*smooth(v/0.06f)*smooth((1f-v)/0.42f);}
- /** Bakes ARGB portrait pixels into premultiplied RGBA bytes for the screen blend: the drained, tinted colour times its fade. */
+ /** A separable Gaussian blur of one channel; sigma 0 or less returns it unchanged. */
+ public static float[] blur(float[] ch,int w,int h,float sigma){
+  if(sigma<=0.05f)return ch;
+  int r=Math.max(1,(int)Math.ceil(sigma*3f));float[] k=new float[r*2+1];float sum=0f;
+  for(int i=-r;i<=r;i++){k[i+r]=(float)Math.exp(-(i*i)/(2f*sigma*sigma));sum+=k[i+r];}
+  for(int i=0;i<k.length;i++)k[i]/=sum;
+  float[] tmp=new float[ch.length],out=new float[ch.length];
+  for(int j=0;j<h;j++)for(int i=0;i<w;i++){float v=0f;for(int d=-r;d<=r;d++)v+=ch[j*w+Math.max(0,Math.min(w-1,i+d))]*k[d+r];tmp[j*w+i]=v;}
+  for(int j=0;j<h;j++)for(int i=0;i<w;i++){float v=0f;for(int d=-r;d<=r;d++)v+=tmp[Math.max(0,Math.min(h-1,j+d))*w+i]*k[d+r];out[j*w+i]=v;}
+  return out;
+ }
+ /** Bakes ARGB portrait pixels into premultiplied RGBA bytes for the screen blend: the softened, drained, tinted colour times its fade. */
  public static byte[] bake(int[] argb,int w,int h,float[] tint){
   byte[] out=new byte[w*h*4];
+  float[][] ch=new float[4][w*h];
+  for(int i=0;i<w*h;i++){int p=argb[i];ch[0][i]=((p>>16)&255)/255f;ch[1][i]=((p>>8)&255)/255f;ch[2][i]=(p&255)/255f;ch[3][i]=((p>>>24)&255)/255f;}
+  float sigma=BLUR*w/256f;for(int k=0;k<4;k++)ch[k]=blur(ch[k],w,h,sigma);
   for(int j=0;j<h;j++)for(int i=0;i<w;i++){
-   int p=argb[j*w+i];float a=((p>>>24)&255)/255f*fade((i+0.5f)/w,(j+0.5f)/h)*STRENGTH;
-   float r=((p>>16)&255)/255f,g=((p>>8)&255)/255f,b=(p&255)/255f,gray=(r+g+b)/3f;
+   int q=j*w+i;float a=ch[3][q]*fade((i+0.5f)/w,(j+0.5f)/h)*STRENGTH;
+   float r=ch[0][q],g=ch[1][q],b=ch[2][q],gray=(r+g+b)/3f;
    float[] c={(1f-MONO)*r+MONO*gray,(1f-MONO)*g+MONO*gray,(1f-MONO)*b+MONO*gray};
-   int o=(j*w+i)*4;
+   int o=q*4;
    for(int k=0;k<3;k++)out[o+k]=(byte)Math.round(Math.max(0f,Math.min(1f,c[k]*tint[k]*tint[3]))*a*255f);
    out[o+3]=(byte)255;
   }

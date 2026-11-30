@@ -27,6 +27,14 @@ public class MatrixLookTests extends BridgeCrewTests {
   close(MatrixPortrait.fade(0f,0.5f),0f,"nothing at the left edge");close(MatrixPortrait.fade(0.5f,0f),0f,"nothing at the top edge");
   close(MatrixPortrait.fade(0.5f,0.2f),1f,"full strength in the upper middle");
   ok(MatrixPortrait.fade(0.5f,0.9f)<0.2f&&MatrixPortrait.fade(0.5f,0.7f)>MatrixPortrait.fade(0.5f,0.9f),"the bottom dissolves gradually, with no hard cut");
+  // --- the icon box: the icon is drawn at its own size, centred in the slot
+  float[] bx=MatrixPortrait.iconBox(100f,200f,100f,100f,new float[]{96f,96f});close(bx[0],102f,"centred across");close(bx[1],202f,"centred up");close(bx[2],96f,"the icon's own width");
+  float[] fallback=MatrixPortrait.iconBox(100f,200f,100f,80f,null);ok(fallback[2]==100f&&fallback[3]==80f&&fallback[0]==100f,"an unknown icon size falls back to the slot");
+  // --- softening
+  int bn=32;float[] edge=new float[bn*bn];for(int j=0;j<bn;j++)for(int i=0;i<bn;i++)edge[j*bn+i]=i<bn/2?0f:1f;
+  float[] soft=MatrixPortrait.blur(edge,bn,bn,2.5f);float[] flat=new float[bn*bn];Arrays.fill(flat,0.5f);float[] flatSoft=MatrixPortrait.blur(flat,bn,bn,2.5f);
+  ok(soft[10*bn+bn/2-1]>0f&&soft[10*bn+bn/2]<1f&&soft[10*bn+bn/2-1]<soft[10*bn+bn/2],"a hard edge is softened but keeps its direction");
+  close(flatSoft[7*bn+9],0.5f,"a flat area is unchanged");ok(MatrixPortrait.blur(edge,bn,bn,0f)==edge,"no blur leaves the channel as it was");
   // --- baking
   int n=32;int[] blue=new int[n*n],clear=new int[n*n];Arrays.fill(blue,0xFF0000FF);
   byte[] b=MatrixPortrait.bake(blue,n,n,new float[]{1f,1f,1f,1.35f});
@@ -76,9 +84,9 @@ public class MatrixLookTests extends BridgeCrewTests {
   String csv=new String(Files.readAllBytes(Paths.get("data/config/LunaSettings.csv")),"UTF-8");
   for(String id:new String[]{"kete_matrix_tintGamma,Gamma core colour,Color,#FF4036","kete_matrix_tintBeta,Beta core colour,Color,#80C7FF","kete_matrix_tintAlpha,Alpha core colour,Color,#FFE03B","kete_matrix_autoTint,"})ok(csv.contains(id),"option present: "+id);
   for(String f:new String[]{"neural_network_matrix.png","neural_network_matrix_front.png"}){
-   BufferedImage im=javax.imageio.ImageIO.read(Paths.get("graphics/notablecrews/icons/"+f).toFile());ok(im.getWidth()==256&&im.getHeight()==256&&im.getColorModel().hasAlpha(),f+" is a 256 pixel image with transparency");}
+   BufferedImage im=javax.imageio.ImageIO.read(Paths.get("graphics/notablecrews/icons/"+f).toFile());ok(im.getWidth()==96&&im.getHeight()==96&&im.getColorModel().hasAlpha(),f+" is a 96 pixel image with transparency, small enough for a cargo slot");}
   BufferedImage opal=javax.imageio.ImageIO.read(Paths.get("graphics/notablecrews/icons/neural_network_matrix.png").toFile()),front=javax.imageio.ImageIO.read(Paths.get("graphics/notablecrews/icons/neural_network_matrix_front.png").toFile());
-  ok((opal.getRGB(2,2)>>>24)==0&&(front.getRGB(128,70)>>>24)<40,"the opal has a transparent background, and the front overlay is clear over the window");
+  ok((opal.getRGB(1,1)>>>24)==0&&(front.getRGB(48,26)>>>24)<40,"the opal has a transparent background, and the front overlay is clear over the window");
   System.out.println("PASS: "+checks+" matrix look checks");
  }
 }
