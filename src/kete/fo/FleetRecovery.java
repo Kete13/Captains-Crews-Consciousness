@@ -20,7 +20,7 @@ public final class FleetRecovery{
  public static final float SURVIVE=.8f,HIDE_MIN=3f,HIDE_MAX=6f,RESCUE_RANGE=300f,DETECT_POD=2500f,DETECT_DAMAGED=4000f,DETECT_SHELTER=6000f;
  /** Live ships seen this session, so a loss can use the real variant. After a reload the stored variant id is used instead. */
  static final Map<String,FleetMemberAPI> live=new HashMap<String,FleetMemberAPI>();
- static void reset(){live.clear();}
+ static void reset(){live.clear();dumped=false;}
 
  static FleetCommand.World world(){return FleetCommand.world;}
  /** Writes to the game log without ever failing (there is no game in the tests). */
@@ -109,15 +109,24 @@ public final class FleetRecovery{
  /** Daily upkeep of wrecks and captains, whether or not the player knows about them. */
  static void advance(){
   State s=new State(state());float t=now();
+  if(!dumped){dumped=true;dump(s.st);}
   for(FleetCommand.Wreck w:s.st.wrecks)syncWreck(w,t);
   for(FleetCommand.Captain c:s.st.captains)tickCaptain(c,t);
+ }
+ static boolean dumped;
+ /** Writes every wreck and captain record to the game log once per session, so a missing marker can be traced from the log alone. */
+ static void dump(FleetCommand.State st){
+  warn("records at load: "+st.wrecks.size()+" wreck(s), "+st.captains.size()+" captain(s).");
+  for(FleetCommand.Wreck w:st.wrecks)warn("wreck "+w.shipName+" ("+w.hull+") of "+w.fleetName+": state "+w.state+", entity "+w.entityId+", location "+w.locId+" ("+w.locName+") at "+(int)w.x+","+(int)w.y+", lost day "+w.day+", known day "+w.knownDay+", protected "+w.prot+", spawn tries "+w.spawnTries+".");
+  for(FleetCommand.Captain c:st.captains)warn("captain "+c.name+" of "+c.fleetName+" (ship "+c.shipName+"): state "+c.state+", location "+c.locId+", lost day "+c.day+", known day "+c.knownDay+", returned day "+c.returnedDay+", protected "+c.prot+".");
  }
  static final int MAX_SPAWN_TRIES=5;
  /** A protected ship's wreck that could not be placed is tried again each day, a few times, so a hero ship is never lost to one failure. */
  static void retrySpawn(FleetCommand.Wreck w){
   if(w.spawnTries>=MAX_SPAWN_TRIES)return;
   w.spawnTries++;
-  String id=w.locId==null?null:world().spawnWreck(w,live.get(w.shipId));
+  if(w.locId==null){warn("cannot place the wreck of "+w.shipName+": the fleet's position was never recorded (try "+w.spawnTries+").");return;}
+  String id=world().spawnWreck(w,live.get(w.shipId));
   if(id!=null){w.entityId=id;w.state=WRECK;warn("the wreck of "+w.shipName+" was placed on try "+w.spawnTries+".");}
   else if(w.spawnTries>=MAX_SPAWN_TRIES)warn("giving up on placing the wreck of "+w.shipName+" after "+w.spawnTries+" tries (location "+w.locId+").");
  }
