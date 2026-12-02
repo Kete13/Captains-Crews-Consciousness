@@ -1,4 +1,8 @@
 {
+  "builtInMods": [
+    "lh_nt_red_viper",
+    "lh_ship_of_legend"
+  ],
   "baseHullId": "ccc_nt_valeria_dominator_frame",
   "skinHullId": "ccc_nt_valeria_dominator",
   "hullName": "Gilded Viper Dominator",

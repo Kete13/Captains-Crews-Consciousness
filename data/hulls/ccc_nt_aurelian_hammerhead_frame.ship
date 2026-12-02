@@ -274,7 +274,7 @@
     }
   ],
   "height": 177,
-  "hullId": "ccc_nt_cassian_hammerhead_frame",
+  "hullId": "ccc_nt_aurelian_hammerhead_frame",
   "hullName": "Black Baron Hammerhead",
   "hullSize": "DESTROYER",
   "shieldCenter": [
@@ -282,7 +282,7 @@
     -2.549
   ],
   "shieldRadius": 120,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_cassian_hammerhead.png",
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_aurelian_hammerhead.png",
   "style": "MIDLINE",
   "viewOffset": 0,
   "weaponSlots": [

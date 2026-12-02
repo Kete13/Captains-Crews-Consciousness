@@ -333,7 +333,7 @@
     }
   ],
   "height": 210,
-  "hullId": "ccc_nt_cassian_eagle_frame",
+  "hullId": "ccc_nt_aurelian_eagle_frame",
   "hullName": "Iron Baron Eagle",
   "hullSize": "CRUISER",
   "shieldCenter": [
@@ -341,7 +341,7 @@
     -0.652
   ],
   "shieldRadius": 155,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_cassian_eagle.png",
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_aurelian_eagle.png",
   "style": "MIDLINE",
   "viewOffset": 0,
   "weaponSlots": [

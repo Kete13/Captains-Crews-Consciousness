@@ -241,8 +241,8 @@ def main():
                 textures.append(dict(id=ident,type='ship',frame='',magnitude='1',map=kind,path=str(LIGHTS/(e['hullId']+'_'+kind+'.png'))))
         descriptions.append(dict(id=e['hullId'],type='SHIP',text1='A bespoke '+e['baseHull']+' refit of the Ninth Throne pirate court. '+
             ('Swept armour and gilded serpent heraldry mark Valeria\'s influence.' if e['key'].startswith('valeria') else
-             'Stepped ivory bastions and military heraldry mark Cassian\'s influence.' if e['key'].startswith('cassian') else
-             'Blade armour and reinforced ivory bastions unite Valeria and Cassian\'s ambitions.')))
+             'Stepped ivory bastions and military heraldry mark Aurelian\'s influence.' if e['key'].startswith('aurelian') else
+             'Blade armour and reinforced ivory bastions unite Valeria and Aurelian\'s ambitions.')))
         manifest.append(dict(key=e['key'],baseHull=e['baseHull'],hullId=e['hullId'],frameId=e['frameId'],
             paintjobId=e['paintjobId'],variantId=e['hullId']+'_Hull',size=list(image.size),scale=scale,
             customSource=e['customSource'],customSHA256=sha(ROOT/hull['spriteName']),

@@ -18,6 +18,7 @@ public class HeroOwnership extends BaseCampaignEventListener implements ShipReco
         if (member==null || member.getHullSpec()==null) return;
         int i=HeroCampaign.heroIndex(member.getHullSpec().getHullId());
         if (i>=0) {ShipOfLegend.protect(member.getVariant());claimed().add(HeroCampaign.HERO[i]);}
+        else if (NinthThroneShips.isShip(member.getHullSpec().getHullId())) ShipOfLegend.protect(member.getVariant());
     }
     public void reportShipsRecovered(List<FleetMemberAPI> ships,InteractionDialogAPI dialog) {
         for (FleetMemberAPI member:ships){mark(member);int i=HeroCampaign.heroIndex(member.getHullSpec().getHullId());if(i>=0)LegendRecruitment.discover(i);}

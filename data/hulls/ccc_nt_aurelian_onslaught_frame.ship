@@ -383,7 +383,7 @@
     }
   ],
   "height": 373,
-  "hullId": "ccc_nt_cassian_onslaught_frame",
+  "hullId": "ccc_nt_aurelian_onslaught_frame",
   "hullName": "Royal Onslaught",
   "hullSize": "CAPITAL_SHIP",
   "shieldCenter": [
@@ -391,7 +391,7 @@
     -0.0
   ],
   "shieldRadius": 240,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_cassian_onslaught.png",
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_aurelian_onslaught.png",
   "style": "LOW_TECH",
   "viewOffset": 200,
   "weaponSlots": [

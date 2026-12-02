@@ -180,13 +180,13 @@
     ]
   },
   {
-    "key": "cassian_hammerhead",
+    "key": "aurelian_hammerhead",
     "baseHull": "hammerhead",
     "hullName": "Black Baron Hammerhead",
-    "hullId": "ccc_nt_cassian_hammerhead",
-    "frameId": "ccc_nt_cassian_hammerhead_frame",
-    "paintjobId": "ccc_nt_cassian_hammerhead_paintjob",
-    "customSource": "assets/concepts/ninth_throne/custom_hulls/stage1_cassian_hammerhead.png",
+    "hullId": "ccc_nt_aurelian_hammerhead",
+    "frameId": "ccc_nt_aurelian_hammerhead_frame",
+    "paintjobId": "ccc_nt_aurelian_hammerhead_paintjob",
+    "customSource": "assets/concepts/ninth_throne/custom_hulls/stage1_aurelian_hammerhead.png",
     "paintjobSource": "assets/concepts/ninth_throne/stage1_hammerhead.png",
     "controls": [
       [
@@ -598,13 +598,13 @@
     ]
   },
   {
-    "key": "cassian_eagle",
+    "key": "aurelian_eagle",
     "baseHull": "eagle",
     "hullName": "Iron Baron Eagle",
-    "hullId": "ccc_nt_cassian_eagle",
-    "frameId": "ccc_nt_cassian_eagle_frame",
-    "paintjobId": "ccc_nt_cassian_eagle_paintjob",
-    "customSource": "assets/concepts/ninth_throne/custom_hulls/detailed/stage2_cassian_eagle_detailed.png",
+    "hullId": "ccc_nt_aurelian_eagle",
+    "frameId": "ccc_nt_aurelian_eagle_frame",
+    "paintjobId": "ccc_nt_aurelian_eagle_paintjob",
+    "customSource": "assets/concepts/ninth_throne/custom_hulls/detailed/stage2_aurelian_eagle_detailed.png",
     "paintjobSource": "assets/concepts/ninth_throne/stage2_eagle.png",
     "controls": [
       [
@@ -1318,13 +1318,13 @@
     "areaFilteredCustom": true
   },
   {
-    "key": "cassian_onslaught",
+    "key": "aurelian_onslaught",
     "baseHull": "onslaught",
     "hullName": "Royal Onslaught",
-    "hullId": "ccc_nt_cassian_onslaught",
-    "frameId": "ccc_nt_cassian_onslaught_frame",
-    "paintjobId": "ccc_nt_cassian_onslaught_paintjob",
-    "customSource": "assets/concepts/ninth_throne/custom_hulls/detailed/stage3_cassian_onslaught_detailed.png",
+    "hullId": "ccc_nt_aurelian_onslaught",
+    "frameId": "ccc_nt_aurelian_onslaught_frame",
+    "paintjobId": "ccc_nt_aurelian_onslaught_paintjob",
+    "customSource": "assets/concepts/ninth_throne/custom_hulls/detailed/stage3_aurelian_onslaught_detailed.png",
     "paintjobSource": "assets/concepts/ninth_throne/stage3_onslaught.png",
     "controls": [
       [

@@ -180,7 +180,7 @@ final class FleetCommandWorld implements FleetCommand.World{
    String v=m.getVariant().getHullVariantId();
    if(v!=null){int cut=v.lastIndexOf('_');while(cut>0){ids.add(v.substring(0,cut));cut=v.lastIndexOf('_',cut-1);}}
   }
-  for(String id:ids)if(id!=null&&legendaryhulls.HeroCampaign.heroIndex(id)>=0)return id;
+  for(String id:ids)if(id!=null&&legendaryhulls.HeroCampaign.isHeroHull(id))return id;
   try{if(m.getVariant()!=null&&m.getVariant().hasHullMod("lh_ship_of_legend"))return "lh_ship_of_legend";}catch(RuntimeException ignored){}
   return null;
  }
@@ -199,7 +199,7 @@ final class FleetCommandWorld implements FleetCommand.World{
    SectorEntityToken e=BaseThemeGenerator.addSalvageEntity(new Random(w.id.hashCode()),loc,Entities.WRECK,Factions.NEUTRAL,params);
    if(e==null){why("the game returned no entity",w);return null;}
    e.setLocation(w.x,w.y);e.setDiscoverable(true);e.removeTag(Tags.EXPIRES);e.addTag("kete_fc_wreck");
-   if(w.hull!=null&&legendaryhulls.HeroCampaign.heroIndex(w.hull)>=0)e.addTag("lh_persistent_hero_wreck");
+   if(w.hull!=null&&legendaryhulls.HeroCampaign.isHeroHull(w.hull))e.addTag("lh_persistent_hero_wreck");
    ShipRecoverySpecial.ShipRecoverySpecialData special=new ShipRecoverySpecial.ShipRecoverySpecialData("The wreck of "+w.shipName+", lost by "+w.fleetName+", drifts here. Its beacon is still faintly active.");
    special.addShip(ship);special.storyPointRecovery=false;special.notNowOptionExits=true;
    Misc.setSalvageSpecial(e,special);

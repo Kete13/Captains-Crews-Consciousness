@@ -1,4 +1,8 @@
 {
+  "builtInMods": [
+    "lh_nt_red_viper",
+    "lh_ship_of_legend"
+  ],
   "baseHullId": "ccc_nt_valeria_retribution_frame",
   "skinHullId": "ccc_nt_valeria_retribution",
   "hullName": "Royal Retribution",

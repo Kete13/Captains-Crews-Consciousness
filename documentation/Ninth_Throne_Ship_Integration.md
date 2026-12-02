@@ -1,7 +1,7 @@
 # Ninth Throne ships and liveries
 
 Seven custom hulls and seven cosmetic vanilla-hull liveries are prepared for the
-approved Valeria/Cassian progression. Story recruitment, upgrade missions, Jack
+approved Valeria/Aurelian progression. Story recruitment, upgrade missions, Jack
 and Jill's crew roles and succession are still separate implementation work.
 
 ## Native-size corrections after visual review
@@ -29,11 +29,11 @@ skins. In-game acceptance is still pending.
 | Captain / stage | Custom skin ID | Donor hull |
 | --- | --- | --- |
 | Valeria, initial | ccc_nt_valeria_enforcer | enforcer |
-| Cassian, initial | ccc_nt_cassian_hammerhead | hammerhead |
+| Aurelian, initial | ccc_nt_aurelian_hammerhead | hammerhead |
 | Valeria, first upgrade | ccc_nt_valeria_dominator | dominator |
-| Cassian, first upgrade | ccc_nt_cassian_eagle | eagle |
+| Aurelian, first upgrade | ccc_nt_aurelian_eagle | eagle |
 | Valeria, shared progression | ccc_nt_valeria_retribution | retribution |
-| Cassian, shared progression | ccc_nt_cassian_onslaught | onslaught |
+| Aurelian, shared progression | ccc_nt_aurelian_onslaught | onslaught |
 | Joint final command | ccc_nt_joint_invictus | invictus |
 
 Each skin has a private `_frame` hull and a refit-ready `_Hull` variant. Its

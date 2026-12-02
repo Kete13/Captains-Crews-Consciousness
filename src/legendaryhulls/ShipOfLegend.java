@@ -9,7 +9,7 @@ import com.fs.starfarer.api.impl.campaign.ids.Tags;
 public class ShipOfLegend extends BaseHullMod {
     public static void protect(ShipVariantAPI variant) {
         if (variant!=null && variant.getHullSpec()!=null
-            && HeroCampaign.heroIndex(variant.getHullSpec().getHullId())>=0)
+            && HeroCampaign.isHeroHull(variant.getHullSpec().getHullId()))
             variant.addTag(Tags.VARIANT_ALWAYS_RECOVERABLE);
     }
     public boolean isApplicableToShip(ShipAPI ship) { return false; }

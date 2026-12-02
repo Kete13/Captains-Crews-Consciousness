@@ -25,6 +25,11 @@ public class HeroCampaign implements EveryFrameScript {
         for(int i=0;i<HERO.length;i++) if(HERO[i].equals(hull)) return i;
         return -1;
     }
+    /** Any hull that gets hero protection (recovery, persistent wrecks), including the Ninth Throne
+     * hulls, which are not roster captains and therefore have no captain index. */
+    public static boolean isHeroHull(String hull) {
+        return heroIndex(hull)>=0 || NinthThroneShips.isShip(hull);
+    }
     public boolean isDone(){return false;}
     public boolean runWhilePaused(){return true;}
     private void recordPlayerFleet() {
@@ -44,7 +49,7 @@ public class HeroCampaign implements EveryFrameScript {
             for(CustomCampaignEntityAPI entity:entities) {
                 if(!(entity.getCustomPlugin() instanceof DerelictShipEntityPlugin)) continue;
                 DerelictShipData wreck=((DerelictShipEntityPlugin)entity.getCustomPlugin()).getData();
-                if(wreck.ship!=null && wreck.ship.getVariant()!=null && heroIndex(wreck.ship.getVariant().getHullSpec().getHullId())>=0) {
+                if(wreck.ship!=null && wreck.ship.getVariant()!=null && isHeroHull(wreck.ship.getVariant().getHullSpec().getHullId())) {
                     wreck.durationDays=Float.MAX_VALUE;
                     entity.removeTag(Tags.EXPIRES);
                 }

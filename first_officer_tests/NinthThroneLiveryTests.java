@@ -52,10 +52,10 @@ public class NinthThroneLiveryTests {
         HeroLiveries.onGameLoad();
         check(MagicPaintjobManager.calls==0,"vanilla hull and market stock cannot unlock the set");
         active.add(HeroLiveryTests.ship("ccc_nt_valeria_enforcer"));
-        stored.add(HeroLiveryTests.ship("ccc_nt_cassian_eagle_default_D"));
+        stored.add(HeroLiveryTests.ship("ccc_nt_aurelian_eagle_default_D"));
         HeroLiveries.syncUnlocks();
         check(MagicPaintjobManager.unlocked.contains("ccc_nt_valeria_enforcer_paintjob"),"fleet acquisition unlocks correct livery");
-        check(MagicPaintjobManager.unlocked.contains("ccc_nt_cassian_eagle_paintjob"),"stored D-hull catches up");
+        check(MagicPaintjobManager.unlocked.contains("ccc_nt_aurelian_eagle_paintjob"),"stored D-hull catches up");
         check(MagicPaintjobManager.calls==2,"no unrelated stage unlocked");
         active.clear();stored.clear();HeroLiveries.onGameLoad();HeroLiveries.syncUnlocks();
         check(MagicPaintjobManager.calls==2,"sale/loss and reload preserve unlocks without duplicate calls");

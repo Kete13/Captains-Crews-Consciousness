@@ -1,4 +1,9 @@
 {
+  "builtInMods": [
+    "lh_nt_red_viper",
+    "lh_nt_black_baron",
+    "lh_ship_of_legend"
+  ],
   "baseHullId": "ccc_nt_joint_invictus_frame",
   "skinHullId": "ccc_nt_joint_invictus",
   "hullName": "Royal Invictus",

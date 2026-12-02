@@ -4,13 +4,13 @@ Status: approved narrative direction and portrait appearances; design only, not 
 
 ## Core premise
 
-Valeria “The Red Viper” and Cassian “The Black Baron” begin as separately recruitable pirate captains who believe they deserve royalty. Their ambitions eventually converge on joint command of the Invictus **The Ninth Throne**.
+Valeria “The Red Viper” and Aurelian “The Black Baron” begin as separately recruitable pirate captains who believe they deserve royalty. Their ambitions eventually converge on joint command of the Invictus **The Ninth Throne**.
 
 Their first mates are the human connection behind that alliance:
 - **Jill** serves Valeria and eventually inherits command of the Retribution.
-- **Jack** serves Cassian and eventually inherits command of the Onslaught.
+- **Jack** serves Aurelian and eventually inherits command of the Onslaught.
 
-Jack and Jill join as command crew after their respective captain's first ship upgrade. They become captains when Valeria and Cassian complete their final progression and move together onto the Invictus.
+Jack and Jill join as command crew after their respective captain's first ship upgrade. They become captains when Valeria and Aurelian complete their final progression and move together onto the Invictus.
 
 ## Character relationships
 
@@ -22,23 +22,146 @@ The exact disastrous job, their previous ship, who owes whom, and any romantic r
 
 ## Progression and narrative beats
 
-| Stage | Valeria / Jill | Cassian / Jack | Shared story |
+| Stage | Valeria / Jill | Aurelian / Jack | Shared story |
 | --- | --- | --- | --- |
-| Initial recruitment | Valeria commands her Enforcer | Cassian commands his Hammerhead | Captains can be recruited independently; no first mate yet |
-| First upgrade | Valeria moves to Dominator, The Gilded Viper; Jill joins as command crew | Cassian moves to Eagle, The Iron Baron; Jack joins as command crew | First-mate conversations mention a useful contact aboard another pirate ship |
-| Both recruited | Jill recognises Jack in the fleet | Jack recognises Jill in the fleet | Their reunion creates the introduction between Valeria and Cassian |
-| Shared royal progression | Valeria gains the Retribution, the Queen's ship | Cassian gains the Onslaught, the King's ship | Both main captains are required for these third-stage progressions; Jack and Jill manage practical cooperation |
-| Final progression | Valeria joins Cassian aboard the Invictus; Jill becomes Retribution captain | Cassian joins Valeria aboard the Invictus; Jack becomes Onslaught captain | The Ninth Throne becomes the joint flagship; the former first mates receive their own commands |
+| Initial recruitment | Valeria commands her Enforcer | Aurelian commands his Hammerhead | Captains can be recruited independently; no first mate yet |
+| First upgrade | Valeria moves to Dominator, The Gilded Viper; Jill joins as command crew | Aurelian moves to Eagle, The Iron Baron; Jack joins as command crew | First-mate conversations mention a useful contact aboard another pirate ship |
+| Both recruited | Jill recognises Jack in the fleet | Jack recognises Jill in the fleet | Their reunion creates the introduction between Valeria and Aurelian |
+| Shared royal progression | Valeria gains the Retribution, the Queen's ship | Aurelian gains the Onslaught, the King's ship | Both main captains are required for these third-stage progressions; Jack and Jill manage practical cooperation |
+| Final progression | Jill becomes Retribution captain when the mission starts; Valeria leaves with Aurelian | Jack becomes Onslaught captain when the mission starts; Aurelian leaves with Valeria | After 30 days the combined captain returns aboard The Ninth Throne; the former first mates already hold their own commands |
 
 The first-mate arrival is tied to each captain's own first upgrade, not to recruiting both captains. The shared third-stage and final progressions require both main captains.
+
+## Recruitment (decided)
+
+- Valeria and Aurelian are recruited from **pirate-owned markets or any low-stability market**.
+- Each captain has a **1 in 5 chance** of appearing at an eligible market, as one in five eligible market/month combinations, rolled independently for each captain (the existing notable-captain convention).
+- "Low stability" means **stability 4 or below**.
+- Once a captain is hired, they no longer roll. A declined offer follows the existing notable-captain rules.
+
+## Jack and Jill as command crew (decided)
+
+Jack and Jill serve as **military-role command crew** (assumed to be the existing Command and Tactics department). They have no special or signature ability and use the standard command crew rules for that role.
+
+## Upgrade triggers and cost (decided)
+
+All four upgrades use the **standard hero upgrade mission flow** (`documentation/Hero_Upgrade_Missions.md`): a 45–75-day roster service period per stage, a portrait conversation naming the donor hull, the donor ship plus a 30-day absence as the only cost, and collection at the nearest safe market.
+
+The only additional requirements are the Jack and Jill gates:
+- **Stage 2 (Dominator / Eagle):** standard, per captain. Jill or Jack joins as command crew when the ship is collected.
+- **Stage 3 (Retribution / Onslaught):** the service timer starts only after both captains are recruited, both have finished stage 2, and the Jack and Jill reunion has happened. This follows the precedent of Octavian's timer, which waits for Chen and Mercer.
+- **Stage 4 (Invictus):** the timer starts only after both captains have finished stage 3. It takes one Invictus donor.
+
+## Final upgrade handover (decided)
+
+The final stage is a single joint mission, and the handover happens when it **starts**, not when it is collected:
+
+1. Once the stage 4 offer is open and the player has the cost (an Invictus donor), the player initiates the mission in the standard way and confirms the donor.
+2. **On confirmation**, Jack and Jill are removed from command crew. Jill's captain identity takes command of the Retribution and Jack's captain identity takes command of the Onslaught, replacing Valeria and Aurelian. Their portraits switch to the captain versions. The two ships stay in the fleet.
+3. Valeria and Aurelian leave together for the standard **30-day** absence, as a single combined captain.
+4. After 30 days, the combined captain contacts the player in the standard way, naming the nearest safe market. Collecting the ship there adds the Invictus *The Ninth Throne* to the fleet, commanded by the combined Valeria-and-Aurelian captain.
+
+Jack and Jill keep their names and history through the switch from command crew to captain.
+
+## Officer slots (decided)
+
+All Ninth Throne captains are treated like every other hero captain in the mod: **each creates its own officer slot when it joins** (see `Issue_62_AI_Personalities.md` and the officer-cap rules in `Playtest_Checklist_0.25.0.md`). No free regular slot is ever needed.
+
+| Point | Hero captains | Slots added |
+| --- | --- | --- |
+| Valeria recruited | Valeria | +1 |
+| Aurelian recruited | Aurelian | +1 |
+| Jack and Jill join as command crew | (command crew, not captains) | none |
+| Stage 4 confirmed | Jill and Jack become captains; Valeria and Aurelian leave as the combined captain | +1 each for Jill and Jack |
+| Invictus collected | Combined Valeria-and-Aurelian captain | one slot, carried by the combined captain |
+
+Under the mod's existing one-slot-per-notable-captain rule, the arc ends with three hero captains and three hero slots. While the combined captain is away, that slot stays reserved, as with any upgrade absence.
+
+Jill and Jack's promotion **ignores the "Notable captain limit" setting**. They replace departing captains rather than being new recruits, so stage 4 is never blocked by the cap.
+
+## Personalities (decided)
+
+| Character | Combat personality |
+| --- | --- |
+| Valeria | Reckless |
+| Aurelian | Cautious |
+| Combined captain | Steady |
+| Jack (captain) | Steady |
+| Jill (captain) | Aggressive |
+
+Ability scale (decided): Valeria and Aurelian have a **minor** signature (single stat, like the mod's 5–15% signatures). The combined captain has a **substantial** one (once-per-battle or aura tier). Jack and Jill have **good, pragmatic** signatures as captains.
+
+## Reunion (decided)
+
+Once both first mates are aboard, Jack and Jill **initiate a dialogue with the player**. In it they talk to each other and to Valeria and Aurelian, which introduces the two captains.
+
+## Presence rule (decided)
+
+The arc only progresses when **all required parties are present** in the player's fleet: not away on an upgrade, dismissed, assigned to Fleet Command or dead. Service timers pause and offers stay closed while anyone required is missing, and resume when they return. Required parties are **captains and crew only**; ships are not required:
+- Reunion and stage 3: Valeria, Aurelian, Jill and Jack.
+- Stage 4: Valeria, Aurelian, Jill and Jack.
+
+If a required party is permanently lost, the arc stops at its current stage.
+
+If the Retribution or Onslaught is missing when stage 4 is confirmed, Jill or Jack is **promoted anyway** and takes command once the ship is back in the fleet.
+
+## Ship protection (decided)
+
+All seven Ninth Throne hulls carry the usual hero protection: the built-in **Recoverable Frame** hull mod (`lh_ship_of_legend`) on each skin, plus the always-recoverable tag on each refit variant. Like every other hero ship, they are always recoverable after a battle and cannot drop, be salvaged or be sold.
+
+Because the Ninth Throne captains are not roster captains, the hulls have no captain index. `HeroCampaign.isHeroHull` recognises them through `NinthThroneShips.isShip`, so Recoverable Frame, acquisition protection, persistent battle wrecks and Fleet Command wrecks all apply to them.
+
+## Line hull mods (decided; values proposed)
+
+Each captain's line has a built-in hull mod that carries through every upgrade. The Invictus carries both.
+
+| Hull mod | Ships | Effect |
+| --- | --- | --- |
+| **Viper's Strike** (`lh_nt_red_viper`) | Enforcer, Dominator, Retribution, Invictus | +10% max speed, +10% ballistic and energy rate of fire, shields take 10% more damage |
+| **Ivory Bastions** (`lh_nt_black_baron`) | Hammerhead, Eagle, Onslaught, Invictus | Armour takes 10% less damage, +10% ballistic and energy range, −10% max speed |
+
+On the Invictus the speed changes cancel out, leaving reckless firepower and cautious protection balanced, which suits the steady combined captain. Jill and Jack keep the hull mod of the ship they inherit. The icons in `graphics/hullmods/lh_nt_*.png` are placeholders.
+
+## Proposals awaiting approval
+
+### Combined captain name (decided)
+The combined captain is named **The Ninth Throne**, sharing the Invictus's name, and uses the regal pair portrait.
+
+### Introductory missions
+Both follow the existing hero-mission shape: a bar offer, a brief conversation, a concrete objective, a real combat fleet and a port return. Both are low to moderate difficulty, suited to frigate and destroyer heroes.
+
+- **Valeria, "The Coronation Heist" (theft).** A noble collector is shipping coronation regalia on a lightly escorted courier. Intercept it at a marked point and take the cargo. You can fight the escort or bluff past it with a pirate transponder. If you bluff and are caught, the escort fights. Bring the regalia to Valeria at a pirate port, where she crowns herself in the bar and joins with her Enforcer.
+- **Aurelian, "Powder and Patience" (sabotage).** A rival warlord's fuel depot stands between Aurelian and "his" barony. He supplies doctored fuel cells and a forged manifest. Deliver them to the depot, leave before it blows, then beat the warlord's pursuit squadron. Aurelian insists on the plan being followed exactly. He joins at port with his Hammerhead.
+
+### Signature abilities
+| Captain | Name | Effect |
+| --- | --- | --- |
+| Valeria (minor) | Venom First | Missile weapons deal 10% more damage. |
+| Aurelian (minor) | Count the Cost | Shields take 5% less damage. |
+| Jill (pragmatic) | Kick Them While They're Down | 15% more weapon damage to targets that are overloaded, venting or have disabled engines. |
+| Jack (pragmatic) | Keep Her Flying | Combat readiness lost per deployment decreases by 20%, and disabled weapons and engines repair 20% faster. |
+| The Ninth Throne (substantial) | Court of the Ninth Throne / The Throne Does Not Fall | Aura: allied ships within 2,000 units deal 5% more weapon damage and take 5% less armour damage. Once per battle, below 30% hull, the Invictus takes 20% less hull and armour damage for 20 seconds. |
+
+
+### Ship names
+Valeria's names move from serpent to queen, Aurelian's from title to crown. Each ship's name gets grander as its captain's ambitions grow. The Gilded Viper, The Iron Baron and The Ninth Throne are already approved.
+
+| Stage | Valeria | Aurelian |
+| --- | --- | --- |
+| 1 | Enforcer: **Serpent's Kiss** (alt. *Scarlet Scale*) | Hammerhead: **Black Writ** (alt. *Letters Patent*) |
+| 2 | Dominator: The Gilded Viper | Eagle: The Iron Baron |
+| 3 | Retribution: **Scarlet Regnant** (alt. *The Viper Queen*) | Onslaught: **Iron Majesty** (alt. *Baron Ascendant*) |
+| 4 | Invictus: The Ninth Throne (joint) | |
+
+None of these clash with existing names in the mod. "Sovereign" and "Fang" were avoided because the mod already has Sovereign Command and the Fang Society.
 
 ## Introduction through Jack and Jill
 
 Their reunion, rather than coincidence between two royal aspirants, provides the personal reason for the captains to meet. Each first mate has perhaps exaggerated how impressive—and reasonable—their employer is. That exaggeration is a proposed comic beat within the approved direction, not a fixed dialogue script.
 
-Jack and Jill broker the practical alliance while Valeria and Cassian become increasingly absorbed in titles, heraldry and royal ambitions. The first mates understand the work needed to keep both crews functioning.
+Jack and Jill broker the practical alliance while Valeria and Aurelian become increasingly absorbed in titles, heraldry and royal ambitions. The first mates understand the work needed to keep both crews functioning.
 
-By the Invictus transition, Jack and Jill have effectively been running their respective ships. Their succession should therefore feel earned: Valeria and Cassian acquire a throne while their first mates acquire substantial warships and real authority.
+By the Invictus transition, Jack and Jill have effectively been running their respective ships. Their succession should therefore feel earned: Valeria and Aurelian acquire a throne while their first mates acquire substantial warships and real authority.
 
 ## Tone and writing guidance
 
@@ -86,8 +209,11 @@ Ship paintjob concepts are under assets/concepts/ninth_throne; structural redesi
 - Author introductions, reunion and progression conversations.
 - Gate the shared progression on both main captains being recruited.
 - Preserve Jack and Jill through role changes and switch to their captain portraits at succession.
-- Transfer command of the existing Retribution and Onslaught coherently when the main pair move to the Invictus.
-- Decide officer-capacity handling, crew-role specialisations, skills, salaries and assignment rules using existing CCC systems; none are specified by this document.
+- At stage 4 confirmation, remove Jack and Jill from command crew and install them as captains of the Retribution and Onslaught; create the combined Valeria-and-Aurelian captain for the 30-day absence and Invictus collection.
+- Rebuild `HeroHulls.jar` with `build.sh`. The Ninth Throne hero-hull check and `NinthThroneHullmods` exist only in source until then, and the game will fail to load the new hull mods without it.
+- Replace the placeholder line hull mod icons.
+- Implement the approved signature skills, and the combined captain's skills.
+- Register Jill and Jack as hero captains at stage 4 so each adds its own officer slot, and have the combined captain take over the departing pair's slots as one.
 - Define recovery and interruption behaviour for dismissed officers, lost ships, unavailable assignments and save/load between progression steps.
 - Validate narrative triggers and succession in game before treating the feature as implemented.
 
