@@ -35,7 +35,7 @@ public final class HeroUpgradeText {
             case 43:return "I'd like more reach without losing the way we fight together.";
             case 44:return "I want to keep the jump. Everything around it could stand to grow a little.";
             case 45:return "We need more room for the guns that keep the small things off our backs.";
-            case 47:return HeroUpgrades.completed(captain)<2?"A queen should not be seen in an Enforcer. I have found a Dominator worth gilding.":"The Gilded Viper was a start. A queen needs a flagship, and I know exactly which one.";
+            case 47:return HeroUpgrades.completed(captain)<2?"A queen should not be seen in an Enforcer. I have found a Dominator worth gilding.":HeroUpgrades.completed(captain)<3?"The Gilded Viper was a start. A queen needs a flagship, and I know exactly which one.":"A throne needs two, and for once Aurelian agrees with me. Find us an Invictus. Jill and Jack can mind our ships.";
             case 48:return HeroUpgrades.completed(captain)<2?"A baron needs a seat of power. An Eagle, properly fortified, will serve for now.":"The Iron Baron has served. A king's ship is the next step of the plan, and the plan is sound.";
             default:return "I've put together plans for a larger ship. I'd like your help getting the hull.";
         }

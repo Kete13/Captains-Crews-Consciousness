@@ -1,0 +1,15 @@
+{
+  "variantId": "ccc_nt_valeria_retribution_Standard",
+  "hullId": "ccc_nt_valeria_retribution",
+  "displayName": "Standard",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": true,
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

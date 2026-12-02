@@ -51,7 +51,9 @@ public final class HeroUpgradePlans {
         new Plan(47, 2, "dominator", "ccc_nt_valeria_dominator", "ccc_nt_valeria_dominator_Hull", "The Gilded Viper"),
         new Plan(47, 3, "retribution", "ccc_nt_valeria_retribution", "ccc_nt_valeria_retribution_Hull", "Scarlet Regnant"),
         new Plan(48, 2, "eagle", "ccc_nt_aurelian_eagle", "ccc_nt_aurelian_eagle_Hull", "The Iron Baron"),
-        new Plan(48, 3, "onslaught", "ccc_nt_aurelian_onslaught", "ccc_nt_aurelian_onslaught_Hull", "Iron Majesty")
+        new Plan(48, 3, "onslaught", "ccc_nt_aurelian_onslaught", "ccc_nt_aurelian_onslaught_Hull", "Iron Majesty"),
+        // Joint final stage, on Valeria's record: Aurelian leaves with her and the combined captain returns (NinthThroneCaptains).
+        new Plan(47, 4, "invictus", "ccc_nt_joint_invictus", "ccc_nt_joint_invictus_Hull", "The Ninth Throne")
     };
     public static Plan next(int captain,int completedStage) {
         for(Plan plan:ALL)if(plan.captain==captain && plan.stage==completedStage+1)return plan;

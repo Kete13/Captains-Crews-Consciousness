@@ -48,18 +48,54 @@ public class NinthThroneArcTests {
   ok("ccc_nt_valeria_retribution".equals(HeroUpgradePlans.next(v,2).hullId),"Valeria stage 3 is the Retribution");
   ok("ccc_nt_aurelian_eagle".equals(HeroUpgradePlans.next(a,1).hullId),"Aurelian stage 2 is the Eagle");
   ok("ccc_nt_aurelian_onslaught".equals(HeroUpgradePlans.next(a,2).hullId),"Aurelian stage 3 is the Onslaught");
-  ok(HeroUpgradePlans.next(v,3)==null&&HeroUpgradePlans.next(a,3)==null,"stage 4 is not part of this release");
+  ok("ccc_nt_joint_invictus".equals(HeroUpgradePlans.next(v,3).hullId)&&"invictus".equals(HeroUpgradePlans.next(v,3).baseHull),"Valeria's record carries the joint Invictus stage");
+  ok(HeroUpgradePlans.next(v,4)==null&&HeroUpgradePlans.next(a,3)==null,"nothing follows the Ninth Throne; Aurelian has no stage 4 of his own");
+  ok(NinthThroneCaptains.finalStage(v,4)&&!NinthThroneCaptains.finalStage(a,4)&&!NinthThroneCaptains.finalStage(v,3),"only Valeria's stage 4 is the joint handover");
   ok(HeroCampaign.heroIndex("ccc_nt_valeria_enforcer")==v&&HeroCampaign.heroIndex("ccc_nt_valeria_retribution")==v,"Valeria's hulls resolve to her");
   ok(HeroCampaign.heroIndex("ccc_nt_aurelian_hammerhead")==a&&HeroCampaign.heroIndex("ccc_nt_aurelian_onslaught_default_D")==a,"Aurelian's hulls resolve to him");
-  ok(HeroCampaign.heroIndex("ccc_nt_joint_invictus")<0&&HeroCampaign.isHeroHull("ccc_nt_joint_invictus"),"the Invictus is protected but has no captain yet");
+  ok(HeroCampaign.heroIndex("ccc_nt_joint_invictus")==NinthThroneCaptains.THRONE,"the Invictus belongs to The Ninth Throne");
+
+  // Stage 4: the shared rule requires both partners to have finished stage 3.
+  ok(!NinthThroneCaptains.sharedStageAllowed(3,true,true,true,true,true,3,2),"the Invictus waits for Aurelian's stage 3");
+  ok(NinthThroneCaptains.sharedStageAllowed(3,true,true,true,true,true,3,3),"the Invictus opens when both are at stage 3");
+  ok(NinthThroneCaptains.handoverRefusal(true,true,true)==null,"the handover proceeds with everyone present");
+  ok(NinthThroneCaptains.handoverRefusal(false,true,true)!=null,"the handover needs Aurelian serving");
+  ok(NinthThroneCaptains.handoverRefusal(true,false,true)!=null&&NinthThroneCaptains.handoverRefusal(true,true,false)!=null,"the handover needs both first mates");
+
+  // Succession: after the handover the Queen's and King's ships belong to Jill and Jack.
+  ok(NinthThroneCaptains.successorIndex("ccc_nt_valeria_retribution",false)<0,"before the handover the Retribution stays Valeria's");
+  ok(NinthThroneCaptains.successorIndex("ccc_nt_valeria_retribution",true)==NinthThroneCaptains.JILL,"after the handover the Retribution is Jill's");
+  ok(NinthThroneCaptains.successorIndex("ccc_nt_aurelian_onslaught_default_D",true)==NinthThroneCaptains.JACK,"after the handover the Onslaught is Jack's, D-hulls included");
+  ok(NinthThroneCaptains.successorIndex("ccc_nt_valeria_dominator",true)<0,"earlier ships are not reassigned");
+  ok(NinthThroneCaptains.successor("ccc_nt_valeria_retribution")<0,"no sector means no override");
+
+  // The combined captain inherits the stronger partner's training, Valeria on a tie, when it beats its own start.
+  ok(NinthThroneCaptains.trainingSource(9,8,7)==v&&NinthThroneCaptains.trainingSource(8,9,7)==a,"the stronger partner's training");
+  ok(NinthThroneCaptains.trainingSource(8,8,7)==v,"ties go to Valeria");
+  ok(NinthThroneCaptains.trainingSource(7,6,7)<0,"keeps its own build when neither partner is stronger");
+
+  // Jill's signature condition.
+  ok(NinthThroneSkills.vulnerable(true,false,false)&&NinthThroneSkills.vulnerable(false,true,false)&&NinthThroneSkills.vulnerable(false,false,true),"overloaded, venting or flamed out");
+  ok(!NinthThroneSkills.vulnerable(false,false,false),"healthy targets take normal damage");
 
   // Roster data stays aligned, and the pair never enters the general bar offer.
   int n=HeroCampaign.HERO.length;
   ok(CaptainRoster.NAMES.length==n&&CaptainRoster.SKILL_ID.length==n&&CaptainRoster.SKILLS.length==n&&CaptainRoster.DIFFICULTY.length==n
    &&CaptainText.TASK.length==n&&CaptainText.CLASS.length==n&&HeroCampaign.NAME.length==n&&HeroCampaign.BASE.length==n,"per-captain arrays are aligned");
-  ok(!CaptainRoster.barEligible(v)&&!CaptainRoster.barEligible(a),"the pair is recruited only through their own bar offer");
+  for(int i=v;i<=NinthThroneCaptains.JACK;i++)ok(!CaptainRoster.barEligible(i)&&NinthThroneCaptains.isArc(i),"arc captain "+i+" stays out of the general bar offer");
+  ok(!NinthThroneCaptains.isArc(46)&&!NinthThroneCaptains.isArc(52),"the arc covers exactly captains 47 to 51");
+  ok("steady".equals(CaptainRoster.PERSONALITY[NinthThroneCaptains.THRONE])&&"aggressive".equals(CaptainRoster.PERSONALITY[NinthThroneCaptains.JILL])&&"steady".equals(CaptainRoster.PERSONALITY[NinthThroneCaptains.JACK]),"approved stage 4 personalities");
+  ok(n==52,"52 roster captains");
   ok("reckless".equals(CaptainRoster.PERSONALITY[v])&&"cautious".equals(CaptainRoster.PERSONALITY[a]),"approved personalities");
   ok(NinthThroneMissions.slots(v).length>0&&NinthThroneMissions.slots(a).length>0,"both commissions field opposition");
+  // Story scenes and acceptance lines.
+  for(String id:new String[]{NinthThroneScenes.ARRIVAL_JILL,NinthThroneScenes.ARRIVAL_JACK,NinthThroneScenes.HANDOVER,NinthThroneScenes.CROWNING}){
+   NinthThroneScenes.Page[] pages=NinthThroneScenes.script(id);ok(pages.length>=2,"scene "+id+" has pages");
+   for(NinthThroneScenes.Page p:pages)ok(p.lines.length>0&&p.option!=null&&p.first!=null,"scene "+id+" pages are complete");
+  }
+  ok(NinthThroneScenes.script("missing").length==0,"unknown scenes are empty");
+  for(int i=v;i<=NinthThroneCaptains.JACK;i++)ok(NinthThroneScenes.acceptance(i)!=null,"captain "+i+" has an acceptance line");
+  ok(NinthThroneScenes.acceptance(0)==null,"other captains keep the standard text");
   System.out.println("PASS: "+checks+" Ninth Throne arc checks");
  }
 }

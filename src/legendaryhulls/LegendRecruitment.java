@@ -29,7 +29,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
  /** Configured cap on recruited notable captains; 0 or less means unlimited. */
  public static int heroLimit(){try{Integer v=lunalib.lunaSettings.LunaSettings.getInt(LegendSettings.MOD,HERO_LIMIT_FIELD);if(v!=null)return Math.max(0,v);}catch(Throwable ignored){}return 0;}
  public static boolean withinHeroLimit(int recruitedCount,int limit){return limit<=0||recruitedCount<limit;}
- public static int recruitedCount(){int n=0;for(int i=0;i<CaptainRoster.NAMES.length;i++)if(recruited(i))n++;return n;}
+ public static int recruitedCount(){int n=0;for(int i=0;i<CaptainRoster.NAMES.length;i++)if(recruited(i)&&!NinthThroneCaptains.merged(i))n++;return n;}
  public static boolean atHeroLimit(){return !withinHeroLimit(recruitedCount(),heroLimit());}
  /** Applies one slot for each recruited notable captain who is an officer in the fleet, removes slots of those who are not, and clears the old catch-up
   *  bonus from earlier saves. Safe to call repeatedly. */
@@ -40,7 +40,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
    stat.unmodifyFlat(CATCH_UP_ID);
    java.util.Set<Integer> serving=new java.util.HashSet<Integer>();
    for(OfficerDataAPI o:Global.getSector().getPlayerFleet().getFleetData().getOfficersCopy()){int i=CaptainRoster.index(o.getPerson());if(i>=0)serving.add(i);}
-   for(int i=0;i<CaptainRoster.NAMES.length;i++){if(recruited(i)&&(serving.contains(i)||HeroUpgrades.away(i)))raiseLimit(stat,i,CaptainRoster.NAMES[i]);else dropLimit(stat,i);}
+   for(int i=0;i<CaptainRoster.NAMES.length;i++){if(recruited(i)&&!NinthThroneCaptains.merged(i)&&(serving.contains(i)||HeroUpgrades.away(i)))raiseLimit(stat,i,CaptainRoster.NAMES[i]);else dropLimit(stat,i);}
   }catch(RuntimeException ex){Global.getLogger(LegendRecruitment.class).warn("Could not update the officer limit",ex);}
  }
  // ---- departure: a recruited captain who is dismissed from the fleet ------------------------------------------------------------
@@ -68,7 +68,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   for(OfficerDataAPI o:player.getFleetData().getOfficersCopy()){int i=CaptainRoster.index(o.getPerson());if(i>=0)serving.add(i);}
   for(FleetMemberAPI m:player.getFleetData().getMembersListCopy()){int i=CaptainRoster.index(m.getCaptain());if(i>=0)serving.add(i);}
   for(int i=0;i<CaptainRoster.NAMES.length;i++){
-   if(!recruited(i)){absent.remove(i);continue;}
+   if(!recruited(i)||NinthThroneCaptains.merged(i)){absent.remove(i);continue;}
    LegendState s=state(i);
    if(serving.contains(i)||s.person==null||accountedFor(s.person)){absent.remove(i);continue;}
    Integer was=absent.get(i);int n=was==null?1:was+1;absent.put(i,n);
