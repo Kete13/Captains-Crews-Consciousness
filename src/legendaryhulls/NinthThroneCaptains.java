@@ -29,6 +29,8 @@ public final class NinthThroneCaptains implements EveryFrameScript {
  /** Markets at or below this stability qualify, as do pirate-owned markets. */
  public static final float MAX_STABILITY=4f;
  public static final String JILL_ID="nc_ninth_jill",JACK_ID="nc_ninth_jack";
+ /** The Ninth Throne carries two signature skills, one per crest; the roster records the first. */
+ public static final String THRONE_SECOND_SKILL="lh_sig_throne_endures";
 
  /** Persistent arc state. Fields only ever change from false to true. */
  public static class Memo {public boolean jillJoined,jackJoined,reunionDone,handoverDone,aurelianMerged,valeriaMerged,throneTrained;}
@@ -214,7 +216,7 @@ public final class NinthThroneCaptains implements EveryFrameScript {
  /** Called by HeroUpgrades.collect before the final return: the combined captain takes Valeria's place in the record. */
  public static OfficerDataAPI combinedOfficer(CampaignFleetAPI player){
   if(player==null)return null;
-  PersonAPI throne=LegendRecruitment.person(THRONE);train(throne);
+  PersonAPI throne=LegendRecruitment.person(THRONE);train(throne);ensureSecondSignature(throne);
   if(player.getFleetData().getOfficerData(throne)==null)player.getFleetData().addOfficer(throne);
   return player.getFleetData().getOfficerData(throne);
  }
@@ -224,6 +226,10 @@ public final class NinthThroneCaptains implements EveryFrameScript {
   if(s.person==null)s.person=LegendRecruitment.person(THRONE);
   LegendRecruitment.syncLimit();Plugin.sync(true);
   message("The Ninth Throne has taken command of the Invictus. Valeria and Aurelian now serve as one captain.");
+ }
+ /** Adds The Throne Does Not Fall alongside the roster signature; idempotent, also run daily for older states. */
+ static void ensureSecondSignature(PersonAPI throne){
+  if(throne!=null&&throne.getStats().getSkillLevel(THRONE_SECOND_SKILL)<1f)throne.getStats().setSkillLevel(THRONE_SECOND_SKILL,1f);
  }
  static void message(String text){try{Global.getSector().getCampaignUI().addMessage(text);}catch(RuntimeException ignored){}}
 
@@ -256,6 +262,7 @@ public final class NinthThroneCaptains implements EveryFrameScript {
    // Catch-up: a first mate whose captain finished stage 2 while Command Crew was unavailable.
    for(int captain:new int[]{VALERIA,AURELIAN})if(!joined(captain)&&LegendRecruitment.recruited(captain)&&HeroUpgrades.completed(captain)>=2&&!memo().handoverDone)joinCrew(captain);
    // Stage 4 captains whose ship was away or lost take command when it is back in the fleet.
+   if(LegendRecruitment.recruited(THRONE))ensureSecondSignature(LegendRecruitment.state(THRONE).person);
    if(memo().handoverDone)for(int i:new int[]{JILL,JACK}){
     PersonAPI p=LegendRecruitment.state(i).person;
     if(LegendRecruitment.recruited(i)&&p!=null&&player.getFleetData().getOfficerData(p)!=null)assignToShip(i,p,player);

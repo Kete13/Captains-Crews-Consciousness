@@ -133,7 +133,7 @@ Each captain has one emblem, shared by their ship ability and personal ability (
 | Jack | `graphics/hullmods/crest_nt_jack.png`, patched engine and spanners | Keep Her Flying signature skill |
 | Jill | `graphics/hullmods/crest_nt_jill.png`, dagger shattering a shield | Kick Them While They're Down signature skill |
 
-The combined captain, The Ninth Throne, has no crest yet.
+The combined captain, The Ninth Throne, has no crest of its own: its two signature skills use Aurelian's crest (Court of the Ninth Throne) and Valeria's crest (The Throne Does Not Fall).
 
 ## Proposals awaiting approval
 
@@ -234,10 +234,8 @@ Ship paintjob concepts are under assets/concepts/ninth_throne; structural redesi
 - After the handover, the Retribution and Onslaught belong to Jill and Jack for hero lookups, rehiring and ship assignment (`NinthThroneCaptains.successor`).
 - On collection, the combined captain **The Ninth Throne** (captain 49, regal pair portrait) returns in Valeria's place aboard the Invictus. It inherits the stronger partner's skills, level and XP (Valeria on a tie) when that beats its own starting build, and is steady.
 - Valeria and Aurelian are then **merged**: still recorded as recruited, but they hold no slot, don't count towards the limit, never trigger departure and cannot be rehired. Slots run: Valeria's slot is reserved during the absence, plus Jill and Jack; afterwards The Ninth Throne, Jill and Jack, three in all.
-- Signatures: Court of the Ninth Throne (aura plus once-per-battle last stand), Kick Them While They're Down (Jill) and Keep Her Flying (Jack). The combined crest `crest_nt_ninth_throne.png` is a **placeholder** that composites the two approved crests.
+- Signatures: The Ninth Throne has two signature skills, one per crest: Court of the Ninth Throne (the aura, Aurelian's crest) and The Throne Does Not Fall (the once-per-battle last stand, Valeria's crest). On the Invictus, the two crests also appear as the separate Viper's Strike and Ivory Bastions hull mods. Jill has Kick Them While They're Down and Jack has Keep Her Flying.
 
-**Still to do:**
-- Replace the placeholder combined crest.
 - Validate the whole arc in game before treating the feature as implemented.
 
 No gameplay changes, dialogue implementation or in-game verification are implied by this document.

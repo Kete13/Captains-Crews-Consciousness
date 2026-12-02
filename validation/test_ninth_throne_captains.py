@@ -34,8 +34,10 @@ class NinthThroneCaptainData(unittest.TestCase):
         orders = [r["order"] for r in rows.values() if r.get("order")]
         self.assertEqual(len(orders), len(set(orders)), "skill order values are unique")
         for skill, script in (("lh_sig_venom_first", "S47"), ("lh_sig_count_the_cost", "S48"), ("lh_sig_ninth_throne", "S49"),
-                              ("lh_sig_kick_them", "S50"), ("lh_sig_keep_her_flying", "S51")):
-            self.assertIn(skill, java_strings("CaptainRoster.java", "SKILL_ID"))
+                              ("lh_sig_throne_endures", "S49b"), ("lh_sig_kick_them", "S50"),
+                              ("lh_sig_keep_her_flying", "S51")):
+            if skill != "lh_sig_throne_endures":  # second signature, added by NinthThroneCaptains
+                self.assertIn(skill, java_strings("CaptainRoster.java", "SKILL_ID"))
             self.assertEqual(rows[skill]["tags"], "npc_only")
             self.assertTrue((ROOT / rows[skill]["icon"]).exists(), rows[skill]["icon"])
             data = json.loads((ROOT / f"data/characters/skills/{skill}.skill").read_text())

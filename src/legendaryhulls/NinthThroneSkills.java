@@ -16,9 +16,17 @@ public final class NinthThroneSkills {
   protected void mod(MutableShipStatsAPI s,String id){s.getShieldDamageTakenMult().modifyMult(id,0.95f);}
   protected void unmod(MutableShipStatsAPI s,String id){s.getShieldDamageTakenMult().unmodify(id);}}
 
- /** The Ninth Throne, Court of the Ninth Throne: an aura for nearby allies and a once-per-battle last stand. */
+ public static final String COURT_TEXT="Allied ships within 2000 units deal 5 percent more weapon damage and take 5 percent less armour damage.";
+ public static final String THRONE_TEXT="Once per battle, below 30 percent hull, this ship takes 20 percent less hull and armour damage for 20 seconds.";
+ /** The Ninth Throne, Court of the Ninth Throne (Aurelian's crest): an aura for nearby allies. */
  public static class S49 extends CaptainSkills.Sig{protected int idx(){return NinthThroneCaptains.THRONE;}
-  protected void onShip(ShipAPI s){Court.install(s);if(!s.hasListenerOfClass(Throne.class))s.addListener(new Throne(s));}}
+  protected void onShip(ShipAPI s){Court.install(s);}
+  public String getEffectDescription(float level){return COURT_TEXT;}}
+ /** The Ninth Throne, The Throne Does Not Fall (Valeria's crest): a once-per-battle last stand. Second signature skill. */
+ public static class S49b extends CaptainSkills.Sig{protected int idx(){return NinthThroneCaptains.THRONE;}
+  protected void onShip(ShipAPI s){if(!s.hasListenerOfClass(Throne.class))s.addListener(new Throne(s));}
+  public void applyEffectsAfterShipCreation(ShipAPI ship,String id){if(ship!=null)onShip(ship);}// chatter comes with S49
+  public String getEffectDescription(float level){return THRONE_TEXT;}}
  /** Jill, Kick Them While They're Down: 15 percent more damage to overloaded, venting or engine-disabled ships. */
  public static class S50 extends CaptainSkills.Sig{protected int idx(){return NinthThroneCaptains.JILL;}
   protected void onShip(ShipAPI s){if(!s.hasListenerOfClass(Kick.class))s.addListener(new Kick(s));}}

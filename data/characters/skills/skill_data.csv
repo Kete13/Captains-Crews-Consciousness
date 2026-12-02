@@ -69,6 +69,7 @@ nc_dossier_mei_lin_tan,Listening to the Void,21114,0,0,,Unique Command Crew sign
 nc_dossier_calder_duo,"Two Heads, One Wrench",21115,0,0,,Unique Command Crew signature.,Kete,TRUE,,,npc_only,graphics/portraits/notablecrews/calder_duo.png,
 lh_sig_venom_first,Venom First,20047,0,0,,"Every crown worth having was taken by someone who struck first. I intend to be quick.",Kete,TRUE,,,npc_only,graphics/hullmods/crest_nt_valeria.png,
 lh_sig_count_the_cost,Count the Cost,20048,0,0,,"Any fool can win a battle. I prefer to win it and still have a fleet afterwards.",Kete,TRUE,,,npc_only,graphics/hullmods/crest_nt_aurelian.png,
-lh_sig_ninth_throne,Court of the Ninth Throne,20049,0,0,,"Two crowns, one throne. We argue about everything else.",Kete,TRUE,,,npc_only,graphics/hullmods/crest_nt_ninth_throne.png,
+lh_sig_ninth_throne,Court of the Ninth Throne,20049,0,0,,"Two crowns, one throne. We argue about everything else.",Kete,TRUE,,,npc_only,graphics/hullmods/crest_nt_aurelian.png,
 lh_sig_kick_them,Kick Them While They're Down,20050,0,0,,"Fair fights are for people with spare ships.",Kete,TRUE,,,npc_only,graphics/hullmods/crest_nt_jill.png,
 lh_sig_keep_her_flying,Keep Her Flying,20051,0,0,,"Plans are lovely. Spare parts are better.",Kete,TRUE,,,npc_only,graphics/hullmods/crest_nt_jack.png,
+lh_sig_throne_endures,The Throne Does Not Fall,20052,0,0,,"Thrones are not lost in a single battle. Ours certainly will not be.",Kete,TRUE,,,npc_only,graphics/hullmods/crest_nt_valeria.png,
