@@ -164,6 +164,7 @@ public final class HeroUpgrades implements EveryFrameScript {
         if(r==null||r.phase!=HeroUpgradeProgress.REQUEST||plan==null||plan.stage!=stage)return "This upgrade request has changed. Reopen it from Intel.";
         if(player==null||player.getBattle()!=null||officer==null)return "The captain must be present in your fleet before handover.";
         if(!donor(plan,ship)||player.getFleetData().getMembersListCopy().size()<=1)return "Bring the requested standard hull in your fleet, with another ship as flagship. Unassign any AI core first.";
+        String arc=NinthThroneCaptains.handoverBlocked(captain,stage);if(arc!=null)return arc;
         ShipVariantAPI old=ship.getVariant();ShipVariantAPI converted;
         try {
             converted=old.clone();converted.setSource(VariantSource.REFIT);
@@ -206,6 +207,7 @@ public final class HeroUpgrades implements EveryFrameScript {
             return "The handover was cancelled. Your ship and captain remain with you.";
         }
         LegendRecruitment.syncLimit();kete.fo.Plugin.sync(true);notify(r);
+        NinthThroneCaptains.finalHandover(captain,stage);
         return null;
     }
     public static String collect(int captain,int stage) {
@@ -214,6 +216,7 @@ public final class HeroUpgrades implements EveryFrameScript {
         relocate(r);
         if(player==null||player.getBattle()!=null||!atRendezvous(r))return "Meet the captain at the marked non-hostile market first.";
         if(r.ship==null||r.officer==null)return "The saved refit record is incomplete. Nothing has been granted; keep this save for diagnosis.";
+        if(NinthThroneCaptains.finalStage(captain,stage)){OfficerDataAPI throne=NinthThroneCaptains.combinedOfficer(player);if(throne==null)return "The Ninth Throne could not be prepared. Nothing has been granted.";r.officer=throne;}
         PersonAPI person=r.officer.getPerson();FleetMemberAPI ship=r.ship;
         OfficerDataAPI existing=player.getFleetData().getOfficerData(person);
         boolean addedShip=member(ship.getId())==null;

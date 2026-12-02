@@ -228,10 +228,16 @@ Ship paintjob concepts are under assets/concepts/ninth_throne; structural redesi
 - The reunion conversation (`NinthThroneReunionDialog`) opens once both captains are serving and both first mates are aboard.
 - Stage 3 timers only run while the reunion has happened, both captains are present, both first mates are on the roster and both captains have finished stage 2. A captain away on an upgrade refit counts as present.
 
-**Still to do (stage 4):**
-- At stage 4 confirmation, remove Jack and Jill from Command Crew and install them as captains of the Retribution and Onslaught, with their captain portraits, signature skills and hero slots, ignoring the notable captain limit.
-- Create the combined captain, The Ninth Throne, for the 30-day absence and the Invictus collection, with its signature skill and a crest.
-- Merge Valeria's and Aurelian's slots into the combined captain's single slot.
+**Built (stage 4), awaiting in-game testing:**
+- The Invictus is a standard upgrade plan on Valeria's record (stage 4, an Invictus donor). Its timer follows the shared rule: both partners have finished stage 3, the reunion is done and all four are present.
+- The handover refuses unless Aurelian is serving and both first mates are in Command Crew. On confirmation, Aurelian leaves with Valeria. Jill and Jack leave Command Crew, with a "Promoted to captain" history entry, and join as hero captains 50 and 51 on the Scarlet Regnant and Iron Majesty, ignoring the notable captain limit. If either ship is missing, they take command when it is back in the fleet.
+- After the handover, the Retribution and Onslaught belong to Jill and Jack for hero lookups, rehiring and ship assignment (`NinthThroneCaptains.successor`).
+- On collection, the combined captain **The Ninth Throne** (captain 49, regal pair portrait) returns in Valeria's place aboard the Invictus. It inherits the stronger partner's skills, level and XP (Valeria on a tie) when that beats its own starting build, and is steady.
+- Valeria and Aurelian are then **merged**: still recorded as recruited, but they hold no slot, don't count towards the limit, never trigger departure and cannot be rehired. Slots run: Valeria's slot is reserved during the absence, plus Jill and Jack; afterwards The Ninth Throne, Jill and Jack, three in all.
+- Signatures: Court of the Ninth Throne (aura plus once-per-battle last stand), Kick Them While They're Down (Jill) and Keep Her Flying (Jack). The combined crest `crest_nt_ninth_throne.png` is a **placeholder** that composites the two approved crests.
+
+**Still to do:**
+- Replace the placeholder combined crest.
 - Validate the whole arc in game before treating the feature as implemented.
 
 No gameplay changes, dialogue implementation or in-game verification are implied by this document.

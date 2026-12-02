@@ -13,6 +13,12 @@ public final class CaptainCrew {
   officer.crewPlacement=officer.ship;officer.crewAssociationKnown=true;officer.crewTransferWarning=null;
  }
  public static void unassign(Plugin.Officer officer){officer.ship=null;bind(officer,null);}
+ /** Removes a member from Command Crew with a history entry, as dismissal does: cancels their dossier quest, unassigns and syncs. */
+ public static void leaveRoster(Plugin.Officer officer,String title,String detail,String key){
+  if(officer==null||Plugin.state()==null)return;
+  DossierQuests.cancel(DossierCrew.id(officer));CrewHistory.record(officer,"career",title,detail,key+":"+CrewHistory.id(officer));
+  unassign(officer);Plugin.state().roster.remove(officer);Plugin.sync(true);
+ }
  private static String captain(FleetMemberAPI member){return Plugin.captain(member)?Familiarity.captainKey(member.getCaptain()):null;}
  public static String reserveStatus(Plugin.Officer officer){
   if(officer.ship!=null||officer.crewCaptain==null)return "";

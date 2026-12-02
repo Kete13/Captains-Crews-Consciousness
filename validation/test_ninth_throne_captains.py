@@ -15,15 +15,16 @@ def java_strings(path, name):
 class NinthThroneCaptainData(unittest.TestCase):
     def test_starting_hulls_and_variants(self):
         heroes = java_strings("HeroCampaign.java", "HERO")
-        self.assertEqual(heroes[47:49], ["ccc_nt_valeria_enforcer", "ccc_nt_aurelian_hammerhead"])
-        for hull in heroes[47:49]:
+        self.assertEqual(heroes[47:52], ["ccc_nt_valeria_enforcer", "ccc_nt_aurelian_hammerhead", "ccc_nt_joint_invictus",
+                                         "ccc_nt_valeria_retribution", "ccc_nt_aurelian_onslaught"])
+        for hull in heroes[47:52]:
             self.assertTrue((ROOT / f"data/hulls/skins/{hull}.skin").exists(), hull)
             variant = json.loads((ROOT / f"data/variants/{hull}_Standard.variant").read_text())
             self.assertEqual(variant["hullId"], hull)
             self.assertEqual(variant["variantId"], hull + "_Standard")
 
     def test_portraits(self):
-        for name in java_strings("LegendaryCaptains.java", "PORTRAIT")[47:49]:
+        for name in java_strings("LegendaryCaptains.java", "PORTRAIT")[47:52]:
             self.assertTrue((ROOT / f"graphics/portraits/legendaryhulls/{name}.png").exists(), name)
         for mate in ("jill", "jack"):
             self.assertTrue((ROOT / f"graphics/portraits/ninth_throne_{mate}_first_mate.png").exists(), mate)
@@ -32,7 +33,8 @@ class NinthThroneCaptainData(unittest.TestCase):
         rows = {r["id"]: r for r in csv.DictReader((ROOT / "data/characters/skills/skill_data.csv").open(encoding="utf-8")) if r.get("id")}
         orders = [r["order"] for r in rows.values() if r.get("order")]
         self.assertEqual(len(orders), len(set(orders)), "skill order values are unique")
-        for skill, script in (("lh_sig_venom_first", "S47"), ("lh_sig_count_the_cost", "S48")):
+        for skill, script in (("lh_sig_venom_first", "S47"), ("lh_sig_count_the_cost", "S48"), ("lh_sig_ninth_throne", "S49"),
+                              ("lh_sig_kick_them", "S50"), ("lh_sig_keep_her_flying", "S51")):
             self.assertIn(skill, java_strings("CaptainRoster.java", "SKILL_ID"))
             self.assertEqual(rows[skill]["tags"], "npc_only")
             self.assertTrue((ROOT / rows[skill]["icon"]).exists(), rows[skill]["icon"])
@@ -42,7 +44,7 @@ class NinthThroneCaptainData(unittest.TestCase):
     def test_upgrade_hulls_exist(self):
         text = (SRC / "HeroUpgradePlans.java").read_text(encoding="utf-8")
         plans = re.findall(r'new Plan\((4[78]), (\d), "(\w+)", "(\w+)", "(\w+)", "([^"]+)"\)', text)
-        self.assertEqual(len(plans), 4)
+        self.assertEqual(len(plans), 5)
         for captain, stage, base, hull, variant, name in plans:
             self.assertTrue((ROOT / f"data/hulls/skins/{hull}.skin").exists(), hull)
             self.assertTrue((ROOT / f"data/variants/{variant}.variant").exists(), variant)
