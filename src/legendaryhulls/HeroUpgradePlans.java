@@ -47,7 +47,11 @@ public final class HeroUpgradePlans {
         new Plan(24, 2, "doom", "lh_last_witness_ii", "lh_last_witness_ii_Hull", "The Last Witness II"),
         new Plan(27, 2, "fury", "lh_quietus_ii", "lh_quietus_ii_Hull", "The Quietus II"),
         new Plan(28, 2, "enforcer", "lh_saint_of_ashes_ii", "lh_saint_of_ashes_ii_Hull", "Saint of Ashes II"),
-        new Plan(28, 3, "dominator", "lh_saint_of_ashes_iii", "lh_saint_of_ashes_iii_Hull", "Saint of Ashes III")
+        new Plan(28, 3, "dominator", "lh_saint_of_ashes_iii", "lh_saint_of_ashes_iii_Hull", "Saint of Ashes III"),
+        new Plan(47, 2, "dominator", "ccc_nt_valeria_dominator", "ccc_nt_valeria_dominator_Hull", "The Gilded Viper"),
+        new Plan(47, 3, "retribution", "ccc_nt_valeria_retribution", "ccc_nt_valeria_retribution_Hull", "Scarlet Regnant"),
+        new Plan(48, 2, "eagle", "ccc_nt_aurelian_eagle", "ccc_nt_aurelian_eagle_Hull", "The Iron Baron"),
+        new Plan(48, 3, "onslaught", "ccc_nt_aurelian_onslaught", "ccc_nt_aurelian_onslaught_Hull", "Iron Majesty")
     };
     public static Plan next(int captain,int completedStage) {
         for(Plan plan:ALL)if(plan.captain==captain && plan.stage==completedStage+1)return plan;

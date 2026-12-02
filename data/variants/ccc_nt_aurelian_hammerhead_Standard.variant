@@ -1,0 +1,15 @@
+{
+  "variantId": "ccc_nt_aurelian_hammerhead_Standard",
+  "hullId": "ccc_nt_aurelian_hammerhead",
+  "displayName": "Standard",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": true,
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

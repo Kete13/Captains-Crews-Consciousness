@@ -156,14 +156,14 @@ Both follow the existing hero-mission shape: a bar offer, a brief conversation, 
 | The Ninth Throne (substantial) | Court of the Ninth Throne / The Throne Does Not Fall | Aura: allied ships within 2,000 units deal 5% more weapon damage and take 5% less armour damage. Once per battle, below 30% hull, the Invictus takes 20% less hull and armour damage for 20 seconds. |
 
 
-### Ship names
+### Ship names (approved)
 Valeria's names move from serpent to queen, Aurelian's from title to crown. Each ship's name gets grander as its captain's ambitions grow. The Gilded Viper, The Iron Baron and The Ninth Throne are already approved.
 
 | Stage | Valeria | Aurelian |
 | --- | --- | --- |
-| 1 | Enforcer: **Serpent's Kiss** (alt. *Scarlet Scale*) | Hammerhead: **Black Writ** (alt. *Letters Patent*) |
+| 1 | Enforcer: **Serpent's Kiss** | Hammerhead: **Black Writ** |
 | 2 | Dominator: The Gilded Viper | Eagle: The Iron Baron |
-| 3 | Retribution: **Scarlet Regnant** (alt. *The Viper Queen*) | Onslaught: **Iron Majesty** (alt. *Baron Ascendant*) |
+| 3 | Retribution: **Scarlet Regnant** | Onslaught: **Iron Majesty** |
 | 4 | Invictus: The Ninth Throne (joint) | |
 
 None of these clash with existing names in the mod. "Sovereign" and "Fang" were avoided because the mod already has Sovereign Command and the Fang Society.
@@ -215,19 +215,23 @@ Earlier ornate first-mate drafts are superseded by the approved basic workwear a
 
 Ship paintjob concepts are under assets/concepts/ninth_throne; structural redesign concepts are under assets/concepts/ninth_throne/custom_hulls. The custom Invictus is approved as a concept only. Hull coordinates, engines, collision bounds and sprite fitting remain unverified.
 
-## Implementation work still required
+## Implementation status
 
-- Add persistent Jack and Jill character identities, portrait selection and history.
-- Trigger each first mate's arrival after the respective first upgrade.
-- Author introductions, reunion and progression conversations.
-- Gate the shared progression on both main captains being recruited.
-- Preserve Jack and Jill through role changes and switch to their captain portraits at succession.
-- At stage 4 confirmation, remove Jack and Jill from command crew and install them as captains of the Retribution and Onslaught; create the combined Valeria-and-Aurelian captain for the 30-day absence and Invictus collection.
-- Rebuild `HeroHulls.jar` with `build.sh`. The Ninth Throne hero-hull check and `NinthThroneHullmods` exist only in source until then, and the game will fail to load the new hull mods without it.
-- Use the approved crests as the signature skill icons when the skills are added, and commission a crest for The Ninth Throne combined captain.
-- Implement the approved signature skills, and the combined captain's skills.
-- Register Jill and Jack as hero captains at stage 4 so each adds its own officer slot, and have the combined captain take over the departing pair's slots as one.
-- Define recovery and interruption behaviour for dismissed officers, lost ships, unavailable assignments and save/load between progression steps.
-- Validate narrative triggers and succession in game before treating the feature as implemented.
+**Built (stages 1 to 3), awaiting in-game testing:**
+- Valeria and Aurelian are roster captains 47 and 48 (`CaptainRoster` and the other per-captain arrays). Their portraits are `graphics/portraits/legendaryhulls/ninth_throne_valeria.png` and `ninth_throne_aurelian.png`.
+- Recruitment: `NinthThroneBarEvent`, at pirate-owned or stability 4 or below markets, one roll in five per captain per market-month. They are excluded from the general hero offer.
+- Introductory missions: `NinthThroneMissions`. *The Coronation Heist* lets you board by force or bluff with a pirate transponder (a 50% chance, after which the escort fights). *Powder and Patience* is deliver, withdraw, then fight the pursuit squadron.
+- Starting ships Serpent's Kiss (Enforcer) and Black Writ (Hammerhead), fitted from installed loadouts like other heroes.
+- Signature skills Venom First and Count the Cost (`NinthThroneSkills`), using the approved crests.
+- Upgrades through the standard flow: The Gilded Viper and The Iron Baron at stage 2, then Scarlet Regnant and Iron Majesty at stage 3.
+- Jill (Weapons officer) and Jack (Executive officer) join Command and Tactics with no signature when their captain collects the stage 2 ship.
+- The reunion conversation (`NinthThroneReunionDialog`) opens once both captains are serving and both first mates are aboard.
+- Stage 3 timers only run while the reunion has happened, both captains are present, both first mates are on the roster and both captains have finished stage 2. A captain away on an upgrade refit counts as present.
+
+**Still to do (stage 4):**
+- At stage 4 confirmation, remove Jack and Jill from Command Crew and install them as captains of the Retribution and Onslaught, with their captain portraits, signature skills and hero slots, ignoring the notable captain limit.
+- Create the combined captain, The Ninth Throne, for the 30-day absence and the Invictus collection, with its signature skill and a crest.
+- Merge Valeria's and Aurelian's slots into the combined captain's single slot.
+- Validate the whole arc in game before treating the feature as implemented.
 
 No gameplay changes, dialogue implementation or in-game verification are implied by this document.

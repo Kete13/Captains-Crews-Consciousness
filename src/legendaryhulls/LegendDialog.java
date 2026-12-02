@@ -51,6 +51,7 @@ public class LegendDialog implements InteractionDialogPlugin {
   if(GroupMissions.objective(index,s,dialog))return;
   if(FiveMissions.show(index,s,dialog))return;
   if(VossMission.show(index,s,dialog))return;
+  if(NinthThroneMissions.show(index,s,dialog))return;
   if(!s.dataCore)say(CaptainText.SITE[index]);
   if(index==21){if(s.records==0)option("Begin escorting Paper Tiger to the escape rendezvous","begin_escort");else say(LegendRecruitment.instructions(index));option("Leave for now","leave");return;}
   if(index==22&&!s.dataCore){option("Recover the research data core (activates the guardians)","wren_core");option("Leave for now","leave");return;}
@@ -117,6 +118,7 @@ public class LegendDialog implements InteractionDialogPlugin {
   if(s.phase!=LegendState.ACTIVE||!objective){show();return;}
   if(FiveMissions.act(id,index,s,dialog)){show();return;}
   if(VossMission.act(id,index,s,dialog)){show();return;}
+  if(NinthThroneMissions.act(id,index,s,dialog)){show();return;}
   if("begin_escort".equals(id)&&index==21){if(!FinalEscort.begin())say("The escape route cannot be established here yet. Try again later.");else say("Paper Tiger falls in behind your fleet, out of the way of the pirates. The escape rendezvous is marked in your intel; fly there and she will slip away through the jump point.");}
   else if("wren_core".equals(id)&&index==22&&!s.dataCore){s.dataCore=true;say("The core is recovered. Its final log records the loss of the entire crew. Automated guardians activate around the wreck.");LegendRecruitment.spawnEnemy(index);}
   else if("capture_executive".equals(id)&&index==18&&s.records==2){s.dataCore=true;say("The executive surrenders alive. Their testimony reveals that the employer who ordered Rask's execution is already dead. She has been chasing an empty name.");LegendRecruitment.returned(index);}
