@@ -156,14 +156,14 @@ Both follow the existing hero-mission shape: a bar offer, a brief conversation, 
 | The Ninth Throne (substantial) | Court of the Ninth Throne / The Throne Does Not Fall | Aura: allied ships within 2,000 units deal 5% more weapon damage and take 5% less armour damage. Once per battle, below 30% hull, the Invictus takes 20% less hull and armour damage for 20 seconds. |
 
 
-### Ship names
+### Ship names (approved)
 Valeria's names move from serpent to queen, Aurelian's from title to crown. Each ship's name gets grander as its captain's ambitions grow. The Gilded Viper, The Iron Baron and The Ninth Throne are already approved.
 
 | Stage | Valeria | Aurelian |
 | --- | --- | --- |
-| 1 | Enforcer: **Serpent's Kiss** (alt. *Scarlet Scale*) | Hammerhead: **Black Writ** (alt. *Letters Patent*) |
+| 1 | Enforcer: **Serpent's Kiss** | Hammerhead: **Black Writ** |
 | 2 | Dominator: The Gilded Viper | Eagle: The Iron Baron |
-| 3 | Retribution: **Scarlet Regnant** (alt. *The Viper Queen*) | Onslaught: **Iron Majesty** (alt. *Baron Ascendant*) |
+| 3 | Retribution: **Scarlet Regnant** | Onslaught: **Iron Majesty** |
 | 4 | Invictus: The Ninth Throne (joint) | |
 
 None of these clash with existing names in the mod. "Sovereign" and "Fang" were avoided because the mod already has Sovereign Command and the Fang Society.
