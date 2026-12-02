@@ -1,0 +1,19 @@
+{
+  "builtInMods": [
+    "lh_nt_red_viper",
+    "lh_nt_black_baron",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "ccc_nt_joint_invictus_frame",
+  "skinHullId": "ccc_nt_joint_invictus",
+  "hullName": "Royal Invictus",
+  "descriptionId": "ccc_nt_joint_invictus",
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_joint_invictus.png",
+  "tech": "Unique / Pirates",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "no_bp_drop",
+    "no_drop",
+    "ccc_ninth_throne"
+  ]
+}

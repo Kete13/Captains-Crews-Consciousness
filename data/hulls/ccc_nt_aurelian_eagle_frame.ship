@@ -1,0 +1,506 @@
+{
+  "bounds": [
+    122.68,
+    21.35,
+    122.68,
+    17.35,
+    118.68,
+    15.35,
+    117.18,
+    10.85,
+    104.68,
+    11.35,
+    117.68,
+    1.35,
+    117.68,
+    -1.65,
+    104.68,
+    -11.65,
+    117.18,
+    -11.15,
+    118.68,
+    -15.65,
+    122.68,
+    -16.65,
+    122.68,
+    -21.65,
+    115.68,
+    -23.65,
+    116.18,
+    -27.15,
+    121.68,
+    -28.65,
+    120.18,
+    -34.15,
+    109.18,
+    -34.15,
+    100.18,
+    -42.15,
+    89.18,
+    -42.15,
+    81.18,
+    -47.15,
+    77.18,
+    -46.15,
+    61.18,
+    -55.15,
+    57.18,
+    -55.15,
+    40.18,
+    -66.15,
+    36.18,
+    -65.15,
+    29.18,
+    -70.15,
+    26.18,
+    -69.15,
+    16.18,
+    -76.15,
+    13.18,
+    -74.15,
+    3.18,
+    -76.15,
+    -3.82,
+    -68.15,
+    -6.32,
+    -74.65,
+    -15.82,
+    -80.15,
+    -29.82,
+    -79.15,
+    -37.32,
+    -69.65,
+    -39.82,
+    -62.15,
+    -44.82,
+    -62.15,
+    -45.82,
+    -65.15,
+    -52.82,
+    -68.15,
+    -56.82,
+    -66.15,
+    -63.82,
+    -67.15,
+    -69.32,
+    -61.65,
+    -69.32,
+    -57.65,
+    -75.32,
+    -53.65,
+    -75.32,
+    -45.65,
+    -70.32,
+    -42.65,
+    -75.32,
+    -38.65,
+    -75.32,
+    -31.65,
+    -70.32,
+    -28.65,
+    -75.32,
+    -25.65,
+    -75.32,
+    -17.65,
+    -73.32,
+    -15.65,
+    -65.82,
+    -11.15,
+    -40.82,
+    -11.15,
+    -39.32,
+    9.35,
+    -64.82,
+    10.85,
+    -75.32,
+    17.35,
+    -75.32,
+    24.35,
+    -70.32,
+    27.35,
+    -75.32,
+    30.35,
+    -75.32,
+    38.35,
+    -70.32,
+    41.35,
+    -75.32,
+    45.35,
+    -75.32,
+    52.35,
+    -69.32,
+    56.35,
+    -69.32,
+    61.35,
+    -61.82,
+    67.85,
+    -57.82,
+    65.85,
+    -52.82,
+    67.85,
+    -44.82,
+    61.85,
+    -39.82,
+    61.85,
+    -37.32,
+    69.35,
+    -29.82,
+    78.85,
+    -15.82,
+    79.85,
+    -6.82,
+    74.85,
+    -3.82,
+    67.85,
+    3.18,
+    75.85,
+    8.18,
+    72.85,
+    16.18,
+    75.85,
+    26.18,
+    68.85,
+    29.18,
+    69.85,
+    36.18,
+    64.85,
+    40.18,
+    65.85,
+    47.18,
+    59.85,
+    51.18,
+    59.85,
+    55.18,
+    55.85,
+    61.18,
+    54.85,
+    77.18,
+    45.85,
+    81.18,
+    46.85,
+    89.18,
+    41.85,
+    100.18,
+    41.85,
+    109.18,
+    33.85,
+    120.18,
+    33.85,
+    121.68,
+    28.35,
+    116.18,
+    26.85,
+    115.68,
+    23.35
+  ],
+  "center": [
+    85.348,
+    81.823
+  ],
+  "collisionRadius": 129,
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 80,
+      "location": [
+        -72.914,
+        47.211
+      ],
+      "style": "MIDLINE",
+      "width": 16
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 80,
+      "location": [
+        -72.914,
+        33.707
+      ],
+      "style": "MIDLINE",
+      "width": 16
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 80,
+      "location": [
+        -72.914,
+        20.203
+      ],
+      "style": "MIDLINE",
+      "width": 16
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 80,
+      "location": [
+        -72.914,
+        -21.507
+      ],
+      "style": "MIDLINE",
+      "width": 16
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 80,
+      "location": [
+        -72.914,
+        -35.011
+      ],
+      "style": "MIDLINE",
+      "width": 16
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 80,
+      "location": [
+        -72.914,
+        -48.515
+      ],
+      "style": "MIDLINE",
+      "width": 16
+    },
+    {
+      "angle": 160,
+      "contrailSize": 128,
+      "length": 24,
+      "location": [
+        -30.131,
+        70.63
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    },
+    {
+      "angle": 165,
+      "contrailSize": 128,
+      "length": 28,
+      "location": [
+        -33.553,
+        63.792
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    },
+    {
+      "angle": 170,
+      "contrailSize": 128,
+      "length": 32,
+      "location": [
+        -36.976,
+        56.955
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    },
+    {
+      "angle": 200,
+      "contrailSize": 128,
+      "length": 24,
+      "location": [
+        -30.131,
+        -71.934
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    },
+    {
+      "angle": 195,
+      "contrailSize": 128,
+      "length": 28,
+      "location": [
+        -33.553,
+        -65.096
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    },
+    {
+      "angle": 190,
+      "contrailSize": 128,
+      "length": 32,
+      "location": [
+        -36.976,
+        -58.259
+      ],
+      "style": "MIDLINE",
+      "width": 8
+    }
+  ],
+  "height": 210,
+  "hullId": "ccc_nt_aurelian_eagle_frame",
+  "hullName": "Iron Baron Eagle",
+  "hullSize": "CRUISER",
+  "shieldCenter": [
+    26.71,
+    -0.652
+  ],
+  "shieldRadius": 155,
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_aurelian_eagle.png",
+  "style": "MIDLINE",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 001",
+      "locations": [
+        -7.028,
+        67.211
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 002",
+      "locations": [
+        -7.028,
+        -68.515
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": 155,
+      "arc": 190,
+      "id": "WS 003",
+      "locations": [
+        -48.1,
+        33.878
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 205,
+      "arc": 190,
+      "id": "WS 004",
+      "locations": [
+        -48.1,
+        -35.182
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 60,
+      "arc": 170,
+      "id": "WS 005",
+      "locations": [
+        10.085,
+        42.425
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "ENERGY"
+    },
+    {
+      "angle": -60,
+      "arc": 170,
+      "id": "WS 006",
+      "locations": [
+        10.085,
+        -43.729
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 007",
+      "locations": [
+        113.62,
+        22.767
+      ],
+      "mount": "HARDPOINT",
+      "size": "MEDIUM",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 008",
+      "locations": [
+        113.62,
+        -23.9
+      ],
+      "mount": "HARDPOINT",
+      "size": "MEDIUM",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 0,
+      "arc": 210,
+      "id": "WS 009",
+      "locations": [
+        39.178,
+        -0.652
+      ],
+      "mount": "TURRET",
+      "size": "MEDIUM",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 65,
+      "arc": 180,
+      "id": "WS 010",
+      "locations": [
+        58.002,
+        29.604
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 0,
+      "arc": 150,
+      "id": "WS 011",
+      "locations": [
+        71.693,
+        -0.652
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": -65,
+      "arc": 180,
+      "id": "WS 012",
+      "locations": [
+        58.002,
+        -30.908
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 013",
+      "locations": [
+        98.218,
+        -0.652
+      ],
+      "mount": "HARDPOINT",
+      "size": "MEDIUM",
+      "type": "BALLISTIC"
+    }
+  ],
+  "width": 172
+}

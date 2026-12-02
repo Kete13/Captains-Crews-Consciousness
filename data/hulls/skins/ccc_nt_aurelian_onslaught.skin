@@ -1,0 +1,18 @@
+{
+  "builtInMods": [
+    "lh_nt_black_baron",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "ccc_nt_aurelian_onslaught_frame",
+  "skinHullId": "ccc_nt_aurelian_onslaught",
+  "hullName": "Royal Onslaught",
+  "descriptionId": "ccc_nt_aurelian_onslaught",
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_aurelian_onslaught.png",
+  "tech": "Unique / Pirates",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "no_bp_drop",
+    "no_drop",
+    "ccc_ninth_throne"
+  ]
+}

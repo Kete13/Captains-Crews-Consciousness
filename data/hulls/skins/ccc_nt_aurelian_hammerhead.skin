@@ -1,0 +1,18 @@
+{
+  "builtInMods": [
+    "lh_nt_black_baron",
+    "lh_ship_of_legend"
+  ],
+  "baseHullId": "ccc_nt_aurelian_hammerhead_frame",
+  "skinHullId": "ccc_nt_aurelian_hammerhead",
+  "hullName": "Black Baron Hammerhead",
+  "descriptionId": "ccc_nt_aurelian_hammerhead",
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_aurelian_hammerhead.png",
+  "tech": "Unique / Pirates",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "no_bp_drop",
+    "no_drop",
+    "ccc_ninth_throne"
+  ]
+}

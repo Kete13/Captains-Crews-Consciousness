@@ -1,0 +1,167 @@
+[
+  {
+    "key": "valeria_enforcer",
+    "baseHull": "enforcer",
+    "hullId": "ccc_nt_valeria_enforcer",
+    "frameId": "ccc_nt_valeria_enforcer_frame",
+    "paintjobId": "ccc_nt_valeria_enforcer_paintjob",
+    "variantId": "ccc_nt_valeria_enforcer_Hull",
+    "size": [
+      150,
+      150
+    ],
+    "scale": 0.11286496505011692,
+    "customSource": "assets/concepts/ninth_throne/custom_hulls/stage1_valeria_enforcer.png",
+    "customSHA256": "2fb35b7ac16740159ded11c7a017883fca5859eab3ea3349d38c36813d834fb7",
+    "paintjobSource": "assets/concepts/ninth_throne/stage1_enforcer.png",
+    "paintjobSprite": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_valeria_enforcer_paintjob.png",
+    "paintjobSHA256": "d2403a82e48dc7a3c28efb5b3d77877b64f40c217e223faccf77969af0f10e60",
+    "customPreparation": "uniform resize plus transparent padding; geometry remapped",
+    "paintjobPreparation": "measured surface fit",
+    "interpolatedMountAdjustments": [
+      {
+        "slot": "WS 007",
+        "index": 0,
+        "distance": 2.402682748949903
+      },
+      {
+        "slot": "WS 008",
+        "index": 0,
+        "distance": 1.5564618874849672
+      }
+    ],
+    "hardwarePixels": 1075
+  },
+  {
+    "key": "aurelian_hammerhead",
+    "baseHull": "hammerhead",
+    "hullId": "ccc_nt_aurelian_hammerhead",
+    "frameId": "ccc_nt_aurelian_hammerhead_frame",
+    "paintjobId": "ccc_nt_aurelian_hammerhead_paintjob",
+    "variantId": "ccc_nt_aurelian_hammerhead_Hull",
+    "size": [
+      121,
+      177
+    ],
+    "scale": 0.11008695200154413,
+    "customSource": "assets/concepts/ninth_throne/custom_hulls/stage1_aurelian_hammerhead.png",
+    "customSHA256": "dacb4163c0684c8aee79b8b04f7e26aa6a0ebd6e25c5cf0b2888c38690e8b895",
+    "paintjobSource": "assets/concepts/ninth_throne/stage1_hammerhead.png",
+    "paintjobSprite": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_aurelian_hammerhead_paintjob.png",
+    "paintjobSHA256": "f05e6be48454e4a4306deea5cfeddf31584cbfd9cd30e5b88dd540570c3e8496",
+    "customPreparation": "uniform resize plus transparent padding; geometry remapped",
+    "paintjobPreparation": "measured surface fit",
+    "interpolatedMountAdjustments": [],
+    "hardwarePixels": 1147
+  },
+  {
+    "key": "valeria_dominator",
+    "baseHull": "dominator",
+    "hullId": "ccc_nt_valeria_dominator",
+    "frameId": "ccc_nt_valeria_dominator_frame",
+    "paintjobId": "ccc_nt_valeria_dominator_paintjob",
+    "variantId": "ccc_nt_valeria_dominator_Hull",
+    "size": [
+      221,
+      183
+    ],
+    "scale": 0.15314052362530303,
+    "customSource": "assets/concepts/ninth_throne/custom_hulls/stage2_valeria_dominator.png",
+    "customSHA256": "80fa676af8ea1f7fc299a1e13d6327931a44f3d71b433834293dfc165bc35a41",
+    "paintjobSource": "assets/concepts/ninth_throne/stage2_dominator.png",
+    "paintjobSprite": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_valeria_dominator_paintjob.png",
+    "paintjobSHA256": "42fcff11d4c532ee7493806fb5e70dba046a8278f315216711692c032c5d55ef",
+    "customPreparation": "uniform resize plus transparent padding; geometry remapped",
+    "paintjobPreparation": "measured surface fit",
+    "interpolatedMountAdjustments": [],
+    "hardwarePixels": 4227
+  },
+  {
+    "key": "aurelian_eagle",
+    "baseHull": "eagle",
+    "hullId": "ccc_nt_aurelian_eagle",
+    "frameId": "ccc_nt_aurelian_eagle_frame",
+    "paintjobId": "ccc_nt_aurelian_eagle_paintjob",
+    "variantId": "ccc_nt_aurelian_eagle_Hull",
+    "size": [
+      172,
+      210
+    ],
+    "scale": 0.1708026399378565,
+    "customSource": "assets/concepts/ninth_throne/custom_hulls/detailed/stage2_aurelian_eagle_detailed.png",
+    "customSHA256": "d08bd631f95c29296fa20065620d2ac98bf349dd4a6ea7a5d70fd4828bd79fd9",
+    "paintjobSource": "assets/concepts/ninth_throne/stage2_eagle.png",
+    "paintjobSprite": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_aurelian_eagle_paintjob.png",
+    "paintjobSHA256": "a0011f53eae74de89e1a07da25b2827e646f551d6d86c7d56dfd9669aa482590",
+    "customPreparation": "uniform resize plus transparent padding; geometry remapped",
+    "paintjobPreparation": "measured surface fit",
+    "interpolatedMountAdjustments": [],
+    "hardwarePixels": 4299
+  },
+  {
+    "key": "valeria_retribution",
+    "baseHull": "retribution",
+    "hullId": "ccc_nt_valeria_retribution",
+    "frameId": "ccc_nt_valeria_retribution_frame",
+    "paintjobId": "ccc_nt_valeria_retribution_paintjob",
+    "variantId": "ccc_nt_valeria_retribution_Hull",
+    "size": [
+      210,
+      332
+    ],
+    "scale": 0.20329635805032747,
+    "customSource": "assets/concepts/ninth_throne/custom_hulls/detailed/stage3_valeria_retribution_detailed.png",
+    "customSHA256": "62a19a963503dd95938ed240e860b956c55233f9acf2d6722646ee1d99c2977e",
+    "paintjobSource": "assets/concepts/ninth_throne/production_corrections/valeria_retribution_clean_paintjob.png",
+    "paintjobSprite": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_valeria_retribution_paintjob.png",
+    "paintjobSHA256": "b35b7467d99f66bd9e5313d16cc824f261efcace3a291d6458ba3e1a1dca75ad",
+    "customPreparation": "uniform resize plus transparent padding; geometry remapped",
+    "paintjobPreparation": "uniform native fit",
+    "interpolatedMountAdjustments": [],
+    "hardwarePixels": 2975
+  },
+  {
+    "key": "aurelian_onslaught",
+    "baseHull": "onslaught",
+    "hullId": "ccc_nt_aurelian_onslaught",
+    "frameId": "ccc_nt_aurelian_onslaught_frame",
+    "paintjobId": "ccc_nt_aurelian_onslaught_paintjob",
+    "variantId": "ccc_nt_aurelian_onslaught_Hull",
+    "size": [
+      280,
+      373
+    ],
+    "scale": 0.26099041926840727,
+    "customSource": "assets/concepts/ninth_throne/custom_hulls/detailed/stage3_aurelian_onslaught_detailed.png",
+    "customSHA256": "432bf4483a8ca1d192955752fa6e1df6a9552374ed8ede64f5516d40d8404e35",
+    "paintjobSource": "assets/concepts/ninth_throne/stage3_onslaught.png",
+    "paintjobSprite": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_aurelian_onslaught_paintjob.png",
+    "paintjobSHA256": "ab100a8fd8a1b2e734d852b1f4775ea645cb277ad94254b1c59ed3636d5b203e",
+    "customPreparation": "uniform resize plus transparent padding; geometry remapped",
+    "paintjobPreparation": "measured surface fit",
+    "interpolatedMountAdjustments": [],
+    "hardwarePixels": 9005
+  },
+  {
+    "key": "joint_invictus",
+    "baseHull": "invictus",
+    "hullId": "ccc_nt_joint_invictus",
+    "frameId": "ccc_nt_joint_invictus_frame",
+    "paintjobId": "ccc_nt_joint_invictus_paintjob",
+    "variantId": "ccc_nt_joint_invictus_Hull",
+    "size": [
+      326,
+      482
+    ],
+    "scale": 0.3124633802798641,
+    "customSource": "assets/concepts/ninth_throne/custom_hulls/detailed/stage4_joint_invictus_detailed.png",
+    "customSHA256": "79f4bdef504cc482ed2b07d51e745f49087e8c225072917c7b2b041c4cf01484",
+    "paintjobSource": "assets/concepts/ninth_throne/production_corrections/joint_invictus_straight_paintjob.png",
+    "paintjobSprite": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_joint_invictus_paintjob.png",
+    "paintjobSHA256": "f41ec82966117fcb25584d26d543eb9825489e41e10ac0aedbc1ecd988fbd552",
+    "customPreparation": "uniform resize plus transparent padding; geometry remapped",
+    "paintjobPreparation": "uniform native fit",
+    "interpolatedMountAdjustments": [],
+    "hardwarePixels": 5980
+  }
+]
