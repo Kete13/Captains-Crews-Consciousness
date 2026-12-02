@@ -33,7 +33,9 @@ public final class NinthThroneCaptains implements EveryFrameScript {
  public static final String THRONE_SECOND_SKILL="lh_sig_throne_endures";
 
  /** Persistent arc state. Fields only ever change from false to true. */
- public static class Memo {public boolean jillJoined,jackJoined,reunionDone,handoverDone,aurelianMerged,valeriaMerged,throneTrained;}
+ public static class Memo {public boolean jillJoined,jackJoined,reunionDone,handoverDone,aurelianMerged,valeriaMerged,throneTrained;
+  /** Story scenes waiting for a free moment (NinthThroneScenes). Null in saves from before scenes existed. */
+  public List<String> scenes;}
  public static Memo memo(){
   Map<String,Object> data=Global.getSector().getPersistentData();Object value=data.get(KEY);
   if(!(value instanceof Memo)){value=new Memo();data.put(KEY,value);}
@@ -130,6 +132,7 @@ public final class NinthThroneCaptains implements EveryFrameScript {
   FleetMemberAPI home=null;
   for(FleetMemberAPI ship:Plugin.members())if(CaptainRoster.index(ship.getCaptain())==captain&&Plugin.validateAssignment(o,ship)==null){home=ship;break;}
   if(home!=null)Plugin.assign(o,home);else Plugin.sync(true);
+  NinthThroneScenes.queue(captain==VALERIA?NinthThroneScenes.ARRIVAL_JILL:NinthThroneScenes.ARRIVAL_JACK);
   String msg=crewName(captain)+", "+CaptainRoster.NAMES[captain]+"'s first mate, joined as a Command Crew member ("+o.role.title+")."
    +(home==null?" Available in reserve through Intel > Command Crew.":" Assigned to "+home.getShipName()+".");
   try{Global.getSector().getCampaignUI().addMessage(msg);}catch(RuntimeException ignored){}
@@ -171,6 +174,7 @@ public final class NinthThroneCaptains implements EveryFrameScript {
   promote(JILL,VALERIA,player);promote(JACK,AURELIAN,player);
   LegendRecruitment.syncLimit();Plugin.sync(true);
   message("Valeria and Aurelian have left together aboard the Invictus. Jill now commands the Scarlet Regnant and Jack the Iron Majesty.");
+  NinthThroneScenes.queue(NinthThroneScenes.HANDOVER);
  }
  /** A first mate leaves Command Crew and joins as a hero captain. Ignores the notable captain limit. */
  static void promote(int successor,int captain,CampaignFleetAPI player){
@@ -226,6 +230,7 @@ public final class NinthThroneCaptains implements EveryFrameScript {
   if(s.person==null)s.person=LegendRecruitment.person(THRONE);
   LegendRecruitment.syncLimit();Plugin.sync(true);
   message("The Ninth Throne has taken command of the Invictus. Valeria and Aurelian now serve as one captain.");
+  NinthThroneScenes.queue(NinthThroneScenes.CROWNING);
  }
  /** Adds The Throne Does Not Fall alongside the roster signature; idempotent, also run daily for older states. */
  static void ensureSecondSignature(PersonAPI throne){
@@ -268,9 +273,12 @@ public final class NinthThroneCaptains implements EveryFrameScript {
     if(LegendRecruitment.recruited(i)&&p!=null&&player.getFleetData().getOfficerData(p)!=null)assignToShip(i,p,player);
    }
   }
-  if(!reunionReady())return;
+  String scene=NinthThroneScenes.next();boolean reunion=reunionReady();
+  if(scene==null&&!reunion)return;
   if(player.getBattle()!=null||Global.getSector().getCampaignUI().isShowingDialog()||Global.getSector().getCampaignUI().getCurrentCoreTab()!=null
    ||Global.getSector().getCampaignUI().isShowingMenu())return;
-  Global.getSector().getCampaignUI().showInteractionDialog(new NinthThroneReunionDialog(),player);
+  // Queued scenes first, so a first mate's arrival plays before the reunion it unlocks.
+  if(scene!=null)Global.getSector().getCampaignUI().showInteractionDialog(new NinthThroneScenes.SceneDialog(scene),player);
+  else Global.getSector().getCampaignUI().showInteractionDialog(new NinthThroneReunionDialog(),player);
  }
 }

@@ -238,7 +238,9 @@ public final class HeroUpgrades implements EveryFrameScript {
         r.returned(more,HeroUpgradeProgress.threshold(new Random().nextFloat()));
         r.ship=null;r.officer=null;r.marketId=null;
         HeroLiveries.syncUnlocks();
-        LegendRecruitment.syncLimit();kete.fo.Plugin.sync(true);notify(r);
+        LegendRecruitment.syncLimit();kete.fo.Plugin.sync(true);
+        // The Ninth Throne's return plays as its own scene instead of the generic report.
+        if(NinthThroneCaptains.finalStage(captain,plan.stage))ensureIntel(r);else notify(r);
         NinthThroneCaptains.collected(captain,plan.stage);
         return null;
     }

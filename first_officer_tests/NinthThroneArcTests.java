@@ -88,6 +88,14 @@ public class NinthThroneArcTests {
   ok(n==52,"52 roster captains");
   ok("reckless".equals(CaptainRoster.PERSONALITY[v])&&"cautious".equals(CaptainRoster.PERSONALITY[a]),"approved personalities");
   ok(NinthThroneMissions.slots(v).length>0&&NinthThroneMissions.slots(a).length>0,"both commissions field opposition");
+  // Story scenes and acceptance lines.
+  for(String id:new String[]{NinthThroneScenes.ARRIVAL_JILL,NinthThroneScenes.ARRIVAL_JACK,NinthThroneScenes.HANDOVER,NinthThroneScenes.CROWNING}){
+   NinthThroneScenes.Page[] pages=NinthThroneScenes.script(id);ok(pages.length>=2,"scene "+id+" has pages");
+   for(NinthThroneScenes.Page p:pages)ok(p.lines.length>0&&p.option!=null&&p.first!=null,"scene "+id+" pages are complete");
+  }
+  ok(NinthThroneScenes.script("missing").length==0,"unknown scenes are empty");
+  for(int i=v;i<=NinthThroneCaptains.JACK;i++)ok(NinthThroneScenes.acceptance(i)!=null,"captain "+i+" has an acceptance line");
+  ok(NinthThroneScenes.acceptance(0)==null,"other captains keep the standard text");
   System.out.println("PASS: "+checks+" Ninth Throne arc checks");
  }
 }
