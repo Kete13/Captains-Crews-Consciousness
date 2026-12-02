@@ -70,7 +70,7 @@ class NinthThroneTests(unittest.TestCase):
             master=Image.open(ROOT/e['customSource']).convert('RGBA')
             base=Image.open(ROOT/f"tools/ninth_throne_inputs/{e['baseHull']}.png").convert('RGBA')
             a=np.array(base);a[:,:,:3]=[255,0,255]
-            expected,_,_=custom_sprite(master,Image.fromarray(a))
+            expected,_,_=custom_sprite(master,Image.fromarray(a),reg.get('areaFilteredCustom',False))
             actual=Image.open(ROOT/f"graphics/ships/legendaryhulls/ninth_throne/{e['hullId']}.png").convert('RGBA')
             np.testing.assert_array_equal(np.array(expected),np.array(actual))
             self.assertEqual(actual.size,tuple(e['size']))
@@ -92,6 +92,27 @@ class NinthThroneTests(unittest.TestCase):
                 mask=np.array(hardware)>0
                 np.testing.assert_array_equal(np.array(actual)[mask],np.array(base)[mask])
                 np.testing.assert_array_equal(np.array(actual),np.array(expected))
+
+    def test_eagle_onslaught_follow_measured_native_proportions(self):
+        from prepare_ninth_throne import bbox
+        for e in self.entries:
+            if e['baseHull'] not in ['eagle','onslaught']:continue
+            source=Image.open(ROOT/e['customSource']).convert('RGBA')
+            base=Image.open(ROOT/f"tools/ninth_throne_inputs/{e['baseHull']}.png").convert('RGBA')
+            s,b=bbox(source),bbox(base)
+            ratio=(s[2]-s[0])/(s[3]-s[1]);native=(b[2]-b[0])/(b[3]-b[1])
+            self.assertLessEqual(abs(ratio/native-1),.05,e['baseHull'])
+
+    def test_corrected_skins_do_not_call_piecewise_warper(self):
+        from unittest.mock import patch
+        for e in self.entries:
+            if e['baseHull'] not in ['invictus','retribution']:continue
+            self.assertTrue(self.reg[e['key']]['nativeProportionalPaintjob'])
+            base=Image.open(ROOT/f"tools/ninth_throne_inputs/{e['baseHull']}.png").convert('RGBA')
+            with patch('prepare_ninth_throne.interpolator',side_effect=AssertionError('warping must not be used')):
+                result,_=paintjob(self.reg[e['key']],self.donors[e['baseHull']]['geometry'],base,
+                    Image.open(ROOT/e['customSource']).convert('RGBA'),Image.open(ROOT/e['paintjobSource']).convert('RGBA'))
+            np.testing.assert_array_equal(np.array(result)[:,:,3],np.array(base)[:,:,3])
 
     def test_geometry_mount_support_engines_and_collision_polygon(self):
         def cross(a,b,c):return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])

@@ -604,7 +604,7 @@
     "hullId": "ccc_nt_cassian_eagle",
     "frameId": "ccc_nt_cassian_eagle_frame",
     "paintjobId": "ccc_nt_cassian_eagle_paintjob",
-    "customSource": "assets/concepts/ninth_throne/custom_hulls/stage2_cassian_eagle.png",
+    "customSource": "assets/concepts/ninth_throne/production_corrections/cassian_eagle_native_proportions.png",
     "paintjobSource": "assets/concepts/ninth_throne/stage2_eagle.png",
     "controls": [
       [
@@ -613,7 +613,7 @@
           13
         ],
         [
-          475,
+          490,
           100
         ]
       ],
@@ -623,7 +623,7 @@
           13
         ],
         [
-          780,
+          763,
           100
         ]
       ],
@@ -634,7 +634,7 @@
         ],
         [
           627,
-          175
+          190
         ]
       ],
       [
@@ -643,8 +643,8 @@
           119
         ],
         [
-          374,
-          700
+          375,
+          705
         ]
       ],
       [
@@ -653,8 +653,8 @@
           119
         ],
         [
-          881,
-          700
+          879,
+          705
         ]
       ],
       [
@@ -664,7 +664,7 @@
         ],
         [
           627,
-          515
+          535
         ]
       ],
       [
@@ -673,8 +673,8 @@
           79
         ],
         [
-          408,
-          510
+          450,
+          425
         ]
       ],
       [
@@ -693,8 +693,8 @@
           79
         ],
         [
-          846,
-          510
+          804,
+          425
         ]
       ],
       [
@@ -703,8 +703,8 @@
           194
         ],
         [
-          420,
-          1065
+          425,
+          1045
         ]
       ],
       [
@@ -713,8 +713,8 @@
           194
         ],
         [
-          836,
-          1065
+          829,
+          1045
         ]
       ],
       [
@@ -723,7 +723,7 @@
           147
         ],
         [
-          174,
+          230,
           805
         ]
       ],
@@ -733,59 +733,59 @@
           147
         ],
         [
-          1080,
+          1024,
           805
         ]
       ]
     ],
     "enginePixels": [
       [
-        325,
-        1205
+        347,
+        1190
       ],
       [
-        410,
-        1205
+        426,
+        1190
       ],
       [
-        490,
-        1205
+        505,
+        1190
       ],
       [
-        764,
-        1205
+        749,
+        1190
       ],
       [
-        844,
-        1205
+        828,
+        1190
       ],
       [
-        929,
-        1205
+        907,
+        1190
       ],
       [
-        155,
-        997
+        210,
+        940
       ],
       [
-        200,
-        1015
+        250,
+        960
       ],
       [
-        245,
-        1030
+        290,
+        980
       ],
       [
-        1099,
-        997
+        1044,
+        940
       ],
       [
-        1054,
-        1015
+        1004,
+        960
       ],
       [
-        1009,
-        1030
+        964,
+        980
       ]
     ],
     "paintjobControls": [
@@ -919,7 +919,8 @@
           1000
         ]
       ]
-    ]
+    ],
+    "nativeAspectTolerance": 0.05
   },
   {
     "key": "valeria_retribution",
@@ -929,7 +930,7 @@
     "frameId": "ccc_nt_valeria_retribution_frame",
     "paintjobId": "ccc_nt_valeria_retribution_paintjob",
     "customSource": "assets/concepts/ninth_throne/custom_hulls/stage3_valeria_retribution.png",
-    "paintjobSource": "assets/concepts/ninth_throne/stage3_retribution.png",
+    "paintjobSource": "assets/concepts/ninth_throne/production_corrections/valeria_retribution_clean_paintjob.png",
     "controls": [
       [
         [
@@ -1311,7 +1312,9 @@
           1156
         ]
       ]
-    ]
+    ],
+    "nativeProportionalPaintjob": true,
+    "areaFilteredCustom": true
   },
   {
     "key": "cassian_onslaught",
@@ -1320,7 +1323,7 @@
     "hullId": "ccc_nt_cassian_onslaught",
     "frameId": "ccc_nt_cassian_onslaught_frame",
     "paintjobId": "ccc_nt_cassian_onslaught_paintjob",
-    "customSource": "assets/concepts/ninth_throne/custom_hulls/stage3_cassian_onslaught.png",
+    "customSource": "assets/concepts/ninth_throne/production_corrections/cassian_onslaught_native_proportions.png",
     "paintjobSource": "assets/concepts/ninth_throne/stage3_onslaught.png",
     "controls": [
       [
@@ -1329,18 +1332,8 @@
           86
         ],
         [
-          355,
-          327
-        ]
-      ],
-      [
-        [
-          215,
-          86
-        ],
-        [
-          899,
-          327
+          276,
+          325
         ]
       ],
       [
@@ -1349,8 +1342,18 @@
           110
         ],
         [
-          324,
-          460
+          259,
+          420
+        ]
+      ],
+      [
+        [
+          215,
+          86
+        ],
+        [
+          810,
+          325
         ]
       ],
       [
@@ -1359,8 +1362,8 @@
           110
         ],
         [
-          930,
-          460
+          827,
+          420
         ]
       ],
       [
@@ -1369,8 +1372,8 @@
           130
         ],
         [
-          240,
-          465
+          246,
+          490
         ]
       ],
       [
@@ -1379,8 +1382,8 @@
           130
         ],
         [
-          1014,
-          465
+          840,
+          490
         ]
       ],
       [
@@ -1389,8 +1392,8 @@
           57
         ],
         [
-          627,
-          90
+          543,
+          220
         ]
       ],
       [
@@ -1399,8 +1402,8 @@
           94
         ],
         [
-          681,
-          265
+          590,
+          350
         ]
       ],
       [
@@ -1409,8 +1412,8 @@
           94
         ],
         [
-          573,
-          265
+          497,
+          350
         ]
       ],
       [
@@ -1419,8 +1422,8 @@
           247
         ],
         [
-          1065,
-          850
+          960,
+          922
         ]
       ],
       [
@@ -1429,8 +1432,8 @@
           247
         ],
         [
-          189,
-          850
+          126,
+          922
         ]
       ],
       [
@@ -1439,8 +1442,8 @@
           195
         ],
         [
-          392,
-          710
+          475,
+          730
         ]
       ],
       [
@@ -1449,8 +1452,8 @@
           195
         ],
         [
-          862,
-          710
+          611,
+          730
         ]
       ],
       [
@@ -1459,8 +1462,8 @@
           253
         ],
         [
-          421,
-          919
+          470,
+          875
         ]
       ],
       [
@@ -1469,8 +1472,8 @@
           253
         ],
         [
-          833,
-          919
+          616,
+          875
         ]
       ],
       [
@@ -1479,8 +1482,8 @@
           46
         ],
         [
-          355,
-          120
+          276,
+          143
         ]
       ],
       [
@@ -1489,8 +1492,8 @@
           46
         ],
         [
-          899,
-          120
+          810,
+          143
         ]
       ],
       [
@@ -1499,8 +1502,8 @@
           167
         ],
         [
-          294,
-          555
+          216,
+          625
         ]
       ],
       [
@@ -1509,8 +1512,8 @@
           118
         ],
         [
-          627,
-          195
+          543,
+          448
         ]
       ],
       [
@@ -1519,8 +1522,8 @@
           167
         ],
         [
-          960,
-          555
+          870,
+          625
         ]
       ],
       [
@@ -1529,7 +1532,7 @@
           253
         ],
         [
-          273,
+          215,
           1030
         ]
       ],
@@ -1539,8 +1542,8 @@
           236
         ],
         [
-          470,
-          1030
+          302,
+          942
         ]
       ],
       [
@@ -1550,7 +1553,7 @@
         ],
         [
           784,
-          1030
+          942
         ]
       ],
       [
@@ -1559,7 +1562,7 @@
           253
         ],
         [
-          981,
+          871,
           1030
         ]
       ],
@@ -1569,35 +1572,35 @@
           227
         ],
         [
-          627,
-          835
+          543,
+          805
         ]
       ]
     ],
     "enginePixels": [
       [
-        290,
-        1120
+        325,
+        1210
       ],
       [
-        465,
-        1195
+        412,
+        1310
       ],
       [
-        789,
-        1195
+        674,
+        1310
       ],
       [
-        964,
-        1120
+        761,
+        1210
       ],
       [
-        570,
-        1195
+        500,
+        1340
       ],
       [
-        684,
-        1195
+        586,
+        1340
       ]
     ],
     "paintjobControls": [
@@ -1781,7 +1784,8 @@
           950
         ]
       ]
-    ]
+    ],
+    "nativeAspectTolerance": 0.05
   },
   {
     "key": "joint_invictus",
@@ -1791,7 +1795,7 @@
     "frameId": "ccc_nt_joint_invictus_frame",
     "paintjobId": "ccc_nt_joint_invictus_paintjob",
     "customSource": "assets/concepts/ninth_throne/custom_hulls/stage4_joint_invictus.png",
-    "paintjobSource": "assets/concepts/ninth_throne/stage4_invictus.png",
+    "paintjobSource": "assets/concepts/ninth_throne/production_corrections/joint_invictus_straight_paintjob.png",
     "controls": [
       [
         [
@@ -2149,6 +2153,7 @@
           940
         ]
       ]
-    ]
+    ],
+    "nativeProportionalPaintjob": true
   }
 ]

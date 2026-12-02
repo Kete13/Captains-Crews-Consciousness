@@ -4,6 +4,28 @@ Seven custom hulls and seven cosmetic vanilla-hull liveries are prepared for the
 approved Valeria/Cassian progression. Story recruitment, upgrade missions, Jack
 and Jill's crew roles and succession are still separate implementation work.
 
+## Native-size corrections after visual review
+
+The first exported Invictus livery had bent structural beams from correspondence
+warping, and the Retribution livery retained too much fine texture at native size.
+Their replacement production sources are in
+`assets/concepts/ninth_throne/production_corrections`. Both now use one uniform
+scale/translation with area filtering, followed by native alpha/hardware
+restoration. The piecewise interpolator is never called for these two skins.
+Retribution's custom export also uses area filtering to reduce subpixel ringing.
+
+Eagle and Onslaught custom sources were redrawn against native hull silhouettes,
+rather than stretching the previous concepts. Source width/length ratios are
+0.795 and 0.754 versus native opaque-bounds ratios 0.774 and 0.771 respectively.
+The generator and tests reject future deviations over 5%. Their private geometry,
+collision outlines and lighting were rebuilt against the corrected art; IDs and
+donor statistics are unchanged. Earlier compact concepts remain as references.
+
+`reviews/ninth_throne/corrections_before_after.png` compares the actual old and
+new exports. Seven automated asset suites pass, including new independent native
+aspect checks and a test that forbids invoking the old warper on the two repaired
+skins. In-game acceptance is still pending.
+
 | Captain / stage | Custom skin ID | Donor hull |
 | --- | --- | --- |
 | Valeria, initial | ccc_nt_valeria_enforcer | enforcer |
@@ -18,7 +40,8 @@ Each skin has a private `_frame` hull and a refit-ready `_Hull` variant. Its
 cosmetic MagicLib paintjob ID is the skin ID plus `_paintjob`, and applies only
 to the corresponding vanilla hull. The alternative elongated Onslaught remains
 a reference only. The approved compact Eagle and Onslaught are the production
-custom art sources.
+concept references; corrected production sources override the Eagle and Onslaught
+as described above.
 
 ## Custom hull preparation
 
@@ -53,6 +76,8 @@ padding is repaired with donor hull detail, rather than being exposed through a
 copied alpha channel. This is separate from the custom, source-only path.
 The paintjob masters contain no lettering requiring stretching. Hammerhead
 decorative shoulder circles are not forced onto unrelated native central pads.
+Invictus and Retribution instead use the non-warping uniform native fit described
+above.
 
 Paintjobs are registered once in CCC's existing MagicLib CSV, with no duplicate
 registrations in another mod. They are locked by default. Acquiring the matching

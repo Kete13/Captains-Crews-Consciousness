@@ -48,7 +48,7 @@ def interpolator(source, target):
         return q
     return convert
 
-def custom_sprite(master, base):
+def custom_sprite(master, base, area_filtered=False):
     box = bbox(master)
     crop = master.crop(box)
     # Preserve visual scale by opaque area, allowing a new canvas and silhouette.
@@ -56,7 +56,9 @@ def custom_sprite(master, base):
                       np.count_nonzero(np.array(crop)[:, :, 3] > 32))
     size = tuple(max(1, round(n*scale)) for n in crop.size)
     result = Image.new('RGBA', (size[0]+12, size[1]+12))
-    result.paste(crop.resize(size, Image.Resampling.LANCZOS), (6, 6))
+    # Area filtering is useful for densely decorated small sprites: it averages
+    # subpixel detail instead of sharpening it into high-frequency speckling.
+    result.paste(crop.resize(size, Image.Resampling.BOX if area_filtered else Image.Resampling.LANCZOS), (6, 6))
     def scaled(p):
         return (np.asarray(p)-np.array(box[:2])) * np.array(size)/np.array(crop.size) + 6
     return result, scaled, scale
@@ -111,16 +113,28 @@ def paintjob(entry, donor, base, custom_master, paint_master):
     # is cosmetic only: the native hull geometry and alpha never change.
     # Custom hulls use the separate strictly proportional path above.
     native_box=np.array(bbox(base));source_box=np.array(bbox(paint_master))
-    src=[c[1] for c in entry.get('paintjobControls',[])]
-    dst=[c[0] for c in entry.get('paintjobControls',[])]
-    for x,y in [(0,0),(.5,0),(1,0),(0,.5),(1,.5),(0,1),(.5,1),(1,1)]:
-        src.append((source_box[:2]+np.array([x,y])*(source_box[2:]-source_box[:2])).tolist())
-        dst.append((native_box[:2]+np.array([x,y])*(native_box[2:]-native_box[:2])).tolist())
-    convert=interpolator(np.array(dst),np.array(src))
-    yy,xx=np.mgrid[:base.height,:base.width]
-    q=convert(np.column_stack([xx.ravel(),yy.ravel()])).reshape(base.height,base.width,2)
-    raw=np.array(paint_master)
-    a=np.stack([map_coordinates(raw[:,:,c],[q[:,:,1],q[:,:,0]],order=1,mode='constant') for c in range(4)],axis=2).astype('uint8')
+    if entry.get('nativeProportionalPaintjob'):
+        # A native-proportion source needs only a uniform scale and translation.
+        # Never use the old correspondence warp on straight structural beams.
+        crop=paint_master.crop(tuple(source_box))
+        size=native_box[2:]-native_box[:2]
+        ratio=min(size[0]/crop.width,size[1]/crop.height)
+        resized=crop.resize(tuple(max(1,round(v*ratio)) for v in crop.size),Image.Resampling.BOX)
+        fitted=Image.new('RGBA',base.size)
+        offset=native_box[:2]+(size-np.array(resized.size))//2
+        fitted.paste(resized,tuple(offset))
+        a=np.array(fitted)
+    else:
+        src=[c[1] for c in entry.get('paintjobControls',[])]
+        dst=[c[0] for c in entry.get('paintjobControls',[])]
+        for x,y in [(0,0),(.5,0),(1,0),(0,.5),(1,.5),(0,1),(.5,1),(1,1)]:
+            src.append((source_box[:2]+np.array([x,y])*(source_box[2:]-source_box[:2])).tolist())
+            dst.append((native_box[:2]+np.array([x,y])*(native_box[2:]-native_box[:2])).tolist())
+        convert=interpolator(np.array(dst),np.array(src))
+        yy,xx=np.mgrid[:base.height,:base.width]
+        q=convert(np.column_stack([xx.ravel(),yy.ravel()])).reshape(base.height,base.width,2)
+        raw=np.array(paint_master)
+        a=np.stack([map_coordinates(raw[:,:,c],[q[:,:,1],q[:,:,0]],order=1,mode='constant') for c in range(4)],axis=2).astype('uint8')
     stock=np.array(base)
     gaps=(a[:,:,3]<32)&(stock[:,:,3]>0)
     a[gaps]=stock[gaps]
@@ -193,7 +207,12 @@ def main():
         base=Image.open(INPUT/(e['baseHull']+'.png')).convert('RGBA')
         donor=donors['hulls'][e['baseHull']]['geometry']
         master=Image.open(ROOT/e['customSource']).convert('RGBA')
-        image,scaled,scale=custom_sprite(master,base)
+        if e.get('nativeAspectTolerance') is not None:
+            b=bbox(master);native=bbox(base)
+            ratio=(b[2]-b[0])/(b[3]-b[1]);target=(native[2]-native[0])/(native[3]-native[1])
+            if abs(ratio/target-1)>e['nativeAspectTolerance']:
+                raise ValueError(e['key']+' custom source proportions diverge from donor')
+        image,scaled,scale=custom_sprite(master,base,e.get('areaFilteredCustom',False))
         hull,adjustments=frame(e,donor,base,image,scaled)
         image.save(ROOT/SPRITES/(e['hullId']+'.png'))
         dump(ROOT/'data/hulls'/(e['frameId']+'.ship'),hull)
@@ -229,6 +248,7 @@ def main():
             customSource=e['customSource'],customSHA256=sha(ROOT/hull['spriteName']),
             paintjobSource=e['paintjobSource'],paintjobSprite=str(paint_path),paintjobSHA256=sha(ROOT/paint_path),
             customPreparation='uniform resize plus transparent padding; geometry remapped',
+            paintjobPreparation='uniform native fit' if e.get('nativeProportionalPaintjob') else 'measured surface fit',
             interpolatedMountAdjustments=adjustments,hardwarePixels=int((np.array(hardware)>0).sum())))
         review(e,image,hull,painted,donor,hardware)
     append_csv(ROOT/'data/hulls/ship_data.csv',stats,'ccc_nt_')
