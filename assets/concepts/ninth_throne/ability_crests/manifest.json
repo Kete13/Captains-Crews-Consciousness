@@ -1,0 +1,46 @@
+[
+  {
+    "captain": "valeria",
+    "abilityName": "Viper’s Strike",
+    "motif": "Crowned striking viper",
+    "master": "assets/concepts/ninth_throne/ability_crests/valeria.png",
+    "icon": "graphics/hullmods/crest_nt_valeria.png",
+    "sharedBy": [
+      "personalAbility",
+      "shipAbility"
+    ]
+  },
+  {
+    "captain": "cassian",
+    "abilityName": "Ivory Bastions",
+    "motif": "Three ivory gun bastions",
+    "master": "assets/concepts/ninth_throne/ability_crests/cassian.png",
+    "icon": "graphics/hullmods/crest_nt_cassian.png",
+    "sharedBy": [
+      "personalAbility",
+      "shipAbility"
+    ]
+  },
+  {
+    "captain": "jack",
+    "abilityName": "Keep Her Flying",
+    "motif": "Patched engine and repair spanners",
+    "master": "assets/concepts/ninth_throne/ability_crests/jack.png",
+    "icon": "graphics/hullmods/crest_nt_jack.png",
+    "sharedBy": [
+      "personalAbility",
+      "shipAbility"
+    ]
+  },
+  {
+    "captain": "jill",
+    "abilityName": "Kick Them While They’re Down",
+    "motif": "Dagger shattering a shield",
+    "master": "assets/concepts/ninth_throne/ability_crests/jill.png",
+    "icon": "graphics/hullmods/crest_nt_jill.png",
+    "sharedBy": [
+      "personalAbility",
+      "shipAbility"
+    ]
+  }
+]
