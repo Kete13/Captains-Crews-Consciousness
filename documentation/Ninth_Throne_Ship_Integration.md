@@ -132,3 +132,9 @@ placement and reviewed overlays do not replace final in-game verification.
 Proposed next version: **0.81.0**, a compatible feature addition over 0.80.1.
 No version bump is applied without an approved release plan. Target remains
 Starsector **0.98.5a-RC8**, author **Kete**.
+
+## Detailed production sprite refresh — 2 December 2026
+
+The approved detailed Eagle, Onslaught, Retribution and joint Invictus masters now drive their custom runtime sprites. Each uses uniform area-filtered downsampling, transparent padding, remapped geometry and regenerated lighting. Native paintjob sources and the original Hammerhead remain unchanged. See `reviews/ninth_throne/detailed_production_sprites.png` for the four exports at native pixel size and the individual review overlays for hardware positions.
+
+The approved Eagle width/length ratio is 5.75% wider than the donor alpha bounds; its explicit allowance is now 6%. Onslaught remains within 5%. No nonuniform artwork scaling was introduced. All seven Python asset checks pass. In-game refit/combat validation remains outstanding.

@@ -84,12 +84,12 @@
     "paintjobId": "ccc_nt_cassian_eagle_paintjob",
     "variantId": "ccc_nt_cassian_eagle_Hull",
     "size": [
-      171,
-      212
+      172,
+      210
     ],
-    "scale": 0.17345263891948823,
-    "customSource": "assets/concepts/ninth_throne/production_corrections/cassian_eagle_native_proportions.png",
-    "customSHA256": "ca2a204ffd7f31acfc7e7efc1ef22e64cc6fec3471b31de36e965f60521f7556",
+    "scale": 0.1708026399378565,
+    "customSource": "assets/concepts/ninth_throne/custom_hulls/detailed/stage2_cassian_eagle_detailed.png",
+    "customSHA256": "d08bd631f95c29296fa20065620d2ac98bf349dd4a6ea7a5d70fd4828bd79fd9",
     "paintjobSource": "assets/concepts/ninth_throne/stage2_eagle.png",
     "paintjobSprite": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_cassian_eagle_paintjob.png",
     "paintjobSHA256": "a0011f53eae74de89e1a07da25b2827e646f551d6d86c7d56dfd9669aa482590",
@@ -106,12 +106,12 @@
     "paintjobId": "ccc_nt_valeria_retribution_paintjob",
     "variantId": "ccc_nt_valeria_retribution_Hull",
     "size": [
-      211,
-      333
+      210,
+      332
     ],
-    "scale": 0.204565301128932,
-    "customSource": "assets/concepts/ninth_throne/custom_hulls/stage3_valeria_retribution.png",
-    "customSHA256": "89014b82c1df56a9fa47e1915fe23267dc8f22686bdd59a5f555d55d16300633",
+    "scale": 0.20329635805032747,
+    "customSource": "assets/concepts/ninth_throne/custom_hulls/detailed/stage3_valeria_retribution_detailed.png",
+    "customSHA256": "62a19a963503dd95938ed240e860b956c55233f9acf2d6722646ee1d99c2977e",
     "paintjobSource": "assets/concepts/ninth_throne/production_corrections/valeria_retribution_clean_paintjob.png",
     "paintjobSprite": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_valeria_retribution_paintjob.png",
     "paintjobSHA256": "b35b7467d99f66bd9e5313d16cc824f261efcace3a291d6458ba3e1a1dca75ad",
@@ -129,11 +129,11 @@
     "variantId": "ccc_nt_cassian_onslaught_Hull",
     "size": [
       280,
-      367
+      373
     ],
-    "scale": 0.269342208323843,
-    "customSource": "assets/concepts/ninth_throne/production_corrections/cassian_onslaught_native_proportions.png",
-    "customSHA256": "ce7c8c355863d817e6a9679d3c4c33ee51c2b53ceb9e1d824c9f7950db43dcb1",
+    "scale": 0.26099041926840727,
+    "customSource": "assets/concepts/ninth_throne/custom_hulls/detailed/stage3_cassian_onslaught_detailed.png",
+    "customSHA256": "432bf4483a8ca1d192955752fa6e1df6a9552374ed8ede64f5516d40d8404e35",
     "paintjobSource": "assets/concepts/ninth_throne/stage3_onslaught.png",
     "paintjobSprite": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_cassian_onslaught_paintjob.png",
     "paintjobSHA256": "ab100a8fd8a1b2e734d852b1f4775ea645cb277ad94254b1c59ed3636d5b203e",
@@ -150,12 +150,12 @@
     "paintjobId": "ccc_nt_joint_invictus_paintjob",
     "variantId": "ccc_nt_joint_invictus_Hull",
     "size": [
-      328,
-      486
+      326,
+      482
     ],
-    "scale": 0.3169977753207559,
-    "customSource": "assets/concepts/ninth_throne/custom_hulls/stage4_joint_invictus.png",
-    "customSHA256": "533574fc38d24c15756ea554af886e61cd3d35b4a4716da71e9fdda1b8b9d25e",
+    "scale": 0.3124633802798641,
+    "customSource": "assets/concepts/ninth_throne/custom_hulls/detailed/stage4_joint_invictus_detailed.png",
+    "customSHA256": "79f4bdef504cc482ed2b07d51e745f49087e8c225072917c7b2b041c4cf01484",
     "paintjobSource": "assets/concepts/ninth_throne/production_corrections/joint_invictus_straight_paintjob.png",
     "paintjobSprite": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_joint_invictus_paintjob.png",
     "paintjobSHA256": "f41ec82966117fcb25584d26d543eb9825489e41e10ac0aedbc1ecd988fbd552",

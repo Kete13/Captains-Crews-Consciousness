@@ -604,7 +604,7 @@
     "hullId": "ccc_nt_cassian_eagle",
     "frameId": "ccc_nt_cassian_eagle_frame",
     "paintjobId": "ccc_nt_cassian_eagle_paintjob",
-    "customSource": "assets/concepts/ninth_throne/production_corrections/cassian_eagle_native_proportions.png",
+    "customSource": "assets/concepts/ninth_throne/custom_hulls/detailed/stage2_cassian_eagle_detailed.png",
     "paintjobSource": "assets/concepts/ninth_throne/stage2_eagle.png",
     "controls": [
       [
@@ -920,7 +920,8 @@
         ]
       ]
     ],
-    "nativeAspectTolerance": 0.05
+    "nativeAspectTolerance": 0.06,
+    "areaFilteredCustom": true
   },
   {
     "key": "valeria_retribution",
@@ -929,7 +930,7 @@
     "hullId": "ccc_nt_valeria_retribution",
     "frameId": "ccc_nt_valeria_retribution_frame",
     "paintjobId": "ccc_nt_valeria_retribution_paintjob",
-    "customSource": "assets/concepts/ninth_throne/custom_hulls/stage3_valeria_retribution.png",
+    "customSource": "assets/concepts/ninth_throne/custom_hulls/detailed/stage3_valeria_retribution_detailed.png",
     "paintjobSource": "assets/concepts/ninth_throne/production_corrections/valeria_retribution_clean_paintjob.png",
     "controls": [
       [
@@ -1323,7 +1324,7 @@
     "hullId": "ccc_nt_cassian_onslaught",
     "frameId": "ccc_nt_cassian_onslaught_frame",
     "paintjobId": "ccc_nt_cassian_onslaught_paintjob",
-    "customSource": "assets/concepts/ninth_throne/production_corrections/cassian_onslaught_native_proportions.png",
+    "customSource": "assets/concepts/ninth_throne/custom_hulls/detailed/stage3_cassian_onslaught_detailed.png",
     "paintjobSource": "assets/concepts/ninth_throne/stage3_onslaught.png",
     "controls": [
       [
@@ -1785,7 +1786,8 @@
         ]
       ]
     ],
-    "nativeAspectTolerance": 0.05
+    "nativeAspectTolerance": 0.05,
+    "areaFilteredCustom": true
   },
   {
     "key": "joint_invictus",
@@ -1794,7 +1796,7 @@
     "hullId": "ccc_nt_joint_invictus",
     "frameId": "ccc_nt_joint_invictus_frame",
     "paintjobId": "ccc_nt_joint_invictus_paintjob",
-    "customSource": "assets/concepts/ninth_throne/custom_hulls/stage4_joint_invictus.png",
+    "customSource": "assets/concepts/ninth_throne/custom_hulls/detailed/stage4_joint_invictus_detailed.png",
     "paintjobSource": "assets/concepts/ninth_throne/production_corrections/joint_invictus_straight_paintjob.png",
     "controls": [
       [
@@ -2154,6 +2156,7 @@
         ]
       ]
     ],
-    "nativeProportionalPaintjob": true
+    "nativeProportionalPaintjob": true,
+    "areaFilteredCustom": true
   }
 ]

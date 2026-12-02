@@ -1,8 +1,12 @@
-# Approved detailed custom hull concepts
+# Approved detailed custom hull masters
 
-- stage3_valeria_retribution_detailed.png: approved detailed industrial finish, swept fang/blade armour, burgundy-and-gold royal identity.
-- stage4_joint_invictus_detailed.png: approved detailed industrial finish combining Valeria's swept armour with Cassian's reinforced bastions.
+These four approved masters now feed the production custom hull exports:
 
-These are approved design masters, not drop-in production sprites. Keep the existing runtime exports until these versions are proportionally prepared, their alpha inspected, and weapon/engine coordinates, collision bounds and lighting revalidated. Do not warp the custom artwork or paste stock hull fragments over it. Preserve native hull proportions and inspect native-size detail to avoid grain or cartoon-like simplification.
+- stage2_cassian_eagle_detailed.png: reinforced military plates and crown-like bastions.
+- stage3_cassian_onslaught_detailed.png: reinforced military architecture and imposing crown armour.
+- stage3_valeria_retribution_detailed.png: industrial finish, swept fang/blade armour, burgundy-and-gold royal identity.
+- stage4_joint_invictus_detailed.png: combines Valeria’s swept armour with Cassian’s reinforced bastions.
 
-The original Hammerhead remains selected; the later Hammerhead detail experiment is not selected. Existing source concepts are retained for comparison.
+Production exports use a single uniform area-filtered resize, transparent padding, remapped weapon/engine positions, collision bounds and rebuilt lighting. No artwork warping or stock hull fragments. The approved Eagle has a 5.75% wider width-to-length ratio than the native alpha bounds (6% allowance); Onslaught differs by 4.16% (5% allowance). Native paintjob sources remain separate.
+
+Review overlays and automated asset checks cover geometry and export integrity; in-game refit/combat inspection is still required. The original Hammerhead remains selected. Earlier sources remain available for comparison.
