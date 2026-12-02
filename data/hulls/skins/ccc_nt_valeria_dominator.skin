@@ -1,0 +1,14 @@
+{
+  "baseHullId": "ccc_nt_valeria_dominator_frame",
+  "skinHullId": "ccc_nt_valeria_dominator",
+  "hullName": "Gilded Viper Dominator",
+  "descriptionId": "ccc_nt_valeria_dominator",
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_nt_valeria_dominator.png",
+  "tech": "Unique / Pirates",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "no_bp_drop",
+    "no_drop",
+    "ccc_ninth_throne"
+  ]
+}

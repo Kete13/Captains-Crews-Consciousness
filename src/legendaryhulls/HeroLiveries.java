@@ -75,6 +75,7 @@ public final class HeroLiveries {
             HeroUpgrades.Record progress=HeroUpgrades.record(plan.captain);
             if(upgradeEarned(progress==null?1:progress.completedStage,plan.stage,owned.contains(plan.hullId)))unlock(id);
         }
+        NinthThroneShips.syncUnlocks(owned);
     }
 
     private static void addOwned(Set<String> owned,java.util.List<FleetMemberAPI> ships) {
@@ -89,7 +90,7 @@ public final class HeroLiveries {
         return unlock(paintjobId(i));
     }
 
-    private static boolean unlock(String id) {
+    static boolean unlock(String id) {
         if (confirmed.contains(id)) return true;
         try {
             if (MagicLibBridge.unlock(id)) {
