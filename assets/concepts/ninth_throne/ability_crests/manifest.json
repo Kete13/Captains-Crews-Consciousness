@@ -11,11 +11,11 @@
     ]
   },
   {
-    "captain": "cassian",
+    "captain": "aurelian",
     "abilityName": "Ivory Bastions",
     "motif": "Three ivory gun bastions",
-    "master": "assets/concepts/ninth_throne/ability_crests/cassian.png",
-    "icon": "graphics/hullmods/crest_nt_cassian.png",
+    "master": "assets/concepts/ninth_throne/ability_crests/aurelian.png",
+    "icon": "graphics/hullmods/crest_nt_aurelian.png",
     "sharedBy": [
       "personalAbility",
       "shipAbility"

@@ -120,7 +120,20 @@ Each captain's line has a built-in hull mod that carries through every upgrade. 
 | **Viper's Strike** (`lh_nt_red_viper`) | Enforcer, Dominator, Retribution, Invictus | +10% max speed, +10% ballistic and energy rate of fire, shields take 10% more damage |
 | **Ivory Bastions** (`lh_nt_black_baron`) | Hammerhead, Eagle, Onslaught, Invictus | Armour takes 10% less damage, +10% ballistic and energy range, −10% max speed |
 
-On the Invictus the speed changes cancel out, leaving reckless firepower and cautious protection balanced, which suits the steady combined captain. Jill and Jack keep the hull mod of the ship they inherit. The icons in `graphics/hullmods/lh_nt_*.png` are placeholders.
+On the Invictus the speed changes cancel out, leaving reckless firepower and cautious protection balanced, which suits the steady combined captain. Jill and Jack keep the hull mod of the ship they inherit.
+
+### Ability crests (approved)
+
+Each captain has one emblem, shared by their ship ability and personal ability (`assets/concepts/ninth_throne/ability_crests`).
+
+| Captain | Crest | Used by |
+| --- | --- | --- |
+| Valeria | `graphics/hullmods/crest_nt_valeria.png`, crowned striking viper | Viper's Strike hull mod (wired); her signature skill |
+| Aurelian | `graphics/hullmods/crest_nt_aurelian.png`, three ivory gun bastions | Ivory Bastions hull mod (wired); his signature skill |
+| Jack | `graphics/hullmods/crest_nt_jack.png`, patched engine and spanners | Keep Her Flying signature skill |
+| Jill | `graphics/hullmods/crest_nt_jill.png`, dagger shattering a shield | Kick Them While They're Down signature skill |
+
+The combined captain, The Ninth Throne, has no crest yet.
 
 ## Proposals awaiting approval
 
@@ -211,7 +224,7 @@ Ship paintjob concepts are under assets/concepts/ninth_throne; structural redesi
 - Preserve Jack and Jill through role changes and switch to their captain portraits at succession.
 - At stage 4 confirmation, remove Jack and Jill from command crew and install them as captains of the Retribution and Onslaught; create the combined Valeria-and-Aurelian captain for the 30-day absence and Invictus collection.
 - Rebuild `HeroHulls.jar` with `build.sh`. The Ninth Throne hero-hull check and `NinthThroneHullmods` exist only in source until then, and the game will fail to load the new hull mods without it.
-- Replace the placeholder line hull mod icons.
+- Use the approved crests as the signature skill icons when the skills are added, and commission a crest for The Ninth Throne combined captain.
 - Implement the approved signature skills, and the combined captain's skills.
 - Register Jill and Jack as hero captains at stage 4 so each adds its own officer slot, and have the combined captain take over the departing pair's slots as one.
 - Define recovery and interruption behaviour for dismissed officers, lost ships, unavailable assignments and save/load between progression steps.
