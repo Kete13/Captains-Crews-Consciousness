@@ -23,8 +23,8 @@ public final class NinthThroneScenes {
   if(ARRIVAL_JILL.equals(id))return new Page[]{
    new Page("valeria","jill_mate","Hear Jill out",
     "When Valeria comes aboard the Gilded Viper for the first time, she is not alone. A woman in a patched flight jacket follows two steps behind, carrying both of their bags.",
-    "Valeria|Captain, this is Jill. My first mate. She has been with me since before I was anyone.",
-    "Jill|Since before you were anyone with a ship that didn't leak.",
+    "Valeria|Captain, this is Jill. My first mate. She has been with me for more cycles than I care to admit.",
+    "Jill|I keep the captain in one piece...",
     "Valeria|Jill will be joining your Command Crew. She is excellent with guns and terrible with authority.",
     "Jill|I'm fine with authority. I just like to see it earn its keep first."),
    new Page("valeria","jill_mate","Welcome Jill aboard",
@@ -67,7 +67,7 @@ public final class NinthThroneScenes {
     "Jill now commands the Scarlet Regnant and Jack the Iron Majesty. Valeria and Aurelian will return in 30 days, aboard the Ninth Throne.")};
   if(CROWNING.equals(id))return new Page[]{
    new Page("throne",null,"Hear them out",
-    "The Ninth Throne arrives under its own power, gold and black. Its running lights spell out nothing in particular, though everyone agrees it looks like a coronation.",
+    "The Ninth Throne arrives under its own power, gold and black, red and ivory. Its running lights spell out nothing in particular, though everyone agrees it looks like a coronation.",
     "Valeria|Captain. We have returned.",
     "Aurelian|On schedule.",
     "Valeria|Two days late.",
@@ -76,7 +76,7 @@ public final class NinthThroneScenes {
     "After what the yard crew describe as thirty days of continuous negotiation, they have decided to command the Invictus together. One chair. Two opinions. Remarkably, it works.",
     "Valeria|I take the battles.",
     "Aurelian|And I make sure there is a fleet left after them.",
-    "Valeria|Between us, we are very difficult to kill."),
+    "Valeria|Our noble blood will be recognised."),
    new Page("jill","jack","Long may they reign",
     "Jill|So who actually gives the orders?",
     "Jack|Both of them. At the same time. In slightly different words.",

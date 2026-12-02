@@ -30,20 +30,20 @@ public class NinthThroneReunionDialog implements InteractionDialogPlugin {
     people(mate(v),mate(a));
     narrate("Two of your Command Crew stop dead in a corridor between docking rings. Jill, Valeria's first mate, and Jack, Aurelian's, look at each other for a long moment.");
     say("Jill","Jack. I heard you were dead.");
-    say("Jack","I heard the same about you. I was more upset about it than you'd expect.");
+    say("Jack","I heard the same about you. I poured a tot of rum for you when I heard.");
     say("Jill","You still owe me for the last job.");
-    say("Jack","The last job is the reason I owe nobody anything, ever again. Including you.");
+    say("Jack","After that job I owe nobody nothing, and you know that.");
     option("Ask how they know each other","next");break;
    case 1:
     say("Jill","We crewed together. Before.");
     say("Jack","Before it all went wrong.");
-    say("Jill","It went wrong because you said everything was fine.");
+    say("Jill","It went wrong because you insisted everything was fine.");
     say("Jack","Everything was fine. Right up until it wasn't. That's how fine works.");
     narrate("Neither of them explains any further. Neither of them stops smiling.");
     option("Ask about their captains","next");break;
    case 2:
-    say("Jill","Mine's a queen. Well. She will be. She's very clear on that.");
-    say("Jack","Mine's a baron. Officially. In his own records.");
+    say("Jill","Mine's a queen. Well. She will be. She's very clear on that. (she gives you a wink)");
+    say("Jack","Mine's a baron. Officially. In his own fabricated official records.");
     say("Jill","Valeria's brilliant. Reasonable, too, once you get to know her.");
     narrate("Jack leans towards you and lowers his voice.");
     say("Jack","She's lying about the second part. I'm about to lie about mine.");
@@ -52,10 +52,10 @@ public class NinthThroneReunionDialog implements InteractionDialogPlugin {
    case 3:
     people(LegendRecruitment.person(v),LegendRecruitment.person(a));
     narrate("Within the hour, Valeria and Aurelian share a wardroom, each seated as far from the door as the furniture allows.");
-    say("Valeria","So you are the baron. You are shorter than your reputation.");
-    say("Aurelian","And you are the queen. I note that nobody has crowned you.");
-    say("Valeria","Nobody has dared.");
-    say("Aurelian","Then we have something in common. Nobody has dared to dispute my title either. Not to my face.");
+    say("Valeria","So you are the one they call the baron. Shorter than I expected.");
+    say("Aurelian","And you are the queen. But where's your crown, oh highness?");
+    say("Valeria","Don't test me, knave!");
+    say("Aurelian","I'm no knave, viper!");
     narrate("Behind them, Jill and Jack exchange a look that suggests this is going exactly as well as they hoped, and no better.");
     say("Jill","They'll get on.");
     say("Jack","They'll get on each other's nerves. Same thing, with those two.");
