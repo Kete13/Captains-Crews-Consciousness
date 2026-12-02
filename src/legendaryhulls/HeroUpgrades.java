@@ -51,7 +51,7 @@ public final class HeroUpgrades implements EveryFrameScript {
         return null;
     }
     static int completed(int captain){Record r=record(captain);return r==null?1:r.completedStage;}
-    static boolean prerequisites(int captain){return HeroUpgradePlans.prerequisites(captain,completed(30),completed(31));}
+    static boolean prerequisites(int captain){return HeroUpgradePlans.prerequisites(captain,completed(30),completed(31))&&NinthThroneCaptains.prerequisites(captain,completed(captain));}
     static HeroUpgradePlans.Plan plan(Record r){return r==null?null:HeroUpgradePlans.next(r.captain,r.completedStage);}
     static void ensureIntel(Record r) {
         if(r.intel==null)r.intel=new HeroUpgradeIntel(r.captain);
@@ -236,6 +236,7 @@ public final class HeroUpgrades implements EveryFrameScript {
         r.ship=null;r.officer=null;r.marketId=null;
         HeroLiveries.syncUnlocks();
         LegendRecruitment.syncLimit();kete.fo.Plugin.sync(true);notify(r);
+        NinthThroneCaptains.collected(captain,plan.stage);
         return null;
     }
 }

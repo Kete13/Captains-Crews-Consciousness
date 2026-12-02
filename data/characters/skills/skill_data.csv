@@ -67,3 +67,5 @@ nc_dossier_zadie_kwon,Ghost in the Network,21112,0,0,,Unique Command Crew signat
 nc_dossier_lyssara_venn,Adaptive Biology,21113,0,0,,Unique Command Crew signature.,Kete,TRUE,,,npc_only,graphics/portraits/notablecrews/lyssara_venn.png,
 nc_dossier_mei_lin_tan,Listening to the Void,21114,0,0,,Unique Command Crew signature.,Kete,TRUE,,,npc_only,graphics/portraits/notablecrews/mei_lin_tan.png,
 nc_dossier_calder_duo,"Two Heads, One Wrench",21115,0,0,,Unique Command Crew signature.,Kete,TRUE,,,npc_only,graphics/portraits/notablecrews/calder_duo.png,
+lh_sig_venom_first,Venom First,20047,0,0,,"Every crown worth having was taken by someone who struck first. I intend to be quick.",Kete,TRUE,,,npc_only,graphics/hullmods/crest_nt_valeria.png,
+lh_sig_count_the_cost,Count the Cost,20048,0,0,,"Any fool can win a battle. I prefer to win it and still have a fleet afterwards.",Kete,TRUE,,,npc_only,graphics/hullmods/crest_nt_aurelian.png,

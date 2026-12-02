@@ -359,7 +359,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   }catch(Exception ex){Global.getLogger(LegendRecruitment.class).warn("Opposition "+i+": could not create "+variant,ex);return false;}
  }
  /** The ships a mission plans for its opposition, one slot per ship. */
- static String[][] slotsFor(int i){return HeroGroups.group(i)>=0?GroupMissions.slots(i):i==24?new String[][]{{"fulgent_Standard"},{"lumen_Standard"},{"scintilla_Standard"}}
+ static String[][] slotsFor(int i){return HeroGroups.group(i)>=0?GroupMissions.slots(i):NinthThroneMissions.is(i)?NinthThroneMissions.slots(i):i==24?new String[][]{{"fulgent_Standard"},{"lumen_Standard"},{"scintilla_Standard"}}
    :i==46?new String[][]{{"brilliant_Standard","fulgent_Standard"},{"fulgent_Standard"},{"lumen_Standard"},{"lumen_Standard"},{"scintilla_Standard"}}
    :i==25?new String[][]{{"eagle_Balanced"},{"enforcer_Balanced"},{"hammerhead_Balanced"},{"lasher_Assault"},{"wolf_Assault"}}
    :i==26?new String[][]{{"enforcer_Balanced"},{"lasher_Assault"},{"lasher_Assault"}}
@@ -402,7 +402,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
  }
  public static void spawnEnemy(int i){
   LegendState s=state(i);if(s.opposition!=null||s.objective==null)return;
-  CampaignFleetAPI f=FleetFactoryV3.createEmptyFleet(i==4||i==13||i==22||i==24||i==39||i==46?"remnant":i==12?"hegemony":i==15||i==28?"luddic_path":i==19||i==29||i==35||i==41?"tritachyon":"pirates",i>=15?CaptainRoster.TITLE[i]+" opposition":i==12?"Punitive expedition":i==13?"Distributed intelligence":i==14?"Crown creditors":i==0?"Blockade task force":i==1?"Smuggler blockade":i==2?"Corporate courier convoy":i==3?"Prison convoy":i==4?"Automated defence fleet":i==7?"Pirate commander's fleet":i==9?"Rogue phase squadron":i==10?"Blockade fleet":i==11?"Customs security":i==5?"Rival claimant's fleet":i==6?"Facility security":i==7?"Fugitive's escorts":"Armed claimants",null);
+  CampaignFleetAPI f=NinthThroneMissions.is(i)?FleetFactoryV3.createEmptyFleet(NinthThroneMissions.faction(i),NinthThroneMissions.fleetName(i),null):FleetFactoryV3.createEmptyFleet(i==4||i==13||i==22||i==24||i==39||i==46?"remnant":i==12?"hegemony":i==15||i==28?"luddic_path":i==19||i==29||i==35||i==41?"tritachyon":"pirates",i>=15?CaptainRoster.TITLE[i]+" opposition":i==12?"Punitive expedition":i==13?"Distributed intelligence":i==14?"Crown creditors":i==0?"Blockade task force":i==1?"Smuggler blockade":i==2?"Corporate courier convoy":i==3?"Prison convoy":i==4?"Automated defence fleet":i==7?"Pirate commander's fleet":i==9?"Rogue phase squadron":i==10?"Blockade fleet":i==11?"Customs security":i==5?"Rival claimant's fleet":i==6?"Facility security":i==7?"Fugitive's escorts":"Armed claimants",null);
   String[][] slots=slotsFor(i);
   fillOpposition(f,i,slots);
   if(f.getFleetData().getMembersListCopy().isEmpty())return;
@@ -431,6 +431,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   if(HeroGroups.group(i)>=0)return GroupMissions.instructions(i,s);
   if(FiveMissions.isNew(i))return FiveMissions.instructions(i,s);
   if(VossMission.is(i))return VossMission.instructions(i,s);
+  if(NinthThroneMissions.is(i))return NinthThroneMissions.instructions(i,s);
   String t=CaptainText.TASK[i].replace("{where}",where(i,s));
   if(s.opposition!=null)t+=" The hostile ships are marked on your map. A retreat does not count.";
   return t;
@@ -466,11 +467,11 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   for(CampaignFleetAPI f:result.getBattle().getNonPlayerSideSnapshot())if(f.getMemoryWithoutUpdate().contains(ENEMY)){
    int i=f.getMemoryWithoutUpdate().getInt(ENEMY);LegendState s=state(i);boolean alive=false;
    for(FleetMemberAPI m:f.getFleetData().getMembersListCopy())if(!m.isFighterWing()&&!lost.contains(m.getId()))alive=true;
-   if((!alive||(i==13&&lost.contains(f.getMemoryWithoutUpdate().getString("$lh_command_id"))))&&s.phase==LegendState.ACTIVE){if(i==13){f.getMemoryWithoutUpdate().unset(ENEMY);f.getMemoryWithoutUpdate().unset("$makeHostile");f.getMemoryWithoutUpdate().unset("$makeAggressive");f.clearAssignments();f.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN,s.objective.getStarSystem().getStar(),5f,"losing coordination");}s.opposition=null;if(GroupMissions.won(i,result))continue;if(FiveMissions.won(i))continue;if(VossMission.won(i))continue;if(i==21){discover(i);continue;}if(i==23)s.dataCore=true;if(i==18||i==20){s.records=2;Global.getSector().getCampaignUI().addMessage(i==18?"Guards defeated. Return to the relay to capture the executive alive.":"Screening ships defeated. Return to the Orpheus relay to authorise the bombardment.");discover(i);continue;}if(i==2||i==3||i==11){s.dataCore=true;Global.getSector().getCampaignUI().addMessage(i==2?"Courier's evidence recovered from the wreckage.":i==3?"Hana Imani's pilots are aboard your ships.":"Shipping records recovered from the warehouse.");}returned(i);discover(i);}
+   if((!alive||(i==13&&lost.contains(f.getMemoryWithoutUpdate().getString("$lh_command_id"))))&&s.phase==LegendState.ACTIVE){if(i==13){f.getMemoryWithoutUpdate().unset(ENEMY);f.getMemoryWithoutUpdate().unset("$makeHostile");f.getMemoryWithoutUpdate().unset("$makeAggressive");f.clearAssignments();f.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN,s.objective.getStarSystem().getStar(),5f,"losing coordination");}s.opposition=null;if(GroupMissions.won(i,result))continue;if(FiveMissions.won(i))continue;if(VossMission.won(i))continue;if(NinthThroneMissions.won(i))continue;if(i==21){discover(i);continue;}if(i==23)s.dataCore=true;if(i==18||i==20){s.records=2;Global.getSector().getCampaignUI().addMessage(i==18?"Guards defeated. Return to the relay to capture the executive alive.":"Screening ships defeated. Return to the Orpheus relay to authorise the bombardment.");discover(i);continue;}if(i==2||i==3||i==11){s.dataCore=true;Global.getSector().getCampaignUI().addMessage(i==2?"Courier's evidence recovered from the wreckage.":i==3?"Hana Imani's pilots are aboard your ships.":"Shipping records recovered from the warehouse.");}returned(i);discover(i);}
   }
  }
- public void reportPlayerOpenedMarket(com.fs.starfarer.api.campaign.econ.MarketAPI market){LegendDebugBarEvent.ensureMarket(market);LegendReturnBarEvent.ensureMarket(market);LegendBarEvent.ensureMarket(market);}
- public void reportPlayerOpenedMarketAndCargoUpdated(com.fs.starfarer.api.campaign.econ.MarketAPI market){LegendDebugBarEvent.ensureMarket(market);LegendReturnBarEvent.ensureMarket(market);LegendBarEvent.ensureMarket(market);}
+ public void reportPlayerOpenedMarket(com.fs.starfarer.api.campaign.econ.MarketAPI market){LegendDebugBarEvent.ensureMarket(market);LegendReturnBarEvent.ensureMarket(market);LegendBarEvent.ensureMarket(market);NinthThroneBarEvent.ensureMarket(market);}
+ public void reportPlayerOpenedMarketAndCargoUpdated(com.fs.starfarer.api.campaign.econ.MarketAPI market){LegendDebugBarEvent.ensureMarket(market);LegendReturnBarEvent.ensureMarket(market);LegendBarEvent.ensureMarket(market);NinthThroneBarEvent.ensureMarket(market);}
  public void reportShownInteractionDialog(InteractionDialogAPI d){
   if(d.getPlugin() instanceof LegendDialog||d.getPlugin() instanceof LegendFleetWrapper)return;
   if(!(d.getInteractionTarget() instanceof CampaignFleetAPI))return;

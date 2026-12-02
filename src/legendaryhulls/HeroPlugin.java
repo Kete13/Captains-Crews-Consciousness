@@ -37,6 +37,7 @@ public class HeroPlugin extends BaseModPlugin {
         LegendBarEvent.resetOnLoad();
         LegendDebugBarEvent.install();
         LegendReturnBarEvent.refresh();
+        NinthThroneCaptains.install();
         if(Global.getSector().getEconomy()!=null)
             for(com.fs.starfarer.api.campaign.econ.MarketAPI market:Global.getSector().getEconomy().getMarketsCopy())LegendDebugBarEvent.ensureMarket(market);
         Global.getSector().addTransientListener(new SixSalvage());

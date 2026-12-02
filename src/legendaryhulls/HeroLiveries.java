@@ -46,6 +46,7 @@ public final class HeroLiveries {
             String id = paintjobId(i);
             if (confirmed.contains(id)) continue;
             if (!LegendRecruitment.recruited(i)) continue;
+            if (NinthThroneShips.isShip(HeroCampaign.HERO[i])) continue;
             LegendState state = LegendRecruitment.state(i);
             if (!earned(LegendRecruitment.recruited(i), state.shipGranted, state.shipGranted || LegendRecruitment.ownsShip(i))) continue;
             unlock(i);
@@ -71,6 +72,7 @@ public final class HeroLiveries {
                     addOwned(owned,sub.getCargo().getMothballedShips().getMembersListCopy());
                 }
         for(HeroUpgradePlans.Plan plan:HeroUpgradePlans.ALL) {
+            if(NinthThroneShips.isShip(plan.hullId))continue;
             String id=upgradePaintjobId(plan);if(confirmed.contains(id))continue;
             HeroUpgrades.Record progress=HeroUpgrades.record(plan.captain);
             if(upgradeEarned(progress==null?1:progress.completedStage,plan.stage,owned.contains(plan.hullId)))unlock(id);
