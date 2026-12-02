@@ -1,5 +1,7 @@
 # Ninth Throne custom hull concepts
 
-stage1_valeria_enforcer.png is the approved structural redesign concept for Valeria's first-stage Enforcer, distinct from the paintjob concepts in the parent directory.
+Approved structural redesigns, distinct from paintjob concepts in the parent directory:
+- stage1_valeria_enforcer.png
+- stage1_cassian_hammerhead.png
 
-Concept approval covers appearance only. Weapon slots and engine positions have NOT been verified against the base-game sprite or .ship coordinates. Before runtime integration, overlay all original weapon slots and engine coordinates, fit the artwork, apply consistent canvas-origin offsets where needed, and rebuild collision bounds. Do not treat this image as a drop-in sprite.
+Approval covers appearance only. Weapon slots and engine positions have NOT been verified against base-game sprites or .ship coordinates. Before runtime integration, overlay every original weapon slot and engine coordinate, fit the artwork, apply consistent canvas-origin offsets where needed, and rebuild collision bounds. These images are not drop-in sprites.
