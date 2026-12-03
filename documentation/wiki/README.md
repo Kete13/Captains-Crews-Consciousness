@@ -1,6 +1,6 @@
 # CCC wiki source and publishing
 
-[Preview the player guide](Home.md). These pages are staged for the native GitHub Wiki; this directory alone does not publish a Wiki tab.
+[Preview the player guide](Home.md). The [live GitHub Wiki](https://github.com/Kete13/Captains-Crews-Consciousness/wiki) is enabled. These are its maintained source pages; this directory and the native wiki are separate Git repositories.
 
 ## Source and scope
 
@@ -8,11 +8,9 @@ Prepared 3 December 2026 against default-branch metadata 0.81.0. Sources: `mod_i
 
 No runtime files, save data, dependencies or version metadata are changed. This is documentation only and requires no mod version bump.
 
-## Enable the native wiki
+## Publishing updates
 
-1. In the repository's **Settings → General → Features**, enable **Wikis**.
-2. Open the **Wiki** tab and create its initial **Home** page. This initializes the separate wiki Git repository.
-3. From an authenticated terminal, run the publishing commands below. They add/update these named pages and leave unrelated wiki pages alone.
+The wiki is already initialized. From an authenticated terminal, run the publishing commands below. They add/update these named pages and leave unrelated wiki pages alone.
 
 ```sh
 git clone https://github.com/Kete13/Captains-Crews-Consciousness.wiki.git /tmp/ccc-wiki
