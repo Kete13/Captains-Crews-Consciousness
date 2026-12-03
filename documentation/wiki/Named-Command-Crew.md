@@ -10,7 +10,7 @@ Meet CCC's named shipboard specialists: **21 crew entries**, including Darius an
 
 **Science and Intelligence:** [Yara Sen](#yara-sen) · [Dr. Iona Vey](#dr-iona-vey) · [Nyra "Ghost" Sable](#nyra-ghost-sable) · [Kira "Deadeye" Voss](#kira-deadeye-voss) · [Dr. Selka Marr](#dr-selka-marr) · [Zadie "Static" Kwon](#zadie-static-kwon) · [Lyssara "Lys" Venn](#lyssara-lys-venn) · [Mei-Lin "Cipher" Tan](#mei-lin-cipher-tan)
 
-**Navigation:** [Captain Emeritus Sol Renn](#captain-emeritus-sol-renn)
+**Navigation:** [Officer Emeritus Sol Renn](#officer-emeritus-sol-renn)
 
 **Operations and Logistics:** [Celia Voss](#celia-voss) · [Unit K-47 "Patch"](#unit-k-47-patch) · ["Lucky" Jax Moreno](#lucky-jax-moreno) · [Marigold "Magpie" Finch](#marigold-magpie-finch)
 
@@ -22,7 +22,7 @@ Meet CCC's named shipboard specialists: **21 crew entries**, including Darius an
 
 Three of the original named crew join with their associated notable captains: Nadia with Corvin Rook, Oren with Selene Arct, and Bram with Roland Harker. Yara and Celia have personal offers. The other specialists have individual commissions; follow their current objectives under Command Crew's recruitment controls.
 
-Named crew obey the configured ship capacity and one-per-department assignment rule, and can be transferred through Command Crew. A portrait or former title such as “Captain Emeritus” does not make its owner a notable ship captain. The Calder duo is recruited and assigned together as a single record. Signature descriptions below are additional to the ordinary role; assignment and eligibility conditions still apply.
+Named crew obey the configured ship capacity and one-per-department assignment rule, and can be transferred through Command Crew. These specialists serve as Command Crew rather than notable ship captains. The Calder duo is recruited and assigned together as a single record. Signature descriptions below are additional to the ordinary role; assignment and eligibility conditions still apply.
 
 ## Engineering
 
@@ -240,11 +240,11 @@ Reserved, observant and dry-witted, Cipher collects antique radios and listens c
 
 ## Navigation
 
-### Captain Emeritus Sol Renn
+### Officer Emeritus Sol Renn
 
 | Portrait | Crew member |
 |---|---|
-| <img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/19b166913ec433c832bc4c4a836985bcc74e5ead/graphics/portraits/notablecrews/sol_renn.png" alt="Captain Emeritus Sol Renn" width="96"> | **Captain Emeritus Sol Renn**<br>Jump navigator<br>Personal commission |
+| <img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/19b166913ec433c832bc4c4a836985bcc74e5ead/graphics/portraits/notablecrews/sol_renn.png" alt="Officer Emeritus Sol Renn" width="96"> | **Officer Emeritus Sol Renn**<br>Jump navigator<br>Personal commission |
 
 An elderly explorer and cautious navigator, Sol claims to have mapped hyperspace routes that current charts no longer recognise. He wants to travel one of them again, bringing a lifetime of experience and the stubborn conviction that a forgotten way home may still exist.
 

@@ -290,13 +290,13 @@
     },
     {
       "id": "sol_renn",
-      "name": "Captain Emeritus Sol Renn",
+      "name": "Officer Emeritus Sol Renn",
       "role": "JUMP",
       "gender": "MALE",
       "signature": "Pathfinder",
       "effect": "3% lower fleet fuel use; occasional hyperspace discovery progress.",
-      "bio": "Captain Emeritus Sol Renn\nNavigation Officer  •  Operations\nElderly explorer who claims to have mapped forgotten hyperspace routes.",
-      "sourceText": "Captain Emeritus Sol Renn\nNavigation Officer  •  Operations\nElderly explorer who claims to have mapped forgotten hyperspace routes.SIGNATURE — Pathfinder+3% fleet fuel efficiency and occasional hyperspace discovery progress.\n[IMAGE media/image7.png]\nRecruitment — The Long Way Home\nAn elderly navigator offers coordinates to a hyperspace shortcut that supposedly no longer exists. Investigating the route reveals a forgotten system.\nPersonal follow-up\nOccasionally contributes progress to the hyperspace discovery track.\n",
+      "bio": "Officer Emeritus Sol Renn\nNavigation Officer  •  Operations\nElderly explorer who claims to have mapped forgotten hyperspace routes.",
+      "sourceText": "Officer Emeritus Sol Renn\nNavigation Officer  •  Operations\nElderly explorer who claims to have mapped forgotten hyperspace routes.SIGNATURE — Pathfinder+3% fleet fuel efficiency and occasional hyperspace discovery progress.\n[IMAGE media/image7.png]\nRecruitment — The Long Way Home\nAn elderly navigator offers coordinates to a hyperspace shortcut that supposedly no longer exists. Investigating the route reveals a forgotten system.\nPersonal follow-up\nOccasionally contributes progress to the hyperspace discovery track.\n",
       "title": "The Long Way Home",
       "intro": "An old navigator has coordinates for a forgotten hyperspace route. He wants to travel it once more.",
       "stages": [
@@ -320,9 +320,9 @@
           "trigger": "exploration",
           "lines": [
             "Sol recognises a pattern in the hyperspace wake. His chart is older than some of your ships.",
-            "Captain Emeritus Sol Renn: Let us add what we actually measured. A good chart admits where memory ends.",
+            "Officer Emeritus Sol Renn: Let us add what we actually measured. A good chart admits where memory ends.",
             "You: What do you need from the fleet?",
-            "Captain Emeritus Sol Renn: A decision we can account for. I will explain the result before we commit."
+            "Officer Emeritus Sol Renn: A decision we can account for. I will explain the result before we commit."
           ],
           "requires": "",
           "quest": false,
@@ -331,10 +331,10 @@
       ],
       "recruitLines": [
         "An old navigator has coordinates for a forgotten hyperspace route. He wants to travel it once more.",
-        "Captain Emeritus Sol Renn: Elderly explorer who claims to have mapped forgotten hyperspace routes.",
+        "Officer Emeritus Sol Renn: Elderly explorer who claims to have mapped forgotten hyperspace routes.",
         "You: There is room for someone who can do that work.",
         "You: Your past remains your own. On this fleet, we explain risks before we ask others to take them.",
-        "Captain Emeritus Sol Renn: Then let us discuss a berth."
+        "Officer Emeritus Sol Renn: Then let us discuss a berth."
       ],
       "origin": "independent",
       "personality": "cautious"
