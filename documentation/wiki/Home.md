@@ -28,6 +28,6 @@ This guide describes the default branch checked on **3 December 2026** (mod meta
 | [Settings](Settings.md) | Key defaults and where to change them |
 | [Troubleshooting](Troubleshooting.md) | Common questions and useful bug reports |
 
-**Spoilers:** [Captain reference](Captain-Reference.md) lists registered captain names, signatures and commission titles. Registration alone does not mean a character has an independent bar offer.
+**Spoilers:** [Portrait and ship gallery](Captain-Gallery.md) · [Captain reference](Captain-Reference.md) lists registered captain names, signatures and commission titles. Registration alone does not mean a character has an independent bar offer.
 
 [Repository](https://github.com/Kete13/Captains-Crews-Consciousness) · [Report a problem](https://github.com/Kete13/Captains-Crews-Consciousness/issues) · [Changelog](https://github.com/Kete13/Captains-Crews-Consciousness/blob/main/documentation/CHANGELOG.txt) · [Forum](https://fractalsoftworks.com/forum/index.php?topic=36706.0)

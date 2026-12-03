@@ -1,5 +1,7 @@
 # Captain and ship reference — spoilers
 
+[View captain portraits and every registered ship stage](Captain-Gallery.md).
+
 These **52 registered identities** include linked groups and later progression, not 52 independent bar commissions. Ship, base hull, signature and title come from current runtime declarations.
 
 | Captain | Associated ship | Base hull | Signature | Commission / progression title |

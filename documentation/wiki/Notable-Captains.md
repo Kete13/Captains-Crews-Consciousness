@@ -1,5 +1,7 @@
 # Notable captains
 
+**Visual reference:** [Captain portraits and ship stages](Captain-Gallery.md) (spoilers).
+
 Notable captains are named characters with commissions, unique ships and signature abilities. They are distinct from the specialist Command Crew roster.
 
 ## Finding and recruiting

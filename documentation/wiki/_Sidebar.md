@@ -13,3 +13,4 @@
 - [Settings](Settings.md)
 - [Troubleshooting](Troubleshooting.md)
 - [Captain Reference](Captain-Reference.md)
+- [Captain and ship gallery](Captain-Gallery.md)
