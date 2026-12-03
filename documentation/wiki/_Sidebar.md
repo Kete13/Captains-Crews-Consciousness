@@ -1,0 +1,15 @@
+## CCC player guide
+
+- [Home](Home.md)
+- [Installation](Installation.md)
+- [Command Crew](Command-Crew.md)
+- [Crew Progression](Crew-Progression.md)
+- [Role Reference](Role-Reference.md)
+- [Notable Captains](Notable-Captains.md)
+- [Ship Upgrades](Ship-Upgrades.md)
+- [AI Personalities](AI-Personalities.md)
+- [AI Subroutines](AI-Subroutines.md)
+- [Fleet Command](Fleet-Command.md)
+- [Settings](Settings.md)
+- [Troubleshooting](Troubleshooting.md)
+- [Captain Reference](Captain-Reference.md)
