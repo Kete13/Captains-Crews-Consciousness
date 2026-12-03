@@ -8,7 +8,7 @@
 - [Notable Captains](Notable-Captains)
 - [Ship Upgrades](Ship-Upgrades)
 - [AI Personalities](AI-Personalities)
-- [AI portrait gallery](AI-Portrait-Gallery)
+- [AI personality gallery](AI-Personality-Gallery)
 - [AI Subroutines](AI-Subroutines)
 - [Fleet Command](Fleet-Command)
 - [Settings](Settings)
