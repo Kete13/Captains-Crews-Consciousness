@@ -21,7 +21,9 @@
     "heightmap": "lh_widows_wake_height.png",
     "normalmap": "lh_widows_wake_normal.png",
     "alphaMatches": true,
-    "sha256": "c6937a1ba8be264aa3c5a9af45c08274f4b2e65e3cfa70d7b0172ec6de6625f9"
+    "sha256": "9057bdaf443a1819007aee0ab374ea6ebeb3f6968aa3bbd7aada4fe9a9409210",
+    "artworkRevision": "2026-12-03 clean redraw; no stock RGB overlays",
+    "hardwareAcceptance": "pending in-game alignment check"
   },
   {
     "hullId": "lh_lamplighter",
@@ -57,7 +59,9 @@
     "heightmap": "lh_headsman_height.png",
     "normalmap": "lh_headsman_normal.png",
     "alphaMatches": true,
-    "sha256": "d6329c1a6b5c032a5545fce9061d34ffcaf74a5691dbd8b6aecea1e6137af2c3"
+    "sha256": "6ea1d13b85ae6a550c8f7fc836b71d742df3b8ceb355d8c2f17b27287d318fa0",
+    "artworkRevision": "2026-12-03 clean redraw; no stock RGB overlays",
+    "hardwareAcceptance": "pending in-game alignment check"
   },
   {
     "hullId": "lh_dead_reckoning",
@@ -237,7 +241,9 @@
     "heightmap": "lh_last_meridian_height.png",
     "normalmap": "lh_last_meridian_normal.png",
     "alphaMatches": true,
-    "sha256": "e650eaab3b4f89582f40fecf46df598d58f40677d5d733bde4dad958a7da49a7"
+    "sha256": "05f3e9292e96dc88839aafe4a88a50926058e2ae1de612e82ab9eaa14a32a2ea",
+    "artworkRevision": "2026-12-03 clean redraw; no stock RGB overlays",
+    "hardwareAcceptance": "pending in-game alignment check"
   },
   {
     "hullId": "lh_far_horizon",
@@ -269,11 +275,13 @@
       134,
       138
     ],
-    "fixedRegionPixels": 3137,
+    "fixedRegionPixels": 0,
     "heightmap": "lh_afterimage_height.png",
     "normalmap": "lh_afterimage_normal.png",
     "alphaMatches": true,
-    "sha256": "f8acb934a46baeab7d451a087c88c9decbdbf1e95529f97b1dd8d89dbea94427"
+    "sha256": "e1a3a486494e1fb4e1ac0d2df9c3c8c5076535a80f540544f50e656554fdd229",
+    "artworkRevision": "2026-12-03 clean redraw; no stock RGB overlays",
+    "hardwareAcceptance": "pending in-game alignment check"
   },
   {
     "hullId": "lh_the_ark",

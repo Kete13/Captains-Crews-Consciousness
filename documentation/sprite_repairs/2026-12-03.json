@@ -1,0 +1,98 @@
+[
+  {
+    "hullId": "lh_widows_wake",
+    "sourceImage": "exec-71767c12-cfae-43c0-ab27-623158079516.png",
+    "sprite": "graphics/ships/legendaryhulls/redesigns/lh_widows_wake.png",
+    "size": [
+      66,
+      84
+    ],
+    "sha256": "9057bdaf443a1819007aee0ab374ea6ebeb3f6968aa3bbd7aada4fe9a9409210",
+    "preparation": "uniform proportional fit; no old RGB overlays; same native canvas",
+    "geometry": "unchanged; in-game alignment acceptance required"
+  },
+  {
+    "hullId": "lh_afterimage",
+    "sourceImage": "exec-adaf0f21-9168-468e-b536-66a9dd962986.png",
+    "sprite": "graphics/ships/legendaryhulls/redesigns/lh_afterimage.png",
+    "size": [
+      134,
+      138
+    ],
+    "sha256": "e1a3a486494e1fb4e1ac0d2df9c3c8c5076535a80f540544f50e656554fdd229",
+    "preparation": "uniform proportional fit; no old RGB overlays; same native canvas",
+    "geometry": "unchanged; in-game alignment acceptance required"
+  },
+  {
+    "hullId": "lh_headsman",
+    "sourceImage": "exec-1e9f4b7a-8ee3-4ba6-8794-648cf4b9af00.png",
+    "sprite": "graphics/ships/legendaryhulls/redesigns/lh_headsman.png",
+    "size": [
+      112,
+      192
+    ],
+    "sha256": "6ea1d13b85ae6a550c8f7fc836b71d742df3b8ceb355d8c2f17b27287d318fa0",
+    "preparation": "uniform proportional fit; no old RGB overlays; same native canvas",
+    "geometry": "unchanged; in-game alignment acceptance required"
+  },
+  {
+    "hullId": "lh_iron_oath_ii",
+    "sourceImage": "exec-0114959b-7461-4fe4-97d5-943a4b5aaf60.png",
+    "sprite": "graphics/ships/legendaryhulls/upgrades/lh_iron_oath_ii.png",
+    "size": [
+      294,
+      296
+    ],
+    "sha256": "9043ae77345c75a8ce05560a516b64278661c076e6fd927c320b4b0bf8379a33",
+    "preparation": "uniform proportional fit; no old RGB overlays; same native canvas",
+    "geometry": "unchanged; in-game alignment acceptance required"
+  },
+  {
+    "hullId": "lh_last_bastion_ii",
+    "sourceImage": "exec-3d5fdfde-901a-48f0-9405-7a77e03c0d91.png",
+    "sprite": "graphics/ships/legendaryhulls/upgrades/lh_last_bastion_ii.png",
+    "size": [
+      151,
+      141
+    ],
+    "sha256": "f518e75f0fe774df47ef1f4263e613d241d8fc7976995b7389e962aee5d152f7",
+    "preparation": "uniform proportional fit; no old RGB overlays; same native canvas",
+    "geometry": "unchanged; in-game alignment acceptance required"
+  },
+  {
+    "hullId": "lh_last_bastion_iii",
+    "sourceImage": "exec-fc84079f-e4b4-4ae1-a075-5b4924340f04.png",
+    "sprite": "graphics/ships/legendaryhulls/upgrades/lh_last_bastion_iii.png",
+    "size": [
+      215,
+      177
+    ],
+    "sha256": "b2e6ae32fdcf20e72eec174a94dc75f092b5336b5109343b1b2f1367ec3875a3",
+    "preparation": "uniform proportional fit; no old RGB overlays; same native canvas",
+    "geometry": "unchanged; in-game alignment acceptance required"
+  },
+  {
+    "hullId": "lh_broken_spear_ii",
+    "sourceImage": "exec-5969a03b-b593-41f2-a910-702d18b8989d.png",
+    "sprite": "graphics/ships/legendaryhulls/upgrades/lh_broken_spear_ii.png",
+    "size": [
+      148,
+      266
+    ],
+    "sha256": "d39f13893e6d4b9b07e240d414bdf36e2035b4d947ca1009871fab452c624e25",
+    "preparation": "uniform proportional fit; no old RGB overlays; same native canvas",
+    "geometry": "unchanged; in-game alignment acceptance required"
+  },
+  {
+    "hullId": "lh_last_meridian",
+    "sourceImage": "exec-edd8c09b-2e9a-493c-b6f8-b72db0600773.png",
+    "sprite": "graphics/ships/legendaryhulls/redesigns/lh_last_meridian.png",
+    "size": [
+      140,
+      280
+    ],
+    "sha256": "05f3e9292e96dc88839aafe4a88a50926058e2ae1de612e82ab9eaa14a32a2ea",
+    "preparation": "uniform proportional fit; no old RGB overlays; same native canvas",
+    "geometry": "unchanged; in-game alignment acceptance required"
+  }
+]
