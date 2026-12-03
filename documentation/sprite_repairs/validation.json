@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "hullId": "lh_widows_wake",
+      "canvasRetained": true,
+      "lightingAlphaMatches": true,
+      "changedArt": true
+    },
+    {
+      "hullId": "lh_afterimage",
+      "canvasRetained": true,
+      "lightingAlphaMatches": true,
+      "changedArt": true
+    },
+    {
+      "hullId": "lh_headsman",
+      "canvasRetained": true,
+      "lightingAlphaMatches": true,
+      "changedArt": true
+    },
+    {
+      "hullId": "lh_iron_oath_ii",
+      "canvasRetained": true,
+      "lightingAlphaMatches": true,
+      "changedArt": true
+    },
+    {
+      "hullId": "lh_last_bastion_ii",
+      "canvasRetained": true,
+      "lightingAlphaMatches": true,
+      "changedArt": true
+    },
+    {
+      "hullId": "lh_last_bastion_iii",
+      "canvasRetained": true,
+      "lightingAlphaMatches": true,
+      "changedArt": true
+    },
+    {
+      "hullId": "lh_broken_spear_ii",
+      "canvasRetained": true,
+      "lightingAlphaMatches": true,
+      "changedArt": true
+    },
+    {
+      "hullId": "lh_last_meridian",
+      "canvasRetained": true,
+      "lightingAlphaMatches": true,
+      "changedArt": true
+    }
+  ],
+  "gameLaunched": false,
+  "geometryChanged": false,
+  "gameplayDataChanged": false
+}
