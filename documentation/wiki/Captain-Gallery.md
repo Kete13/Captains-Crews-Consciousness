@@ -4,7 +4,7 @@ Captain portraits and in-game ship sprites, including the registered upgrade sta
 
 The Ninth Throne is the shared final progression of Valeria and Aurelian, not two separate Invictus rewards. Jill and Jack inherit Scarlet Regnant and Iron Majesty later in that arc; their associated-ship rows are not starting recruitment offers. An empty upgrade column means no later stage is registered in this snapshot.
 
-[Captain abilities and commissions](Captain-Reference.md) · [How upgrades work](Ship-Upgrades.md)
+[Captain abilities and commissions](Captain-Reference) · [How upgrades work](Ship-Upgrades)
 
 | Captain | Associated / starting ship | Stage II | Stage III | Stage IV |
 |---|---|---|---|---|
