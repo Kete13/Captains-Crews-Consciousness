@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Installation](Installation)
 - [Command Crew](Command-Crew)
+- [Named Command Crew](Named-Command-Crew)
 - [Crew Progression](Crew-Progression)
 - [Role Reference](Role-Reference)
 - [Notable Captains](Notable-Captains)

@@ -18,6 +18,7 @@ This guide describes the default branch checked on **3 December 2026** (mod meta
 |---|---|
 | [Installation](Installation) | Requirements, updates and save precautions |
 | [Command Crew](Command-Crew) | Departments, assignments, roster and recruitment |
+| [Named Command Crew](Named-Command-Crew) | Portraits, backgrounds, signatures and personal commissions |
 | [Crew progression](Crew-Progression) | Familiarity, advancement and retained partnerships |
 | [Role reference](Role-Reference) | Specialist roles and their baseline effects |
 | [Notable captains](Notable-Captains) | Captain backgrounds, personalities, groups and recruitment |

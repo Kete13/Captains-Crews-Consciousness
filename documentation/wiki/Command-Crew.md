@@ -35,3 +35,7 @@ Select a ship and a suitable specialist through the board or roster. **Auto-assi
 Profiles retain biographies, origins and recorded service events. A portrait can be changed from the roster's profile controls. [Crew progression](Crew-Progression.md) explains why keeping a specialist with a familiar captain can matter.
 
 Captain and crew conversation entries are currently hidden from the mission index while that presentation is reworked. Do not rely on the historical conversation guide as a description of the current Intel menu.
+
+## Named specialists
+
+[Meet the named Command Crew](Named-Command-Crew): portraits, personalities, backgrounds, signatures and recruitment details, grouped by department. Includes the Calder duo and crew linked to notable captain groups.
