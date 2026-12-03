@@ -29,6 +29,6 @@ This guide describes the default branch checked on **3 December 2026** (mod meta
 | [Settings](Settings) | Key defaults and where to change them |
 | [Troubleshooting](Troubleshooting) | Common questions and useful bug reports |
 
-**Spoilers:** [Portrait and ship gallery](Captain-Gallery) · [Captain reference](Captain-Reference) lists registered captain names, signatures and commission titles. Registration alone does not mean a character has an independent bar offer.
+**Spoilers:** [Captain portraits, ship stages, biographies and signatures](Notable-Captains#meet-the-captains--story-spoilers). Registered identities include shared progression and successors, not just independent bar recruits.
 
 [Repository](https://github.com/Kete13/Captains-Crews-Consciousness) · [Report a problem](https://github.com/Kete13/Captains-Crews-Consciousness/issues) · [Changelog](https://github.com/Kete13/Captains-Crews-Consciousness/blob/main/documentation/CHANGELOG.txt) · [Forum](https://fractalsoftworks.com/forum/index.php?topic=36706.0)

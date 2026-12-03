@@ -1,6 +1,6 @@
 # Notable ship upgrades
 
-**Visual reference:** [Captain portraits and ship stages](Captain-Gallery.md) (spoilers).
+**Visual reference:** [Captain portraits and ship stages](Notable-Captains#meet-the-captains--story-spoilers) (spoilers).
 
 Eligible recruited captains can request a conversion after **45–75 days in your officer roster**. The threshold is rolled and saved per stage. Unassigned roster time counts; time away in Fleet Command or a refit does not. Existing saves do not receive guessed historical service.
 
