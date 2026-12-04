@@ -26,7 +26,20 @@ public final class Affinity {
  public static boolean supportsTraining(String id){return labels.containsKey(id)&&present(id)&&((hulls.containsKey(id)&&!hulls.get(id).isEmpty())||(prefixes.containsKey(id)&&!prefixes.get(id).isEmpty())||(hullTags.containsKey(id)&&!hullTags.get(id).isEmpty()));}
  public static Role chooseRole(FactionAPI faction,Random random){return chooseRole(faction,random,Role.recruitable());}
  /** Apply the existing faction weights only to roles allowed on this ship and in unused departments. */
- static Role chooseRole(FactionAPI faction,Random random,List<Role> eligible){List<Role> weighted=new ArrayList<Role>(eligible);String id=normalise(faction==null?null:faction.getId());List<Role> preferred=preferences.get(id);if(preferred!=null&&present(id))for(int i=0;i<3;i++)for(Role role:preferred)if(eligible.contains(role))weighted.add(role);return weighted.get(random.nextInt(weighted.size()));}
+ static Role chooseRole(FactionAPI faction,Random random,List<Role> eligible){
+  Map<Department,Double> balance=RecruitBalance.current();
+  if(!RecruitBalance.neutral(balance))return chooseBalanced(faction,random,eligible,balance);
+  return chooseLegacy(faction,random,eligible);
+ }
+ /** The same faction preferences, with each department's weight scaled by how thin the player's crew is there. */
+ static Role chooseBalanced(FactionAPI faction,Random random,List<Role> eligible,Map<Department,Double> balance){
+  String id=normalise(faction==null?null:faction.getId());List<Role> preferred=preferences.get(id);boolean prefer=preferred!=null&&present(id);
+  double[] weight=new double[eligible.size()];double total=0;
+  for(int i=0;i<weight.length;i++){Role role=eligible.get(i);double w=1;if(prefer)for(Role p:preferred)if(p==role)w+=3;weight[i]=w*balance.get(Department.of(role));total+=weight[i];}
+  double pick=random.nextDouble()*total;for(int i=0;i<weight.length;i++){pick-=weight[i];if(pick<0)return eligible.get(i);}
+  return eligible.get(eligible.size()-1);
+ }
+ static Role chooseLegacy(FactionAPI faction,Random random,List<Role> eligible){List<Role> weighted=new ArrayList<Role>(eligible);String id=normalise(faction==null?null:faction.getId());List<Role> preferred=preferences.get(id);if(preferred!=null&&present(id))for(int i=0;i<3;i++)for(Role role:preferred)if(eligible.contains(role))weighted.add(role);return weighted.get(random.nextInt(weighted.size()));}
  public static void assign(Plugin.Officer o,FactionAPI faction,Random random){if(!o.originResolved){o.background=faction==null||faction.getId()==null?"independent":faction.getId();OfficerOrigin.prepare(o,faction);}o.affinity=null;if(random.nextFloat()>=chance)return;
   List<String> choices=new ArrayList<String>();String training=normalise(o.background);if(supportsTraining(training)&&!"independent".equals(training))choices.add("faction:"+training);
   if(o.role==Role.PROPULSION_ENGINEER||o.role==Role.HELM||o.role==Role.SIGNALS||o.role==Role.TACTICAL)choices.add("escort");

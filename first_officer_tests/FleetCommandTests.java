@@ -440,7 +440,7 @@ public class FleetCommandTests extends BridgeCrewTests{
   ok(spawnedWrecks.size()==1&&lastLive==null,"after a reload the wreck is built from the stored record");
   // Game side wiring.
   String world=AiVarietyTests.read("src/kete/fo/FleetCommandWorld.java");
-  ok(world.contains("Tags.VARIANT_ALWAYS_RECOVERABLE")&&world.contains("HeroCampaign.heroIndex"),"protected means the engine's always-recoverable flag or a legendary hull");
+  ok(world.contains("Tags.VARIANT_ALWAYS_RECOVERABLE")&&world.contains("HeroCampaign.isHeroHull"),"protected means the engine's always-recoverable flag or a legendary hull");
   ok(world.contains("params.durationDays=Float.MAX_VALUE")&&world.contains("e.setDiscoverable(true)")&&world.contains("lh_persistent_hero_wreck")&&world.contains("e.removeTag(Tags.EXPIRES)"),"wrecks never expire, can be discovered, and legendary ones carry the existing persistence tag");
   int mark=world.indexOf("e.getMemoryWithoutUpdate().set(DONE_KEY,true);\n   member.getRepairTracker()"),addm=world.indexOf("fleet.getFleetData().addFleetMember(member);\n   legendaryhulls.HeroOwnership.mark");
   ok(world.contains("e.isExpired()||e.getMemoryWithoutUpdate().getBoolean(DONE_KEY)){gone(entityId,e);return \"gone\";}"),"a recovered, expired or flagged wreck counts as gone");
