@@ -8,7 +8,7 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 
 public class HeroPlugin extends BaseModPlugin {
-    public void onApplicationLoad() throws Exception {LegendaryCaptains.preloadPortraits();kete.fo.DossierCrew.load();kete.fo.AiVariety.load();kete.fo.AiChatter.load();new kete.fo.Plugin().onApplicationLoad();FiveVariants.install();HeroLiveries.loadLighting();}
+    public void onApplicationLoad() throws Exception {LegendaryCaptains.preloadPortraits();kete.fo.DossierCrew.load();kete.fo.AiVariety.load();kete.fo.AiChatter.load();new kete.fo.Plugin().onApplicationLoad();FiveVariants.install();HeroLiveries.loadLighting();ExternalHeroes.define(SeveredSkills.KEY,SeveredSkills.INDEX,"convergence",true);}
     public void onGameLoad(boolean newGame) {
         MissionMarkers.migrateLegacyHyperspaceRelays();
         LegendaryCaptains.preloadPortraits();

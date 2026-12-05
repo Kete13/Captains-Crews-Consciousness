@@ -15,13 +15,18 @@ public final class ExternalHeroes {
  public static final String UNKNOWN="UNKNOWN",MOD_MISSING="MOD_MISSING",NO_SHIPS="NO_SHIPS",RECRUITED="RECRUITED",DEPARTED="DEPARTED",
   BETRAYED="BETRAYED",LIMIT="LIMIT",AVAILABLE="AVAILABLE",FAILED="FAILED";
 
- static final class Def {String key,requiredMod;int index;List<HeroUpgradePlans.Plan> stages=new ArrayList<HeroUpgradePlans.Plan>();}
+ static final class Def {String key,requiredMod;int index;boolean shipless;List<HeroUpgradePlans.Plan> stages=new ArrayList<HeroUpgradePlans.Plan>();}
  private static final Map<String,Def> byKey=new HashMap<String,Def>();
  private static final Map<Integer,Def> byIndex=new HashMap<Integer,Def>();
 
  /** Declares a hero this mod defines (roster index) that another mod supplies. Called by this mod at load. */
- public static void define(String key,int index,String requiredMod){
-  Def d=new Def();d.key=key;d.index=index;d.requiredMod=requiredMod;
+ public static void define(String key,int index,String requiredMod){define(key,index,requiredMod,false);}
+ /**
+  * As {@link #define(String,int,String)}, but a hero with no ship line of her own: she joins as an officer only, and the
+  * calling mod's own ship is the one she serves on. She needs no registered stages.
+  */
+ public static void define(String key,int index,String requiredMod,boolean shipless){
+  Def d=new Def();d.key=key;d.index=index;d.requiredMod=requiredMod;d.shipless=shipless;
   Def old=byKey.get(key);if(old!=null)d.stages=old.stages;
   byKey.put(key,d);byIndex.put(index,d);
  }
@@ -38,6 +43,8 @@ public final class ExternalHeroes {
   d.stages=plans;return true;
  }
  public static boolean isExternal(int index){return byIndex.containsKey(index);}
+ /** An external hero who has no ship of her own to grant. */
+ public static boolean isShipless(int index){Def d=byIndex.get(index);return d!=null&&d.shipless;}
  /** The index for a key, or -1. */
  public static int index(String key){Def d=byKey.get(key);return d==null?-1:d.index;}
  /** The plan for a stage (1 is the starting ship), or null. */
@@ -56,7 +63,7 @@ public final class ExternalHeroes {
  public static String status(String key){
   Def d=byKey.get(key);if(d==null)return UNKNOWN;
   if(!modEnabled(d.requiredMod))return MOD_MISSING;
-  if(d.stages.isEmpty())return NO_SHIPS;
+  if(d.stages.isEmpty()&&!d.shipless)return NO_SHIPS;
   LegendState s=LegendRecruitment.state(d.index);
   if(s.betrayed)return BETRAYED;
   if(LegendRecruitment.recruited(d.index))return RECRUITED;
