@@ -19,7 +19,10 @@ public final class FiveVariants {
  public static void install(){
   List<String> ids=new ArrayList<String>(Global.getSettings().getAllVariantIds());Collections.sort(ids);
   for(int i=24;i<HeroCampaign.HERO.length;i++){
+   // Heroes with no ship of their own (Ilyra Sable) have no stock variant, and a missing variant must never abort startup.
+   if(ExternalHeroes.isShipless(i))continue;
    String base=HeroCampaign.BASE[i];ShipVariantAPI dest=Global.getSettings().getVariant(HeroCampaign.HERO[i]+"_Standard");
+   if(dest==null){Global.getLogger(FiveVariants.class).warn("Hero Hulls: no stock variant "+HeroCampaign.HERO[i]+"_Standard; skipping its refit loadout.");continue;}
    // Keep the stock loadout available in Refit > Autofit, including when
    // no compatible installed template exists and the current fitting is kept.
    dest.setGoalVariant(true);

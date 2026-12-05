@@ -30,7 +30,17 @@ public class SeveredCaptainTests extends BridgeCrewTests {
   ok(read("data/characters/skills/lh_sig_still_occupied.skill").contains("legendaryhulls.SeveredSkills$S52"),"skill file points at the effect class");
   String mods=read("data/hullmods/hull_mods.csv");
   ok(mods.contains("lh_sealed_compartments")&&mods.contains("legendaryhulls.SealedCompartments"),"hullmod is registered");
-  ok(read("src/legendaryhulls/HeroPlugin.java").contains("ExternalHeroes.define(SeveredSkills.KEY,SeveredSkills.INDEX,\"convergence\",true)"),"she is defined at load, for Convergence, without a ship");
+  String plugin=read("src/legendaryhulls/HeroPlugin.java");
+  ok(plugin.contains("ExternalHeroes.define(SeveredSkills.KEY,SeveredSkills.INDEX,\"convergence\",true)"),"she is defined at load, for Convergence, without a ship");
+  ok(plugin.indexOf("ExternalHeroes.define(")<plugin.indexOf("FiveVariants.install()"),"she is defined before the stock loadouts are installed");
+  String five=read("src/legendaryhulls/FiveVariants.java");
+  ok(five.contains("ExternalHeroes.isShipless(i))continue;")&&five.contains("if(dest==null)"),"a hero without a stock variant never aborts startup");
+  // startup: a game with none of the stock variants (or a hero with no ship) must not abort loading
+  com.fs.starfarer.api.Global.setSettings(proxy(com.fs.starfarer.api.SettingsAPI.class,(n,t,a)->n.equals("getAllVariantIds")?new ArrayList<String>():null));
+  ExternalHeroes.reset();ExternalHeroes.define(SeveredSkills.KEY,I,"convergence",true);
+  boolean survived;try{FiveVariants.install();survived=true;}catch(Throwable e){e.printStackTrace();survived=false;}
+  ok(survived,"installing stock loadouts survives a hero with no stock variant (the load crash)");
+  init();
   // joining without a ship
   ExternalHeroes.reset();persistent.remove("lh_captains_v1");
   ExternalHeroes.define(SeveredSkills.KEY,I,null,true);
