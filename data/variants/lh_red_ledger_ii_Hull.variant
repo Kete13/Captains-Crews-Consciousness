@@ -1,7 +1,7 @@
 {
   "variantId": "lh_red_ledger_ii_Hull",
   "hullId": "lh_red_ledger_ii",
-  "displayName": "Refit-ready",
+  "displayName": "Hull",
   "fluxCapacitors": 0,
   "fluxVents": 0,
   "goalVariant": false,
