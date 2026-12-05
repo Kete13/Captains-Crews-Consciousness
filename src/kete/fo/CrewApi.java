@@ -19,10 +19,15 @@ import java.util.Random;
  * that they don't provide this mod's fleet-wide role benefits. The tagging mod
  * provides its own fleet benefit instead, usually one per department, and registers
  * the text shown for it with {@link #registerTag}.
+ *
+ * Notable captains (version 2): a mod can hand the player one of this mod's fixed notable captains whose ship line it
+ * supplies, with {@link #registerHeroStages} at load and {@link #recruitHero} when its own story says so. Results are
+ * the status strings of {@code legendaryhulls.ExternalHeroes} (UNKNOWN, MOD_MISSING, NO_SHIPS, AVAILABLE, LIMIT,
+ * DEPARTED, BETRAYED, RECRUITED, FAILED). A mod should check {@link #VERSION} first (at least 2).
  */
 public final class CrewApi {
     /** Bumped when these signatures change. */
-    public static final int VERSION = 1;
+    public static final int VERSION = 2;
 
     private static final class TagInfo {
         String label;
@@ -102,6 +107,40 @@ public final class CrewApi {
             }
         }
         return out;
+    }
+
+    // ---- notable captains (version 2)
+
+    /**
+     * Supplies the ship line of a notable captain this mod defines for the caller. Element 0 is the starting ship, then
+     * each upgrade stage in order. Call it at application load; it is kept in memory only.
+     *
+     * @return false if the key is unknown or the lists are unusable (different lengths, empty, null entries)
+     */
+    public static boolean registerHeroStages(String heroKey, java.util.List<String> hullIds,
+                                             java.util.List<String> variantIds, java.util.List<String> shipNames) {
+        return legendaryhulls.ExternalHeroes.registerStages(heroKey, hullIds, variantIds, shipNames);
+    }
+
+    /** Where this notable captain stands; AVAILABLE means {@link #recruitHero} would go ahead. */
+    public static String heroStatus(String heroKey) {
+        if (Global.getSector() == null || heroKey == null) return legendaryhulls.ExternalHeroes.UNKNOWN;
+        return legendaryhulls.ExternalHeroes.status(heroKey);
+    }
+
+    public static boolean heroAvailable(String heroKey) {
+        return legendaryhulls.ExternalHeroes.AVAILABLE.equals(heroStatus(heroKey));
+    }
+
+    /**
+     * Recruits this notable captain into the player's fleet (their starting ship comes with them) if she is AVAILABLE.
+     * Counts against the notable captain limit like any other.
+     *
+     * @return RECRUITED on success, otherwise the reason (see the class comment)
+     */
+    public static String recruitHero(String heroKey) {
+        if (Global.getSector() == null || heroKey == null) return legendaryhulls.ExternalHeroes.UNKNOWN;
+        return legendaryhulls.ExternalHeroes.recruit(heroKey);
     }
 
     // ---- used by this mod's UI

@@ -23,6 +23,8 @@ public class HeroCampaign implements EveryFrameScript {
         int upgrade = HeroUpgradeHulls.heroIndex(hull);
         if (upgrade >= 0) return upgrade;
         if (hull==null) return -1;
+        int external = ExternalHeroes.heroIndex(hull);
+        if (external >= 0) return external;
         if (hull.endsWith("_default_D")) hull=hull.substring(0,hull.length()-10);
         for(int i=0;i<HERO.length;i++) if(HERO[i].equals(hull)) return i;
         return -1;
