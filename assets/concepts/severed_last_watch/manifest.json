@@ -1,0 +1,22 @@
+[
+  {
+    "path": "assets/concepts/severed_last_watch/captain-portrait.png",
+    "size": 2068929,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "1af9559549ef4368de0a1beacd5dab6888b790f88c4936657c1c943a7dbfbd45",
+    "sha": "fcce112a83be80c85cfde723fea5e1b7fdf3233e"
+  },
+  {
+    "path": "assets/concepts/severed_last_watch/severed-onslaught.png",
+    "size": 2660199,
+    "dimensions": [
+      1086,
+      1448
+    ],
+    "sha256": "d2dc26e6bf9c43e919d7a97b4716fb317ab716c1557d458e41e520c18b72c874",
+    "sha": "d546c0d3b9254f962d4ac6b89c270b4a2c6c778e"
+  }
+]
