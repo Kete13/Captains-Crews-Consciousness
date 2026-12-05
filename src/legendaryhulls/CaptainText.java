@@ -2,7 +2,7 @@ package legendaryhulls;
 /** Player-facing wording for the recruitment jobs. {where} is replaced with the objective's name and system. */
 public class CaptainText {
  /** Ship class names, matching hullName in each .skin file. */
- public static final String[] CLASS={"Battleworn Onslaught","Custom Omen","Mercenary Hammerhead","Veteran Heron","Expedition Apogee","Gilded Conquest","Prototype Medusa","Tracker Wolf","Marksman Sunder","Shrouded Doom","Sanctuary Astral","Chartered Atlas","Unyielding Dominator","Predictive Paragon","Privateer Odyssey","Penitent Retribution","Exiled Executor","Salvage Legion","Executioner Afflictor","Capacitor Tempest","Siege Manticore","Survivor Monitor","Spatial Hyperion","Patchwork Enforcer", "Mnemonic Harbinger", "Executioner Eradicator", "Reclaimer Venture", "Signal-Hunter Shrike", "Ashen Vanguard","Ledger Fury","Infiltrator Scarab","Collection Brawler","Veteran Mora","Bastion Centurion","Counterstrike Condor","Blockade Falcon","Concealed Mule","Courier Kite","Network Buffalo","Resonant Aurora","Linked Manticore","Gallows Eagle","Crow Wolf","Crow Wolf","Crow Wolf","Crow Wolf","Survey Apogee","Red Viper Enforcer","Black Baron Hammerhead","Royal Invictus","Royal Retribution","Royal Onslaught"};
+ public static final String[] CLASS={"Battleworn Onslaught","Custom Omen","Mercenary Hammerhead","Veteran Heron","Expedition Apogee","Gilded Conquest","Prototype Medusa","Tracker Wolf","Marksman Sunder","Shrouded Doom","Sanctuary Astral","Chartered Atlas","Unyielding Dominator","Predictive Paragon","Privateer Odyssey","Penitent Retribution","Exiled Executor","Salvage Legion","Executioner Afflictor","Capacitor Tempest","Siege Manticore","Survivor Monitor","Spatial Hyperion","Patchwork Enforcer", "Mnemonic Harbinger", "Executioner Eradicator", "Reclaimer Venture", "Signal-Hunter Shrike", "Ashen Vanguard","Ledger Fury","Infiltrator Scarab","Collection Brawler","Veteran Mora","Bastion Centurion","Counterstrike Condor","Blockade Falcon","Concealed Mule","Courier Kite","Network Buffalo","Resonant Aurora","Linked Manticore","Gallows Eagle","Crow Wolf","Crow Wolf","Crow Wolf","Crow Wolf","Survey Apogee","Red Viper Enforcer","Black Baron Hammerhead","Royal Invictus","Royal Retribution","Royal Onslaught","Severed Onslaught"};
  /** Name given to the comm relay that marks the job's location. */
  public static final String[] RELAY={
   "Blockade Line Relay",
@@ -21,7 +21,7 @@ public class CaptainText {
   "Warlord's Fuel Depot",
   "The Ninth Throne",
   "The Queen's Ship",
-  "The King's Ship"};
+  "The King's Ship","The Last Watch"};
  /** Explicit steps shown in the intel entry while the job is active. */
  public static final String[] TASK={
   "Fly to {where}, where Voss is holding the blockade line. Interact with the relay and take position beside her. You will fight alongside her damaged Unbroken against a large blockade fleet, including a capital ship. Destroy every enemy ship; a retreat does not count.",
@@ -40,7 +40,7 @@ public class CaptainText {
   "Fly to the rival warlord's fuel depot at {where} and deliver Aurelian's doctored fuel cells under his forged manifest. Leave before the depot goes up, then defeat the pursuit squadron. Then report to Aurelian at the bar.",
   "Joins through the Ninth Throne arc; there is no commission.",
   "Joins through the Ninth Throne arc; there is no commission.",
-  "Joins through the Ninth Throne arc; there is no commission."};
+  "Joins through the Ninth Throne arc; there is no commission.","Joins through the Galatia Academy, when a severed Onslaught is collected; there is no commission."};
  /** What the player finds on arrival at the relay. */
  public static final String[] SITE={
   "The relay carries Voss's last transmission, flat and calm: \"Transports, run for the jump point. I'll hold them here.\" On your scanners the Unbroken sits across the approach with a damaged drive, a blockade fleet closing on her, and the transports slipping away behind her.",
@@ -59,7 +59,7 @@ public class CaptainText {
   "The warlord's fuel depot turns in a slow orbit, tankers queued at its docking arms. Its harbourmaster is expecting a delivery.",
   "Joins through the Ninth Throne arc; there is no commission.",
   "Joins through the Ninth Throne arc; there is no commission.",
-  "Joins through the Ninth Throne arc; there is no commission."};
+  "Joins through the Ninth Throne arc; there is no commission.","Joins through the Galatia Academy, when a severed Onslaught is collected; there is no commission."};
  /** Outcome once the relay objective is complete. */
  public static final String[] DONE={
   "The blockade is broken and the transports make the jump to safety.",
@@ -78,7 +78,7 @@ public class CaptainText {
   "The depot is burning and the warlord's pursuers are scattered.",
   "Joins through the Ninth Throne arc; there is no commission.",
   "Joins through the Ninth Throne arc; there is no commission.",
-  "Joins through the Ninth Throne arc; there is no commission."};
+  "Joins through the Ninth Throne arc; there is no commission.","Joins through the Galatia Academy, when a severed Onslaught is collected; there is no commission."};
  /** In-character line at the port debrief, when the captain offers to join. */
  public static final String[] PORT={
   "Voss has lost most of her original command, and it shows in how carefully she stands. \"The convoy made it. You came when nobody else would. The Unbroken and I will serve under your flag, if you'll have us.\"",
@@ -97,7 +97,7 @@ public class CaptainText {
   "Aurelian is ready to bring Black Writ into your fleet.",
   "The Ninth Throne is ready to take the field.",
   "Jill is ready to command the Scarlet Regnant.",
-  "Jack is ready to command the Iron Majesty."};
+  "Jack is ready to command the Iron Majesty.","Ilyra is ready to take command of a ship."};
  /** Nyx Serrano, the Ghost Protocol job. */
  public static final String GHOST_ACCESS="The terminal accepts Nyx's six-year-old authorisation. A drive spins up and the encrypted data core slides free into your hands. Then every light in the facility turns red. Lockdown klaxons sound across the station, and in the dark beyond the hangars, the facility's security fleet powers up.";
  public static final String GHOST_HANDOVER="Nyx slots the core into a reader and watches the project's last flight recording play through once. Then she purges the archive, every copy, with a steady hand. \"Officially dead,\" she says, \"and now unprovable.\"";

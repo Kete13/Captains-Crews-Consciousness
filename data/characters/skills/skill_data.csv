@@ -72,4 +72,5 @@ lh_sig_count_the_cost,Count the Cost,20048,0,0,,"Any fool can win a battle. I pr
 lh_sig_ninth_throne,Court of the Ninth Throne,20049,0,0,,"Two crowns, one throne. We argue about everything else.",Kete,TRUE,,,npc_only,graphics/hullmods/crest_nt_aurelian.png,
 lh_sig_kick_them,Kick Them While They're Down,20050,0,0,,"Fair fights are for people with spare ships.",Kete,TRUE,,,npc_only,graphics/hullmods/crest_nt_jill.png,
 lh_sig_keep_her_flying,Keep Her Flying,20051,0,0,,"Plans are lovely. Spare parts are better.",Kete,TRUE,,,npc_only,graphics/hullmods/crest_nt_jack.png,
+lh_sig_still_occupied,Still Occupied,20052,0,0,,"Control station nine is occupied. Do not vent.",Kete,TRUE,,,npc_only,graphics/hullmods/crest_lh_ilyra_sable.png,
 lh_sig_throne_endures,The Throne Does Not Fall,20052,0,0,,"Thrones are not lost in a single battle. Ours certainly will not be.",Kete,TRUE,,,npc_only,graphics/hullmods/crest_nt_valeria.png,

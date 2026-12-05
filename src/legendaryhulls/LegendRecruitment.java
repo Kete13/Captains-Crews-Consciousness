@@ -149,6 +149,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
  }
  /** Reward: the captain's legendary ship joins the player's fleet with the captain aboard. Returns false if the player already owns it. */
  public static boolean grantShip(int i,PersonAPI captain){
+  if(ExternalHeroes.isShipless(i))return false;
   if(ownsShip(i))return false;
   CampaignFleetAPI player=Global.getSector().getPlayerFleet();
   retireOtherCopies(i,player);
