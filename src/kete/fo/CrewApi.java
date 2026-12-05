@@ -54,16 +54,20 @@ public final class CrewApi {
      *
      * @param factionId faction they're generated from (null: independent)
      * @param source    shown as their recruitment source
-     * @param portrait  portrait sprite path to use instead of a generated one (null: keep)
+     * @param portraitMale   portrait to use if they're generated male (null: keep the generated one)
+     * @param portraitFemale portrait to use if they're generated female (null: keep the generated one)
      * @return "name|role title|department", or null if the roster isn't available
      */
-    public static String addCrew(String tag, String factionId, String source, String portrait, long seed) {
+    public static String addCrew(String tag, String factionId, String source, String portraitMale,
+                                 String portraitFemale, long seed) {
         Plugin.State s = Plugin.state();
         if (s == null || Global.getSector() == null) return null;
         FactionAPI faction = Global.getSector().getFaction(factionId != null ? factionId : Factions.INDEPENDENT);
         if (faction == null) faction = Global.getSector().getFaction(Factions.INDEPENDENT);
         Plugin.Officer o = Plugin.generate(faction, new Random(seed), source != null ? source : "Unknown");
         o.tag = tag;
+        String portrait = o.person.getGender() == com.fs.starfarer.api.characters.FullName.Gender.FEMALE
+                ? portraitFemale : portraitMale;
         if (portrait != null && !portrait.isEmpty()) o.person.setPortraitSprite(portrait);
         s.roster.add(o);
         CrewHistory.recruited(o);
