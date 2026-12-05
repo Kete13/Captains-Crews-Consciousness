@@ -13,7 +13,7 @@ GRAPHICSLIB_JAR="${GRAPHICSLIB_JAR:-$STARSECTOR_CORE/../mods/GraphicsLib/jars/Gr
 rm -rf build jars/HeroHulls.jar
 mkdir -p build/classes jars
 find src -name '*.java' > build/sources.txt
-javac -Xlint:-options -source 8 -target 8 -cp "$STARSECTOR_CORE/*:$LUNALIB_JAR:$MAGICLIB_JAR:$GRAPHICSLIB_JAR" -d build/classes @build/sources.txt
+javac -Xlint:-options -source 8 -target 8 -sourcepath src -cp "$STARSECTOR_CORE/*:$LUNALIB_JAR:$MAGICLIB_JAR:$GRAPHICSLIB_JAR" -d build/classes @build/sources.txt
 jar cf jars/HeroHulls.jar -C build/classes .
 rm -rf build
 echo "Built jars/HeroHulls.jar"
