@@ -44,9 +44,18 @@ Severed ships carry ordinary mounts (Convergence rule), so each stage ship has a
 2. **Convergence:** the three stage variants; the Academy option and scene text; the call into `CrewApi`; a setting for N.
 3. **Both:** changelog, jar, and an in-game test script. I cannot launch Starsector, so everything is verified against fakes only until you playtest.
 
+## Answered
+- Threshold: **3 freed captains** before she is offered (confirmed).
+- She **does count as severed crew** for Convergence's fleet benefits, as well as being a hero (confirmed).
+
+## The API (built first, PR on `feat/crewapi-hero`)
+`CrewApi.VERSION` 2. Convergence calls, through method handles:
+- `registerHeroStages(key, hullIds, variantIds, shipNames)` at load: element 0 is her starting ship, then each upgrade stage. The variants live in Convergence.
+- `heroStatus(key)` / `heroAvailable(key)`: UNKNOWN, MOD_MISSING, NO_SHIPS, AVAILABLE, LIMIT, DEPARTED, BETRAYED, RECRUITED.
+- `recruitHero(key)`: RECRUITED or the reason. Respects the hero limit and grants the starting ship; upgrades, rehire and departures then behave as for any hero.
+- Her key will be `convergence_severed`. This mod defines it (roster index) once her name, portrait and skill are agreed; until then `heroStatus` is UNKNOWN.
+
 ## Open questions for the maintainer
 1. Her name and gender, and the portrait file (path and size).
 2. The three hulls above, or other severed skins?
-3. N freed captains before she is offered: 3?
-4. Does she count as severed crew for Convergence's fleet benefits, or stay purely a hero?
 5. Save compatibility: new hero indexes extend the hero list; safe for existing saves as in the Ninth Throne release.
