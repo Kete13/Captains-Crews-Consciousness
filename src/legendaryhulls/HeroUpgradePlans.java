@@ -57,13 +57,13 @@ public final class HeroUpgradePlans {
     };
     public static Plan next(int captain,int completedStage) {
         for(Plan plan:ALL)if(plan.captain==captain && plan.stage==completedStage+1)return plan;
-        return null;
+        return completedStage>=1?ExternalHeroes.plan(captain,completedStage+1):null;
     }
     /** The plan whose ship a captain has when they have completed this stage (stage 2 or higher), or null for the original hull. */
     public static Plan reached(int captain,int completedStage) {
         if(completedStage<2)return null;
         for(Plan plan:ALL)if(plan.captain==captain && plan.stage==completedStage)return plan;
-        return null;
+        return ExternalHeroes.plan(captain,completedStage);
     }
     public static boolean prerequisites(int captain,int chenStage,int mercerStage) {
         return captain!=29 || chenStage>=2 && mercerStage>=2;

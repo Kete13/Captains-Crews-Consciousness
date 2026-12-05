@@ -18,7 +18,7 @@ public class CaptainRoster {
  /** Jobs that have been playtested and signed off. Approval is recorded separately from ordinary bar eligibility. */
  public static final boolean[] SIGNED_OFF={true,true,true,true,true,true,true,true,true,true,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false};
  /** Offer eligibility is independent of playtest approval. Index 8 shares the paired job at 7. */
- public static boolean barEligible(int i){return i>=0&&i<NAMES.length&&LegendRecruitment.job(i)==i&&!NinthThroneCaptains.isArc(i);}
+ public static boolean barEligible(int i){return i>=0&&i<NAMES.length&&LegendRecruitment.job(i)==i&&!NinthThroneCaptains.isArc(i)&&!ExternalHeroes.isExternal(i);}
  public static boolean signedOff(int i){return i>=0&&i<CaptainRoster.NAMES.length&&SIGNED_OFF[LegendRecruitment.job(i)];}
  public static int index(PersonAPI p){if(p!=null)for(int i=0;i<CaptainRoster.NAMES.length;i++)if(p.hasTag(TAG+i))return i;return -1;}
  public static final String LEVEL_TAG="lh_difficulty_build_v1";

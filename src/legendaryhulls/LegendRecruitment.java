@@ -157,7 +157,9 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   FleetMemberAPI m=null;
   if(stage!=null){try{m=Global.getFactory().createFleetMember(FleetMemberType.SHIP,stage.variantId);}catch(RuntimeException ignored){m=null;}}
   if(m!=null&&m.getVariant()!=null)m.setShipName(stage.shipName);
-  else{m=Global.getFactory().createFleetMember(FleetMemberType.SHIP,HeroCampaign.HERO[i]+"_Standard");m.setShipName(HeroCampaign.NAME[i]);}
+  else{HeroUpgradePlans.Plan start=ExternalHeroes.plan(i,1);
+   if(start!=null){m=Global.getFactory().createFleetMember(FleetMemberType.SHIP,start.variantId);m.setShipName(start.shipName);}
+   else{m=Global.getFactory().createFleetMember(FleetMemberType.SHIP,HeroCampaign.HERO[i]+"_Standard");m.setShipName(HeroCampaign.NAME[i]);}}
   ShipOfLegend.protect(m.getVariant());
   player.getFleetData().addFleetMember(m);
   m.setCaptain(captain);CaptainTransfer.update(m);m.getRepairTracker().setCR(0.7f);HeroOwnership.mark(m);player.getFleetData().setSyncNeeded();

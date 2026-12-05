@@ -10,6 +10,7 @@
 - Sol Renn is now Officer Emeritus (#176) for new games; existing saves keep the name they already have.
 - The release zip now includes Captains-Crews-Consciousness.version, which 0.80.1's zip left out, so Version Checker can read it locally.
 - Recruitment now leans toward the departments your command crew is short of. Once you have six or more hired crew, a lopsided roster (say ten Command officers and one Personnel) makes the thin or missing departments more likely to turn up in new offers and the crowded one less likely, by up to four times and down to a quarter. An even roster, or fewer than six crew, changes nothing. New LunaLib setting "Balance recruits toward thin departments" (percent, default 100, 0 turns it off). Offers already saved do not change.
+- Crew API version 2 for other mods: a mod can hand the player one of this mod's fixed notable captains (registerHeroStages, heroStatus, heroAvailable, recruitHero). The captain's ships come from the calling mod, she is never offered at a bar, and she follows the normal rules for the notable captain limit, departures, rehire and upgrades. No captain uses it yet.
 
 0.80.1 - Fleet Command recovery fixes, fallen fleets, one AI personality per portrait
 - Added a Captains-Crews-Consciousness.version file (registered in data/config/version/version_files.csv) so Version Checker and TriOS can see updates and the mod can have a TriOS install link on the forum. Its master copy is the raw file on the main branch; each release must bump it together with mod_info.json (a test fails if they differ).
