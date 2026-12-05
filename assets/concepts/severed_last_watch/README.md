@@ -1,16 +1,27 @@
-# Severed notable captain: The Last Watch
+# Captain Ilyra Sable — Unbroken Vigil
 
-## Approved art (2026-12-05)
+Approved CCC notable Severed captain art, 2026-12-05. Former working name: Mara Venn; concept title: The Last Watch.
 
-- Portrait: latest fitted officer coat with top button open. Source generated_images/exec-f7aaf02f-1444-4085-ba9d-9d6cc964e6f2.png.
-- Ship: fresh personalisation of the base Severed Onslaught, ivory/burgundy paint, engineering armour, hazard-marked hatches and watch emblem. Source generated_images/exec-4ceebcc6-6f9f-4458-96ba-e64e6aac6cde.png. This is the approved latest ship, not the earlier blue/chrome or flesh-remnant trials.
+Read the [complete character, ship and encounter design](../../../documentation/Ilyra_Sable_Unbroken_Vigil_Design.md) for the backstory, recruitment clue and emergence scene, ability concept, visual direction and open implementation questions.
 
-Full-resolution sources only; game exports and gameplay integration are separate. Hashes in manifest.json.
+## Approved assets
 
-![Captain](captain-portrait.png)
+### Ilyra Sable
 
-![Severed Onslaught](severed-onslaught.png)
+Final fitted officer top with top button open; latest face composite, previous hair/body, stern scarred appearance.
 
-## Design concept (proposed)
+![Captain Ilyra Sable](captain-portrait.png)
 
-Working name Mara Venn, The Last Watch. Former damage-control commander survives inside a Converged Onslaught. A repeated emergency signal ('Control station nine occupied. Do not vent.') hints at recovering and severing the relevant capital hull. After severing she opens maintenance hatches from inside and emerges from the machinery. Signature ability concept: Still Occupied, keeping failing ship systems alive briefly. Mechanics and final character/ship names remain unapproved.
+### Unbroken Vigil
+
+Personalized base Severed Onslaught with ivory/burgundy paint, engineering armour, hazard-marked hatches and watch emblem. The previous blue/chrome and flesh-remnant trials are superseded.
+
+![Unbroken Vigil](severed-onslaught.png)
+
+### Shared ability crest
+
+Approved for personal and ship abilities: a locked bulkhead, emerald light and broken alien lattice. Signature ability working concept: **Still Occupied**.
+
+![Still Occupied crest](still-occupied-crest.png)
+
+Full-resolution source PNGs; game-size exports and integration remain separate. Hashes in [manifest.json](manifest.json). Stable directory path retained from the working concept title.

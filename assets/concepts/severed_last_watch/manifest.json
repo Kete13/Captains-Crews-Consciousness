@@ -18,5 +18,15 @@
     ],
     "sha256": "d2dc26e6bf9c43e919d7a97b4716fb317ab716c1557d458e41e520c18b72c874",
     "sha": "d546c0d3b9254f962d4ac6b89c270b4a2c6c778e"
+  },
+  {
+    "path": "assets/concepts/severed_last_watch/still-occupied-crest.png",
+    "size": 2545297,
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "sha256": "f9ea18d4be1e886a6624a7db6f5b9c12dbfbd14399cdfcfd2f91279e8753fb3a",
+    "sha": "afd4d8c1504264bf69bfdaae772b7c758e4d6550"
   }
 ]
