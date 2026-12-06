@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 
 import com.fs.starfarer.api.combat.BaseHullMod;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
@@ -17,11 +18,14 @@ public class SealedCompartments extends BaseHullMod {
     public String getUnapplicableReason(ShipAPI ship) { return "Fitted to the ship Captain Ilyra Sable is found in."; }
 
     public void applyEffectsBeforeShipCreation(HullSize size, MutableShipStatsAPI stats, String id) {
+ try{
         stats.getWeaponHealthBonus().modifyPercent(id, COMPONENT_HEALTH);
         stats.getEngineHealthBonus().modifyPercent(id, COMPONENT_HEALTH);
         stats.getEmpDamageTakenMult().modifyMult(id, EMP_TAKEN);
         stats.getMaxSpeed().modifyPercent(id, SPEED);
-    }
+    
+ }catch(Throwable lhFail){Safe.fail("SealedCompartments.applyEffectsBeforeShipCreation:19",lhFail);}
+}
 
     public String getDescriptionParam(int index, HullSize hullSize) {
         if (index == 0) return Math.round(COMPONENT_HEALTH) + "%";

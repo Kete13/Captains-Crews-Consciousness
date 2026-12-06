@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 import org.lwjgl.util.vector.Vector2f;
 import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.combat.listeners.*;
@@ -30,7 +31,10 @@ public class FiveCaptainSkills {
  }
  public static class Mercy implements AdvanceableListener,DamageDealtModifier {
   final ShipAPI ship;public Mercy(ShipAPI s){ship=s;}
-  public void advance(float a){if(!FiveHullmods.running(ship))return;String id="lh_mercy_in_fire";if(ship.getHullLevel()<0.35f){ship.getMutableStats().getArmorDamageTakenMult().modifyMult(id,0.9f);ship.getMutableStats().getHullDamageTakenMult().modifyMult(id,0.9f);}else{ship.getMutableStats().getArmorDamageTakenMult().unmodify(id);ship.getMutableStats().getHullDamageTakenMult().unmodify(id);}}
+  public void advance(float a){
+ try{if(!FiveHullmods.running(ship))return;String id="lh_mercy_in_fire";if(ship.getHullLevel()<0.35f){ship.getMutableStats().getArmorDamageTakenMult().modifyMult(id,0.9f);ship.getMutableStats().getHullDamageTakenMult().modifyMult(id,0.9f);}else{ship.getMutableStats().getArmorDamageTakenMult().unmodify(id);ship.getMutableStats().getHullDamageTakenMult().unmodify(id);}
+ }catch(Throwable lhFail){Safe.fail("FiveCaptainSkills.advance:33",lhFail);}
+}
   public String modifyDamageDealt(Object p,CombatEntityAPI t,DamageAPI d,Vector2f point,boolean shield){String id="lh_mercy_he";d.getModifier().unmodify(id);if(FiveHullmods.weapon(p,ship)==null||d.getType()!=DamageType.HIGH_EXPLOSIVE)return null;d.getModifier().modifyMult(id,1.1f);return id;}
  }
 }

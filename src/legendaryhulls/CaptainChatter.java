@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 import java.awt.Color;
 import java.util.*;
 import com.fs.starfarer.api.Global;
@@ -44,6 +45,7 @@ public class CaptainChatter implements AdvanceableListener {
   try{Global.getCombatEngine().addFloatingText(ship.getLocation(),line,18f,c,ship,0.25f,2f);}catch(Throwable t){}
  }
  public void advance(float amount){
+ try{
   CombatEngineAPI e=Global.getCombatEngine();if(e==null||e.isPaused()||ship==null)return;
   GroupRadio.advance();clock+=amount;
   if(!ship.isAlive()){return;}
@@ -70,5 +72,7 @@ public class CaptainChatter implements AdvanceableListener {
   }
   if(enemies>0)wasFighting=true;
   if(wasFighting&&enemies==0&&!won&&clock>30f){won=true;say(VICTORY,0f);}
- }
+ 
+ }catch(Throwable lhFail){Safe.fail("CaptainChatter.advance:46",lhFail);}
+}
 }

@@ -50,10 +50,19 @@ public class NpcCrew extends BaseCampaignEventListener implements FleetInflation
   memory.set(key,crew);memory.set(densityKey,Boolean.TRUE);
   if(!crew.isEmpty())ensureLink(member);
  }}
- public void reportFleetSpawned(CampaignFleetAPI fleet){decorate(fleet);}public void reportFleetInflated(CampaignFleetAPI fleet,FleetInflater inflater){decorate(fleet,true);}
+ public void reportFleetSpawned(CampaignFleetAPI fleet){
+ try{decorate(fleet);
+ }catch(Throwable lhFail){Safe.fail("NpcCrew.reportFleetSpawned:53",lhFail);}
+}public void reportFleetInflated(CampaignFleetAPI fleet,FleetInflater inflater){
+ try{decorate(fleet,true);
+ }catch(Throwable lhFail){Safe.fail("NpcCrew.reportFleetInflated:53",lhFail);}
+}
  public boolean isDone(){return false;}public boolean runWhilePaused(){return false;}
- public void advance(float amount){// The engine reference may outlive combat (including simulator use).
-   if(Global.getCurrentState()==GameState.COMBAT)return;elapsed+=amount;if(elapsed<2)return;float days=Global.getSector().getClock().convertToDays(elapsed);elapsed=0;if(Global.getSector().getCurrentLocation()!=null)for(CampaignFleetAPI fleet:Global.getSector().getCurrentLocation().getFleets()){decorate(fleet);if(fleet.isInflated()&&!fleet.isPlayerFleet())for(FleetMemberAPI member:fleet.getFleetData().getMembersListCopy())for(Plugin.Officer officer:active(member))Familiarity.addDays(officer,member.getCaptain(),days);}}
+ public void advance(float amount){
+ try{// The engine reference may outlive combat (including simulator use).
+   if(Global.getCurrentState()==GameState.COMBAT)return;elapsed+=amount;if(elapsed<2)return;float days=Global.getSector().getClock().convertToDays(elapsed);elapsed=0;if(Global.getSector().getCurrentLocation()!=null)for(CampaignFleetAPI fleet:Global.getSector().getCurrentLocation().getFleets()){decorate(fleet);if(fleet.isInflated()&&!fleet.isPlayerFleet())for(FleetMemberAPI member:fleet.getFleetData().getMembersListCopy())for(Plugin.Officer officer:active(member))Familiarity.addDays(officer,member.getCaptain(),days);}
+ }catch(Throwable lhFail){Safe.fail("NpcCrew.advance:55",lhFail);}
+}
  public static void install(){SectorAPI sector=Global.getSector();sector.removeTransientScriptsOfClass(NpcCrew.class);for(CampaignEventListener old:new ArrayList<CampaignEventListener>(sector.getAllListeners()))if(old instanceof NpcCrew)sector.removeListener(old);sector.getListenerManager().removeListenerOfClass(NpcCrew.class);NpcCrew service=new NpcCrew();sector.addTransientListener(service);sector.getListenerManager().addListener(service,true);sector.addTransientScript(service);service.advance(2);}
 }
 

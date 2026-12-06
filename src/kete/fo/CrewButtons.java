@@ -23,12 +23,15 @@ public final class CrewButtons implements CustomUIPanelPlugin {
  public static ButtonAPI add(CrewButtons registry,TooltipMakerAPI tooltip,String label,Object action,float width,float height,float pad){ButtonAPI button=tooltip.addButton(label,action,width,height,pad);return registry==null?button:registry.watch(button,String.valueOf(action));}
  void attach(CustomPanelAPI panel){panel.addComponent(panel.createCustomPanel(1,1,this)).inTL(0,0);}
  public void advance(float amount){
+ try{
   if(!current.getAsBoolean())return;
   for(int i=0;i<buttons.size();i++){ButtonAPI button=buttons.get(i);if(!button.isChecked())continue;
    button.setChecked(false);if(!button.isEnabled())continue;
    handler.accept(actions.get(i));return;
   }
- }
+ 
+ }catch(Throwable lhFail){Safe.fail("CrewButtons.advance:25",lhFail);}
+}
  public void positionChanged(PositionAPI position){}
  public void renderBelow(float alpha){}
  public void render(float alpha){}

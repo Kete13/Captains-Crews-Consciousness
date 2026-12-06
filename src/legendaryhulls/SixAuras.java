@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.combat.listeners.AdvanceableListener;
@@ -9,6 +10,7 @@ public class SixAuras implements AdvanceableListener {
  public static void install(ShipAPI source){if(Global.getCombatEngine()==null)return;for(ShipAPI s:Global.getCombatEngine().getShips())if(!s.isFighter()&&!s.hasListenerOfClass(SixAuras.class))s.addListener(new SixAuras(s));if(!source.hasListenerOfClass(SixAuras.class))source.addListener(new SixAuras(source));}
  public static boolean near(ShipAPI a,ShipAPI b,float range){float x=a.getLocation().x-b.getLocation().x,y=a.getLocation().y-b.getLocation().y;return x*x+y*y<=range*range;}
  public void advance(float amount){
+ try{
   clock+=amount;if(clock<0.2f)return;clock=0;if(Global.getCombatEngine()==null)return;
   boolean royal=false,guard=false;float command=0;
   for(ShipAPI s:Global.getCombatEngine().getShips()){
@@ -23,5 +25,7 @@ public class SixAuras implements AdvanceableListener {
   if(command>0){st.getHullDamageTakenMult().modifyMult(id,1f-0.1f*command);st.getArmorDamageTakenMult().modifyMult(id,1f-0.1f*command);st.getShieldDamageTakenMult().modifyMult(id,1f-0.1f*command);st.getBallisticWeaponFluxCostMod().modifyMult(id,1f-0.15f*command);st.getEnergyWeaponFluxCostMod().modifyMult(id,1f-0.15f*command);st.getMissileWeaponFluxCostMod().modifyMult(id,1f-0.15f*command);}
   // Newly deployed reinforcements receive their own cleanup listener as well.
   if(ship.getVariant().hasHullMod("lh_prerogative")||CaptainRoster.index(ship.getCaptain())==16)install(ship);
- }
+ 
+ }catch(Throwable lhFail){Safe.fail("SixAuras.advance:11",lhFail);}
+}
 }

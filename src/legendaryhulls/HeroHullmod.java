@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 
 import java.util.*;
 import org.lwjgl.util.vector.Vector2f;
@@ -14,6 +15,7 @@ public class HeroHullmod extends BaseHullMod {
     public String getUnapplicableReason(ShipAPI ship) { return "Unique to its named custom hull."; }
 
     public void applyEffectsBeforeShipCreation(HullSize size, MutableShipStatsAPI stats, String id) {
+ try{
         if ("lh_horizon".equals(id)) {
             stats.getPeakCRDuration().modifyPercent(id, 50f);
             // 25% faster repairs means repair duration / 1.25.
@@ -25,9 +27,12 @@ public class HeroHullmod extends BaseHullMod {
             stats.getAcceleration().modifyPercent(id, 20f);
             stats.getDeceleration().modifyPercent(id, 20f);
         }
-    }
+    
+ }catch(Throwable lhFail){Safe.fail("HeroHullmod.applyEffectsBeforeShipCreation:16",lhFail);}
+}
 
     public void applyEffectsAfterShipCreation(ShipAPI ship, String id) {
+ try{
         if ("lh_ledger".equals(id) && !ship.hasListenerOfClass(Ledger.class)) {
             Ledger ledger = new Ledger(ship);
             ship.addListener(ledger);
@@ -36,9 +41,12 @@ public class HeroHullmod extends BaseHullMod {
         if ("lh_widow".equals(id) && !ship.hasListenerOfClass(EmpBonus.class)) {
             ship.addListener(new EmpBonus(ship));
         }
-    }
+    
+ }catch(Throwable lhFail){Safe.fail("HeroHullmod.applyEffectsAfterShipCreation:30",lhFail);}
+}
 
     public void advanceInCombat(ShipAPI ship, float amount) {
+ try{
         if (Global.getCombatEngine() == null || Global.getCombatEngine().isPaused()) return;
         int index=HeroCampaign.heroIndex(ship.getHullSpec().getHullId());
         String hull=index<0?"":HeroCampaign.HERO[index];
@@ -67,7 +75,9 @@ public class HeroHullmod extends BaseHullMod {
             if (!(data instanceof Guidance)) { data = new Guidance(); ship.setCustomData(KEY,data); }
             ((Guidance)data).advance(ship,Global.getCombatEngine().getShips());
         }
-    }
+    
+ }catch(Throwable lhFail){Safe.fail("HeroHullmod.advanceInCombat:41",lhFail);}
+}
 
     private static void status(ShipAPI ship, String key, String title, String text) {
         if (ship == Global.getCombatEngine().getPlayerShip())
@@ -91,6 +101,7 @@ public class HeroHullmod extends BaseHullMod {
             return value==null?0f:Math.min(3f,value)*0.05f;
         }
         public void advance(float amount) {
+ try{
             float dt=Math.max(0f,amount);
             target=ship.getShipTarget();
             float range=0f;
@@ -112,7 +123,9 @@ public class HeroHullmod extends BaseHullMod {
                 Float value=progress.get(target);
                 progress.put(target,Math.min(3f,(value==null?0f:value)+dt));
             }
-        }
+        
+ }catch(Throwable lhFail){Safe.fail("HeroHullmod.advance:93",lhFail);}
+}
         public String modifyDamageDealt(Object param, CombatEntityAPI hit, DamageAPI damage, Vector2f point, boolean shieldHit) {
             if (hit!=target || ship.getShipTarget()!=target || bonus()<=0f || !validEnemy(ship,target)) return null;
             WeaponAPI weapon=null;
@@ -174,6 +187,7 @@ public class HeroHullmod extends BaseHullMod {
         private final ShipAPI fighter;
         public ReturnWatch(ShipAPI fighter) { this.fighter=fighter; }
         public void advance(float amount) {
+ try{
             FighterWingAPI wing=fighter.getWing();
             ShipAPI source=wing==null?null:wing.getSourceShip();
             boolean active=source!=null && source.isAlive() && !source.isHulk()
@@ -185,6 +199,8 @@ public class HeroHullmod extends BaseHullMod {
                 s.getHullDamageTakenMult().unmodify("lh_guidance");s.getArmorDamageTakenMult().unmodify("lh_guidance");
                 s.getShieldDamageTakenMult().unmodify("lh_guidance");
             }
-        }
+        
+ }catch(Throwable lhFail){Safe.fail("HeroHullmod.advance:176",lhFail);}
+}
     }
 }

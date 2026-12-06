@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 import java.util.*;
 import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.combat.listeners.*;
@@ -21,6 +22,7 @@ public class SurveySkills {
   public Reckoning(ShipAPI s){ship=s;lastHull=s.getHitpoints();}
   boolean firing(){for(WeaponAPI w:ship.getAllWeapons())if(w.isFiring())return true;return false;}
   public void advance(float amount){
+ try{
    MutableShipStatsAPI st=ship.getMutableStats();
    float hull=ship.getHitpoints();boolean hit=hull<lastHull-0.01f;lastHull=hull;
    if(!ship.isAlive()||hit||firing()){quiet=0f;}else quiet+=amount;
@@ -28,7 +30,9 @@ public class SurveySkills {
    if(quiet>=QUIET)ready=true;
    if(ready){st.getSightRadiusMod().modifyPercent(ID,SIGHT);st.getAutofireAimAccuracy().modifyFlat(ID,AIM);}
    else{st.getSightRadiusMod().unmodify(ID);st.getAutofireAimAccuracy().unmodify(ID);}
-  }
+  
+ }catch(Throwable lhFail){Safe.fail("SurveySkills.advance:23",lhFail);}
+}
   public String modifyDamageDealt(Object p,CombatEntityAPI t,DamageAPI d,Vector2f point,boolean shield){
    WeaponAPI w=SixCaptainSkills.weapon(p);
    if(!ready||w==null||w.getShip()!=ship||!(t instanceof ShipAPI))return null;
@@ -44,9 +48,12 @@ public class SurveySkills {
   private final ShipAPI ship;float left=SPOIL;
   public Spoil(ShipAPI s){ship=s;}
   public void advance(float amount){
+ try{
    MutableShipStatsAPI st=ship.getMutableStats();
    if(left>0f&&ship.isAlive())st.getAutofireAimAccuracy().modifyMult(SPOIL_ID,SPOIL_MULT);else st.getAutofireAimAccuracy().unmodify(SPOIL_ID);
    left=Math.max(0f,left-amount);
-  }
+  
+ }catch(Throwable lhFail){Safe.fail("SurveySkills.advance:46",lhFail);}
+}
  }
 }

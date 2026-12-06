@@ -11,7 +11,10 @@ public class RecruitmentVisits implements ColonyInteractionListener {
  static boolean physical(MarketAPI market){return physical(market,Global.getSector().getCampaignUI().getCurrentInteractionDialog());}
  static boolean physical(MarketAPI market,InteractionDialogAPI dialog){if(!Plugin.marketAllowed(market)||!Plugin.fleetReady())return false;CampaignFleetAPI fleet=Global.getSector().getPlayerFleet();SectorEntityToken entity=market.getPrimaryEntity();if(entity==null||dialog==null||dialog.getInteractionTarget()==null||dialog.getInteractionTarget().getActivePerson()!=null||dialog.getInteractionTarget().getMarket()!=market||entity.getContainingLocation()!=fleet.getContainingLocation())return false;return Misc.getDistance(fleet,entity)<=Math.max(250,entity.getRadius()+fleet.getRadius()+100);}
  public static void onDialog(InteractionDialogAPI dialog){MarketAPI market=dialog==null||dialog.getInteractionTarget()==null?null:dialog.getInteractionTarget().getMarket();if(physical(market,dialog))visit(market);}
- public void reportPlayerOpenedMarket(MarketAPI market){if(physical(market))visit(market);}
+ public void reportPlayerOpenedMarket(MarketAPI market){
+ try{if(physical(market))visit(market);
+ }catch(Throwable lhFail){Safe.fail("RecruitmentVisits.reportPlayerOpenedMarket:14",lhFail);}
+}
  static RecruitmentData.Visit visit(MarketAPI market){if(!Plugin.marketAllowed(market))return null;RecruitmentData.State state=RecruitmentData.state();RecruitmentData.Visit old=state.visits.get(market.getId());if(old!=null&&(!old.people.isEmpty()||Global.getSector().getClock().getElapsedDaysSince(old.timestamp)<RecruitmentSettings.revisit()))return old;
   RecruitmentData.Visit next=new RecruitmentData.Visit();next.sequence=old==null?1:old.sequence+1;next.timestamp=Global.getSector().getClock().getTimestamp();state.visits.put(market.getId(),next);state.qualifyingVisits++;Random random=new Random(Events.rollSeed(Plugin.state().recruitmentSeed,"station-visit:"+market.getId()+":"+next.sequence));if(random.nextDouble()<RecruitmentSettings.stationChance()){next.bar=true;next.people.add(Plugin.generate(market.getFaction(),random,"bar:"+market.getId()));state.stationOffers++;}return next;
  }

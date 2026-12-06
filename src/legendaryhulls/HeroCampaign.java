@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 
 import java.util.*;
 import com.fs.starfarer.api.*;
@@ -41,6 +42,7 @@ public class HeroCampaign implements EveryFrameScript {
         if(player!=null) for(FleetMemberAPI member:player.getFleetData().getMembersListCopy()) HeroOwnership.mark(member);
     }
     public void advance(float amount) {
+ try{
         recordPlayerFleet(); // Also while paused; no gap between recovery and later fleet management.
         elapsed+=Global.getSector().getClock().convertToDays(amount);
         if(elapsed<0.5f) return;
@@ -59,7 +61,9 @@ public class HeroCampaign implements EveryFrameScript {
                 }
             }
         }
-    }
+    
+ }catch(Throwable lhFail){Safe.fail("HeroCampaign.advance:43",lhFail);}
+}
 }
 
 

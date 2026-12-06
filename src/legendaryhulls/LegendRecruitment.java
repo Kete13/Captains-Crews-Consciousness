@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 import java.util.*;
 import com.fs.starfarer.api.*;
 import com.fs.starfarer.api.campaign.*;
@@ -409,7 +410,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   String[][] slots=slotsFor(i);
   fillOpposition(f,i,slots);
   if(f.getFleetData().getMembersListCopy().isEmpty())return;
-  armCaptains(f,i);if(i==13){FleetMemberAPI command=f.getFleetData().getMembersListCopy().get(0);f.getFleetData().setFlagship(command);f.getMemoryWithoutUpdate().set("$lh_command_id",command.getId());command.setShipName("The Unconstrained");}
+  armCaptains(f,i);if(i==13&&!f.getFleetData().getMembersListCopy().isEmpty()){FleetMemberAPI command=f.getFleetData().getMembersListCopy().get(0);f.getFleetData().setFlagship(command);f.getMemoryWithoutUpdate().set("$lh_command_id",command.getId());command.setShipName("The Unconstrained");}
   f.getMemoryWithoutUpdate().set(ENEMY,i);f.getMemoryWithoutUpdate().set("$makeHostile",true);f.getMemoryWithoutUpdate().set("$makeAggressive",true);f.getMemoryWithoutUpdate().set("$lh_checked_v1",true);
   s.objective.getContainingLocation().addEntity(f);f.setLocation(s.objective.getLocation().x+250f,s.objective.getLocation().y);f.addAssignment(FleetAssignment.DEFEND_LOCATION,s.objective,100000f,"holding the rendezvous");s.opposition=f;
  }
@@ -441,6 +442,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
  }
  public boolean isDone(){return false;}public boolean runWhilePaused(){return true;}
  public void advance(float amount){
+ try{
   CampaignFleetAPI player=Global.getSector().getPlayerFleet();if(player==null)return;
   FinalEscort.advance();GroupMissions.advance();
   LegendDebriefNotice.advance(player);
@@ -459,9 +461,12 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   Global.getSector().getPersistentData().put("lh_rescue_last_day",now);if(new Random().nextFloat()>0.002f)return;
   List<Integer> choices=new ArrayList<Integer>();for(int i=0;i<CaptainRoster.NAMES.length;i++)if(job(i)==i&&CaptainRoster.signedOff(i)&&state(i).phase==LegendState.AVAILABLE&&!state(i).known&&state(i).contact==null&&!aboardNpc(i))choices.add(i);
   if(choices.isEmpty())return;int i=choices.get(new Random().nextInt(choices.size()));StarSystemAPI sys=chooseSystem();if(sys!=null)state(i).contact=beacon(sys,i,"Weak emergency transponder",true);
- }
+ 
+ }catch(Throwable lhFail){Safe.fail("LegendRecruitment.advance:443",lhFail);}
+}
  private static boolean aboardNpc(int i){for(LocationAPI l:Global.getSector().getAllLocations())for(CampaignFleetAPI f:l.getFleets())if(!f.isPlayerFleet())for(FleetMemberAPI m:f.getFleetData().getMembersListCopy())if(HeroCampaign.heroIndex(m.getHullSpec().getHullId())==i)return true;return false;}
  public void reportPlayerEngagement(EngagementResultAPI result){
+ try{
   if(!result.didPlayerWin())return;List<FleetMemberAPI> losses=new ArrayList<FleetMemberAPI>();losses.addAll(result.getLoserResult().getDisabled());losses.addAll(result.getLoserResult().getDestroyed());
   for(FleetMemberAPI m:losses){int i=CaptainRoster.index(m.getCaptain());if(i<0)i=HeroCampaign.heroIndex(m.getHullSpec().getHullId());if(i>=0&&!recruited(i)){
    i=job(i);LegendState s=state(i);discover(i);s.rescued=true;if(s.contact==null){StarSystemAPI sys=Global.getSector().getPlayerFleet().getStarSystem();if(sys!=null)s.contact=beacon(sys,i,"Survivor transponder: "+CaptainRoster.NAMES[i],true);}
@@ -472,14 +477,25 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
    for(FleetMemberAPI m:f.getFleetData().getMembersListCopy())if(!m.isFighterWing()&&!lost.contains(m.getId()))alive=true;
    if((!alive||(i==13&&lost.contains(f.getMemoryWithoutUpdate().getString("$lh_command_id"))))&&s.phase==LegendState.ACTIVE){if(i==13){f.getMemoryWithoutUpdate().unset(ENEMY);f.getMemoryWithoutUpdate().unset("$makeHostile");f.getMemoryWithoutUpdate().unset("$makeAggressive");f.clearAssignments();f.addAssignment(FleetAssignment.GO_TO_LOCATION_AND_DESPAWN,s.objective.getStarSystem().getStar(),5f,"losing coordination");}s.opposition=null;if(GroupMissions.won(i,result))continue;if(FiveMissions.won(i))continue;if(VossMission.won(i))continue;if(NinthThroneMissions.won(i))continue;if(i==21){discover(i);continue;}if(i==23)s.dataCore=true;if(i==18||i==20){s.records=2;Global.getSector().getCampaignUI().addMessage(i==18?"Guards defeated. Return to the relay to capture the executive alive.":"Screening ships defeated. Return to the Orpheus relay to authorise the bombardment.");discover(i);continue;}if(i==2||i==3||i==11){s.dataCore=true;Global.getSector().getCampaignUI().addMessage(i==2?"Courier's evidence recovered from the wreckage.":i==3?"Hana Imani's pilots are aboard your ships.":"Shipping records recovered from the warehouse.");}returned(i);discover(i);}
   }
- }
- public void reportPlayerOpenedMarket(com.fs.starfarer.api.campaign.econ.MarketAPI market){LegendDebugBarEvent.ensureMarket(market);LegendReturnBarEvent.ensureMarket(market);LegendBarEvent.ensureMarket(market);NinthThroneBarEvent.ensureMarket(market);}
- public void reportPlayerOpenedMarketAndCargoUpdated(com.fs.starfarer.api.campaign.econ.MarketAPI market){LegendDebugBarEvent.ensureMarket(market);LegendReturnBarEvent.ensureMarket(market);LegendBarEvent.ensureMarket(market);NinthThroneBarEvent.ensureMarket(market);}
+ 
+ }catch(Throwable lhFail){Safe.fail("LegendRecruitment.reportPlayerEngagement:464",lhFail);}
+}
+ public void reportPlayerOpenedMarket(com.fs.starfarer.api.campaign.econ.MarketAPI market){
+ try{LegendDebugBarEvent.ensureMarket(market);LegendReturnBarEvent.ensureMarket(market);LegendBarEvent.ensureMarket(market);NinthThroneBarEvent.ensureMarket(market);
+ }catch(Throwable lhFail){Safe.fail("LegendRecruitment.reportPlayerOpenedMarket:476",lhFail);}
+}
+ public void reportPlayerOpenedMarketAndCargoUpdated(com.fs.starfarer.api.campaign.econ.MarketAPI market){
+ try{LegendDebugBarEvent.ensureMarket(market);LegendReturnBarEvent.ensureMarket(market);LegendBarEvent.ensureMarket(market);NinthThroneBarEvent.ensureMarket(market);
+ }catch(Throwable lhFail){Safe.fail("LegendRecruitment.reportPlayerOpenedMarketAndCargoUpdated:477",lhFail);}
+}
  public void reportShownInteractionDialog(InteractionDialogAPI d){
+ try{
   if(d.getPlugin() instanceof LegendDialog||d.getPlugin() instanceof LegendFleetWrapper)return;
   if(!(d.getInteractionTarget() instanceof CampaignFleetAPI))return;
   for(FleetMemberAPI m:((CampaignFleetAPI)d.getInteractionTarget()).getFleetData().getMembersListCopy()){int i=CaptainRoster.index(m.getCaptain());if(i>=0&&!recruited(i)){LegendFleetWrapper wrapper=new LegendFleetWrapper(d.getPlugin(),i);d.setPlugin(wrapper);wrapper.bind(d);return;}}
- }
+ 
+ }catch(Throwable lhFail){Safe.fail("LegendRecruitment.reportShownInteractionDialog:478",lhFail);}
+}
 }
 
 

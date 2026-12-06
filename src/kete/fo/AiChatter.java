@@ -147,9 +147,12 @@ public final class AiChatter {
   final Brain brain;float clock;final Map<ShipAPI,Seen> seen=new HashMap<ShipAPI,Seen>();final Set<ShipAPI> counted=new HashSet<ShipAPI>();boolean fought,won;
   Plugin(Limits limits){brain=new Brain(limits,new Random());}
   public void advance(float amount,List<InputEventAPI> events){
+ try{
    CombatEngineAPI engine=Global.getCombatEngine();if(engine==null||engine.isPaused()||engine.isInFastTimeAdvance())return;
    clock+=amount;scan(engine,clock);
-  }
+  
+ }catch(Throwable lhFail){Safe.fail("AiChatter.advance:149",lhFail);}
+}
   /** One frame of trigger detection. Package-visible so tests can drive it with fake ships. */
   void scan(CombatEngineAPI engine,float now){
    int foes=0;List<ShipAPI> mine=new ArrayList<ShipAPI>();

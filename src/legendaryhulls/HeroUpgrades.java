@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 
 import java.util.*;
 import com.fs.starfarer.api.*;
@@ -68,6 +69,7 @@ public final class HeroUpgrades implements EveryFrameScript {
     public boolean isDone(){return false;}
     public boolean runWhilePaused(){return false;}
     public void advance(float amount) {
+ try{
         if(Global.getSector().getPlayerFleet()==null)return;
         float days=Global.getSector().getClock().convertToDays(amount);
         Set<Integer> seen=new HashSet<Integer>();
@@ -96,7 +98,9 @@ public final class HeroUpgrades implements EveryFrameScript {
             }
             break; // Never stack multiple unsolicited conversations in one frame.
         }
-    }
+    
+ }catch(Throwable lhFail){Safe.fail("HeroUpgrades.advance:70",lhFail);}
+}
     static boolean safe(MarketAPI market) {
         CampaignFleetAPI player=Global.getSector().getPlayerFleet();
         SectorEntityToken entity=market==null?null:market.getPrimaryEntity();

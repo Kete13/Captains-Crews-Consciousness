@@ -145,7 +145,8 @@ public class Plugin extends BaseModPlugin {
  public static class Sync implements EveryFrameScript {
   static final Map<String,String> signatures=new HashMap<String,String>(),talentSignatures=new HashMap<String,String>();float elapsed;int pausedFrames;
   public boolean isDone(){return false;}public boolean runWhilePaused(){return true;}
-  public void advance(float amount){// The engine reference may outlive combat (including simulator use).
+  public void advance(float amount){
+ try{// The engine reference may outlive combat (including simulator use).
    if(Global.getCurrentState()==GameState.COMBAT)return;
    if(Global.getSector().isPaused()||amount<=0){
     // Core screens deliver zero campaign time. Observe placement without touching
@@ -153,12 +154,16 @@ public class Plugin extends BaseModPlugin {
     if(pausedFrames++%10==0){CaptainCrew.reconcile();AiSub.reconcile(false);AiSub.syncAutomationPoints();AiPersonality.reconcile(false);}
     return;
    }
-   pausedFrames=0;elapsed+=amount;if(elapsed<.5f)return;Familiarity.advance(elapsed);AiSub.advance(elapsed);AiSub.syncAutomationPoints();FleetCommand.advance(elapsed);AiPersonality.advance(elapsed);AiPersonality.reconcile();elapsed=0;debugOfficerRecruitment=legendaryhulls.LegendSettings.debugMode();sync(false);FleetSupport.applyFleet();OfficerEvents.maintain();State s=state();
+   pausedFrames=0;elapsed+=amount;if(elapsed<.5f)return;final float dt=elapsed;elapsed=0;// reset first: a failing step must not make every later frame retry it with a growing delta
+   Safe.run("Familiarity.advance",()->Familiarity.advance(dt));Safe.run("AiSub.advance",()->AiSub.advance(dt));Safe.run("AiSub.syncAutomationPoints",()->AiSub.syncAutomationPoints());Safe.run("FleetCommand.advance",()->FleetCommand.advance(dt));Safe.run("AiPersonality.advance",()->AiPersonality.advance(dt));Safe.run("AiPersonality.reconcile",()->AiPersonality.reconcile());
+   Safe.run("debug setting",()->{debugOfficerRecruitment=legendaryhulls.LegendSettings.debugMode();});Safe.run("sync",()->sync(false));Safe.run("FleetSupport.applyFleet",()->FleetSupport.applyFleet());Safe.run("OfficerEvents.maintain",()->OfficerEvents.maintain());State s=state();if(s==null)return;
    if(Global.getSector().getCampaignUI().getCurrentInteractionDialog()!=null||Global.getSector().getCampaignUI().isShowingDialog()||Global.getSector().getCampaignUI().isShowingMenu())return;
    for(Officer o:s.promotions)if(!o.announced){o.announced=true;Global.getSector().getCampaignUI().showInteractionDialog(new PromotionDialog(o),Global.getSector().getPlayerFleet());return;}
    AiSub.Record offer=AiSub.pendingOffer();if(offer!=null){offer.offered=true;Global.getSector().getCampaignUI().showInteractionDialog(new AiOfferDialog(offer.ship),Global.getSector().getPlayerFleet());}
    else{FleetMemberAPI emerging=AiPersonality.pendingOffer();if(emerging!=null){AiPersonality.markOffered(emerging);Global.getSector().getCampaignUI().showInteractionDialog(new AiPersonalityDialog(emerging.getId()),Global.getSector().getPlayerFleet());}}
-  }
+  
+ }catch(Throwable lhFail){Safe.fail("Plugin.advance:148",lhFail);}
+}
  }
 }
 

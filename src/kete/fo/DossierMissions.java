@@ -52,7 +52,10 @@ public final class DossierMissions {
   CrewHub.ensure();
   for(CampaignEventListener old:new ArrayList<CampaignEventListener>(Global.getSector().getAllListeners()))if(old instanceof RecruitmentEvents)Global.getSector().removeListener(old);Global.getSector().addTransientListener(new RecruitmentEvents());DossierBar.install();DossierTrial.cleanupAbandoned();
  }
- public static class RecruitmentEvents extends BaseCampaignEventListener {public RecruitmentEvents(){super(false);}public void reportPlayerEngagement(EngagementResultAPI result){BattleAPI battle=result.getBattle();if(!result.didPlayerWin()||battle==null||!battle.isPlayerInvolvedAtStart())return;for(DossierCrew.Definition d:DossierCrew.DEFINITIONS){DossierCrew.Record r=DossierCrew.record(d.id);if(r.accepted&&!r.joined&&!r.refused&&!r.battleWon&&r.opposition!=null&&(contains(battle.getNonPlayerSideSnapshot(),r.opposition)||contains(battle.getNonPlayerSide(),r.opposition))){r.battleWon=true;DossierCrew.notice(d.id,"Opposition routed. Return to the marked objective for "+d.title+". Its Command Crew recruitment entry has the destination.");}}}private boolean contains(List<CampaignFleetAPI> fleets,CampaignFleetAPI fleet){return fleets!=null&&fleets.contains(fleet);}}
+ public static class RecruitmentEvents extends BaseCampaignEventListener {public RecruitmentEvents(){super(false);}public void reportPlayerEngagement(EngagementResultAPI result){
+ try{BattleAPI battle=result.getBattle();if(!result.didPlayerWin()||battle==null||!battle.isPlayerInvolvedAtStart())return;for(DossierCrew.Definition d:DossierCrew.DEFINITIONS){DossierCrew.Record r=DossierCrew.record(d.id);if(r.accepted&&!r.joined&&!r.refused&&!r.battleWon&&r.opposition!=null&&(contains(battle.getNonPlayerSideSnapshot(),r.opposition)||contains(battle.getNonPlayerSide(),r.opposition))){r.battleWon=true;DossierCrew.notice(d.id,"Opposition routed. Return to the marked objective for "+d.title+". Its Command Crew recruitment entry has the destination.");}}
+ }catch(Throwable lhFail){Safe.fail("DossierMissions.reportPlayerEngagement:55",lhFail);}
+}private boolean contains(List<CampaignFleetAPI> fleets,CampaignFleetAPI fleet){return fleets!=null&&fleets.contains(fleet);}}
  private DossierMissions(){}
 }
 
