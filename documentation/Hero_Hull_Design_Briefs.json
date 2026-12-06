@@ -1,0 +1,359 @@
+{
+  "generator": "Built-in image generation",
+  "status": "Visual concepts awaiting batch feedback and functional registration",
+  "constraints": "Original weapon mounts, engines, hangars and sensor centers are fixed. Preserve original canvas proportions, orientation and paint palette. Change surrounding hull to express each hero's history and role. Hand-painted top-down Starsector sprite, transparent background. Exact registration must be verified during implementation.",
+  "designs": [
+    {
+      "id": "lh_unbroken",
+      "name": "The Unbroken",
+      "base": "onslaught",
+      "source": "graphics/ships/legendaryhulls/lh_unbroken.png",
+      "direction": "Irena Voss's ancient Onslaught shields refugee convoys. Massive blunt interlocking defensive armor shoulders, irregular survivor plate patches from incompatible hull runs, deliberate gold weld seams, redundant armored ammunition-feed trunks. Keep its existing dark/ivory/gold colors. Monumental battered shield-wall character, no sharp decorative spikes.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_unbroken_concept.png"
+    },
+    {
+      "id": "lh_widows_wake",
+      "name": "Widow's Wake",
+      "base": "omen",
+      "source": "graphics/ships/legendaryhulls/lh_widows_wake.png",
+      "direction": "Sable Okonkwo's Omen is a stealthy electronic hunter. Charcoal armored petal shells with silver web-like grounded conductor paths, recessed compact field-emitter housings, scalloped prow and narrow dark cut-outs suggesting a spider through engineering, not literal legs. Dense isolated electrical hardware, disciplined nearly invisible profile.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_widows_wake_concept.png"
+    },
+    {
+      "id": "lh_lamplighter",
+      "name": "Lamplighter",
+      "base": "heron",
+      "source": "graphics/ships/legendaryhulls/lh_lamplighter.png",
+      "direction": "Hana Imani's Heron prioritises bringing pilots home. Rebuilt hangar approach housings, sheltered carrier deck shoulders and outrigger guidance-array enclosures, lines of small warm amber landing-guide lenses (unlit sprite detail), protective service gantries and repair access. Retain source palette and lantern insignia. Dependable welcoming carrier silhouette, actual bays fixed.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_lamplighter_concept.png"
+    },
+    {
+      "id": "lh_crown_of_tides",
+      "name": "Crown of Tides",
+      "base": "conquest",
+      "source": "graphics/ships/legendaryhulls/lh_crown_of_tides.png",
+      "direction": "Lucien Valcourt's exiled royal Conquest: elegant pearl-grey broadside battlecruiser, gold trim and polished crown insignia amid wear. Reshape outer hull into flowing tiered naval bulwarks, long restrained crest-like bow shoulders, graceful recessed maneuver-control housings. Regal and precise, practical ships architecture, no literal crown stuck on top.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_crown_of_tides_concept.png"
+    },
+    {
+      "id": "lh_afterimage",
+      "name": "Afterimage",
+      "base": "medusa",
+      "source": "graphics/ships/legendaryhulls/lh_afterimage.png",
+      "direction": "Nyx Serrano's experimental Medusa skimmer prototype. Sleek staggered violet/dark armor panels with recessed capacitor banks and doubled parallel translation vanes, asymmetric test hardware carefully integrated around original mounts. Angular negative spaces suggest a displaced silhouette or afterimage without blur or ghost copies.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_afterimage_concept.png"
+    },
+    {
+      "id": "lh_bloodhound",
+      "name": "Bloodhound",
+      "base": "wolf",
+      "source": "graphics/ships/legendaryhulls/lh_bloodhound.png",
+      "direction": "Esme Kade's Wolf pursuer, paired hunter with Headsman. Lean forward-reaching cheek armor, compact sensor-tracking shoulders and exposed tuned energy conduits. Broken-chain motif retained as paint; original colors retained. Predatory purposeful pursuit frigate, no literal dog head, no organic elements.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_bloodhound_concept.png"
+    },
+    {
+      "id": "lh_headsman",
+      "name": "Headsman",
+      "base": "sunder",
+      "source": "graphics/ships/legendaryhulls/lh_headsman.png",
+      "direction": "Darius Holt's Sunder execution gunship, paired with Bloodhound. Broad squared focusing-collar armor around existing large energy mount, heavy flanking power conduits, axe-blade-like angular shoulder plates integrated into hull. Disciplined deliberate finishing blow, not gratuitous spikes. Original colors and insignia.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_headsman_concept.png"
+    },
+    {
+      "id": "lh_dead_reckoning",
+      "name": "Dead Reckoning",
+      "base": "doom",
+      "source": "graphics/ships/legendaryhulls/lh_dead_reckoning.png",
+      "direction": "Sevrin Vale's Doom is an eerie navigation veteran and phase hunter. Recessed isolated phase-field regulator housings, layered compass-arc armor fins and narrow negative-space channels, precise bearing-line markings aligned across disconnected panels. Preserve muted source palette, unsettling measured geometry, no glow or ghost copies.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_dead_reckoning_concept.png"
+    },
+    {
+      "id": "lh_the_ark",
+      "name": "The Ark",
+      "base": "astral",
+      "source": "graphics/ships/legendaryhulls/lh_the_ark.png",
+      "direction": "Amara Sayegh's Astral evacuation carrier is a mobile refuge and fighter school. Broad protective shell around existing flight decks, modular sheltered habitation/service blocks, clear rescue markings based on source, reinforced repair-shop access and lifeboat housings. Welcoming utilitarian sanctuary with hard-earned wear; never a spiky battleship.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_the_ark_concept.png"
+    },
+    {
+      "id": "lh_kings_ransom",
+      "name": "King's Ransom",
+      "base": "atlas",
+      "source": "graphics/ships/legendaryhulls/lh_kings_ransom.png",
+      "direction": "Basilio Quill's extravagant Atlas freighter. Rich practical commercial styling: brass-rimmed cargo module housings, beveled luxury-freighter bow fairings, prominent rebuilt cargo rails and service gantries, polished trim around weathered cargo blocks. Source colors maintained, ostentatious shipowner taste but physically believable cargo ship.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_kings_ransom_concept.png"
+    },
+    {
+      "id": "lh_iron_testament",
+      "name": "Iron Testament",
+      "base": "dominator",
+      "source": "graphics/ships/legendaryhulls/lh_iron_testament.png",
+      "direction": "Cassian Thorne's slow heavily reinforced Dominator, principled old admiral without national colors. Ivory plates over deep repair scars, slab-sided bastion shoulders, exposed overlapping reinforcement frames, salvaged plates of different ages carefully joined. Stubborn dignified defensive fortress, no royal gold decoration.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_iron_testament_concept.png"
+    },
+    {
+      "id": "lh_pale_equation",
+      "name": "Pale Equation",
+      "base": "paragon",
+      "source": "graphics/ships/legendaryhulls/lh_pale_equation.png",
+      "direction": "Dr Elian Vey's Paragon carries a constrained predictive AI. Pale exact geometric plate segmentation, interlocking symmetric faceted ring armor, recessed computational cooling channels and disciplined containment bands. Controlled unsettling mathematical clarity, practical heavy cruiser technology, existing palette and central structure retained. No random fantasy spikes.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_pale_equation_concept.png"
+    },
+    {
+      "id": "lh_gilded_lie",
+      "name": "Gilded Lie",
+      "base": "odyssey",
+      "source": "graphics/ships/legendaryhulls/lh_gilded_lie.png",
+      "direction": "Seraphine Marr's flamboyant fast Odyssey privateer, stripped armor for speed. Dramatically swept light shell edges, open structural cutouts revealing lean trusses, lacquered gold accent veneers and elegant asymmetric naval flair. Preserve source colors; theatrical expensive confidence hiding a stripped-down frame, existing engines fixed.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_gilded_lie_concept.png"
+    },
+    {
+      "id": "lh_penitent",
+      "name": "Penitent",
+      "base": "retribution",
+      "source": "graphics/ships/legendaryhulls/lh_penitent.png",
+      "direction": "Mara Venn's Retribution protects evacuations after regretted bombardments. Blackened utilitarian armor, patched burn scars and small evacuation tally markings. Forward protective baffles and scorched layered shoulders, compact rescue-service fittings instead of trophies. Aggressive frame visibly reworked for protection and endurance, restrained mournful silhouette.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_penitent_concept.png"
+    },
+    {
+      "id": "lh_hollow_crown",
+      "name": "Hollow Crown",
+      "base": "executor",
+      "source": "graphics/ships/legendaryhulls/lh_hollow_crown.png",
+      "direction": "Elias Corven's Executor, last royal ship of a fallen monarchy. Navy enamel, chipped gilded laurels, empty scuffed recesses where medals were removed. A regal tiered command-bulwark silhouette with austere protective sidewalls and recessed network housings, regal but subdued. Loyal fleet command over inheritance.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_hollow_crown_concept.png"
+    },
+    {
+      "id": "lh_carrion_saint",
+      "name": "Carrion Saint",
+      "base": "legion",
+      "source": "graphics/ships/legendaryhulls/lh_carrion_saint.png",
+      "direction": "Dr Nadiya Sol's Legion rescue/salvage carrier. Ivory medical/rescue markings and teal salvaged panels, mismatched modular armor, external fabrication-workshop housings and protected retrieval boat access. Broad sheltering shoulders with engineering cutouts and reinforced hangar aprons; compassionate field hospital/repair vessel still war-capable.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_carrion_saint_concept.png"
+    },
+    {
+      "id": "lh_last_laugh",
+      "name": "Last Laugh",
+      "base": "afflictor",
+      "source": "graphics/ships/legendaryhulls/lh_last_laugh.png",
+      "direction": "Juno Rask's Afflictor escape artist. Worn violet light armor swept into mischievous split shell shapes, compact phase-drive bypass housings, split-mask motif retained in subtle paint. Nimble evasive survivor with lean scalloped outline and recessed thermal safeties. No literal face-shaped hull.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_last_laugh_concept.png"
+    },
+    {
+      "id": "lh_saint_elmo",
+      "name": "Saint Elmo",
+      "base": "tempest",
+      "source": "graphics/ships/legendaryhulls/lh_saint_elmo.png",
+      "direction": "Elias Finch's Tempest electrical experiment. Prominent copper power buses wrapping reinforced capacitor blisters, compact ceramic-insulated emitter shoulders, purposeful scorched calibration patches, angular split shell around original core. Existing palette preserved, dangerous ingenious laboratory engineering, no lightning bolts or emitted glow.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_saint_elmo_concept.png"
+    },
+    {
+      "id": "lh_undertow",
+      "name": "Undertow",
+      "base": "manticore",
+      "source": "graphics/ships/legendaryhulls/lh_undertow.png",
+      "direction": "Petra Korr's Manticore deliberate artillery ship. Squared recoil-brace shoulders, thick barrel-root collar around original large mount, longitudinal external stabilizing rails and armored fire-control housing. Subtle precise range calibration ticks. Heavy settled geometry and source palette; no weapons added.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_undertow_concept.png"
+    },
+    {
+      "id": "lh_paper_tiger",
+      "name": "Paper Tiger",
+      "base": "monitor",
+      "source": "graphics/ships/legendaryhulls/lh_paper_tiger.png",
+      "direction": "Mei Arakawa's meticulously maintained jade Monitor survival specialist. Compact nested protective shield-regulator shells, rounded-corner folded armor bulwarks, tiny crouching tiger paint motif optional. Defensive compact shape with subtle escape-route sensor pods; immaculate jade finish, restrained silhouette, no aggressive spikes.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_paper_tiger_concept.png"
+    },
+    {
+      "id": "lh_needle",
+      "name": "Needle",
+      "base": "hyperion",
+      "source": "graphics/ships/legendaryhulls/lh_needle.png",
+      "direction": "Dr Silas Wren's Hyperion spatial prototype traded hull for teleport reach. Very lean split fairings, open negative spaces exposing calibration struts and insulated jump-envelope housings, immaculate spatial calibration bands, small thermal safety radiator strips. Preserve source palette; delicate precise experimental instrument, no ghost images.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_needle_concept.png"
+    },
+    {
+      "id": "lh_wretched",
+      "name": "Wretched",
+      "base": "enforcer",
+      "source": "graphics/ships/legendaryhulls/lh_wretched.png",
+      "direction": "Orin Black's Enforcer has endless unfinished salvaged repairs. Thick mismatched overweight armor slab outriggers, visible riveted brackets, patched exposed buses and ungainly reinforced shoulders. Source colors retained with incompatible panel shades. Stubborn functional ugly charm, tired engines fixed and unchanged.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_wretched_concept.png"
+    },
+    {
+      "id": "lh_last_witness",
+      "name": "The Last Witness",
+      "base": "harbinger",
+      "source": "graphics/ships/legendaryhulls/lh_last_witness.png",
+      "direction": "Dr Ivo Reznik's Harbinger mnemonic recorder carries the memory of lost ships. A protected dorsal recorder housing, isolated telemetry channels, elongated quiet ivory shell segments and engraved tally bands. Narrow framing struts and deep dark recesses create solemn archival character. No skull imagery or glow.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_last_witness_concept.png"
+    },
+    {
+      "id": "lh_widowmaker",
+      "name": "Widowmaker",
+      "base": "eradicator",
+      "source": "graphics/ships/legendaryhulls/lh_widowmaker.png",
+      "direction": "Zora Flint's Eradicator ballistic executioner freeing former enslaved crew. Orange yard-painted rugged angular firing-platform shoulders, hefty exposed recoil braces and patched targeting housings around original mounts, one small skull marking. Direct aggressive firepower silhouette, no fantasy blades.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_widowmaker_concept.png"
+    },
+    {
+      "id": "lh_carrion_king",
+      "name": "The Carrion King",
+      "base": "venture",
+      "source": "graphics/ships/legendaryhulls/lh_carrion_king.png",
+      "direction": "Balthazar Pike's Venture survivor salvage/workshop vessel. Mismatched numbered green armor blocks, external shipbreaking gantries, compact fabrication housings, exposed industrial structural frames and useful salvage storage saddles. Irregular asymmetry, hard-working memorial to donor ships. No actual dangling wrecks.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_carrion_king_concept.png"
+    },
+    {
+      "id": "lh_quietus",
+      "name": "The Quietus",
+      "base": "shrike",
+      "source": "graphics/ships/legendaryhulls/lh_quietus.png",
+      "direction": "Tamsin Dacre's Shrike disciplined covert naval electronic-warship. Sparse clean blue low-profile armor, recessed communications baffles and slim interference-array housings, reduced ornamental protrusions, immaculate small service rank bands. Quiet flattened faceted outline, tightly integrated hardware, no glow.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_quietus_concept.png"
+    },
+    {
+      "id": "lh_saint_of_ashes",
+      "name": "Saint of Ashes",
+      "base": "vanguard",
+      "source": "graphics/ships/legendaryhulls/lh_saint_of_ashes.png",
+      "direction": "Sister Ysabet's Vanguard refugee protector, ex-Pather with incendiary feeds. Old devotional source colors under soot, strengthened aft and flank armor shielding evacuation retreat, scorched ceramic feed collars, humble rescued-family dedication plates. Compact stern defensive silhouette with changed slab shoulders, no religious text.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_saint_of_ashes_concept.png"
+    },
+    {
+      "id": "lh_black_ledger",
+      "name": "Black Ledger",
+      "base": "fury",
+      "source": "graphics/ships/legendaryhulls/lh_black_ledger.png",
+      "direction": "Octavian Rehn's Fury former corporate assassin transport, stole murder register after refusing to kill Mateo Rook. Sleek executive-security hull reshaped with discrete faceted armored shoulders and recessed sensors; crimson correction stripe cuts across company paint. Controlled elegant severe, original palette, no random red-ledger imitation.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_black_ledger_concept.png"
+    },
+    {
+      "id": "lh_redacted",
+      "name": "Redacted",
+      "base": "scarab",
+      "source": "graphics/ships/legendaryhulls/lh_redacted.png",
+      "direction": "Ilya Chen's Scarab covert temporal hacker with multiple false registries. Offset nested temporal-drive fairings, recessed intrusion antenna strips, blank white bars covering old contractor marks. Compact precise shell with missing-looking cutouts and dark gaps but complete engineering; preserve source paint.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_redacted_concept.png"
+    },
+    {
+      "id": "lh_final_notice",
+      "name": "Final Notice",
+      "base": "brawler",
+      "source": "graphics/ships/legendaryhulls/lh_final_notice.png",
+      "direction": "Dax Mercer's Brawler former corporate debt enforcer, now reads contracts first. Blunt compact industrial puncher, scarred thick squared cheek armor, recessed cable channels and reinforced shoulder collars around fixed mounts. Old corporate colors with worn obliterated labels, restrained heavy practical shell.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_final_notice_concept.png"
+    },
+    {
+      "id": "lh_iron_oath",
+      "name": "Iron Oath",
+      "base": "mora",
+      "source": "graphics/ships/legendaryhulls/lh_iron_oath.png",
+      "direction": "Admiral Harker's Mora brings pilots home and holds line. Protective squared carrier bulwarks, carefully restored flight-deck service surrounds contrasting worn external armor, faded uniform service band across mismatched plates. Reliable naval veteran, sturdy safe sheltered bays, existing hangar locations fixed.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_iron_oath_concept.png"
+    },
+    {
+      "id": "lh_last_bastion",
+      "name": "Last Bastion",
+      "base": "centurion",
+      "source": "graphics/ships/legendaryhulls/lh_last_bastion.png",
+      "direction": "Branka Drazic's Centurion stood between civilian transports and pursuit. Compact layered shield-wall armor, stepped forward bulwarks, heavily braced shoulders and chipped ivory band across salvaged panels. Unpretentious deliberate sturdy defensive silhouette, original fixed mount layout.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_last_bastion_concept.png"
+    },
+    {
+      "id": "lh_broken_spear",
+      "name": "Broken Spear",
+      "base": "condor",
+      "source": "graphics/ships/legendaryhulls/lh_broken_spear.png",
+      "direction": "Gideon Shaw's Condor kept orphaned flight crews together, answers distress first. Repaired utilitarian carrier flanks, clearly protected approach and service channels around fixed hangar, asymmetric replacement deck-edge housings, worn old service bands. Modest protective support ship; avoid sharpened aggressive spear motif.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_broken_spear_concept.png"
+    },
+    {
+      "id": "lh_ghostrunner",
+      "name": "Ghostrunner",
+      "base": "falcon",
+      "source": "graphics/ships/legendaryhulls/lh_ghostrunner.png",
+      "direction": "Rhea Vance's Falcon ex-patrol blockade runner guides refugee convoy. Indigo and cream streamlined swept fairings, deep weight-saving cutouts, discreet recessed sensor baffles and slim raised spine. Clean fast stealthy practical outline, original split bow and mounts fixed; no racing fantasy wings.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_ghostrunner_concept.png"
+    },
+    {
+      "id": "lh_false_manifest",
+      "name": "False Manifest",
+      "base": "mule",
+      "source": "graphics/ships/legendaryhulls/lh_false_manifest.png",
+      "direction": "Tomas Greaves's Mule clandestine passenger refuge in expanded shielded cargo spaces. Innocuous commercial modular box housings with carefully integrated shielded seams, enlarged-looking cargo saddles around original hardware, subtle faded corporate paint. Plausibly ordinary freighter exterior hiding protected spaces, not a spiky warship.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_false_manifest_concept.png"
+    },
+    {
+      "id": "lh_needles_eye",
+      "name": "Needle's Eye",
+      "base": "kite",
+      "source": "graphics/ships/legendaryhulls/lh_needles_eye.png",
+      "direction": "Jett Halden's Kite reckless precision convoy scout. Small agile lightweight angular fairings, clipped rearward cheek fins, immaculate narrow copper navigation stripes on worn source paint. Tight compact daredevil shuttle outline, reduced bulky plating, fixed engines and mounts.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_needles_eye_concept.png"
+    },
+    {
+      "id": "lh_dead_drop",
+      "name": "Dead Drop",
+      "base": "buffalo",
+      "source": "graphics/ships/legendaryhulls/lh_dead_drop.png",
+      "direction": "Mavis Tolland's Buffalo reliable convoy quartermaster. Serviceable strapped cargo-module housings, practical side racks and protected utility lockers, worn source livery with modest matching convoy trim. Humble orderly supply ship, subtle utilitarian silhouette changes, no heavy combat armor.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_dead_drop_concept.png"
+    },
+    {
+      "id": "lh_first_voice",
+      "name": "First Voice",
+      "base": "aurora",
+      "source": "graphics/ships/legendaryhulls/lh_first_voice.png",
+      "direction": "Dr Selene Arct's Aurora neural-interface laboratory, paired with ECHO-7's Second Voice. Flowing curved split armor shells with protected paired neural-link conduits and recessed laboratory housings, matching paired amber traces and ring symbol. Human/AI equilibrium, elegant deliberate organic-looking engineering but entirely metallic, source palette retained.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_first_voice_concept.png"
+    },
+    {
+      "id": "lh_second_voice",
+      "name": "Second Voice",
+      "base": "manticore",
+      "source": "graphics/ships/legendaryhulls/lh_second_voice.png",
+      "direction": "ECHO-7's Manticore processing platform linked to First Voice. Dependable artillery hull with integrated angular processor housings, compact heat-sink shoulders and paired amber data conduits/ring mark matching companion. Balanced human/AI identity, restrained precise geometry, existing mounts untouched.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_second_voice_concept.png"
+    },
+    {
+      "id": "lh_gallows",
+      "name": "The Gallows",
+      "base": "eagle",
+      "source": "graphics/ships/legendaryhulls/lh_gallows.png",
+      "direction": "Corvin Rook's Eagle leads Murder of Crows and marks targets. IMPORTANT character explicitly values familiar reliable Eagle silhouette: modest silhouette changes only, stepped dark shoulder armor and compact protected fire-control sensor housings. Shared worn black/ivory crow-family source palette; command identity, no flamboyant wings or radical reconstruction.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_gallows_concept.png"
+    },
+    {
+      "id": "lh_carrion",
+      "name": "Carrion",
+      "base": "wolf",
+      "source": "graphics/ships/legendaryhulls/lh_carrion.png",
+      "direction": "Vesper Kade's Wolf, Murder of Crows armor finisher. IMPORTANT preserve familiar reliable Wolf silhouette with modest distinctive changes: compact reinforced striker cheek plates, exposed energy-feed channels and subtle feather-like overlapping panel geometry, shared crow-family paint. Character purposeful short-range finisher, not bird sculpture.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_carrion_concept.png"
+    },
+    {
+      "id": "lh_raven",
+      "name": "Raven",
+      "base": "wolf",
+      "source": "graphics/ships/legendaryhulls/lh_raven.png",
+      "direction": "Silas Venn's Wolf, Murder of Crows electronic interference specialist. IMPORTANT preserve familiar reliable Wolf silhouette; modest flattened emitter shoulders and recessed interference vanes, shared crow-family source livery, subtle muted markings. Calm disruptive role, no literal raven silhouette.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_raven_concept.png"
+    },
+    {
+      "id": "lh_jackdaw",
+      "name": "Jackdaw",
+      "base": "wolf",
+      "source": "graphics/ships/legendaryhulls/lh_jackdaw.png",
+      "direction": "Mira Quill's Wolf, Murder of Crows nimble phase-skimmer pursuer. IMPORTANT preserve familiar reliable Wolf silhouette; modest lightweight swept fairings and vented narrow shell gaps, shared crow-family source livery, small individual accent. Fast agile survivor character, no huge wings.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_jackdaw_concept.png"
+    },
+    {
+      "id": "lh_magpie",
+      "name": "Magpie",
+      "base": "wolf",
+      "source": "graphics/ships/legendaryhulls/lh_magpie.png",
+      "direction": "Tamsin Grey's Wolf, Murder of Crows defensive point-defense watchful escort. IMPORTANT preserve reliable familiar Wolf silhouette; modest protective mount collars and compact tracking-array shoulder housings, shared crow-family source livery with restrained individual markings. Vigilant protective craft, no extra guns.",
+      "reviewPreview": "assets/hero_hull_redesigns/lh_magpie_concept.png"
+    }
+  ]
+}
