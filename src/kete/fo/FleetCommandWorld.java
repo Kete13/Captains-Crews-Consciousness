@@ -1016,6 +1016,7 @@ final class FleetCommandWorld implements FleetCommand.World{
    final String ours;boolean reported;public BountyWatch(String ours){this.ours=ours;}
    public void reportFleetDespawnedToListener(CampaignFleetAPI fleet,CampaignEventListener.FleetDespawnReason reason,Object param){}
    public void reportBattleOccurred(CampaignFleetAPI target,CampaignFleetAPI primaryWinner,BattleAPI battle){
+ try{
     if(reported)return;
     try{
      FleetCommand.Handle h=FleetCommand.world==null?null:FleetCommand.world.find(ours);
@@ -1027,7 +1028,9 @@ final class FleetCommandWorld implements FleetCommand.World{
       reported=true;
      }
     }catch(Throwable ignored){}
-   }
+   
+ }catch(Throwable lhFail){Safe.fail("FleetCommandWorld.reportBattleOccurred:1018",lhFail);}
+}
   }
   static CampaignFleetAPI fleetById(String id){
    if(id==null)return null;

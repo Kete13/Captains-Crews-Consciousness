@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 import java.util.Map;
 import com.fs.starfarer.api.campaign.*;
 import com.fs.starfarer.api.campaign.rules.MemoryAPI;
@@ -12,5 +13,8 @@ public class LegendFleetWrapper implements InteractionDialogPlugin {
  public void optionSelected(String t,Object data){if(!"lh_speak".equals(data)){original.optionSelected(t,data);return;}
   LegendDialog talk=new LegendDialog(index,false);talk.setClose(new Runnable(){public void run(){dialog.setPlugin(LegendFleetWrapper.this);original.init(dialog);add();}});dialog.setPlugin(talk);talk.init(dialog);
  }
- public void advance(float a){original.advance(a);}public void optionMousedOver(String t,Object d){original.optionMousedOver(t,d);}public void backFromEngagement(EngagementResultAPI r){original.backFromEngagement(r);}public Object getContext(){return original.getContext();}public Map<String,MemoryAPI> getMemoryMap(){return original.getMemoryMap();}
+ public void advance(float a){
+ try{original.advance(a);
+ }catch(Throwable lhFail){Safe.fail("LegendFleetWrapper.advance:15",lhFail);}
+}public void optionMousedOver(String t,Object d){original.optionMousedOver(t,d);}public void backFromEngagement(EngagementResultAPI r){original.backFromEngagement(r);}public Object getContext(){return original.getContext();}public Map<String,MemoryAPI> getMemoryMap(){return original.getMemoryMap();}
 }

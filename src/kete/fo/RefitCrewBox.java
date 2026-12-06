@@ -55,6 +55,7 @@ public class RefitCrewBox implements EveryFrameScript {
         return null;
     }
     @Override public void advance(float amount){
+ try{
         if(Plugin.state()==null||Global.getSector().getCampaignUI().getCurrentCoreTab()!=CoreUITabId.REFIT){detach();return;}
         RefitButtonAdder adder=refitAdder();
         if(adder==null||adder.getMember()==null||adder.getVariant()==null||adder.getCorePanel()==null){detach();return;}
@@ -81,7 +82,9 @@ public class RefitCrewBox implements EveryFrameScript {
             if(!logged){Global.getLogger(RefitCrewBox.class).warn("Could not attach captain-side Command Crew box; Additional Options remains available",failure);logged=true;}
             detach();
         }
-    }
+    
+ }catch(Throwable lhFail){Safe.fail("RefitCrewBox.advance:57",lhFail);}
+}
     private void attach(UIPanelAPI panel,UIComponentAPI portrait){
         if(box!=null&&attachedTo!=null)attachedTo.removeComponent(box);
         attachedTo=panel;captain=portrait;size=portrait.getPosition().getWidth()*.8f;
@@ -137,7 +140,10 @@ public class RefitCrewBox implements EveryFrameScript {
     private class BoxPlugin implements CustomUIPanelPlugin {
         PositionAPI position;LabelAPI label;
         public void positionChanged(PositionAPI p){position=p;}
-        public void advance(float amount){if(label!=null&&member!=null)label.setText(aiMode()?aiLabel():""+Plugin.assigned(member.getId()).size()+"/"+Plugin.slots(member));}
+        public void advance(float amount){
+ try{if(label!=null&&member!=null)label.setText(aiMode()?aiLabel():""+Plugin.assigned(member.getId()).size()+"/"+Plugin.slots(member));
+ }catch(Throwable lhFail){Safe.fail("RefitCrewBox.advance:140",lhFail);}
+}
         public void renderBelow(float alpha){if(position==null||member==null)return;
             float x=position.getX(),y=position.getY()+position.getHeight()-size;
             GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);

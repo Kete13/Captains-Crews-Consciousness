@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 import org.lwjgl.util.vector.Vector2f;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.*;
@@ -25,7 +26,10 @@ public final class NinthThroneSkills {
  /** The Ninth Throne, The Throne Does Not Fall (Valeria's crest): a once-per-battle last stand. Second signature skill. */
  public static class S49b extends CaptainSkills.Sig{protected int idx(){return NinthThroneCaptains.THRONE;}
   protected void onShip(ShipAPI s){if(!s.hasListenerOfClass(Throne.class))s.addListener(new Throne(s));}
-  public void applyEffectsAfterShipCreation(ShipAPI ship,String id){if(ship!=null)onShip(ship);}// chatter comes with S49
+  public void applyEffectsAfterShipCreation(ShipAPI ship,String id){
+ try{if(ship!=null)onShip(ship);
+ }catch(Throwable lhFail){Safe.fail("NinthThroneSkills.applyEffectsAfterShipCreation:28",lhFail);}
+}// chatter comes with S49
   public String getEffectDescription(float level){return THRONE_TEXT;}}
  /** Jill, Kick Them While They're Down: 15 percent more damage to overloaded, venting or engine-disabled ships. */
  public static class S50 extends CaptainSkills.Sig{protected int idx(){return NinthThroneCaptains.JILL;}
@@ -48,6 +52,7 @@ public final class NinthThroneSkills {
    for(ShipAPI s:Global.getCombatEngine().getShips())if(!s.isFighter()&&s.getOwner()==source.getOwner()&&!s.hasListenerOfClass(Court.class))s.addListener(new Court(s));
   }
   public void advance(float amount){
+ try{
    clock+=amount;if(clock<0.25f)return;clock=0f;if(Global.getCombatEngine()==null)return;
    boolean court=false;
    for(ShipAPI s:Global.getCombatEngine().getShips())
@@ -56,19 +61,24 @@ public final class NinthThroneSkills {
    st.getBallisticWeaponDamageMult().unmodify(ID);st.getEnergyWeaponDamageMult().unmodify(ID);st.getMissileWeaponDamageMult().unmodify(ID);st.getArmorDamageTakenMult().unmodify(ID);
    if(court&&ship.isAlive()){st.getBallisticWeaponDamageMult().modifyPercent(ID,5f);st.getEnergyWeaponDamageMult().modifyPercent(ID,5f);st.getMissileWeaponDamageMult().modifyPercent(ID,5f);st.getArmorDamageTakenMult().modifyMult(ID,0.95f);}
    if(CaptainRoster.index(ship.getCaptain())==NinthThroneCaptains.THRONE)install(ship);// reinforcements get their own listener
-  }
+  
+ }catch(Throwable lhFail){Safe.fail("NinthThroneSkills.advance:50",lhFail);}
+}
  }
  /** The Throne Does Not Fall: once per battle, below 30 percent hull, 20 percent less hull and armour damage for 20 seconds. */
  public static class Throne implements AdvanceableListener {
   static final String ID="lh_nt_throne";private final ShipAPI ship;private boolean used;private float left;
   public Throne(ShipAPI s){ship=s;}
   public void advance(float amount){
+ try{
    if(!ship.isAlive()||ship.isHulk())return;
    if(!used&&ship.getHullLevel()<0.3f){used=true;left=20f;}
    MutableShipStatsAPI st=ship.getMutableStats();
    if(left>0f){st.getHullDamageTakenMult().modifyMult(ID,0.8f);st.getArmorDamageTakenMult().modifyMult(ID,0.8f);left=Math.max(0f,left-amount);}
    else{st.getHullDamageTakenMult().unmodify(ID);st.getArmorDamageTakenMult().unmodify(ID);}
-  }
+  
+ }catch(Throwable lhFail){Safe.fail("NinthThroneSkills.advance:65",lhFail);}
+}
  }
  public static class Kick implements DamageDealtModifier {
   static final String ID="lh_nt_kick";private final ShipAPI ship;

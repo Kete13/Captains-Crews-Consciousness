@@ -46,6 +46,9 @@ public class CrewRefitPanel implements CustomUIPanelPlugin {
         int colon=action.indexOf(':');if(colon<0)return;String command=action.substring(0,colon),id=action.substring(colon+1);Plugin.Officer selected=null;for(Plugin.Officer o:Plugin.state().roster)if(o.person.getId().equals(id)){selected=o;break;}
         String error=command.equals("assign")?RefitAssignments.assign(selected,member,edited):RefitAssignments.unassign(selected,member,edited);Global.getLogger(CrewRefitPanel.class).info("Command Crew refit "+command+" on "+member.getShipName()+": "+(error==null?"success":error));message=error==null?(command.equals("assign")?"Officer assigned.":"Officer returned to reserve."):error;if(error==null)owner.applyChanges();needsRebuild=true;
     }
-    public void advance(float amount){if(disposed||content==null)return;if(pendingAction!=null){String action=pendingAction;pendingAction=null;act(action);}elapsed+=amount;if(elapsed>.25f){elapsed=0;if(!signature.equals(signature()))needsRebuild=true;}if(needsRebuild)rebuild();}
+    public void advance(float amount){
+ try{if(disposed||content==null)return;if(pendingAction!=null){String action=pendingAction;pendingAction=null;act(action);}elapsed+=amount;if(elapsed>.25f){elapsed=0;if(!signature.equals(signature()))needsRebuild=true;}if(needsRebuild)rebuild();
+ }catch(Throwable lhFail){Safe.fail("CrewRefitPanel.advance:49",lhFail);}
+}
     public void positionChanged(PositionAPI p){}public void renderBelow(float a){}public void render(float a){}public void processInput(List<InputEventAPI> events){}public void buttonPressed(Object id){}
 }

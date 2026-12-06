@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 import java.util.*;
 import com.fs.starfarer.api.EveryFrameScript;
 import com.fs.starfarer.api.Global;
@@ -261,6 +262,7 @@ public final class NinthThroneCaptains implements EveryFrameScript {
  public boolean isDone(){return false;}
  public boolean runWhilePaused(){return false;}
  public void advance(float amount){
+ try{
   CampaignFleetAPI player=Global.getSector().getPlayerFleet();if(player==null)return;
   elapsed+=Global.getSector().getClock().convertToDays(amount);
   if(elapsed>=1f){elapsed=0f;
@@ -280,5 +282,7 @@ public final class NinthThroneCaptains implements EveryFrameScript {
   // Queued scenes first, so a first mate's arrival plays before the reunion it unlocks.
   if(scene!=null)Global.getSector().getCampaignUI().showInteractionDialog(new NinthThroneScenes.SceneDialog(scene),player);
   else Global.getSector().getCampaignUI().showInteractionDialog(new NinthThroneReunionDialog(),player);
- }
+ 
+ }catch(Throwable lhFail){Safe.fail("NinthThroneCaptains.advance:263",lhFail);}
+}
 }

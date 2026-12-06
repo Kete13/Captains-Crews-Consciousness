@@ -31,7 +31,10 @@ public class OfficerScrollList extends LunaElement {
         for(int i=first;i<Math.min(officers.size(),first+visibleRows());i++)rows.add(content,officers.get(i),getWidth()-18);
         dirty=false;
     }
-    @Override public void advance(float amount){if(dirty)rebuild();}
+    @Override public void advance(float amount){
+ try{if(dirty)rebuild();
+ }catch(Throwable lhFail){Safe.fail("OfficerScrollList.advance:34",lhFail);}
+}
     private boolean inside(InputEventAPI e){PositionAPI p=getPosition();return e.getX()>=p.getX()&&e.getX()<=p.getX()+getWidth()&&e.getY()>=p.getY()&&e.getY()<=p.getY()+getHeight();}
     private void drag(InputEventAPI e){float y=getPosition().getY();float fraction=1-(e.getY()-y)/getHeight();int next=clamp(Math.round(fraction*maxFirst()));if(next!=first){first=next;dirty=true;}}
     @Override public void processInput(List<InputEventAPI> events){if(disposed)return;for(InputEventAPI e:events){

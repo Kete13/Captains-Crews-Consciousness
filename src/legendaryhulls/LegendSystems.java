@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.combat.listeners.*;
 import com.fs.starfarer.api.impl.combat.BaseShipSystemScript;
@@ -7,7 +8,10 @@ import org.lwjgl.util.vector.Vector2f;
 public class LegendSystems {
  public static class UnderFire implements DamageTakenModifier,AdvanceableListener {
   private float left;
-  public void advance(float amount){left=Math.max(0,left-amount);}
+  public void advance(float amount){
+ try{left=Math.max(0,left-amount);
+ }catch(Throwable lhFail){Safe.fail("LegendSystems.advance:10",lhFail);}
+}
   public String modifyDamageTaken(Object param,CombatEntityAPI source,DamageAPI damage,Vector2f point,boolean shieldHit){if(damage.getDamage()>0)left=2f;return null;}
  }
  public static class Hold extends BaseShipSystemScript {

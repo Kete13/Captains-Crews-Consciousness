@@ -37,11 +37,14 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  private void clear(){for(Attached a:attached.values())try{a.parent.removeComponent(a.panel);}catch(RuntimeException ignored){}attached.clear();}
 
  public void advance(float amount){
+ try{
   try{step();}catch(Throwable failure){
    // Never let a UI-lookup problem reach the game loop.
    if(announced.add(CoreUITabId.CHARACTER))Global.getLogger(FleetOfficerIndicators.class).warn("Crew markers disabled after an error",failure);
   }
- }
+ 
+ }catch(Throwable lhFail){Safe.fail("FleetOfficerIndicators.advance:39",lhFail);}
+}
  private int wait;private List<Object> rootCache;private int rootAge;
  private void step(){
   CoreUITabId tab=Global.getSector().getCampaignUI().getCurrentCoreTab();

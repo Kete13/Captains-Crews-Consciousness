@@ -190,6 +190,7 @@ public final class AiVariety {
   public boolean isDone(){return false;}
   public boolean runWhilePaused(){return false;}
   public void advance(float amount){
+ try{
    elapsed+=amount;if(elapsed<1f)return;elapsed=0f;
    if(!master||Global.getSector().getCurrentLocation()==null)return;
    CampaignFleetAPI player=Global.getSector().getPlayerFleet();
@@ -197,6 +198,8 @@ public final class AiVariety {
     if(fleet==player||fleet.getFleetData()==null)continue;
     for(FleetMemberAPI member:fleet.getFleetData().getMembersListCopy())try{AiPersonality.npc(member.getCaptain());}catch(RuntimeException ex){if(!npcFailed){npcFailed=true;Global.getLogger(AiVariety.class).warn("Could not give an enemy AI captain a personality",ex);}}
    }
-  }
+  
+ }catch(Throwable lhFail){Safe.fail("AiVariety.advance:192",lhFail);}
+}
  }
 }

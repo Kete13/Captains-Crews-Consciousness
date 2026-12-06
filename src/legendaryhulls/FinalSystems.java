@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.combat.listeners.AdvanceableListener;
@@ -15,6 +16,9 @@ public class FinalSystems {
  }
  public static class Field implements AdvanceableListener {
   private final ShipAPI ship;private float clock;public Field(ShipAPI s){ship=s;}
-  public void advance(float a){clock+=a;if(clock<0.1f||Global.getCombatEngine()==null)return;clock=0;float power=0;for(ShipAPI s:Global.getCombatEngine().getShips()){if(!s.isAlive()||s.isHulk()||s.getOwner()!=ship.getOwner()||!SixAuras.near(s,ship,500))continue;Object value=s.getCustomData().get("lh_guardian_power");if(value instanceof Number)power=Math.max(power,((Number)value).floatValue());}String id="lh_guardian_aura";if(power>0)SixCaptainSkills.resistance(ship.getMutableStats(),id,1f-0.1f*power);else SixCaptainSkills.clear(ship.getMutableStats(),id);if(ship.getVariant().hasHullMod("lh_defensive_obsession")&&ship.isAlive()&&!ship.isHulk())for(ShipAPI s:Global.getCombatEngine().getShips())if(!s.isFighter())install(s);}
+  public void advance(float a){
+ try{clock+=a;if(clock<0.1f||Global.getCombatEngine()==null)return;clock=0;float power=0;for(ShipAPI s:Global.getCombatEngine().getShips()){if(!s.isAlive()||s.isHulk()||s.getOwner()!=ship.getOwner()||!SixAuras.near(s,ship,500))continue;Object value=s.getCustomData().get("lh_guardian_power");if(value instanceof Number)power=Math.max(power,((Number)value).floatValue());}String id="lh_guardian_aura";if(power>0)SixCaptainSkills.resistance(ship.getMutableStats(),id,1f-0.1f*power);else SixCaptainSkills.clear(ship.getMutableStats(),id);if(ship.getVariant().hasHullMod("lh_defensive_obsession")&&ship.isAlive()&&!ship.isHulk())for(ShipAPI s:Global.getCombatEngine().getShips())if(!s.isFighter())install(s);
+ }catch(Throwable lhFail){Safe.fail("FinalSystems.advance:18",lhFail);}
+}
  }
 }

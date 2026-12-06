@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.combat.listeners.AdvanceableListener;
 import com.fs.starfarer.api.combat.listeners.DamageTakenModifier;
@@ -43,9 +44,12 @@ public final class SeveredSkills {
    used=true;left=WINDOW_SECONDS;damage.getModifier().modifyMult(ID,mult);return ID;
   }
   public void advance(float amount){
+ try{
    MutableShipStatsAPI st=ship.getMutableStats();
    if(left>0f&&ship.isAlive()){st.getHullDamageTakenMult().modifyMult(ID,WINDOW_MULT);left=Math.max(0f,left-amount);}
    else st.getHullDamageTakenMult().unmodify(ID);
-  }
+  
+ }catch(Throwable lhFail){Safe.fail("SeveredSkills.advance:45",lhFail);}
+}
  }
 }

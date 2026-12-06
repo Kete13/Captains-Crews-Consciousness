@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 
 import com.fs.starfarer.api.combat.BaseHullMod;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
@@ -23,6 +24,7 @@ public class NinthThroneHullmods extends BaseHullMod {
     public String getUnapplicableReason(ShipAPI ship) { return "Built into a Ninth Throne ship."; }
 
     public void applyEffectsBeforeShipCreation(HullSize size, MutableShipStatsAPI stats, String id) {
+ try{
         if (NinthThroneShips.VALERIA_MOD.equals(id)) {
             stats.getMaxSpeed().modifyPercent(id, VIPER_SPEED);
             stats.getBallisticRoFMult().modifyPercent(id, VIPER_ROF);
@@ -34,5 +36,7 @@ public class NinthThroneHullmods extends BaseHullMod {
             stats.getEnergyWeaponRangeBonus().modifyPercent(id, BARON_RANGE);
             stats.getMaxSpeed().modifyPercent(id, BARON_SPEED);
         }
-    }
+    
+ }catch(Throwable lhFail){Safe.fail("NinthThroneHullmods.applyEffectsBeforeShipCreation:25",lhFail);}
+}
 }

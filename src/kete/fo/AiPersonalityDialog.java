@@ -41,6 +41,7 @@ public class AiPersonalityDialog implements InteractionDialogPlugin {
   if(m==null||!AiSub.eligibleShip(m)||!AiPersonality.ready(m)){d.getTextPanel().addPara("This AI core is no longer waiting to develop a personality.");d.getOptionPanel().addOption("Close","close");return;}
   String core=AiSub.coreName(m.getCaptain().getAICoreId());
   choices=AiPersonality.candidates(m.getCaptain().getAICoreId(),new Random());
+  if(choices==null||choices.size()<3){d.getTextPanel().addPara("This AI core has no personality directions available right now.");d.getOptionPanel().addOption("Close","close");return;}
   d.getTextPanel().addPara("The "+core+" on "+m.getShipName()+" ("+m.getHullSpec().getHullNameWithDashClass()+") has served for "+AiPersonality.developDays()+" days, and something in its patterns is settling into a personality. You can steer which way it develops.");
   shipSprite(d,m);
   d.getTextPanel().addPara("Choose a direction. Each has its own temperament and face. The choice is permanent for that personality, and it joins your roster so it can be invoked on any ship with a compatible core later.");

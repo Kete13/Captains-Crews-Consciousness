@@ -14,7 +14,10 @@ public final class IntelCards {
  static class Click implements CustomUIPanelPlugin {
   private PositionAPI position;private final Runnable action;CustomPanelAPI visual;final boolean border;boolean hovered;
   Click(Runnable action){this(action,false);}Click(Runnable action,boolean border){this.action=action;this.border=border;}
-  public void positionChanged(PositionAPI p){position=p;}public void advance(float a){if(org.lwjgl.input.Mouse.isCreated()){float scale=Math.max(.01f,Global.getSettings().getScreenScaleMult());hovered=inside(org.lwjgl.input.Mouse.getX()/scale,org.lwjgl.input.Mouse.getY()/scale);}}public void renderBelow(float a){}public void buttonPressed(Object id){}
+  public void positionChanged(PositionAPI p){position=p;}public void advance(float a){
+ try{if(org.lwjgl.input.Mouse.isCreated()){float scale=Math.max(.01f,Global.getSettings().getScreenScaleMult());hovered=inside(org.lwjgl.input.Mouse.getX()/scale,org.lwjgl.input.Mouse.getY()/scale);}
+ }catch(Throwable lhFail){Safe.fail("IntelCards.advance:17",lhFail);}
+}public void renderBelow(float a){}public void buttonPressed(Object id){}
   PositionAPI bounds(){return visual!=null&&visual.getPlugin() instanceof DepartmentPortrait?((DepartmentPortrait)visual.getPlugin()).imagePosition():position;}
   boolean inside(float x,float y){PositionAPI p=bounds();return p!=null&&x>=p.getX()&&x<=p.getX()+p.getWidth()&&y>=p.getY()&&y<=p.getY()+p.getHeight();}
   public void render(float alpha){if(position==null||(!border&&!hovered))return;PositionAPI p=bounds();if(p==null)return;float x=p.getX(),y=p.getY(),w=p.getWidth(),h=p.getHeight();if(visual!=null){x-=2;y-=2;w+=4;h+=4;}GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);try{GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glEnable(GL11.GL_BLEND);GL11.glBlendFunc(GL11.GL_SRC_ALPHA,GL11.GL_ONE_MINUS_SRC_ALPHA);if(hovered){GL11.glColor4f(.35f,.85f,.75f,.16f*alpha);GL11.glRectf(x,y,x+w,y+h);}GL11.glColor4f(hovered?.85f:.25f,hovered?1:action==null?.35f:.65f,hovered?.9f:action==null?.4f:.7f,alpha);GL11.glLineWidth(hovered?3:1);GL11.glBegin(GL11.GL_LINE_LOOP);GL11.glVertex2f(x+1,y+1);GL11.glVertex2f(x+w-1,y+1);GL11.glVertex2f(x+w-1,y+h-1);GL11.glVertex2f(x+1,y+h-1);GL11.glEnd();}finally{GL11.glPopAttrib();}}

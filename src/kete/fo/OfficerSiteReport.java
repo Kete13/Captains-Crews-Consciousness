@@ -13,5 +13,8 @@ public class OfficerSiteReport extends BaseIntelPlugin implements CrewIntelConte
  public SectorEntityToken getMapLocation(SectorMapAPI map){return target;}
  public void createSmallDescription(TooltipMakerAPI text,float w,float h){describeInHub(text,w,h,null);}
  public void describeInHub(TooltipMakerAPI text,float w,float h,CrewButtons buttons){text.addPara(description,0);text.addPara("Coordinates only: travel to the site to investigate it.",5);}
- public void advance(float amount){super.advance(amount);if(!target.isDiscoverable())endAfterDelay(3);}
+ public void advance(float amount){
+ try{super.advance(amount);if(!target.isDiscoverable())endAfterDelay(3);
+ }catch(Throwable lhFail){Safe.fail("OfficerSiteReport.advance:16",lhFail);}
+}
 }

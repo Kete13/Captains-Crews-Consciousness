@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.combat.*;
 
@@ -9,6 +10,7 @@ public class PhaseEcho extends BaseHullMod {
     public boolean isApplicableToShip(ShipAPI ship){return false;}
     public String getUnapplicableReason(ShipAPI ship){return "Unique to Afterimage.";}
     public void advanceInCombat(ShipAPI ship,float amount){
+ try{
         if(Global.getCombatEngine()==null || Global.getCombatEngine().isPaused())return;
         update(ship,amount);
         if(ship==Global.getCombatEngine().getPlayerShip()) {
@@ -16,7 +18,9 @@ public class PhaseEcho extends BaseHullMod {
             Global.getCombatEngine().maintainStatusForPlayerShip(ID,"graphics/hullmods/lh_phase_echo.png","Phase Echo",
                 state.remaining>0f?"+20% energy damage and flux cost ("+Math.ceil(state.remaining)+"s)":"Completing a Phase Skimmer jump primes the weapons",false);
         }
-    }
+    
+ }catch(Throwable lhFail){Safe.fail("PhaseEcho.advanceInCombat:11",lhFail);}
+}
     public static float update(ShipAPI ship,float amount){
         Object object=ship.getCustomData().get(KEY);
         if(!(object instanceof State)){object=new State();ship.setCustomData(KEY,object);}

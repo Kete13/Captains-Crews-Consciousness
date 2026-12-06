@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 import com.fs.starfarer.api.combat.*;
 import com.fs.starfarer.api.combat.listeners.*;
 import org.lwjgl.util.vector.Vector2f;
@@ -11,11 +12,14 @@ public class CaptainSignature extends BaseHullMod {
   private final ShipAPI ship;private boolean used;private float left;
   public LastStand(ShipAPI s){ship=s;}
   public void advance(float amount){
+ try{
    if(!ship.isAlive()||ship.isHulk())return;
    if(!used&&ship.getHullLevel()<0.3f){used=true;left=15f;}
    if(left>0f){ship.getMutableStats().getHullDamageTakenMult().modifyMult(KEY,0.8f);ship.getMutableStats().getArmorDamageTakenMult().modifyMult(KEY,0.8f);left=Math.max(0f,left-amount);}
    else{ship.getMutableStats().getHullDamageTakenMult().unmodify(KEY);ship.getMutableStats().getArmorDamageTakenMult().unmodify(KEY);}
-  }
+  
+ }catch(Throwable lhFail){Safe.fail("CaptainSignature.advance:13",lhFail);}
+}
  }
  public static class Hit implements DamageDealtModifier {
   private final ShipAPI ship;private final int i;public Hit(ShipAPI s,int index){ship=s;i=index;}

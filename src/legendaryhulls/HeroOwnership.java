@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 import java.util.*;
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.campaign.*;
@@ -21,11 +22,17 @@ public class HeroOwnership extends BaseCampaignEventListener implements ShipReco
         else if (NinthThroneShips.isShip(member.getHullSpec().getHullId())) ShipOfLegend.protect(member.getVariant());
     }
     public void reportShipsRecovered(List<FleetMemberAPI> ships,InteractionDialogAPI dialog) {
+ try{
         for (FleetMemberAPI member:ships){mark(member);int i=HeroCampaign.heroIndex(member.getHullSpec().getHullId());if(i>=0)LegendRecruitment.discover(i);}
-    }
+    
+ }catch(Throwable lhFail){Safe.fail("HeroOwnership.reportShipsRecovered:23",lhFail);}
+}
     public void reportPlayerMarketTransaction(PlayerMarketTransaction transaction) {
+ try{
         for (PlayerMarketTransaction.ShipSaleInfo info:transaction.getShipsBought()) mark(info.getMember());
         // A sale is also proof of prior player ownership, including an immediate sale after upgrading.
         for (PlayerMarketTransaction.ShipSaleInfo info:transaction.getShipsSold()) mark(info.getMember());
-    }
+    
+ }catch(Throwable lhFail){Safe.fail("HeroOwnership.reportPlayerMarketTransaction:26",lhFail);}
+}
 }

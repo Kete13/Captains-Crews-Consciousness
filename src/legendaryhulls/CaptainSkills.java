@@ -1,4 +1,5 @@
 package legendaryhulls;
+import kete.fo.Safe;
 import com.fs.starfarer.api.characters.AfterShipCreationSkillEffect;
 import com.fs.starfarer.api.characters.LevelBasedEffect;
 import com.fs.starfarer.api.combat.MutableShipStatsAPI;
@@ -15,7 +16,10 @@ public class CaptainSkills {
   protected void onShip(ShipAPI ship){}
   public void apply(MutableShipStatsAPI stats,HullSize hullSize,String id,float level){mod(stats,id);}
   public void unapply(MutableShipStatsAPI stats,HullSize hullSize,String id){unmod(stats,id);}
-  public void applyEffectsAfterShipCreation(ShipAPI ship,String id){if(ship!=null){onShip(ship);CaptainChatter.attach(ship,idx());}}
+  public void applyEffectsAfterShipCreation(ShipAPI ship,String id){
+ try{if(ship!=null){onShip(ship);CaptainChatter.attach(ship,idx());}
+ }catch(Throwable lhFail){Safe.fail("CaptainSkills.applyEffectsAfterShipCreation:18",lhFail);}
+}
   public void unapplyEffectsAfterShipCreation(ShipAPI ship,String id){}
   public String getEffectDescription(float level){return CaptainRoster.EFFECT[idx()];}
   public String getEffectPerLevelDescription(){return null;}
@@ -26,11 +30,14 @@ public class CaptainSkills {
   private final ShipAPI carrier;private float t;
   public FighterBuff(ShipAPI c){carrier=c;}
   public void advance(float amount){
+ try{
    t+=amount;if(t<0.5f)return;t=0f;
    if(carrier.getAllWings()==null)return;
    for(FighterWingAPI w:carrier.getAllWings())if(w.getWingMembers()!=null)for(ShipAPI f:w.getWingMembers())
     if(f!=null&&!f.hasListenerOfClass(CaptainSignature.Hit.class))f.addListener(new CaptainSignature.Hit(f,10));
-  }
+  
+ }catch(Throwable lhFail){Safe.fail("CaptainSkills.advance:28",lhFail);}
+}
  }
  public static class Voss extends Sig{protected int idx(){return 0;}
   protected void onShip(ShipAPI s){if(!s.hasListenerOfClass(CaptainSignature.LastStand.class))s.addListener(new CaptainSignature.LastStand(s));}}
