@@ -320,6 +320,7 @@ final class FleetCommandWorld implements FleetCommand.World{
    MarketAPI base=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);if(base==null||base.getPrimaryEntity()==null)return out;
    for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
     if(!m.hasSubmarket(FleetSaleDock.SUBMARKET_ID)||!validBase(m))continue;
+    if(m!=base&&SystemDanger.avoid(m.getStarSystem(),SystemDanger.Role.TRADER,0f,base.getStarSystem()))continue;
     float ly=m==base?0f:Misc.getDistanceLY(base.getPrimaryEntity(),m.getPrimaryEntity());if(ly>maxLY)continue;
     FleetDataAPI ships=saleDockShips(m,false);if(ships==null)continue;
     int n=0;float value=0f;
