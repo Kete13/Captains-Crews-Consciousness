@@ -388,6 +388,7 @@ final class FleetCommandWorld implements FleetCommand.World{
    if(s.getId()==null||s.hasTag(Tags.THEME_HIDDEN)||s.getHyperspaceAnchor()==null)continue;
    if(Misc.getDistanceLY(from,s.getHyperspaceAnchor())>maxLY)continue;
    if(hasNeutronStar(s))continue;// pulsar beams: autonomous fleets keep out of neutron star systems altogether
+   if(SystemDanger.avoid(s,SystemDanger.Role.EXPLORER,0f,m.getStarSystem()))continue;// warning beacons, high danger, hostile-held
    if(sweepTargets(s.getId()).isEmpty())continue;
    near.add(s);
   }
@@ -813,6 +814,7 @@ final class FleetCommandWorld implements FleetCommand.World{
     float supplyPrice=Global.getSettings().getCommoditySpec("supplies").getBasePrice()*1.3f,crewPrice=Global.getSettings().getCommoditySpec("crew").getBasePrice()*1.3f;
     for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
      if(!friendly(m)||Misc.getDistanceLY(base.getPrimaryEntity(),m.getPrimaryEntity())>maxLY)continue;
+     if(SystemDanger.avoid(m.getStarSystem(),SystemDanger.Role.TRADER,0f,base.getStarSystem()))continue;
      com.fs.starfarer.api.campaign.econ.SubmarketAPI sub=m.getSubmarket(com.fs.starfarer.api.impl.campaign.ids.Submarkets.SUBMARKET_OPEN);
      if(sub==null||sub.getCargo()==null||sub.getCargo().getMothballedShips()==null)continue;
      for(FleetMemberAPI stock:sub.getCargo().getMothballedShips().getMembersListCopy()){
@@ -1041,6 +1043,7 @@ final class FleetCommandWorld implements FleetCommand.World{
      if(b.isEnded()||b.isEnding())continue;
      CampaignFleetAPI t=b.getFleet();if(t==null||!t.isAlive()||t.isDespawning()||t.getContainingLocation()==null)continue;
      float ly=Misc.getDistanceLY(base.getPrimaryEntity(),t);if(ly>maxLY)continue;
+     if(t.getContainingLocation() instanceof StarSystemAPI&&SystemDanger.avoid((StarSystemAPI)t.getContainingLocation(),SystemDanger.Role.PRIVATEER,fleet.getFleetPoints(),base.getStarSystem()))continue;
      String who=b.getPerson()==null?"a wanted captain":b.getPerson().getNameString();
      try{if(b.getFlagship()!=null)who+=" ("+b.getFlagship().getHullSpec().getHullNameWithDashClass()+")";}catch(Throwable ignored){}
      out.add(new FleetBounty.Target(t.getId(),who,b.getFaction()==null?null:b.getFaction().getDisplayName(),b.getBountyCredits(),t.getFleetPoints()/mine,ly));
@@ -1053,6 +1056,7 @@ final class FleetCommandWorld implements FleetCommand.World{
      org.lwjgl.util.vector.Vector2f at=b.getLocation().getLocation();if(at==null)continue;
      float ly=Misc.getDistanceLY(base.getPrimaryEntity().getLocationInHyperspace(),at);
      if(ly>maxLY)continue;
+     if(b.getLocation() instanceof StarSystemAPI&&SystemDanger.avoid((StarSystemAPI)b.getLocation(),SystemDanger.Role.PRIVATEER,fleet.getFleetPoints(),base.getStarSystem()))continue;
      com.fs.starfarer.api.campaign.FactionAPI payer=b.getMarket().getFaction(),indep=Global.getSector().getFaction("independent");
      List<FleetBounty.Target> here=new ArrayList<FleetBounty.Target>();
      for(CampaignFleetAPI t:b.getLocation().getFleets()){
@@ -1149,6 +1153,7 @@ final class FleetCommandWorld implements FleetCommand.World{
     for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
      if(!friendly(m)||m.getPrimaryEntity()==null||!m.hasSubmarket(com.fs.starfarer.api.impl.campaign.ids.Submarkets.SUBMARKET_OPEN))continue;
      if(m.getStarSystem()!=null&&hasNeutronStar(m.getStarSystem()))continue;
+     if(SystemDanger.avoid(m.getStarSystem(),SystemDanger.Role.TRADER,0f,base.getStarSystem()))continue;
      float ly=Misc.getDistanceLY(base.getPrimaryEntity(),m.getPrimaryEntity());if(ly>maxLY)continue;
      for(String id:goods){
       com.fs.starfarer.api.campaign.econ.CommodityOnMarketAPI c=m.getCommodityData(id);if(c==null||m.isIllegal(id))continue;
