@@ -93,9 +93,9 @@ A carrier commander who measures success by the pilots she brings home. Her miss
 **Signature:** Field Repairs  
 **Commission / progression:** The Unfinished Chart
 
-Steady, curious and resourceful, Lin still asks where to go next after fourteen years of isolation. Field repairs and careful charting have become habits of survival, but they have not extinguished her interest in the unknown.
+Steady, curious and resourceful, Lin still asks where to go next after fourteen years of isolation. Field repairs and careful charting have become habits of survival, but they have not extinguished his interest in the unknown.
 
-An expedition navigator presumed dead for fourteen years. She has kept her Apogee alive with salvaged machinery beyond settled space, only to find her escape blocked by reawakened automated defenders.
+An expedition navigator presumed dead for fourteen years. He has kept his Apogee alive with salvaged machinery beyond settled space, only to find her escape blocked by reawakened automated defenders.
 #### Lucien Valcourt
 
 | Captain | Ship 1 |
