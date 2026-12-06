@@ -5,6 +5,7 @@
   "hullName": "Exiled Executor",
   "ordnancePoints": 350,
   "tags": [
+    "no_sell",
     "lh_hero",
     "no_bp_drop"
   ],
