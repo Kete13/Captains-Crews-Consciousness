@@ -12,6 +12,7 @@
   "spriteName": "graphics/ships/legendaryhulls/upgrades/lh_final_notice_ii.png",
   "incompatibleWithBaseHull": true,
   "tags": [
+    "no_sell",
     "lh_hero",
     "lh_upgrade",
     "no_bp_drop"

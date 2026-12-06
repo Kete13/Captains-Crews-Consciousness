@@ -7,6 +7,7 @@
   "incompatibleWithBaseHull": true,
   "baseValueMult": 1.5,
   "tags": [
+    "no_sell",
     "lh_hero",
     "no_bp_drop"
   ],
