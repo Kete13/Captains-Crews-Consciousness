@@ -13,11 +13,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Where autonomous fleets will not go. A system's danger is the strongest warning beacon belonging to it: one inside the
- * system, or one in hyperspace by its star (the kind the Convergence raises). Beacons carry the game's own
- * beacon_low / beacon_medium / beacon_high tags; one without a tag counts as low.
- * Everyone avoids a high-danger system and a system a hostile faction controls. Explorers, traders and shoppers avoid every beacon;
- * privateers also avoid medium danger unless their fleet is large. A fleet's own home system is never avoided.
+ * Where autonomous fleets will not go. System threat metadata takes precedence over warning beacons,
+ * which remain a fallback for other systems/mods. Convergence ratings and native Remnant themes work
+ * before a beacon is spawned.
+ * Everyone avoids high danger and hostile-controlled systems. Explorers, traders and shoppers avoid
+ * any danger; privateers also avoid medium danger unless their fleet is large. Home is never avoided.
  */
 final class SystemDanger {
     private SystemDanger() {}
@@ -33,6 +33,8 @@ final class SystemDanger {
     static int level(StarSystemAPI sys) {
         int best = NONE;
         if (sys == null) return best;
+        int systemLevel = systemLevel(sys);
+        if (systemLevel > NONE) return systemLevel;
         try {
             for (SectorEntityToken e : sys.getEntitiesWithTag(Tags.WARNING_BEACON)) best = Math.max(best, levelOf(e));
             for (SectorEntityToken e : sys.getAllEntities()) {
@@ -49,6 +51,18 @@ final class SystemDanger {
             // a system the game can't be asked about is not marked
         }
         return best;
+    }
+
+    private static int systemLevel(StarSystemAPI sys) {
+        // Metadata contract, without requiring the Convergence mod on the classpath.
+        if (sys.hasTag("conv_system")) {
+            int rating = sys.getMemoryWithoutUpdate().getInt("$conv_rating");
+            if (rating >= LOW && rating <= HIGH) return rating;
+        }
+        if (sys.hasTag(Tags.THEME_REMNANT_RESURGENT)) return HIGH;
+        if (sys.hasTag(Tags.THEME_REMNANT_SUPPRESSED)) return MEDIUM;
+        if (sys.hasTag(Tags.THEME_REMNANT_DESTROYED)) return LOW;
+        return NONE;
     }
 
     private static int levelOf(SectorEntityToken e) {
