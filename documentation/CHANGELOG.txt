@@ -1,3 +1,7 @@
+0.82.1 - Fleet avoidance reads system threat
+- Prepared mod for compatibility with unreleased mod.
+- Fleet Command: autonomous fleets now read a system's own threat level as well as its warning beacons. Remnant systems count as dangerous without waiting for a beacon: Resurgent is high, Suppressed is medium and Destroyed is low. Beacons remain the fallback for other systems. The avoidance rules are otherwise unchanged. Not verified in the game.
+
 0.82.0 - Fleet danger avoidance, crash fixes, safety nets
 - Prepared mod for compatibility with unreleased mod.
 - Fleet Command: autonomous fleets now steer clear of dangerous systems. Every fleet avoids a system that has a high-danger warning beacon and a system controlled by a hostile faction. Explorers, traders and ship shoppers avoid every system with a warning beacon, whatever its level; privateers also avoid medium-danger warning beacons unless the fleet is large (150 fleet points or more). The rules cover exploring, trading, shopping, sale docks and bounty targets. A fleet's own home system is never avoided. Not verified in the game.
