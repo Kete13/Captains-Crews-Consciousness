@@ -396,7 +396,10 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   */
  /** Fewer than half of the planned ships left. */
  public static boolean depleted(int alive,int planned){return alive*2<planned;}
+ /** Commission opposition is scripted: beating it, even in another faction's colours (the Red Viper's independent escort), must never cost reputation. */
+ public static void noRepLoss(CampaignFleetAPI f){if(f!=null)f.getMemoryWithoutUpdate().set(com.fs.starfarer.api.impl.campaign.ids.MemFlags.MEMORY_KEY_NO_REP_IMPACT,true);}
  public static boolean replenishOpposition(int i){
+  try{LegendState cur=state(i);if(cur!=null)noRepLoss(cur.opposition);}catch(RuntimeException ignored){}
   LegendState s=state(i);if(s.opposition==null||s.objective==null)return false;
   int alive=0;for(FleetMemberAPI m:s.opposition.getFleetData().getMembersListCopy())if(!m.isFighterWing())alive++;
   int planned=slotsFor(i).length;
@@ -411,7 +414,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   fillOpposition(f,i,slots);
   if(f.getFleetData().getMembersListCopy().isEmpty())return;
   armCaptains(f,i);if(i==13&&!f.getFleetData().getMembersListCopy().isEmpty()){FleetMemberAPI command=f.getFleetData().getMembersListCopy().get(0);f.getFleetData().setFlagship(command);f.getMemoryWithoutUpdate().set("$lh_command_id",command.getId());command.setShipName("The Unconstrained");}
-  f.getMemoryWithoutUpdate().set(ENEMY,i);f.getMemoryWithoutUpdate().set("$makeHostile",true);f.getMemoryWithoutUpdate().set("$makeAggressive",true);f.getMemoryWithoutUpdate().set("$lh_checked_v1",true);
+  f.getMemoryWithoutUpdate().set(ENEMY,i);f.getMemoryWithoutUpdate().set("$makeHostile",true);f.getMemoryWithoutUpdate().set("$makeAggressive",true);f.getMemoryWithoutUpdate().set("$lh_checked_v1",true);noRepLoss(f);
   s.objective.getContainingLocation().addEntity(f);f.setLocation(s.objective.getLocation().x+250f,s.objective.getLocation().y);f.addAssignment(FleetAssignment.DEFEND_LOCATION,s.objective,100000f,"holding the rendezvous");s.opposition=f;
  }
  public static String where(int i,LegendState s){
