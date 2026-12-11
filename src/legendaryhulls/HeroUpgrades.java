@@ -77,6 +77,7 @@ public final class HeroUpgrades implements EveryFrameScript {
             int captain=definition.captain;if(!seen.add(captain))continue;
             OfficerDataAPI officer=serving(captain);Record r=record(captain);
             if(r==null){if(officer==null)continue;r=new Record(captain);records().put(captain,r);}
+            if(captain==NinthThroneCaptains.AURELIAN)NinthThroneCaptains.settleAurelian();
             if(r.phase==HeroUpgradeProgress.DONE)continue;
             if(r.advance(days,officer!=null,prerequisites(captain))) {
                 if(r.phase==HeroUpgradeProgress.REQUEST)notify(r);
@@ -240,6 +241,7 @@ public final class HeroUpgrades implements EveryFrameScript {
         r.history.add(plan.shipName+" collected at "+market(r).getName()+".");
         boolean more=HeroUpgradePlans.next(captain,plan.stage)!=null;
         r.returned(more,HeroUpgradeProgress.threshold(new Random().nextFloat()));
+        NinthThroneCaptains.settleAurelian();
         r.ship=null;r.officer=null;r.marketId=null;
         HeroLiveries.syncUnlocks();
         LegendRecruitment.syncLimit();kete.fo.Plugin.sync(true);
