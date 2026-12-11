@@ -42,6 +42,16 @@ public final class NinthThroneCaptains implements EveryFrameScript {
   if(!(value instanceof Memo)){value=new Memo();data.put(KEY,value);}
   return (Memo)value;
  }
+  /** Aurelian starts cautious and settles to steady once his first upgrade is done. Applied once, so saves already past it are moved over and a later change sticks. */
+ public static void settleAurelian(){
+  try{
+   if(HeroUpgrades.completed(AURELIAN)<2)return;
+   PersonAPI p=LegendRecruitment.state(AURELIAN).person;
+   if(p==null||p.hasTag(AURELIAN_STEADY_TAG))return;
+   p.setPersonality("steady");p.addTag(AURELIAN_STEADY_TAG);
+  }catch(RuntimeException ex){Safe.fail("NinthThroneCaptains.settleAurelian",ex);}
+ }
+ private static final String AURELIAN_STEADY_TAG="lh_aurelian_steady";
  public static boolean is(int i){return i==VALERIA||i==AURELIAN;}
  public static int partner(int i){return i==VALERIA?AURELIAN:VALERIA;}
  /** Every roster captain of the arc, including the stage 4 captains. None of them appear in the general hero offer. */
