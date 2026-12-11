@@ -397,7 +397,9 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
  /** Fewer than half of the planned ships left. */
  public static boolean depleted(int alive,int planned){return alive*2<planned;}
  /** Commission opposition is scripted: beating it, even in another faction's colours (the Red Viper's independent escort), must never cost reputation. */
- public static void noRepLoss(CampaignFleetAPI f){if(f!=null)f.getMemoryWithoutUpdate().set(com.fs.starfarer.api.impl.campaign.ids.MemFlags.MEMORY_KEY_NO_REP_IMPACT,true);}
+ public static void noRepLoss(CampaignFleetAPI f){if(f==null)return;f.getMemoryWithoutUpdate().set(com.fs.starfarer.api.impl.campaign.ids.MemFlags.MEMORY_KEY_NO_REP_IMPACT,true);
+  // Vanilla shows "no name for type [X]" for a fleet type it has no name for; use X itself as the name.
+  String n=f.getName();String tag="no name for type [";if(n!=null&&n.startsWith(tag)&&n.endsWith("]"))f.setName(n.substring(tag.length(),n.length()-1));}
  public static boolean replenishOpposition(int i){
   try{LegendState cur=state(i);if(cur!=null)noRepLoss(cur.opposition);}catch(RuntimeException ignored){}
   LegendState s=state(i);if(s.opposition==null||s.objective==null)return false;
