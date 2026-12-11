@@ -11,7 +11,8 @@ public class LegendFleetWrapper implements InteractionDialogPlugin {
  private void add(){if(!dialog.getOptionPanel().hasOption("lh_speak"))dialog.getOptionPanel().addOption("Speak with "+CaptainRoster.NAMES[index],"lh_speak");}
  public void init(InteractionDialogAPI d){bind(d);}
  public void optionSelected(String t,Object data){if(!"lh_speak".equals(data)){original.optionSelected(t,data);return;}
-  LegendDialog talk=new LegendDialog(index,false);talk.setClose(new Runnable(){public void run(){dialog.setPlugin(LegendFleetWrapper.this);original.init(dialog);add();}});dialog.setPlugin(talk);talk.init(dialog);
+  LegendDialog talk=new LegendDialog(index,false);// Re-initialising the original encounter after the talk replayed it, so the "Speak with" option came back for ever: end the encounter instead.
+  talk.setClose(new Runnable(){public void run(){dialog.dismiss();}});dialog.setPlugin(talk);talk.init(dialog);
  }
  public void advance(float a){
  try{original.advance(a);
