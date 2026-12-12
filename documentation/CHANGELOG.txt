@@ -1,3 +1,12 @@
+0.83.0 - Recruitment Intel entries, mission marker artwork, tab rename
+- New: every captain recruitment mission now has its own "Recruitment - <captain>" Intel entry, listed on the Intel map and under Fleet management. It shows progress, what to do next, the opposition fleet and its ships, and a Show on map button that points at the next stage or meeting point. The entry ends itself when the captain is recruited.
+- New mission marker artwork: six site sprites (rendezvous beacon, survey probe, listening post, supply depot, cargo cache, rescue wreck), drawn in the sector at twice the previous size, with brighter icons on the map. Each objective uses the sprite that fits its mission.
+- The Command Crew Intel tabs are now Fleet & crew, Officer roster, Missions and AI personalities. In-game text that mentioned the old names now uses the new ones.
+- Job-done text (Intel list, mission details and the update popup) now names the bar where the captain waits, and no longer suggests recruiting through the Intel entry. The Intel Contact button now appears only while a job is on offer.
+- Captains who are physically with you when their mission ends are recruited straight away through their conversation.
+- Eight captains are now steady instead of cautious or timid: Hana Imani, Amara Sayegh, Dr. Elian Vey, Dr. Nadiya Sol, Petra Korr, Mei Arakawa, Dr. Ivo Reznik and Cmdr. Gideon Shaw. Saves are updated once. Wiki openings now read Careful or Nervous where they said Cautious or Timid.
+- Fixed a double Leave conversation press on Intel contacts.
+
 0.82.2 - Contact softlock, mission reputation, Aurelian
 - Fixed a softlock when contacting a captain from the Intel screen: Leave and Continue did nothing, so the dialog could not be closed. A captain dialog now always has a way out and logs a failure instead of crashing.
 - Fixed the "Speak with" captain option on a fleet encounter looping back to the same encounter. Leaving the talk now ends the encounter.
