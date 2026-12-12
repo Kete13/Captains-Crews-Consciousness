@@ -16,7 +16,7 @@ public final class DossierMissions {
  public static boolean start(String id,MarketAPI origin){DossierCrew.Record r=DossierCrew.record(id);if(r.joined||r.refused)return false;if(r.accepted){ensureIntel(id);restore(id);return true;}
   SectorEntityToken old=r.origin;r.origin=origin==null?null:origin.getPrimaryEntity();if(!place(id,0)){r.origin=old;return false;}r.accepted=true;ensureIntel(id);
   if(origin!=null&&stationStart(id)&&"scan".equals(stage(id).optString("action")))completeStage(id,r.site);
-  DossierCrew.notice(id,"Commission accepted: "+DossierCrew.def(id).title+". Current objective and coordinates are in Intel > Command Crew > Recruit / promote.");return true;
+  DossierCrew.notice(id,"Commission accepted: "+DossierCrew.def(id).title+". Current objective and coordinates are in Intel > Command Crew > Missions.");return true;
  }
  static boolean stationStart(String id){return Arrays.asList("garrick_holt","nyra_sable","brother_malach","barnaby_wexler","marigold_finch","zadie_kwon").contains(id);}
  public static boolean place(String id,int stage){DossierCrew.Record r=DossierCrew.record(id);List<StarSystemAPI> systems=new ArrayList<StarSystemAPI>();for(StarSystemAPI s:Global.getSector().getStarSystems())if(s.getCenter()!=null&&!s.hasTag("theme_core")&&!s.hasTag("theme_hidden"))systems.add(s);Collections.sort(systems,(a,b)->a.getId().compareTo(b.getId()));
@@ -32,7 +32,7 @@ public final class DossierMissions {
   String action=stage.optString("action");if((action.equals("battle")||action.equals("trial"))&&!r.battleWon)return false;int supplies=stage.optInt("supplies",0);CargoAPI cargo=Global.getSector().getPlayerFleet().getCargo();if(cargo.getSupplies()<supplies)return false;
   boolean last=r.stage+1>=DossierCrew.def(id).stages.length();if(!last&&!place(id,r.stage+1))return false;
   if(supplies>0)cargo.removeSupplies(supplies);if(action.equals("rescue")&&!id.equals("unit_k47_patch")&&r.stage>=r.recruitmentRewardStage)cargo.addCrew(10);r.stage++;r.recruitmentRewardStage=Math.max(r.recruitmentRewardStage,r.stage);r.battleWon=false;clearOpposition(r);
-  if(last){if(r.site!=null){r.site.getMemoryWithoutUpdate().unset(DossierCrew.TARGET);r.site.setExpired(true);r.site=null;}DossierCrew.notice(id,"Objectives complete: "+DossierCrew.def(id).name+" is ready to join. Use 'Speak with the specialist' in Command Crew > Recruit / promote.");}else DossierCrew.notice(id,"Next objective recorded for "+DossierCrew.def(id).title+". Use its map button in Command Crew > Recruit / promote.");return true;
+  if(last){if(r.site!=null){r.site.getMemoryWithoutUpdate().unset(DossierCrew.TARGET);r.site.setExpired(true);r.site=null;}DossierCrew.notice(id,"Objectives complete: "+DossierCrew.def(id).name+" is ready to join. Use 'Speak with the specialist' in Command Crew > Missions.");}else DossierCrew.notice(id,"Next objective recorded for "+DossierCrew.def(id).title+". Use its map button in Command Crew > Missions.");return true;
  }
  public static boolean restart(String id){DossierCrew.Record r=DossierCrew.record(id);if(!r.accepted||r.joined||r.refused)return false;if(!place(id,0))return false;r.recruitmentRewardStage=Math.max(r.recruitmentRewardStage,r.stage);clearOpposition(r);r.stage=0;r.battleWon=false;r.recruitLine=0;r.clientFeeAsked=r.clientFeePaid=false;ensureIntel(id);return true;}
  public static boolean ready(String id){DossierCrew.Record r=DossierCrew.record(id);return r.accepted&&!r.joined&&!r.refused&&r.stage>=DossierCrew.def(id).stages.length();}

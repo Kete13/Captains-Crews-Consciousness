@@ -24,7 +24,7 @@ public class CaptainConversations extends BaseIntelPlugin implements CrewIntelCo
   CaptainConversations log=get();Set<Integer> ids=aboard();boolean notify=false;
   for(int a=0;a<3;a++)if(log.completed[a]<3&&hasCast(a,ids)&&log.battles[a]>=required(log.completed[a])&&!log.ready[a]){log.ready[a]=true;notify=true;}
   if(!log.listed){for(boolean value:log.ready)if(value){Global.getSector().getIntelManager().addIntel(log);log.listed=true;break;}}
-  if(intelVisible()&&notify&&Global.getSector().getCampaignUI()!=null)Global.getSector().getCampaignUI().addMessage("A captain conversation is available. Open Command Crew > Recruit / promote in Intel.");
+  if(intelVisible()&&notify&&Global.getSector().getCampaignUI()!=null)Global.getSector().getCampaignUI().addMessage("A captain conversation is available. Open Command Crew > Missions in Intel.");
  }
  public static int stage(int arc){if(Global.getSector()==null)return 0;Object old=Global.getSector().getPersistentData().get(KEY);return old instanceof CaptainConversations?((CaptainConversations)old).completed[arc]:0;}
  public static boolean debugUnlock(int arc){if(!LegendSettings.debugMode()||arc<0||arc>=3||!hasCast(arc,aboard()))return false;CaptainConversations log=get();if(log.completed[arc]>=3)return false;log.battles[arc]=required(log.completed[arc]);refresh();return log.ready[arc];}
