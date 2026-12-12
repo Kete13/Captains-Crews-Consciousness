@@ -200,7 +200,6 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
  }
  public static SectorEntityToken beacon(StarSystemAPI sys,int i,String name,boolean contact){
   SectorEntityToken t=null;
-  if((i==6||i==13||i==19||i==22||i==24||i==29||i==39||i==46)&&!contact){try{t=sys.addCustomEntity(null,name,"station_research","neutral");}catch(Exception ex){t=null;}}
   if(t==null)t=MissionMarkers.create(sys,i,name,contact);
   if(i==1&&!contact){ // fixed coordinates, so the intel can give a stable position
    float a=(float)Math.toRadians(new Random().nextFloat()*360f),r=5000f+new Random().nextFloat()*3000f;

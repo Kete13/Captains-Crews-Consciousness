@@ -16,6 +16,9 @@ public class HeroPlugin extends BaseModPlugin {
 
         MissionMarkers.migrateLegacyHyperspaceRelays();
         });
+        Safe.run("HeroPlugin.onGameLoad:markerArt",()->{
+        MissionMarkers.preload();MissionMarkers.migrateArt();
+        });
         Safe.run("HeroPlugin.onGameLoad:cards",()->{
         RecruitmentIntel.sync(true);
         });
