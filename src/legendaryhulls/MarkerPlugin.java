@@ -10,6 +10,7 @@ import com.fs.starfarer.api.impl.campaign.BaseCustomEntityPlugin;
 public class MarkerPlugin extends BaseCustomEntityPlugin {
  private transient SpriteAPI sprite;
  private transient String drawnType;
+ private static final java.util.Set<String> LOGGED=new java.util.HashSet<String>();
  @Override public void render(CampaignEngineLayers layer,ViewportAPI viewport){
   try{
    if(layer!=CampaignEngineLayers.TERRAIN_8||entity==null||viewport==null)return;
@@ -19,6 +20,7 @@ public class MarkerPlugin extends BaseCustomEntityPlugin {
     sprite=id==null?null:Global.getSettings().getSprite("lh_markers",id);
     drawnType=type;
    }
+   if(LOGGED.add(type))Global.getLogger(MarkerPlugin.class).info("Marker plugin drawing "+type+" art="+(sprite==null?"none":sprite.getTextureWidth()+"x"+sprite.getTextureHeight())+" at "+entity.getLocation());
    if(sprite==null||sprite.getTextureWidth()<=0f)return;
    float size=96f;
    sprite.setSize(size,size);
