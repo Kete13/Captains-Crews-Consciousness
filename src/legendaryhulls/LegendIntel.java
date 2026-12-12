@@ -39,7 +39,8 @@ public class LegendIntel extends BaseIntelPlugin implements CrewIntelContent {
   t.addSectionHeading("Reward",Alignment.MID,10f);
   if(HeroGroups.group(index)>=0)t.addPara(HeroGroups.reward(index),5f);else t.addPara(CaptainRoster.NAMES[index]+" joins your fleet, bringing "+HeroCampaign.NAME[index]+(index==7?". Darius Holt joins separately, bringing "+HeroCampaign.NAME[8]+".":"."),5f);
   if(getMapLocation(null)!=null&&!getMapLocation(null).isExpired())CrewButtons.add(buttons,t,"Show mission destination on map","map",width,24f,8f);
-  t.addPara("There is no deadline.",10f);CrewButtons.add(buttons,t,"Contact "+HeroGroups.name(index),"contact",width,24f,10f);
+  t.addPara("There is no deadline.",10f);// Contact from Intel is only for taking the offer. Once accepted, the captain is met in person (a bar) to finish, and the dialog just repeated this page.
+  if(s.phase==LegendState.AVAILABLE&&!s.betrayed&&!LegendRecruitment.locked(index))CrewButtons.add(buttons,t,"Contact "+HeroGroups.name(index),"contact",width,24f,10f);
  }
  public void buttonPressConfirmed(Object id,IntelUIAPI ui){if("map".equals(id)&&getMapLocation(null)!=null&&!getMapLocation(null).isExpired()){ui.showOnMap(getMapLocation(null));}else if("contact".equals(id)){SectorEntityToken origin=LegendRecruitment.state(index).origin;LegendDialog dialog=new LegendDialog(index,false);dialog.setClose(()->ui.updateUIForItem(CrewHub.ensure()),true);ui.showDialog(origin==null?Global.getSector().getPlayerFleet():origin,dialog);}}
  public SectorEntityToken getMapLocation(SectorMapAPI map){LegendState s=LegendRecruitment.state(index);return s.phase==LegendState.ACTIVE?s.objective:s.origin;}
