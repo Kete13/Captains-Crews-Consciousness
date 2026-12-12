@@ -79,6 +79,7 @@ public class RecruitmentIntel extends BaseIntelPlugin {
  public Set<String> getIntelTags(SectorMapAPI map){
   Set<String> tags=new HashSet<String>();
   tags.add(finished(index)?"Completed":"Missions");
+  tags.add(kete.fo.FleetCommandIntel.SECTION); // also listed under Fleet management, with the other Command Crew items
   LegendState s=LegendRecruitment.state(index);
   if(!s.betrayed&&s.phase>=LegendState.ACTIVE&&s.phase<LegendState.RECRUITED)tags.add("Accepted");
   return tags;
