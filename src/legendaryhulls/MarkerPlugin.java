@@ -13,7 +13,7 @@ public class MarkerPlugin extends BaseCustomEntityPlugin {
  private static final java.util.Set<String> LOGGED=new java.util.HashSet<String>();
  @Override public void render(CampaignEngineLayers layer,ViewportAPI viewport){
   try{
-   if(layer!=CampaignEngineLayers.TERRAIN_8||entity==null||viewport==null)return;
+   if(layer!=CampaignEngineLayers.STATIONS||entity==null||viewport==null)return;
    String type=entity.getCustomEntityType();
    if(sprite==null||drawnType==null||!drawnType.equals(type)){
     String id=MissionMarkers.artId(type);
