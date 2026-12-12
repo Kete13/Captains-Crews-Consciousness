@@ -31,3 +31,7 @@ Next artwork: captain-specific customised hulls, with nonfunctional armour, fair
 ## Validation
 
 All 22 approved PNG masters decoded and passed Pillow verification. Manifest hashes were calculated from copied bytes. Original PNGs were preserved without resizing. This validates file integrity only; exact geometry, transparency edges and in-game alignment have not been certified. Starsector was not launched. Asset-only delivery does not need a jar build or version bump.
+
+## Bridget custom hull approval
+
+Kete approved the five custom Bridget hull masters on 12 December 2026: individual Enforcer, Dominator and Onslaught, plus optional team Dominator and Onslaught. Stored under custom_hulls/. They add layered shield armour, reinforced shoulders and recessed rescue equipment. These approvals are visual; exact hardpoint/engine registration, native dimensions, alpha-edge cleanup and in-game acceptance remain pending. All five PNGs passed decoding and integrity verification; hashes and dimensions are in manifest.json.

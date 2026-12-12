@@ -242,6 +242,61 @@
       "mode": "RGBA",
       "approved": true,
       "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/bridget_enforcer_individual.png",
+      "sha256": "44cc348548c74d78422624999d7dc0a9bc603630ccb22ca46e14873f9df6641f",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/bridget_dominator_individual.png",
+      "sha256": "13e8e17081cf401b9281d6417ef6f66d5fc50f956a5a9ff0fa48edfa5188daa6",
+      "dimensions": [
+        1387,
+        1134
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/bridget_onslaught_individual.png",
+      "sha256": "d3c8668324ade399063b78eb8bbfaba3aec618dfd18acfb456d3718670cd1148",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/bridget_dominator_team.png",
+      "sha256": "5a01ac193c5c4ca47b43babcd97ca699611616aaaad3fe9064da3f731611675c",
+      "dimensions": [
+        1387,
+        1134
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/bridget_onslaught_team.png",
+      "sha256": "17c0d0047f07ab577a19d4b87e6dc0d7d19300f62f9c9bf51b908794cd33d227",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
     }
   ]
 }
