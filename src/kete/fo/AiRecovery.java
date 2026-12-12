@@ -147,7 +147,7 @@ public final class AiRecovery{
   AiPersonality.Person p=AiPersonality.create(c,core);
   AiPersonality.note(p,"Recovered from a defeated AI captain"+(o.optString("from","").isEmpty()?"":" ("+o.optString("from")+")")+".");
   done.add(uid);
-  AiSub.tell("AI Personality: "+p.name+" ("+AiSub.coreName(core)+") added to your roster. Invoke it on a compatible core from the AI Ships tab.");
+  AiSub.tell("AI Personality: "+p.name+" ("+AiSub.coreName(core)+") added to your roster. Invoke it on a compatible core from the AI personalities tab.");
   return null;
  }
 }

@@ -37,7 +37,7 @@ public class HeroUpgradeDialog implements InteractionDialogPlugin {
         if(returning) {
             if(first)line("The refit is finished. "+(HeroUpgrades.market(record)==null?"I'm waiting for a safe port to arrange our meeting.":"I'm at "+HeroUpgrades.market(record).getName()+" with "+plan.shipName+". Come and find me when you can."));
             if(HeroUpgrades.atRendezvous(record))option("Welcome back. Bring "+plan.shipName+" into the fleet","collect");
-            else dialog.getTextPanel().addPara("Travel to the rendezvous shown in Recruitment & Missions Intel, then contact the captain here. There is no collection deadline.");
+            else dialog.getTextPanel().addPara("Travel to the rendezvous shown in Missions Intel, then contact the captain here. There is no collection deadline.");
             option("I'll contact you again from Intel","leave");return;
         }
         if(first) {
