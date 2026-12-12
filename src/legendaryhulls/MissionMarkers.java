@@ -14,6 +14,8 @@ public final class MissionMarkers {
  private static final String[] ALL={TYPE,PROBE,LISTENING,DEPOT,CACHE,WRECK};
  private static final java.util.Map<String,String> SPRITE=new java.util.HashMap<String,String>();
  static{SPRITE.put(TYPE,"beacon");SPRITE.put(PROBE,"probe");SPRITE.put(LISTENING,"listening");SPRITE.put(DEPOT,"depot");SPRITE.put(CACHE,"cache");SPRITE.put(WRECK,"wreck");}
+ /** Art id (category lh_markers) for one of our marker entity types, or null. */
+ public static String artId(String type){String name=SPRITE.get(type);return name==null?null:"lh_marker_"+name;}
  /** Which objective artwork a mission uses. Contacts are always the plain rendezvous beacon; anything not listed is too. */
  public static String typeFor(int index,boolean contact){
   if(contact)return TYPE;
