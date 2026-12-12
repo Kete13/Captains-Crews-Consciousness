@@ -22,7 +22,7 @@ public class MarkerPlugin extends BaseCustomEntityPlugin {
    }
    if(LOGGED.add(type))Global.getLogger(MarkerPlugin.class).info("Marker plugin drawing "+type+" art="+(sprite==null?"none":sprite.getTextureWidth()+"x"+sprite.getTextureHeight())+" at "+entity.getLocation());
    if(sprite==null||sprite.getTextureWidth()<=0f)return;
-   float size=96f;
+   float size=192f;
    sprite.setSize(size,size);
    sprite.setAlphaMult(viewport.getAlphaMult());
    sprite.setNormalBlend();

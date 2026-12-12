@@ -5,10 +5,10 @@
     "nameInText": "mission rendezvous",
     "shortName": "mission rendezvous",
     "aOrAn": "a",
-    "defaultRadius": 48,
+    "defaultRadius": 96,
     "spriteName": "graphics/markers/lh_marker_beacon.png",
-    "spriteWidth": 96,
-    "spriteHeight": 96,
+    "spriteWidth": 192,
+    "spriteHeight": 192,
     "iconName": "graphics/markers/icons/lh_icon_beacon.png",
     "iconWidth": 24,
     "iconHeight": 24,
@@ -22,7 +22,7 @@
     "pluginClass": "legendaryhulls.MarkerPlugin",
     "icon": "graphics/markers/icons/lh_icon_beacon.png",
     "sprite": "graphics/markers/lh_marker_beacon.png",
-    "radius": 48
+    "radius": 96
   },
   "lh_marker_probe": {
     "name": "Survey probe",
@@ -30,10 +30,10 @@
     "nameInText": "survey probe",
     "shortName": "survey probe",
     "aOrAn": "a",
-    "defaultRadius": 48,
+    "defaultRadius": 96,
     "spriteName": "graphics/markers/lh_marker_probe.png",
-    "spriteWidth": 96,
-    "spriteHeight": 96,
+    "spriteWidth": 192,
+    "spriteHeight": 192,
     "iconName": "graphics/markers/icons/lh_icon_probe.png",
     "iconWidth": 24,
     "iconHeight": 24,
@@ -47,7 +47,7 @@
     "pluginClass": "legendaryhulls.MarkerPlugin",
     "icon": "graphics/markers/icons/lh_icon_probe.png",
     "sprite": "graphics/markers/lh_marker_probe.png",
-    "radius": 48
+    "radius": 96
   },
   "lh_marker_listening": {
     "name": "Listening post",
@@ -55,10 +55,10 @@
     "nameInText": "listening post",
     "shortName": "listening post",
     "aOrAn": "a",
-    "defaultRadius": 48,
+    "defaultRadius": 96,
     "spriteName": "graphics/markers/lh_marker_listening.png",
-    "spriteWidth": 96,
-    "spriteHeight": 96,
+    "spriteWidth": 192,
+    "spriteHeight": 192,
     "iconName": "graphics/markers/icons/lh_icon_listening.png",
     "iconWidth": 24,
     "iconHeight": 24,
@@ -72,7 +72,7 @@
     "pluginClass": "legendaryhulls.MarkerPlugin",
     "icon": "graphics/markers/icons/lh_icon_listening.png",
     "sprite": "graphics/markers/lh_marker_listening.png",
-    "radius": 48
+    "radius": 96
   },
   "lh_marker_depot": {
     "name": "Supply depot",
@@ -80,10 +80,10 @@
     "nameInText": "supply depot",
     "shortName": "supply depot",
     "aOrAn": "a",
-    "defaultRadius": 48,
+    "defaultRadius": 96,
     "spriteName": "graphics/markers/lh_marker_depot.png",
-    "spriteWidth": 96,
-    "spriteHeight": 96,
+    "spriteWidth": 192,
+    "spriteHeight": 192,
     "iconName": "graphics/markers/icons/lh_icon_depot.png",
     "iconWidth": 24,
     "iconHeight": 24,
@@ -97,7 +97,7 @@
     "pluginClass": "legendaryhulls.MarkerPlugin",
     "icon": "graphics/markers/icons/lh_icon_depot.png",
     "sprite": "graphics/markers/lh_marker_depot.png",
-    "radius": 48
+    "radius": 96
   },
   "lh_marker_cache": {
     "name": "Cargo cache",
@@ -105,10 +105,10 @@
     "nameInText": "cargo cache",
     "shortName": "cargo cache",
     "aOrAn": "a",
-    "defaultRadius": 48,
+    "defaultRadius": 96,
     "spriteName": "graphics/markers/lh_marker_cache.png",
-    "spriteWidth": 96,
-    "spriteHeight": 96,
+    "spriteWidth": 192,
+    "spriteHeight": 192,
     "iconName": "graphics/markers/icons/lh_icon_cache.png",
     "iconWidth": 24,
     "iconHeight": 24,
@@ -122,7 +122,7 @@
     "pluginClass": "legendaryhulls.MarkerPlugin",
     "icon": "graphics/markers/icons/lh_icon_cache.png",
     "sprite": "graphics/markers/lh_marker_cache.png",
-    "radius": 48
+    "radius": 96
   },
   "lh_marker_wreck": {
     "name": "Wreck site",
@@ -130,10 +130,10 @@
     "nameInText": "wreck site",
     "shortName": "wreck site",
     "aOrAn": "a",
-    "defaultRadius": 48,
+    "defaultRadius": 96,
     "spriteName": "graphics/markers/lh_marker_wreck.png",
-    "spriteWidth": 96,
-    "spriteHeight": 96,
+    "spriteWidth": 192,
+    "spriteHeight": 192,
     "iconName": "graphics/markers/icons/lh_icon_wreck.png",
     "iconWidth": 24,
     "iconHeight": 24,
@@ -147,6 +147,6 @@
     "pluginClass": "legendaryhulls.MarkerPlugin",
     "icon": "graphics/markers/icons/lh_icon_wreck.png",
     "sprite": "graphics/markers/lh_marker_wreck.png",
-    "radius": 48
+    "radius": 96
   }
 }
