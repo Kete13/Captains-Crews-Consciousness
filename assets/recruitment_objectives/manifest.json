@@ -1,0 +1,60 @@
+{
+  "status": "artwork preview; not wired into campaign entities",
+  "generation": "Built-in image generation",
+  "assets": [
+    {
+      "name": "rendezvous_beacon",
+      "prompt": "Use case: stylized-concept. Asset type: individual Starsector campaign-map mission objective sprite, rendezvous_beacon. Primary request: A small rugged rendezvous transponder buoy: compact armoured central body, three short radial antenna arms, one narrow cyan signal light. Utilitarian navigation hardware. Style: hand-painted gritty 2D science-fiction game sprite, orthographic directly overhead view, realistic utilitarian machinery, crisp silhouette and broad readable values, detail grouped into simple forms readable when reduced to 96 pixels. Muted metal, deep shadows, sparse warm highlights and restrained emissive accents. Composition: ONLY ONE isolated object centred, fills about 75 percent of square canvas, all parts contained with generous transparent padding. True transparent background. No text, letters, logos, UI, border, stars, space backdrop, pedestal, perspective horizon or dramatic bloom. Not a pictogram, not a crest; a physical campaign-space object.",
+      "file": "rendezvous_beacon.png",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "survey_probe",
+      "prompt": "Use case: stylized-concept. Asset type: individual Starsector campaign-map mission objective sprite, survey_probe. Primary request: An abandoned Domain survey probe: compact asymmetric sensor satellite, a shallow dish and two folded rectangular sensor panels, weathered ivory and charcoal metal, a small amber status light. Style: hand-painted gritty 2D science-fiction game sprite, orthographic directly overhead view, realistic utilitarian machinery, crisp silhouette and broad readable values, detail grouped into simple forms readable when reduced to 96 pixels. Muted metal, deep shadows, sparse warm highlights and restrained emissive accents. Composition: ONLY ONE isolated object centred, fills about 75 percent of square canvas, all parts contained with generous transparent padding. True transparent background. No text, letters, logos, UI, border, stars, space backdrop, pedestal, perspective horizon or dramatic bloom. Not a pictogram, not a crest; a physical campaign-space object.",
+      "file": "survey_probe.png",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "listening_post",
+      "prompt": "Use case: stylized-concept. Asset type: individual Starsector campaign-map mission objective sprite, listening_post. Primary request: An abandoned listening post: small orbital installation with a squat hexagonal hub, two large parabolic dishes and several short antenna masts, dark steel and aged ivory plating, dim cyan lights. No enclosing ring. Style: hand-painted gritty 2D science-fiction game sprite, orthographic directly overhead view, realistic utilitarian machinery, crisp silhouette and broad readable values, detail grouped into simple forms readable when reduced to 96 pixels. Muted metal, deep shadows, sparse warm highlights and restrained emissive accents. Composition: ONLY ONE isolated object centred, fills about 75 percent of square canvas, all parts contained with generous transparent padding. True transparent background. No text, letters, logos, UI, border, stars, space backdrop, pedestal, perspective horizon or dramatic bloom. Not a pictogram, not a crest; a physical campaign-space object.",
+      "file": "listening_post.png",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "supply_depot",
+      "prompt": "Use case: stylized-concept. Asset type: individual Starsector campaign-map mission objective sprite, supply_depot. Primary request: A remote warlord fuel and supply depot: compact orbital cluster of three reinforced cylindrical fuel tanks connected to a central service spine with tiny docking gantries, industrial dark steel and subdued rust-red markings, amber hazard lights. Style: hand-painted gritty 2D science-fiction game sprite, orthographic directly overhead view, realistic utilitarian machinery, crisp silhouette and broad readable values, detail grouped into simple forms readable when reduced to 96 pixels. Muted metal, deep shadows, sparse warm highlights and restrained emissive accents. Composition: ONLY ONE isolated object centred, fills about 75 percent of square canvas, all parts contained with generous transparent padding. True transparent background. No text, letters, logos, UI, border, stars, space backdrop, pedestal, perspective horizon or dramatic bloom. Not a pictogram, not a crest; a physical campaign-space object.",
+      "file": "supply_depot.png",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "cargo_cache",
+      "prompt": "Use case: stylized-concept. Asset type: individual Starsector campaign-map mission objective sprite, cargo_cache. Primary request: A sealed cargo cache: three interlocked armoured freight containers with a small attached transponder, scuffed steel and ivory surfaces, subdued yellow identification panels, one tiny amber light. Style: hand-painted gritty 2D science-fiction game sprite, orthographic directly overhead view, realistic utilitarian machinery, crisp silhouette and broad readable values, detail grouped into simple forms readable when reduced to 96 pixels. Muted metal, deep shadows, sparse warm highlights and restrained emissive accents. Composition: ONLY ONE isolated object centred, fills about 75 percent of square canvas, all parts contained with generous transparent padding. True transparent background. No text, letters, logos, UI, border, stars, space backdrop, pedestal, perspective horizon or dramatic bloom. Not a pictogram, not a crest; a physical campaign-space object.",
+      "file": "cargo_cache.png",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "name": "rescue_wreck",
+      "prompt": "Use case: stylized-concept. Asset type: individual Starsector campaign-map mission objective sprite, rescue_wreck. Primary request: A rescue site: battered small civilian freighter hull with torn-open engine compartment, two small attached lifeboat pods and only a few close debris fragments, charcoal metal and faded ivory plating, a single faint cyan emergency lamp. Clearly recognisable ship silhouette. Style: hand-painted gritty 2D science-fiction game sprite, orthographic directly overhead view, realistic utilitarian machinery, crisp silhouette and broad readable values, detail grouped into simple forms readable when reduced to 96 pixels. Muted metal, deep shadows, sparse warm highlights and restrained emissive accents. Composition: ONLY ONE isolated object centred, fills about 75 percent of square canvas, all parts contained with generous transparent padding. True transparent background. No text, letters, logos, UI, border, stars, space backdrop, pedestal, perspective horizon or dramatic bloom. Not a pictogram, not a crest; a physical campaign-space object.",
+      "file": "rescue_wreck.png",
+      "size": [
+        1254,
+        1254
+      ]
+    }
+  ]
+}
