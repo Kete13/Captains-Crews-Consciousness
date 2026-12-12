@@ -8,6 +8,6 @@ public class DossierNotice extends BaseIntelPlugin implements CrewIntelContent {
  public String getName(){return DossierCrew.def(who).name+" - crew update";}public String getIcon(){return DossierCrew.portrait(who);}
  public void createIntelInfo(TooltipMakerAPI t,ListInfoMode mode){OfficerRow.text(t,getName(),0);OfficerRow.text(t,text,4);}
  public void createSmallDescription(TooltipMakerAPI t,float w,float h){describeInHub(t,w,h,null);}
- public void describeInHub(TooltipMakerAPI t,float w,float h,CrewButtons buttons){TooltipMakerAPI header=t.beginImageWithText(getIcon(),80);OfficerRow.text(header,text,0);t.addImageWithText(5);OfficerRow.text(t,"Manage this specialist through Intel > Command Crew. Accepted commissions are listed under Recruit / promote.",5);}
+ public void describeInHub(TooltipMakerAPI t,float w,float h,CrewButtons buttons){TooltipMakerAPI header=t.beginImageWithText(getIcon(),80);OfficerRow.text(header,text,0);t.addImageWithText(5);OfficerRow.text(t,"Manage this specialist through Intel > Command Crew. Accepted commissions are listed under Missions.",5);}
 }
 
