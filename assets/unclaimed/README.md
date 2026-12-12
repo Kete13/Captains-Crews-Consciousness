@@ -35,3 +35,7 @@ All 22 approved PNG masters decoded and passed Pillow verification. Manifest has
 ## Bridget custom hull approval
 
 Kete approved the five custom Bridget hull masters on 12 December 2026: individual Enforcer, Dominator and Onslaught, plus optional team Dominator and Onslaught. Stored under custom_hulls/. They add layered shield armour, reinforced shoulders and recessed rescue equipment. These approvals are visual; exact hardpoint/engine registration, native dimensions, alpha-edge cleanup and in-game acceptance remain pending. All five PNGs passed decoding and integrity verification; hashes and dimensions are in manifest.json.
+
+## Felix custom hull approval
+
+Kete approved the custom individual Wolf, individual Medusa and optional team Medusa on 12 December 2026. Masters are under custom_hulls/. They use swept courier fairings, recessed communications equipment and tapered/split sensor prows. All three PNGs passed decoding and integrity checks; dimensions and hashes are recorded in manifest.json. Native fitting, hardpoint and engine registration, alpha-edge cleanup and in-game checks remain pending.

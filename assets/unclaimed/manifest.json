@@ -297,6 +297,39 @@
       "mode": "RGBA",
       "approved": true,
       "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/felix_wolf_individual.png",
+      "sha256": "853cb53ba46c679b702eda8452664906dae6a70824710bcefd4c701d87597242",
+      "dimensions": [
+        923,
+        1704
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/felix_medusa_individual.png",
+      "sha256": "aaa602f5c2ac4ab7e4d762d3400bd31da25058ef618a60a1e5b42f0214120113",
+      "dimensions": [
+        1236,
+        1273
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/felix_medusa_team.png",
+      "sha256": "8fb8dbb45f0ca8169eb266a6117a56ce759a40f6377da4ebcd05c2464245c1fd",
+      "dimensions": [
+        1236,
+        1273
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
     }
   ]
 }
