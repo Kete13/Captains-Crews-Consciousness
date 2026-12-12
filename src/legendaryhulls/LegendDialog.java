@@ -14,7 +14,8 @@ public class LegendDialog implements InteractionDialogPlugin {
  private boolean dismissOnClose;
  public void init(InteractionDialogAPI d){dialog=d;try{LegendRecruitment.discover(index);show();}catch(RuntimeException ex){kete.fo.Safe.fail("LegendDialog.init",ex);}ensureExit();}
  /** A dialog must never be left without an option: any failure above still gives a way out. */
- private void ensureExit(){try{if(dialog!=null&&dialog.getPlugin()==this&&!dialog.getOptionPanel().hasOptions())option("Leave","leave");}catch(RuntimeException ignored){}}
+ private boolean closed;
+ private void ensureExit(){try{if(!closed&&dialog!=null&&dialog.getPlugin()==this&&!dialog.getOptionPanel().hasOptions())option("Leave","leave");}catch(RuntimeException ignored){}}
  private void say(String s){dialog.getTextPanel().addPara(s);}private void option(String s,String id){dialog.getOptionPanel().addOption(s,id);}
  private boolean atPort(){
   SectorEntityToken t=dialog.getInteractionTarget();if(t==null||t.getMarket()==null)return false;CampaignFleetAPI player=Global.getSector().getPlayerFleet();
@@ -98,7 +99,7 @@ public class LegendDialog implements InteractionDialogPlugin {
  public void optionSelected(String text,Object value){try{handle(text,value);}catch(RuntimeException ex){kete.fo.Safe.fail("LegendDialog.optionSelected",ex);}ensureExit();}
  private void handle(String text,Object value){
   String id=String.valueOf(value);LegendState s=LegendRecruitment.state(index);CargoAPI cargo=Global.getSector().getPlayerFleet().getCargo();
-  if("leave".equals(id)){if(dismissOnClose||close==null)dialog.dismiss();if(close!=null)try{close.run();}catch(RuntimeException ex){kete.fo.Safe.fail("LegendDialog.close",ex);}return;}
+  if("leave".equals(id)){closed=true;if(dismissOnClose||close==null)dialog.dismiss();if(close!=null)try{close.run();}catch(RuntimeException ex){kete.fo.Safe.fail("LegendDialog.close",ex);}return;}
   if(GroupMissions.act(id,index,s,dialog)){show();return;}
   if("surrender_thorne".equals(id)&&index==12&&objective&&s.phase==LegendState.ACTIVE){s.betrayed=true;s.phase=LegendState.READY;cargo.getCredits().add(75000f);LegendRecruitment.remove(s.opposition);s.opposition=null;LegendRecruitment.remove(s.objective);s.objective=null;say("The expedition accepts the surrender and transfers 75000 credits. Thorne will not be recruited.");show();return;}
   if(("archive_destroy".equals(id)||"archive_sell".equals(id))&&index==14&&s.phase==LegendState.READY&&!s.archiveResolved){s.archiveResolved=true;if("archive_sell".equals(id)){cargo.getCredits().add(50000f);say("The buyer pays 50000 credits. Marr burns her last copy and closes the account.");}else say("The archive burns. Marr watches until the last copy is gone.");show();return;}
