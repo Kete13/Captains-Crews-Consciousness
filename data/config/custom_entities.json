@@ -19,7 +19,10 @@
       "STATIONS"
     ],
     "tags": [],
-    "pluginClass": "legendaryhulls.MarkerPlugin"
+    "pluginClass": "legendaryhulls.MarkerPlugin",
+    "icon": "graphics/markers/icons/lh_icon_beacon.png",
+    "sprite": "graphics/markers/lh_marker_beacon.png",
+    "radius": 48
   },
   "lh_marker_probe": {
     "name": "Survey probe",
@@ -41,7 +44,10 @@
       "STATIONS"
     ],
     "tags": [],
-    "pluginClass": "legendaryhulls.MarkerPlugin"
+    "pluginClass": "legendaryhulls.MarkerPlugin",
+    "icon": "graphics/markers/icons/lh_icon_probe.png",
+    "sprite": "graphics/markers/lh_marker_probe.png",
+    "radius": 48
   },
   "lh_marker_listening": {
     "name": "Listening post",
@@ -63,7 +69,10 @@
       "STATIONS"
     ],
     "tags": [],
-    "pluginClass": "legendaryhulls.MarkerPlugin"
+    "pluginClass": "legendaryhulls.MarkerPlugin",
+    "icon": "graphics/markers/icons/lh_icon_listening.png",
+    "sprite": "graphics/markers/lh_marker_listening.png",
+    "radius": 48
   },
   "lh_marker_depot": {
     "name": "Supply depot",
@@ -85,7 +94,10 @@
       "STATIONS"
     ],
     "tags": [],
-    "pluginClass": "legendaryhulls.MarkerPlugin"
+    "pluginClass": "legendaryhulls.MarkerPlugin",
+    "icon": "graphics/markers/icons/lh_icon_depot.png",
+    "sprite": "graphics/markers/lh_marker_depot.png",
+    "radius": 48
   },
   "lh_marker_cache": {
     "name": "Cargo cache",
@@ -107,7 +119,10 @@
       "STATIONS"
     ],
     "tags": [],
-    "pluginClass": "legendaryhulls.MarkerPlugin"
+    "pluginClass": "legendaryhulls.MarkerPlugin",
+    "icon": "graphics/markers/icons/lh_icon_cache.png",
+    "sprite": "graphics/markers/lh_marker_cache.png",
+    "radius": 48
   },
   "lh_marker_wreck": {
     "name": "Wreck site",
@@ -129,6 +144,9 @@
       "STATIONS"
     ],
     "tags": [],
-    "pluginClass": "legendaryhulls.MarkerPlugin"
+    "pluginClass": "legendaryhulls.MarkerPlugin",
+    "icon": "graphics/markers/icons/lh_icon_wreck.png",
+    "sprite": "graphics/markers/lh_marker_wreck.png",
+    "radius": 48
   }
 }
