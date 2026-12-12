@@ -9,8 +9,40 @@ import com.fs.starfarer.api.util.Misc;
 public final class MissionMarkers {
  public static final String TYPE="lh_mission_marker";
  private MissionMarkers(){}
+
+ public static final String PROBE="lh_marker_probe",LISTENING="lh_marker_listening",DEPOT="lh_marker_depot",CACHE="lh_marker_cache",WRECK="lh_marker_wreck";
+ private static final String[] ALL={TYPE,PROBE,LISTENING,DEPOT,CACHE,WRECK};
+ private static final java.util.Map<String,String> SPRITE=new java.util.HashMap<String,String>();
+ static{SPRITE.put(TYPE,"beacon");SPRITE.put(PROBE,"probe");SPRITE.put(LISTENING,"listening");SPRITE.put(DEPOT,"depot");SPRITE.put(CACHE,"cache");SPRITE.put(WRECK,"wreck");}
+ /** Which objective artwork a mission uses. Contacts are always the plain rendezvous beacon; anything not listed is too. */
+ public static String typeFor(int index,boolean contact){
+  if(contact)return TYPE;
+  switch(index){
+   case 4:case 9:case 46:return PROBE;
+   case 6:case 13:case 19:case 24:case 29:case 32:case 39:return LISTENING;
+   case 23:case 48:return DEPOT;
+   case 2:case 3:case 11:case 14:case 16:case 25:case 28:case 35:case 47:return CACHE;
+   case 10:case 15:case 17:case 22:case 26:return WRECK;
+   default:return TYPE;
+  }
+ }
+ /** Marker artwork is loaded up front so a missing file is logged once instead of showing as a blank objective. */
+ public static void preload(){
+  for(String type:ALL)try{Global.getSettings().loadTexture("graphics/markers/lh_marker_"+SPRITE.get(type)+".png");}catch(java.io.IOException|RuntimeException ex){Global.getLogger(MissionMarkers.class).warn("Missing marker artwork for "+type,ex);}
+ }
+ /** Saves from before the new artwork: swap our own objective markers still using the plain beacon for the one that fits their mission. */
+ public static int migrateArt(){
+  int count=0;
+  for(LocationAPI location:Global.getSector().getAllLocations())for(SectorEntityToken entity:new ArrayList<SectorEntityToken>(location.getAllEntities())){
+   if(!TYPE.equals(entity.getCustomEntityType())||!entity.hasTag("lh_captain_objective")||!entity.getMemoryWithoutUpdate().contains(LegendRecruitment.ENTITY))continue;
+   int index=entity.getMemoryWithoutUpdate().getInt(LegendRecruitment.ENTITY);
+   if(index<0||index>=CaptainRoster.NAMES.length||TYPE.equals(typeFor(index,false)))continue;
+   replace(entity,index);count++;
+  }
+  return count;
+ }
  public static SectorEntityToken create(LocationAPI location,int index,String name,boolean contact){
-  SectorEntityToken marker=location.addCustomEntity(null,name,TYPE,"neutral");
+  SectorEntityToken marker=location.addCustomEntity(null,name,typeFor(index,contact),"neutral");
   marker.getMemoryWithoutUpdate().set(LegendRecruitment.ENTITY,index);
   marker.addTag(contact?"lh_captain_contact":"lh_captain_objective");
   marker.setDiscoverable(contact);
