@@ -1,0 +1,64 @@
+{
+  "approved_portraits": [
+    {
+      "path": "portraits/beatrice_before.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "8a99c678203ec6017171f1314224c452f581196277f7d36b3894072bc842a300",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "portraits/rafael_before.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "380f1ec84a772bffef762ba13bf0e4635d96a49fad14b6c2f504ee24d6f241ae",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "portraits/edith_before.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "28eac09d313a14a45bb3c09b60ef7d1ea905c7d62dbaa7bdf2bf2d2af2592216",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "portraits/anouk_before.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "b4e783ddc5346a4d53d6e994631fad9a6917eb7241e265f5fe22ad27faf7d766",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "portraits/oswald_before.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "b85d436886b54b4e9e3410ea64bf5c2fcec68b090f70c4807c74c4358722c3e8",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "portraits/leonie_before.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "0832805750a7a56f7c5ac5843a41acb719ac4cf58a7ac601c7779bfb1adcaedc",
+      "approved": true,
+      "production_fitted": false
+    }
+  ]
+}
