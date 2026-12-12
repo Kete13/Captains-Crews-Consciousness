@@ -81,7 +81,7 @@ A mercenary who remembers unpaid wages and abandoned crews as carefully as ammun
 **Signature:** Bring Them Home  
 **Commission / progression:** The Missing Flight
 
-Cautious and deeply responsible for her pilots, Hana puts recovery ahead of a spectacular kill. The capture of her squadron has made that duty painfully personal; her concern extends to escape pods and crews beyond her own flight deck.
+Careful and deeply responsible for her pilots, Hana puts recovery ahead of a spectacular kill. The capture of her squadron has made that duty painfully personal; her concern extends to escape pods and crews beyond her own flight deck.
 
 A carrier commander who measures success by the pilots she brings home. Her missing squadron was declared dead, but a secret message says they are prisoners aboard a transport she cannot approach without exposing them.
 #### Lin Qadir
@@ -141,7 +141,7 @@ A patient phase navigator who plots the way home before committing to the journe
 **Signature:** Veteran Air Group  
 **Commission / progression:** No More Berths
 
-Cautious, compassionate and quietly resolute, Amara regards her warship as a refuge before she regards it as a weapon. A decade of evacuations has made protecting the people below decks the measure of every tactical decision.
+Careful, compassionate and quietly resolute, Amara regards her warship as a refuge before she regards it as a weapon. A decade of evacuations has made protecting the people below decks the measure of every tactical decision.
 
 A carrier admiral who turned an Astral's hangars into shelters, wards and evacuation bays. She has spent a decade saving lives and will not surrender the refugees trapped with her behind a frontier blockade.
 #### Basilio Quill
@@ -177,7 +177,7 @@ A former Hegemony admiral stripped of rank after refusing to bombard civilians. 
 **Signature:** Constrained Prediction  
 **Commission / progression:** The Silence Between Stars
 
-Cautious and analytical, Vey describes combat through predictions, variables and constraints. His failed creation has also forced a human correction to that outlook: a destroyed vessel held people, not merely a solved problem.
+Careful and analytical, Vey describes combat through predictions, variables and constraints. His failed creation has also forced a human correction to that outlook: a destroyed vessel held people, not merely a solved problem.
 
 A Tri-Tachyon systems architect who built a distributed intelligence capable of winning battles and discovered he could not make it stop. He escaped aboard his Paragon with a constrained fragment, leaving a much larger creation to confront.
 #### Seraphine Marr
@@ -225,7 +225,7 @@ An exiled ruler who accepted his people's choice of a republic, but cannot accep
 **Signature:** Nothing Goes to Waste / Improvised Repairs  
 **Commission / progression:** The Dead Have Their Uses
 
-Cautious, resourceful and humane, Sol sees salvage as recovery rather than permission to forget the dead or abandon the living. Her instinct is to look again for survivors before calculating what a wreck is worth.
+Careful, resourceful and humane, Sol sees salvage as recovery rather than permission to forget the dead or abandon the living. Her instinct is to look again for survivors before calculating what a wreck is worth.
 
 A rescue-minded salvage captain whose damaged Legion is still launching shuttles into a debris field. Forged repossession papers will not persuade her to leave the survivors behind.
 #### Juno Rask
@@ -261,7 +261,7 @@ An inventor whose Tempest produces spectacular electrical interference with an u
 **Signature:** Artillery Discipline / Weak Point Analysis  
 **Commission / progression:** The Guns of Orpheus
 
-Cautious, exacting and patient, Petra prefers a confirmed range and a settled bearing to hurried fire. Her confidence is the artillery officer’s belief that even the strongest wall will yield to the right solution.
+Careful, exacting and patient, Petra prefers a confirmed range and a settled bearing to hurried fire. Her confidence is the artillery officer’s belief that even the strongest wall will yield to the right solution.
 
 An artillery captain with the patience to wait for the right firing solution. Her Manticore can silence the pirate fortress at Orpheus, provided someone gives her room to hold position and fire.
 #### Mei Arakawa
@@ -273,7 +273,7 @@ An artillery captain with the patience to wait for the right firing solution. He
 **Signature:** Survival Instinct / Not Today  
 **Commission / progression:** The Art of Running Away
 
-Timid in combat and openly anxious, Mei asks the question more boastful captains avoid: where is the exit? Her experience has made survival a skill rather than an embarrassment, and remaining alive is an achievement she does not take for granted.
+Nervous in combat and openly anxious, Mei asks the question more boastful captains avoid: where is the exit? Her experience has made survival a skill rather than an embarrassment, and remaining alive is an achievement she does not take for granted.
 
 A Monitor captain who understands that survival can be a victory. Hidden among asteroids with pirates closing in, she needs an escort to an escape point rather than another glorious last stand.
 #### Dr. Silas Wren
@@ -309,7 +309,7 @@ A practical engineer who calls his patched Enforcer a work in progress. Finishin
 **Signature:** Burden of Memory  
 **Commission / progression:** The Things We Forgot
 
-Cautious and burdened by uncertain memories, Reznik is concerned above all with preserving a record. His insistence on names gives the archive a human purpose: the victims should remain people, even when nobody can agree on what happened.
+Careful and burdened by uncertain memories, Reznik is concerned above all with preserving a record. His insistence on names gives the archive a human purpose: the victims should remain people, even when nobody can agree on what happened.
 
 A researcher haunted by a station that officially never existed. His Harbinger's crew remember incompatible versions of its destruction; a sealed mnemonic archive may finally give the victims a common record.
 #### Zora Flint
@@ -486,7 +486,7 @@ The Centurion captain who speaks plainly about that failure. Her loyalty include
 **Signature:** Measured Counterattack  
 **Commission / progression:** No One Left Behind
 
-Cautious, measured and attentive to his pilots, Shaw brings the practical voice of a carrier commander to the Ironbound. He remembers both the old order and the time lost questioning it, and wants a command structure that can hear a warning before another rescue becomes impossible.
+Careful, measured and attentive to his pilots, Shaw brings the practical voice of a carrier commander to the Ironbound. He remembers both the old order and the time lost questioning it, and wants a command structure that can hear a warning before another rescue becomes impossible.
 
 The Condor captain who remembers the transports' unanswered calls. His measured support helps the group turn regret into a better way of commanding.
 
