@@ -330,6 +330,72 @@
       "mode": "RGBA",
       "approved": true,
       "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/priya_lasher_individual.png",
+      "sha256": "f2bd337dc33fedfb02280ec3eedda9b0c8d1e2723ffff1db34b8a1f7e25d785d",
+      "dimensions": [
+        1055,
+        1490
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/priya_sunder_individual.png",
+      "sha256": "3f7f84b6df191091904000cf334f3e668bd56c622e06a8d904ee3892acf87778",
+      "dimensions": [
+        958,
+        1642
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/priya_sunder_team.png",
+      "sha256": "9fdcde851765d062f3f5ec5eac46ff1e44ae1318e3281370388f71eff884bdd9",
+      "dimensions": [
+        958,
+        1642
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/oksana_condor_individual.png",
+      "sha256": "75400f9c3487b611b360aa7d67230d284fadc8bcfd3cd631d46b80b41ba5b83f",
+      "dimensions": [
+        921,
+        1707
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/oksana_heron_individual.png",
+      "sha256": "0c5eb702005086ddc215d3861ada833f19979e7b848edfd70b2ea2e3cde236da",
+      "dimensions": [
+        938,
+        1677
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/oksana_heron_team.png",
+      "sha256": "75b569cd395d36cd1bd4f1806748d193f2e201514d8ae0b136ae57eb8805c567",
+      "dimensions": [
+        938,
+        1677
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
     }
   ]
 }

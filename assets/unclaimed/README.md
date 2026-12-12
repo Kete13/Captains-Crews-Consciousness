@@ -39,3 +39,11 @@ Kete approved the five custom Bridget hull masters on 12 December 2026: individu
 ## Felix custom hull approval
 
 Kete approved the custom individual Wolf, individual Medusa and optional team Medusa on 12 December 2026. Masters are under custom_hulls/. They use swept courier fairings, recessed communications equipment and tapered/split sensor prows. All three PNGs passed decoding and integrity checks; dimensions and hashes are recorded in manifest.json. Native fitting, hardpoint and engine registration, alpha-edge cleanup and in-game checks remain pending.
+
+## Priya and Oksana custom hull approval
+
+Kete approved the remaining six custom masters on 12 December 2026: Priya's individual Lasher and Sunder and optional team Sunder; Oksana's individual Condor and Heron and optional team Heron. Priya uses integrated faceted sensor housings and recessed instrument windows. Oksana uses reinforced industrial frames, salvage winches and equipment recesses. All are under custom_hulls/. All six PNGs passed decoding and integrity checks, with source dimensions and SHA-256 hashes in manifest.json. Exact weapon/engine registration, native sprite fitting, alpha-edge cleanup and in-game validation remain pending.
+
+## Complete approved artwork inventory
+
+All four captains now have approved individual starter and upgrade ship art, optional team upgrade ship art, corresponding custom-hull masters and before/team portraits. Total: 36 approved PNG masters (8 portraits, 14 standard-hull livery concepts, 14 customised hull concepts), plus four supplied base references. These are artwork approvals, not gameplay implementation or in-game acceptance. No version bump.
