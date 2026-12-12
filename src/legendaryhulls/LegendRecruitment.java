@@ -236,6 +236,8 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   String id=state(job(i)).rendezvous;if(id==null||Global.getSector().getEconomy()==null)return null;
   MarketAPI m=Global.getSector().getEconomy().getMarket(id);return validPort(m)?m:null;
  }
+ /** Where the contact waits, as a phrase: the chosen bar, or any bar when none is set. */
+ public static String barText(int i){String w=where(i);return "any port".equals(w)?"the bar in any port":w;}
  public static String where(int i){MarketAPI m=rendezvous(i);return m==null?"any port":"the bar on "+m.getName()+(m.getStarSystem()==null?"":" ("+m.getStarSystem().getNameWithLowercaseType()+")");}
  public static void returned(int i){i=job(i);LegendState s=state(i);if(s.phase==LegendState.RETURN)return;s.phase=LegendState.RETURN;s.debriefPending=true;remove(s.objective);s.objective=null;boolean here=present(i,s);s.presentAtEnd=here;if(here)s.phase=LegendState.READY;MarketAPI port=nearestPort();s.rendezvous=port==null?null:port.getId();Global.getSector().getCampaignUI().addMessage(here?CaptainRoster.NAMES[i]+": "+CaptainText.DONE[i]+" They are with you. Speak with them to have them join.":(CaptainRoster.NAMES[i]+": "+CaptainText.DONE[i]+(port==null?" Visit any bar and select the returning hero contact to debrief and recruit.":" Meet them at the bar on "+port.getName()+(port.getStarSystem()==null?"":" ("+port.getStarSystem().getNameWithLowercaseType()+")")+" to debrief and recruit.")));LegendReturnBarEvent.refresh();kete.fo.CrewMissionNotice.send(i);}
  /** True when the captain (or the group) was physically with the player at the end of the mission, so there is no bar to travel to: the recruit conversation opens straight away. */
@@ -432,8 +434,8 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   if(HeroGroups.group(i)>=0&&s.phase>=LegendState.READY)return HeroGroups.allRecruited(i)?"Every group member is serving in your fleet.":"The shared commission is complete. Recruit remaining group members at any bar.";
   if(s.departed)return who+" has left your service. Watch the bars: they may be willing to be rehired.";
   if(s.phase==LegendState.RECRUITED)return who+" is serving in your fleet.";
-  if(s.phase==LegendState.READY)return CaptainText.hasItem(i)&&s.dataCore?CaptainText.readyHint(i):"The job is done. Speak with "+who+" at an Independent or pirate bar, or through this intel entry, and they will join you with "+HeroCampaign.NAME[i]+".";
-  if(s.phase==LegendState.RETURN)return CaptainText.DONE[i]+" Now go to "+where(i)+" and speak with "+who+" at the bar, or through this intel entry."+(CaptainText.hasItem(i)&&s.dataCore?CaptainText.itemHint(i):"");
+  if(s.phase==LegendState.READY)return CaptainText.hasItem(i)&&s.dataCore?CaptainText.readyHint(i):"The job is done. Speak with "+who+" at "+barText(i)+", and they will join you with "+HeroCampaign.NAME[i]+".";
+  if(s.phase==LegendState.RETURN)return CaptainText.DONE[i]+" Now go to "+barText(i)+" and speak with "+who+"."+(CaptainText.hasItem(i)&&s.dataCore?CaptainText.itemHint(i):"");
   if(s.phase==LegendState.AVAILABLE&&locked(i))return who+" has gone to ground and cannot be reached for now.";
   if(s.phase==LegendState.AVAILABLE)return "Not yet accepted. Contact "+who+" through this intel entry to take the job, or watch for another offer in a bar.";
   if(i==21&&s.records==1)return "Escort Paper Tiger to "+where(i,s)+". Fly to the rendezvous; Paper Tiger slips away behind you. Destroying pursuers is optional; reaching it completes the escape.";

@@ -22,8 +22,8 @@ public class LegendIntel extends BaseIntelPlugin implements CrewIntelContent {
   if(HeroGroups.group(index)>=0&&s.phase>=LegendState.READY)return HeroGroups.allRecruited(index)?"All available group members recruited.":"Commission complete. Remaining group members await recruitment at any bar.";
   if(s.departed)return "Left your service. They may turn up at a bar, willing to be rehired.";
   if(s.phase==LegendState.RECRUITED)return "Recruited.";
-  if(s.phase==LegendState.READY)return "Job done. Speak with "+CaptainRoster.NAMES[index]+" to have them join you.";
-  if(s.phase==LegendState.RETURN)return "Go to "+LegendRecruitment.where(index)+" and speak with "+CaptainRoster.NAMES[index]+".";
+  if(s.phase==LegendState.READY)return "Job done. Meet "+CaptainRoster.NAMES[index]+" at "+LegendRecruitment.barText(index)+" to have them join you.";
+  if(s.phase==LegendState.RETURN)return "Go to "+LegendRecruitment.barText(index)+" and speak with "+CaptainRoster.NAMES[index]+".";
   if(s.phase==LegendState.ACTIVE&&index==28&&s.records==2)return "Evacuate prisoners — 20 fuel required";
   if(s.phase==LegendState.ACTIVE&&FiveMissions.isNew(index)&&(s.records==2||index==27&&s.records==4))return "Battle complete — return to the objective";
   if(s.phase==LegendState.ACTIVE&&VossMission.is(index)&&s.records==5)return "Battle complete — return to the Last Meridian";

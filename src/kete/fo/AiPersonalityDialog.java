@@ -10,7 +10,7 @@ import java.util.*;
 
 /**
  * The development event: after enough service an AI core's personality begins to emerge and the player steers it by choosing one of
- * three directions. Declining leaves it available from Intel > Command Crew > AI Ships.
+ * three directions. Declining leaves it available from Intel > Command Crew > AI personalities.
  */
 public class AiPersonalityDialog implements InteractionDialogPlugin {
  private final String shipId;private InteractionDialogAPI dialog;private List<AiPersonality.Candidate> choices;

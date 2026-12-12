@@ -450,6 +450,20 @@
       "cc_portrait_106": "graphics/portraits/commandcrew/cc_106.png",
       "lh_portrait_elian_voss": "graphics/portraits/legendaryhulls/elian_voss.png"
     },
+    "lh_markers": {
+      "lh_marker_beacon": "graphics/markers/lh_marker_beacon.png",
+      "lh_icon_beacon": "graphics/markers/icons/lh_icon_beacon.png",
+      "lh_marker_probe": "graphics/markers/lh_marker_probe.png",
+      "lh_icon_probe": "graphics/markers/icons/lh_icon_probe.png",
+      "lh_marker_listening": "graphics/markers/lh_marker_listening.png",
+      "lh_icon_listening": "graphics/markers/icons/lh_icon_listening.png",
+      "lh_marker_depot": "graphics/markers/lh_marker_depot.png",
+      "lh_icon_depot": "graphics/markers/icons/lh_icon_depot.png",
+      "lh_marker_cache": "graphics/markers/lh_marker_cache.png",
+      "lh_icon_cache": "graphics/markers/icons/lh_icon_cache.png",
+      "lh_marker_wreck": "graphics/markers/lh_marker_wreck.png",
+      "lh_icon_wreck": "graphics/markers/icons/lh_icon_wreck.png"
+    },
     "kete_icons": {
       "kete_personality_chip": "graphics/notablecrews/icons/neural_network_matrix.png",
       "kete_matrix_front": "graphics/notablecrews/icons/neural_network_matrix_front.png",
