@@ -14,6 +14,7 @@ public class LegendIntel extends BaseIntelPlugin implements CrewIntelContent {
  public boolean hasSmallDescription(){return true;}
  public void createIntelInfo(TooltipMakerAPI t,ListInfoMode mode){t.addPara(getName(),0f);t.addPara(status(),5f);}
  public String getStatusSummary(){return status();}
+ String statusText(){return status();}
  private String status(){
   LegendState s=LegendRecruitment.state(index);
   if(index==7&&LegendRecruitment.recruited(7)&&!LegendRecruitment.recruited(8))return "Esme has joined. Darius can be recruited at any bar.";
