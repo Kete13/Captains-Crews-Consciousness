@@ -28,7 +28,9 @@ public class LegendDebriefNotice implements InteractionDialogPlugin {
    if(LegendRecruitment.job(i)!=i)continue;
    LegendState s=LegendRecruitment.state(i);if(!s.debriefPending)continue;
    if(!due(i)){s.debriefPending=false;continue;}
-   if(ui.showInteractionDialog(new LegendDebriefNotice(i),player))s.debriefPending=false;
+   // A captain who was with you at the end needs no bar: open the recruit conversation itself.
+   InteractionDialogPlugin plugin=s.presentAtEnd?new LegendDialog(i,false):new LegendDebriefNotice(i);
+   if(ui.showInteractionDialog(plugin,player))s.debriefPending=false;
    return;
   }
  }

@@ -200,7 +200,6 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
  }
  public static SectorEntityToken beacon(StarSystemAPI sys,int i,String name,boolean contact){
   SectorEntityToken t=null;
-  if((i==6||i==13||i==19||i==22||i==24||i==29||i==39||i==46)&&!contact){try{t=sys.addCustomEntity(null,name,"station_research","neutral");}catch(Exception ex){t=null;}}
   if(t==null)t=MissionMarkers.create(sys,i,name,contact);
   if(i==1&&!contact){ // fixed coordinates, so the intel can give a stable position
    float a=(float)Math.toRadians(new Random().nextFloat()*360f),r=5000f+new Random().nextFloat()*3000f;
@@ -238,7 +237,9 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   MarketAPI m=Global.getSector().getEconomy().getMarket(id);return validPort(m)?m:null;
  }
  public static String where(int i){MarketAPI m=rendezvous(i);return m==null?"any port":"the bar on "+m.getName()+(m.getStarSystem()==null?"":" ("+m.getStarSystem().getNameWithLowercaseType()+")");}
- public static void returned(int i){i=job(i);LegendState s=state(i);if(s.phase==LegendState.RETURN)return;s.phase=LegendState.RETURN;s.debriefPending=true;remove(s.objective);s.objective=null;MarketAPI port=nearestPort();s.rendezvous=port==null?null:port.getId();Global.getSector().getCampaignUI().addMessage(CaptainRoster.NAMES[i]+": "+CaptainText.DONE[i]+(port==null?" Visit any bar and select the returning hero contact to debrief and recruit.":" Meet them at the bar on "+port.getName()+(port.getStarSystem()==null?"":" ("+port.getStarSystem().getNameWithLowercaseType()+")")+" to debrief and recruit."));LegendReturnBarEvent.refresh();kete.fo.CrewMissionNotice.send(i);}
+ public static void returned(int i){i=job(i);LegendState s=state(i);if(s.phase==LegendState.RETURN)return;s.phase=LegendState.RETURN;s.debriefPending=true;remove(s.objective);s.objective=null;boolean here=present(i,s);s.presentAtEnd=here;if(here)s.phase=LegendState.READY;MarketAPI port=nearestPort();s.rendezvous=port==null?null:port.getId();Global.getSector().getCampaignUI().addMessage(here?CaptainRoster.NAMES[i]+": "+CaptainText.DONE[i]+" They are with you. Speak with them to have them join.":(CaptainRoster.NAMES[i]+": "+CaptainText.DONE[i]+(port==null?" Visit any bar and select the returning hero contact to debrief and recruit.":" Meet them at the bar on "+port.getName()+(port.getStarSystem()==null?"":" ("+port.getStarSystem().getNameWithLowercaseType()+")")+" to debrief and recruit.")));LegendReturnBarEvent.refresh();kete.fo.CrewMissionNotice.send(i);}
+ /** True when the captain (or the group) was physically with the player at the end of the mission, so there is no bar to travel to: the recruit conversation opens straight away. */
+ public static boolean present(int i,LegendState s){return guestJob(i)||i==21||s.guest!=null||s.groupGuests!=null||s.groupTransports!=null;}
  /** Voss's damaged Unbroken fights beside the player: it joins the player's fleet for the battle under her own AI command, then is removed. */
  private static final float GUEST_CR=0.9f;
  /** Jobs where the captain fights beside the player in their own ship (Voss, Valcourt). */

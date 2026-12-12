@@ -20,7 +20,7 @@ crash has not been reproduced in the game in this environment.
   It has neither the comm-relay plugin nor campaign-objective tags.
 - Use it for the Ghost Convoy hyperspace exit, ordinary mission/contact beacons
   and the Paper Tiger escape rendezvous. Research-station objectives remain
-  research stations. Mission IDs, routing tags and important markers remain.
+  research stations (superseded: all objectives now use the marker types below). Mission IDs, routing tags and important markers remain.
 - On load, replace only legacy `comm_relay` entities outside star systems that
   have both our objective/contact tag and a valid `$lh_story_index`.
 - Preserve the marker's location, name and discovery flag; repoint objective,
@@ -84,3 +84,11 @@ Reproduce this case with the actual save and Captain's Log version before
 claiming full recovery. An upstream null guard remains appropriate for that
 mod's support of arbitrary hyperspace entities. Do not modify its code as part
 of this PR, and do not mark #3 Done before maintainer acceptance.
+
+## Objective artwork (added after #3)
+
+`lh_mission_marker` is now the rendezvous beacon sprite, with five more inert marker types
+(`lh_marker_probe`, `_listening`, `_depot`, `_cache`, `_wreck`) chosen per mission by
+`MissionMarkers.typeFor`. Objectives that used a vanilla research station now use a marker too.
+Sprites are 288 px copies of the previews in `assets/recruitment_objectives` on branch
+`art/recruitment-campaign-objectives`. Saves swap their own plain-beacon objectives on load.
