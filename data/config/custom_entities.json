@@ -15,9 +15,11 @@
     "showIconOnMap": true,
     "interactable": true,
     "renderCircleIndicator": true,
-    "layers": ["STATIONS"],
-    "plugin": "com.fs.starfarer.api.impl.campaign.BaseCustomEntityPlugin",
-    "tags": []
+    "layers": [
+      "STATIONS"
+    ],
+    "tags": [],
+    "pluginClass": "legendaryhulls.MarkerPlugin"
   },
   "lh_marker_probe": {
     "name": "Survey probe",
@@ -35,9 +37,11 @@
     "showIconOnMap": true,
     "interactable": true,
     "renderCircleIndicator": true,
-    "layers": ["STATIONS"],
-    "plugin": "com.fs.starfarer.api.impl.campaign.BaseCustomEntityPlugin",
-    "tags": []
+    "layers": [
+      "STATIONS"
+    ],
+    "tags": [],
+    "pluginClass": "legendaryhulls.MarkerPlugin"
   },
   "lh_marker_listening": {
     "name": "Listening post",
@@ -55,9 +59,11 @@
     "showIconOnMap": true,
     "interactable": true,
     "renderCircleIndicator": true,
-    "layers": ["STATIONS"],
-    "plugin": "com.fs.starfarer.api.impl.campaign.BaseCustomEntityPlugin",
-    "tags": []
+    "layers": [
+      "STATIONS"
+    ],
+    "tags": [],
+    "pluginClass": "legendaryhulls.MarkerPlugin"
   },
   "lh_marker_depot": {
     "name": "Supply depot",
@@ -75,9 +81,11 @@
     "showIconOnMap": true,
     "interactable": true,
     "renderCircleIndicator": true,
-    "layers": ["STATIONS"],
-    "plugin": "com.fs.starfarer.api.impl.campaign.BaseCustomEntityPlugin",
-    "tags": []
+    "layers": [
+      "STATIONS"
+    ],
+    "tags": [],
+    "pluginClass": "legendaryhulls.MarkerPlugin"
   },
   "lh_marker_cache": {
     "name": "Cargo cache",
@@ -95,9 +103,11 @@
     "showIconOnMap": true,
     "interactable": true,
     "renderCircleIndicator": true,
-    "layers": ["STATIONS"],
-    "plugin": "com.fs.starfarer.api.impl.campaign.BaseCustomEntityPlugin",
-    "tags": []
+    "layers": [
+      "STATIONS"
+    ],
+    "tags": [],
+    "pluginClass": "legendaryhulls.MarkerPlugin"
   },
   "lh_marker_wreck": {
     "name": "Wreck site",
@@ -115,8 +125,10 @@
     "showIconOnMap": true,
     "interactable": true,
     "renderCircleIndicator": true,
-    "layers": ["STATIONS"],
-    "plugin": "com.fs.starfarer.api.impl.campaign.BaseCustomEntityPlugin",
-    "tags": []
+    "layers": [
+      "STATIONS"
+    ],
+    "tags": [],
+    "pluginClass": "legendaryhulls.MarkerPlugin"
   }
 }
