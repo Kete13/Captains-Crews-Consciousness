@@ -16,6 +16,9 @@ public class HeroPlugin extends BaseModPlugin {
 
         MissionMarkers.migrateLegacyHyperspaceRelays();
         });
+        Safe.run("HeroPlugin.onGameLoad:cards",()->{
+        RecruitmentIntel.sync(true);
+        });
         Safe.run("HeroPlugin.onGameLoad:1",()->{
         LegendaryCaptains.preloadPortraits();
         });

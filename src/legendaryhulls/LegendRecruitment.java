@@ -97,7 +97,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
  public static int job(int i){return i==8?7:HeroGroups.lead(i);}
  public static PersonAPI person(int i){LegendState s=state(i);if(s.person==null)s.person=LegendaryCaptains.create(i);CaptainRoster.initialize(s.person,i);return s.person;}
  public static boolean recruited(int i){return state(i).phase==LegendState.RECRUITED;}
- public static void discover(int i){i=job(i);LegendState s=state(i);s.known=true;if(s.intel==null){s.intel=new LegendIntel(i);Global.getSector().getIntelManager().addIntel(s.intel);}}
+ public static void discover(int i){i=job(i);LegendState s=state(i);s.known=true;if(s.intel==null){s.intel=new LegendIntel(i);Global.getSector().getIntelManager().addIntel(s.intel);}RecruitmentIntel.sync(false);}
  public static boolean recruit(int i){return !state(i).departed&&recruit(i,false);}
  private static boolean recruit(int i,boolean debug){
   LegendState s=state(i);if(((i==14||i==17)&&!s.archiveResolved)||s.betrayed||recruited(i)||state(job(i)).phase<LegendState.READY)return false;
