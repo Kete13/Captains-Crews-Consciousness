@@ -28,7 +28,7 @@ public final class MissionMarkers {
  }
  /** Marker artwork is loaded up front so a missing file is logged once instead of showing as a blank objective. */
  public static void preload(){
-  for(String type:ALL)try{Global.getSettings().loadTexture("graphics/markers/lh_marker_"+SPRITE.get(type)+".png");}catch(java.io.IOException|RuntimeException ex){Global.getLogger(MissionMarkers.class).warn("Missing marker artwork for "+type,ex);}
+  for(String type:ALL)try{Global.getSettings().loadTexture("graphics/markers/lh_marker_"+SPRITE.get(type)+".png");Global.getSettings().loadTexture("graphics/markers/icons/lh_icon_"+SPRITE.get(type)+".png");}catch(java.io.IOException|RuntimeException ex){Global.getLogger(MissionMarkers.class).warn("Missing marker artwork for "+type,ex);}
  }
  /** Saves from before the new artwork: swap our own objective markers still using the plain beacon for the one that fits their mission. */
  public static int migrateArt(){
