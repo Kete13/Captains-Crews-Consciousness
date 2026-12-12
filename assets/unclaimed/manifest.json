@@ -1,0 +1,247 @@
+{
+  "approval_date": "2026-12-12",
+  "assets": [
+    {
+      "path": "portraits/bridget_before.png",
+      "sha256": "fc283805eb967c63e27dc254969b19a12f371bc21dbfc13f12e413e69156b60e",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "portraits/bridget_team.png",
+      "sha256": "1706bb205b5f1ea4875fb8ffc5f3cf84072efe2ccecfd20c8162235ed3ef852a",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "portraits/felix_before.png",
+      "sha256": "46118af9b55355bbc2da4aba2196c7febff2638d006870facab3acc54a0d7fd1",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "portraits/felix_team.png",
+      "sha256": "5b1dda66e8fd90484c9ec344cc76322204192174e90103b3f3ce8ea7ce9b8abc",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "portraits/priya_before.png",
+      "sha256": "ff708ab08cafe6d5e34a7f0f8a55908f4394bedd7c215b8eaf87cd3fa1070876",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "portraits/priya_team.png",
+      "sha256": "5e2e71e961440ba5be38e6f5bcf2f55b60f2de9f406924685ba685b85d3f298a",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "portraits/oksana_before.png",
+      "sha256": "b652a0199552e5ceb3d14c27835c666d967b62d888f66f29281af56c1256dfa2",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "portraits/oksana_team.png",
+      "sha256": "a11264eb8b7d836123dd881bb66746f6ca192a572b08e3035edeeb16897e5c2b",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/bridget_enforcer_individual.png",
+      "sha256": "777434bcc3b311e6a133f0ffc93a47fe62e08821ac6241c1fa06ed7042bae71c",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/bridget_dominator_individual.png",
+      "sha256": "28789ded5b9a17bd080e1c97f90136df1d952a6c8752b132e88b9af18ce816c8",
+      "dimensions": [
+        1387,
+        1134
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/bridget_onslaught_individual.png",
+      "sha256": "23b24b2f90015abaa8f54417be75cf2ba821d0443f40b01326d0b6dd2b859e2c",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/bridget_dominator_team.png",
+      "sha256": "e0371b8335535feebe36dae447655d7f76eb7fdfbfc2fad9e9661ea18da88e38",
+      "dimensions": [
+        1387,
+        1134
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/bridget_onslaught_team.png",
+      "sha256": "cd296a56cdd3716085a6c9c33ca392e6737bf6854d0a3e12a17b49350a77ed28",
+      "dimensions": [
+        1086,
+        1448
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/felix_wolf_individual.png",
+      "sha256": "a1a264e147b24d05f00489d65a236b3d05a3f927e5f489065add6a9dfc9695d8",
+      "dimensions": [
+        923,
+        1704
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/felix_medusa_individual.png",
+      "sha256": "237a77922107b2a43429f800dc6531a6b66f782b5bb20a1653cef52c3292722f",
+      "dimensions": [
+        1236,
+        1273
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/felix_medusa_team.png",
+      "sha256": "f6e111d4f46fce42ec92ecc52b1331533fa1c35a639d35fad0ee64a1deb7eb15",
+      "dimensions": [
+        1289,
+        1220
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/priya_lasher_individual.png",
+      "sha256": "93ae9d51244024c9a1de0444dd3f955a885cbada98d0c2e70658a6d8bb8c65a7",
+      "dimensions": [
+        1055,
+        1490
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/priya_sunder_individual.png",
+      "sha256": "7efbae0ed3a225316adb297bdf65602945647ef86844b11e526037192413144f",
+      "dimensions": [
+        958,
+        1642
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/priya_sunder_team.png",
+      "sha256": "800a32d10ac76857ee8838e16585b1b63b05fbe204a5f0d3fc2838e44afda04e",
+      "dimensions": [
+        958,
+        1642
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/oksana_condor_individual.png",
+      "sha256": "fb2472e45a2420cfde104c91eb8edf49bf89d6529413140c9c6b751b64e226f4",
+      "dimensions": [
+        921,
+        1708
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/oksana_heron_individual.png",
+      "sha256": "d2666b95aea4e32a8c979a18e96632a0e6128fecd0f17138ef2870e14319be5c",
+      "dimensions": [
+        938,
+        1676
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/oksana_heron_team.png",
+      "sha256": "d38b09e1c5e3b6c53e3027ab87ba257d072fef333a3ff5a8f728a030c485a79b",
+      "dimensions": [
+        938,
+        1676
+      ],
+      "mode": "RGBA",
+      "approved": true,
+      "production_fitted": false
+    }
+  ]
+}
