@@ -15,6 +15,7 @@
     "showIconOnMap": true,
     "interactable": true,
     "renderCircleIndicator": true,
+    "layers": ["STATIONS"],
     "plugin": "com.fs.starfarer.api.impl.campaign.BaseCustomEntityPlugin",
     "tags": []
   },
@@ -34,6 +35,7 @@
     "showIconOnMap": true,
     "interactable": true,
     "renderCircleIndicator": true,
+    "layers": ["STATIONS"],
     "plugin": "com.fs.starfarer.api.impl.campaign.BaseCustomEntityPlugin",
     "tags": []
   },
@@ -53,6 +55,7 @@
     "showIconOnMap": true,
     "interactable": true,
     "renderCircleIndicator": true,
+    "layers": ["STATIONS"],
     "plugin": "com.fs.starfarer.api.impl.campaign.BaseCustomEntityPlugin",
     "tags": []
   },
@@ -72,6 +75,7 @@
     "showIconOnMap": true,
     "interactable": true,
     "renderCircleIndicator": true,
+    "layers": ["STATIONS"],
     "plugin": "com.fs.starfarer.api.impl.campaign.BaseCustomEntityPlugin",
     "tags": []
   },
@@ -91,6 +95,7 @@
     "showIconOnMap": true,
     "interactable": true,
     "renderCircleIndicator": true,
+    "layers": ["STATIONS"],
     "plugin": "com.fs.starfarer.api.impl.campaign.BaseCustomEntityPlugin",
     "tags": []
   },
@@ -110,6 +115,7 @@
     "showIconOnMap": true,
     "interactable": true,
     "renderCircleIndicator": true,
+    "layers": ["STATIONS"],
     "plugin": "com.fs.starfarer.api.impl.campaign.BaseCustomEntityPlugin",
     "tags": []
   }
