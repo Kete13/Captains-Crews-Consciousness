@@ -73,6 +73,14 @@ def build(entry, out, stats_missing):
         goalVariant=False, hullMods=[], permaMods=[], sMods=[], weaponGroups=[], tags=['always_recoverable']))
     for i, point in enumerate(entry.get('engineOverrides', [])):
         if point: hull['engineSlots'][i]['location'] = nt.np.round(nt.world(image, hull['center'], scaled(nt.np.array([point], dtype=float))), 3).ravel().tolist()
+    # Rule: engines are left/right symmetrical about the hull axis (centre line, y == 0 in ship coordinates).
+    eng = hull['engineSlots']
+    for i, a in enumerate(eng):
+        for j, b in enumerate(eng):
+            if i < j and abs(a['location'][0] - b['location'][0]) < 0.5 and abs(a['location'][1] + b['location'][1]) < 0.5:
+                pass
+            elif i < j and abs(a['location'][1] + b['location'][1]) < 2.5 and abs(a['location'][0] - b['location'][0]) < 2.5:
+                print('WARNING: %s engines %d/%d are not symmetrical (%s vs %s)' % (entry['hullId'], i, j, a['location'], b['location']))
     nt.dump(out / 'data/hulls' / (entry['frameId'] + '.ship'), hull)
     stats = load_stats(base)
     row = None
