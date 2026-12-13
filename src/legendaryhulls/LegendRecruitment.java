@@ -454,6 +454,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
   CampaignFleetAPI player=Global.getSector().getPlayerFleet();if(player==null)return;
   FinalEscort.advance();GroupMissions.advance();
   LegendDebriefNotice.advance(player);
+  CaptainGroups.advance(player);
   releaseGuest(player);
   for(FleetMemberAPI m:player.getFleetData().getMembersListCopy())CaptainTransfer.update(m);
   for(OfficerDataAPI o:player.getFleetData().getOfficersCopy()){int i=CaptainRoster.index(o.getPerson());if(i>=0)CaptainRoster.initialize(o.getPerson(),i);}
