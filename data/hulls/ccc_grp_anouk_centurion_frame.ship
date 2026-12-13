@@ -147,14 +147,14 @@
   ],
   "height": 97,
   "hullId": "ccc_grp_anouk_centurion_frame",
-  "hullName": "Anouk's Centurion",
+  "hullName": "Third Watch",
   "hullSize": "FRIGATE",
   "shieldCenter": [
     1.889,
     0.0
   ],
   "shieldRadius": 75,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_grp_anouk_centurion.png",
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_third_watch.png",
   "style": "MIDLINE",
   "viewOffset": 0,
   "weaponSlots": [

@@ -103,14 +103,14 @@
   ],
   "height": 93,
   "hullId": "ccc_grp_oswald_shade_frame",
-  "hullName": "Oswald's Shade",
+  "hullName": "Dead Air",
   "hullSize": "FRIGATE",
   "shieldCenter": [
     0.0,
     0.0
   ],
   "shieldRadius": 64,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_grp_oswald_shade.png",
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_dead_air.png",
   "style": "HIGH_TECH",
   "viewOffset": 0,
   "weaponSlots": [

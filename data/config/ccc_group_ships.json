@@ -1,6 +1,6 @@
 [
   {
-    "key": "ccc_grp_anouk_enforcer",
+    "key": "lh_still_awake",
     "baseHull": "enforcer",
     "scale": 0.105679587866153,
     "size": [
@@ -12,7 +12,7 @@
     "mountAdjustments": 0
   },
   {
-    "key": "ccc_grp_oswald_harbinger",
+    "key": "lh_carrier_wave",
     "baseHull": "harbinger",
     "scale": 0.11363665705366008,
     "size": [
@@ -24,7 +24,7 @@
     "mountAdjustments": 3
   },
   {
-    "key": "ccc_grp_anouk_centurion",
+    "key": "lh_third_watch",
     "baseHull": "centurion",
     "scale": 0.07533911421855663,
     "size": [
@@ -36,7 +36,7 @@
     "mountAdjustments": 0
   },
   {
-    "key": "ccc_grp_leonie_kite",
+    "key": "lh_second_door",
     "baseHull": "kite",
     "scale": 0.07023772422467787,
     "size": [
@@ -48,7 +48,7 @@
     "mountAdjustments": 0
   },
   {
-    "key": "ccc_grp_leonie_shrike",
+    "key": "lh_third_way_out",
     "baseHull": "shrike",
     "scale": 0.11945657987061256,
     "size": [
@@ -60,7 +60,7 @@
     "mountAdjustments": 2
   },
   {
-    "key": "ccc_grp_oswald_shade",
+    "key": "lh_dead_air",
     "baseHull": "shade",
     "scale": 0.06718768694737802,
     "size": [

@@ -181,14 +181,14 @@
   ],
   "height": 154,
   "hullId": "ccc_grp_oswald_harbinger_frame",
-  "hullName": "Oswald's Harbinger",
+  "hullName": "Carrier Wave",
   "hullSize": "DESTROYER",
   "shieldCenter": [
     0.953,
     0.0
   ],
   "shieldRadius": 107,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_grp_oswald_harbinger.png",
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_carrier_wave.png",
   "style": "HIGH_TECH",
   "viewOffset": 0,
   "weaponSlots": [

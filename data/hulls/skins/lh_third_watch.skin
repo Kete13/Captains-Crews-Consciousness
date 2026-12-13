@@ -1,0 +1,19 @@
+{
+  "baseHullId": "ccc_grp_anouk_centurion_frame",
+  "skinHullId": "lh_third_watch",
+  "hullName": "Patrol Centurion",
+  "descriptionId": "lh_third_watch",
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_third_watch.png",
+  "tech": "The Quiet Hours",
+  "baseValueMult": 1.5,
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "no_sell",
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_qh_anouk",
+    "lh_ship_of_legend"
+  ]
+}

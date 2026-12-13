@@ -205,14 +205,14 @@
   ],
   "height": 192,
   "hullId": "ccc_grp_leonie_shrike_frame",
-  "hullName": "Leonie's Shrike",
+  "hullName": "Third Way Out",
   "hullSize": "DESTROYER",
   "shieldCenter": [
     7.105,
     0.0
   ],
   "shieldRadius": 116,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_grp_leonie_shrike.png",
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_third_way_out.png",
   "style": "HIGH_TECH",
   "viewOffset": 0,
   "weaponSlots": [

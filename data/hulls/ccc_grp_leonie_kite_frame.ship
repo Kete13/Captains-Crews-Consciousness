@@ -175,14 +175,14 @@
   ],
   "height": 78,
   "hullId": "ccc_grp_leonie_kite_frame",
-  "hullName": "Leonie's Kite",
+  "hullName": "Second Door",
   "hullSize": "FRIGATE",
   "shieldCenter": [
     -0.0,
     0.0
   ],
   "shieldRadius": 63,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_grp_leonie_kite.png",
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_second_door.png",
   "style": "MIDLINE",
   "viewOffset": 0,
   "weaponSlots": [

@@ -243,14 +243,14 @@
   ],
   "height": 143,
   "hullId": "ccc_grp_anouk_enforcer_frame",
-  "hullName": "Anouk's Enforcer",
+  "hullName": "Still Awake",
   "hullSize": "DESTROYER",
   "shieldCenter": [
     -4.851,
     0.0
   ],
   "shieldRadius": 96,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_grp_anouk_enforcer.png",
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_still_awake.png",
   "style": "LOW_TECH",
   "viewOffset": 0,
   "weaponSlots": [

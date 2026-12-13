@@ -91,12 +91,15 @@ def build(entry, out, stats_missing):
     for sub in (sprite_dir, Path('data/hulls/skins'), Path('data/variants')): (out / sub).mkdir(parents=True, exist_ok=True)
     image.save(out / sprite_dir / (entry['hullId'] + '.png'))
     nt.dump(out / 'data/hulls' / (entry['frameId'] + '.ship'), hull)
+    tags = ['no_sell', 'lh_hero'] + (['lh_upgrade'] if entry['stage'] > 1 else []) + ['no_bp_drop']
     nt.dump(out / 'data/hulls/skins' / (entry['hullId'] + '.skin'), dict(
-        baseHullId=entry['frameId'], skinHullId=entry['hullId'], hullName=entry['hullName'], descriptionId=entry['hullId'],
-        spriteName=hull['spriteName'], tech='Unique', incompatibleWithBaseHull=True, tags=['no_bp_drop', 'no_drop', 'ccc_group_ship']))
-    nt.dump(out / 'data/variants' / (entry['hullId'] + '_Hull.variant'), dict(
-        variantId=entry['hullId'] + '_Hull', hullId=entry['hullId'], displayName='Hull', fluxCapacitors=0, fluxVents=0,
-        goalVariant=False, hullMods=[], permaMods=[], sMods=[], weaponGroups=[], tags=['always_recoverable']))
+        baseHullId=entry['frameId'], skinHullId=entry['hullId'], hullName=entry['hullClassName'], descriptionId=entry['hullId'],
+        spriteName=hull['spriteName'], tech='The Quiet Hours', baseValueMult=1.5, incompatibleWithBaseHull=True, tags=tags,
+        builtInMods=[entry['heroMod'], 'lh_ship_of_legend']))
+    nt.dump(out / 'data/variants' / (entry['variantId'] + '.variant'), dict(
+        variantId=entry['variantId'], hullId=entry['hullId'], displayName='Standard' if entry['stage'] == 1 else 'Hull',
+        fluxCapacitors=0, fluxVents=0, goalVariant=entry['stage'] == 1, hullMods=[], permaMods=[], sMods=[], weaponGroups=[],
+        tags=['always_recoverable']))
     for i, point in enumerate(entry.get('engineOverrides', [])):
         if point: hull['engineSlots'][i]['location'] = nt.np.round(nt.world(image, hull['center'], scaled(nt.np.array([point], dtype=float))), 3).ravel().tolist()
     # Rule: engines are left/right symmetrical about the hull axis (centre line, y == 0 in ship coordinates).
@@ -128,8 +131,12 @@ def build(entry, out, stats_missing):
                             mountAdjustments=len(adjustments))
 
 def append_two(path, rows):
-    for prefix, subset in (('ccc_grp_', [r for r in rows if r['id'].startswith('ccc_grp_')]), ('ccc_team_quiet_hours_', [r for r in rows if r['id'].startswith('ccc_team_quiet_hours_')])):
-        nt.append_csv(path, subset, prefix)
+    """Replace any earlier copy of these ids, keep every other row."""
+    ids = {r['id'] for r in rows}
+    with path.open(newline='') as f:
+        reader = csv.DictReader(f); fields = reader.fieldnames; old = [r for r in reader if r['id'] not in ids]
+    with path.open('w', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=fields); writer.writeheader(); writer.writerows(old + rows)
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--out', default=str(ROOT)); ap.add_argument('--only', default='')
@@ -145,7 +152,7 @@ def main():
     sd = out / 'data/hulls/ship_data.csv'
     if rows and sd.exists():
         with sd.open(newline='', encoding='utf-8-sig') as f: fields = csv.DictReader(f).fieldnames
-        nt.append_csv(sd, [{k: r.get(k, '') for k in fields} for r in rows], 'ccc_grp_')
+        append_two(sd, [{k: r.get(k, '') for k in fields} for r in rows])
     append_two(out / 'data/config/paintjobs/magic_paintjobs.csv', paints) if (out / 'data/config/paintjobs/magic_paintjobs.csv').exists() else None
     if stats_missing: print('NO STATS for hulls (need vanilla ship_data.csv):', sorted(set(stats_missing)))
 
