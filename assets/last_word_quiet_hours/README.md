@@ -63,3 +63,16 @@ The custom Kite still contains a visible backdrop/halo despite the second extrac
 ## Agreed additional stages
 
 Beatrice's independent path extends Brawler → Hammerhead → Eradicator. Rafael's independent path extends Wolf → Sunder → Champion. Each new stage has individual and optional team liveries and custom hull concepts. Beatrice's revised sabre-guard Eradicator is the selected design direction; earlier subtle custom drafts are superseded. Separate approval tracking applies to these earlier batches.
+
+## Completion audit — 13 December 2026
+
+All 22 stage/colour combinations now have both a standard-hull livery and custom hull (44 ship masters); all six captains have before and team portraits (12 portrait masters). See completion_manifest.json for hashes, dimensions and approval status. The nine newly generated custom hulls and six team portraits await visual review. Previously approved masters are preserved, including Beatrice’s selected revised sabre-guard Eradicator. These are source artwork, awaiting native sprite fitting and in-game acceptance.
+
+| Captain | Standard liveries | Custom hulls | Portraits |
+|---|---:|---:|---:|
+| Beatrice | 5 | 5 | 2 |
+| Rafael | 5 | 5 | 2 |
+| Edith | 3 | 3 | 2 |
+| Anouk | 3 | 3 | 2 |
+| Oswald | 3 | 3 | 2 |
+| Leonie | 3 | 3 | 2 |
