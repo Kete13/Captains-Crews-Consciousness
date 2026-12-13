@@ -1497,5 +1497,175 @@
     },
     "geometryHullId": "ccc_grp_oksana_heron_frame",
     "artworkPreparation": "proportional"
+  },
+  {
+    "captainIndex": 60,
+    "originalName": "Satisfaction",
+    "baseHull": "hammerhead",
+    "stage": 2,
+    "stem": "quiet_hours/beatrice_hammerhead",
+    "hullId": "lh_matter_of_honour",
+    "originalHeroId": "lh_satisfaction",
+    "shipName": "Matter of Honour",
+    "variantId": "lh_matter_of_honour_Hull",
+    "hullClassName": "Duellist Hammerhead",
+    "size": [
+      115,
+      165
+    ],
+    "assets": {
+      "paintjob": {
+        "source": "assets/last_word_quiet_hours/ships/beatrice_hammerhead_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/ccc_upgrade_lh_matter_of_honour.png",
+        "sourceSHA256": "da4b3c0213302e97d05ebf145343aea1e5906e7bc9ddb6bf78fd7e597b5094cd",
+        "spriteSHA256": "e071ea25a23ac8feead19ac42f8ae3adc6b1fe6884e0110bf3e229b43144379c",
+        "fixedRegionPixels": 0
+      },
+      "custom": {
+        "source": "assets/last_word_quiet_hours/custom_hulls/beatrice_hammerhead_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/lh_matter_of_honour.png",
+        "sourceSHA256": "cd844e310124d308bf043367a356026294c6ed6968e98b63914465454356b2ff",
+        "spriteSHA256": "ac14b4465bd7a1149d5abc9b4b861f32aed167eb66dbf4e72035e17773e7a3e0",
+        "fixedRegionPixels": 0
+      }
+    },
+    "geometryHullId": "ccc_grp_beatrice_hammerhead_frame",
+    "artworkPreparation": "proportional"
+  },
+  {
+    "captainIndex": 60,
+    "originalName": "Satisfaction",
+    "baseHull": "eradicator",
+    "stage": 3,
+    "stem": "quiet_hours/beatrice_eradicator",
+    "hullId": "lh_court_of_appeal",
+    "originalHeroId": "lh_satisfaction",
+    "shipName": "Court of Appeal",
+    "variantId": "lh_court_of_appeal_Hull",
+    "hullClassName": "Duellist Eradicator",
+    "size": [
+      160,
+      213
+    ],
+    "assets": {
+      "paintjob": {
+        "source": "assets/last_word_quiet_hours/ships/beatrice_eradicator_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/ccc_upgrade_lh_court_of_appeal.png",
+        "sourceSHA256": "bd353ad94c5cd79d9b2936ec403a80add9ebc6bca38bd0bd2574cd3ee2d79318",
+        "spriteSHA256": "9a6710d86c1d0886dfc7b46815fbdfe6b60bf7c4d737528104c3402e1a29cbe6",
+        "fixedRegionPixels": 0
+      },
+      "custom": {
+        "source": "assets/last_word_quiet_hours/custom_hulls/beatrice_eradicator_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/lh_court_of_appeal.png",
+        "sourceSHA256": "fb18405f90f132b4fb0c20bbc34381b07b049d764f8dffe734b81247e932a6b6",
+        "spriteSHA256": "a1c3373fd231273b89cfc5c6204eccbfe5caa0455846c0f2d886d55832520ff8",
+        "fixedRegionPixels": 0
+      }
+    },
+    "geometryHullId": "ccc_grp_beatrice_eradicator_frame",
+    "artworkPreparation": "proportional"
+  },
+  {
+    "captainIndex": 61,
+    "originalName": "Open Mic",
+    "baseHull": "sunder",
+    "stage": 2,
+    "stem": "quiet_hours/rafael_sunder",
+    "hullId": "lh_prime_time",
+    "originalHeroId": "lh_open_mic",
+    "shipName": "Prime Time",
+    "variantId": "lh_prime_time_Hull",
+    "hullClassName": "Broadcast Sunder",
+    "size": [
+      110,
+      178
+    ],
+    "assets": {
+      "paintjob": {
+        "source": "assets/last_word_quiet_hours/ships/rafael_sunder_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/ccc_upgrade_lh_prime_time.png",
+        "sourceSHA256": "ea5353ce8bedede879d0055dcc379a958cb3c06251d8f0596fb5a0bcf2314890",
+        "spriteSHA256": "a35cd4a478acb6aa9925a9a15aa1eca6fab34ed4c013819238bb471412ecbf2f",
+        "fixedRegionPixels": 0
+      },
+      "custom": {
+        "source": "assets/last_word_quiet_hours/custom_hulls/rafael_sunder_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/lh_prime_time.png",
+        "sourceSHA256": "123618ae5d778ee691232209200025cc1eca87a74e305d23e0859379f83e62d5",
+        "spriteSHA256": "687e4fc23adf2bc00e073d7ff7b5126adc7b49e96ca1d0b8d6f6cfa487a9d7e2",
+        "fixedRegionPixels": 0
+      }
+    },
+    "geometryHullId": "ccc_grp_rafael_sunder_frame",
+    "artworkPreparation": "proportional"
+  },
+  {
+    "captainIndex": 61,
+    "originalName": "Open Mic",
+    "baseHull": "champion",
+    "stage": 3,
+    "stem": "quiet_hours/rafael_champion",
+    "hullId": "lh_last_broadcast",
+    "originalHeroId": "lh_open_mic",
+    "shipName": "Last Broadcast",
+    "variantId": "lh_last_broadcast_Hull",
+    "hullClassName": "Broadcast Champion",
+    "size": [
+      176,
+      239
+    ],
+    "assets": {
+      "paintjob": {
+        "source": "assets/last_word_quiet_hours/ships/rafael_champion_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/ccc_upgrade_lh_last_broadcast.png",
+        "sourceSHA256": "8d83e123f4be63e27ce113ccd45b4b4bc5a37c906ba61778a6ed94a2fb923cc8",
+        "spriteSHA256": "8278c8c2184ae4700904a955a2275f8dd8eca387b2bcabd33ffb92230746cf83",
+        "fixedRegionPixels": 0
+      },
+      "custom": {
+        "source": "assets/last_word_quiet_hours/custom_hulls/rafael_champion_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/lh_last_broadcast.png",
+        "sourceSHA256": "2c5cc877846e34d02382780d335c40760ea5ee3fcb1c4ee73c17beff0a314b78",
+        "spriteSHA256": "5006d696a482f621404bc5371a74a9dd6c99d8d0f2298e350ec43a10203789d0",
+        "fixedRegionPixels": 0
+      }
+    },
+    "geometryHullId": "ccc_grp_rafael_champion_frame",
+    "artworkPreparation": "proportional"
+  },
+  {
+    "captainIndex": 62,
+    "originalName": "Case File",
+    "baseHull": "manticore",
+    "stage": 2,
+    "stem": "quiet_hours/edith_manticore",
+    "hullId": "lh_warrant_served",
+    "originalHeroId": "lh_case_file",
+    "shipName": "Warrant Served",
+    "variantId": "lh_warrant_served_Hull",
+    "hullClassName": "Warrant Manticore",
+    "size": [
+      171,
+      156
+    ],
+    "assets": {
+      "paintjob": {
+        "source": "assets/last_word_quiet_hours/ships/edith_manticore_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/ccc_upgrade_lh_warrant_served.png",
+        "sourceSHA256": "4caafda5057b3b6791d72e12af11c6e5c11c8ebb7f1fff3595c961ea1f3fe1b1",
+        "spriteSHA256": "e7ec79df538484cf2356c18612790d6b566038f89ed0434b1ed1b09e2f4a0769",
+        "fixedRegionPixels": 0
+      },
+      "custom": {
+        "source": "assets/last_word_quiet_hours/custom_hulls/edith_manticore_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/lh_warrant_served.png",
+        "sourceSHA256": "1c1f9445f54712dc270b6a756219b79a134c4c6cf57d4d9ad5826f51fd0bb842",
+        "spriteSHA256": "eb7077a4f6797e42e2a2637e4036373d49be2d0de00502b19c97f0b44e565baa",
+        "fixedRegionPixels": 0
+      }
+    },
+    "geometryHullId": "ccc_grp_edith_manticore_frame",
+    "artworkPreparation": "proportional"
   }
 ]

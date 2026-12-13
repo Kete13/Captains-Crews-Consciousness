@@ -22,10 +22,10 @@ public final class MissionMarkers {
   if(contact)return TYPE;
   switch(index){
    case 4:case 9:case 46:case 58:return PROBE;
-   case 6:case 13:case 19:case 24:case 29:case 32:case 39:case 54:return LISTENING;
+   case 6:case 13:case 19:case 24:case 29:case 32:case 39:case 54:case 61:return LISTENING;
    case 23:case 48:case 53:case 59:return DEPOT;
-   case 2:case 3:case 11:case 14:case 16:case 25:case 28:case 35:case 47:case 57:return CACHE;
-   case 10:case 15:case 17:case 22:case 26:case 55:case 56:return WRECK;
+   case 2:case 3:case 11:case 14:case 16:case 25:case 28:case 35:case 47:case 57:case 62:return CACHE;
+   case 10:case 15:case 17:case 22:case 26:case 55:case 56:case 60:return WRECK;
    default:return TYPE;
   }
  }

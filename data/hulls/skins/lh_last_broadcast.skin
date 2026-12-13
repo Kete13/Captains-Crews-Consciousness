@@ -1,0 +1,20 @@
+{
+  "baseHullId": "ccc_grp_rafael_champion_frame",
+  "skinHullId": "lh_last_broadcast",
+  "hullName": "Broadcast Champion",
+  "descriptionId": "lh_last_broadcast",
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_last_broadcast.png",
+  "tech": "The Last Word",
+  "baseValueMult": 1.5,
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "no_sell",
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_lw_rafael",
+    "lh_ship_of_legend"
+  ]
+}

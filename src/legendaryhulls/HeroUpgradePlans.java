@@ -61,7 +61,12 @@ public final class HeroUpgradePlans {
         new Plan(56, 3, "onslaught", "lh_last_lifeboat", "lh_last_lifeboat_Hull", "Last Lifeboat"),
         new Plan(57, 2, "medusa", "lh_return_to_sender", "lh_return_to_sender_Hull", "Return to Sender"),
         new Plan(58, 2, "sunder", "lh_peer_review", "lh_peer_review_Hull", "Peer Review"),
-        new Plan(59, 2, "heron", "lh_clear_title", "lh_clear_title_Hull", "Clear Title")
+        new Plan(59, 2, "heron", "lh_clear_title", "lh_clear_title_Hull", "Clear Title"),
+        new Plan(60, 2, "hammerhead", "lh_matter_of_honour", "lh_matter_of_honour_Hull", "Matter of Honour"),
+        new Plan(60, 3, "eradicator", "lh_court_of_appeal", "lh_court_of_appeal_Hull", "Court of Appeal"),
+        new Plan(61, 2, "sunder", "lh_prime_time", "lh_prime_time_Hull", "Prime Time"),
+        new Plan(61, 3, "champion", "lh_last_broadcast", "lh_last_broadcast_Hull", "Last Broadcast"),
+        new Plan(62, 2, "manticore", "lh_warrant_served", "lh_warrant_served_Hull", "Warrant Served")
     };
     public static Plan next(int captain,int completedStage) {
         for(Plan plan:ALL)if(plan.captain==captain && plan.stage==completedStage+1)return plan;

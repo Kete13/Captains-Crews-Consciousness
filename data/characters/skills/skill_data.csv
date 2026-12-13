@@ -81,3 +81,6 @@ lh_sig_nobody_left_behind,Nobody Left Behind,20056,0,0,,"If someone is in troubl
 lh_sig_always_an_exit,Always an Exit,20057,0,0,,You never know when you need one.,Kete,TRUE,,,npc_only,graphics/hullmods/crest_unclaimed_felix.png,
 lh_sig_cite_your_sources,Cite Your Sources,20058,0,0,,"I'd tell you my results, but you'd need a proper citation.",Kete,TRUE,,,npc_only,graphics/hullmods/crest_unclaimed_priya.png,
 lh_sig_right_of_salvage,Right of Salvage,20059,0,0,,Everyone's work gets a fair price.,Kete,TRUE,,,npc_only,graphics/hullmods/crest_unclaimed_oksana.png,
+lh_sig_punish_the_committed,Punish the Committed,20060,0,0,,Discipline wins the duel.,Kete,TRUE,,,npc_only,graphics/hullmods/crest_lwqh_beatrice.png,
+lh_sig_cold_open,Cold Open,20061,0,0,,Always start strong.,Kete,TRUE,,,npc_only,graphics/hullmods/crest_lwqh_rafael.png,
+lh_sig_clean_solution,Clean Solution,20062,0,0,,Check everything twice.,Kete,TRUE,,,npc_only,graphics/hullmods/crest_lwqh_edith.png,

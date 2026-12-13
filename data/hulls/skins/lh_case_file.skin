@@ -1,0 +1,19 @@
+{
+  "baseHullId": "ccc_grp_edith_vigilance_frame",
+  "skinHullId": "lh_case_file",
+  "hullName": "Warrant Vigilance",
+  "descriptionId": "lh_case_file",
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_case_file.png",
+  "tech": "The Last Word",
+  "baseValueMult": 1.5,
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "no_sell",
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_lw_edith",
+    "lh_ship_of_legend"
+  ]
+}

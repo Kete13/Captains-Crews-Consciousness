@@ -44,6 +44,9 @@ public final class HeroUpgradeText {
             case 57:return "I need a ship that can carry more exits with it. I know where to find one.";
             case 58:return "My instruments need a bigger platform. I've found a hull that will carry them.";
             case 59:return "More wings means more people we can bring home. I know which hull I want.";
+            case 60:return HeroUpgrades.completed(captain)<2?"I need a ship worthy of the contest. I know the hull.":"The last word should come from a ship that cannot be argued with.";
+            case 61:return HeroUpgrades.completed(captain)<2?"My signal wants a bigger transmitter. I've found just the frame.":"One last broadcast, from a ship worth listening to.";
+            case 62:return "The paperwork is filed. I need a platform that can deliver it.";
             default:return "I've put together plans for a larger ship. I'd like your help getting the hull.";
         }
     }

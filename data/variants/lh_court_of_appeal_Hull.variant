@@ -1,0 +1,15 @@
+{
+  "variantId": "lh_court_of_appeal_Hull",
+  "hullId": "lh_court_of_appeal",
+  "displayName": "Hull",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": false,
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

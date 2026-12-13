@@ -1,0 +1,19 @@
+{
+  "baseHullId": "ccc_grp_beatrice_brawler_frame",
+  "skinHullId": "lh_satisfaction",
+  "hullName": "Duellist Brawler",
+  "descriptionId": "lh_satisfaction",
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_satisfaction.png",
+  "tech": "The Last Word",
+  "baseValueMult": 1.5,
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "no_sell",
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_lw_beatrice",
+    "lh_ship_of_legend"
+  ]
+}
