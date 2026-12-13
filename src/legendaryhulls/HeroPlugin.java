@@ -19,6 +19,9 @@ public class HeroPlugin extends BaseModPlugin {
         Safe.run("HeroPlugin.onGameLoad:markerArt",()->{
         MissionMarkers.preload();MissionMarkers.migrateArt();
         });
+        Safe.run("HeroPlugin.onGameLoad:groups",()->{
+        CaptainGroups.sync();
+        });
         Safe.run("HeroPlugin.onGameLoad:cards",()->{
         RecruitmentIntel.sync(true);
         });

@@ -50,6 +50,7 @@ public class RecruitmentIntel extends BaseIntelPlugin {
   if(!finished(index)){
    t.addSectionHeading("What you need to do",Alignment.MID,10f);
    t.addPara(LegendRecruitment.instructions(index),5f);
+   String associates=CaptainGroups.associates(index);if(associates!=null)t.addPara(associates,5f);
   }
   CampaignFleetAPI f=s.opposition;
   if(f!=null&&f.isAlive()&&f.getContainingLocation()!=null&&s.phase==LegendState.ACTIVE){

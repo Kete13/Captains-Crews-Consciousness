@@ -1,0 +1,38 @@
+{
+  "groups": [
+    {
+      "id": "unclaimed",
+      "name": "The Unclaimed",
+      "paintjobPrefix": "ccc_team_unclaimed_",
+      "founding": "Different reasons brought them here, and they have all been left holding something someone else would have taken. They agree to work together under one banner.",
+      "members": [
+        {"index": 56, "role": "convoy escort", "line": "I don't do speeches. If someone's in trouble, I go. If you're all like that, we'll get along."},
+        {"index": 57, "role": "courier", "line": "Don't mind me. I'm just checking the exits. You never know when you need one."},
+        {"index": 58, "role": "expedition scientist", "line": "I'd tell you my results, but you'd need a proper citation. I'll settle for allies instead."},
+        {"index": 59, "role": "salvage captain", "line": "Everyone's work gets a fair price here. Nobody on my ships is for sale."}
+      ]
+    },
+    {
+      "id": "last_word",
+      "name": "The Last Word",
+      "paintjobPrefix": "ccc_team_last_word_",
+      "founding": "They were chasing the same arms broker for different reasons, and have never quite stopped arguing about it. They agree to work together, on the understanding that each of them gets the last word.",
+      "members": [
+        {"index": 60, "role": "duellist", "line": "I'll work with you. I won't pretend to enjoy it."},
+        {"index": 61, "role": "broadcaster", "line": "Finally, an audience. Don't worry, I'll only narrate the interesting parts."},
+        {"index": 62, "role": "bounty hunter", "line": "I checked your records before I came over. You're acceptable."}
+      ]
+    },
+    {
+      "id": "quiet_hours",
+      "name": "The Quiet Hours",
+      "paintjobPrefix": "ccc_team_quiet_hours_",
+      "founding": "They each learned, slowly, that the others can keep an escape route open. Suspicion gives way to a working trust, and they agree to run as one team.",
+      "members": [
+        {"index": 53, "role": "patrol captain", "line": "I've been awake for three days. I noticed you were awake too. That's enough to start with."},
+        {"index": 54, "role": "listening-post operator", "line": "I heard you before I saw you. Some signals are worth following."},
+        {"index": 55, "role": "evacuation smuggler", "line": "If this goes badly, I know three ways out. I'll show you the first one when we need it."}
+      ]
+    }
+  ]
+}

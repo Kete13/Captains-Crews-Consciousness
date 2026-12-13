@@ -35,7 +35,7 @@ public class LegendBarEvent extends BaseBarEvent {
  public boolean isAlwaysShow(){return true;}
  /** Offer weight: inversely proportional to difficulty. */
  public static final float REHIRE_WEIGHT=5f;
- public static float weight(int i){if(LegendRecruitment.state(i).departed)return REHIRE_WEIGHT;return (HeroGroups.group(i)>=0?0.5f:1f)/Math.max(1f,CaptainRoster.DIFFICULTY[i]);}
+ public static float weight(int i){if(LegendRecruitment.state(i).departed)return REHIRE_WEIGHT;return CaptainGroups.oddsBoost(i)*(HeroGroups.group(i)>=0?0.5f:1f)/Math.max(1f,CaptainRoster.DIFFICULTY[i]);}
  public boolean shouldShowAtMarket(MarketAPI m){
   if(m==null||m.isHidden())return false;
   Object taken=m.getMemoryWithoutUpdate().get(TAKEN);if(taken instanceof Number&&((Number)taken).longValue()==bucket())return false;
