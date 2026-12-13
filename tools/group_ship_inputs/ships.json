@@ -72,5 +72,144 @@
     1215
    ]
   ]
+ },
+ {
+  "key": "anouk_centurion",
+  "baseHull": "centurion",
+  "hullId": "ccc_grp_anouk_centurion",
+  "frameId": "ccc_grp_anouk_centurion_frame",
+  "hullName": "Anouk's Centurion",
+  "customSource": "assets/last_word_quiet_hours/custom_hulls/anouk_centurion_individual.png",
+  "paintjobSource": "assets/last_word_quiet_hours/ships/anouk_centurion_individual.png",
+  "paintjobId": "ccc_grp_anouk_centurion_paintjob",
+  "paintjobName": "Anouk's Centurion - Livery",
+  "unlock": "Recruit Anouk and reach her Centurion.",
+  "paintjobDescription": "Cosmetic only."
+ },
+ {
+  "key": "anouk_enforcer_team",
+  "baseHull": "enforcer",
+  "hullId": "ccc_grp_anouk_enforcer_team",
+  "frameId": "ccc_grp_anouk_enforcer_team_frame",
+  "hullName": "Anouk's Enforcer (Team)",
+  "customSource": "assets/last_word_quiet_hours/custom_hulls/anouk_enforcer_team.png",
+  "paintjobSource": "assets/last_word_quiet_hours/ships/anouk_enforcer_team.png",
+  "paintjobId": "ccc_grp_anouk_enforcer_team_paintjob",
+  "paintjobName": "Anouk's Enforcer - Team Livery",
+  "unlock": "Recruit Anouk and reach her Enforcer.",
+  "paintjobDescription": "Cosmetic only."
+ },
+ {
+  "key": "leonie_kite",
+  "baseHull": "kite",
+  "hullId": "ccc_grp_leonie_kite",
+  "frameId": "ccc_grp_leonie_kite_frame",
+  "hullName": "Leonie's Kite",
+  "customSource": "assets/last_word_quiet_hours/custom_hulls/leonie_kite_individual.png",
+  "paintjobSource": "assets/last_word_quiet_hours/ships/leonie_kite_individual.png",
+  "paintjobId": "ccc_grp_leonie_kite_paintjob",
+  "paintjobName": "Leonie's Kite - Livery",
+  "unlock": "Recruit Leonie and reach her Kite.",
+  "paintjobDescription": "Cosmetic only."
+ },
+ {
+  "key": "leonie_shrike",
+  "baseHull": "shrike",
+  "hullId": "ccc_grp_leonie_shrike",
+  "frameId": "ccc_grp_leonie_shrike_frame",
+  "hullName": "Leonie's Shrike",
+  "customSource": "assets/last_word_quiet_hours/custom_hulls/leonie_shrike_individual.png",
+  "paintjobSource": "assets/last_word_quiet_hours/ships/leonie_shrike_individual.png",
+  "paintjobId": "ccc_grp_leonie_shrike_paintjob",
+  "paintjobName": "Leonie's Shrike - Livery",
+  "unlock": "Recruit Leonie and reach her Shrike.",
+  "paintjobDescription": "Cosmetic only."
+ },
+ {
+  "key": "leonie_shrike_team",
+  "baseHull": "shrike",
+  "hullId": "ccc_grp_leonie_shrike_team",
+  "frameId": "ccc_grp_leonie_shrike_team_frame",
+  "hullName": "Leonie's Shrike (Team)",
+  "customSource": "assets/last_word_quiet_hours/custom_hulls/leonie_shrike_team.png",
+  "paintjobSource": "assets/last_word_quiet_hours/ships/leonie_shrike_team.png",
+  "paintjobId": "ccc_grp_leonie_shrike_team_paintjob",
+  "paintjobName": "Leonie's Shrike - Team Livery",
+  "unlock": "Recruit Leonie and reach her Shrike.",
+  "paintjobDescription": "Cosmetic only."
+ },
+ {
+  "key": "oswald_harbinger_team",
+  "baseHull": "harbinger",
+  "hullId": "ccc_grp_oswald_harbinger_team",
+  "frameId": "ccc_grp_oswald_harbinger_team_frame",
+  "hullName": "Oswald's Harbinger (Team)",
+  "customSource": "assets/last_word_quiet_hours/custom_hulls/oswald_harbinger_team.png",
+  "paintjobSource": "assets/last_word_quiet_hours/ships/oswald_harbinger_team.png",
+  "paintjobId": "ccc_grp_oswald_harbinger_team_paintjob",
+  "paintjobName": "Oswald's Harbinger - Team Livery",
+  "unlock": "Recruit Oswald and reach his Harbinger.",
+  "paintjobDescription": "Cosmetic only.",
+  "mountOverrides": {
+   "WS 001": [
+    588,
+    364
+   ],
+   "WS 002": [
+    422,
+    250
+   ],
+   "WS 003": [
+    754,
+    250
+   ],
+   "WS 004": [
+    330,
+    950
+   ],
+   "WS 005": [
+    846,
+    950
+   ]
+  },
+  "engineOverrides": [
+   [
+    335,
+    1212
+   ],
+   [
+    400,
+    1235
+   ],
+   [
+    458,
+    1215
+   ],
+   [
+    841,
+    1212
+   ],
+   [
+    776,
+    1235
+   ],
+   [
+    718,
+    1215
+   ]
+  ]
+ },
+ {
+  "key": "oswald_shade",
+  "baseHull": "shade",
+  "hullId": "ccc_grp_oswald_shade",
+  "frameId": "ccc_grp_oswald_shade_frame",
+  "hullName": "Oswald's Shade",
+  "customSource": "assets/last_word_quiet_hours/custom_hulls/oswald_shade_individual.png",
+  "paintjobSource": "assets/last_word_quiet_hours/ships/oswald_shade_individual.png",
+  "paintjobId": "ccc_grp_oswald_shade_paintjob",
+  "paintjobName": "Oswald's Shade - Livery",
+  "unlock": "Recruit Oswald and reach his Shade.",
+  "paintjobDescription": "Cosmetic only."
  }
 ]
