@@ -723,7 +723,42 @@
   "shipName": "Satisfaction",
   "hullClassName": "Duellist Brawler",
   "heroMod": "lh_lw_beatrice",
-  "variantId": "lh_satisfaction_Standard"
+  "variantId": "lh_satisfaction_Standard",
+  "mountOverrides": {},
+  "engineOverrides": [
+   [
+    506,
+    854
+   ],
+   [
+    1290,
+    854
+   ],
+   [
+    743,
+    811
+   ],
+   [
+    1053,
+    811
+   ],
+   [
+    160,
+    719
+   ],
+   [
+    1636,
+    719
+   ],
+   [
+    204,
+    719
+   ],
+   [
+    1592,
+    719
+   ]
+  ]
  },
  {
   "key": "beatrice_hammerhead",
@@ -773,7 +808,87 @@
   "shipName": "Court of Appeal",
   "hullClassName": "Duellist Eradicator",
   "heroMod": "lh_lw_beatrice",
-  "variantId": "lh_court_of_appeal_Hull"
+  "variantId": "lh_court_of_appeal_Hull",
+  "mountOverrides": {
+   "WS 000": [
+    377,
+    137
+   ],
+   "WS 009": [
+    511,
+    153
+   ],
+   "WS 001": [
+    643,
+    149
+   ],
+   "WS 006": [
+    463,
+    347
+   ],
+   "WS 010": [
+    613,
+    349
+   ],
+   "WS 002": [
+    773,
+    372
+   ],
+   "WS 003": [
+    873,
+    454
+   ],
+   "WS 011": [
+    682,
+    488
+   ],
+   "WS 005": [
+    329,
+    530
+   ],
+   "WS 004": [
+    966,
+    536
+   ],
+   "WS 007": [
+    686,
+    653
+   ],
+   "WS 008": [
+    230,
+    711
+   ],
+   "WS 012": [
+    915,
+    703
+   ],
+   "WS 013": [
+    207,
+    1145
+   ],
+   "WS 014": [
+    886,
+    1147
+   ]
+  },
+  "engineOverrides": [
+   [
+    233,
+    1445
+   ],
+   [
+    292,
+    1408
+   ],
+   [
+    800,
+    1402
+   ],
+   [
+    857,
+    1442
+   ]
+  ]
  },
  {
   "key": "rafael_wolf",
@@ -873,7 +988,27 @@
   "shipName": "Case File",
   "hullClassName": "Warrant Vigilance",
   "heroMod": "lh_lw_edith",
-  "variantId": "lh_case_file_Standard"
+  "variantId": "lh_case_file_Standard",
+  "mountOverrides": {
+   "WS 002": [
+    690,
+    212
+   ]
+  },
+  "engineOverrides": [
+   [
+    492,
+    1539
+   ],
+   [
+    360,
+    1524
+   ],
+   [
+    654,
+    1524
+   ]
+  ]
  },
  {
   "key": "edith_manticore",
@@ -898,6 +1033,54 @@
   "shipName": "Warrant Served",
   "hullClassName": "Warrant Manticore",
   "heroMod": "lh_lw_edith",
-  "variantId": "lh_warrant_served_Hull"
+  "variantId": "lh_warrant_served_Hull",
+  "mountOverrides": {
+   "WS 002": [
+    645,
+    197
+   ],
+   "WS 004": [
+    346,
+    486
+   ],
+   "WS 000": [
+    643,
+    566
+   ],
+   "WS 001": [
+    175,
+    547
+   ],
+   "WS 003": [
+    1118,
+    547
+   ],
+   "WS 005": [
+    947,
+    486
+   ]
+  },
+  "engineOverrides": [
+   [
+    512,
+    1166
+   ],
+   [
+    645,
+    1135
+   ],
+   [
+    778,
+    1166
+   ],
+   [
+    440,
+    1144
+   ],
+   [
+    853,
+    1144
+   ]
+  ]
  }
 ]

@@ -193,8 +193,8 @@
       "contrailSize": 64,
       "length": 80,
       "location": [
-        -89.113,
-        49.334
+        -90.526,
+        40.905
       ],
       "style": "LOW_TECH",
       "width": 32
@@ -204,8 +204,8 @@
       "contrailSize": 64,
       "length": 70,
       "location": [
-        -84.162,
-        44.195
+        -85.296,
+        32.581
       ],
       "style": "LOW_TECH",
       "width": 24
@@ -215,8 +215,8 @@
       "contrailSize": 64,
       "length": 70,
       "location": [
-        -84.162,
-        -44.195
+        -84.448,
+        -39.091
       ],
       "style": "LOW_TECH",
       "width": 24
@@ -226,8 +226,8 @@
       "contrailSize": 64,
       "length": 80,
       "location": [
-        -89.113,
-        -49.334
+        -90.102,
+        -47.133
       ],
       "style": "LOW_TECH",
       "width": 32
@@ -251,8 +251,8 @@
       "arc": 5,
       "id": "WS 000",
       "locations": [
-        105.946,
-        27.75
+        94.36,
+        20.588
       ],
       "mount": "HARDPOINT",
       "size": "SMALL",
@@ -263,8 +263,8 @@
       "arc": 5,
       "id": "WS 001",
       "locations": [
-        103.877,
-        -13.056
+        92.664,
+        -16.941
       ],
       "mount": "HARDPOINT",
       "size": "SMALL",
@@ -275,8 +275,8 @@
       "arc": 5,
       "id": "WS 002",
       "locations": [
-        71.877,
-        -36.056
+        61.143,
+        -35.282
       ],
       "mount": "HARDPOINT",
       "size": "SMALL",
@@ -287,8 +287,8 @@
       "arc": 5,
       "id": "WS 003",
       "locations": [
-        60.399,
-        -50.362
+        49.552,
+        -49.391
       ],
       "mount": "HARDPOINT",
       "size": "SMALL",
@@ -299,8 +299,8 @@
       "arc": 5,
       "id": "WS 004",
       "locations": [
-        47.527,
-        -65.778
+        37.961,
+        -62.512
       ],
       "mount": "HARDPOINT",
       "size": "SMALL",
@@ -311,8 +311,8 @@
       "arc": 150,
       "id": "WS 005",
       "locations": [
-        44.557,
-        35.972
+        38.809,
+        27.361
       ],
       "mount": "TURRET",
       "size": "MEDIUM",
@@ -323,8 +323,8 @@
       "arc": 150,
       "id": "WS 006",
       "locations": [
-        71.291,
-        13.361
+        64.677,
+        8.455
       ],
       "mount": "TURRET",
       "size": "MEDIUM",
@@ -335,8 +335,8 @@
       "arc": 115,
       "id": "WS 007",
       "locations": [
-        26.734,
-        -20.556
+        21.423,
+        -23.007
       ],
       "mount": "TURRET",
       "size": "MEDIUM",
@@ -347,8 +347,8 @@
       "arc": 170,
       "id": "WS 008",
       "locations": [
-        17.823,
-        49.333
+        13.225,
+        41.328
       ],
       "mount": "TURRET",
       "size": "SMALL",
@@ -359,8 +359,8 @@
       "arc": 120,
       "id": "WS 009",
       "locations": [
-        103.966,
-        6.166
+        92.099,
+        1.683
       ],
       "mount": "TURRET",
       "size": "SMALL",
@@ -371,8 +371,8 @@
       "arc": 115,
       "id": "WS 010",
       "locations": [
-        72.281,
-        -9.25
+        64.394,
+        -12.708
       ],
       "mount": "TURRET",
       "size": "SMALL",
@@ -383,8 +383,8 @@
       "arc": 120,
       "id": "WS 011",
       "locations": [
-        54.458,
-        -20.556
+        44.746,
+        -22.443
       ],
       "mount": "TURRET",
       "size": "SMALL",
@@ -395,8 +395,8 @@
       "arc": 170,
       "id": "WS 012",
       "locations": [
-        20.793,
-        -57.556
+        14.356,
+        -55.316
       ],
       "mount": "TURRET",
       "size": "SMALL",
@@ -407,8 +407,8 @@
       "arc": 230,
       "id": "WS 013",
       "locations": [
-        -48.517,
-        53.444
+        -48.121,
+        44.573
       ],
       "mount": "TURRET",
       "size": "SMALL",
@@ -419,8 +419,8 @@
       "arc": 230,
       "id": "WS 014",
       "locations": [
-        -48.517,
-        -53.445
+        -48.404,
+        -51.225
       ],
       "mount": "TURRET",
       "size": "SMALL",

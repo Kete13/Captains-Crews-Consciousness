@@ -127,8 +127,8 @@
       "contrailSize": 64,
       "length": 48,
       "location": [
-        -25.481,
-        29.296
+        -26.763,
+        24.857
       ],
       "style": "MIDLINE",
       "width": 24
@@ -138,8 +138,8 @@
       "contrailSize": 64,
       "length": 48,
       "location": [
-        -25.481,
-        -29.296
+        -26.763,
+        -24.857
       ],
       "style": "MIDLINE",
       "width": 24
@@ -149,8 +149,8 @@
       "contrailSize": 64,
       "length": 24,
       "location": [
-        -22.423,
-        11.509
+        -24.007,
+        9.829
       ],
       "style": "MIDLINE",
       "width": 12
@@ -160,8 +160,8 @@
       "contrailSize": 64,
       "length": 24,
       "location": [
-        -22.423,
-        -11.509
+        -24.007,
+        -9.829
       ],
       "style": "MIDLINE",
       "width": 12
@@ -171,8 +171,8 @@
       "contrailSize": 128,
       "length": 16,
       "location": [
-        -14.269,
-        54.93
+        -18.111,
+        46.798
       ],
       "style": "MIDLINE",
       "width": 6
@@ -182,8 +182,8 @@
       "contrailSize": 128,
       "length": 16,
       "location": [
-        -14.269,
-        -54.93
+        -18.111,
+        -46.798
       ],
       "style": "MIDLINE",
       "width": 6
@@ -193,8 +193,8 @@
       "contrailSize": 128,
       "length": 20,
       "location": [
-        -19.366,
-        46.56
+        -18.111,
+        44.008
       ],
       "style": "MIDLINE",
       "width": 6
@@ -204,8 +204,8 @@
       "contrailSize": 128,
       "length": 20,
       "location": [
-        -19.366,
-        -46.56
+        -18.111,
+        -44.008
       ],
       "style": "MIDLINE",
       "width": 6
