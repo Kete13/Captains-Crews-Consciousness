@@ -1225,5 +1225,107 @@
     },
     "geometryHullId": "ccc_saint_of_ashes_iii_frame",
     "artworkPreparation": "proportional"
+  },
+  {
+    "captainIndex": 53,
+    "originalName": "Third Watch",
+    "baseHull": "enforcer",
+    "stage": 2,
+    "stem": "quiet_hours/anouk_enforcer",
+    "hullId": "lh_still_awake",
+    "originalHeroId": "lh_third_watch",
+    "shipName": "Still Awake",
+    "variantId": "lh_still_awake_Hull",
+    "hullClassName": "Patrol Enforcer",
+    "size": [
+      143,
+      143
+    ],
+    "assets": {
+      "paintjob": {
+        "source": "assets/last_word_quiet_hours/ships/anouk_enforcer_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/ccc_upgrade_lh_still_awake.png",
+        "sourceSHA256": "0a7f3dae4548915c2ff5b51a02d1437abefc0099c477709ff67ef3195d62f7e3",
+        "spriteSHA256": "befd661cc1181a27ead001012c21c2de5f32f1d4e5fe7e1d31c056c0419c9039",
+        "fixedRegionPixels": 0
+      },
+      "custom": {
+        "source": "assets/last_word_quiet_hours/custom_hulls/anouk_enforcer_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/lh_still_awake.png",
+        "sourceSHA256": "3d36361239ba4dcba2533eacfb121ecd79f4f4cf5155ceba899a3ac630421ecf",
+        "spriteSHA256": "f489b9e10b53a257ad7409ea2d1dc495e6bbbaf7e163a38798396f6f743b2c67",
+        "fixedRegionPixels": 0
+      }
+    },
+    "geometryHullId": "ccc_grp_anouk_enforcer_frame",
+    "artworkPreparation": "proportional"
+  },
+  {
+    "captainIndex": 54,
+    "originalName": "Dead Air",
+    "baseHull": "harbinger",
+    "stage": 2,
+    "stem": "quiet_hours/oswald_harbinger",
+    "hullId": "lh_carrier_wave",
+    "originalHeroId": "lh_dead_air",
+    "shipName": "Carrier Wave",
+    "variantId": "lh_carrier_wave_Hull",
+    "hullClassName": "Listening Harbinger",
+    "size": [
+      140,
+      154
+    ],
+    "assets": {
+      "paintjob": {
+        "source": "assets/last_word_quiet_hours/ships/oswald_harbinger_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/ccc_upgrade_lh_carrier_wave.png",
+        "sourceSHA256": "12b86a0f53ec06939b42c2cbeb274bf18e962782990130761cf93e4f912e8dec",
+        "spriteSHA256": "0c9470bb8526de6f5a9d8446d706eb92f40b4c15c669b594584e1111b069e4b7",
+        "fixedRegionPixels": 0
+      },
+      "custom": {
+        "source": "assets/last_word_quiet_hours/custom_hulls/oswald_harbinger_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/lh_carrier_wave.png",
+        "sourceSHA256": "157d325ccbd21965941b1d5a6e102a2804733b423804a8881ec8f24c2bfba2c6",
+        "spriteSHA256": "43e38559b0342995d6dd2df683317e33c1c90eb7d0ff3ffa5564e0e4bf364ff2",
+        "fixedRegionPixels": 0
+      }
+    },
+    "geometryHullId": "ccc_grp_oswald_harbinger_frame",
+    "artworkPreparation": "proportional"
+  },
+  {
+    "captainIndex": 55,
+    "originalName": "Second Door",
+    "baseHull": "shrike",
+    "stage": 2,
+    "stem": "quiet_hours/leonie_shrike",
+    "hullId": "lh_third_way_out",
+    "originalHeroId": "lh_second_door",
+    "shipName": "Third Way Out",
+    "variantId": "lh_third_way_out_Hull",
+    "hullClassName": "Smuggler Shrike",
+    "size": [
+      130,
+      192
+    ],
+    "assets": {
+      "paintjob": {
+        "source": "assets/last_word_quiet_hours/ships/leonie_shrike_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/ccc_upgrade_lh_third_way_out.png",
+        "sourceSHA256": "b15ac9b115e39d0144487a66b50b9d29afff23e98be285c8fc0eeba6c18f212c",
+        "spriteSHA256": "f62f677d49e07aa9669ab67b3d755b2bf04f4c00ddd4d321d8f51b77afe76a34",
+        "fixedRegionPixels": 0
+      },
+      "custom": {
+        "source": "assets/last_word_quiet_hours/custom_hulls/leonie_shrike_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/lh_third_way_out.png",
+        "sourceSHA256": "1043c05ae3b6f4ba819e3fa4ad1f496f1965e5667d7e6e1fd156053eb479e343",
+        "spriteSHA256": "3ace5d06743451e333c6d46cce8b24656d3939b8d0b38d7c587415091ec2d75b",
+        "fixedRegionPixels": 0
+      }
+    },
+    "geometryHullId": "ccc_grp_leonie_shrike_frame",
+    "artworkPreparation": "proportional"
   }
 ]

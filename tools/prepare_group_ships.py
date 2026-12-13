@@ -71,7 +71,7 @@ def team_paintjobs(entry, out, sprite_dir, base_img, donor, master, custom_image
             dict(id=entry['teamCustomPaintjobId'], hullIds=entry['hullId'], name=who + ' - Team Livery', paintjobFamily='', spriteId=str(p2),
                  unlockedAutomatically='false', tags='', unlockConditions=cond, description=who + ' in the group team colours. Cosmetic only.')]
 
-def build(entry, out, stats_missing):
+def build(entry, out, stats_missing, textures, upgrades):
     base = entry['baseHull']
     donor = json.loads((SHIPS / (base + '.ship')).read_text())
     base_img = Image.open(BASES / (base + '.png')).convert('RGBA')
@@ -90,6 +90,12 @@ def build(entry, out, stats_missing):
     sprite_dir = Path('graphics/ships/legendaryhulls/groups')
     for sub in (sprite_dir, Path('data/hulls/skins'), Path('data/variants')): (out / sub).mkdir(parents=True, exist_ok=True)
     image.save(out / sprite_dir / (entry['hullId'] + '.png'))
+    light_dir = sprite_dir / 'lighting'; (out / light_dir).mkdir(parents=True, exist_ok=True)
+    old_root, old_lights = nt.ROOT, nt.LIGHTS; nt.ROOT, nt.LIGHTS = out, light_dir
+    try: nt.lights(image, entry['hullId'])
+    finally: nt.ROOT, nt.LIGHTS = old_root, old_lights
+    textures.extend(dict(id=i, type='ship', frame='', magnitude='1', map='normal', path=str(light_dir / (entry['hullId'] + '_normal.png')))
+                    for i in (entry['frameId'], entry['hullId']))
     nt.dump(out / 'data/hulls' / (entry['frameId'] + '.ship'), hull)
     tags = ['no_sell', 'lh_hero'] + (['lh_upgrade'] if entry['stage'] > 1 else []) + ['no_bp_drop']
     nt.dump(out / 'data/hulls/skins' / (entry['hullId'] + '.skin'), dict(
@@ -125,16 +131,29 @@ def build(entry, out, stats_missing):
     old = nt.ROOT; nt.ROOT = out
     try: nt.review(dict(entry, key=entry['hullId']), image, hull, painted, donor, hardware)
     finally: nt.ROOT = old
+    if entry['stage'] > 1:
+        import hashlib
+        sha = lambda path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
+        paint_sprite = out / sprite_dir / (entry['paintjobId'] + '.png'); hull_sprite = out / sprite_dir / (entry['hullId'] + '.png')
+        first = next(e for e in ALL_ENTRIES if e['captainIndex'] == entry['captainIndex'] and e['stage'] == 1)
+        upgrades.append(dict(captainIndex=entry['captainIndex'], originalName=first['shipName'], baseHull=base, stage=entry['stage'],
+            stem='quiet_hours/' + entry['key'], hullId=entry['hullId'], originalHeroId=first['hullId'], shipName=entry['shipName'],
+            variantId=entry['variantId'], hullClassName=entry['hullClassName'], size=list(image.size),
+            assets=dict(paintjob=dict(source=entry['paintjobSource'], sprite=str(sprite_dir / (entry['paintjobId'] + '.png')),
+                                      sourceSHA256=sha(ROOT / entry['paintjobSource']), spriteSHA256=sha(paint_sprite), fixedRegionPixels=0),
+                        custom=dict(source=entry['customSource'], sprite=str(sprite_dir / (entry['hullId'] + '.png')),
+                                    sourceSHA256=sha(ROOT / entry['customSource']), spriteSHA256=sha(hull_sprite), fixedRegionPixels=0)),
+            geometryHullId=entry['frameId'], artworkPreparation='proportional'))
     return row, [paint] + teams, dict(key=entry['hullId'], baseHull=base, scale=float(scale), size=list(image.size),
                             aspectArt=round(float(_aspect(master)), 3),
                             aspectNative=round(float(_aspect(base_img)), 3),
                             mountAdjustments=len(adjustments))
 
-def append_two(path, rows):
+def append_two(path, rows, key=("id",)):
     """Replace any earlier copy of these ids, keep every other row."""
-    ids = {r['id'] for r in rows}
+    ids = {tuple(r[k] for k in key) for r in rows}
     with path.open(newline='') as f:
-        reader = csv.DictReader(f); fields = reader.fieldnames; old = [r for r in reader if r['id'] not in ids]
+        reader = csv.DictReader(f); fields = reader.fieldnames; old = [r for r in reader if tuple(r[k] for k in key) not in ids]
     with path.open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=fields); writer.writeheader(); writer.writerows(old + rows)
 
@@ -143,9 +162,10 @@ def main():
     args = ap.parse_args(); out = Path(args.out)
     entries = json.loads((INPUT / 'ships.json').read_text())
     if args.only: entries = [e for e in entries if e['hullId'].startswith(args.only)]
-    stats_missing, rows, paints, report = [], [], [], []
+    global ALL_ENTRIES; ALL_ENTRIES = json.loads((INPUT / 'ships.json').read_text())
+    stats_missing, rows, paints, report, textures, upgrades = [], [], [], [], [], []
     for e in entries:
-        row, paint, rep = build(e, out, stats_missing)
+        row, paint, rep = build(e, out, stats_missing, textures, upgrades)
         if row: rows.append(row)
         paints.extend(paint); report.append(rep); print(rep)
     nt.dump(out / 'data/config/ccc_group_ships.json', report)
@@ -154,6 +174,13 @@ def main():
         with sd.open(newline='', encoding='utf-8-sig') as f: fields = csv.DictReader(f).fieldnames
         append_two(sd, [{k: r.get(k, '') for k in fields} for r in rows])
     append_two(out / 'data/config/paintjobs/magic_paintjobs.csv', paints) if (out / 'data/config/paintjobs/magic_paintjobs.csv').exists() else None
+    lt = out / 'data/lights/ccc_hero_texture_data.csv'
+    if textures and lt.exists(): append_two(lt, textures, key=('id', 'map'))
+    um = out / 'data/config/ccc_hero_upgrades.json'
+    if upgrades and um.exists():
+        manifest = json.loads(um.read_text()); done = {u['hullId'] for u in upgrades}
+        manifest = [m for m in manifest if m['hullId'] not in done] + upgrades
+        um.write_text(json.dumps(manifest, indent=2) + '\n')
     if stats_missing: print('NO STATS for hulls (need vanilla ship_data.csv):', sorted(set(stats_missing)))
 
 if __name__ == '__main__': main()
