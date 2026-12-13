@@ -10,7 +10,12 @@
   "paintjobId": "ccc_grp_anouk_enforcer_paintjob",
   "paintjobName": "Anouk's Enforcer - Livery",
   "unlock": "Recruit Anouk Bisset and reach her Enforcer.",
-  "paintjobDescription": "Anouk's patrol livery for the enforcer. Cosmetic only."
+  "paintjobDescription": "Anouk's patrol livery for the enforcer. Cosmetic only.",
+  "group": "quiet_hours",
+  "teamCustomSource": "assets/last_word_quiet_hours/custom_hulls/anouk_enforcer_team.png",
+  "teamPaintjobSource": "assets/last_word_quiet_hours/ships/anouk_enforcer_team.png",
+  "teamPaintjobId": "ccc_team_quiet_hours_anouk_enforcer_std",
+  "teamCustomPaintjobId": "ccc_team_quiet_hours_anouk_enforcer_custom"
  },
  {
   "key": "oswald_harbinger",
@@ -71,7 +76,12 @@
     718,
     1215
    ]
-  ]
+  ],
+  "group": "quiet_hours",
+  "teamCustomSource": "assets/last_word_quiet_hours/custom_hulls/oswald_harbinger_team.png",
+  "teamPaintjobSource": "assets/last_word_quiet_hours/ships/oswald_harbinger_team.png",
+  "teamPaintjobId": "ccc_team_quiet_hours_oswald_harbinger_std",
+  "teamCustomPaintjobId": "ccc_team_quiet_hours_oswald_harbinger_custom"
  },
  {
   "key": "anouk_centurion",
@@ -132,20 +142,12 @@
     388,
     1137
    ]
-  ]
- },
- {
-  "key": "anouk_enforcer_team",
-  "baseHull": "enforcer",
-  "hullId": "ccc_grp_anouk_enforcer_team",
-  "frameId": "ccc_grp_anouk_enforcer_team_frame",
-  "hullName": "Anouk's Enforcer (Team)",
-  "customSource": "assets/last_word_quiet_hours/custom_hulls/anouk_enforcer_team.png",
-  "paintjobSource": "assets/last_word_quiet_hours/ships/anouk_enforcer_team.png",
-  "paintjobId": "ccc_grp_anouk_enforcer_team_paintjob",
-  "paintjobName": "Anouk's Enforcer - Team Livery",
-  "unlock": "Recruit Anouk and reach her Enforcer.",
-  "paintjobDescription": "Cosmetic only."
+  ],
+  "group": "quiet_hours",
+  "teamCustomSource": "assets/last_word_quiet_hours/custom_hulls/anouk_centurion_team.png",
+  "teamPaintjobSource": "assets/last_word_quiet_hours/ships/anouk_centurion_team.png",
+  "teamPaintjobId": "ccc_team_quiet_hours_anouk_centurion_std",
+  "teamCustomPaintjobId": "ccc_team_quiet_hours_anouk_centurion_custom"
  },
  {
   "key": "leonie_kite",
@@ -206,7 +208,12 @@
     560,
     760
    ]
-  ]
+  ],
+  "group": "quiet_hours",
+  "teamCustomSource": "assets/last_word_quiet_hours/custom_hulls/leonie_kite_team.png",
+  "teamPaintjobSource": "assets/last_word_quiet_hours/ships/leonie_kite_team.png",
+  "teamPaintjobId": "ccc_team_quiet_hours_leonie_kite_std",
+  "teamCustomPaintjobId": "ccc_team_quiet_hours_leonie_kite_custom"
  },
  {
   "key": "leonie_shrike",
@@ -283,145 +290,12 @@
     709,
     1315
    ]
-  ]
- },
- {
-  "key": "leonie_shrike_team",
-  "baseHull": "shrike",
-  "hullId": "ccc_grp_leonie_shrike_team",
-  "frameId": "ccc_grp_leonie_shrike_team_frame",
-  "hullName": "Leonie's Shrike (Team)",
-  "customSource": "assets/last_word_quiet_hours/custom_hulls/leonie_shrike_team.png",
-  "paintjobSource": "assets/last_word_quiet_hours/ships/leonie_shrike_team.png",
-  "paintjobId": "ccc_grp_leonie_shrike_team_paintjob",
-  "paintjobName": "Leonie's Shrike - Team Livery",
-  "unlock": "Recruit Leonie and reach her Shrike.",
-  "paintjobDescription": "Cosmetic only.",
-  "mountOverrides": {
-   "WS 000": [
-    234,
-    667
-   ],
-   "WS 001": [
-    503,
-    555
-   ],
-   "WS 002": [
-    754,
-    667
-   ],
-   "WS 003": [
-    329,
-    468
-   ],
-   "WS 005": [
-    624,
-    420
-   ],
-   "WS 006": [
-    260,
-    1057
-   ],
-   "WS 007": [
-    737,
-    1057
-   ]
-  },
-  "engineOverrides": [
-   [
-    410,
-    1400
-   ],
-   [
-    598,
-    1400
-   ],
-   [
-    299,
-    1315
-   ],
-   [
-    334,
-    1350
-   ],
-   [
-    369,
-    1375
-   ],
-   [
-    639,
-    1375
-   ],
-   [
-    674,
-    1350
-   ],
-   [
-    709,
-    1315
-   ]
-  ]
- },
- {
-  "key": "oswald_harbinger_team",
-  "baseHull": "harbinger",
-  "hullId": "ccc_grp_oswald_harbinger_team",
-  "frameId": "ccc_grp_oswald_harbinger_team_frame",
-  "hullName": "Oswald's Harbinger (Team)",
-  "customSource": "assets/last_word_quiet_hours/custom_hulls/oswald_harbinger_team.png",
-  "paintjobSource": "assets/last_word_quiet_hours/ships/oswald_harbinger_team.png",
-  "paintjobId": "ccc_grp_oswald_harbinger_team_paintjob",
-  "paintjobName": "Oswald's Harbinger - Team Livery",
-  "unlock": "Recruit Oswald and reach his Harbinger.",
-  "paintjobDescription": "Cosmetic only.",
-  "mountOverrides": {
-   "WS 001": [
-    588,
-    364
-   ],
-   "WS 002": [
-    422,
-    250
-   ],
-   "WS 003": [
-    754,
-    250
-   ],
-   "WS 004": [
-    330,
-    950
-   ],
-   "WS 005": [
-    846,
-    950
-   ]
-  },
-  "engineOverrides": [
-   [
-    335,
-    1212
-   ],
-   [
-    400,
-    1235
-   ],
-   [
-    458,
-    1215
-   ],
-   [
-    841,
-    1212
-   ],
-   [
-    776,
-    1235
-   ],
-   [
-    718,
-    1215
-   ]
-  ]
+  ],
+  "group": "quiet_hours",
+  "teamCustomSource": "assets/last_word_quiet_hours/custom_hulls/leonie_shrike_team.png",
+  "teamPaintjobSource": "assets/last_word_quiet_hours/ships/leonie_shrike_team.png",
+  "teamPaintjobId": "ccc_team_quiet_hours_leonie_shrike_std",
+  "teamCustomPaintjobId": "ccc_team_quiet_hours_leonie_shrike_custom"
  },
  {
   "key": "oswald_shade",
@@ -466,6 +340,11 @@
     836,
     1115
    ]
-  ]
+  ],
+  "group": "quiet_hours",
+  "teamCustomSource": "assets/last_word_quiet_hours/custom_hulls/oswald_shade_team.png",
+  "teamPaintjobSource": "assets/last_word_quiet_hours/ships/oswald_shade_team.png",
+  "teamPaintjobId": "ccc_team_quiet_hours_oswald_shade_std",
+  "teamCustomPaintjobId": "ccc_team_quiet_hours_oswald_shade_custom"
  }
 ]

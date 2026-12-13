@@ -1,0 +1,74 @@
+[
+  {
+    "key": "ccc_grp_anouk_enforcer",
+    "baseHull": "enforcer",
+    "scale": 0.105679587866153,
+    "size": [
+      143,
+      143
+    ],
+    "aspectArt": 0.999,
+    "aspectNative": 0.978,
+    "mountAdjustments": 0
+  },
+  {
+    "key": "ccc_grp_oswald_harbinger",
+    "baseHull": "harbinger",
+    "scale": 0.11363665705366008,
+    "size": [
+      140,
+      154
+    ],
+    "aspectArt": 0.905,
+    "aspectNative": 0.792,
+    "mountAdjustments": 3
+  },
+  {
+    "key": "ccc_grp_anouk_centurion",
+    "baseHull": "centurion",
+    "scale": 0.07533911421855663,
+    "size": [
+      109,
+      97
+    ],
+    "aspectArt": 1.144,
+    "aspectNative": 1.022,
+    "mountAdjustments": 0
+  },
+  {
+    "key": "ccc_grp_leonie_kite",
+    "baseHull": "kite",
+    "scale": 0.07023772422467787,
+    "size": [
+      118,
+      78
+    ],
+    "aspectArt": 1.615,
+    "aspectNative": 1.25,
+    "mountAdjustments": 0
+  },
+  {
+    "key": "ccc_grp_leonie_shrike",
+    "baseHull": "shrike",
+    "scale": 0.11945657987061256,
+    "size": [
+      130,
+      192
+    ],
+    "aspectArt": 0.654,
+    "aspectNative": 0.671,
+    "mountAdjustments": 2
+  },
+  {
+    "key": "ccc_grp_oswald_shade",
+    "baseHull": "shade",
+    "scale": 0.06718768694737802,
+    "size": [
+      93,
+      93
+    ],
+    "aspectArt": 1.002,
+    "aspectNative": 0.987,
+    "mountAdjustments": 2
+  }
+]

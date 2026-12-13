@@ -1,0 +1,257 @@
+{
+  "bounds": [
+    66.26,
+    2.0,
+    43.26,
+    1.0,
+    66.26,
+    -1.0,
+    53.76,
+    -8.5,
+    52.26,
+    -17.0,
+    49.26,
+    -18.0,
+    52.26,
+    -19.0,
+    50.26,
+    -24.0,
+    53.26,
+    -28.0,
+    47.76,
+    -29.5,
+    45.76,
+    -34.5,
+    54.76,
+    -30.5,
+    62.26,
+    -23.0,
+    55.26,
+    -37.0,
+    32.76,
+    -55.5,
+    9.76,
+    -63.5,
+    -10.24,
+    -62.5,
+    -33.24,
+    -52.5,
+    -49.24,
+    -42.5,
+    -65.24,
+    -38.5,
+    -73.74,
+    -31.0,
+    -75.74,
+    -25.0,
+    -75.74,
+    -14.0,
+    -70.24,
+    -11.5,
+    -67.74,
+    -10.0,
+    -70.74,
+    -6.0,
+    -66.74,
+    1.0,
+    -70.74,
+    7.0,
+    -67.74,
+    11.0,
+    -75.74,
+    15.0,
+    -73.74,
+    32.0,
+    -63.24,
+    40.5,
+    -49.24,
+    43.5,
+    -33.24,
+    53.5,
+    -7.24,
+    64.5,
+    14.76,
+    63.5,
+    26.76,
+    59.5,
+    44.76,
+    48.5,
+    56.26,
+    37.0,
+    62.26,
+    27.0,
+    61.76,
+    23.5,
+    54.76,
+    31.5,
+    43.26,
+    36.0,
+    47.76,
+    30.5,
+    53.26,
+    29.0,
+    50.26,
+    25.0,
+    52.26,
+    20.0,
+    49.26,
+    19.0,
+    52.26,
+    18.0,
+    53.26,
+    10.0
+  ],
+  "builtInMods": [
+    "phasefield",
+    "delicate"
+  ],
+  "center": [
+    70.0,
+    82.242
+  ],
+  "collisionRadius": 83,
+  "coversColor": "",
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 32,
+      "length": 32,
+      "location": [
+        -71.126,
+        28.772
+      ],
+      "style": "HIGH_TECH",
+      "width": 12
+    },
+    {
+      "angle": 180,
+      "contrailSize": 44,
+      "length": 44,
+      "location": [
+        -73.741,
+        21.409
+      ],
+      "style": "HIGH_TECH",
+      "width": 14
+    },
+    {
+      "angle": 180,
+      "contrailSize": 46,
+      "length": 46,
+      "location": [
+        -71.467,
+        14.839
+      ],
+      "style": "HIGH_TECH",
+      "width": 16
+    },
+    {
+      "angle": 180,
+      "contrailSize": 32,
+      "length": 32,
+      "location": [
+        -71.126,
+        -28.545
+      ],
+      "style": "HIGH_TECH",
+      "width": 12
+    },
+    {
+      "angle": 180,
+      "contrailSize": 44,
+      "length": 44,
+      "location": [
+        -73.741,
+        -21.182
+      ],
+      "style": "HIGH_TECH",
+      "width": 14
+    },
+    {
+      "angle": 180,
+      "contrailSize": 46,
+      "length": 46,
+      "location": [
+        -71.467,
+        -14.612
+      ],
+      "style": "HIGH_TECH",
+      "width": 16
+    }
+  ],
+  "height": 154,
+  "hullId": "ccc_grp_oswald_harbinger_frame",
+  "hullName": "Oswald's Harbinger",
+  "hullSize": "DESTROYER",
+  "shieldCenter": [
+    0.953,
+    0.0
+  ],
+  "shieldRadius": 107,
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_grp_oswald_harbinger.png",
+  "style": "HIGH_TECH",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 0,
+      "arc": 6,
+      "id": "WS 001",
+      "locations": [
+        25.284,
+        0.113
+      ],
+      "mount": "HARDPOINT",
+      "size": "MEDIUM",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 0,
+      "arc": 6,
+      "id": "WS 002",
+      "locations": [
+        38.245,
+        18.917
+      ],
+      "mount": "HARDPOINT",
+      "size": "MEDIUM",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 0,
+      "arc": 6,
+      "id": "WS 003",
+      "locations": [
+        38.245,
+        -18.69
+      ],
+      "mount": "HARDPOINT",
+      "size": "MEDIUM",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 120,
+      "arc": 200,
+      "id": "WS 004",
+      "locations": [
+        -41.339,
+        29.338
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "UNIVERSAL"
+    },
+    {
+      "angle": 240,
+      "arc": 200,
+      "id": "WS 005",
+      "locations": [
+        -41.339,
+        -29.112
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "UNIVERSAL"
+    }
+  ],
+  "width": 140
+}

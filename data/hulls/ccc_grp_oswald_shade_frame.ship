@@ -1,0 +1,191 @@
+{
+  "bounds": [
+    42.62,
+    1.5,
+    39.12,
+    1.0,
+    42.62,
+    -0.5,
+    35.12,
+    -4.0,
+    19.62,
+    -20.5,
+    24.12,
+    -21.0,
+    29.12,
+    -18.0,
+    37.12,
+    -6.0,
+    33.62,
+    -18.5,
+    23.12,
+    -29.0,
+    2.12,
+    -40.0,
+    -10.88,
+    -40.0,
+    -26.88,
+    -33.0,
+    -38.38,
+    -16.5,
+    -37.88,
+    -14.0,
+    -32.38,
+    -18.5,
+    -32.38,
+    -7.5,
+    -36.38,
+    -3.5,
+    -36.38,
+    4.5,
+    -32.38,
+    8.5,
+    -32.38,
+    19.5,
+    -37.88,
+    15.0,
+    -38.38,
+    17.5,
+    -34.38,
+    25.5,
+    -23.88,
+    36.0,
+    -10.88,
+    41.0,
+    2.12,
+    41.0,
+    23.12,
+    30.0,
+    32.62,
+    21.5,
+    37.62,
+    7.5,
+    28.12,
+    20.0,
+    19.62,
+    21.5,
+    34.12,
+    6.0
+  ],
+  "builtInMods": [
+    "phasefield",
+    "delicate"
+  ],
+  "center": [
+    46.5,
+    44.88
+  ],
+  "collisionRadius": 46,
+  "coversColor": "",
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 64,
+      "location": [
+        -32.13,
+        15.162
+      ],
+      "style": "HIGH_TECH",
+      "width": 16
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 64,
+      "location": [
+        -32.13,
+        -14.084
+      ],
+      "style": "HIGH_TECH",
+      "width": 16
+    }
+  ],
+  "height": 93,
+  "hullId": "ccc_grp_oswald_shade_frame",
+  "hullName": "Oswald's Shade",
+  "hullSize": "FRIGATE",
+  "shieldCenter": [
+    0.0,
+    0.0
+  ],
+  "shieldRadius": 64,
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_grp_oswald_shade.png",
+  "style": "HIGH_TECH",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 001",
+      "locations": [
+        22.882,
+        9.906
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "UNIVERSAL"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 002",
+      "locations": [
+        22.882,
+        -9.367
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "UNIVERSAL"
+    },
+    {
+      "angle": 90,
+      "arc": 210,
+      "id": "WS 003",
+      "locations": [
+        -17.077,
+        22.036
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 0,
+      "arc": 210,
+      "id": "WS 004",
+      "locations": [
+        22.207,
+        0.0
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": -90,
+      "arc": 210,
+      "id": "WS 005",
+      "locations": [
+        -17.077,
+        -22.036
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "ENERGY"
+    },
+    {
+      "angle": 180,
+      "arc": 5,
+      "id": "WS 006",
+      "locations": [
+        -23.76,
+        0.0
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "SYSTEM"
+    }
+  ],
+  "width": 93
+}

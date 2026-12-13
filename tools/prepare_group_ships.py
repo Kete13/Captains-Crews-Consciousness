@@ -7,6 +7,7 @@ For every entry in tools/group_ship_inputs/ships.json it builds, the same way as
 Slot positions are automatic (bbox correspondences, no hand measurement); review sheets in reviews/group_ships show
 every mount and engine over the art so a person can spot a misfit. Run: python3 tools/prepare_group_ships.py [--out DIR]
 """
+import math
 from pathlib import Path
 import argparse, copy, csv, json, sys
 import numpy as np
@@ -44,6 +45,31 @@ def box_controls(donor, base_img, master):
 def _aspect(img):
     b = nt.bbox(img)
     return (b[2] - b[0]) / (b[3] - b[1])
+
+def team_paintjobs(entry, out, sprite_dir, base_img, donor, master, custom_image, scaled_box=None):
+    """Team versions are MagicLib paintjobs: one for the standard hull, one for the captain's custom hull."""
+    group = entry['group']; who = entry['hullName']
+    # standard hull: same native-proportional fit as the individual livery
+    team_std = Image.open(ROOT / entry['teamPaintjobSource']).convert('RGBA')
+    painted, _ = nt.paintjob(dict(entry, nativeProportionalPaintjob=True), donor, base_img, master, team_std)
+    p1 = sprite_dir / (entry['teamPaintjobId'] + '.png'); painted.save(out / p1)
+    # custom hull: crop the team art with the individual art's own box so size and silhouette match exactly
+    team_custom = Image.open(ROOT / entry['teamCustomSource']).convert('RGBA')
+    box = nt.bbox(master); crop_i = master.crop(box); crop_t = team_custom.crop(box)
+    scale = math.sqrt(np.count_nonzero(np.array(base_img)[:, :, 3] > 32) / np.count_nonzero(np.array(crop_i)[:, :, 3] > 32))
+    size = tuple(max(1, round(n * scale)) for n in crop_i.size)
+    resample = Image.Resampling.BOX if entry.get('areaFilteredCustom', True) else Image.Resampling.LANCZOS
+    ti = crop_t.resize(size, resample); ii = crop_i.resize(size, resample)
+    ti.putalpha(ii.getchannel('A'))
+    canvas = Image.new('RGBA', custom_image.size); canvas.paste(ti, (6, 6))
+    assert canvas.size == custom_image.size, (canvas.size, custom_image.size)
+    p2 = sprite_dir / (entry['teamCustomPaintjobId'] + '.png'); canvas.save(out / p2)
+    base = entry['baseHull']; name = entry['paintjobName'].split(' - ')[0]
+    cond = 'Bring the captains of this group together.'
+    return [dict(id=entry['teamPaintjobId'], hullIds=base, name=name + ' - Team Livery', paintjobFamily='', spriteId=str(p1),
+                 unlockedAutomatically='false', tags='', unlockConditions=cond, description=name + ' in the group team colours. Cosmetic only.'),
+            dict(id=entry['teamCustomPaintjobId'], hullIds=entry['hullId'], name=who + ' - Team Livery', paintjobFamily='', spriteId=str(p2),
+                 unlockedAutomatically='false', tags='', unlockConditions=cond, description=who + ' in the group team colours. Cosmetic only.')]
 
 def build(entry, out, stats_missing):
     base = entry['baseHull']
@@ -92,13 +118,18 @@ def build(entry, out, stats_missing):
     paint_path = sprite_dir / (entry['paintjobId'] + '.png'); painted.save(out / paint_path)
     paint = dict(id=entry['paintjobId'], hullIds=base, name=entry['paintjobName'], paintjobFamily='', spriteId=str(paint_path),
                  unlockedAutomatically='false', tags='', unlockConditions=entry['unlock'], description=entry['paintjobDescription'])
+    teams = team_paintjobs(entry, out, sprite_dir, base_img, donor, master, image, scaled_box=None)
     old = nt.ROOT; nt.ROOT = out
     try: nt.review(dict(entry, key=entry['hullId']), image, hull, painted, donor, hardware)
     finally: nt.ROOT = old
-    return row, paint, dict(key=entry['hullId'], baseHull=base, scale=float(scale), size=list(image.size),
+    return row, [paint] + teams, dict(key=entry['hullId'], baseHull=base, scale=float(scale), size=list(image.size),
                             aspectArt=round(float(_aspect(master)), 3),
                             aspectNative=round(float(_aspect(base_img)), 3),
                             mountAdjustments=len(adjustments))
+
+def append_two(path, rows):
+    for prefix, subset in (('ccc_grp_', [r for r in rows if r['id'].startswith('ccc_grp_')]), ('ccc_team_quiet_hours_', [r for r in rows if r['id'].startswith('ccc_team_quiet_hours_')])):
+        nt.append_csv(path, subset, prefix)
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--out', default=str(ROOT)); ap.add_argument('--only', default='')
@@ -109,10 +140,13 @@ def main():
     for e in entries:
         row, paint, rep = build(e, out, stats_missing)
         if row: rows.append(row)
-        paints.append(paint); report.append(rep); print(rep)
+        paints.extend(paint); report.append(rep); print(rep)
     nt.dump(out / 'data/config/ccc_group_ships.json', report)
-    if rows: nt.append_csv(out / 'data/hulls/ship_data.csv', rows, 'ccc_grp_') if (out / 'data/hulls/ship_data.csv').exists() else None
-    nt.append_csv(out / 'data/config/paintjobs/magic_paintjobs.csv', paints, 'ccc_team_') if (out / 'data/config/paintjobs/magic_paintjobs.csv').exists() else None
+    sd = out / 'data/hulls/ship_data.csv'
+    if rows and sd.exists():
+        with sd.open(newline='', encoding='utf-8-sig') as f: fields = csv.DictReader(f).fieldnames
+        nt.append_csv(sd, [{k: r.get(k, '') for k in fields} for r in rows], 'ccc_grp_')
+    append_two(out / 'data/config/paintjobs/magic_paintjobs.csv', paints) if (out / 'data/config/paintjobs/magic_paintjobs.csv').exists() else None
     if stats_missing: print('NO STATS for hulls (need vanilla ship_data.csv):', sorted(set(stats_missing)))
 
 if __name__ == '__main__': main()

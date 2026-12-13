@@ -1,0 +1,14 @@
+{
+  "baseHullId": "ccc_grp_leonie_kite_frame",
+  "skinHullId": "ccc_grp_leonie_kite",
+  "hullName": "Leonie's Kite",
+  "descriptionId": "ccc_grp_leonie_kite",
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/ccc_grp_leonie_kite.png",
+  "tech": "Unique",
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "no_bp_drop",
+    "no_drop",
+    "ccc_group_ship"
+  ]
+}
