@@ -84,7 +84,55 @@
   "paintjobId": "ccc_grp_anouk_centurion_paintjob",
   "paintjobName": "Anouk's Centurion - Livery",
   "unlock": "Recruit Anouk and reach her Centurion.",
-  "paintjobDescription": "Cosmetic only."
+  "paintjobDescription": "Cosmetic only.",
+  "mountOverrides": {
+   "WS 001": [
+    259,
+    144
+   ],
+   "WS 002": [
+    1007,
+    144
+   ],
+   "WS 003": [
+    777,
+    309
+   ],
+   "WS 004": [
+    281,
+    568
+   ],
+   "WS 005": [
+    993,
+    568
+   ],
+   "WS 006": [
+    353,
+    791
+   ],
+   "WS 007": [
+    907,
+    791
+   ]
+  },
+  "engineOverrides": [
+   [
+    482,
+    1014
+   ],
+   [
+    784,
+    1014
+   ],
+   [
+    899,
+    1079
+   ],
+   [
+    381,
+    1079
+   ]
+  ]
  },
  {
   "key": "anouk_enforcer_team",
@@ -110,7 +158,55 @@
   "paintjobId": "ccc_grp_leonie_kite_paintjob",
   "paintjobName": "Leonie's Kite - Livery",
   "unlock": "Recruit Leonie and reach her Kite.",
-  "paintjobDescription": "Cosmetic only."
+  "paintjobDescription": "Cosmetic only.",
+  "mountOverrides": {
+   "WS 001": [
+    495,
+    529
+   ],
+   "WS 002": [
+    1041,
+    529
+   ],
+   "WS 003": [
+    768,
+    623
+   ]
+  },
+  "engineOverrides": [
+   [
+    512,
+    755
+   ],
+   [
+    615,
+    845
+   ],
+   [
+    921,
+    845
+   ],
+   [
+    1024,
+    755
+   ],
+   [
+    1126,
+    780
+   ],
+   [
+    410,
+    780
+   ],
+   [
+    976,
+    760
+   ],
+   [
+    560,
+    760
+   ]
+  ]
  },
  {
   "key": "leonie_shrike",
@@ -123,7 +219,71 @@
   "paintjobId": "ccc_grp_leonie_shrike_paintjob",
   "paintjobName": "Leonie's Shrike - Livery",
   "unlock": "Recruit Leonie and reach her Shrike.",
-  "paintjobDescription": "Cosmetic only."
+  "paintjobDescription": "Cosmetic only.",
+  "mountOverrides": {
+   "WS 000": [
+    234,
+    667
+   ],
+   "WS 001": [
+    503,
+    555
+   ],
+   "WS 002": [
+    754,
+    667
+   ],
+   "WS 003": [
+    329,
+    468
+   ],
+   "WS 005": [
+    624,
+    420
+   ],
+   "WS 006": [
+    260,
+    1057
+   ],
+   "WS 007": [
+    737,
+    1057
+   ]
+  },
+  "engineOverrides": [
+   [
+    433,
+    1300
+   ],
+   [
+    598,
+    1300
+   ],
+   [
+    300,
+    1215
+   ],
+   [
+    335,
+    1250
+   ],
+   [
+    370,
+    1275
+   ],
+   [
+    639,
+    1275
+   ],
+   [
+    674,
+    1250
+   ],
+   [
+    709,
+    1215
+   ]
+  ]
  },
  {
   "key": "leonie_shrike_team",
@@ -136,7 +296,71 @@
   "paintjobId": "ccc_grp_leonie_shrike_team_paintjob",
   "paintjobName": "Leonie's Shrike - Team Livery",
   "unlock": "Recruit Leonie and reach her Shrike.",
-  "paintjobDescription": "Cosmetic only."
+  "paintjobDescription": "Cosmetic only.",
+  "mountOverrides": {
+   "WS 000": [
+    234,
+    667
+   ],
+   "WS 001": [
+    503,
+    555
+   ],
+   "WS 002": [
+    754,
+    667
+   ],
+   "WS 003": [
+    329,
+    468
+   ],
+   "WS 005": [
+    624,
+    420
+   ],
+   "WS 006": [
+    260,
+    1057
+   ],
+   "WS 007": [
+    737,
+    1057
+   ]
+  },
+  "engineOverrides": [
+   [
+    433,
+    1300
+   ],
+   [
+    598,
+    1300
+   ],
+   [
+    300,
+    1215
+   ],
+   [
+    335,
+    1250
+   ],
+   [
+    370,
+    1275
+   ],
+   [
+    639,
+    1275
+   ],
+   [
+    674,
+    1250
+   ],
+   [
+    709,
+    1215
+   ]
+  ]
  },
  {
   "key": "oswald_harbinger_team",
@@ -210,6 +434,38 @@
   "paintjobId": "ccc_grp_oswald_shade_paintjob",
   "paintjobName": "Oswald's Shade - Livery",
   "unlock": "Recruit Oswald and reach his Shade.",
-  "paintjobDescription": "Cosmetic only."
+  "paintjobDescription": "Cosmetic only.",
+  "mountOverrides": {
+   "WS 001": [
+    480,
+    300
+   ],
+   "WS 002": [
+    766,
+    300
+   ],
+   "WS 003": [
+    300,
+    892
+   ],
+   "WS 004": [
+    627,
+    310
+   ],
+   "WS 005": [
+    954,
+    892
+   ]
+  },
+  "engineOverrides": [
+   [
+    410,
+    1115
+   ],
+   [
+    845,
+    1115
+   ]
+  ]
  }
 ]
