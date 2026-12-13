@@ -3,7 +3,7 @@
   "skinHullId": "lh_third_way_out",
   "hullName": "Smuggler Shrike",
   "descriptionId": "lh_third_way_out",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_third_way_out.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_third_way_out.png",
   "tech": "The Quiet Hours",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

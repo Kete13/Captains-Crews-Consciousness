@@ -3,7 +3,7 @@
   "skinHullId": "lh_satisfaction",
   "hullName": "Duellist Brawler",
   "descriptionId": "lh_satisfaction",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_satisfaction.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_satisfaction.png",
   "tech": "The Last Word",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

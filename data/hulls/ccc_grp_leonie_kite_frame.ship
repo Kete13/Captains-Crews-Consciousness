@@ -182,7 +182,7 @@
     0.0
   ],
   "shieldRadius": 63,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_second_door.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_second_door.png",
   "style": "MIDLINE",
   "viewOffset": 0,
   "weaponSlots": [

@@ -97,7 +97,7 @@
     0.0
   ],
   "shieldRadius": 70,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_dead_letter.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_dead_letter.png",
   "style": "HIGH_TECH",
   "viewOffset": 50,
   "weaponSlots": [

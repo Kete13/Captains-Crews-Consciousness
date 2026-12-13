@@ -3,7 +3,7 @@
   "skinHullId": "lh_open_mic",
   "hullName": "Broadcast Wolf",
   "descriptionId": "lh_open_mic",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_open_mic.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_open_mic.png",
   "tech": "The Last Word",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

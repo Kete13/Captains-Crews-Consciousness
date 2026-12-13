@@ -3,7 +3,7 @@
   "skinHullId": "lh_court_of_appeal",
   "hullName": "Duellist Eradicator",
   "descriptionId": "lh_court_of_appeal",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_court_of_appeal.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_court_of_appeal.png",
   "tech": "The Last Word",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

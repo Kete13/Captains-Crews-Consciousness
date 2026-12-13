@@ -154,7 +154,7 @@
     0.0
   ],
   "shieldRadius": 75,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_third_watch.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_third_watch.png",
   "style": "MIDLINE",
   "viewOffset": 0,
   "weaponSlots": [

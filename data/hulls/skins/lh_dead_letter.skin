@@ -3,7 +3,7 @@
   "skinHullId": "lh_dead_letter",
   "hullName": "Courier Wolf",
   "descriptionId": "lh_dead_letter",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_dead_letter.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_dead_letter.png",
   "tech": "The Unclaimed",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

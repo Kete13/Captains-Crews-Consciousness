@@ -46,6 +46,17 @@ def _aspect(img):
     b = nt.bbox(img)
     return (b[2] - b[0]) / (b[3] - b[1])
 
+PHASE_HULLS = {'shade', 'harbinger', 'afflictor', 'doom', 'tempest'}
+
+
+def phase_glows(path):
+    """Starsector loads <sprite>_glow1/2.png beside the sprite of every phase hull (and of each paintjob sprite), so they must exist."""
+    rgba = np.array(Image.open(path).convert('RGBA')); lum = rgba[:, :, :3].astype(float).mean(2) / 255
+    for frame, strength in ((1, .65), (2, 1.)):
+        glow = rgba.copy(); glow[:, :, :3] = np.uint8(np.clip(lum[:, :, None] ** 1.5 * np.array([170, 130, 255]) * strength, 0, 255))
+        Image.fromarray(glow).save(path.with_name(path.stem + '_glow%d.png' % frame))
+
+
 def team_paintjobs(entry, out, sprite_dir, base_img, donor, master, custom_image, scaled_box=None):
     """Team versions are MagicLib paintjobs: one for the standard hull, one for the captain's custom hull."""
     group = entry['group']; who = entry['hullName']
@@ -82,6 +93,7 @@ def build(entry, out, stats_missing, textures, upgrades):
     e = dict(entry, controls=controls, enginePixels=engines)
     image, scaled, scale = nt.custom_sprite(master, base_img, entry.get('areaFilteredCustom', True))
     hull, adjustments = nt.frame(e, donor, base_img, image, scaled)
+    hull['spriteName'] = str(Path('graphics/ships/legendaryhulls/groups') / (entry['hullId'] + '.png'))  # sprites live in groups/, not ninth_throne/
     # Hand-placed mounts (art pixels) where the custom silhouette moves the hardware away from the automatic fit.
     for slot in hull['weaponSlots']:
         if slot['id'] in entry.get('mountOverrides', {}):
@@ -128,6 +140,8 @@ def build(entry, out, stats_missing, textures, upgrades):
     paint = dict(id=entry['paintjobId'], hullIds=base, name=entry['paintjobName'], paintjobFamily='', spriteId=str(paint_path),
                  unlockedAutomatically='false', tags='', unlockConditions=entry['unlock'], description=entry['paintjobDescription'])
     teams = team_paintjobs(entry, out, sprite_dir, base_img, donor, master, image, scaled_box=None)
+    if entry['baseHull'] in PHASE_HULLS:
+        for name in (entry['hullId'], entry['paintjobId'], entry['teamPaintjobId'], entry['teamCustomPaintjobId']): phase_glows(out / sprite_dir / (name + '.png'))
     old = nt.ROOT; nt.ROOT = out
     try: nt.review(dict(entry, key=entry['hullId']), image, hull, painted, donor, hardware)
     finally: nt.ROOT = old

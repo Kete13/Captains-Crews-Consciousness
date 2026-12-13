@@ -3,7 +3,7 @@
   "skinHullId": "lh_buyout",
   "hullName": "Expedition Condor",
   "descriptionId": "lh_buyout",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_buyout.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_buyout.png",
   "tech": "The Unclaimed",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

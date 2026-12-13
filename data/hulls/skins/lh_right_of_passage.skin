@@ -3,7 +3,7 @@
   "skinHullId": "lh_right_of_passage",
   "hullName": "Rescue Enforcer",
   "descriptionId": "lh_right_of_passage",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_right_of_passage.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_right_of_passage.png",
   "tech": "The Unclaimed",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

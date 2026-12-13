@@ -3,7 +3,7 @@
   "skinHullId": "lh_prime_time",
   "hullName": "Broadcast Sunder",
   "descriptionId": "lh_prime_time",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_prime_time.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_prime_time.png",
   "tech": "The Last Word",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

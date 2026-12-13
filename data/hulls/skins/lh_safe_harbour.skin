@@ -3,7 +3,7 @@
   "skinHullId": "lh_safe_harbour",
   "hullName": "Rescue Dominator",
   "descriptionId": "lh_safe_harbour",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_safe_harbour.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_safe_harbour.png",
   "tech": "The Unclaimed",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

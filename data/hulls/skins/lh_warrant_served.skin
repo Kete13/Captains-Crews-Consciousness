@@ -3,7 +3,7 @@
   "skinHullId": "lh_warrant_served",
   "hullName": "Warrant Manticore",
   "descriptionId": "lh_warrant_served",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_warrant_served.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_warrant_served.png",
   "tech": "The Last Word",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

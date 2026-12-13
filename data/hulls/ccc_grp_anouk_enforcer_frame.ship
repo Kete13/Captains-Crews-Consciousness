@@ -250,7 +250,7 @@
     0.0
   ],
   "shieldRadius": 96,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_still_awake.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_still_awake.png",
   "style": "LOW_TECH",
   "viewOffset": 0,
   "weaponSlots": [

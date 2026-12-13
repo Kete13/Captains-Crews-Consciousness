@@ -230,7 +230,7 @@
     0.991
   ],
   "shieldRadius": 120,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_buyout.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_buyout.png",
   "style": "LOW_TECH",
   "viewOffset": 0,
   "weaponSlots": [

@@ -123,7 +123,7 @@
     0.0
   ],
   "shieldRadius": 80,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_case_file.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_case_file.png",
   "style": "MIDLINE",
   "viewOffset": 0,
   "weaponSlots": [

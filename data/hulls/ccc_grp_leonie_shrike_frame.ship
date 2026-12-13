@@ -212,7 +212,7 @@
     0.0
   ],
   "shieldRadius": 116,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_third_way_out.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_third_way_out.png",
   "style": "HIGH_TECH",
   "viewOffset": 0,
   "weaponSlots": [

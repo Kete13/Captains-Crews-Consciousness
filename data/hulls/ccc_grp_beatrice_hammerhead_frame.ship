@@ -228,7 +228,7 @@
     0.972
   ],
   "shieldRadius": 120,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_matter_of_honour.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_matter_of_honour.png",
   "style": "MIDLINE",
   "viewOffset": 0,
   "weaponSlots": [

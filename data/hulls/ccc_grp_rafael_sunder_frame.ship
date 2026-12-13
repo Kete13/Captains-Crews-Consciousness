@@ -214,7 +214,7 @@
     0.0
   ],
   "shieldRadius": 128,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_prime_time.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_prime_time.png",
   "style": "MIDLINE",
   "viewOffset": 100,
   "weaponSlots": [

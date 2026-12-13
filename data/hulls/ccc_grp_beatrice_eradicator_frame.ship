@@ -242,7 +242,7 @@
     -0.0
   ],
   "shieldRadius": 136,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_court_of_appeal.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_court_of_appeal.png",
   "style": "LOW_TECH",
   "viewOffset": 0,
   "weaponSlots": [

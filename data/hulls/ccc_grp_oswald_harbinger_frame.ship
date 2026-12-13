@@ -188,7 +188,7 @@
     0.0
   ],
   "shieldRadius": 107,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_carrier_wave.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_carrier_wave.png",
   "style": "HIGH_TECH",
   "viewOffset": 0,
   "weaponSlots": [

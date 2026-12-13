@@ -3,7 +3,7 @@
   "skinHullId": "lh_third_watch",
   "hullName": "Patrol Centurion",
   "descriptionId": "lh_third_watch",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_third_watch.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_third_watch.png",
   "tech": "The Quiet Hours",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

@@ -220,7 +220,7 @@
     0.0
   ],
   "shieldRadius": 70,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_satisfaction.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_satisfaction.png",
   "style": "MIDLINE",
   "viewOffset": 0,
   "weaponSlots": [

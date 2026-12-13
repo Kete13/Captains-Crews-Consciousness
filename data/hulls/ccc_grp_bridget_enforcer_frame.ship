@@ -226,7 +226,7 @@
     0.0
   ],
   "shieldRadius": 96,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_right_of_passage.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_right_of_passage.png",
   "style": "LOW_TECH",
   "viewOffset": 0,
   "weaponSlots": [

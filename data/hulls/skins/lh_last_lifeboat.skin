@@ -3,7 +3,7 @@
   "skinHullId": "lh_last_lifeboat",
   "hullName": "Rescue Onslaught",
   "descriptionId": "lh_last_lifeboat",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_last_lifeboat.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_last_lifeboat.png",
   "tech": "The Unclaimed",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

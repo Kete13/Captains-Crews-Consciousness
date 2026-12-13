@@ -270,7 +270,7 @@
     -0.0
   ],
   "shieldRadius": 170,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_safe_harbour.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_safe_harbour.png",
   "style": "LOW_TECH",
   "viewOffset": 0,
   "weaponSlots": [

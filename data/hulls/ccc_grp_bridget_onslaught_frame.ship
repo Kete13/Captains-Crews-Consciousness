@@ -319,7 +319,7 @@
     0.0
   ],
   "shieldRadius": 240,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_last_lifeboat.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_last_lifeboat.png",
   "style": "LOW_TECH",
   "viewOffset": 200,
   "weaponSlots": [

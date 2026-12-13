@@ -3,7 +3,7 @@
   "skinHullId": "lh_clear_title",
   "hullName": "Expedition Heron",
   "descriptionId": "lh_clear_title",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_clear_title.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_clear_title.png",
   "tech": "The Unclaimed",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

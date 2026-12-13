@@ -3,7 +3,7 @@
   "skinHullId": "lh_peer_review",
   "hullName": "Survey Sunder",
   "descriptionId": "lh_peer_review",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_peer_review.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_peer_review.png",
   "tech": "The Unclaimed",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

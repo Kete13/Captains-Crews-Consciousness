@@ -3,7 +3,7 @@
   "skinHullId": "lh_field_notes",
   "hullName": "Survey Lasher",
   "descriptionId": "lh_field_notes",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_field_notes.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_field_notes.png",
   "tech": "The Unclaimed",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

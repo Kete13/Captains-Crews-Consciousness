@@ -3,7 +3,7 @@
   "skinHullId": "lh_second_door",
   "hullName": "Smuggler Kite",
   "descriptionId": "lh_second_door",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_second_door.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_second_door.png",
   "tech": "The Quiet Hours",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

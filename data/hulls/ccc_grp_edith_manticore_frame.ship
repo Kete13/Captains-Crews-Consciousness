@@ -156,7 +156,7 @@
     0.0
   ],
   "shieldRadius": 100,
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_warrant_served.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_warrant_served.png",
   "style": "LOW_TECH",
   "viewOffset": 0,
   "weaponSlots": [

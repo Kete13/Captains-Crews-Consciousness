@@ -3,7 +3,7 @@
   "skinHullId": "lh_case_file",
   "hullName": "Warrant Vigilance",
   "descriptionId": "lh_case_file",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_case_file.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_case_file.png",
   "tech": "The Last Word",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

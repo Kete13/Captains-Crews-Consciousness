@@ -3,7 +3,7 @@
   "skinHullId": "lh_dead_air",
   "hullName": "Listening Shade",
   "descriptionId": "lh_dead_air",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_dead_air.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_dead_air.png",
   "tech": "The Quiet Hours",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

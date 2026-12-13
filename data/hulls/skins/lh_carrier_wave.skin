@@ -3,7 +3,7 @@
   "skinHullId": "lh_carrier_wave",
   "hullName": "Listening Harbinger",
   "descriptionId": "lh_carrier_wave",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_carrier_wave.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_carrier_wave.png",
   "tech": "The Quiet Hours",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,

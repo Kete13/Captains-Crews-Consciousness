@@ -3,7 +3,7 @@
   "skinHullId": "lh_matter_of_honour",
   "hullName": "Duellist Hammerhead",
   "descriptionId": "lh_matter_of_honour",
-  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_matter_of_honour.png",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_matter_of_honour.png",
   "tech": "The Last Word",
   "baseValueMult": 1.5,
   "incompatibleWithBaseHull": true,
