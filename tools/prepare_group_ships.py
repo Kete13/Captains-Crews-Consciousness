@@ -56,6 +56,11 @@ def build(entry, out, stats_missing):
     e = dict(entry, controls=controls, enginePixels=engines)
     image, scaled, scale = nt.custom_sprite(master, base_img, entry.get('areaFilteredCustom', True))
     hull, adjustments = nt.frame(e, donor, base_img, image, scaled)
+    # Hand-placed mounts (art pixels) where the custom silhouette moves the hardware away from the automatic fit.
+    for slot in hull['weaponSlots']:
+        if slot['id'] in entry.get('mountOverrides', {}):
+            point = nt.np.array([entry['mountOverrides'][slot['id']]], dtype=float)
+            slot['locations'] = nt.np.round(nt.world(image, hull['center'], scaled(point)), 3).ravel().tolist()
     sprite_dir = Path('graphics/ships/legendaryhulls/groups')
     for sub in (sprite_dir, Path('data/hulls/skins'), Path('data/variants')): (out / sub).mkdir(parents=True, exist_ok=True)
     image.save(out / sprite_dir / (entry['hullId'] + '.png'))

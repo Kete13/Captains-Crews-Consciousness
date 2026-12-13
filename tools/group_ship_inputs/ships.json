@@ -1,8 +1,42 @@
 [
- {"key":"anouk_enforcer","baseHull":"enforcer","hullId":"ccc_grp_anouk_enforcer","frameId":"ccc_grp_anouk_enforcer_frame","hullName":"Anouk's Enforcer",
-  "customSource":"assets/last_word_quiet_hours/custom_hulls/anouk_enforcer_individual.png","paintjobSource":"assets/last_word_quiet_hours/ships/anouk_enforcer_individual.png",
-  "paintjobId":"ccc_grp_anouk_enforcer_paintjob","paintjobName":"Anouk's Enforcer - Livery","unlock":"Recruit Anouk Bisset and reach her Enforcer.","paintjobDescription":"Anouk's patrol livery for the enforcer. Cosmetic only."},
- {"key":"oswald_harbinger","baseHull":"harbinger","hullId":"ccc_grp_oswald_harbinger","frameId":"ccc_grp_oswald_harbinger_frame","hullName":"Oswald's Harbinger",
-  "customSource":"assets/last_word_quiet_hours/custom_hulls/oswald_harbinger_individual.png","paintjobSource":"assets/last_word_quiet_hours/ships/oswald_harbinger_individual.png",
-  "paintjobId":"ccc_grp_oswald_harbinger_paintjob","paintjobName":"Oswald's Harbinger - Livery","unlock":"Recruit Oswald Nkrumah and reach his Harbinger.","paintjobDescription":"Oswald's station livery for the harbinger. Cosmetic only."}
+ {
+  "key": "anouk_enforcer",
+  "baseHull": "enforcer",
+  "hullId": "ccc_grp_anouk_enforcer",
+  "frameId": "ccc_grp_anouk_enforcer_frame",
+  "hullName": "Anouk's Enforcer",
+  "customSource": "assets/last_word_quiet_hours/custom_hulls/anouk_enforcer_individual.png",
+  "paintjobSource": "assets/last_word_quiet_hours/ships/anouk_enforcer_individual.png",
+  "paintjobId": "ccc_grp_anouk_enforcer_paintjob",
+  "paintjobName": "Anouk's Enforcer - Livery",
+  "unlock": "Recruit Anouk Bisset and reach her Enforcer.",
+  "paintjobDescription": "Anouk's patrol livery for the enforcer. Cosmetic only."
+ },
+ {
+  "key": "oswald_harbinger",
+  "baseHull": "harbinger",
+  "hullId": "ccc_grp_oswald_harbinger",
+  "frameId": "ccc_grp_oswald_harbinger_frame",
+  "hullName": "Oswald's Harbinger",
+  "customSource": "assets/last_word_quiet_hours/custom_hulls/oswald_harbinger_individual.png",
+  "paintjobSource": "assets/last_word_quiet_hours/ships/oswald_harbinger_individual.png",
+  "paintjobId": "ccc_grp_oswald_harbinger_paintjob",
+  "paintjobName": "Oswald's Harbinger - Livery",
+  "unlock": "Recruit Oswald Nkrumah and reach his Harbinger.",
+  "paintjobDescription": "Oswald's station livery for the harbinger. Cosmetic only.",
+  "mountOverrides": {
+   "WS 001": [
+    588,
+    320
+   ],
+   "WS 002": [
+    510,
+    250
+   ],
+   "WS 003": [
+    665,
+    250
+   ]
+  }
+ }
 ]
