@@ -1,6 +1,6 @@
-# The Unclaimed — integration design (draft for review)
+# The Unclaimed — integration design (approved; implemented in PR #227)
 
-Status: **draft proposal, nothing implemented.** Content marked *proposed* is mine and needs your approval or edits. Art is on main under `assets/unclaimed/` and `graphics/hullmods/crest_unclaimed_*.png`. Shared rules (independent progression, group conversations, team paintjobs as MagicLib paintjobs) are in `group_team_paintjobs.md`.
+Status: **approved and implemented.** "Proposed" marks wording I drafted that is open to edits. Art is on main under `assets/unclaimed/` and `graphics/hullmods/crest_unclaimed_*.png`. Shared rules (independent progression, group conversations, team paintjobs as MagicLib paintjobs) are in `group_team_paintjobs.md`.
 
 ## Captains and ships
 
@@ -70,3 +70,14 @@ Each step ships as its own PR.
 
 - Ship names, personalities, mission concepts, abilities and numbers above.
 - Whether team custom hulls replace the captain's custom hull when applied (paintjob on the custom hull) or sit alongside it.
+
+## As built
+
+| Captain | Index | Hull ids (stage 1, 2, 3) | Signature skill | Hullmod |
+| --- | --- | --- | --- | --- |
+| Bridget Penrose | 56 | `lh_right_of_passage`, `lh_safe_harbour`, `lh_last_lifeboat` | `lh_sig_nobody_left_behind` | `lh_unc_bridget` |
+| Felix Dumas | 57 | `lh_dead_letter`, `lh_return_to_sender` | `lh_sig_always_an_exit` | `lh_unc_felix` |
+| Dr Priya Deshmukh | 58 | `lh_field_notes`, `lh_peer_review` | `lh_sig_cite_your_sources` | `lh_unc_priya` |
+| Oksana Belov | 59 | `lh_buyout`, `lh_clear_title` | `lh_sig_right_of_salvage` | `lh_unc_oksana` |
+
+Effects live in `UnclaimedCaptains.java`. Two changes from the proposal, because the API has no matching stat: Felix's hullmod is system regeneration +15 percent and system cooldown -15 percent (was "system and zero-flux boost duration"), and Oksana's hullmod raises the chance that wrecks are recovered by 15 percent. Mount and engine positions come from the automatic fit; they have not been hand-checked yet.

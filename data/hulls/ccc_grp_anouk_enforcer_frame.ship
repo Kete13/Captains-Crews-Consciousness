@@ -180,7 +180,7 @@
       "length": 64,
       "location": [
         -64.044,
-        28.78
+        28.284
       ],
       "style": "LOW_TECH",
       "width": 24
@@ -191,7 +191,7 @@
       "length": 64,
       "location": [
         -64.044,
-        -27.788
+        -28.284
       ],
       "style": "LOW_TECH",
       "width": 24
@@ -202,7 +202,7 @@
       "length": 32,
       "location": [
         -64.044,
-        37.712
+        37.216
       ],
       "style": "LOW_TECH",
       "width": 8
@@ -235,7 +235,7 @@
       "length": 32,
       "location": [
         -64.044,
-        -36.72
+        -37.216
       ],
       "style": "LOW_TECH",
       "width": 8

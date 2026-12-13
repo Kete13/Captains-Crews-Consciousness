@@ -100,7 +100,7 @@ def build(entry, out, stats_missing, textures, upgrades):
     tags = ['no_sell', 'lh_hero'] + (['lh_upgrade'] if entry['stage'] > 1 else []) + ['no_bp_drop']
     nt.dump(out / 'data/hulls/skins' / (entry['hullId'] + '.skin'), dict(
         baseHullId=entry['frameId'], skinHullId=entry['hullId'], hullName=entry['hullClassName'], descriptionId=entry['hullId'],
-        spriteName=hull['spriteName'], tech='The Quiet Hours', baseValueMult=1.5, incompatibleWithBaseHull=True, tags=tags,
+        spriteName=hull['spriteName'], tech=entry.get('tech', 'The Quiet Hours'), baseValueMult=1.5, incompatibleWithBaseHull=True, tags=tags,
         builtInMods=[entry['heroMod'], 'lh_ship_of_legend']))
     nt.dump(out / 'data/variants' / (entry['variantId'] + '.variant'), dict(
         variantId=entry['variantId'], hullId=entry['hullId'], displayName='Standard' if entry['stage'] == 1 else 'Hull',
@@ -108,14 +108,14 @@ def build(entry, out, stats_missing, textures, upgrades):
         tags=['always_recoverable']))
     for i, point in enumerate(entry.get('engineOverrides', [])):
         if point: hull['engineSlots'][i]['location'] = nt.np.round(nt.world(image, hull['center'], scaled(nt.np.array([point], dtype=float))), 3).ravel().tolist()
-    # Rule: engines are left/right symmetrical about the hull axis (centre line, y == 0 in ship coordinates).
-    eng = hull['engineSlots']
+    # Rule: engines are left/right symmetrical about the hull's centre line. Pair them and mirror about the pair's own mean.
+    eng = hull['engineSlots']; seen = set()
     for i, a in enumerate(eng):
         for j, b in enumerate(eng):
-            if i < j and abs(a['location'][0] - b['location'][0]) < 0.5 and abs(a['location'][1] + b['location'][1]) < 0.5:
-                pass
-            elif i < j and abs(a['location'][1] + b['location'][1]) < 2.5 and abs(a['location'][0] - b['location'][0]) < 2.5:
-                print('WARNING: %s engines %d/%d are not symmetrical (%s vs %s)' % (entry['hullId'], i, j, a['location'], b['location']))
+            if i < j and i not in seen and j not in seen and abs(a['location'][0] - b['location'][0]) < 2.5 and abs(a['location'][1] + b['location'][1]) < 2.5 and a['location'][1] * b['location'][1] < 0:
+                half = (abs(a['location'][1]) + abs(b['location'][1])) / 2; x = round((a['location'][0] + b['location'][0]) / 2, 3)
+                a['location'] = [x, round(half if a['location'][1] > 0 else -half, 3)]; b['location'] = [x, round(half if b['location'][1] > 0 else -half, 3)]
+                seen.update((i, j))
     nt.dump(out / 'data/hulls' / (entry['frameId'] + '.ship'), hull)
     stats = load_stats(base)
     row = None

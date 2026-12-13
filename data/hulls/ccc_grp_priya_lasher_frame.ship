@@ -1,0 +1,263 @@
+{
+  "bounds": [
+    61.14,
+    3.0,
+    61.14,
+    -2.0,
+    56.14,
+    -9.0,
+    46.64,
+    -14.5,
+    37.64,
+    -16.5,
+    29.64,
+    -13.5,
+    30.14,
+    -19.0,
+    25.64,
+    -21.5,
+    13.64,
+    -19.5,
+    17.14,
+    -22.0,
+    14.14,
+    -26.0,
+    16.14,
+    -30.0,
+    13.64,
+    -32.5,
+    3.64,
+    -30.5,
+    -9.36,
+    -32.5,
+    -24.86,
+    -21.0,
+    -24.86,
+    -17.0,
+    -27.86,
+    -15.0,
+    -33.86,
+    -2.0,
+    -32.86,
+    6.0,
+    -24.86,
+    18.0,
+    -24.86,
+    22.0,
+    -9.36,
+    33.5,
+    3.64,
+    31.5,
+    13.64,
+    33.5,
+    16.14,
+    31.0,
+    14.14,
+    27.0,
+    17.14,
+    25.0,
+    13.64,
+    20.5,
+    25.64,
+    22.5,
+    30.14,
+    20.0,
+    29.64,
+    14.5,
+    37.64,
+    17.5,
+    46.64,
+    15.5,
+    55.64,
+    10.5
+  ],
+  "builtInMods": [
+    "ballistic_rangefinder"
+  ],
+  "center": [
+    39.0,
+    40.362
+  ],
+  "collisionRadius": 64,
+  "coversColor": "255,188,175,255",
+  "engineSlots": [
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 64,
+      "location": [
+        -34.362,
+        0.0
+      ],
+      "style": "LOW_TECH",
+      "width": 16
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 32,
+      "location": [
+        -28.298,
+        13.5
+      ],
+      "style": "LOW_TECH",
+      "width": 8
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 32,
+      "location": [
+        -26.277,
+        18.5
+      ],
+      "style": "LOW_TECH",
+      "width": 8
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 32,
+      "location": [
+        -28.298,
+        -13.5
+      ],
+      "style": "LOW_TECH",
+      "width": 8
+    },
+    {
+      "angle": 180,
+      "contrailSize": 64,
+      "length": 32,
+      "location": [
+        -26.277,
+        -18.5
+      ],
+      "style": "LOW_TECH",
+      "width": 8
+    }
+  ],
+  "height": 107,
+  "hullId": "ccc_grp_priya_lasher_frame",
+  "hullName": "Field Notes",
+  "hullSize": "FRIGATE",
+  "shieldCenter": [
+    11.117,
+    0.0
+  ],
+  "shieldRadius": 64,
+  "spriteName": "graphics/ships/legendaryhulls/ninth_throne/lh_field_notes.png",
+  "style": "LOW_TECH",
+  "viewOffset": 0,
+  "weaponSlots": [
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 001",
+      "locations": [
+        11.117,
+        27.0
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 002",
+      "locations": [
+        24.255,
+        15.0
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 003",
+      "locations": [
+        24.255,
+        -15.0
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 0,
+      "arc": 5,
+      "id": "WS 004",
+      "locations": [
+        11.117,
+        -27.0
+      ],
+      "mount": "HARDPOINT",
+      "size": "SMALL",
+      "type": "MISSILE"
+    },
+    {
+      "angle": 60,
+      "arc": 270,
+      "id": "WS 005",
+      "locations": [
+        4.042,
+        10.0
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": -60,
+      "arc": 270,
+      "id": "WS 006",
+      "locations": [
+        4.042,
+        -10.0
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 0,
+      "arc": 270,
+      "id": "WS 007",
+      "locations": [
+        37.393,
+        0.0
+      ],
+      "mount": "TURRET",
+      "size": "SMALL",
+      "type": "BALLISTIC"
+    },
+    {
+      "angle": 160,
+      "arc": 60,
+      "id": "WS 008",
+      "locations": [
+        -15.16,
+        29.0
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "SYSTEM"
+    },
+    {
+      "angle": 200,
+      "arc": 60,
+      "id": "WS 009",
+      "locations": [
+        -15.16,
+        -29.0
+      ],
+      "mount": "HIDDEN",
+      "size": "SMALL",
+      "type": "SYSTEM"
+    }
+  ],
+  "width": 78
+}

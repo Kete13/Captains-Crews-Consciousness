@@ -1,0 +1,15 @@
+{
+  "variantId": "lh_safe_harbour_Hull",
+  "hullId": "lh_safe_harbour",
+  "displayName": "Hull",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": false,
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

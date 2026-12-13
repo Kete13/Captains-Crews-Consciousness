@@ -120,7 +120,7 @@
       "length": 48,
       "location": [
         -73.398,
-        11.321
+        11.261
       ],
       "style": "HIGH_TECH",
       "width": 20
@@ -131,7 +131,7 @@
       "length": 48,
       "location": [
         -73.398,
-        -11.201
+        -11.261
       ],
       "style": "HIGH_TECH",
       "width": 20
@@ -142,7 +142,7 @@
       "length": 24,
       "location": [
         -63.238,
-        24.618
+        24.558
       ],
       "style": "HIGH_TECH",
       "width": 6
@@ -153,7 +153,7 @@
       "length": 24,
       "location": [
         -67.422,
-        20.425
+        20.366
       ],
       "style": "HIGH_TECH",
       "width": 6
@@ -164,7 +164,7 @@
       "length": 24,
       "location": [
         -70.41,
-        16.232
+        16.172
       ],
       "style": "HIGH_TECH",
       "width": 6
@@ -175,7 +175,7 @@
       "length": 24,
       "location": [
         -70.41,
-        -16.113
+        -16.172
       ],
       "style": "HIGH_TECH",
       "width": 6
@@ -186,7 +186,7 @@
       "length": 24,
       "location": [
         -67.422,
-        -20.306
+        -20.366
       ],
       "style": "HIGH_TECH",
       "width": 6
@@ -197,7 +197,7 @@
       "length": 24,
       "location": [
         -63.238,
-        -24.498
+        -24.558
       ],
       "style": "HIGH_TECH",
       "width": 6

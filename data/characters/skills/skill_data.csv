@@ -77,3 +77,7 @@ lh_sig_throne_endures,The Throne Does Not Fall,20052,0,0,,"Thrones are not lost 
 lh_sig_still_on_watch,Still on Watch,20053,0,0,,Somebody has to be awake.,Kete,TRUE,,,npc_only,graphics/hullmods/crest_lwqh_anouk.png,
 lh_sig_listen_first,Listen First,20054,0,0,,The quiet is never empty.,Kete,TRUE,,,npc_only,graphics/hullmods/crest_lwqh_oswald.png,
 lh_sig_practised_departures,Practised Departures,20055,0,0,,There is always another way out.,Kete,TRUE,,,npc_only,graphics/hullmods/crest_lwqh_leonie.png,
+lh_sig_nobody_left_behind,Nobody Left Behind,20056,0,0,,"If someone is in trouble, I go.",Kete,TRUE,,,npc_only,graphics/hullmods/crest_unclaimed_bridget.png,
+lh_sig_always_an_exit,Always an Exit,20057,0,0,,You never know when you need one.,Kete,TRUE,,,npc_only,graphics/hullmods/crest_unclaimed_felix.png,
+lh_sig_cite_your_sources,Cite Your Sources,20058,0,0,,"I'd tell you my results, but you'd need a proper citation.",Kete,TRUE,,,npc_only,graphics/hullmods/crest_unclaimed_priya.png,
+lh_sig_right_of_salvage,Right of Salvage,20059,0,0,,Everyone's work gets a fair price.,Kete,TRUE,,,npc_only,graphics/hullmods/crest_unclaimed_oksana.png,

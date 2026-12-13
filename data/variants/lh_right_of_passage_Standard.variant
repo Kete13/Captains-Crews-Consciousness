@@ -1,0 +1,15 @@
+{
+  "variantId": "lh_right_of_passage_Standard",
+  "hullId": "lh_right_of_passage",
+  "displayName": "Standard",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": true,
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

@@ -40,6 +40,10 @@ public final class HeroUpgradeText {
             case 53:return "I can hold a bigger ship as well as I hold this one. Help me find the hull and I'll take the next watch.";
             case 54:return "I've heard of a larger frame with better receivers. I would like to listen from it.";
             case 55:return "A bigger lifeboat means more people through the door. I know which hull I want.";
+            case 56:return HeroUpgrades.completed(captain)<2?"A bigger hull can carry more people out. I've found a Dominator worth taking.":"The last lifeboat should be big enough for everyone. There's an Onslaught that will do.";
+            case 57:return "I need a ship that can carry more exits with it. I know where to find one.";
+            case 58:return "My instruments need a bigger platform. I've found a hull that will carry them.";
+            case 59:return "More wings means more people we can bring home. I know which hull I want.";
             default:return "I've put together plans for a larger ship. I'd like your help getting the hull.";
         }
     }

@@ -1327,5 +1327,175 @@
     },
     "geometryHullId": "ccc_grp_leonie_shrike_frame",
     "artworkPreparation": "proportional"
+  },
+  {
+    "captainIndex": 56,
+    "originalName": "Right of Passage",
+    "baseHull": "dominator",
+    "stage": 2,
+    "stem": "quiet_hours/bridget_dominator",
+    "hullId": "lh_safe_harbour",
+    "originalHeroId": "lh_right_of_passage",
+    "shipName": "Safe Harbour",
+    "variantId": "lh_safe_harbour_Hull",
+    "hullClassName": "Rescue Dominator",
+    "size": [
+      222,
+      183
+    ],
+    "assets": {
+      "paintjob": {
+        "source": "assets/unclaimed/ships/bridget_dominator_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/ccc_upgrade_lh_safe_harbour.png",
+        "sourceSHA256": "28789ded5b9a17bd080e1c97f90136df1d952a6c8752b132e88b9af18ce816c8",
+        "spriteSHA256": "e89b91e145fb63ef201855beaed69c9ff7872626f04b812450c707d5ebb9752c",
+        "fixedRegionPixels": 0
+      },
+      "custom": {
+        "source": "assets/unclaimed/custom_hulls/bridget_dominator_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/lh_safe_harbour.png",
+        "sourceSHA256": "13e8e17081cf401b9281d6417ef6f66d5fc50f956a5a9ff0fa48edfa5188daa6",
+        "spriteSHA256": "c651019af5fd5a351a6bcb3eabf88ebd0ccd08d2eb6e75e71cf7cd1866698540",
+        "fixedRegionPixels": 0
+      }
+    },
+    "geometryHullId": "ccc_grp_bridget_dominator_frame",
+    "artworkPreparation": "proportional"
+  },
+  {
+    "captainIndex": 56,
+    "originalName": "Right of Passage",
+    "baseHull": "onslaught",
+    "stage": 3,
+    "stem": "quiet_hours/bridget_onslaught",
+    "hullId": "lh_last_lifeboat",
+    "originalHeroId": "lh_right_of_passage",
+    "shipName": "Last Lifeboat",
+    "variantId": "lh_last_lifeboat_Hull",
+    "hullClassName": "Rescue Onslaught",
+    "size": [
+      275,
+      348
+    ],
+    "assets": {
+      "paintjob": {
+        "source": "assets/unclaimed/ships/bridget_onslaught_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/ccc_upgrade_lh_last_lifeboat.png",
+        "sourceSHA256": "23b24b2f90015abaa8f54417be75cf2ba821d0443f40b01326d0b6dd2b859e2c",
+        "spriteSHA256": "ba3516bd9ae709c216a0b7cc177fcd4b74ea9e823a4dfcc1f00aef2dbbe3eb4b",
+        "fixedRegionPixels": 0
+      },
+      "custom": {
+        "source": "assets/unclaimed/custom_hulls/bridget_onslaught_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/lh_last_lifeboat.png",
+        "sourceSHA256": "d3c8668324ade399063b78eb8bbfaba3aec618dfd18acfb456d3718670cd1148",
+        "spriteSHA256": "cd10ae63135a3419f7e0137ff6310e29b3f8c0572a1dc2666d80e80d36de7f3d",
+        "fixedRegionPixels": 0
+      }
+    },
+    "geometryHullId": "ccc_grp_bridget_onslaught_frame",
+    "artworkPreparation": "proportional"
+  },
+  {
+    "captainIndex": 57,
+    "originalName": "Dead Letter",
+    "baseHull": "medusa",
+    "stage": 2,
+    "stem": "quiet_hours/felix_medusa",
+    "hullId": "lh_return_to_sender",
+    "originalHeroId": "lh_dead_letter",
+    "shipName": "Return to Sender",
+    "variantId": "lh_return_to_sender_Hull",
+    "hullClassName": "Courier Medusa",
+    "size": [
+      149,
+      151
+    ],
+    "assets": {
+      "paintjob": {
+        "source": "assets/unclaimed/ships/felix_medusa_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/ccc_upgrade_lh_return_to_sender.png",
+        "sourceSHA256": "237a77922107b2a43429f800dc6531a6b66f782b5bb20a1653cef52c3292722f",
+        "spriteSHA256": "3f134594601a739f1476de0d1711baffda21323af96d15f8e7c7a62c7bd7dad3",
+        "fixedRegionPixels": 0
+      },
+      "custom": {
+        "source": "assets/unclaimed/custom_hulls/felix_medusa_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/lh_return_to_sender.png",
+        "sourceSHA256": "aaa602f5c2ac4ab7e4d762d3400bd31da25058ef618a60a1e5b42f0214120113",
+        "spriteSHA256": "282c0edb8f707f129300c7d0433c399b5efa3b6eaea554c4f09eb9aef1b7b81f",
+        "fixedRegionPixels": 0
+      }
+    },
+    "geometryHullId": "ccc_grp_felix_medusa_frame",
+    "artworkPreparation": "proportional"
+  },
+  {
+    "captainIndex": 58,
+    "originalName": "Field Notes",
+    "baseHull": "sunder",
+    "stage": 2,
+    "stem": "quiet_hours/priya_sunder",
+    "hullId": "lh_peer_review",
+    "originalHeroId": "lh_field_notes",
+    "shipName": "Peer Review",
+    "variantId": "lh_peer_review_Hull",
+    "hullClassName": "Survey Sunder",
+    "size": [
+      116,
+      190
+    ],
+    "assets": {
+      "paintjob": {
+        "source": "assets/unclaimed/ships/priya_sunder_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/ccc_upgrade_lh_peer_review.png",
+        "sourceSHA256": "7efbae0ed3a225316adb297bdf65602945647ef86844b11e526037192413144f",
+        "spriteSHA256": "ad7ca9d62432984c7a7810c2b2f1c50f21bde380d1e6d595a8d91f8e6668b3ac",
+        "fixedRegionPixels": 0
+      },
+      "custom": {
+        "source": "assets/unclaimed/custom_hulls/priya_sunder_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/lh_peer_review.png",
+        "sourceSHA256": "3f7f84b6df191091904000cf334f3e668bd56c622e06a8d904ee3892acf87778",
+        "spriteSHA256": "ab35af6d336787d4f0c4894aae7b597b4e53675ab5ab5530a92150a9f512c334",
+        "fixedRegionPixels": 0
+      }
+    },
+    "geometryHullId": "ccc_grp_priya_sunder_frame",
+    "artworkPreparation": "proportional"
+  },
+  {
+    "captainIndex": 59,
+    "originalName": "Buyout",
+    "baseHull": "heron",
+    "stage": 2,
+    "stem": "quiet_hours/oksana_heron",
+    "hullId": "lh_clear_title",
+    "originalHeroId": "lh_buyout",
+    "shipName": "Clear Title",
+    "variantId": "lh_clear_title_Hull",
+    "hullClassName": "Expedition Heron",
+    "size": [
+      141,
+      241
+    ],
+    "assets": {
+      "paintjob": {
+        "source": "assets/unclaimed/ships/oksana_heron_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/ccc_upgrade_lh_clear_title.png",
+        "sourceSHA256": "d2666b95aea4e32a8c979a18e96632a0e6128fecd0f17138ef2870e14319be5c",
+        "spriteSHA256": "52663b42bb4d57a3cdeec1b434278a0b9066fb53e9dcf52a810af612301e5c0f",
+        "fixedRegionPixels": 0
+      },
+      "custom": {
+        "source": "assets/unclaimed/custom_hulls/oksana_heron_individual.png",
+        "sprite": "graphics/ships/legendaryhulls/groups/lh_clear_title.png",
+        "sourceSHA256": "0c5eb702005086ddc215d3861ada833f19979e7b848edfd70b2ea2e3cde236da",
+        "spriteSHA256": "b63482d85f33b318d4388d0e17852eb9c4683c09005629286f5102f4e8d1b735",
+        "fixedRegionPixels": 0
+      }
+    },
+    "geometryHullId": "ccc_grp_oksana_heron_frame",
+    "artworkPreparation": "proportional"
   }
 ]

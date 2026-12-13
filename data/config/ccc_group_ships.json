@@ -70,5 +70,113 @@
     "aspectArt": 1.002,
     "aspectNative": 0.987,
     "mountAdjustments": 2
+  },
+  {
+    "key": "lh_right_of_passage",
+    "baseHull": "enforcer",
+    "scale": 0.10961214094909531,
+    "size": [
+      149,
+      144
+    ],
+    "aspectArt": 1.038,
+    "aspectNative": 0.978,
+    "mountAdjustments": 0
+  },
+  {
+    "key": "lh_safe_harbour",
+    "baseHull": "dominator",
+    "scale": 0.15309335241799726,
+    "size": [
+      222,
+      183
+    ],
+    "aspectArt": 1.227,
+    "aspectNative": 1.189,
+    "mountAdjustments": 0
+  },
+  {
+    "key": "lh_last_lifeboat",
+    "baseHull": "onslaught",
+    "scale": 0.2472616598599317,
+    "size": [
+      275,
+      348
+    ],
+    "aspectArt": 0.784,
+    "aspectNative": 0.773,
+    "mountAdjustments": 0
+  },
+  {
+    "key": "lh_dead_letter",
+    "baseHull": "wolf",
+    "scale": 0.062281309256135835,
+    "size": [
+      59,
+      115
+    ],
+    "aspectArt": 0.455,
+    "aspectNative": 0.532,
+    "mountAdjustments": 0
+  },
+  {
+    "key": "lh_return_to_sender",
+    "baseHull": "medusa",
+    "scale": 0.11464171361907038,
+    "size": [
+      149,
+      151
+    ],
+    "aspectArt": 0.988,
+    "aspectNative": 0.977,
+    "mountAdjustments": 0
+  },
+  {
+    "key": "lh_field_notes",
+    "baseHull": "lasher",
+    "scale": 0.06416281184661694,
+    "size": [
+      78,
+      107
+    ],
+    "aspectArt": 0.699,
+    "aspectNative": 0.702,
+    "mountAdjustments": 0
+  },
+  {
+    "key": "lh_peer_review",
+    "baseHull": "sunder",
+    "scale": 0.10984945373925803,
+    "size": [
+      116,
+      190
+    ],
+    "aspectArt": 0.583,
+    "aspectNative": 0.585,
+    "mountAdjustments": 0
+  },
+  {
+    "key": "lh_buyout",
+    "baseHull": "condor",
+    "scale": 0.11803546110473039,
+    "size": [
+      118,
+      205
+    ],
+    "aspectArt": 0.55,
+    "aspectNative": 0.549,
+    "mountAdjustments": 0
+  },
+  {
+    "key": "lh_clear_title",
+    "baseHull": "heron",
+    "scale": 0.13899281281189804,
+    "size": [
+      141,
+      241
+    ],
+    "aspectArt": 0.564,
+    "aspectNative": 0.556,
+    "mountAdjustments": 0
   }
 ]
