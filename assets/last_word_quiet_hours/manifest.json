@@ -1,0 +1,246 @@
+{
+  "approved_portraits": [
+    {
+      "path": "portraits/beatrice_before.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "8a99c678203ec6017171f1314224c452f581196277f7d36b3894072bc842a300",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "portraits/rafael_before.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "380f1ec84a772bffef762ba13bf0e4635d96a49fad14b6c2f504ee24d6f241ae",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "portraits/edith_before.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "28eac09d313a14a45bb3c09b60ef7d1ea905c7d62dbaa7bdf2bf2d2af2592216",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "portraits/anouk_before.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "b4e783ddc5346a4d53d6e994631fad9a6917eb7241e265f5fe22ad27faf7d766",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "portraits/oswald_before.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "b85d436886b54b4e9e3410ea64bf5c2fcec68b090f70c4807c74c4358722c3e8",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "portraits/leonie_before.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "0832805750a7a56f7c5ac5843a41acb719ac4cf58a7ac601c7779bfb1adcaedc",
+      "approved": true,
+      "production_fitted": false
+    }
+  ],
+  "approved_ships": [
+    {
+      "path": "ships/beatrice_brawler_individual.png",
+      "dimensions": [
+        1792,
+        877
+      ],
+      "sha256": "e849cbc64a34ad54fdee8ac71580b6a4d3cbb458e2498241cc786ed22bc9b9a0",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/edith_vigilance_individual.png",
+      "dimensions": [
+        993,
+        1583
+      ],
+      "sha256": "5fd911104dd79f3eb521ea17f2135c135ef5e8e623f4780804ef77cdec0b5a0d",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/edith_manticore_individual.png",
+      "dimensions": [
+        1294,
+        1216
+      ],
+      "sha256": "4caafda5057b3b6791d72e12af11c6e5c11c8ebb7f1fff3595c961ea1f3fe1b1",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/anouk_centurion_individual.png",
+      "dimensions": [
+        1295,
+        1215
+      ],
+      "sha256": "b03a7903b6de27c63ae8de9c6fa133d28ffdef078054f083ed61542a5cf580ae",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/oswald_shade_individual.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "0dbc025f0bdc1110656cf1e2e8df41d117e95ac3f38084e7b8ac0b228d74a174",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/leonie_kite_individual.png",
+      "dimensions": [
+        1398,
+        1125
+      ],
+      "sha256": "b60f0d244b42803b6fc3eb51dc89bbfca7da019d93ea155187f9e05157565ca0",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/leonie_shrike_individual.png",
+      "dimensions": [
+        1009,
+        1559
+      ],
+      "sha256": "b15ac9b115e39d0144487a66b50b9d29afff23e98be285c8fc0eeba6c18f212c",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/edith_manticore_team.png",
+      "dimensions": [
+        1294,
+        1216
+      ],
+      "sha256": "7b59ffa1a7f03462146fe2a9800e1bcfae63e87c35e769b48ebfb5c1454b2af2",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "ships/leonie_shrike_team.png",
+      "dimensions": [
+        1009,
+        1559
+      ],
+      "sha256": "3b0f94a09fd103a333315bd65ed8c4cc6dc6dcec1008b2e64502468e0f2df734",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/beatrice_brawler_individual.png",
+      "dimensions": [
+        1798,
+        875
+      ],
+      "sha256": "1686fcf0ead3303bab5051f3ca702f32621c4e77ac72f29989b977de4910c648",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/edith_vigilance_individual.png",
+      "dimensions": [
+        993,
+        1584
+      ],
+      "sha256": "986205d01b98e300b1927d2748ccd7352eb4a5d71baf9f48fba841c413686ac9",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/edith_manticore_individual.png",
+      "dimensions": [
+        1293,
+        1216
+      ],
+      "sha256": "1c1f9445f54712dc270b6a756219b79a134c4c6cf57d4d9ad5826f51fd0bb842",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/anouk_centurion_individual.png",
+      "dimensions": [
+        1295,
+        1215
+      ],
+      "sha256": "06cac4963230f0ef8d21cff12c4b41f9bb41c379a9f88c2cb4b4ba781af87cfe",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/oswald_shade_individual.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "ca7b96579ca6c4c84f3c2d34380cd6f6e946c04e31178b5e6cf0b0aacab32b5b",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/leonie_kite_individual.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "b8f0944026e0f585dded27d3a4cbe5a655fc1c6f7e0965c3475994d14b81d5dd",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/leonie_shrike_individual.png",
+      "dimensions": [
+        1009,
+        1558
+      ],
+      "sha256": "1043c05ae3b6f4ba819e3fa4ad1f496f1965e5667d7e6e1fd156053eb479e343",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/edith_manticore_team.png",
+      "dimensions": [
+        1294,
+        1216
+      ],
+      "sha256": "6338964ce3d37bb446d362b39cfe0420312449a467f5e4f9535f9a0491775832",
+      "approved": true,
+      "production_fitted": false
+    },
+    {
+      "path": "custom_hulls/leonie_shrike_team.png",
+      "dimensions": [
+        1010,
+        1558
+      ],
+      "sha256": "4c0653490c1c703b2c7d135d33abbcebec48d3e15d70c80f924e664757b64155",
+      "approved": true,
+      "production_fitted": false
+    }
+  ]
+}
