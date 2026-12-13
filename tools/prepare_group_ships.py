@@ -71,6 +71,9 @@ def build(entry, out, stats_missing):
     nt.dump(out / 'data/variants' / (entry['hullId'] + '_Hull.variant'), dict(
         variantId=entry['hullId'] + '_Hull', hullId=entry['hullId'], displayName='Hull', fluxCapacitors=0, fluxVents=0,
         goalVariant=False, hullMods=[], permaMods=[], sMods=[], weaponGroups=[], tags=['always_recoverable']))
+    for i, point in enumerate(entry.get('engineOverrides', [])):
+        if point: hull['engineSlots'][i]['location'] = nt.np.round(nt.world(image, hull['center'], scaled(nt.np.array([point], dtype=float))), 3).ravel().tolist()
+    nt.dump(out / 'data/hulls' / (entry['frameId'] + '.ship'), hull)
     stats = load_stats(base)
     row = None
     if stats is None: stats_missing.append(base)
