@@ -53,3 +53,13 @@ An evacuation smuggler who plans journeys around the people who must survive the
 ## Artwork production
 
 Ship concepts must preserve the source hull geometry and all weapon, engine and carrier-bay locations. Custom hull variants may alter nonfunctional armour and fairings, with exact fitting and in-game alignment checks still required. Standard individual liveries, optional team upgrade liveries and later custom hulls are separate review steps.
+
+## Approved ship batch — 13 December 2026
+
+Kete approved nine standard liveries and their nine custom hull counterparts: Beatrice's Brawler; Edith's Vigilance, Manticore and team Manticore; Anouk's Centurion; Oswald's Shade; Leonie's Kite, Shrike and team Shrike. Masters are stored under ships/ and custom_hulls/ and indexed in manifest.json. The custom Brawler uses swept sabre guards; Edith's hulls use angular gun guards and rangefinding channels; Anouk's Centurion uses segmented protective guards; Oswald's Shade uses crescent signal fairings; Leonie's ships use swept evacuation-pod fairings.
+
+The custom Kite still contains a visible backdrop/halo despite the second extraction attempt; the latest approved geometry is retained as a source master and needs production alpha cleanup. All other source assets also require native fitting and exact weapon/engine registration; no in-game validation is claimed. PNG decoding and SHA-256 checks passed for all 18 copied masters. No runtime registration or release version change.
+
+## Agreed additional stages
+
+Beatrice's independent path extends Brawler → Hammerhead → Eradicator. Rafael's independent path extends Wolf → Sunder → Champion. Each new stage has individual and optional team liveries and custom hull concepts. Beatrice's revised sabre-guard Eradicator is the selected design direction; earlier subtle custom drafts are superseded. Separate approval tracking applies to these earlier batches.
