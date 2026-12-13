@@ -76,3 +76,14 @@ All 22 stage/colour combinations now have both a standard-hull livery and custom
 | Anouk | 3 | 3 | 2 |
 | Oswald | 3 | 3 | 2 |
 | Leonie | 3 | 3 | 2 |
+
+## Optional team colours for starter hulls — 13 December 2026
+
+Team refits now cover first-stage hulls too, in both standard-livery and custom-hull form. This supersedes earlier wording limiting team artwork to upgraded hulls. Captains can retain their starter hull when teaming up; normal ship progression remains independent. New images await visual approval. See starter_team_manifest.json for source paths, final prompts, dimensions and hashes. Native fitting, exact weapon/engine alignment and in-game acceptance remain pending.
+
+- Anouk Centurion: standard and custom team-colour masters.
+- Beatrice Brawler: standard and custom team-colour masters.
+- Edith Vigilance: standard and custom team-colour masters.
+- Leonie Kite: standard and custom team-colour masters.
+- Oswald Shade: standard and custom team-colour masters.
+- Rafael Wolf: standard and custom team-colour masters.

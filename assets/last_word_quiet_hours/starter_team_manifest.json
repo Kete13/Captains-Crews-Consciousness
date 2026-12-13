@@ -1,0 +1,202 @@
+{
+  "date": "2026-12-13",
+  "generation": "built-in image generation; recolour edits of existing individual masters",
+  "approval": "pending_visual_review",
+  "optional_refit": "Available for starter hulls as well as upgrades whenever two or more group members are in fleet. Independent progression is unaffected.",
+  "assets": [
+    {
+      "group": "last_word_quiet_hours",
+      "name": "beatrice_brawler",
+      "folder": "ships",
+      "input": "assets/last_word_quiet_hours/ships/beatrice_brawler_individual.png",
+      "output": "assets/last_word_quiet_hours/ships/beatrice_brawler_team.png",
+      "prompt": "Use case: precise-object-edit. Asset: Starsector CCC beatrice_brawler optional team starter standard-hull livery. Edit target supplied ship. Change ONLY painted hull colours to The Last Word team colours: near-black armour, warm ivory blade panels and restrained crimson recognition stripes, small paired ivory quotation-mark badge. Keep a tiny original personal-colour marking. Preserve exact silhouette, geometry, proportions, all weapon and engine positions, machinery details, shadows, orthographic top-down view and canvas orientation. No new hull parts, no removal, no redesign, no perspective, no labels. Entire ship within frame. Genuinely transparent background, preserve alpha.",
+      "dimensions": [
+        1792,
+        877
+      ],
+      "mode": "RGBA",
+      "sha256": "3582fcd3c10a5086f1c295b8d7b2891fff2801faae3e0161c1d9d0adabced209",
+      "approval": "pending_visual_review",
+      "production_fitted": false
+    },
+    {
+      "group": "last_word_quiet_hours",
+      "name": "beatrice_brawler",
+      "folder": "custom_hulls",
+      "input": "assets/last_word_quiet_hours/custom_hulls/beatrice_brawler_individual.png",
+      "output": "assets/last_word_quiet_hours/custom_hulls/beatrice_brawler_team.png",
+      "prompt": "Use case: precise-object-edit. Asset: Starsector CCC beatrice_brawler optional team starter custom hull. Edit target supplied ship. Change ONLY painted hull colours to The Last Word team colours: near-black armour, warm ivory blade panels and restrained crimson recognition stripes, small paired ivory quotation-mark badge. Keep a tiny original personal-colour marking. Preserve exact silhouette, geometry, proportions, all weapon and engine positions, machinery details, shadows, orthographic top-down view and canvas orientation. No new hull parts, no removal, no redesign, no perspective, no labels. Entire ship within frame. Genuinely transparent background, preserve alpha.",
+      "dimensions": [
+        1798,
+        875
+      ],
+      "mode": "RGBA",
+      "sha256": "53207280470e53ff8b9835bfd93fcc92bd75ae0da6b125a1d6444bbd5c904c2e",
+      "approval": "pending_visual_review",
+      "production_fitted": false
+    },
+    {
+      "group": "last_word_quiet_hours",
+      "name": "rafael_wolf",
+      "folder": "ships",
+      "input": "assets/last_word_quiet_hours/ships/rafael_wolf_individual.png",
+      "output": "assets/last_word_quiet_hours/ships/rafael_wolf_team.png",
+      "prompt": "Use case: precise-object-edit. Asset: Starsector CCC rafael_wolf optional team starter standard-hull livery. Edit target supplied ship. Change ONLY painted hull colours to The Last Word team colours: near-black armour, warm ivory blade panels and restrained crimson recognition stripes, small paired ivory quotation-mark badge. Keep a tiny original personal-colour marking. Preserve exact silhouette, geometry, proportions, all weapon and engine positions, machinery details, shadows, orthographic top-down view and canvas orientation. No new hull parts, no removal, no redesign, no perspective, no labels. Entire ship within frame. Genuinely transparent background, preserve alpha.",
+      "dimensions": [
+        923,
+        1704
+      ],
+      "mode": "RGBA",
+      "sha256": "0418d88675cc1a91101f2188969f9ccb0c44c8da5109299b601590e3f56ef134",
+      "approval": "pending_visual_review",
+      "production_fitted": false
+    },
+    {
+      "group": "last_word_quiet_hours",
+      "name": "rafael_wolf",
+      "folder": "custom_hulls",
+      "input": "assets/last_word_quiet_hours/custom_hulls/rafael_wolf_individual.png",
+      "output": "assets/last_word_quiet_hours/custom_hulls/rafael_wolf_team.png",
+      "prompt": "Use case: precise-object-edit. Asset: Starsector CCC rafael_wolf optional team starter custom hull. Edit target supplied ship. Change ONLY painted hull colours to The Last Word team colours: near-black armour, warm ivory blade panels and restrained crimson recognition stripes, small paired ivory quotation-mark badge. Keep a tiny original personal-colour marking. Preserve exact silhouette, geometry, proportions, all weapon and engine positions, machinery details, shadows, orthographic top-down view and canvas orientation. No new hull parts, no removal, no redesign, no perspective, no labels. Entire ship within frame. Genuinely transparent background, preserve alpha.",
+      "dimensions": [
+        923,
+        1704
+      ],
+      "mode": "RGBA",
+      "sha256": "f32c3f1a7990653203fc05e3e34bbff5fcfa11c8c5d0961f18b2dce10908aff5",
+      "approval": "pending_visual_review",
+      "production_fitted": false
+    },
+    {
+      "group": "last_word_quiet_hours",
+      "name": "edith_vigilance",
+      "folder": "ships",
+      "input": "assets/last_word_quiet_hours/ships/edith_vigilance_individual.png",
+      "output": "assets/last_word_quiet_hours/ships/edith_vigilance_team.png",
+      "prompt": "Use case: precise-object-edit. Asset: Starsector CCC edith_vigilance optional team starter standard-hull livery. Edit target supplied ship. Change ONLY painted hull colours to The Last Word team colours: near-black armour, warm ivory blade panels and restrained crimson recognition stripes, small paired ivory quotation-mark badge. Keep a tiny original personal-colour marking. Preserve exact silhouette, geometry, proportions, all weapon and engine positions, machinery details, shadows, orthographic top-down view and canvas orientation. No new hull parts, no removal, no redesign, no perspective, no labels. Entire ship within frame. Genuinely transparent background, preserve alpha.",
+      "dimensions": [
+        993,
+        1584
+      ],
+      "mode": "RGBA",
+      "sha256": "7968cd9fe31b46e43b61ab04d5544e934822c6ad489d9e78aea4c9cb5621cce7",
+      "approval": "pending_visual_review",
+      "production_fitted": false
+    },
+    {
+      "group": "last_word_quiet_hours",
+      "name": "edith_vigilance",
+      "folder": "custom_hulls",
+      "input": "assets/last_word_quiet_hours/custom_hulls/edith_vigilance_individual.png",
+      "output": "assets/last_word_quiet_hours/custom_hulls/edith_vigilance_team.png",
+      "prompt": "Use case: precise-object-edit. Asset: Starsector CCC edith_vigilance optional team starter custom hull. Edit target supplied ship. Change ONLY painted hull colours to The Last Word team colours: near-black armour, warm ivory blade panels and restrained crimson recognition stripes, small paired ivory quotation-mark badge. Keep a tiny original personal-colour marking. Preserve exact silhouette, geometry, proportions, all weapon and engine positions, machinery details, shadows, orthographic top-down view and canvas orientation. No new hull parts, no removal, no redesign, no perspective, no labels. Entire ship within frame. Genuinely transparent background, preserve alpha.",
+      "dimensions": [
+        993,
+        1584
+      ],
+      "mode": "RGBA",
+      "sha256": "5a5c41966ee5365d2b72a298a2b7c105d1600207255382f5a266ede6b18a01fc",
+      "approval": "pending_visual_review",
+      "production_fitted": false
+    },
+    {
+      "group": "last_word_quiet_hours",
+      "name": "anouk_centurion",
+      "folder": "ships",
+      "input": "assets/last_word_quiet_hours/ships/anouk_centurion_individual.png",
+      "output": "assets/last_word_quiet_hours/ships/anouk_centurion_team.png",
+      "prompt": "Use case: precise-object-edit. Asset: Starsector CCC anouk_centurion optional team starter standard-hull livery. Edit target supplied ship. Change ONLY painted hull colours to The Quiet Hours team colours: midnight navy armour, pale grey panels and narrow restrained amber recognition stripes, small pale grey broken-ring badge. Keep a tiny original personal-colour marking. Preserve exact silhouette, geometry, proportions, all weapon and engine positions, machinery details, shadows, orthographic top-down view and canvas orientation. No new hull parts, no removal, no redesign, no perspective, no labels. Entire ship within frame. Genuinely transparent background, preserve alpha.",
+      "cleanup_prompt": "Use case: background-extraction. Remove ALL background from this spaceship image, including grey halo, any white speckling and scattered exterior pixels. Output genuinely transparent alpha everywhere outside the exact ship silhouette, including open gaps. Preserve the entire ship's exact geometry, paint colours, details, pose and lighting unchanged. No shadow or glow outside the ship. Single clean isolated ship cutout.",
+      "dimensions": [
+        1295,
+        1215
+      ],
+      "mode": "RGBA",
+      "sha256": "65871b82d152bbfc6e3b0412c104197eed2025567410a65096185f0d0e5caf51",
+      "approval": "pending_visual_review",
+      "production_fitted": false
+    },
+    {
+      "group": "last_word_quiet_hours",
+      "name": "anouk_centurion",
+      "folder": "custom_hulls",
+      "input": "assets/last_word_quiet_hours/custom_hulls/anouk_centurion_individual.png",
+      "output": "assets/last_word_quiet_hours/custom_hulls/anouk_centurion_team.png",
+      "prompt": "Use case: precise-object-edit. Asset: Starsector CCC anouk_centurion optional team starter custom hull. Edit target supplied ship. Change ONLY painted hull colours to The Quiet Hours team colours: midnight navy armour, pale grey panels and narrow restrained amber recognition stripes, small pale grey broken-ring badge. Keep a tiny original personal-colour marking. Preserve exact silhouette, geometry, proportions, all weapon and engine positions, machinery details, shadows, orthographic top-down view and canvas orientation. No new hull parts, no removal, no redesign, no perspective, no labels. Entire ship within frame. Genuinely transparent background, preserve alpha.",
+      "dimensions": [
+        1295,
+        1215
+      ],
+      "mode": "RGBA",
+      "sha256": "48772516c9d9e66e05e7817ff7b40660f054c296a33d5618b47f08b4192a5ee6",
+      "approval": "pending_visual_review",
+      "production_fitted": false
+    },
+    {
+      "group": "last_word_quiet_hours",
+      "name": "oswald_shade",
+      "folder": "ships",
+      "input": "assets/last_word_quiet_hours/ships/oswald_shade_individual.png",
+      "output": "assets/last_word_quiet_hours/ships/oswald_shade_team.png",
+      "prompt": "Use case: precise-object-edit. Asset: Starsector CCC oswald_shade optional team starter standard-hull livery. Edit target supplied ship. Change ONLY painted hull colours to The Quiet Hours team colours: midnight navy armour, pale grey panels and narrow restrained amber recognition stripes, small pale grey broken-ring badge. Keep a tiny original personal-colour marking. Preserve exact silhouette, geometry, proportions, all weapon and engine positions, machinery details, shadows, orthographic top-down view and canvas orientation. No new hull parts, no removal, no redesign, no perspective, no labels. Entire ship within frame. Genuinely transparent background, preserve alpha.",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "24b84722309c9f6bca622c37b1768ed055053b383434fe509b4aa80266bd0bf0",
+      "approval": "pending_visual_review",
+      "production_fitted": false
+    },
+    {
+      "group": "last_word_quiet_hours",
+      "name": "oswald_shade",
+      "folder": "custom_hulls",
+      "input": "assets/last_word_quiet_hours/custom_hulls/oswald_shade_individual.png",
+      "output": "assets/last_word_quiet_hours/custom_hulls/oswald_shade_team.png",
+      "prompt": "Use case: precise-object-edit. Asset: Starsector CCC oswald_shade optional team starter custom hull. Edit target supplied ship. Change ONLY painted hull colours to The Quiet Hours team colours: midnight navy armour, pale grey panels and narrow restrained amber recognition stripes, small pale grey broken-ring badge. Keep a tiny original personal-colour marking. Preserve exact silhouette, geometry, proportions, all weapon and engine positions, machinery details, shadows, orthographic top-down view and canvas orientation. No new hull parts, no removal, no redesign, no perspective, no labels. Entire ship within frame. Genuinely transparent background, preserve alpha.",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "sha256": "2730dc93ada6449a7b0eb3ca82bc43d36b092bbcf86b629b9ea6081107d20991",
+      "approval": "pending_visual_review",
+      "production_fitted": false
+    },
+    {
+      "group": "last_word_quiet_hours",
+      "name": "leonie_kite",
+      "folder": "ships",
+      "input": "assets/last_word_quiet_hours/ships/leonie_kite_individual.png",
+      "output": "assets/last_word_quiet_hours/ships/leonie_kite_team.png",
+      "prompt": "Use case: precise-object-edit. Asset: Starsector CCC leonie_kite optional team starter standard-hull livery. Edit target supplied ship. Change ONLY painted hull colours to The Quiet Hours team colours: midnight navy armour, pale grey panels and narrow restrained amber recognition stripes, small pale grey broken-ring badge. Keep a tiny original personal-colour marking. Preserve exact silhouette, geometry, proportions, all weapon and engine positions, machinery details, shadows, orthographic top-down view and canvas orientation. No new hull parts, no removal, no redesign, no perspective, no labels. Entire ship within frame. Genuinely transparent background, preserve alpha.",
+      "dimensions": [
+        1398,
+        1125
+      ],
+      "mode": "RGBA",
+      "sha256": "a62eceb192994bf4110b0601a04318f1467d508367a1bbab093431f6971fdc50",
+      "approval": "pending_visual_review",
+      "production_fitted": false
+    },
+    {
+      "group": "last_word_quiet_hours",
+      "name": "leonie_kite",
+      "folder": "custom_hulls",
+      "input": "assets/last_word_quiet_hours/custom_hulls/leonie_kite_individual.png",
+      "output": "assets/last_word_quiet_hours/custom_hulls/leonie_kite_team.png",
+      "prompt": "Use case: precise-object-edit. Asset: Starsector CCC leonie_kite optional team starter custom hull. Edit target supplied ship. Change ONLY painted hull colours to The Quiet Hours team colours: midnight navy armour, pale grey panels and narrow restrained amber recognition stripes, small pale grey broken-ring badge. Keep a tiny original personal-colour marking. Preserve exact silhouette, geometry, proportions, all weapon and engine positions, machinery details, shadows, orthographic top-down view and canvas orientation. No new hull parts, no removal, no redesign, no perspective, no labels. Entire ship within frame. Genuinely transparent background, preserve alpha.",
+      "cleanup_prompt": "Extract ship, remove grey halo with fully transparent exterior",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "sha256": "f0a6d141e7542ec25a122de38a377ba083c3466ce701fe9861c53cb8ae567128",
+      "approval": "pending_visual_review",
+      "production_fitted": false
+    }
+  ]
+}

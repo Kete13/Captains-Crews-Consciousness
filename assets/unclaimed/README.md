@@ -47,3 +47,12 @@ Kete approved the remaining six custom masters on 12 December 2026: Priya's indi
 ## Complete approved artwork inventory
 
 All four captains now have approved individual starter and upgrade ship art, optional team upgrade ship art, corresponding custom-hull masters and before/team portraits. Total: 36 approved PNG masters (8 portraits, 14 standard-hull livery concepts, 14 customised hull concepts), plus four supplied base references. These are artwork approvals, not gameplay implementation or in-game acceptance. No version bump.
+
+## Optional team colours for starter hulls — 13 December 2026
+
+Team refits now cover first-stage hulls too, in both standard-livery and custom-hull form. This supersedes earlier wording limiting team artwork to upgraded hulls. Captains can retain their starter hull when teaming up; normal ship progression remains independent. New images await visual approval. See starter_team_manifest.json for source paths, final prompts, dimensions and hashes. Native fitting, exact weapon/engine alignment and in-game acceptance remain pending.
+
+- Bridget Enforcer: standard and custom team-colour masters.
+- Felix Wolf: standard and custom team-colour masters.
+- Oksana Condor: standard and custom team-colour masters.
+- Priya Lasher: standard and custom team-colour masters.
