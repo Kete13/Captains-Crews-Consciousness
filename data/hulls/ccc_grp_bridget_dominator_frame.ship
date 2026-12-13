@@ -363,8 +363,8 @@
       "arc": 150,
       "id": "WS 008",
       "locations": [
-        -52.563,
-        -18.277
+        -44.006,
+        -15.677
       ],
       "mount": "TURRET",
       "size": "SMALL",
@@ -375,8 +375,8 @@
       "arc": 150,
       "id": "WS 009",
       "locations": [
-        -52.563,
-        18.277
+        -44.006,
+        15.677
       ],
       "mount": "TURRET",
       "size": "SMALL",
