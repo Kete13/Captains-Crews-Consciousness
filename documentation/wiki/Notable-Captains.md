@@ -772,7 +772,7 @@ Aurelian's former first mate and eventual successor aboard the Onslaught. Practi
 
 | Captain | Associated ship artwork |
 |---|---|
-| <a href="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/e98f334956cc90d7f5160bd8404a26a894783a7e/graphics/portraits/legendaryhulls/52_ilyra_sable.png"><img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/e98f334956cc90d7f5160bd8404a26a894783a7e/graphics/portraits/legendaryhulls/52_ilyra_sable.png" alt="Ilyra Sable" width="96"></a><br>**Ilyra Sable** | <a href="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/e98f334956cc90d7f5160bd8404a26a894783a7e/assets/concepts/severed_last_watch/severed-onslaught.png"><img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/e98f334956cc90d7f5160bd8404a26a894783a7e/assets/concepts/severed_last_watch/severed-onslaught.png" alt="Unbroken Vigil — approved concept" width="160"></a><br>**Unbroken Vigil**<br>Severed Onslaught — approved concept artwork |
+| <a href="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/e98f334956cc90d7f5160bd8404a26a894783a7e/graphics/portraits/legendaryhulls/52_ilyra_sable.png"><img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/e98f334956cc90d7f5160bd8404a26a894783a7e/graphics/portraits/legendaryhulls/52_ilyra_sable.png" alt="Ilyra Sable" width="96"></a><br>**Ilyra Sable** | <a href="https://raw.githubusercontent.com/Kete13/Starsector-Convergence/374eab2171402b9598b7ebcce02a80b873a60235/graphics/ships/convergence/onslaught_base/unbroken_vigil.png"><img src="https://raw.githubusercontent.com/Kete13/Starsector-Convergence/374eab2171402b9598b7ebcce02a80b873a60235/graphics/ships/convergence/onslaught_base/unbroken_vigil.png" alt="Unbroken Vigil — current in-game sprite" width="160"></a><br>**Unbroken Vigil**<br>Severed Onslaught — current Convergence sprite |
 
 **Combat temperament:** aggressive  
 **Signature:** Still Occupied — Once per battle, a hit that would destroy the ship leaves it at 10 percent hull instead, and the ship takes 50 percent less hull damage for the next 8 seconds.  
@@ -780,7 +780,7 @@ Aurelian's former first mate and eventual successor aboard the Onslaught. Practi
 
 A former Onslaught damage-control commander who survived being woven into the Convergence's lattice, Ilyra remains stern, attentive and determined to check every occupied compartment. Her autonomy has returned; certainty about the people she once protected has not.
 
-**Availability:** requires the optional Convergence integration. CCC defines her officer and signature, but a compatible Convergence story must recruit her. She is not a normal bar offer. CCC does not grant an additional personal ship or standalone upgrade path when that integration hands her over. The ship image above is approved concept artwork, not a claim that CCC supplies a separate playable hull.
+**Availability:** requires the optional Convergence integration. CCC defines her officer and signature, but a compatible Convergence story must recruit her. She is not a normal bar offer. CCC does not grant an additional personal ship or standalone upgrade path when that integration hands her over. The image above is Convergence’s current Unbroken Vigil sprite: blackened metal, emerald underglow and worn ivory markings along both arms. Convergence supplies this personal hull; CCC does not grant a duplicate.
 
 [Back to group links](#meet-the-captains--story-spoilers)
 
