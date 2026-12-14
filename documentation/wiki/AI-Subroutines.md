@@ -1,6 +1,6 @@
 # AI subroutines
 
-Subroutines provide specialist bonuses for AI ships. Select a ship in **Command Crew → AI Ships** to review eligibility, service, development and **Combined bonuses**.
+Subroutines provide specialist bonuses for AI ships. Select a ship in **Command Crew → AI personalities** to review eligibility, service, development and **Combined bonuses**.
 
 ## Default development schedule
 

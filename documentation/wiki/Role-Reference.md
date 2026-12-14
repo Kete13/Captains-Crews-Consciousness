@@ -72,4 +72,4 @@ Roles are grouped by their in-game crew department. Each ship can have only one 
 | Flight surgeon | -20% crew losses among this carrier's fighter wings; carrier only, no effect on ship crew |
 | Ship's surgeon | -10% ship crew casualties; -10% casualties among its fighter crews |
 
-Carrier and phase restrictions and one-officer-per-department rules still apply. [Command Crew](Command-Crew.md) · [Progression](Crew-Progression.md)
+Carrier and phase restrictions and one-officer-per-department rules still apply. [Command Crew](Command-Crew) · [Progression](Crew-Progression)

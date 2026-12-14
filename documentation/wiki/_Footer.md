@@ -1,1 +1,1 @@
-[CCC home](Home.md) · [Troubleshooting](Troubleshooting.md) · [Report an issue](https://github.com/Kete13/Captains-Crews-Consciousness/issues)
+[CCC home](Home) · [Troubleshooting](Troubleshooting) · [Report an issue](https://github.com/Kete13/Captains-Crews-Consciousness/issues)

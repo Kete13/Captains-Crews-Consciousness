@@ -6,7 +6,7 @@ Eligible recruited captains can request a conversion after **45–75 days in you
 
 ## From request to collection
 
-1. Read the captain's request, then open **Command Crew → Recruitment & Missions** if you want to return to it later.
+1. Read the captain's request, then open **Command Crew → Missions** if you want to return to it later.
 2. Acquire the exact requested stock donor hull and bring it into your active fleet.
 3. Open **Discuss refit / choose donor**, select the particular ship, and confirm.
 4. The donor and captain leave for **30 campaign days**. The old hero ship stays behind. There is **no credit fee** for this conversion.
@@ -23,3 +23,19 @@ The **actual chosen donor** is converted. Its weapons, wings, fitted and permane
 The rendezvous is selected when the captain departs, favouring a safe market with a shipyard, with a safe-market fallback. Follow the current Intel destination if the original market becomes unsuitable. Collection requires being physically near the market.
 
 Where the relevant MagicLib paintjob integration is available, collection also unlocks the matching standard-hull paintjob. This does not turn every concept or proposed ship stage into an available upgrade.
+
+## Independent groups and the Ninth Throne
+
+The Quiet Hours, The Unclaimed and The Last Word recruit individually and progress independently. Team formation is not an upgrade prerequisite, and unrecruited teammates do not block a refit. Their paths are shown in the [captain grids](Notable-Captains#the-quiet-hours).
+
+The Ninth Throne is different. Valeria and Aurelian gain Jill and Jack after their stage 2 collections. Their reunion, both stage 2 completions and all four characters' presence gate stage 3. A captain away on an eligible refit counts as present; missing required participants pause the later timers.
+
+Once both stage 3 ships are ready, the Invictus handover sends Valeria and Aurelian away together. Jill and Jack leave Command Crew and take command of Scarlet Regnant and Iron Majesty immediately. After the 30-day final refit, The Ninth Throne returns as their joint captain. The result is three hero officer slots—the joint captain and the two successors—not five independently recruitable captains.
+
+Aurelian starts cautious and becomes steady after his first upgrade. The final Invictus carries both Viper's Strike and Ivory Bastions; the joint captain also has the two-part signature described on the [captain page](Notable-Captains#the-ninth-throne).
+
+## Paintjobs and hero hulls
+
+Individual standard-hull liveries unlock through the relevant captain/ship progression. The new groups also unlock separate team paintjobs on standard and custom hulls; see [Group liveries](Group-Liveries). These colours are cosmetic and do not replace the donor/refit process.
+
+Protected hero hulls are excluded from normal market stock and the arms dealer's Custom Production Order catalogue. They are also refused by ordinary ship markets when selling. Keep or store them rather than treating their recruitment reward as a routine resale opportunity.

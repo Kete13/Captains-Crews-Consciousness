@@ -31,10 +31,31 @@ While you have a Trader fleet, accessible storage markets can show a **Sale Dock
 
 The defaults are **eight ships per run** and **10% sale commission**. Base stocking takes priority. Failed or abandoned runs return their sale cargo to the base's Sale Dock where possible. Check the fleet log for proceeds and commission.
 
+## Dangerous systems
+
+Autonomous fleets check the system's own threat rating first; a visible warning beacon is a fallback rather than a requirement. Native Remnant themes map to high (Resurgent), medium (Suppressed) and low (Destroyed). Compatible Convergence system ratings are also recognised.
+
+| Fleet activity | Systems avoided |
+|---|---|
+| Every autonomous fleet | High danger and hostile-controlled systems |
+| Explorers, traders and ship-shopping trips | Any positive danger rating: low, medium or high |
+| Privateers below 150 fleet points | Medium and high danger |
+| Privateers at least 150 fleet points | High danger; medium danger is allowed by this rule |
+
+A fleet's own home system is exempt. These checks govern destination selection, including trading, shopping, Sale Docks and bounty targets; they do not guarantee a safe route or immunity to nearby hostile fleets. A safe-looking system can still be excluded without a beacon.
+
 ## Safety and losses
 
 Fleets can retreat, resupply, lose ships or be destroyed. Commander temperament affects decisions within safety limits. Explorers avoid neutron star systems and skip specified event-horizon danger zones; ordinary game movement can still expose them to hazards.
 
 Protected hero losses can generate recovery wrecks, and missing captains can be rescued or return. Follow Intel markers and rescue reports; protection is not a promise that every destroyed ship is immediately available.
 
-Fallen fleets retain a limited final service record. Fleets lost before that recording feature cannot have their full history reconstructed. Check [Troubleshooting](Troubleshooting.md) when a fleet waits or stops reporting.
+Fallen fleets retain a limited final service record. Fleets lost before that recording feature cannot have their full history reconstructed. Check [Troubleshooting](Troubleshooting) when a fleet waits or stops reporting.
+
+## Fallen fleets and recovery
+
+A destroyed autonomous fleet keeps a final record under **Fallen fleets**: name, role, commander, last-known place, work completed, ships, money and a short final log. The latest 10 are displayed, with up to 40 retained; its last six log entries are saved. Fleets removed before this feature cannot have a full history reconstructed.
+
+Ships and captains still attached when contact is lost are processed individually. Protected hero ships can leave tracked wrecks and missing captains can be rescued or return. Rescue reports can reveal the ship's last position; check the associated **Show on map** actions. Ship recovery and captain rescue are separate events.
+
+For the new captain groups, members in the same autonomous fleet can form their team together. A member in one autonomous fleet does not count as together with a member in your fleet or another autonomous fleet. See [Group liveries](Group-Liveries#forming-a-team).

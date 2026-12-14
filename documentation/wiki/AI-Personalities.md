@@ -1,6 +1,6 @@
 # AI personalities
 
-Manage automated ships under **Command Crew → AI Ships**. An AI personality has a name, portrait, core type, temperament and history. It is separate from the physical AI core.
+Manage automated ships under **Command Crew → AI personalities**. An AI personality has a name, portrait, core type, temperament and history. It is separate from the physical AI core.
 
 ## Developing and invoking
 

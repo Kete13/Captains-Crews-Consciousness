@@ -2,7 +2,9 @@
 
 **CCC** is a Starsector mod by **Kete**, adding notable captains and their unique ships, specialist Command Crew, AI personalities and autonomous fleets.
 
-This guide describes the default branch checked on **3 December 2026** (mod metadata **0.81.0**, Starsector **0.98.5a-RC8**). Your installed release may differ. Values below are defaults; saved LunaLib settings take precedence.
+This guide was checked on **14 December 2026** against current `main` (mod metadata **0.83.0**, Starsector **0.98.5a-RC8**), including the latest merged captain-group content. Your packaged release may predate that work even if its version label matches. Saved LunaLib settings take precedence over defaults.
+
+**New:** [Recent changes](Recent-Changes) · [Recruitment Intel and markers](Recruitment-Missions) · [Group liveries](Group-Liveries)
 
 ## Start here
 
@@ -21,7 +23,10 @@ This guide describes the default branch checked on **3 December 2026** (mod meta
 | [Named Command Crew](Named-Command-Crew) | Portraits, backgrounds, signatures and personal commissions |
 | [Crew progression](Crew-Progression) | Familiarity, advancement and retained partnerships |
 | [Role reference](Role-Reference) | Specialist roles and their baseline effects |
-| [Notable captains](Notable-Captains) | Captain backgrounds, personalities, groups and recruitment |
+| [Notable captains](Notable-Captains) | 63 registered identities, portraits, ship-stage grids, personalities and signatures |
+| [Recruitment and missions](Recruitment-Missions) | Intel cards, debriefs, map actions and six objective markers |
+| [Group liveries](Group-Liveries) | Team formation, unlock rules and individual/team paintjob galleries |
+| [Recent changes](Recent-Changes) | What changed since the earlier wiki snapshot |
 | [Ship upgrades](Ship-Upgrades) | Donor hulls, service timers and rendezvous |
 | [AI personalities](AI-Personalities) | Development, invocation and Neural Network Matrices |
 | [AI subroutines](AI-Subroutines) | Development costs, bonuses and binding |

@@ -1,10 +1,10 @@
 # CCC wiki source and publishing
 
-[Preview the player guide](Home.md). The [live GitHub Wiki](https://github.com/Kete13/Captains-Crews-Consciousness/wiki) is enabled. These are its maintained source pages; this directory and the native wiki are separate Git repositories.
+[Preview the player guide](Home). The [live GitHub Wiki](https://github.com/Kete13/Captains-Crews-Consciousness/wiki) is enabled. These are its maintained source pages; this directory and the native wiki are separate Git repositories.
 
 ## Source and scope
 
-Prepared 3 December 2026 against default-branch metadata 0.81.0. Sources: `mod_info.json`, current `src/kete/fo` and `src/legendaryhulls` implementations, `documentation/CHANGELOG.txt`, `Mod_Settings_Menu.md`, `Hero_Upgrade_Missions.md`, and current AI/Fleet Command notes. Historical proposals were not treated as current player instructions. The captain and role references were derived from runtime declarations.
+Refreshed 14 December 2026 against main at e98f334956cc90d7f5160bd8404a26a894783a7e (metadata 0.83.0, including subsequent merged captain-group work). Sources: `mod_info.json`, current `src/kete/fo` and `src/legendaryhulls` implementations, `documentation/CHANGELOG.txt`, `Mod_Settings_Menu.md`, `Hero_Upgrade_Missions.md`, and current AI/Fleet Command notes. Historical proposals were not treated as current player instructions. The captain and role references were derived from runtime declarations.
 
 No runtime files, save data, dependencies or version metadata are changed. This is documentation only and requires no mod version bump.
 
@@ -36,4 +36,4 @@ Run from the CCC repository root. If `/tmp/ccc-wiki` exists, choose a fresh dire
 
 ## Maintenance
 
-Keep player-facing pages based on shipped behaviour. Recheck UI names, settings and source when they change; update the checked date/version on Home. Keep spoilers in the reference page. Never infer full runtime validation from unit checks or a design document.
+Keep player-facing pages based on shipped behaviour. Recheck UI names, settings and source when they change; update the checked date/version on Home. Keep character spoilers in the grouped Notable Captains page. Captain Reference and Captain Gallery were consolidated and should not be recreated. Never infer full runtime validation from unit checks or a design document.

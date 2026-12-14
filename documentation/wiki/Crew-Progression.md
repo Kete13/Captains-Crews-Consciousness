@@ -23,6 +23,6 @@ Familiarity applies to ordinary ship-role talents. It does not multiply unique s
 
 Ordinary specialists have three advancement stages: **Experienced → Veteran → Distinguished**. Relevant completed activities can grant advancement; it is not a guaranteed promotion after each event. Battles are relevant to all roles, while exploration, survey and salvage eligibility varies by role.
 
-The advancement factors are 1.0, 1.1 and 1.2 before other applicable modifiers. Hull affinities and traits can also affect an officer's value. Check their profile and [role reference](Role-Reference.md), rather than assuming every displayed percentage has the same scaling or scope.
+The advancement factors are 1.0, 1.1 and 1.2 before other applicable modifiers. Hull affinities and traits can also affect an officer's value. Check their profile and [role reference](Role-Reference), rather than assuming every displayed percentage has the same scaling or scope.
 
 Service histories begin with recorded events; installing or updating the mod cannot reconstruct every battle from before the system tracked it.

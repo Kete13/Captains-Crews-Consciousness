@@ -1,10 +1,10 @@
 # Named Command Crew
 
-Meet CCC's named shipboard specialists: **21 crew entries**, including Darius and Rhea Calder as one combined record. These officers serve in the Command Crew roster rather than replacing a ship's captain. Their fixed specialisation, personal signature and story distinguish them from ordinary recruits.
+Meet CCC's named shipboard specialists: **21 permanent specialist entries**, plus **Jill and Jack's temporary first-mate roles**, including Darius and Rhea Calder as one combined record. These officers serve in the Command Crew roster rather than replacing a ship's captain. Their fixed specialisation, personal signature and story distinguish them from ordinary recruits.
 
 ## Quick links
 
-**Departments:** [Engineering](#engineering) · [Science and Intelligence](#science-and-intelligence) · [Navigation](#navigation) · [Operations and Logistics](#operations-and-logistics) · [Medical and Personnel](#medical-and-personnel)
+**Departments:** [Command and Tactics — first mates](#the-ninth-throne-first-mates) · [Engineering](#engineering) · [Science and Intelligence](#science-and-intelligence) · [Navigation](#navigation) · [Operations and Logistics](#operations-and-logistics) · [Medical and Personnel](#medical-and-personnel)
 
 **Engineering:** [Nadia Serrat](#nadia-serrat) · [Oren Tal](#oren-tal) · [Bram Holt](#bram-holt) · [Garrick "Sparks" Holt](#garrick-sparks-holt) · [Tamsin "Rivet" Cole](#tamsin-rivet-cole) · [Professor Barnaby "Fizz" Wexler](#professor-barnaby-fizz-wexler) · [Darius and Rhea Calder](#darius-and-rhea-calder)
 
@@ -18,9 +18,11 @@ Meet CCC's named shipboard specialists: **21 crew entries**, including Darius an
 
 [How Command Crew work](Command-Crew) · [Role reference](Role-Reference) · [Notable captains and linked groups](Notable-Captains)
 
+**First mates:** [Jill](#jill--first-mate) · [Jack](#jack--first-mate)
+
 ## Recruitment and assignment
 
-Three of the original named crew join with their associated notable captains: Nadia with Corvin Rook, Oren with Selene Arct, and Bram with Roland Harker. Yara and Celia have personal offers. The other specialists have individual commissions; follow their current objectives under Command Crew's recruitment controls.
+Three of the original named crew join with their associated notable captains: Nadia with Corvin Rook, Oren with Selene Arct, and Bram with Roland Harker. Yara and Celia have personal offers. The other specialists have individual commissions; follow their current objectives under Command Crew → Missions.
 
 Named crew obey the configured ship capacity and one-per-department assignment rule, and can be transferred through Command Crew. These specialists serve as Command Crew rather than notable ship captains. The Calder duo is recruited and assigned together as a single record. Signature descriptions below are additional to the ordinary role; assignment and eligibility conditions still apply.
 
@@ -328,4 +330,33 @@ A disgraced Luddic healer who treats pirates and refugees, Malach refuses to mak
 
 [Back to quick links](#quick-links)
 
-*Roster and signature descriptions checked against CCC 0.81.0 runtime definitions on 3 December 2026. Portraits use the mod's registered images.*
+
+## The Ninth Throne first mates
+
+These two Command and Tactics crew members join after their captain's first upgrade (stage 2). They initially use ordinary role bonuses and have **no unique Command Crew signature**. Their later captain signatures apply only after the final handover, when they leave Command Crew and take command of their own ships.
+
+### Jill — first mate
+
+| Portrait | Crew member |
+|---|---|
+| <img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/e98f334956cc90d7f5160bd8404a26a894783a7e/graphics/portraits/ninth_throne_jill_first_mate.png" alt="Jill — first mate" width="96"> | **Jill**<br>Weapons officer<br>Command and Tactics — Valeria |
+
+A pirate veteran with a gold-toothed grin, Jill has quietly run the Red Viper's ship for longer than Valeria admits. Direct, competitive and comfortable on the gun decks, she brings practical competence to her captain's royal ambitions.
+
+**Recruitment:** joins when Valeria collects The Gilded Viper. At the Invictus handover she becomes the captain of Scarlet Regnant, gaining **Kick Them While They're Down**. [Captain entry](Notable-Captains#jill).
+
+[Back to quick links](#quick-links)
+
+### Jack — first mate
+
+| Portrait | Crew member |
+|---|---|
+| <img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/e98f334956cc90d7f5160bd8404a26a894783a7e/graphics/portraits/ninth_throne_jack_first_mate.png" alt="Jack — first mate" width="96"> | **Jack**<br>Executive officer<br>Command and Tactics — Aurelian |
+
+A weathered pirate veteran with a dry sense of humour, Jack keeps the Black Baron's plans working in practice. He trusts preparation, repair crews and ships that can get everybody home more than a grand title.
+
+**Recruitment:** joins when Aurelian collects The Iron Baron. At the Invictus handover he becomes captain of Iron Majesty, gaining **Keep Her Flying**. [Captain entry](Notable-Captains#jack).
+
+[Back to quick links](#quick-links)
+
+*Checked 14 December 2026 against the named-crew definitions and Ninth Throne implementation on main. Officer Emeritus Sol Renn uses his revised title for new recruits; an already-recruited copy in an older save can retain its saved name.*

@@ -5,7 +5,8 @@
 | Item | Requirement |
 |---|---|
 | Starsector | 0.98.5a-RC8, as declared in current mod metadata |
-| Dependency | LunaLib |
+| Required dependency | LunaLib |
+| Optional | MagicLib for supported liveries; Convergence for Ilyra Sable's external recruitment |
 | CCC | A packaged build containing `mod_info.json`, `jars/HeroHulls.jar`, `data` and `graphics` |
 
 1. Install LunaLib in `Starsector/mods`.
@@ -24,4 +25,10 @@ Avoid mixing files from multiple releases. Removing CCC from a save after its sh
 
 The source archive is intended for development; prefer the packaged build linked by the maintainer. [Build instructions](https://github.com/Kete13/Captains-Crews-Consciousness/blob/main/documentation/BUILDING.txt) explain rebuilding from source. The metadata declares LunaLib as the required dependency; optional integrations should not be confused with installation requirements.
 
-See [Troubleshooting](Troubleshooting.md) for missing Intel entries and load errors.
+See [Troubleshooting](Troubleshooting) for missing Intel entries and load errors.
+
+## Version and current main
+
+The repository metadata is **0.83.0**, while `main` also includes later merged work such as the three new captain groups and their liveries. A release zip with the same metadata can predate those commits. Use [Recent changes](Recent-Changes) to see what this wiki includes, and check the maintainer's packaged release rather than assuming every source-branch feature is already in your installation.
+
+Eight captains moved from cautious/timid to steady, and already-saved copies are migrated once. Aurelian also settles to steady after his first upgrade. Replacing CCC updates the artwork and mission-marker presentation without changing the identity of your recruited captains. Sol Renn's saved display name is an exception: existing recruited copies may retain his old title.
