@@ -1,0 +1,15 @@
+{
+  "variantId": "lh_still_awake_Hull",
+  "hullId": "lh_still_awake",
+  "displayName": "Hull",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": false,
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

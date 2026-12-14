@@ -1,0 +1,15 @@
+{
+  "variantId": "lh_third_way_out_Hull",
+  "hullId": "lh_third_way_out",
+  "displayName": "Hull",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": false,
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

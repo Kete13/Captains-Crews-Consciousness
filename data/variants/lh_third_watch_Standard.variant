@@ -1,0 +1,15 @@
+{
+  "variantId": "lh_third_watch_Standard",
+  "hullId": "lh_third_watch",
+  "displayName": "Standard",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": true,
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

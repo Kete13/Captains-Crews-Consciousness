@@ -37,6 +37,16 @@ public final class HeroUpgradeText {
             case 45:return "We need more room for the guns that keep the small things off our backs.";
             case 47:return HeroUpgrades.completed(captain)<2?"A queen should not be seen in an Enforcer. I have found a Dominator worth gilding.":HeroUpgrades.completed(captain)<3?"The Gilded Viper was a start. A queen needs a flagship, and I know exactly which one.":"A throne needs two, and for once Aurelian agrees with me. Find us an Invictus. Jill and Jack can mind our ships.";
             case 48:return HeroUpgrades.completed(captain)<2?"A baron needs a seat of power. An Eagle, properly fortified, will serve for now.":"The Iron Baron has served. A king's ship is the next step of the plan, and the plan is sound.";
+            case 53:return "I can hold a bigger ship as well as I hold this one. Help me find the hull and I'll take the next watch.";
+            case 54:return "I've heard of a larger frame with better receivers. I would like to listen from it.";
+            case 55:return "A bigger lifeboat means more people through the door. I know which hull I want.";
+            case 56:return HeroUpgrades.completed(captain)<2?"A bigger hull can carry more people out. I've found a Dominator worth taking.":"The last lifeboat should be big enough for everyone. There's an Onslaught that will do.";
+            case 57:return "I need a ship that can carry more exits with it. I know where to find one.";
+            case 58:return "My instruments need a bigger platform. I've found a hull that will carry them.";
+            case 59:return "More wings means more people we can bring home. I know which hull I want.";
+            case 60:return HeroUpgrades.completed(captain)<2?"I need a ship worthy of the contest. I know the hull.":"The last word should come from a ship that cannot be argued with.";
+            case 61:return HeroUpgrades.completed(captain)<2?"My signal wants a bigger transmitter. I've found just the frame.":"One last broadcast, from a ship worth listening to.";
+            case 62:return "The paperwork is filed. I need a platform that can deliver it.";
             default:return "I've put together plans for a larger ship. I'd like your help getting the hull.";
         }
     }

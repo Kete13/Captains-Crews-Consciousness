@@ -1,0 +1,19 @@
+{
+  "baseHullId": "ccc_grp_oksana_condor_frame",
+  "skinHullId": "lh_buyout",
+  "hullName": "Expedition Condor",
+  "descriptionId": "lh_buyout",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_buyout.png",
+  "tech": "The Unclaimed",
+  "baseValueMult": 1.5,
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "no_sell",
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_unc_oksana",
+    "lh_ship_of_legend"
+  ]
+}

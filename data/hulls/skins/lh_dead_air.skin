@@ -1,0 +1,19 @@
+{
+  "baseHullId": "ccc_grp_oswald_shade_frame",
+  "skinHullId": "lh_dead_air",
+  "hullName": "Listening Shade",
+  "descriptionId": "lh_dead_air",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_dead_air.png",
+  "tech": "The Quiet Hours",
+  "baseValueMult": 1.5,
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "no_sell",
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_qh_oswald",
+    "lh_ship_of_legend"
+  ]
+}

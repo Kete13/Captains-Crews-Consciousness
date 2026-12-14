@@ -1,0 +1,15 @@
+{
+  "variantId": "lh_carrier_wave_Hull",
+  "hullId": "lh_carrier_wave",
+  "displayName": "Hull",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": false,
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

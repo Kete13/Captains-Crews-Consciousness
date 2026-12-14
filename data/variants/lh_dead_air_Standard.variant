@@ -1,0 +1,15 @@
+{
+  "variantId": "lh_dead_air_Standard",
+  "hullId": "lh_dead_air",
+  "displayName": "Standard",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": true,
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

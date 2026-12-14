@@ -1,0 +1,15 @@
+{
+  "variantId": "lh_last_lifeboat_Hull",
+  "hullId": "lh_last_lifeboat",
+  "displayName": "Hull",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": false,
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

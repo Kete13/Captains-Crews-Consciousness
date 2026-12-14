@@ -1,0 +1,15 @@
+{
+  "variantId": "lh_field_notes_Standard",
+  "hullId": "lh_field_notes",
+  "displayName": "Standard",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": true,
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

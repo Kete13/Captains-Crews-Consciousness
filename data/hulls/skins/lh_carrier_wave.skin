@@ -1,0 +1,20 @@
+{
+  "baseHullId": "ccc_grp_oswald_harbinger_frame",
+  "skinHullId": "lh_carrier_wave",
+  "hullName": "Listening Harbinger",
+  "descriptionId": "lh_carrier_wave",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_carrier_wave.png",
+  "tech": "The Quiet Hours",
+  "baseValueMult": 1.5,
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "no_sell",
+    "lh_hero",
+    "lh_upgrade",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_qh_oswald",
+    "lh_ship_of_legend"
+  ]
+}

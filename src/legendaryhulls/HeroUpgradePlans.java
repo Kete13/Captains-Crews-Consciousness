@@ -53,7 +53,20 @@ public final class HeroUpgradePlans {
         new Plan(48, 2, "eagle", "ccc_nt_aurelian_eagle", "ccc_nt_aurelian_eagle_Hull", "The Iron Baron"),
         new Plan(48, 3, "onslaught", "ccc_nt_aurelian_onslaught", "ccc_nt_aurelian_onslaught_Hull", "Iron Majesty"),
         // Joint final stage, on Valeria's record: Aurelian leaves with her and the combined captain returns (NinthThroneCaptains).
-        new Plan(47, 4, "invictus", "ccc_nt_joint_invictus", "ccc_nt_joint_invictus_Hull", "The Ninth Throne")
+        new Plan(47, 4, "invictus", "ccc_nt_joint_invictus", "ccc_nt_joint_invictus_Hull", "The Ninth Throne"),
+        new Plan(53, 2, "enforcer", "lh_still_awake", "lh_still_awake_Hull", "Still Awake"),
+        new Plan(54, 2, "harbinger", "lh_carrier_wave", "lh_carrier_wave_Hull", "Carrier Wave"),
+        new Plan(55, 2, "shrike", "lh_third_way_out", "lh_third_way_out_Hull", "Third Way Out"),
+        new Plan(56, 2, "dominator", "lh_safe_harbour", "lh_safe_harbour_Hull", "Safe Harbour"),
+        new Plan(56, 3, "onslaught", "lh_last_lifeboat", "lh_last_lifeboat_Hull", "Last Lifeboat"),
+        new Plan(57, 2, "medusa", "lh_return_to_sender", "lh_return_to_sender_Hull", "Return to Sender"),
+        new Plan(58, 2, "sunder", "lh_peer_review", "lh_peer_review_Hull", "Peer Review"),
+        new Plan(59, 2, "heron", "lh_clear_title", "lh_clear_title_Hull", "Clear Title"),
+        new Plan(60, 2, "hammerhead", "lh_matter_of_honour", "lh_matter_of_honour_Hull", "Matter of Honour"),
+        new Plan(60, 3, "eradicator", "lh_court_of_appeal", "lh_court_of_appeal_Hull", "Court of Appeal"),
+        new Plan(61, 2, "sunder", "lh_prime_time", "lh_prime_time_Hull", "Prime Time"),
+        new Plan(61, 3, "champion", "lh_last_broadcast", "lh_last_broadcast_Hull", "Last Broadcast"),
+        new Plan(62, 2, "manticore", "lh_warrant_served", "lh_warrant_served_Hull", "Warrant Served")
     };
     public static Plan next(int captain,int completedStage) {
         for(Plan plan:ALL)if(plan.captain==captain && plan.stage==completedStage+1)return plan;

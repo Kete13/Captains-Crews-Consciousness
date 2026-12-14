@@ -1,0 +1,15 @@
+{
+  "variantId": "lh_open_mic_Standard",
+  "hullId": "lh_open_mic",
+  "displayName": "Standard",
+  "fluxCapacitors": 0,
+  "fluxVents": 0,
+  "goalVariant": true,
+  "hullMods": [],
+  "permaMods": [],
+  "sMods": [],
+  "weaponGroups": [],
+  "tags": [
+    "always_recoverable"
+  ]
+}

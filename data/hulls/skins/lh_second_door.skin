@@ -1,0 +1,19 @@
+{
+  "baseHullId": "ccc_grp_leonie_kite_frame",
+  "skinHullId": "lh_second_door",
+  "hullName": "Smuggler Kite",
+  "descriptionId": "lh_second_door",
+  "spriteName": "graphics/ships/legendaryhulls/groups/lh_second_door.png",
+  "tech": "The Quiet Hours",
+  "baseValueMult": 1.5,
+  "incompatibleWithBaseHull": true,
+  "tags": [
+    "no_sell",
+    "lh_hero",
+    "no_bp_drop"
+  ],
+  "builtInMods": [
+    "lh_qh_leonie",
+    "lh_ship_of_legend"
+  ]
+}

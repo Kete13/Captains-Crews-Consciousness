@@ -43,7 +43,20 @@ public final class HeroUpgradeHulls {
         "ccc_nt_valeria_dominator",
         "ccc_nt_valeria_retribution",
         "ccc_nt_aurelian_eagle",
-        "ccc_nt_aurelian_onslaught"
+        "ccc_nt_aurelian_onslaught",
+        "lh_still_awake",
+        "lh_carrier_wave",
+        "lh_third_way_out",
+        "lh_safe_harbour",
+        "lh_last_lifeboat",
+        "lh_return_to_sender",
+        "lh_peer_review",
+        "lh_clear_title",
+        "lh_matter_of_honour",
+        "lh_court_of_appeal",
+        "lh_prime_time",
+        "lh_last_broadcast",
+        "lh_warrant_served"
     };
     private static final int[] CAPTAINS = {29, 30, 30, 31, 31, 32, 33, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 7, 8, 1, 1, 2, 6, 18, 18, 19, 20, 21, 22, 24, 27, 28, 28, 47, 47, 48, 48};
     public static int heroIndex(String hull) {
