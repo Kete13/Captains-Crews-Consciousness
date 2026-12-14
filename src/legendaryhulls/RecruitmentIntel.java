@@ -79,7 +79,8 @@ public class RecruitmentIntel extends BaseIntelPlugin {
  }
  public Set<String> getIntelTags(SectorMapAPI map){
   Set<String> tags=new HashSet<String>();
-  tags.add(finished(index)?"Completed":"Missions");
+  if(finished(index))return tags; // a completed recruitment leaves every category (Missions, Accepted, Completed and Fleet management)
+  tags.add("Missions");
   tags.add(kete.fo.FleetCommandIntel.SECTION); // also listed under Fleet management, with the other Command Crew items
   LegendState s=LegendRecruitment.state(index);
   if(!s.betrayed&&s.phase>=LegendState.ACTIVE&&s.phase<LegendState.RECRUITED)tags.add("Accepted");
@@ -87,6 +88,6 @@ public class RecruitmentIntel extends BaseIntelPlugin {
  }
  protected void advanceImpl(float amount){
   super.advanceImpl(amount);
-  try{if(finished(index)&&!isEnding()&&!isEnded()){LegendRecruitment.state(index).card=null;endAfterDelay();}}catch(RuntimeException ex){kete.fo.Safe.fail("RecruitmentIntel.advance",ex);}
+  try{if(finished(index)&&!isEnded()){LegendRecruitment.state(index).card=null;endImmediately();}}catch(RuntimeException ex){kete.fo.Safe.fail("RecruitmentIntel.advance",ex);}
  }
 }
