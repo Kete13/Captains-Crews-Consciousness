@@ -111,7 +111,17 @@ public final class CaptainGroups {
   try{
    JSONArray rows=Global.getSettings().loadCSV(PAINTJOBS,MOD);
    for(int n=0;n<rows.length();n++){String id=rows.getJSONObject(n).optString("id","");if(id.startsWith(g.prefix))HeroLiveries.unlock(id);}
+   unlockIndividual(g);
   }catch(Exception|LinkageError ex){Global.getLogger(CaptainGroups.class).warn("Could not unlock team paintjobs for "+g.id+"; will retry",ex);}
+ }
+
+ /** Unlocking the team colours also unlocks every member's individual colours (the starting livery and each upgrade stage). */
+ private static void unlockIndividual(Group g){
+  for(int member:g.members){
+   if(member<0||member>=HeroCampaign.HERO.length||NinthThroneShips.isShip(HeroCampaign.HERO[member]))continue;
+   HeroLiveries.unlock(HeroLiveries.paintjobId(member));
+   for(HeroUpgradePlans.Plan plan:HeroUpgradePlans.ALL)if(plan.captain==member&&!NinthThroneShips.isShip(plan.hullId))HeroLiveries.unlock(HeroLiveries.upgradePaintjobId(plan));
+  }
  }
 
  /** Re-applies paintjob unlocks for founded groups on load, so later-added team paintjobs and a late-installed library are covered. */
