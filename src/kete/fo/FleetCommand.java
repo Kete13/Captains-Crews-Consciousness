@@ -207,6 +207,9 @@ public final class FleetCommand {
   default Map<String,Integer> stored(String baseId){return new HashMap<String,Integer>();}
   /** Traders: free cargo space aboard, in units. */
   default int cargoRoom(){return 0;}
+  /** Traders: fuel the fleet burns per light year, and its tank size. 0 when unknown. */
+  default float fuelPerLY(){return 0f;}
+  default float fuelCap(){return 0f;}
   /** Traders: buys up to qty at the market for at most maxCredits, into the fleet's cargo. */
   default FleetTrade.Deal buy(String marketId,String commodity,int qty,float maxCredits){return new FleetTrade.Deal(0,0f);}
   /** Traders: sells up to qty of what the fleet carries at the market. */
@@ -938,9 +941,11 @@ public final class FleetCommand {
   List<FleetTrade.Quote> quotes=h.quotes(f.baseId,h.rangeLY());
   int room=h.cargoRoom();
   Map<String,Integer> lack=FleetTrade.shortages(h.stored(f.baseId),fleetsAt(f.baseId));
-  FleetTrade.Run run=FleetTrade.chooseStock(lack,quotes,h.basePrices(),room,f.purse);
+  FleetTrade.Run run=FleetTrade.chooseStock(lack,quotes,h.basePrices(),room,f.purse,h.fuelPerLY(),h.fuelCap());
   if(run==null&&shipRun(f,h))return;// keeping the base stocked comes first, then your ships in Sale Docks, then trading for profit
-  if(run==null&&lack.isEmpty())run=FleetTrade.chooseProfit(quotes,room,f.purse);
+  // a fuel shortage no worthwhile run can fill (small tanks: the trip eats the haul) must not stop the fleet trading for profit
+  boolean onlyFuelShort=lack.size()==1&&lack.containsKey("fuel")&&h.fuelPerLY()>0f;
+  if(run==null&&(lack.isEmpty()||onlyFuelShort))run=FleetTrade.chooseProfit(quotes,room,f.purse);
   if(run==null){
    if(!f.noTargets){f.noTargets=true;report(f,(lack.isEmpty()?"The base is stocked, and nothing worth trading is on offer within reach of "+f.baseName+".":"The base is short of "+join(new ArrayList<String>(lack.keySet()))+", but nothing affordable or worth buying is on offer within reach.")+" It waits at the base and looks again every "+(int)FleetSettings.idleDays()+" days.");}
    grow(f,h);// nothing to trade: spend on ships in the trader's priority order (cargo, power, range)

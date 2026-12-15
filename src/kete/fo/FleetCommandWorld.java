@@ -1209,6 +1209,8 @@ final class FleetCommandWorld implements FleetCommand.World{
    }catch(Throwable ignored){}
    return out;
   }
+  public float fuelPerLY(){try{return fleet.getLogistics().getFuelCostPerLightYear();}catch(Throwable e){return 0f;}}
+  public float fuelCap(){try{return fleet.getCargo().getMaxFuel();}catch(Throwable e){return 0f;}}
   public int cargoRoom(){try{return Math.max(0,(int)fleet.getCargo().getSpaceLeft());}catch(Throwable e){return 0;}}
   public FleetTrade.Deal buy(String marketId,String commodity,int qty,float maxCredits){
    try{
