@@ -85,7 +85,7 @@ final class FleetCommandWorld implements FleetCommand.World{
  public FleetCommand.Place place(String id){
   if(id==null)return null;
   if(id.startsWith("pos:"))return new FleetCommand.Place(id,"a last known position");
-  MarketAPI m=Global.getSector().getEconomy().getMarket(id);if(m!=null)return friendly(m)||validBase(m)?placeOf(m):null;
+  MarketAPI m=marketById(id);if(m!=null)return friendly(m)||validBase(m)?placeOf(m):null;
   SectorEntityToken e=Global.getSector().getEntityById(id);
   return e==null||e.isExpired()||e.getContainingLocation()==null?null:new FleetCommand.Place(id,e.getName()+(e.getContainingLocation().getName()==null?"":" ("+e.getContainingLocation().getName()+")"));
  }
@@ -317,7 +317,7 @@ final class FleetCommandWorld implements FleetCommand.World{
  public List<FleetSaleDock.Dock> saleDocks(String baseId,float maxLY){
   List<FleetSaleDock.Dock> out=new ArrayList<FleetSaleDock.Dock>();
   try{
-   MarketAPI base=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);if(base==null||base.getPrimaryEntity()==null)return out;
+   MarketAPI base=baseId==null?null:marketById(baseId);if(base==null||base.getPrimaryEntity()==null)return out;
    for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
     if(!m.hasSubmarket(FleetSaleDock.SUBMARKET_ID)||!validBase(m))continue;
     if(m!=base&&SystemDanger.avoid(m.getStarSystem(),SystemDanger.Role.TRADER,0f,base.getStarSystem()))continue;
@@ -332,7 +332,7 @@ final class FleetCommandWorld implements FleetCommand.World{
  }
  public FleetCommand.Place saleMarket(String fromId,float maxLY){
   try{
-   MarketAPI from=fromId==null?null:Global.getSector().getEconomy().getMarket(fromId);if(from==null||from.getPrimaryEntity()==null)return null;
+   MarketAPI from=fromId==null?null:marketById(fromId);if(from==null||from.getPrimaryEntity()==null)return null;
    MarketAPI best=null;float bestLY=Float.MAX_VALUE;
    for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
     if(!friendly(m))continue;
@@ -360,15 +360,40 @@ final class FleetCommandWorld implements FleetCommand.World{
  static boolean validBase(MarketAPI m){
   try{return baseCandidate(m)&&Misc.playerHasStorageAccess(m)&&Misc.getStorageCargo(m)!=null;}catch(Throwable t){return false;}
  }
+
+ // ---- abandoned stations --------------------------------------------------------------------------
+ /** Abandoned stations (e.g. a derelict terraforming platform) carry a market with free storage that is never registered with the economy, so getMarketsCopy()/getMarket(id) cannot see it. */
+ private static final Map<String,MarketAPI> ABANDONED=new HashMap<String,MarketAPI>();
+ private static long abandonedBuilt=-100000L;
+ private static void scanAbandoned(){
+  abandonedBuilt=System.currentTimeMillis();ABANDONED.clear();
+  try{
+   for(StarSystemAPI sys:Global.getSector().getStarSystems())for(SectorEntityToken e:sys.getAllEntities()){
+    MarketAPI m=e.getMarket();
+    if(m!=null&&m.getId()!=null&&e.getMemoryWithoutUpdate().getBoolean("$abandonedStation"))ABANDONED.put(m.getId(),m);
+   }
+  }catch(Throwable ignored){}
+ }
+ /** The market with this id: from the economy, else an abandoned station's. */
+ static MarketAPI marketById(String id){
+  if(id==null)return null;
+  MarketAPI m=Global.getSector().getEconomy().getMarket(id);if(m!=null)return m;
+  m=ABANDONED.get(id);
+  if(m==null&&System.currentTimeMillis()-abandonedBuilt>5000L){scanAbandoned();m=ABANDONED.get(id);}
+  return m;
+ }
+ /** Every abandoned station market in the sector (freshly scanned). */
+ static List<MarketAPI> abandonedMarkets(){scanAbandoned();return new ArrayList<MarketAPI>(ABANDONED.values());}
  public List<FleetCommand.Place> bases(){
   List<FleetCommand.Place> out=new ArrayList<FleetCommand.Place>();
   final CampaignFleetAPI player=Global.getSector().getPlayerFleet();List<MarketAPI> ok=new ArrayList<MarketAPI>();
   for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy())if(validBase(m))ok.add(m);
+  for(MarketAPI m:abandonedMarkets())if(!ok.contains(m)&&validBase(m))ok.add(m);// abandoned stations are not in the economy list
   Collections.sort(ok,new Comparator<MarketAPI>(){public int compare(MarketAPI a,MarketAPI b){return Float.compare(distance(player,a.getPrimaryEntity()),distance(player,b.getPrimaryEntity()));}});
   for(MarketAPI m:ok)out.add(placeOf(m));return out;
  }
  public FleetCommand.Place base(String id){
-  if(id==null)return null;MarketAPI m=Global.getSector().getEconomy().getMarket(id);
+  if(id==null)return null;MarketAPI m=marketById(id);
   return validBase(m)?placeOf(m):null;
  }
  /** True when the system has a neutron star (alone or in a binary or trinary) or pulsar beams. */
@@ -383,7 +408,7 @@ final class FleetCommandWorld implements FleetCommand.World{
  /** How far from the base (light years) an explorer will go. */
  public List<FleetCommand.Place> exploreSystems(String baseId,float maxLY){
   List<FleetCommand.Place> out=new ArrayList<FleetCommand.Place>();
-  MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);if(m==null||m.getPrimaryEntity()==null)return out;
+  MarketAPI m=baseId==null?null:marketById(baseId);if(m==null||m.getPrimaryEntity()==null)return out;
   final SectorEntityToken from=m.getPrimaryEntity();List<StarSystemAPI> near=new ArrayList<StarSystemAPI>();
   for(StarSystemAPI s:Global.getSector().getStarSystems()){
    if(s.getId()==null||s.hasTag(Tags.THEME_HIDDEN)||s.getHyperspaceAnchor()==null)continue;
@@ -446,7 +471,7 @@ final class FleetCommandWorld implements FleetCommand.World{
    String[] p=marketId.split(":");if(p.length<4)return null;LocationAPI loc=location(p[1]);
    try{return loc==null?null:loc.createToken(Float.parseFloat(p[2]),Float.parseFloat(p[3]));}catch(NumberFormatException e){return null;}
   }
-  MarketAPI m=Global.getSector().getEconomy().getMarket(marketId);
+  MarketAPI m=marketById(marketId);
   return m!=null?m.getPrimaryEntity():Global.getSector().getEntityById(marketId);
  }
 
@@ -760,7 +785,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   }
   public FleetCommand.Dock dock(String baseId,float cut){
    FleetCommand.Dock d=new FleetCommand.Dock();
-   MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);
+   MarketAPI m=baseId==null?null:marketById(baseId);
    CargoAPI store=null;try{store=m==null?null:Misc.getStorageCargo(m);}catch(Throwable ignored){}
    if(store==null){d.text="The base has no storage the fleet can use, so it keeps carrying the haul.";return d;}
    CargoAPI cargo=fleet.getCargo();d.fullness=cargo.getMaxCapacity()<=0f?0f:cargo.getSpaceUsed()/cargo.getMaxCapacity();List<CargoStackAPI> stacks=new ArrayList<CargoStackAPI>();List<Float> amounts=new ArrayList<Float>();List<FleetBase.Row> rows=new ArrayList<FleetBase.Row>();
@@ -811,7 +836,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   public List<FleetShopping.Candidate> offers(String baseId,float maxLY){
    List<FleetShopping.Candidate> out=new ArrayList<FleetShopping.Candidate>();
    try{
-    MarketAPI base=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);if(base==null||base.getPrimaryEntity()==null)return out;
+    MarketAPI base=baseId==null?null:marketById(baseId);if(base==null||base.getPrimaryEntity()==null)return out;
     float supplyPrice=Global.getSettings().getCommoditySpec("supplies").getBasePrice()*1.3f,crewPrice=Global.getSettings().getCommoditySpec("crew").getBasePrice()*1.3f;
     for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
      if(!friendly(m)||Misc.getDistanceLY(base.getPrimaryEntity(),m.getPrimaryEntity())>maxLY)continue;
@@ -843,7 +868,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   public FleetCommand.Bought buyShip(String baseId,String key){
    try{
     String[] parts=key==null?null:key.split("\\|");if(parts==null||parts.length<2)return null;
-    MarketAPI m=Global.getSector().getEconomy().getMarket(parts[0]);if(m==null)return null;
+    MarketAPI m=marketById(parts[0]);if(m==null)return null;
     com.fs.starfarer.api.campaign.econ.SubmarketAPI sub=m.getSubmarket(com.fs.starfarer.api.impl.campaign.ids.Submarkets.SUBMARKET_OPEN);if(sub==null||sub.getCargo()==null||sub.getCargo().getMothballedShips()==null)return null;
     FleetMemberAPI stock=null;for(FleetMemberAPI s:sub.getCargo().getMothballedShips().getMembersListCopy())if(parts[1].equals(s.getId())){stock=s;break;}
     if(stock==null)return null;
@@ -882,7 +907,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   public FleetCommand.ShipDrop collectShips(String marketId,int max){
    FleetCommand.ShipDrop out=new FleetCommand.ShipDrop();
    try{
-    MarketAPI m=marketId==null?null:Global.getSector().getEconomy().getMarket(marketId);
+    MarketAPI m=marketId==null?null:marketById(marketId);
     FleetDataAPI dock=saleDockShips(m,false);if(dock==null)return out;
     FleetDataAPI data=fleet.getFleetData();Set<String> cargo=cargoShips();
     for(FleetMemberAPI mem:dock.getMembersListCopy()){
@@ -898,7 +923,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   public FleetCommand.ShipDrop returnShips(String marketId,List<String> ids){
    FleetCommand.ShipDrop out=new FleetCommand.ShipDrop();
    try{
-    MarketAPI m=marketId==null?null:Global.getSector().getEconomy().getMarket(marketId);
+    MarketAPI m=marketId==null?null:marketById(marketId);
     if(m!=null&&!m.hasSubmarket(FleetSaleDock.SUBMARKET_ID)&&validBase(m))m.addSubmarket(FleetSaleDock.SUBMARKET_ID);
     FleetDataAPI dock=saleDockShips(m,true);if(dock==null)return out;
     FleetDataAPI data=fleet.getFleetData();Set<String> cargo=cargoShips();
@@ -914,7 +939,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   public FleetCommand.ShipDrop unloadShips(String baseId,List<String> ids){
    FleetCommand.ShipDrop out=new FleetCommand.ShipDrop();
    try{
-    MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);
+    MarketAPI m=baseId==null?null:marketById(baseId);
     CargoAPI store=null;try{store=m==null?null:Misc.getStorageCargo(m);}catch(Throwable ignored){}
     if(store==null)return out;
     FleetDataAPI data=fleet.getFleetData();FleetDataAPI mb=store.getMothballedShips();
@@ -934,7 +959,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   public FleetCommand.ShipDrop sellShips(String baseId,List<String> ids,float maxLY,float cut){
    FleetCommand.ShipDrop out=new FleetCommand.ShipDrop();
    try{
-    MarketAPI base=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);if(base==null||base.getPrimaryEntity()==null)return out;
+    MarketAPI base=baseId==null?null:marketById(baseId);if(base==null||base.getPrimaryEntity()==null)return out;
     // The base's own market if it has an open submarket for ships, otherwise the nearest friendly one within reach.
     MarketAPI where=null;com.fs.starfarer.api.campaign.econ.SubmarketAPI open=null;float best=Float.MAX_VALUE;
     for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
@@ -962,7 +987,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   }
   public FleetCommand.Trip plan(String baseId,String systemId){
    try{
-    MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);StarSystemAPI s=systemId==null?null:Global.getSector().getStarSystem(systemId);
+    MarketAPI m=baseId==null?null:marketById(baseId);StarSystemAPI s=systemId==null?null:Global.getSector().getStarSystem(systemId);
     if(m==null||m.getPrimaryEntity()==null||s==null||s.getHyperspaceAnchor()==null)return null;
     FleetCommand.Trip t=new FleetCommand.Trip();
     t.ly=Misc.getDistanceLY(m.getPrimaryEntity(),s.getHyperspaceAnchor());
@@ -978,7 +1003,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   public FleetCommand.Provision provision(String baseId,float fuelWant,float suppliesWant,float maxCredits){
    FleetCommand.Provision out=new FleetCommand.Provision();
    try{
-    MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);
+    MarketAPI m=baseId==null?null:marketById(baseId);
     CargoAPI store=null;try{store=m==null?null:Misc.getStorageCargo(m);}catch(Throwable ignored){}
     CargoAPI cargo=fleet.getCargo();
     float needF=Math.max(0f,Math.min(fuelWant,cargo.getMaxFuel())-cargo.getFuel()),needS=Math.max(0f,suppliesWant-cargo.getSupplies());
@@ -1002,7 +1027,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   }
   public String storageReport(String baseId){
    try{
-    MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);
+    MarketAPI m=baseId==null?null:marketById(baseId);
     CargoAPI store=null;try{store=m==null?null:Misc.getStorageCargo(m);}catch(Throwable ignored){}
     if(store==null)return "no storage can be reached.";
     float other=0f;for(CargoStackAPI st:store.getStacksCopy()){if(st.isNull())continue;if(st.isCommodityStack()){String id=st.getCommodityId();if(Commodities.SUPPLIES.equals(id)||Commodities.FUEL.equals(id)||Commodities.HEAVY_MACHINERY.equals(id))continue;}other+=st.getBaseValuePerUnit()*st.getSize();}
@@ -1040,7 +1065,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   public List<FleetBounty.Target> bounties(String baseId,float maxLY){
    List<FleetBounty.Target> out=new ArrayList<FleetBounty.Target>();
    try{
-    MarketAPI base=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);if(base==null||base.getPrimaryEntity()==null)return out;
+    MarketAPI base=baseId==null?null:marketById(baseId);if(base==null||base.getPrimaryEntity()==null)return out;
     float mine=Math.max(1f,fleet.getFleetPoints());
     for(com.fs.starfarer.api.campaign.comm.IntelInfoPlugin i:Global.getSector().getIntelManager().getIntel(com.fs.starfarer.api.impl.campaign.intel.PersonBountyIntel.class)){
      com.fs.starfarer.api.impl.campaign.intel.PersonBountyIntel b=(com.fs.starfarer.api.impl.campaign.intel.PersonBountyIntel)i;
@@ -1152,7 +1177,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   public List<FleetTrade.Quote> quotes(String baseId,float maxLY){
    List<FleetTrade.Quote> out=new ArrayList<FleetTrade.Quote>();
    try{
-    MarketAPI base=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);if(base==null||base.getPrimaryEntity()==null)return out;
+    MarketAPI base=baseId==null?null:marketById(baseId);if(base==null||base.getPrimaryEntity()==null)return out;
     List<String> goods=tradeGoods();
     for(MarketAPI m:Global.getSector().getEconomy().getMarketsCopy()){
      if(!friendly(m)||m.getPrimaryEntity()==null||!m.hasSubmarket(com.fs.starfarer.api.impl.campaign.ids.Submarkets.SUBMARKET_OPEN))continue;
@@ -1178,7 +1203,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   public Map<String,Integer> stored(String baseId){
    Map<String,Integer> out=new HashMap<String,Integer>();
    try{
-    MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);
+    MarketAPI m=baseId==null?null:marketById(baseId);
     CargoAPI store=m==null?null:Misc.getStorageCargo(m);
     if(store!=null)for(String id:FleetTrade.STOCK)out.put(id,(int)store.getCommodityQuantity(id));
    }catch(Throwable ignored){}
@@ -1187,7 +1212,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   public int cargoRoom(){try{return Math.max(0,(int)fleet.getCargo().getSpaceLeft());}catch(Throwable e){return 0;}}
   public FleetTrade.Deal buy(String marketId,String commodity,int qty,float maxCredits){
    try{
-    MarketAPI m=Global.getSector().getEconomy().getMarket(marketId);if(m==null||qty<=0)return new FleetTrade.Deal(0,0f);
+    MarketAPI m=marketById(marketId);if(m==null||qty<=0)return new FleetTrade.Deal(0,0f);
     float unit=unitPrices(m,commodity)[0];if(unit<=0)return new FleetTrade.Deal(0,0f);
     int units=Math.min(Math.min(qty,(int)(maxCredits/unit)),cargoRoom());if(units<=0)return new FleetTrade.Deal(0,0f);
     fleet.getCargo().addCommodity(commodity,units);
@@ -1196,7 +1221,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   }
   public FleetTrade.Deal sell(String marketId,String commodity,int qty){
    try{
-    MarketAPI m=Global.getSector().getEconomy().getMarket(marketId);if(m==null||qty<=0)return new FleetTrade.Deal(0,0f);
+    MarketAPI m=marketById(marketId);if(m==null||qty<=0)return new FleetTrade.Deal(0,0f);
     int units=Math.min(qty,(int)fleet.getCargo().getCommodityQuantity(commodity));if(units<=0)return new FleetTrade.Deal(0,0f);
     float unit=unitPrices(m,commodity)[1];if(unit<=0)return new FleetTrade.Deal(0,0f);
     fleet.getCargo().removeCommodity(commodity,units);
@@ -1205,7 +1230,7 @@ final class FleetCommandWorld implements FleetCommand.World{
   }
   public int deposit(String baseId,String commodity,int qty){
    try{
-    MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);
+    MarketAPI m=baseId==null?null:marketById(baseId);
     CargoAPI store=m==null?null:Misc.getStorageCargo(m);if(store==null)return 0;
     int units=Math.min(qty,(int)fleet.getCargo().getCommodityQuantity(commodity));if(units<=0)return 0;
     fleet.getCargo().removeCommodity(commodity,units);store.addCommodity(commodity,units);
@@ -1213,7 +1238,7 @@ final class FleetCommandWorld implements FleetCommand.World{
    }catch(Throwable e){return 0;}
   }
   public String restock(String baseId){
-   MarketAPI m=baseId==null?null:Global.getSector().getEconomy().getMarket(baseId);
+   MarketAPI m=baseId==null?null:marketById(baseId);
    CargoAPI store=null;try{store=m==null?null:Misc.getStorageCargo(m);}catch(Throwable ignored){}
    if(store==null)return "";
    CargoAPI cargo=fleet.getCargo();
