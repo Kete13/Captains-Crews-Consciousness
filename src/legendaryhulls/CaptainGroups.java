@@ -136,17 +136,26 @@ public final class CaptainGroups {
   return 1f;
  }
 
+ /** Groups whose members start at this roster index (the Quiet Hours onward) only hint at their teammates; they are never named before they are met. */
+ private static final int FIRST_HINT_ONLY=53;
+
  /** "Known associates" text: names and roles only, recruited or not. Null for captains outside a group. */
  public static String associates(int i){
   Group g=groupOf(i);if(g==null||g.members.length<2)return null;
   StringBuilder b=new StringBuilder();
+  boolean hintsOnly=g.members[0]>=FIRST_HINT_ONLY;
   for(int k=0;k<g.members.length;k++){
    int m=g.members[k];if(m==i)continue;
    if(b.length()>0)b.append("; ");
-   b.append(CaptainRoster.NAMES[m]);if(g.role[k].length()>0)b.append(", ").append(g.role[k]);
-   b.append(LegendRecruitment.recruited(m)?" (recruited)":" (not yet found)");
+   if(hintsOnly){ // newer groups: hint at who they run with, never name them
+    String role=g.role[k].length()>0?g.role[k]:"another captain";
+    b.append(LegendRecruitment.recruited(m)?"a "+role+" already in your fleet":"a "+role+" you have not met yet");
+   }else{
+    b.append(CaptainRoster.NAMES[m]);if(g.role[k].length()>0)b.append(", ").append(g.role[k]);
+    b.append(LegendRecruitment.recruited(m)?" (recruited)":" (not yet found)");
+   }
   }
-  return "Known associates in "+g.name+": "+b+".";
+  return hintsOnly?"Rumoured to run with others from "+g.name+": "+b+".":"Known associates in "+g.name+": "+b+".";
  }
 
  /** Shows at most one conversation, and only when nothing else is up. Cheap: checks every couple of seconds. */
