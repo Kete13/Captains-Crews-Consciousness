@@ -58,11 +58,11 @@ public final class HeroUpgradeHulls {
         "lh_last_broadcast",
         "lh_warrant_served"
     };
-    private static final int[] CAPTAINS = {29, 30, 30, 31, 31, 32, 33, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 7, 8, 1, 1, 2, 6, 18, 18, 19, 20, 21, 22, 24, 27, 28, 28, 47, 47, 48, 48};
+    private static final int[] CAPTAINS = {29, 30, 30, 31, 31, 32, 33, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 7, 8, 1, 1, 2, 6, 18, 18, 19, 20, 21, 22, 24, 27, 28, 28, 47, 47, 48, 48, 53, 54, 55, 56, 56, 57, 58, 59, 60, 60, 61, 61, 62};
     public static int heroIndex(String hull) {
         if (hull == null) return -1;
         if (hull.endsWith("_default_D")) hull = hull.substring(0, hull.length()-10);
-        for (int i=0; i<HULLS.length; i++) if (HULLS[i].equals(hull)) return CAPTAINS[i];
+        for (int i=0; i<HULLS.length&&i<CAPTAINS.length; i++) if (HULLS[i].equals(hull)) return CAPTAINS[i];
         return -1;
     }
 }
