@@ -164,7 +164,9 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
    else{m=Global.getFactory().createFleetMember(FleetMemberType.SHIP,HeroCampaign.HERO[i]+"_Standard");m.setShipName(HeroCampaign.NAME[i]);}}
   ShipOfLegend.protect(m.getVariant());
   player.getFleetData().addFleetMember(m);
-  m.setCaptain(captain);CaptainTransfer.update(m);m.getRepairTracker().setCR(0.7f);HeroOwnership.mark(m);player.getFleetData().setSyncNeeded();
+  m.setCaptain(captain);CaptainTransfer.update(m);m.getRepairTracker().setCR(0.7f);HeroOwnership.mark(m);
+  int minimumCrew=(int)Math.ceil(m.getMinCrew());if(minimumCrew>0)player.getCargo().addCrew(minimumCrew); // the ship arrives with its minimum complement, not an empty hull
+  player.getFleetData().setSyncNeeded();
   return true;
  }
  private static float distance(org.lwjgl.util.vector.Vector2f a,org.lwjgl.util.vector.Vector2f b){float x=a.x-b.x,y=a.y-b.y;return x*x+y*y;}
@@ -374,7 +376,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
    :i==28?new String[][]{{"enforcer_Balanced"},{"lasher_Assault"},{"lasher_Assault"}}:i==21?new String[][]{{"hammerhead_Balanced"},{"enforcer_Balanced"},{"wolf_Assault"},{"lasher_Assault"}}
    :i==22?new String[][]{{"fulgent_Standard"},{"lumen_Standard"},{"lumen_Standard"},{"scintilla_Standard"}}
    :i==23?new String[][]{{"enforcer_Balanced"},{"hammerhead_Balanced"},{"lasher_Assault"}}:i==15?new String[][]{{"prometheus2_Standard","onslaught_Standard"},{"dominator_Assault"},{"mora_Strike","eagle_Balanced"},{"enforcer_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"},{"lasher_Assault"}}
-   :i==16?new String[][]{{"conquest_Standard","onslaught_Standard"},{"eagle_Balanced"},{"dominator_Assault"},{"buffalo_Standard"},{"hammerhead_Balanced"},{"enforcer_Balanced"}}
+   :i==16?new String[][]{{"conquest_Standard","onslaught_Standard"},{"eagle_Balanced"},{"dominator_Assault"},{"hammerhead_Balanced"},{"enforcer_Balanced"}}
    :i==17?new String[][]{{"atlas2_Standard","conquest_Standard"},{"dominator_Assault"},{"eagle_Balanced"},{"hammerhead_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"}}
    :i==18?new String[][]{{"enforcer_Balanced"},{"wolf_Assault"},{"lasher_Assault"},{"lasher_Assault"}}
    :i==19?new String[][]{{"medusa_Attack","hammerhead_Balanced"},{"tempest_Attack","wolf_Assault"},{"wolf_Assault"},{"wolf_Assault"}}
@@ -385,7 +387,7 @@ public class LegendRecruitment extends BaseCampaignEventListener implements Ever
    :i==0?new String[][]{{"onslaught_Standard","onslaught_Elite","onslaught_Outdated"},{"dominator_Assault","dominator_Support","dominator_Outdated"},{"eagle_Balanced","eagle_Assault"},{"hammerhead_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"}}
    :i==1?new String[][]{{"hammerhead_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"},{"wolf_Assault","wolf_Strike"}}
    :i==2?new String[][]{{"eagle_Balanced","eagle_Assault","falcon_Attack"},{"hammerhead_Balanced"},{"enforcer_Balanced"}}
-   :i==3?new String[][]{{"eagle_Balanced","falcon_Attack","dominator_Assault"},{"buffalo_Standard","buffalo_pirates_Standard","mule_Standard"},{"condor_Strike","condor_Support","condor_Attack"},{"condor_Support","condor_Strike","gemini_Standard"},{"colossus_Standard","gemini_Standard"},{"hammerhead_Balanced"},{"enforcer_Balanced"}}
+   :i==3?new String[][]{{"eagle_Balanced","falcon_Attack","dominator_Assault"},{"condor_Strike","condor_Support","condor_Attack"},{"condor_Support","condor_Strike"},{"hammerhead_Balanced"},{"enforcer_Balanced"}}
    :i==4?new String[][]{{"brilliant_Standard","fulgent_Standard","aurora_Assault","dominator_Support"},{"lumen_Standard","scintilla_Standard","wolf_Assault"},{"lumen_Standard","scintilla_Standard","wolf_Assault"},{"scintilla_Standard","lumen_Standard","lasher_Assault"},{"lumen_Standard","scintilla_Standard","wolf_Assault"},{"fulgent_Standard","lumen_Standard","enforcer_Balanced"}}
    :i==5?new String[][]{{"legion_Strike","legion_Assault","conquest_Standard","onslaught_Elite","onslaught_Standard"},{"dominator_Assault","dominator_Support","dominator_Outdated"},{"eagle_Assault","eagle_Balanced"},{"falcon_Attack","eagle_Balanced"},{"eagle_Balanced","eagle_Assault"},{"hammerhead_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"}}
    :i==6?new String[][]{{"medusa_Attack","medusa_Support","medusa_Standard","medusa_PD"},{"hammerhead_Balanced"},{"enforcer_Balanced"},{"lasher_Assault"}}
