@@ -35,10 +35,18 @@ public class AiLiveryTests {
         });
     }
     public static void main(String[] args) {
+        check(AiLiveryPlugin.match(null)==null);
+        check(AiLiveryPlugin.match("graphics/portraits/ai_variety/alpha/alpha_02.png")==null);
+        check(AiLiveryPlugin.match("graphics/portraits/ai_variety/gamma/gamma_10.png")==null);
+        check(AiLiveryPlugin.match("graphics/portraits/ai_variety/gamma/gamma_99.png")==null);
         check(AiLiveryPlugin.AI_HULLS.size()==8 && AiLiveryPlugin.AI_SCHEMES.size()==5);
         for(String scheme:AiLiveryPlugin.AI_SCHEMES) for(String hull:AiLiveryPlugin.AI_HULLS) {
             String id=AiLiveryPlugin.aiId(hull,scheme);
             String path="graphics/portraits/ai_variety/"+scheme.split("_")[0]+"/"+scheme+".png";
+            String[] aliases = {"ai_variety/beta/beta_13.png", "ai_variety/beta/beta_21.png",
+                    "ai_variety/gamma/gamma_21.png", "ai_variety/alpha/alpha_09.png", "ai_variety/beta/beta_02.png"};
+            check(scheme.equals(AiLiveryPlugin.match(path)));
+            path = "graphics/portraits/"+aliases[AiLiveryPlugin.AI_SCHEMES.indexOf(scheme)];
             AiPersonality.State state = new AiPersonality.State();
             check(AiLiveryPlugin.earned(state).isEmpty());
             AiPersonality.Person person = new AiPersonality.Person();
