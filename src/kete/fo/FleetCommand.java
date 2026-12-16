@@ -57,7 +57,7 @@ public final class FleetCommand {
   /** The current objective (a sweep). The directed-fleet fields below (standing, huntDays, patrolIndex, dwell, budget, rate, graceDay, lowWarned) are no longer used; they stay so older saves still load. */
   public String objType,objId,objName,standing="hold",carried;public float huntDays;
   /** A Trader's current run: what it is hauling, where it buys and sells, what the goods cost, and whether they are for the base's storage (stock) or for sale. */
-  public String tradeCommodity,tradeBuyId,tradeBuyName,tradeSellId,tradeSellName,tradeLeg;public int tradeQty,runs,delivered;public float tradeCost,tradeProfit;public boolean tradeStock;public float nextGrow;public String bountyName;public float bountyReward,bountyDays;public int bounties;
+  public String tradeCommodity,tradeBuyId,tradeBuyName,tradeSellId,tradeSellName,tradeLeg;public int tradeQty,runs,delivered;public float tradeCost,tradeProfit;public boolean tradeStock;public int stockStreak;public float nextGrow;public String bountyName;public float bountyReward,bountyDays;public int bounties;
   public int patrolIndex;public float dwell,clearDays,lastSnap=-100f;public boolean engaged;
   /** A Trader's ship run from a Sale Dock: the ships aboard to sell (not the fleet's own), the dock they came from, the market it sells at, and what it has sold for you. */
   public List<String> saleCargo;public String saleDockId,saleDockName,saleMarketId,saleMarketName;public int dockShipsSold;public float dockSales,dockKept;
@@ -207,6 +207,9 @@ public final class FleetCommand {
   default Map<String,Integer> stored(String baseId){return new HashMap<String,Integer>();}
   /** Traders: free cargo space aboard, in units. */
   default int cargoRoom(){return 0;}
+  /** Traders: fuel the fleet burns per light year, and its tank size. 0 when unknown. */
+  default float fuelPerLY(){return 0f;}
+  default float fuelCap(){return 0f;}
   /** Traders: buys up to qty at the market for at most maxCredits, into the fleet's cargo. */
   default FleetTrade.Deal buy(String marketId,String commodity,int qty,float maxCredits){return new FleetTrade.Deal(0,0f);}
   /** Traders: sells up to qty of what the fleet carries at the market. */
@@ -938,15 +941,21 @@ public final class FleetCommand {
   List<FleetTrade.Quote> quotes=h.quotes(f.baseId,h.rangeLY());
   int room=h.cargoRoom();
   Map<String,Integer> lack=FleetTrade.shortages(h.stored(f.baseId),fleetsAt(f.baseId));
-  FleetTrade.Run run=FleetTrade.chooseStock(lack,quotes,h.basePrices(),room,f.purse);
-  if(run==null&&shipRun(f,h))return;// keeping the base stocked comes first, then your ships in Sale Docks, then trading for profit
-  if(run==null&&lack.isEmpty())run=FleetTrade.chooseProfit(quotes,room,f.purse);
+  FleetTrade.Run run=FleetTrade.chooseStock(lack,quotes,h.basePrices(),room,f.purse,h.fuelPerLY(),h.fuelCap());
+  if(run!=null&&f.stockStreak>=FleetTrade.MAX_STOCK_STREAK){ // after a stocking run, trade for profit before stocking again (the purse needs to earn what stocking spends)
+   FleetTrade.Run earn=FleetTrade.chooseProfit(quotes,room,f.purse);
+   if(earn!=null)run=earn;
+  }
+  if(run==null&&shipRun(f,h)){f.stockStreak=0;return;}// keeping the base stocked comes first, then your ships in Sale Docks, then trading for profit
+  // a fuel shortage no worthwhile run can fill (small tanks: the trip eats the haul) must not stop the fleet trading for profit
+  boolean onlyFuelShort=lack.size()==1&&lack.containsKey("fuel")&&h.fuelPerLY()>0f;
+  if(run==null&&(lack.isEmpty()||onlyFuelShort))run=FleetTrade.chooseProfit(quotes,room,f.purse);
   if(run==null){
    if(!f.noTargets){f.noTargets=true;report(f,(lack.isEmpty()?"The base is stocked, and nothing worth trading is on offer within reach of "+f.baseName+".":"The base is short of "+join(new ArrayList<String>(lack.keySet()))+", but nothing affordable or worth buying is on offer within reach.")+" It waits at the base and looks again every "+(int)FleetSettings.idleDays()+" days.");}
    grow(f,h);// nothing to trade: spend on ships in the trader's priority order (cargo, power, range)
    f.restUntil=now()+FleetSettings.idleDays();return;
   }
-  f.noTargets=false;
+  f.noTargets=false;f.stockStreak=run.stock?f.stockStreak+1:0;
   Place buy=world.place(run.buyId);
   if(buy==null){f.restUntil=now()+1f;return;}
   f.objType="trade";f.objId=run.buyId;f.objName=run.commodity;f.tradeCommodity=run.commodity;f.tradeBuyId=run.buyId;f.tradeBuyName=run.buyName;f.tradeSellId=run.sellId;f.tradeSellName=run.sellName;

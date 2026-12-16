@@ -11,6 +11,8 @@ import java.util.*;
  */
 public final class FleetTrade{
  private FleetTrade(){}
+ /** Consecutive stocking runs a trader makes before it must make a profit run (when one is on offer). */
+ public static final int MAX_STOCK_STREAK=1;
  public static final String[] STOCK={"supplies","fuel","heavy_machinery"};
  /** Units of each STOCK commodity the base should hold for every fleet that works from it. */
  public static final int[] PER_FLEET={150,200,15};
@@ -43,7 +45,7 @@ public final class FleetTrade{
   Map<String,Integer> out=new LinkedHashMap<String,Integer>();
   for(int i=0;i<STOCK.length;i++){
    int want=FleetSettings.perFleet(i)*Math.max(1,fleets),have=stored==null||stored.get(STOCK[i])==null?0:stored.get(STOCK[i]);
-   if(have<want)out.put(STOCK[i],want-have);
+   if(have<want*(FleetSettings.stockTriggerPct()/100f))out.put(STOCK[i],want-have);// hysteresis: start below the trigger, refill to the target
   }
   return out;
  }
@@ -52,7 +54,14 @@ public final class FleetTrade{
   * The best stock run: the shortest-supplied commodity first (largest shortfall against its target), bought from the
   * cheapest market that has enough to be worth the trip. Null when nothing is short or nothing sensible is on offer.
   */
- public static Run chooseStock(Map<String,Integer> short_,List<Quote> quotes,Map<String,Float> basePrice,int room,float purse){
+ public static Run chooseStock(Map<String,Integer> short_,List<Quote> quotes,Map<String,Float> basePrice,int room,float purse){return chooseStock(short_,quotes,basePrice,room,purse,0f,0f);}
+ /**
+  * As above, aware of the fleet's own fuel. A fuel run is bought into the fleet's tanks, so it is capped by the tank size, and the
+  * fuel burnt on the way back comes out of it: a run is only worth making when at least half of what it brings home reaches the
+  * base (and that is at least the smallest worthwhile haul). Otherwise a small-tanked trader makes run after run that the trip
+  * itself eats, and the base never fills. fuelPerLY or fuelCap of 0 means unknown: no fuel check.
+  */
+ public static Run chooseStock(Map<String,Integer> short_,List<Quote> quotes,Map<String,Float> basePrice,int room,float purse,float fuelPerLY,float fuelCap){
   if(short_==null||short_.isEmpty())return null;
   // most pressing first: the biggest shortfall relative to the per-fleet target
   List<String> order=new ArrayList<String>(short_.keySet());
@@ -64,16 +73,25 @@ public final class FleetTrade{
     if(!q.commodity.equals(c)||q.canBuy<FleetSettings.minStockUnits()||q.buy<=0)continue;
     Float base=basePrice==null?null:basePrice.get(c);
     if(base!=null&&base>0&&q.buy>base*FleetSettings.maxStockPrice())continue;
+    if(fuelPerLY>0f&&fuelCap>0f&&"fuel".equals(c)&&!fuelRunWorthwhile(stockQty(short_.get(c),room,q,purse,fuelCap),q.ly*fuelPerLY))continue;
     if(best==null||q.buy<best.buy||(q.buy==best.buy&&q.ly<best.ly))best=q;
    }
    if(best==null)continue;
-   int qty=Math.min(Math.min(short_.get(c),room),Math.min(best.canBuy,(int)(purse*FleetSettings.maxSpend()/best.buy)));
+   int qty=stockQty(short_.get(c),room,best,purse,"fuel".equals(c)&&fuelCap>0f?fuelCap:Float.MAX_VALUE);
    if(qty<FleetSettings.minStockUnits())continue;
    Run r=new Run();r.stock=true;r.commodity=c;r.buyId=best.marketId;r.buyName=best.marketName;r.qty=qty;r.unitBuy=best.buy;
    r.why="the base is "+short_.get(c)+" "+c.replace('_',' ')+" short";
    return r;
   }
   return null;
+ }
+ /** Units a stock run would buy: the shortfall, limited by cargo room, what the market has, the purse and (fuel) the tanks. */
+ static int stockQty(int shortBy,int room,Quote q,float purse,float cap){
+  return Math.min(Math.min(Math.min(shortBy,room),Math.min(q.canBuy,(int)(purse*FleetSettings.maxSpend()/q.buy))),(int)Math.min(cap,Integer.MAX_VALUE));
+ }
+ /** A fuel run pays only when the fuel burnt coming home leaves at least the smallest haul, and no more than half of what was bought is spent. */
+ static boolean fuelRunWorthwhile(int qty,float burnBack){
+  return qty-burnBack>=FleetSettings.minStockUnits()&&qty>=2f*burnBack;
  }
  static float urgency(String commodity,int shortBy){
   for(int i=0;i<STOCK.length;i++)if(STOCK[i].equals(commodity))return shortBy/(float)FleetSettings.perFleet(i);

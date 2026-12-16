@@ -124,6 +124,7 @@ kete_trHdrStock,Stocking the base,Header,Stocking the base,,A Trader keeps the b
 kete_fc_stockSupplies,Supplies to keep at the base for each fleet,Int,150,,Default 150.,0,10000,Traders
 kete_fc_stockFuel,Fuel to keep at the base for each fleet,Int,200,,Default 200.,0,10000,Traders
 kete_fc_stockMachinery,Heavy machinery to keep at the base for each fleet,Int,15,,Default 15.,0,1000,Traders
+kete_fc_stockTriggerPct,Restock the base only when it falls below this % of its target,Int,50,,Default 50. A stocking run then fetches enough to reach the full target; 100 restocks as soon as anything is short.,1,100,Traders
 kete_fc_minStockUnits,Smallest stocking haul (units),Int,20,,Fewer units than this are not worth a stocking run. Default 20.,1,1000,Traders
 kete_fc_maxStockPricePct,Highest price paid when stocking the base (percent of base price),Int,160,,"A stocking run will not buy a commodity dearer than this, as a share of its base price. Default 160.",100,1000,Traders
 kete_trHdrDock,Sale Docks,Header,Sale Docks,,A Trader can collect ships you leave in a Sale Dock and sell them at the nearest open market.,,,Traders
