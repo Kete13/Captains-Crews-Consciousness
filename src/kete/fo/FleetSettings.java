@@ -50,6 +50,8 @@ public final class FleetSettings{
  public static float maxSpend(){return p("kete_fc_maxSpendPct",FleetTrade.MAX_SPEND,5,100);}
  public static int minProfitUnits(){return i("kete_fc_minProfitUnits",FleetTrade.MIN_PROFIT_UNITS,1,1000);}
  public static int stockSupplies(){return i("kete_fc_stockSupplies",150,0,10000);}
+ /** A base counts as short of a stock commodity only below this share of its target (percent); a run then refills it to the full target. */
+ public static int stockTriggerPct(){return i("kete_fc_stockTriggerPct",50,1,100);}
  public static int stockFuel(){return i("kete_fc_stockFuel",200,0,10000);}
  public static int stockMachinery(){return i("kete_fc_stockMachinery",15,0,1000);}
  public static int minStockUnits(){return i("kete_fc_minStockUnits",FleetTrade.MIN_STOCK_UNITS,1,1000);}

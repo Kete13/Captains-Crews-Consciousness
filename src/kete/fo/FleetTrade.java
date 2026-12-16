@@ -45,7 +45,7 @@ public final class FleetTrade{
   Map<String,Integer> out=new LinkedHashMap<String,Integer>();
   for(int i=0;i<STOCK.length;i++){
    int want=FleetSettings.perFleet(i)*Math.max(1,fleets),have=stored==null||stored.get(STOCK[i])==null?0:stored.get(STOCK[i]);
-   if(have<want)out.put(STOCK[i],want-have);
+   if(have<want*(FleetSettings.stockTriggerPct()/100f))out.put(STOCK[i],want-have);// hysteresis: start below the trigger, refill to the target
   }
   return out;
  }
