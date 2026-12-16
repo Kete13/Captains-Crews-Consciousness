@@ -57,7 +57,7 @@ public final class FleetCommand {
   /** The current objective (a sweep). The directed-fleet fields below (standing, huntDays, patrolIndex, dwell, budget, rate, graceDay, lowWarned) are no longer used; they stay so older saves still load. */
   public String objType,objId,objName,standing="hold",carried;public float huntDays;
   /** A Trader's current run: what it is hauling, where it buys and sells, what the goods cost, and whether they are for the base's storage (stock) or for sale. */
-  public String tradeCommodity,tradeBuyId,tradeBuyName,tradeSellId,tradeSellName,tradeLeg;public int tradeQty,runs,delivered;public float tradeCost,tradeProfit;public boolean tradeStock;public int stockStreak;public float nextGrow;public String bountyName;public float bountyReward,bountyDays;public int bounties;
+  public String tradeCommodity,tradeBuyId,tradeBuyName,tradeSellId,tradeSellName,tradeLeg;public int tradeQty,runs,delivered;public float tradeCost,tradeProfit;public boolean tradeStock;public boolean fuelLimited;public int stockStreak;public float nextGrow;public String bountyName;public float bountyReward,bountyDays;public int bounties;
   public int patrolIndex;public float dwell,clearDays,lastSnap=-100f;public boolean engaged;
   /** A Trader's ship run from a Sale Dock: the ships aboard to sell (not the fleet's own), the dock they came from, the market it sells at, and what it has sold for you. */
   public List<String> saleCargo;public String saleDockId,saleDockName,saleMarketId,saleMarketName;public int dockShipsSold;public float dockSales,dockKept;
@@ -893,7 +893,7 @@ public final class FleetCommand {
    }
    if(!FleetDoctrine.restocked(h.personality(),h.condition()))return;
   }
-  shop(f,h,false);
+  shop(f,h,TRADER.equals(f.role)&&f.fuelLimited);// a trader whose tanks are too small to stock the base counts as short of range (fuel capacity), though its range alone may be fine
   if(TRADER.equals(f.role)){traderTick(f,h);return;}
   if(PRIVATEER.equals(f.role)){privateerTick(f,h);return;}
   List<Place> systems=world.exploreSystems(f.baseId,h.rangeLY());Place pick=null;
@@ -942,6 +942,14 @@ public final class FleetCommand {
   int room=h.cargoRoom();
   Map<String,Integer> lack=FleetTrade.shortages(h.stored(f.baseId),fleetsAt(f.baseId));
   FleetTrade.Run run=FleetTrade.chooseStock(lack,quotes,h.basePrices(),room,f.purse,h.fuelPerLY(),h.fuelCap());
+  // The base is short of fuel and a market sells it, yet no fuel run is worthwhile for these tanks: the fleet is short of fuel capacity.
+  boolean wasLimited=f.fuelLimited;
+  f.fuelLimited=false;
+  if(lack.containsKey("fuel")&&h.fuelPerLY()>0f&&h.fuelCap()>0f){
+   Map<String,Integer> fuelOnly=new LinkedHashMap<String,Integer>();fuelOnly.put("fuel",lack.get("fuel"));
+   f.fuelLimited=FleetTrade.chooseStock(fuelOnly,quotes,h.basePrices(),room,f.purse,h.fuelPerLY(),h.fuelCap())==null&&FleetTrade.chooseStock(fuelOnly,quotes,h.basePrices(),room,f.purse)!=null;
+   if(f.fuelLimited&&!wasLimited)report(f,"Its fuel tanks are too small to stock the base with fuel: the trip home would burn most of a haul. It will look for a ship with more fuel capacity.");
+  }
   if(run!=null&&f.stockStreak>=FleetTrade.MAX_STOCK_STREAK){ // after a stocking run, trade for profit before stocking again (the purse needs to earn what stocking spends)
    FleetTrade.Run earn=FleetTrade.chooseProfit(quotes,room,f.purse);
    if(earn!=null)run=earn;
@@ -1144,7 +1152,7 @@ public final class FleetCommand {
   if(now()<f.nextShopping)return;
   int recent=0;
   if(f.retreatDays!=null){for(java.util.Iterator<Float> it=f.retreatDays.iterator();it.hasNext();){if(now()-it.next()>FleetSettings.retreatDays())it.remove();else recent++;}}
-  int need=FleetShopping.need(f.role,outOfTargets,f.lastFullness,recent);
+  int need=TRADER.equals(f.role)&&outOfTargets?FleetShopping.RANGE:FleetShopping.need(f.role,outOfTargets,f.lastFullness,recent);// a trader is only 'out of targets' when its tanks are too small, so fuel capacity comes first
   if(need==FleetShopping.NONE){
    int own=ownShips(f);
    if(own<FleetSettings.smallFleet())grow(f,h);// a small fleet buys for whichever need comes first for its role; a bigger one buys only for a real shortage
