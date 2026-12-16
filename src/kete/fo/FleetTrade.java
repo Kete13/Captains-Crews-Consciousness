@@ -11,6 +11,8 @@ import java.util.*;
  */
 public final class FleetTrade{
  private FleetTrade(){}
+ /** Consecutive stocking runs a trader makes before it must make a profit run (when one is on offer). */
+ public static final int MAX_STOCK_STREAK=1;
  public static final String[] STOCK={"supplies","fuel","heavy_machinery"};
  /** Units of each STOCK commodity the base should hold for every fleet that works from it. */
  public static final int[] PER_FLEET={150,200,15};

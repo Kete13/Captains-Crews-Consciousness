@@ -57,7 +57,7 @@ public final class FleetCommand {
   /** The current objective (a sweep). The directed-fleet fields below (standing, huntDays, patrolIndex, dwell, budget, rate, graceDay, lowWarned) are no longer used; they stay so older saves still load. */
   public String objType,objId,objName,standing="hold",carried;public float huntDays;
   /** A Trader's current run: what it is hauling, where it buys and sells, what the goods cost, and whether they are for the base's storage (stock) or for sale. */
-  public String tradeCommodity,tradeBuyId,tradeBuyName,tradeSellId,tradeSellName,tradeLeg;public int tradeQty,runs,delivered;public float tradeCost,tradeProfit;public boolean tradeStock;public float nextGrow;public String bountyName;public float bountyReward,bountyDays;public int bounties;
+  public String tradeCommodity,tradeBuyId,tradeBuyName,tradeSellId,tradeSellName,tradeLeg;public int tradeQty,runs,delivered;public float tradeCost,tradeProfit;public boolean tradeStock;public int stockStreak;public float nextGrow;public String bountyName;public float bountyReward,bountyDays;public int bounties;
   public int patrolIndex;public float dwell,clearDays,lastSnap=-100f;public boolean engaged;
   /** A Trader's ship run from a Sale Dock: the ships aboard to sell (not the fleet's own), the dock they came from, the market it sells at, and what it has sold for you. */
   public List<String> saleCargo;public String saleDockId,saleDockName,saleMarketId,saleMarketName;public int dockShipsSold;public float dockSales,dockKept;
@@ -942,7 +942,11 @@ public final class FleetCommand {
   int room=h.cargoRoom();
   Map<String,Integer> lack=FleetTrade.shortages(h.stored(f.baseId),fleetsAt(f.baseId));
   FleetTrade.Run run=FleetTrade.chooseStock(lack,quotes,h.basePrices(),room,f.purse,h.fuelPerLY(),h.fuelCap());
-  if(run==null&&shipRun(f,h))return;// keeping the base stocked comes first, then your ships in Sale Docks, then trading for profit
+  if(run!=null&&f.stockStreak>=FleetTrade.MAX_STOCK_STREAK){ // after a stocking run, trade for profit before stocking again (the purse needs to earn what stocking spends)
+   FleetTrade.Run earn=FleetTrade.chooseProfit(quotes,room,f.purse);
+   if(earn!=null)run=earn;
+  }
+  if(run==null&&shipRun(f,h)){f.stockStreak=0;return;}// keeping the base stocked comes first, then your ships in Sale Docks, then trading for profit
   // a fuel shortage no worthwhile run can fill (small tanks: the trip eats the haul) must not stop the fleet trading for profit
   boolean onlyFuelShort=lack.size()==1&&lack.containsKey("fuel")&&h.fuelPerLY()>0f;
   if(run==null&&(lack.isEmpty()||onlyFuelShort))run=FleetTrade.chooseProfit(quotes,room,f.purse);
@@ -951,7 +955,7 @@ public final class FleetCommand {
    grow(f,h);// nothing to trade: spend on ships in the trader's priority order (cargo, power, range)
    f.restUntil=now()+FleetSettings.idleDays();return;
   }
-  f.noTargets=false;
+  f.noTargets=false;f.stockStreak=run.stock?f.stockStreak+1:0;
   Place buy=world.place(run.buyId);
   if(buy==null){f.restUntil=now()+1f;return;}
   f.objType="trade";f.objId=run.buyId;f.objName=run.commodity;f.tradeCommodity=run.commodity;f.tradeBuyId=run.buyId;f.tradeBuyName=run.buyName;f.tradeSellId=run.sellId;f.tradeSellName=run.sellName;
