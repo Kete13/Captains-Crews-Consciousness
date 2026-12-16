@@ -13,11 +13,7 @@ public final class AiLiveryPlugin extends legendaryhulls.HeroPlugin {
     static String aiId(String hull,String scheme) { return "ccc_ai_"+hull+"_"+scheme; }
 
     static String match(String portrait) {
-        for (String scheme : AI_SCHEMES) {
-            String tier = scheme.substring(0, scheme.indexOf('_'));
-            if (("graphics/portraits/ai_variety/"+tier+"/"+scheme+".png").equals(portrait)) return scheme;
-        }
-        return null;
+        return AiLiveryThemes.match(portrait);
     }
 
     static Set<String> earned(Object data) {
