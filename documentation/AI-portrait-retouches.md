@@ -1,31 +1,31 @@
-# AI portrait review · 22 remaining retouches
+# AI portrait review · 18 updated portraits and 4 retained originals
 
-These sprites retain their assignments and original artwork. Select any portrait to view it at full size.
+All 22 retain their paths, core assignments and temperaments. Select any portrait to view it at full size.
 
-| Portrait | Core and ID | Visual fit | Action | Suggested edit |
+| Portrait | Core and ID | Visual fit | Action | Artwork |
 |---|---|---|---|---|
-| <a href="../graphics/portraits/ai_variety/gamma/gamma_10.png"><img src="../graphics/portraits/ai_variety/gamma/gamma_10.png" width="96" alt="gamma_10.png"></a> | Gamma 10<br>reckless | **Gamma** | Retouch | Red face survives the static. Reduce noise |
-| <a href="../graphics/portraits/ai_variety/gamma/gamma_11.png"><img src="../graphics/portraits/ai_variety/gamma/gamma_11.png" width="96" alt="gamma_11.png"></a> | Gamma 11<br>aggressive | **Gamma** | Retouch | Keep the red eye. Remove violet spill |
-| <a href="../graphics/portraits/ai_variety/beta/beta_03.png"><img src="../graphics/portraits/ai_variety/beta/beta_03.png" width="96" alt="beta_03.png"></a> | Beta 03<br>aggressive | **Beta** | Retouch | Silver faces need a stronger blue reflection |
-| <a href="../graphics/portraits/ai_variety/beta/beta_04.png"><img src="../graphics/portraits/ai_variety/beta/beta_04.png" width="96" alt="beta_04.png"></a> | Beta 04<br>cautious | **Beta** | Retouch | Silver faces need a stronger blue reflection |
-| <a href="../graphics/portraits/ai_variety/beta/beta_05.png"><img src="../graphics/portraits/ai_variety/beta/beta_05.png" width="96" alt="beta_05.png"></a> | Beta 05<br>steady | **Beta** | Retouch | Silver faces need a stronger blue reflection |
-| <a href="../graphics/portraits/ai_variety/beta/beta_06.png"><img src="../graphics/portraits/ai_variety/beta/beta_06.png" width="96" alt="beta_06.png"></a> | Beta 06<br>steady | **Beta** | Retouch | Cool violet faces. Add a cyan catchlight |
-| <a href="../graphics/portraits/ai_variety/beta/beta_07.png"><img src="../graphics/portraits/ai_variety/beta/beta_07.png" width="96" alt="beta_07.png"></a> | Beta 07<br>aggressive | **Beta** | Retouch | Cool violet faces. Add a cyan catchlight |
-| <a href="../graphics/portraits/ai_variety/beta/beta_08.png"><img src="../graphics/portraits/ai_variety/beta/beta_08.png" width="96" alt="beta_08.png"></a> | Beta 08<br>cautious | **Beta** | Retouch | Cool violet faces. Add a cyan catchlight |
-| <a href="../graphics/portraits/ai_variety/beta/beta_16.png"><img src="../graphics/portraits/ai_variety/beta/beta_16.png" width="96" alt="beta_16.png"></a> | Beta 16<br>cautious | **Beta** | Retouch | Reduce violet haze around the face |
-| <a href="../graphics/portraits/ai_variety/beta/beta_17.png"><img src="../graphics/portraits/ai_variety/beta/beta_17.png" width="96" alt="beta_17.png"></a> | Beta 17<br>steady | **Beta** | Retouch | Reduce violet haze around the face |
-| <a href="../graphics/portraits/ai_variety/alpha/alpha_03.png"><img src="../graphics/portraits/ai_variety/alpha/alpha_03.png" width="96" alt="alpha_03.png"></a> | Alpha 03<br>aggressive | **Alpha** | Retouch | Keep the gold collar. Replace purple light |
-| <a href="../graphics/portraits/ai_variety/alpha/alpha_04.png"><img src="../graphics/portraits/ai_variety/alpha/alpha_04.png" width="96" alt="alpha_04.png"></a> | Alpha 04<br>steady | **Alpha** | Retouch | Keep the gold collar. Replace purple light |
-| <a href="../graphics/portraits/ai_variety/alpha/alpha_05.png"><img src="../graphics/portraits/ai_variety/alpha/alpha_05.png" width="96" alt="alpha_05.png"></a> | Alpha 05<br>aggressive | **Alpha** | Retouch | Keep the gold collar. Replace purple light |
-| <a href="../graphics/portraits/ai_variety/alpha/alpha_06.png"><img src="../graphics/portraits/ai_variety/alpha/alpha_06.png" width="96" alt="alpha_06.png"></a> | Alpha 06<br>steady | **Alpha** | Retouch | Keep the gold collar. Replace purple light |
-| <a href="../graphics/portraits/ai_variety/alpha/alpha_07.png"><img src="../graphics/portraits/ai_variety/alpha/alpha_07.png" width="96" alt="alpha_07.png"></a> | Alpha 07<br>aggressive | **Alpha** | Retouch | Keep the gold collar. Replace purple light |
-| <a href="../graphics/portraits/ai_variety/alpha/alpha_08.png"><img src="../graphics/portraits/ai_variety/alpha/alpha_08.png" width="96" alt="alpha_08.png"></a> | Alpha 08<br>cautious | **Alpha** | Retouch | Gold framing needs warmer highlights |
-| <a href="../graphics/portraits/ai_variety/alpha/alpha_09.png"><img src="../graphics/portraits/ai_variety/alpha/alpha_09.png" width="96" alt="alpha_09.png"></a> | Alpha 09<br>aggressive | **Alpha** | Retouch | Bring out the gold on the charcoal face |
-| <a href="../graphics/portraits/rat_core_variety/chronos/chronos_07.png"><img src="../graphics/portraits/rat_core_variety/chronos/chronos_07.png" width="96" alt="chronos_07.png"></a> | Chronos 07<br>steady | **Chronos** | Retouch | Green visor obscures the ring. Expose the arc |
-| <a href="../graphics/portraits/rat_core_variety/chronos/chronos_08.png"><img src="../graphics/portraits/rat_core_variety/chronos/chronos_08.png" width="96" alt="chronos_08.png"></a> | Chronos 08<br>cautious | **Chronos** | Retouch | Bring the orbit forward over the purple face |
-| <a href="../graphics/portraits/rat_core_variety/seraph/seraph_04.png"><img src="../graphics/portraits/rat_core_variety/seraph/seraph_04.png" width="96" alt="seraph_04.png"></a> | Seraph 04<br>aggressive | **Seraph** | Retouch | Lift the pale mask out of the red machinery |
-| <a href="../graphics/portraits/rat_core_variety/primordial/primordial_09.png"><img src="../graphics/portraits/rat_core_variety/primordial/primordial_09.png" width="96" alt="primordial_09.png"></a> | Primordial 09<br>aggressive | **Primordial** | Retouch | Darken the ivory shell and roughen the edge |
-| <a href="../graphics/portraits/rat_core_variety/exo/exo_12.png"><img src="../graphics/portraits/rat_core_variety/exo/exo_12.png" width="96" alt="exo_12.png"></a> | Exo processor 12<br>reckless | **Exo processor** | Retouch | Strengthen the visor above the cyan jaw |
+| <a href="../graphics/portraits/ai_variety/gamma/gamma_10.png"><img src="../graphics/portraits/ai_variety/gamma/gamma_10.png" width="96" alt="gamma_10.png"></a> | Gamma 10<br>reckless | **Gamma** | Replaced | Industrial sensor head with amber optic |
+| <a href="../graphics/portraits/ai_variety/gamma/gamma_11.png"><img src="../graphics/portraits/ai_variety/gamma/gamma_11.png" width="96" alt="gamma_11.png"></a> | Gamma 11<br>aggressive | **Gamma** | Updated | Option B |
+| <a href="../graphics/portraits/ai_variety/beta/beta_03.png"><img src="../graphics/portraits/ai_variety/beta/beta_03.png" width="96" alt="beta_03.png"></a> | Beta 03<br>aggressive | **Beta** | Updated | Option B |
+| <a href="../graphics/portraits/ai_variety/beta/beta_04.png"><img src="../graphics/portraits/ai_variety/beta/beta_04.png" width="96" alt="beta_04.png"></a> | Beta 04<br>cautious | **Beta** | Updated | Option B |
+| <a href="../graphics/portraits/ai_variety/beta/beta_05.png"><img src="../graphics/portraits/ai_variety/beta/beta_05.png" width="96" alt="beta_05.png"></a> | Beta 05<br>steady | **Beta** | Updated | Option B |
+| <a href="../graphics/portraits/ai_variety/beta/beta_06.png"><img src="../graphics/portraits/ai_variety/beta/beta_06.png" width="96" alt="beta_06.png"></a> | Beta 06<br>steady | **Beta** | Updated | Option B |
+| <a href="../graphics/portraits/ai_variety/beta/beta_07.png"><img src="../graphics/portraits/ai_variety/beta/beta_07.png" width="96" alt="beta_07.png"></a> | Beta 07<br>aggressive | **Beta** | Updated | Option B |
+| <a href="../graphics/portraits/ai_variety/beta/beta_08.png"><img src="../graphics/portraits/ai_variety/beta/beta_08.png" width="96" alt="beta_08.png"></a> | Beta 08<br>cautious | **Beta** | Updated | Option B |
+| <a href="../graphics/portraits/ai_variety/beta/beta_16.png"><img src="../graphics/portraits/ai_variety/beta/beta_16.png" width="96" alt="beta_16.png"></a> | Beta 16<br>cautious | **Beta** | Updated | Option B |
+| <a href="../graphics/portraits/ai_variety/beta/beta_17.png"><img src="../graphics/portraits/ai_variety/beta/beta_17.png" width="96" alt="beta_17.png"></a> | Beta 17<br>steady | **Beta** | Updated | Option B |
+| <a href="../graphics/portraits/ai_variety/alpha/alpha_03.png"><img src="../graphics/portraits/ai_variety/alpha/alpha_03.png" width="96" alt="alpha_03.png"></a> | Alpha 03<br>aggressive | **Alpha** | Updated | Option B |
+| <a href="../graphics/portraits/ai_variety/alpha/alpha_04.png"><img src="../graphics/portraits/ai_variety/alpha/alpha_04.png" width="96" alt="alpha_04.png"></a> | Alpha 04<br>steady | **Alpha** | Updated | Option B |
+| <a href="../graphics/portraits/ai_variety/alpha/alpha_05.png"><img src="../graphics/portraits/ai_variety/alpha/alpha_05.png" width="96" alt="alpha_05.png"></a> | Alpha 05<br>aggressive | **Alpha** | Updated | Option B |
+| <a href="../graphics/portraits/ai_variety/alpha/alpha_06.png"><img src="../graphics/portraits/ai_variety/alpha/alpha_06.png" width="96" alt="alpha_06.png"></a> | Alpha 06<br>steady | **Alpha** | Updated | Option B |
+| <a href="../graphics/portraits/ai_variety/alpha/alpha_07.png"><img src="../graphics/portraits/ai_variety/alpha/alpha_07.png" width="96" alt="alpha_07.png"></a> | Alpha 07<br>aggressive | **Alpha** | Updated | Option B |
+| <a href="../graphics/portraits/ai_variety/alpha/alpha_08.png"><img src="../graphics/portraits/ai_variety/alpha/alpha_08.png" width="96" alt="alpha_08.png"></a> | Alpha 08<br>cautious | **Alpha** | Updated | Option B |
+| <a href="../graphics/portraits/ai_variety/alpha/alpha_09.png"><img src="../graphics/portraits/ai_variety/alpha/alpha_09.png" width="96" alt="alpha_09.png"></a> | Alpha 09<br>aggressive | **Alpha** | Kept | Original |
+| <a href="../graphics/portraits/rat_core_variety/chronos/chronos_07.png"><img src="../graphics/portraits/rat_core_variety/chronos/chronos_07.png" width="96" alt="chronos_07.png"></a> | Chronos 07<br>steady | **Chronos** | Kept | Original |
+| <a href="../graphics/portraits/rat_core_variety/chronos/chronos_08.png"><img src="../graphics/portraits/rat_core_variety/chronos/chronos_08.png" width="96" alt="chronos_08.png"></a> | Chronos 08<br>cautious | **Chronos** | Updated | Option B |
+| <a href="../graphics/portraits/rat_core_variety/seraph/seraph_04.png"><img src="../graphics/portraits/rat_core_variety/seraph/seraph_04.png" width="96" alt="seraph_04.png"></a> | Seraph 04<br>aggressive | **Seraph** | Kept | Original |
+| <a href="../graphics/portraits/rat_core_variety/primordial/primordial_09.png"><img src="../graphics/portraits/rat_core_variety/primordial/primordial_09.png" width="96" alt="primordial_09.png"></a> | Primordial 09<br>aggressive | **Primordial** | Kept | Original |
+| <a href="../graphics/portraits/rat_core_variety/exo/exo_12.png"><img src="../graphics/portraits/rat_core_variety/exo/exo_12.png" width="96" alt="exo_12.png"></a> | Exo processor 12<br>reckless | **Exo processor** | Updated | Option B |
 
 ## Applied changes · 53 moves
 
