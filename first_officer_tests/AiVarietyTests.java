@@ -54,8 +54,7 @@ public class AiVarietyTests extends BridgeCrewTests {
    String id="aipv_"+tier+"_"+(i<10?"0":"")+i;ok(settings.has(id)&&settings.getString(id).equals(path),"registered "+id);count++;
   }
   ok(count==60&&hashes.size()==60,"sixty approved portraits");
-  // The expansion: 56 more, numbered on from 20 (24 Gamma, 15 Beta, 17 Alpha), each listed in the expansion record.
-  String expansion=read("documentation/AI_Portrait_Variety/Expansion_56.md");int added=0;int[] extra={24,15,17};String[] names={"gamma","beta","alpha"};
+  String expansion=read("documentation/AI_Portrait_Variety/Expansion_56.md")+read("documentation/AI_Portrait_Variety/Expansion_71.md");int added=0;int[] extra={40,42,35};String[] names={"gamma","beta","alpha"};
   for(int t=0;t<3;t++)for(int i=21;i<=20+extra[t];i++){
    String tier=names[t],path=AiVariety.path(tier,i);File f=new File(path);ok(f.isFile(),"added portrait exists "+path);
    java.awt.image.BufferedImage img=javax.imageio.ImageIO.read(f);ok(img.getWidth()==256&&img.getHeight()==256,"256x256 "+path);
@@ -63,22 +62,22 @@ public class AiVarietyTests extends BridgeCrewTests {
    String id="aipv_"+tier+"_"+i;ok(settings.has(id)&&settings.getString(id).equals(path),"registered "+id);
    ok(expansion.contains(tier+"/"+AiVariety.fileName(tier,i)),"listed in the expansion record "+path);added++;
   }
-  ok(added==56&&hashes.size()==116,"fifty-six added portraits, all distinct from the original sixty");
+  ok(added==117&&hashes.size()==177,"117 added portraits, all distinct from the original sixty");
   ok(!new File(AiVariety.path("gamma",45)).exists()&&!new File(AiVariety.path("beta",36)).exists()&&!new File(AiVariety.path("alpha",38)).exists(),"no stray extra files past the ends");
   int aipv=0;Set<String> paths=new HashSet<String>();for(Iterator<?> it=settings.keys();it.hasNext();){String k=(String)it.next();ok(paths.add(settings.getString(k))||true,"x");if(k.startsWith("aipv_"))aipv++;else ok(!settings.getString(k).contains("ai_variety"),"no other id points at the variety folder: "+k);}
-  ok(aipv==116,"exactly 116 variety ids (60 + 56)");
+  ok(aipv==177,"exactly 177 variety ids (60 + 117)");
   ok(new File(AiVariety.path("gamma",19)).isFile()&&new File(AiVariety.path("gamma",20)).isFile(),"feral gamma portraits present");
  }
  static String hex(byte[] b){StringBuilder s=new StringBuilder();for(byte x:b)s.append(String.format("%02x",x));return s.toString();}
 
  static void config()throws Exception{
   setup(false);
-  ok(AiVariety.personalities.size()==116,"116 personalities loaded (60 approved + 56 added)");
-  ok(AiVariety.tierSize("gamma")==44&&AiVariety.tierSize("beta")==35&&AiVariety.tierSize("alpha")==37&&AiVariety.tierSize("none")==20,"tier sizes come from the table");
+  ok(AiVariety.personalities.size()==177,"177 personalities loaded (60 approved + 117 added)");
+  ok(AiVariety.tierSize("gamma")==60&&AiVariety.tierSize("beta")==62&&AiVariety.tierSize("alpha")==55&&AiVariety.tierSize("none")==20,"tier sizes come from the table");
   for(String v:AiVariety.personalities.values())ok(AiVariety.validPersonality(v),"valid personality "+v);
   ok("gamma".equals(AiVariety.tier("gamma_core"))&&"beta".equals(AiVariety.tier("beta_core"))&&"alpha".equals(AiVariety.tier("alpha_core"))&&AiVariety.tier("omega_core")==null,"three vanilla tiers only");
   ok("reckless".equals(AiVariety.personalities.get("gamma_19.png"))&&"reckless".equals(AiVariety.personalities.get("gamma_20.png"))&&"reckless".equals(AiVariety.personalities.get("beta_20.png"))&&"reckless".equals(AiVariety.personalities.get("alpha_20.png")),"approved reckless set preserved");
-  ok(AiVariety.tierPortraits("gamma").size()==44&&AiVariety.tierPortraits("alpha").size()==37&&AiVariety.tierPortraits("beta").size()==35&&AiVariety.tierPortraits("gamma").get(0).equals("graphics/portraits/ai_variety/gamma/gamma_01.png")&&AiVariety.tierPortraits("nope").isEmpty(),"tier pool for other features");
+  ok(AiVariety.tierPortraits("gamma").size()==60&&AiVariety.tierPortraits("alpha").size()==55&&AiVariety.tierPortraits("beta").size()==62&&AiVariety.tierPortraits("gamma").get(0).equals("graphics/portraits/ai_variety/gamma/gamma_01.png")&&AiVariety.tierPortraits("nope").isEmpty(),"tier pool for other features");
   // A broken table switches personalities off but portraits keep working.
   Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("loadJSON")?json("{\"portraits\":{\"gamma_01.png\":\"bogus\"}}"):null));
   AiVariety.load();ok(AiVariety.personalities.isEmpty()&&AiVariety.supported("gamma_core"),"bad config disables personalities, not portraits");
@@ -90,13 +89,13 @@ public class AiVarietyTests extends BridgeCrewTests {
   AiVariety.load();ok(AiVariety.personalities.isEmpty()&&"gamma".equals(AiVariety.tier("gamma_core")),"unknown tier rejects the table and keeps vanilla tiers");
   // A table holding only the original 20 per tier still works (additions are optional), and a gap ends a tier at the gap.
   org.json.JSONObject full=new org.json.JSONObject(real),orig=new org.json.JSONObject(real);
-  for(String tier:new String[]{"gamma","beta","alpha"})for(int i=21;i<=44;i++)orig.getJSONObject("portraits").remove(AiVariety.fileName(tier,i));
+  for(String tier:new String[]{"gamma","beta","alpha"})for(int i=21;i<=62;i++)orig.getJSONObject("portraits").remove(AiVariety.fileName(tier,i));
   final String originalOnly=orig.toString();
   Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("loadJSON")?json(originalOnly):null));
   AiVariety.load();ok(AiVariety.personalities.size()==60&&AiVariety.tierSize("gamma")==20&&AiVariety.tierPortraits("beta").size()==20,"the original 60 alone are a valid table");
   full.getJSONObject("portraits").remove("gamma_30.png");final String gap=full.toString();
   Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("loadJSON")?json(gap):null));
-  AiVariety.load();ok(AiVariety.tierSize("gamma")==29&&AiVariety.tierSize("alpha")==37,"a gap in the numbering ends that tier at the gap");
+  AiVariety.load();ok(AiVariety.tierSize("gamma")==29&&AiVariety.tierSize("alpha")==55,"a gap in the numbering ends that tier at the gap");
   for(String tier:new String[]{"gamma","beta","alpha"}){Set<String> temps=new HashSet<String>();for(String path:AiVariety.tierPortraits(tier)){String t=AiVariety.temperamentOf(path);ok(t!=null&&AiVariety.validPersonality(t),"temperament for "+path);temps.add(t);}ok(temps.size()==4,"every temperament appears in the tier "+tier);}
   Core c=new Core("gamma_core");ok(AiVariety.supported("gamma_core")&&"steady".equals(c.personality),"a bad temperament table leaves portraits and the core's own temperament alone");
  }
@@ -148,23 +147,43 @@ public class AiVarietyTests extends BridgeCrewTests {
     ok(hashes.add(hex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(f.toPath())))),"distinct artwork "+path);
     ok(settings.has("kcp_"+pool+"_"+(i<9?"0":"")+(i+1))&&settings.getString("kcp_"+pool+"_"+(i<9?"0":"")+(i+1)).equals(path),"registered kcp id for "+path);total++;}
   }
-  ok(total==174&&pools.length()==15,"174 modded AI portraits in 15 pools: "+total);
+  ok(total==311&&pools.length()==15,"311 modded AI portraits in 15 pools: "+total);
   for(Iterator<?> it=cores.keys();it.hasNext();){String core=(String)it.next();ok(pools.has(cores.getString(core)),"core maps to an existing pool: "+core);}
   ok("chronos".equals(cores.getString("rat_chronos_core"))&&"sliver".equals(cores.getString("sotf_ichip_sliver"))&&"daemon".equals(cores.getString("tahlan_daemoncore")),"core ids route to their pools");
-  ok(AiVariety.poolFor("rat_chronos_core").size()==12&&AiVariety.poolFor("gamma_core").size()==44&&AiVariety.poolFor("unknown_core").isEmpty()&&AiVariety.poolFor(null).isEmpty(),"poolFor covers tiers, modded pools and unknown cores");
+  Set<String> assigned=new HashSet<String>();
+  Set<String> checkedPools=new HashSet<String>();
+  List<String> ids=new ArrayList<String>(AiVariety.corePools.keySet());
+  ids.addAll(Arrays.asList("gamma_core","beta_core","alpha_core"));
+  for(String id:ids){
+   String group=AiVariety.tier(id);
+   if(group==null)group=AiVariety.corePools.get(id);
+   if(!checkedPools.add(group))continue;
+   List<String> distribution=new ArrayList<String>();
+   for(String file:AiVariety.poolFor(id)){
+    distribution.add(AiVariety.temperamentOf(file));
+    ok(assigned.add(file),"no duplicate assignments: "+file);
+    ok(AiVariety.temperamentOf(file)!=null,"fixed temperament: "+file);
+   }
+   for(String t:Arrays.asList("cautious","steady","aggressive","reckless"))
+    ok(Collections.frequency(distribution,t)>=5,"at least five "+t+" portraits in "+group);
+  }
+  ok(assigned.size()==488,"all portraits remain available");
+  ok(AiVariety.poolFor("beta_core").size()==76 && AiVariety.poolFor("alpha_core").size()==50,"reviewed base pools");
+  for(int n=21;n<=41;n++)ok(AiVariety.poolFor("beta_core").contains(AiVariety.path("gamma",n)),"violet set in Beta");
+  ok(AiVariety.poolFor("rat_chronos_core").size()==22&&AiVariety.poolFor("gamma_core").size()==50&&AiVariety.poolFor("unknown_core").isEmpty()&&AiVariety.poolFor(null).isEmpty(),"poolFor covers tiers, modded pools and unknown cores");
   Set<String> seenTemps=new HashSet<String>();
   for(Iterator<?> it=pools.keys();it.hasNext();){String pool=(String)it.next();boolean hot=false,calm=false;
    for(String p:AiVariety.pools.get(pool)){String t=AiVariety.temperamentOf(p);ok(t!=null&&AiVariety.validPersonality(t),"modded portrait has a valid temperament: "+p);seenTemps.add(t);hot|=t.equals("aggressive")||t.equals("reckless");calm|=t.equals("steady")||t.equals("cautious");}
    ok(hot&&calm,"pool offers both an aggressive/reckless and a steady/cautious portrait: "+pool);}
-  ok(seenTemps.size()==4&&!seenTemps.contains("timid")&&AiVariety.moddedTemperaments.size()==174,"all five temperaments used; 174 modded portraits assigned");
+  ok(seenTemps.size()==4&&!seenTemps.contains("timid")&&AiVariety.moddedTemperaments.size()==311,"all four temperaments used; 311 modded portraits assigned");
   ok("steady".equals(AiVariety.temperamentOf("graphics/portraits/rat_core_variety/chronos/chronos_01.png"))&&"reckless".equals(AiVariety.temperamentOf("graphics/portraits/rat_core_variety/chronos/chronos_10.png"))&&AiVariety.temperamentOf("graphics/portraits/other.png")==null,"spot checks of the table");
   // A modded file without a full temperament table disables the modded pools.
   JSONObject cut=new JSONObject(read(AiVariety.MODDED));cut.getJSONObject("temperaments").remove("graphics/portraits/mpv/annex/annex_10.png");final String cutText=cut.toString();
   Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("loadJSON")?((String)a[0]).equals(AiVariety.MODDED)?json(cutText):json(read((String)a[0])):null));
-  AiVariety.load();ok(AiVariety.pools.isEmpty()&&AiVariety.moddedTemperaments.isEmpty()&&AiVariety.personalities.size()==116,"an incomplete temperament table disables the modded pools only");
+  AiVariety.load();ok(AiVariety.pools.isEmpty()&&AiVariety.moddedTemperaments.isEmpty()&&AiVariety.personalities.size()==177,"an incomplete temperament table disables the modded pools only");
   // A broken modded config disables only the modded pools.
   Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("loadJSON")?((String)a[0]).equals(AiVariety.MODDED)?json("{\"pools\":{\"x\":[]},\"corePools\":{}}"):json(read((String)a[0])):null));
-  AiVariety.load();ok(AiVariety.pools.isEmpty()&&AiVariety.corePools.isEmpty()&&AiVariety.personalities.size()==116,"a bad modded pool file disables the modded pools only");
+  AiVariety.load();ok(AiVariety.pools.isEmpty()&&AiVariety.corePools.isEmpty()&&AiVariety.personalities.size()==177,"a bad modded pool file disables the modded pools only");
   ok(AiVariety.named("sierra_core")&&!AiVariety.named("gamma_core")&&!AiVariety.named("rat_seraph_core"),"named cores fall back to the default list when the modded file is bad");
   ok(AiVariety.TEMPERAMENTS.length==4&&!Arrays.asList(AiVariety.TEMPERAMENTS).contains("timid")&&!AiVariety.validPersonality("timid"),"timid is not a valid temperament");
   // The modded portraits are only for AI: nowhere in the human portrait sources.

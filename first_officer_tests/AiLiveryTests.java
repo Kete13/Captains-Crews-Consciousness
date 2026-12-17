@@ -16,11 +16,14 @@ public class AiLiveryTests {
     }
     static void check(boolean ok) { if (!ok) throw new AssertionError(); }
     static ShipAPI ship(String hull, String portrait, Set<String> tags, ShipAPI carrier, List<String> painted) {
+        return ship(hull,portrait,tags,carrier,painted,"mod_core",false);
+    }
+    static ShipAPI ship(String hull,String portrait,Set<String> tags,ShipAPI carrier,List<String> painted,String core,boolean active) {
         ShipHullSpecAPI spec=stub(ShipHullSpecAPI.class,(m,a)->m.equals("getSpriteName")?"ships/remnants/"+hull+".png":hull);
         ShipVariantAPI variant=stub(ShipVariantAPI.class,(m,a)->tags);
         SpriteAPI sprite=stub(SpriteAPI.class,(m,a)->10f);
         FighterWingAPI wing=stub(FighterWingAPI.class,(m,a)->carrier);
-        PersonAPI captain=stub(PersonAPI.class,(m,a)->m.equals("isAICore")?Boolean.TRUE:portrait);
+        PersonAPI captain=stub(PersonAPI.class,(m,a)->m.equals("isAICore")?Boolean.TRUE:m.equals("getAICoreId")?core:m.equals("getMemoryWithoutUpdate")?stub(com.fs.starfarer.api.campaign.rules.MemoryAPI.class,(key,args)->active):portrait);
         return stub(ShipAPI.class,(m,a)->{
             switch(m){
                 case "getHullSpec": return spec;
@@ -35,6 +38,25 @@ public class AiLiveryTests {
         });
     }
     public static void main(String[] args) {
+        String[] cores={"gamma_core","beta_core","alpha_core","omega_core"};
+        String[] defaults={"gamma_01","alpha_12","beta_15","alpha_01"};
+        Set<String> coverage=new HashSet<>();
+        for(int i=0;i<cores.length;i++){
+            AiPersonality.State state=new AiPersonality.State();
+            AiPersonality.Person p=new AiPersonality.Person();
+            p.coreType=cores[i]; p.portrait="unlisted.png";
+            state.people.add(p);
+            Set<String> expected=new HashSet<>(Collections.singleton(defaults[i]));
+            if(i==1)expected.add("beta_01");
+            check(AiLiveryPlugin.earned(state).equals(expected));
+            coverage.addAll(expected);
+            p.status="ACTIVE";p.portrait="graphics/portraits/ai_variety/beta/beta_01.png";
+            check(AiLiveryPlugin.earned(state).equals(expected));
+            ShipAPI active=ship("nova",p.portrait,new HashSet<>(),null,new ArrayList<>(),cores[i],true);
+            check(defaults[i].equals(AiLiveryCombat.scheme(active,false)));
+            check(AiLiveryCombat.scheme(ship("nova","bare.png",new HashSet<>(),null,new ArrayList<>(),cores[i],false),false)==null);
+        }
+        check(coverage.equals(new HashSet<>(AiLiveryPlugin.AI_SCHEMES)));
         check(AiLiveryPlugin.match(null)==null);
         check(AiLiveryPlugin.match("graphics/portraits/ai_variety/alpha/alpha_02.png")==null);
         check(AiLiveryPlugin.match("graphics/portraits/ai_variety/gamma/gamma_10.png")==null);

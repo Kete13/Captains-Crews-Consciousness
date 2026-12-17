@@ -65,13 +65,13 @@ public class AiPersonalityTests extends AiSubroutineTests {
   for(int run=0;run<40;run++){
    List<AiPersonality.Candidate> c=AiPersonality.candidates("gamma_core",r);
    ok(c.size()==3,"three directions");Set<String> names=new HashSet<String>(),ports=new HashSet<String>(),temps=new HashSet<String>();
-   for(AiPersonality.Candidate k:c){names.add(k.name);ports.add(k.portrait);temps.add(k.temperament);ok(k.portrait.startsWith(AiVariety.PREFIX+"gamma/"),"gamma directions use gamma portraits");ok(k.temperament.equals(AiVariety.temperamentOf(k.portrait)),"the portrait matches the temperament chosen (approved table): "+k.portrait);ok(k.description!=null&&!k.description.isEmpty(),"each direction is described");}
+   for(AiPersonality.Candidate k:c){names.add(k.name);ports.add(k.portrait);temps.add(k.temperament);ok(AiVariety.poolFor("gamma_core").contains(k.portrait),"gamma directions use gamma portraits");ok(k.temperament.equals(AiVariety.temperamentOf(k.portrait)),"the portrait matches the temperament chosen (approved table): "+k.portrait);ok(k.description!=null&&!k.description.isEmpty(),"each direction is described");}
    ok(names.size()==3&&ports.size()==3&&temps.size()==3,"directions differ in name, face and temperament");
    slots(c,"gamma");
   }
   for(String core:new String[]{"beta_core","alpha_core","rat_chronos_core","rat_seraph_core","rat_exo_processor","tahlan_daemoncore","tahlan_archdaemoncore","zea_dawn_boss_core","zea_dusk_boss_core","zea_elysia_boss_core","sotf_ichip_sliver","sotf_ichip_echo","sotf_ichip_annex","rat_neuro_core","rat_primordial_core","rat_cosmos_core"})for(int run=0;run<40;run++){List<AiPersonality.Candidate> c=AiPersonality.candidates(core,r);ok(c.size()==3,"three directions "+core);slots(c,core);for(AiPersonality.Candidate k:c)ok(k.temperament.equals(AiVariety.temperamentOf(k.portrait)),"portrait matches temperament for "+core+": "+k.portrait);}
   {Set<String> seen1=new HashSet<String>(),seen2=new HashSet<String>();for(int run=0;run<200;run++){List<AiPersonality.Candidate> c=AiPersonality.candidates("rat_chronos_core",r);seen1.add(c.get(0).temperament);seen2.add(c.get(1).temperament);}ok(seen1.size()==2&&seen2.size()==2,"every allowed temperament turns up in its slot over many draws: "+seen1+" "+seen2);}
-  for(AiPersonality.Candidate k:AiPersonality.candidates("alpha_core",r))ok(k.portrait.startsWith(AiVariety.PREFIX+"alpha/")&&k.temperament.equals(AiVariety.temperamentOf(k.portrait)),"alpha uses alpha portraits");
+  for(AiPersonality.Candidate k:AiPersonality.candidates("alpha_core",r))ok(AiVariety.poolFor("alpha_core").contains(k.portrait)&&k.temperament.equals(AiVariety.temperamentOf(k.portrait)),"alpha uses alpha portraits");
   for(AiPersonality.Candidate k:AiPersonality.candidates("rat_chronos_core",r))ok(AiVariety.poolFor("rat_chronos_core").contains(k.portrait)&&k.temperament!=null,"a modded core draws from its own pool: "+k.portrait);
   for(AiPersonality.Candidate k:AiPersonality.candidates("some_unmapped_mod_core",r))ok(k.portrait==null&&k.temperament!=null&&k.name!=null,"a core with no pool keeps its default portrait (name and temperament only)");
   // Unused portraits are preferred.
@@ -354,7 +354,7 @@ public class AiPersonalityTests extends AiSubroutineTests {
   setup();
   Core a=new Core("gamma_core","Remnant","graphics/portraits/core_generic.png","steady");
   AiPersonality.npc(a.api);
-  ok(a.portrait.startsWith(AiVariety.PREFIX+"gamma/")&&!a.api.getNameString().equals("Remnant")&&a.mem.containsKey(AiPersonality.NPC_DONE),"an enemy gamma core wears a personality");
+  ok(AiVariety.poolFor("gamma_core").contains(a.portrait)&&!a.api.getNameString().equals("Remnant")&&a.mem.containsKey(AiPersonality.NPC_DONE),"an enemy gamma core wears a personality");
   ok(AiVariety.temperamentOf(a.portrait).equals(a.personality)&&a.personality.equals(a.mem.get(AiPersonality.NPC_TEMP))&&a.personality.equals(AiPersonality.temperamentOf(a.api)),"its temperament matches the portrait and drives combat");
   String name=a.api.getNameString(),portrait=a.portrait;AiPersonality.npc(a.api);ok(name.equals(a.api.getNameString())&&portrait.equals(a.portrait),"given once, stable");a.first="Renamed";AiPersonality.npc(a.api);ok("Renamed".equals(a.api.getNameString()),"an enemy personality is applied once and not rewritten on every pass");
   ok(AiPersonality.all().isEmpty(),"enemy personalities are never on the player's roster");

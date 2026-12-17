@@ -16,13 +16,24 @@ public final class AiLiveryPlugin extends legendaryhulls.HeroPlugin {
         return AiLiveryThemes.match(portrait);
     }
 
+    // The string IDs are historical artwork IDs, independent of the installed core.
+    static String baseScheme(String core) {
+        if ("gamma_core".equals(core)) return "gamma_01";
+        if ("beta_core".equals(core)) return "alpha_12";
+        if ("alpha_core".equals(core)) return "beta_15";
+        if ("omega_core".equals(core)) return "alpha_01";
+        return null;
+    }
+
     static Set<String> earned(Object data) {
         Set<String> result = new HashSet<String>();
         if (!(data instanceof AiPersonality.State)) return result;
         List<AiPersonality.Person> people = ((AiPersonality.State)data).people;
         if (people != null) for (AiPersonality.Person p : people) {
             if (p == null) continue;
-            String scheme = match(p.portrait);
+            String scheme = baseScheme(p.coreType);
+            if (scheme == null) scheme = match(p.portrait);
+            if ("beta_core".equals(p.coreType)) result.add("beta_01");
             if (scheme != null) result.add(scheme);
         }
         return result;
