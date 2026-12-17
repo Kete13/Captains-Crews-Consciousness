@@ -147,7 +147,7 @@ public class AiVarietyTests extends BridgeCrewTests {
     ok(hashes.add(hex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(f.toPath())))),"distinct artwork "+path);
     ok(settings.has("kcp_"+pool+"_"+(i<9?"0":"")+(i+1))&&settings.getString("kcp_"+pool+"_"+(i<9?"0":"")+(i+1)).equals(path),"registered kcp id for "+path);total++;}
   }
-  ok(total==184&&pools.length()==15,"184 modded AI portraits in 15 pools: "+total);
+  ok(total==311&&pools.length()==15,"311 modded AI portraits in 15 pools: "+total);
   for(Iterator<?> it=cores.keys();it.hasNext();){String core=(String)it.next();ok(pools.has(cores.getString(core)),"core maps to an existing pool: "+core);}
   ok("chronos".equals(cores.getString("rat_chronos_core"))&&"sliver".equals(cores.getString("sotf_ichip_sliver"))&&"daemon".equals(cores.getString("tahlan_daemoncore")),"core ids route to their pools");
   Set<String> assigned=new HashSet<String>();
@@ -158,20 +158,24 @@ public class AiVarietyTests extends BridgeCrewTests {
    String group=AiVariety.tier(id);
    if(group==null)group=AiVariety.corePools.get(id);
    if(!checkedPools.add(group))continue;
+   List<String> distribution=new ArrayList<String>();
    for(String file:AiVariety.poolFor(id)){
+    distribution.add(AiVariety.temperamentOf(file));
     ok(assigned.add(file),"no duplicate assignments: "+file);
     ok(AiVariety.temperamentOf(file)!=null,"fixed temperament: "+file);
    }
+   for(String t:Arrays.asList("cautious","steady","aggressive","reckless"))
+    ok(Collections.frequency(distribution,t)>=5,"at least five "+t+" portraits in "+group);
   }
-  ok(assigned.size()==361,"all portraits remain available");
+  ok(assigned.size()==488,"all portraits remain available");
   ok(AiVariety.poolFor("beta_core").size()==76 && AiVariety.poolFor("alpha_core").size()==50,"reviewed base pools");
   for(int n=21;n<=41;n++)ok(AiVariety.poolFor("beta_core").contains(AiVariety.path("gamma",n)),"violet set in Beta");
-  ok(AiVariety.poolFor("rat_chronos_core").size()==14&&AiVariety.poolFor("gamma_core").size()==50&&AiVariety.poolFor("unknown_core").isEmpty()&&AiVariety.poolFor(null).isEmpty(),"poolFor covers tiers, modded pools and unknown cores");
+  ok(AiVariety.poolFor("rat_chronos_core").size()==22&&AiVariety.poolFor("gamma_core").size()==50&&AiVariety.poolFor("unknown_core").isEmpty()&&AiVariety.poolFor(null).isEmpty(),"poolFor covers tiers, modded pools and unknown cores");
   Set<String> seenTemps=new HashSet<String>();
   for(Iterator<?> it=pools.keys();it.hasNext();){String pool=(String)it.next();boolean hot=false,calm=false;
    for(String p:AiVariety.pools.get(pool)){String t=AiVariety.temperamentOf(p);ok(t!=null&&AiVariety.validPersonality(t),"modded portrait has a valid temperament: "+p);seenTemps.add(t);hot|=t.equals("aggressive")||t.equals("reckless");calm|=t.equals("steady")||t.equals("cautious");}
    ok(hot&&calm,"pool offers both an aggressive/reckless and a steady/cautious portrait: "+pool);}
-  ok(seenTemps.size()==4&&!seenTemps.contains("timid")&&AiVariety.moddedTemperaments.size()==184,"all four temperaments used; 184 modded portraits assigned");
+  ok(seenTemps.size()==4&&!seenTemps.contains("timid")&&AiVariety.moddedTemperaments.size()==311,"all four temperaments used; 311 modded portraits assigned");
   ok("steady".equals(AiVariety.temperamentOf("graphics/portraits/rat_core_variety/chronos/chronos_01.png"))&&"reckless".equals(AiVariety.temperamentOf("graphics/portraits/rat_core_variety/chronos/chronos_10.png"))&&AiVariety.temperamentOf("graphics/portraits/other.png")==null,"spot checks of the table");
   // A modded file without a full temperament table disables the modded pools.
   JSONObject cut=new JSONObject(read(AiVariety.MODDED));cut.getJSONObject("temperaments").remove("graphics/portraits/mpv/annex/annex_10.png");final String cutText=cut.toString();

@@ -1,38 +1,27 @@
-# AI portrait production plan
+# AI portrait coverage
 
-Target at least ten visually suitable portraits per temperament in every pool. Keep all 361 assigned portraits and their temperaments. Counts use effective pools after the moves in #238. File numbers refer to source sprites and can differ from pool sizes.
+The 127 approved additions bring the roster from 361 to 488. Every effective pool has at least five portraits per temperament. Counts exclude main core icons and include the 53 reassignments.
 
-## New portraits required
-
-| Core | Cautious | Steady | Aggressive | Reckless | Add | Final |
-|---|---:|---:|---:|---:|---:|---:|
-| gamma | 0 | 0 | 0 | 0 | 0 | 50 |
-| beta | 0 | 0 | 0 | 0 | 0 | 76 |
-| alpha | 0 | 0 | 0 | 0 | 0 | 50 |
-| Omega | 2 | 1 | 3 | 4 | 10 | 40 |
-| Chronos | 3 | 6 | 9 | 8 | 26 | 40 |
-| Cosmos | 6 | 8 | 7 | 9 | 30 | 40 |
-| Seraph | 7 | 7 | 6 | 7 | 27 | 40 |
-| Primordial | 6 | 6 | 8 | 7 | 27 | 40 |
-| Neuro | 5 | 7 | 7 | 9 | 28 | 40 |
-| Exo Processor | 6 | 7 | 7 | 7 | 27 | 40 |
-| Daemon | 8 | 8 | 7 | 7 | 30 | 40 |
-| Archdaemon | 7 | 8 | 7 | 8 | 30 | 40 |
-| Imperfect Unity | 6 | 8 | 7 | 9 | 30 | 40 |
-| Heart of the Voidsinger | 6 | 8 | 8 | 8 | 30 | 40 |
-| Celestial Prison | 6 | 8 | 7 | 9 | 30 | 40 |
-| Sliver | 7 | 7 | 7 | 9 | 30 | 40 |
-| Echo | 6 | 7 | 8 | 9 | 30 | 40 |
-| Annex | 7 | 8 | 7 | 8 | 30 | 40 |
-| **All** | 88 | 104 | 105 | 118 | **415** | **776** |
-
-## Production order
-
-1. **Omega (10)** completes base-game coverage. Use the ten individual subjects below.
-2. **Random Assortment of Things (165)**. Begin with Chronos aggressive, Cosmos reckless and Neuro reckless. Each currently has only one example.
-3. **Tahlan (60)**. Keep the burning Daemon heads distinct from Archdaemon crests.
-4. **ZEA (90)**. Begin with the reckless variants of Imperfect Unity and Celestial Prison.
-5. **Secrets of the Frontier (90)**. Begin with the reckless Sliver and Echo variants. Preserve the abstract insignia style.
+| Core | Cautious | Steady | Aggressive | Reckless | Total |
+|---|---:|---:|---:|---:|---:|
+| alpha | 12 | 14 | 12 | 12 | 50 |
+| annex | 5 | 5 | 5 | 5 | 20 |
+| archdaemon | 5 | 5 | 5 | 5 | 20 |
+| beta | 19 | 19 | 19 | 19 | 76 |
+| celestial_prison | 5 | 5 | 5 | 5 | 20 |
+| chronos | 7 | 5 | 5 | 5 | 22 |
+| cosmos | 5 | 5 | 5 | 5 | 20 |
+| daemon | 5 | 5 | 5 | 5 | 20 |
+| echo | 5 | 5 | 5 | 5 | 20 |
+| exo | 5 | 5 | 5 | 5 | 20 |
+| gamma | 12 | 13 | 13 | 12 | 50 |
+| heart_voidsinger | 5 | 5 | 5 | 5 | 20 |
+| imperfect_unity | 5 | 5 | 5 | 5 | 20 |
+| neuro | 5 | 5 | 5 | 5 | 20 |
+| omega | 8 | 9 | 7 | 6 | 30 |
+| primordial | 5 | 5 | 5 | 5 | 20 |
+| seraph | 5 | 5 | 5 | 5 | 20 |
+| sliver | 5 | 5 | 5 | 5 | 20 |
 
 ## Art briefs
 
@@ -55,5 +44,3 @@ Use the motifs as starting points. For each additional design vary structure, si
 | Sliver | Suspended blue crystal shards | Nested shard | Poised prism | Barbed lance | Shatter fan |
 | Echo | Turquoise or violet jewel and open wings | Folded prongs | Balanced wings | Diving hawk emblem | Splintering resonance |
 | Annex | Radial gold or blue mechanical badge | Retracted shield | Stable gear sun | Serrated star | Overdriven radial jets |
-
-After each batch, register new IDs, verify each portrait appears in exactly one effective pool and recalculate the remaining gaps. This plan adds no sprites.
