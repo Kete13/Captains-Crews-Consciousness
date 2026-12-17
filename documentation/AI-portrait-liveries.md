@@ -1,6 +1,19 @@
-# AI portrait liveries
+# AI personality paintjobs
 
-An acquired active or reserve personality unlocks its theme for all eight Remnant ships in that campaign. The same portrait mapping supplies automatic combat paint. A manual paint takes priority. Flare and Lux inherit the carrier scheme. Enemy sightings and unaccepted offers do not unlock paints.
+Acquire an active or reserve personality to unlock its schemes for all eight supported Remnant hulls in that campaign. The base-game mapping follows the actual core ID regardless of portrait filename.
+
+| Core | Automatic paint | Additional manual unlock |
+|---|---|---|
+| Gamma | Graphite and orange (gamma_01) | |
+| Beta | Midnight navy and silver (alpha_12) | Violet and indigo (beta_01) |
+| Alpha | Brass and crimson (beta_15) | |
+| Omega | Ivory and gold (alpha_01) | |
+
+Manual paint takes priority. Flare and Lux inherit the carrier scheme. Enemy sightings, unaccepted offers and bare cores do not grant paints. The existing sync recalculates availability on load, so a previously unlocked colour can lock again if the roster no longer qualifies.
+
+## Portrait fallback
+
+Modded cores and records without a recognised base core ID still use the table below pending #239. The table includes historical base portrait paths because some files have moved between pools. The counts describe filename mappings only.
 
 Numbers refer to the portrait filename in each pool. Unlisted portraits grant no theme.
 

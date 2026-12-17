@@ -6,7 +6,7 @@ import com.fs.starfarer.api.graphics.SpriteAPI;
 import com.fs.starfarer.api.input.InputEventAPI;
 import java.util.*;
 
-/** Deployment-only portrait paint. Never write campaign variants, tags or shared sprite textures. */
+/** Deployment-only personality paint. Never write campaign variants, tags or shared sprite textures. */
 public final class AiLiveryCombat extends BaseEveryFrameCombatPlugin {
     private CombatEngineAPI engine;
     private final Set<ShipAPI> checked = Collections.newSetFromMap(new WeakHashMap<ShipAPI, Boolean>());
@@ -33,7 +33,14 @@ public final class AiLiveryCombat extends BaseEveryFrameCombatPlugin {
         }
         PersonAPI captain = source.getCaptain();
         if (captain == null || !captain.isAICore()) return null;
-        return AiLiveryPlugin.match(captain.getPortraitSprite());
+        String primary = AiLiveryPlugin.baseScheme(captain.getAICoreId());
+        if (primary == null) return AiLiveryPlugin.match(captain.getPortraitSprite());
+        // Require an actual personality. A bare core keeps the normal hull.
+        if (captain.getMemoryWithoutUpdate() != null &&
+            (captain.getMemoryWithoutUpdate().contains(AiPersonality.MEMO)
+             || captain.getMemoryWithoutUpdate().contains(AiPersonality.NPC_DONE))) return primary;
+        // Legacy saves and standalone portrait assignments may lack CCC markers.
+        return AiVariety.temperamentOf(captain.getPortraitSprite()) != null ? primary : null;
     }
 
     @Override public void advance(float amount, List<InputEventAPI> events) {
