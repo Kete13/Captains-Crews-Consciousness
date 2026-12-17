@@ -123,12 +123,49 @@ public final class AiVariety {
   String name=person.getNameString();return name!=null&&namedNames.contains(name.trim().toLowerCase());
  }
  public static boolean supported(String coreId){return tier(coreId)!=null;}
- /** Portraits a personality on this core type may wear: its tier, or its modded pool; empty keeps the core's default portrait. */
+ /** Apply art-direction changes only to new draws. Keep the original file IDs for
+  * saved captains, matrix drops, temperament lookups and livery unlocks. */
  public static List<String> poolFor(String coreId){
-  if(coreId==null)return new ArrayList<String>();
-  String tier=tier(coreId);if(tier!=null)return tierPortraits(tier);
-  String pool=corePools.get(coreId);List<String> list=pool==null?null:pools.get(pool);
-  return list==null?new ArrayList<String>():new ArrayList<String>(list);
+  String key=tier(coreId);
+  if(key==null && coreId!=null)key=corePools.get(coreId);
+  List<String> result=sourcePortraits(key);
+  if(result.isEmpty())return result;
+  movePortraits(result,key,"gamma","beta","graphics/portraits/ai_variety/gamma/gamma_",9,13,15,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41);
+  movePortraits(result,key,"beta","gamma","graphics/portraits/ai_variety/beta/beta_",2,9,10,11,14,15,20,33,34,35);
+  movePortraits(result,key,"beta","alpha","graphics/portraits/ai_variety/beta/beta_",13,30);
+  movePortraits(result,key,"beta","neuro","graphics/portraits/ai_variety/beta/beta_",18);
+  movePortraits(result,key,"alpha","neuro","graphics/portraits/ai_variety/alpha/alpha_",2);
+  movePortraits(result,key,"alpha","beta","graphics/portraits/ai_variety/alpha/alpha_",11,13,15);
+  movePortraits(result,key,"alpha","seraph","graphics/portraits/ai_variety/alpha/alpha_",20);
+  movePortraits(result,key,"alpha","gamma","graphics/portraits/ai_variety/alpha/alpha_",35,36,37);
+  movePortraits(result,key,"chronos","exo","graphics/portraits/rat_core_variety/chronos/chronos_",5);
+  movePortraits(result,key,"chronos","primordial","graphics/portraits/rat_core_variety/chronos/chronos_",10);
+  movePortraits(result,key,"cosmos","exo","graphics/portraits/rat_core_variety/cosmos/cosmos_",5);
+  movePortraits(result,key,"cosmos","chronos","graphics/portraits/rat_core_variety/cosmos/cosmos_",6);
+  movePortraits(result,key,"neuro","gamma","graphics/portraits/rat_core_variety/neuro/neuro_",5);
+  movePortraits(result,key,"neuro","chronos","graphics/portraits/rat_core_variety/neuro/neuro_",6);
+  movePortraits(result,key,"neuro","alpha","graphics/portraits/rat_core_variety/neuro/neuro_",9);
+  movePortraits(result,key,"exo","neuro","graphics/portraits/rat_core_variety/exo/exo_",6);
+  return result;
+ }
+
+ private static List<String> sourcePortraits(String key){
+  if(key==null)return new ArrayList<String>();
+  if(Arrays.asList(TIERS).contains(key))return tierPortraits(key);
+  List<String> source=pools.get(key);
+  return source==null?new ArrayList<String>():new ArrayList<String>(source);
+ }
+
+ private static void movePortraits(List<String> result,String key,String from,String to,String prefix,int... ids){
+  if(!key.equals(from) && !key.equals(to))return;
+  // If a pool was disabled or removed, keep its counterparts intact.
+  List<String> other=sourcePortraits(key.equals(from)?to:from);
+  if(other.isEmpty())return;
+  for(int id:ids){
+   String file=prefix+(id<10?"0":"")+id+".png";
+   if(key.equals(from))result.remove(file);
+   else if(other.contains(file) && !result.contains(file))result.add(file);
+  }
  }
  /** The fixed temperament of a tier or modded portrait, or null for any other portrait. */
  public static String temperamentOf(String portraitPath){

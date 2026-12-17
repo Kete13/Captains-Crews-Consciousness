@@ -151,7 +151,23 @@ public class AiVarietyTests extends BridgeCrewTests {
   ok(total==174&&pools.length()==15,"174 modded AI portraits in 15 pools: "+total);
   for(Iterator<?> it=cores.keys();it.hasNext();){String core=(String)it.next();ok(pools.has(cores.getString(core)),"core maps to an existing pool: "+core);}
   ok("chronos".equals(cores.getString("rat_chronos_core"))&&"sliver".equals(cores.getString("sotf_ichip_sliver"))&&"daemon".equals(cores.getString("tahlan_daemoncore")),"core ids route to their pools");
-  ok(AiVariety.poolFor("rat_chronos_core").size()==12&&AiVariety.poolFor("gamma_core").size()==44&&AiVariety.poolFor("unknown_core").isEmpty()&&AiVariety.poolFor(null).isEmpty(),"poolFor covers tiers, modded pools and unknown cores");
+  Set<String> assigned=new HashSet<String>();
+  Set<String> checkedPools=new HashSet<String>();
+  List<String> ids=new ArrayList<String>(AiVariety.corePools.keySet());
+  ids.addAll(Arrays.asList("gamma_core","beta_core","alpha_core"));
+  for(String id:ids){
+   String group=AiVariety.tier(id);
+   if(group==null)group=AiVariety.corePools.get(id);
+   if(!checkedPools.add(group))continue;
+   for(String file:AiVariety.poolFor(id)){
+    ok(assigned.add(file),"no duplicate assignments: "+file);
+    ok(AiVariety.temperamentOf(file)!=null,"fixed temperament: "+file);
+   }
+  }
+  ok(assigned.size()==290,"all portraits remain available");
+  ok(AiVariety.poolFor("beta_core").size()==49 && AiVariety.poolFor("alpha_core").size()==32,"reviewed base pools");
+  for(int n=21;n<=41;n++)ok(AiVariety.poolFor("beta_core").contains(AiVariety.path("gamma",n)),"violet set in Beta");
+  ok(AiVariety.poolFor("rat_chronos_core").size()==12&&AiVariety.poolFor("gamma_core").size()==34&&AiVariety.poolFor("unknown_core").isEmpty()&&AiVariety.poolFor(null).isEmpty(),"poolFor covers tiers, modded pools and unknown cores");
   Set<String> seenTemps=new HashSet<String>();
   for(Iterator<?> it=pools.keys();it.hasNext();){String pool=(String)it.next();boolean hot=false,calm=false;
    for(String p:AiVariety.pools.get(pool)){String t=AiVariety.temperamentOf(p);ok(t!=null&&AiVariety.validPersonality(t),"modded portrait has a valid temperament: "+p);seenTemps.add(t);hot|=t.equals("aggressive")||t.equals("reckless");calm|=t.equals("steady")||t.equals("cautious");}
