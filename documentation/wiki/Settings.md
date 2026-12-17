@@ -14,6 +14,7 @@ Open LunaLib's mod settings and select CCC. Existing saved values take precedenc
 | Enemy personality recovery | Gamma 15%, Beta 25%, Alpha and above 40% |
 | Fleet Command | Enabled; link 18 LY; delay 0.25 days/LY, minimum 0.25 days |
 | Fleet earnings | New fleet retains 50%; change per fleet |
+| Trader base stock | 150 supplies, 200 fuel and 15 heavy machinery per based fleet; restock below 50% of target |
 | Trader Sale Docks | 10% commission; up to 8 ships per run |
 | Debug | Off |
 

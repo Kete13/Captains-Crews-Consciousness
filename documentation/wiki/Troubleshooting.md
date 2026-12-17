@@ -37,3 +37,20 @@ Back up the save before reproducing a destructive failure. State whether it occu
 - **An autonomous fleet refuses a system with no beacon:** its system threat metadata can already mark it dangerous. See [Fleet danger rules](Fleet-Command#dangerous-systems).
 - **Ilyra does not appear in bars:** she belongs to the optional Convergence integration, not normal CCC bar recruitment.
 - **A feature stops while the campaign continues:** the mod's safety nets log errors to **starsector.log** and try to keep other modules running. Keep the first relevant stack trace; continuing to run does not prove the affected feature succeeded.
+
+## AI liveries and recent fleet changes
+
+| Symptom | Check |
+|---|---|
+| A new personality is missing from the gallery in your game | Verify the actual packaged build; the wiki uses the 17 December main snapshot. Existing saved personalities are retained rather than redrawn |
+| A personality’s filename mentions another core | Art has moved between new-draw pools while retaining stable filenames; use the current core pool and temperament, not the filename prefix |
+| Remnant paint is locked | Enable MagicLib’s paintjob system and acquire a qualifying personality into the active or reserve roster in this save. Bare cores, unaccepted offers, matrices still in cargo and enemy sightings do not unlock it |
+| A Beta personality does not automatically use violet | Beta defaults to midnight navy and silver. Violet and indigo is an additional manual choice |
+| An old paint unlock disappears after loading | Availability is reconciled with the loaded campaign’s qualifying personality roster |
+| Manual paint differs from the personality’s colour | A manually selected MagicLib paintjob takes priority |
+| Abandoned station absent from base options | Use a current build and check that its storage is accessible and the station meets the normal base eligibility checks |
+| Trader repeatedly tops up small shortages | Current defaults restock only below 50% of a commodity target. Existing LunaLib values override defaults |
+| Trader cannot deliver worthwhile fuel | Read its fuel-capacity report. The homeward trip must leave a worthwhile haul; a tank-limited trader can seek a ship with more fuel capacity |
+| New group upgrade hull causes a captain-lookup crash | Update to a build containing the merged upgrade-hull lookup fix (#230), and retain the first error trace if it persists |
+
+[Remnant livery rules and gallery](AI-Liveries) · [Trader stocking](Fleet-Command#trader-stocking-and-fuel-capacity).

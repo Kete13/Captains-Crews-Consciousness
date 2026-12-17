@@ -13,6 +13,7 @@
 - [Ship Upgrades](Ship-Upgrades)
 - [AI Personalities](AI-Personalities)
 - [AI personality gallery](AI-Personality-Gallery)
+- [AI liveries](AI-Liveries)
 - [AI Subroutines](AI-Subroutines)
 - [Fleet Command](Fleet-Command)
 - [Settings](Settings)

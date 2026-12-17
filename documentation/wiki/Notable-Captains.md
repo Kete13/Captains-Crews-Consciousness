@@ -20,6 +20,12 @@ Starting level and elite skills scale with mission difficulty. Signature abiliti
 
 Recruitment normally grants the captain and their unique ship, with duplicate ownership checks. Linked characters and group commissions have their own rules; their mission text takes precedence over generic examples.
 
+Newly granted captain ships arrive with their **minimum crew complement**. This applies when a ship is granted; it does not retroactively add crew to previously recruited ships.
+
+## Combat chatter
+
+All 63 registered captain identities have expanded combat lines across deployment, kills, damage, overload, allied losses and victory. Repeated triggers avoid immediately repeating the same take; critical-hull warnings take priority over ordinary chatter. Group exchanges still depend on the appropriate companions being present.
+
 ## Recovery and later progression
 
 Recoverable Frame protects ordinary post-battle recoverability where the game permits a recovery screen. It does not make a ship invulnerable or guarantee recovery after total defeat or deliberate disposal.

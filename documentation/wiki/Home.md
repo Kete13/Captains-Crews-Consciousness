@@ -2,9 +2,9 @@
 
 **CCC** is a Starsector mod by **Kete**, adding notable captains and their unique ships, specialist Command Crew, AI personalities and autonomous fleets.
 
-This guide was checked on **14 December 2026** against current `main` (mod metadata **0.83.0**, Starsector **0.98.5a-RC8**), including the latest merged captain-group content. Your packaged release may predate that work even if its version label matches. Saved LunaLib settings take precedence over defaults.
+This guide was checked on **17 December 2026** against current `main` (mod metadata **0.83.0**, Starsector **0.98.5a-RC8**), including the expanded AI personalities, Remnant liveries and recent fleet fixes. Your packaged release may predate that work even if its version label matches. Saved LunaLib settings take precedence over defaults.
 
-**New:** [Recent changes](Recent-Changes) · [Recruitment Intel and markers](Recruitment-Missions) · [Group liveries](Group-Liveries)
+**Updated:** [Recent changes](Recent-Changes) · [206 base-game AI personalities](AI-Personality-Gallery) · [Remnant liveries](AI-Liveries) · [Trader stocking](Fleet-Command#trader-stocking-and-fuel-capacity)
 
 ## Start here
 
@@ -29,6 +29,7 @@ This guide was checked on **14 December 2026** against current `main` (mod metad
 | [Recent changes](Recent-Changes) | What changed since the earlier wiki snapshot |
 | [Ship upgrades](Ship-Upgrades) | Donor hulls, service timers and rendezvous |
 | [AI personalities](AI-Personalities) | Development, invocation and Neural Network Matrices |
+| [AI liveries](AI-Liveries) | Personality unlocks, core colours and Remnant ship/fighter gallery |
 | [AI subroutines](AI-Subroutines) | Development costs, bonuses and binding |
 | [Fleet Command](Fleet-Command) | Explorers, Traders, Privateers and Sale Docks |
 | [Settings](Settings) | Key defaults and where to change them |

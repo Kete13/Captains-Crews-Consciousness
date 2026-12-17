@@ -8,18 +8,18 @@ The Quiet Hours, The Unclaimed and The Last Word each have individual custom her
 
 1. Recruit any two members independently. They must be together in your own fleet/unassigned officer roster, or both serving in the **same** autonomous fleet.
 2. Allow the founding conversation to run at a safe campaign moment, outside battles, dialogs and menus.
-3. The group founds and unlocks **all registered team paintjobs for that group**, including other members and later stages, through MagicLib. A later member gets a joining conversation on meeting the existing group.
+3. The group founds and unlocks **all registered team paintjobs and every member’s individual standard-hull paintjobs for that group**, including other members and later stages, through MagicLib. A later member gets a joining conversation on meeting the existing group.
 
 A captain away on a refit does not count as present for the meeting. Splitting the group afterwards does not revoke its unlocked liveries. Formed groups resynchronise unlocks on load, covering later-added paintjobs and late-installed MagicLib.
 
-**Recruitment and progression stay independent.** Group membership does not give you the other captains, skip their commissions or bypass donor refits. A recruited associate raises another member's normal bar-offer weight by ×3; the **Known associates** text names the others and their roles, without revealing locations. [Meet the captains](Notable-Captains#the-quiet-hours).
+**Recruitment and progression stay independent.** Group membership does not give you the other captains, skip their commissions or bypass donor refits. A recruited associate raises another member's normal bar-offer weight by ×3; the newer groups’ associate text gives role-based rumours and whether you have met those associates, without revealing their names or locations. [Meet the captains](Notable-Captains#the-quiet-hours).
 
 ## Standard hulls and custom hulls
 
 | Version | What it is |
 |---|---|
 | Custom hero hull | The captain's own ship, with its registered hull ability and upgrade path |
-| Individual standard livery | The captain's cosmetic style on an ordinary hull type; unlocks with that ship's progression |
+| Individual standard livery | The captain's cosmetic style on an ordinary hull type; normally follows progression, while founding the group also unlocks all members' starting and upgrade liveries |
 | Team standard livery | Team colours for an ordinary hull of that type |
 | Team custom livery | Team colours for the captain's custom hero hull |
 

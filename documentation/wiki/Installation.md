@@ -6,7 +6,7 @@
 |---|---|
 | Starsector | 0.98.5a-RC8, as declared in current mod metadata |
 | Required dependency | LunaLib |
-| Optional | MagicLib for supported liveries; Convergence for Ilyra Sable's external recruitment |
+| Optional | MagicLib for manual livery application and unlocks; Convergence for Ilyra Sable's external recruitment |
 | CCC | A packaged build containing `mod_info.json`, `jars/HeroHulls.jar`, `data` and `graphics` |
 
 1. Install LunaLib in `Starsector/mods`.
@@ -29,6 +29,8 @@ See [Troubleshooting](Troubleshooting) for missing Intel entries and load errors
 
 ## Version and current main
 
-The repository metadata is **0.83.0**, while `main` also includes later merged work such as the three new captain groups and their liveries. A release zip with the same metadata can predate those commits. Use [Recent changes](Recent-Changes) to see what this wiki includes, and check the maintainer's packaged release rather than assuming every source-branch feature is already in your installation.
+The repository metadata is **0.83.0**, while `main` also includes later merged work including the expanded AI personality pools and personality-linked Remnant liveries. A release zip with the same metadata can predate those commits. Use [Recent changes](Recent-Changes) to see what this wiki includes, and check the maintainer's packaged release rather than assuming every source-branch feature is already in your installation.
 
 Eight captains moved from cautious/timid to steady, and already-saved copies are migrated once. Aurelian also settles to steady after his first upgrade. Replacing CCC updates the artwork and mission-marker presentation without changing the identity of your recruited captains. Sol Renn's saved display name is an exception: existing recruited copies may retain his old title.
+
+AI artwork updates include reassigned pools and revised temperament assignments. New personality draws follow the current configuration; existing saved portraits, matrices and roster identities are preserved. Base-game Remnant paint requirements follow core type rather than old portrait filenames. See [AI personalities](AI-Personalities) and [AI liveries](AI-Liveries).

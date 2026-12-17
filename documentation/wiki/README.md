@@ -4,7 +4,7 @@
 
 ## Source and scope
 
-Refreshed 14 December 2026 against main at e98f334956cc90d7f5160bd8404a26a894783a7e (metadata 0.83.0, including subsequent merged captain-group work). Sources: `mod_info.json`, current `src/kete/fo` and `src/legendaryhulls` implementations, `documentation/CHANGELOG.txt`, `Mod_Settings_Menu.md`, `Hero_Upgrade_Missions.md`, and current AI/Fleet Command notes. Historical proposals were not treated as current player instructions. The captain and role references were derived from runtime declarations.
+Refreshed 17 December 2026 against main at ea1486c6a56fcb519d54b415de707dad411fd0e5 (metadata 0.83.0, including merged PR #238 and the latest AI/livery/fleet work). Sources: `mod_info.json`, current `src/kete/fo` and `src/legendaryhulls` implementations, `documentation/CHANGELOG.txt`, `Mod_Settings_Menu.md`, `Hero_Upgrade_Missions.md`, and current AI/Fleet Command notes. Historical proposals were not treated as current player instructions. The captain and role references were derived from runtime declarations.
 
 No runtime files, save data, dependencies or version metadata are changed. This is documentation only and requires no mod version bump.
 

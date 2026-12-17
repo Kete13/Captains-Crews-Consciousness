@@ -38,3 +38,9 @@ These are custom mission sites, not functional comm relays or capturable campaig
 | Rescue wreck | <a href="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/e98f334956cc90d7f5160bd8404a26a894783a7e/graphics/markers/lh_marker_wreck.png"><img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/e98f334956cc90d7f5160bd8404a26a894783a7e/graphics/markers/lh_marker_wreck.png" alt="Rescue wreck" width="112"></a> | Stranded ships, evacuations and salvage rescues |
 
 [Captain guide](Notable-Captains) · [Named Command Crew](Named-Command-Crew) · [Ship upgrades](Ship-Upgrades)
+
+## Crew aboard recruited ships
+
+When recruitment grants a captain’s ship, its minimum crew complement is added to your fleet. This does not retroactively refill ships recruited on an older build. Rescue mission opposition has also been corrected so the freighters being rescued are not included as hostile ships in Hana Imani’s or Elias Corven’s enemy fleets.
+
+For The Quiet Hours, The Unclaimed and The Last Word, associate descriptions hint at teammates by role rather than naming unmet captains. Recruiting a group member still increases the normal offer weight for the others by ×3.

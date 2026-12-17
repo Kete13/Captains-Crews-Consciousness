@@ -1,6 +1,17 @@
 # Recent changes
 
-Checked **14 December 2026** against main at [e98f334](https://github.com/Kete13/Captains-Crews-Consciousness/commit/e98f334956cc90d7f5160bd8404a26a894783a7e). Mod metadata is **0.83.0**; the current branch includes later merged content which an earlier packaged 0.83.0 download may not contain.
+Checked **17 December 2026** against main at [ea1486c](https://github.com/Kete13/Captains-Crews-Consciousness/commit/ea1486c6a56fcb519d54b415de707dad411fd0e5). Mod metadata is **0.83.0**; the current branch includes later merged content which an earlier packaged 0.83.0 download may not contain.
+
+## Updates since 14 December
+
+- **AI personalities:** the full configured roster now has 488 portraits across 18 effective pools, with at least five in every temperament per pool. This wiki continues to show only base-game core personalities: **50 Gamma, 76 Beta, 50 Alpha and 30 Omega** (206 total). Artwork and temperament assignments are refreshed; moved art retains its stable filename and saved identity. [Updated personality gallery](AI-Personality-Gallery).
+- **Remnant liveries:** five finishes on eight hulls, plus matching Flare/Lux fighters. Gamma uses graphite/orange, Beta navy/silver (with violet available manually), Alpha brass/crimson and Omega ivory/gold. Active and reserve personalities qualify; bare cores and sightings do not. Manual paint takes priority. [Unlock rules and 50-image gallery](AI-Liveries).
+- **Fleet bases:** abandoned stations with accessible storage are eligible, including derelict terraforming platforms.
+- **Traders:** stocking starts below 50% of a target by default; profitable runs can interrupt repeated stocking. Fuel runs account for tank size and return-trip consumption. Tank-limited fleets can shop for more fuel capacity. [Fleet Command](Fleet-Command#trader-stocking-and-fuel-capacity).
+- **Captain recruitment:** newly granted ships bring their minimum crew. Rescue freighters were removed from the relevant hostile mission fleets.
+- **Groups:** the newer groups hint at associates by role rather than revealing names. Forming a group unlocks both its team set and all members’ individual starting/upgrade paintjobs. The new groups’ upgrade-hull captain lookup crash is fixed.
+- **Combat chatter:** each of the 63 captain identities now has 27 takes across combat events, with immediate-repeat avoidance and priority for critical-hull warnings.
+- **Unbroken Vigil:** Ilyra’s entry uses Convergence’s current blackened-metal, emerald and ivory in-game sprite.
 
 ## New captain content on main
 
