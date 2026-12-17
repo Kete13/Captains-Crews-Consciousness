@@ -4,20 +4,20 @@ An acquired active or reserve personality unlocks its theme for all eight Remnan
 
 Numbers refer to the portrait filename in each pool. Unlisted portraits grant no theme.
 
-## alpha 01 — Ivory and gold (39)
+## alpha 01 — Ivory and gold (67)
 
-- alpha — 1, 10, 14, 16, 17, 30, 31, 32, 33, 34
+- alpha — 1, 10, 14, 16, 17, 30, 31, 32, 33, 34, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55
 - beta — 13, 30
-- omega_core — 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22
-- chronos — 12
+- omega_core — 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+- chronos — 12, 13, 14
 - neuro — 9
 - primordial — 9
 - seraph — 5, 7
 
-## alpha 12 — Midnight navy and silver (40)
+## alpha 12 — Midnight navy and silver (67)
 
 - alpha — 11, 12, 13
-- beta — 3, 5, 12, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32
+- beta — 3, 5, 12, 19, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 32, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62
 - annex — 2, 4, 6, 8, 10
 - sliver — 1, 3, 5, 6, 8, 9
 - chronos — 5
@@ -50,11 +50,11 @@ Numbers refer to the portrait filename in each pool. Unlisted portraits grant no
 - primordial — 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12
 - seraph — 1, 2, 3, 4, 6, 8, 9, 11, 12
 
-## gamma 01 — White or graphite with orange accents (22)
+## gamma 01 — White or graphite with orange accents (38)
 
 - alpha — 35
 - beta — 2, 9, 10, 14
-- gamma — 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 14, 16, 18
+- gamma — 1, 2, 3, 4, 5, 6, 7, 8, 11, 12, 14, 16, 18, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60
 - cosmos — 4, 12
 - neuro — 5
 - seraph — 10

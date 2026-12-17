@@ -44,7 +44,9 @@
    "graphics/portraits/rat_core_variety/chronos/chronos_09.png",
    "graphics/portraits/rat_core_variety/chronos/chronos_10.png",
    "graphics/portraits/rat_core_variety/chronos/chronos_11.png",
-   "graphics/portraits/rat_core_variety/chronos/chronos_12.png"
+   "graphics/portraits/rat_core_variety/chronos/chronos_12.png",
+   "graphics/portraits/rat_core_variety/chronos/chronos_13.png",
+   "graphics/portraits/rat_core_variety/chronos/chronos_14.png"
   ],
   "cosmos": [
    "graphics/portraits/rat_core_variety/cosmos/cosmos_01.png",
@@ -234,7 +236,15 @@
    "graphics/portraits/omega_core/omega_19_female_steady.png",
    "graphics/portraits/omega_core/omega_20_female_cautious.png",
    "graphics/portraits/omega_core/omega_21_robotic_reckless.png",
-   "graphics/portraits/omega_core/omega_22_robotic_cautious.png"
+   "graphics/portraits/omega_core/omega_22_robotic_cautious.png",
+   "graphics/portraits/omega_core/omega_23_animal_cautious.png",
+   "graphics/portraits/omega_core/omega_24_alien_cautious.png",
+   "graphics/portraits/omega_core/omega_25_female_steady.png",
+   "graphics/portraits/omega_core/omega_26_alien_steady.png",
+   "graphics/portraits/omega_core/omega_27_animal_aggressive.png",
+   "graphics/portraits/omega_core/omega_28_animal_aggressive.png",
+   "graphics/portraits/omega_core/omega_29_male_aggressive.png",
+   "graphics/portraits/omega_core/omega_30_alien_reckless.png"
   ]
  },
  "temperaments": {
@@ -411,6 +421,16 @@
   "graphics/portraits/omega_core/omega_19_female_steady.png": "steady",
   "graphics/portraits/omega_core/omega_20_female_cautious.png": "cautious",
   "graphics/portraits/omega_core/omega_21_robotic_reckless.png": "reckless",
-  "graphics/portraits/omega_core/omega_22_robotic_cautious.png": "cautious"
+  "graphics/portraits/omega_core/omega_22_robotic_cautious.png": "cautious",
+  "graphics/portraits/omega_core/omega_23_animal_cautious.png": "cautious",
+  "graphics/portraits/omega_core/omega_24_alien_cautious.png": "cautious",
+  "graphics/portraits/omega_core/omega_25_female_steady.png": "steady",
+  "graphics/portraits/omega_core/omega_26_alien_steady.png": "steady",
+  "graphics/portraits/omega_core/omega_27_animal_aggressive.png": "aggressive",
+  "graphics/portraits/omega_core/omega_28_animal_aggressive.png": "aggressive",
+  "graphics/portraits/omega_core/omega_29_male_aggressive.png": "aggressive",
+  "graphics/portraits/omega_core/omega_30_alien_reckless.png": "reckless",
+  "graphics/portraits/rat_core_variety/chronos/chronos_13.png": "reckless",
+  "graphics/portraits/rat_core_variety/chronos/chronos_14.png": "reckless"
  }
 }

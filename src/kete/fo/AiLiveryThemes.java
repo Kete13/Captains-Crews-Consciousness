@@ -92,5 +92,19 @@ final class AiLiveryThemes {
         add("gamma_01", "rat_core_variety/cosmos", 4, 12);
         add("gamma_01", "rat_core_variety/neuro", 5);
         add("gamma_01", "rat_core_variety/seraph", 10);
+
+        // Approved extension, by portrait palette.
+        add("alpha_01", "ai_variety/alpha", 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55);
+        add("alpha_12", "ai_variety/beta", 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62);
+        add("gamma_01", "ai_variety/gamma", 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60);
+        put("alpha_01", "omega_core/omega_23_animal_cautious.png");
+        put("alpha_01", "omega_core/omega_24_alien_cautious.png");
+        put("alpha_01", "omega_core/omega_25_female_steady.png");
+        put("alpha_01", "omega_core/omega_26_alien_steady.png");
+        put("alpha_01", "omega_core/omega_27_animal_aggressive.png");
+        put("alpha_01", "omega_core/omega_28_animal_aggressive.png");
+        put("alpha_01", "omega_core/omega_29_male_aggressive.png");
+        put("alpha_01", "omega_core/omega_30_alien_reckless.png");
+        add("alpha_01", "rat_core_variety/chronos", 13, 14);
     }
 }
