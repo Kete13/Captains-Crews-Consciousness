@@ -138,6 +138,7 @@ public final class AiPersonality {
    }
    out.add(c);
   }
+  HullAffinity.describeChoices(out);
   return out;
  }
  public static Person create(Candidate c,String coreType){
@@ -159,6 +160,7 @@ public final class AiPersonality {
   State s=state();if(s==null||Global.getSector()==null||Global.getSector().getClock()==null||!Plugin.fleetReady())return;
   float days=Global.getSector().getClock().convertToDays(seconds);if(days<=0||!AiVariety.master)return;
   for(FleetMemberAPI m:Plugin.members()){
+   HullAffinity.serve(m,days);
    if(!AiSub.eligibleShip(m)||named(m)||m.isMothballed()||on(m)!=null)continue;
    PersonAPI core=m.getCaptain();if(memo(core,NPC_DONE)!=null)continue;
    Watch w=watch(core.getId());if(w==null){w=new Watch();w.person=core.getId();s.watches.add(w);}
