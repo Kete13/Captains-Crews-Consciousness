@@ -63,13 +63,20 @@ public final class AiLiveryCombat extends BaseEveryFrameCombatPlugin {
                 checked.add(ship);
                 continue;
             }
-            String paint = scheme(source, fighter);
+            HullAffinity affinity = fighter ? null : HullAffinity.deployed(ship);
+            if (affinity != null) affinity.apply(ship.getMutableStats());
+            // Respect a manually selected finish without losing the performance bonus.
+            if (affinity != null && ship.getVariant() != null) {
+                for (String tag : ship.getVariant().getTags())
+                    if (tag.startsWith("ML_paintjob-")) { affinity = null; break; }
+            }
+            String paint = affinity == null ? scheme(source, fighter) : affinity.sprite();
             checked.add(ship);
             if (paint == null) continue;
             SpriteAPI old = ship.getSpriteAPI();
             if (old == null) continue;
             float w = old.getWidth(), h = old.getHeight(), x = old.getCenterX(), y = old.getCenterY();
-            ship.setSprite("ccc_ai", AiLiveryPlugin.aiId(hull, paint));
+            ship.setSprite("ccc_ai", affinity == null ? AiLiveryPlugin.aiId(hull, paint) : paint);
             SpriteAPI painted = ship.getSpriteAPI();
             painted.setSize(w, h);
             painted.setCenter(x, y);

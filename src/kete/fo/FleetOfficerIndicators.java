@@ -214,16 +214,27 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  }
 
  static class Badges implements CustomUIPanelPlugin {
-  final FleetMemberAPI ship;PositionAPI position;List<Department> cached=new ArrayList<Department>();int tick=0;AiSub.View aiView;Badges(FleetMemberAPI ship){this.ship=ship;}
+  final FleetMemberAPI ship;PositionAPI position;List<Department> cached=new ArrayList<Department>();int tick=0;AiSub.View aiView;boolean attuned;Badges(FleetMemberAPI ship){this.ship=ship;}
   public void positionChanged(PositionAPI p){position=p;}public void advance(float a){}public void renderBelow(float a){}public void processInput(List<com.fs.starfarer.api.input.InputEventAPI> events){}public void buttonPressed(Object id){}
   /** Specialisation silhouettes per developed subroutine plus empty slots; dim grey when the set is preserved but inactive. */
   void renderAi(float alpha){
    float radius=Math.max(3f,Math.min(5f,position.getWidth()*.07f)),spacing=radius*2.6f;
    float x=position.getX()+position.getWidth()-4-radius-(AiSub.MAX_SUBS-1)*spacing,y=position.getY()+4+radius;
+   if(attuned){
+    x-=spacing;
+    float cx=x+AiSub.MAX_SUBS*spacing;
+    GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
+    try{
+     GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glEnable(GL11.GL_BLEND);GL11.glBlendFunc(GL11.GL_SRC_ALPHA,GL11.GL_ONE_MINUS_SRC_ALPHA);
+     GL11.glColor4f(1f,.8f,.3f,alpha);GL11.glLineWidth(2f);
+     GL11.glBegin(GL11.GL_LINE_LOOP);
+     GL11.glVertex2f(cx-radius,y);GL11.glVertex2f(cx,y+radius);GL11.glVertex2f(cx+radius,y);GL11.glVertex2f(cx,y-radius);GL11.glEnd();
+    }finally{GL11.glPopAttrib();}
+   }
    AiIcons.row(aiView.specs,AiSub.MAX_SUBS,x,y,radius,spacing,aiView.active?AiIcons.ACTIVE:AiIcons.INACTIVE,aiView.active?alpha:alpha*.7f);
   }
   public void render(float alpha){
-   if(position==null)return;if(tick++%30==0){cached=departments(ship);aiView=AiSub.view(ship);}List<Department> departments=cached;if(departments.isEmpty()){if(aiView!=null)renderAi(alpha);return;}
+   if(position==null)return;if(tick++%30==0){cached=departments(ship);aiView=AiSub.view(ship);attuned=aiView!=null && HullAffinity.active(ship);}List<Department> departments=cached;if(departments.isEmpty()){if(aiView!=null)renderAi(alpha);return;}
    float size=Math.max(5,Math.min(9,Math.min(position.getWidth()*.14f,(position.getWidth()-4)/departments.size()-2)));
    GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
    try{
@@ -238,3 +249,4 @@ public class FleetOfficerIndicators implements EveryFrameScript {
   }
  }
 }
+
