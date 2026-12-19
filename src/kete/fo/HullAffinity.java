@@ -10,18 +10,39 @@ import java.util.*;
 final class HullAffinity {
     static final int DAYS = 90;
     static final String KEY = "ccc_hull_affinity_v1";
-    static final Map<String,HullAffinity> BY_PORTRAIT = new HashMap<>();
+    static final Map<String,List<HullAffinity>> BY_PORTRAIT = new HashMap<>();
     static { HullPreferences.register(); }
 
     final String hull, theme;
-    private HullAffinity(String hull, String theme) {
+    final boolean original;
+
+    private HullAffinity(String hull, String theme, boolean original) {
         this.hull = hull;
         this.theme = theme;
+        this.original = original;
     }
 
-    static void add(String portrait, String hull, String theme) {
-        if (BY_PORTRAIT.put(portrait, new HullAffinity(hull, theme)) != null)
+    static boolean small(String h) {
+        return Arrays.asList("glimmer","lumen","fulgent","scintilla").contains(h);
+    }
+
+    static void add(String portrait, String first, String second, String theme) {
+        if (small(first) == small(second)) throw new IllegalArgumentException(portrait);
+        HullAffinity a = new HullAffinity(first, theme, true);
+        HullAffinity b = new HullAffinity(second, theme, false);
+        if (BY_PORTRAIT.put(portrait, small(first) ? Arrays.asList(a,b) : Arrays.asList(b,a)) != null)
             throw new IllegalStateException("Duplicate affinity " + portrait);
+    }
+
+    static HullAffinity current(AiPersonality.Person p, FleetMemberAPI m) {
+        List<HullAffinity> pair = p == null ? null : BY_PORTRAIT.get(p.portrait);
+        if (pair != null) for (HullAffinity a : pair) if (a.matches(m)) return a;
+        return null;
+    }
+
+    // Preserve the existing campaign key for the original favourite.
+    String progressKey(String id) {
+        return KEY + ":" + id + (original ? "" : ":" + hull);
     }
 
     String sprite() { return "ccc_attuned_" + hull + "_" + theme; }
@@ -31,15 +52,15 @@ final class HullAffinity {
 
     static void describeChoices(List<AiPersonality.Candidate> choices) {
         for (AiPersonality.Candidate c : choices) {
-            HullAffinity a = BY_PORTRAIT.get(c.portrait);
-            if (a != null) c.description += " Favourite: " + a.title() + ".";
+            List<HullAffinity> pair = BY_PORTRAIT.get(c.portrait);
+            if (pair != null) c.description += " Favourites: " + pair.get(0).title() + " and " + pair.get(1).title() + ".";
         }
     }
 
     // Only primitive save values. Two people may share artwork without sharing progress.
-    static float days(AiPersonality.Person p) {
+    float days(AiPersonality.Person p) {
         if (Global.getSector() == null) return 0;
-        Object n = Global.getSector().getPersistentData().get(KEY + ":" + p.id);
+        Object n = Global.getSector().getPersistentData().get(progressKey(p.id));
         return n instanceof Number ? ((Number)n).floatValue() : 0;
     }
 
@@ -56,13 +77,13 @@ final class HullAffinity {
         if (m == null || m.isMothballed() || !AiSub.eligibleShip(m)
                 || AiPersonality.memo(m.getCaptain(), AiPersonality.MEMO) == null) return;
         AiPersonality.Person p = AiPersonality.on(m);
-        HullAffinity a = p == null ? null : BY_PORTRAIT.get(p.portrait);
-        if (a == null || !a.matches(m)) return;
-        float old = days(p);
+        HullAffinity a = current(p, m);
+        if (a == null) return;
+        float old = a.days(p);
         if (old >= DAYS) return;
         float next = accrue(old, elapsed, true, AiSub.count(m));
         if (old == next) return;
-        Global.getSector().getPersistentData().put(KEY + ":" + p.id, next);
+        Global.getSector().getPersistentData().put(a.progressKey(p.id), next);
         if (next >= DAYS) {
             String message = p.name + " attuned to " + a.title() + ". " + a.bonus();
             AiPersonality.note(p, message);
@@ -71,16 +92,22 @@ final class HullAffinity {
     }
 
     static void show(TooltipMakerAPI t, AiPersonality.Person p, FleetMemberAPI m) {
-        HullAffinity a = p == null ? null : BY_PORTRAIT.get(p.portrait);
-        if (a == null) return;
-        int d = (int)days(p);
-        String status = d >= DAYS ? (a.matches(m) ? "active" : "unlocked") : d + "/90 days";
-        OfficerRow.text(t, "Favourite: " + a.title() + "  |  IV " + status, 3);
+        List<HullAffinity> pair = p == null ? null : BY_PORTRAIT.get(p.portrait);
+        if (pair == null) return;
+        for (HullAffinity a : pair) {
+            int d = (int)a.days(p);
+            boolean here = a.matches(m);
+            String status = d >= DAYS ? (here ? "active" : "unlocked") : d + "/" + DAYS + " days";
+            String group = small(a.hull) ? "Small" : "Large";
+            OfficerRow.text(t, group + " favourite: " + a.title() + "  |  " + status, 3);
+            if (here) OfficerRow.text(t, "Hull Attunement: " + a.bonus(), 2);
+        }
         if (m != null) {
-            OfficerRow.text(t, "Hull Attunement: " + a.bonus() + " on the favourite hull.", 2);
-            if (d < DAYS) OfficerRow.text(t, "Serve 90 days on that hull with 3 subroutines. "
-                + (!a.matches(m) ? "Paused on this hull." : m.isMothballed() ? "Paused while mothballed."
-                : AiSub.count(m) < 3 ? "Waiting for subroutines." : "In progress."), 2);
+            HullAffinity a = current(p, m);
+            if (a == null) OfficerRow.text(t, "Serve on a favourite hull to progress.", 2);
+            else if (a.days(p) < DAYS) OfficerRow.text(t, m.isMothballed() ? "Paused while mothballed."
+                : AiSub.count(m) < AiSub.MAX_SUBS ? "Develop all three subroutines to start attunement."
+                : "Attunement in progress. Each favourite takes 90 days of service.", 2);
         }
     }
 
@@ -101,8 +128,8 @@ final class HullAffinity {
     static boolean active(FleetMemberAPI m) {
         if (!AiVariety.master || !AiSub.eligibleShip(m)) return false;
         AiPersonality.Person p = AiPersonality.on(m);
-        HullAffinity a = p == null ? null : BY_PORTRAIT.get(p.portrait);
-        return a != null && a.matches(m) && days(p) >= DAYS;
+        HullAffinity a = current(p, m);
+        return a != null && a.days(p) >= DAYS;
     }
 
     static HullAffinity deployed(ShipAPI ship) {
@@ -113,9 +140,9 @@ final class HullAffinity {
         String id = AiPersonality.memo(ship.getCaptain(), AiPersonality.MEMO);
         if (id == null) return null;
         AiPersonality.Person p = AiPersonality.on(m);
-        if (p == null || !id.equals(p.id) || days(p) < DAYS) return null;
-        HullAffinity a = BY_PORTRAIT.get(p.portrait);
-        return a != null && a.matches(m) && a.hull.equals(ship.getHullSpec().getBaseHullId()) ? a : null;
+        if (p == null || !id.equals(p.id)) return null;
+        HullAffinity a = current(p, m);
+        return a != null && a.days(p) >= DAYS && a.hull.equals(ship.getHullSpec().getBaseHullId()) ? a : null;
     }
 
     void apply(MutableShipStatsAPI s) {
