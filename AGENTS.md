@@ -2,6 +2,16 @@
 
 These instructions apply to the entire repository. Follow any more specific instructions in subdirectories.
 
+## Second brain
+
+My shared notes live in the **Second-brain** repo: https://github.com/Kete13/Second-brain
+
+- **Before starting a task**, read its `README.md` (the index) and `preferences.md`, then open only the notes relevant to the task.
+  - Locally it is usually cloned at `~/brain`. If it isn't there, clone it or ask me to attach it.
+  - Notes for this repo: [`starsector-modding.md`](https://github.com/Kete13/Second-brain/blob/main/starsector-modding.md) (shared rules for all my Starsector mods); [`projects/ccc.md`](https://github.com/Kete13/Second-brain/blob/main/projects/ccc.md) (this project's notes).
+- **After finishing**, add anything worth remembering back to the brain: decisions and why, gotchas, useful commands, and the current state of this project. Keep notes short, update existing notes rather than duplicating them, and keep the index current.
+- Never put passwords, API keys or tokens in the brain.
+
 ## Project and compatibility
 - This repository contains the **Notable Crews** mod for **Starsector**.
 - Use `"gameVersion": "0.98.5a-RC8"` in `mod_info.json` unless the maintainer explicitly changes the target.
