@@ -1,184 +1,82 @@
-CAPTAINS, CREWS & CONSCIOUSNESS (mod id legendary_hero_hulls) 0.80.0
-Version history: documentation/CHANGELOG.txt. Build and test notes: documentation/BUILDING.txt.
-The sections below were written for the first test build (0.4.1) and are historical: they still describe the original twelve heroes, and the rare campaign encounters they mention were removed in 0.23.0. A rewrite is tracked in issue #90.
+CAPTAINS, CREWS & CONSCIOUSNESS 0.83.0
+Mod id: legendary_hero_hulls · Author: Kete · Target: Starsector 0.98.5a-RC8
 
-LEGENDS OF THE SECTOR - HERO HULLS 0.4.1
-First test build for Starsector 0.98a-RC8. No other mods required.
+Notable captains with unique ships and missions; junior captains and command crews
+with specialisations, familiarity, conversations and histories; autonomous fleets
+under your command. AI personalities and subroutines are in development.
+
+Version history: documentation/CHANGELOG.txt
+Build and test notes: documentation/BUILDING.txt
+
+
+REQUIREMENTS
+- Starsector 0.98.5a-RC8
+- LunaLib (settings menu)
+
 
 INSTALL
-Extract the HeroHulls folder into Starsector/mods, then enable
-Legends of the Sector - Hero Hulls in the launcher.
-The mod registers its campaign script when a campaign is loaded, including
-existing campaigns. No new game is required by its implementation.
+1. Download the latest release zip (Captains-Crews-Consciousness-<version>.zip) from
+   the GitHub releases page, or install with TriOS, which reads
+   Captains-Crews-Consciousness.version and keeps the mod up to date.
+2. Extract it into Starsector/mods so that mod_info.json sits directly inside the
+   mod's folder. Replace any older copy (including an old HeroHulls folder); keep
+   only one copy enabled.
+3. Enable Captains, Crews & Consciousness and LunaLib in the launcher.
 
-INCLUDED
-The Unbroken (Onslaught) - Scars of Defiance
-Widow's Wake (Omen) - Predatory Discharge
-Red Ledger (Hammerhead) - Unsettled Accounts
-Lamplighter (Heron) - Guiding Light
-Far Horizon (Apogee) - Beyond the Charts
-Crown of Tides (Conquest) - Ebb and Flow
-Afterimage (Medusa) - Phase Echo
-Bloodhound (Wolf) - Run to Ground + Hunting Pair
-Headsman (Sunder) - Sentence Passed + Hunting Pair
-Dead Reckoning (Doom) - Silent Running
-The Ark (Astral) - Sanctuary Hangars
-King's Ransom (Atlas) - Royal Charter
-
-Each retains its vanilla base hull layout, ship system (except Widow's Wake's
-upgraded EMP payload), OP budget, deployment cost and ordinary stats.
-Approved reskins and emblems have been prepared as transparent game assets.
-Hullmods are built into their named ships and cannot be installed elsewhere.
-Full ship histories appear in the in-game descriptions and in
- documentation/Ship_Descriptions.md.
-
-RARE CAMPAIGN ENCOUNTERS
-A 1% roll per eligible Independent or pirate fleet; at most one hero per fleet.
-Eligibility requires the matching original vanilla hull or its ordinary degraded
-skin. No capital ship is added to a smaller fleet. Other modded special refits
-are excluded. The existing fit is preserved. Named legendary captains use the new portraits;
-legendary captains now use their approved fixed starting builds.
-Player-owned captains are never overwritten.
-SHIP OF LEGEND
-All twelve hero hulls also have the zero-OP built-in hullmod Ship of Legend.
-It sets the engine's always_recoverable variant flag, guaranteeing ordinary
-post-battle recoverability for enemy and player-owned heroes, disabled or
-otherwise destroyed, whenever the battle permits ship recovery. It does not
-make the ship invulnerable or provide recovery after total defeat/no recovery
-screen, nor does it suppress damage, D-mods, deliberate scrapping or story-wide
-no-recovery rules. Recovery remains a player choice, subject to fleet capacity.
-Existing hero variants in fleets, wrecks and storage are updated by the campaign
-census and hullmod lifecycle hooks. Damaged hero identities are supported.
-The hullmod uses the game's Reinforced Bulkheads icon; it does not add that
-hullmod's hull-HP bonus.
-
-ONE ACTIVE COPY, REPEAT OPPORTUNITIES
-Each hero can have one active spawned copy at a time, across fleets, wrecks,
-ship markets and storage. Before spawning, the script checks the whole sector.
-If an NPC fleet disappears without the player acquiring the hero, that ship
-returns to the eligible pool for future rare fleets or derelict discoveries.
-Appearance alone no longer permanently removes it from the pool.
-Once the player acquires a hero, further spawning of that hero stops permanently,
-even if it is later sold, stored, lost or destroyed. Acquisitions are recorded
-by recovery and market-transaction listeners as well as player-fleet checks.
-
-PERSISTENT DERELICTS
-Unclaimed heroes absent from the sector also have a 0.2% daily chance each to
-appear as a derelict; at most one new wreck is added per day. This is a separate
-rare route, not a guarantee of a nearby discovery. Wrecks use accessible star
-systems outside populated core/hidden/special systems and the current system.
-A wreck can be left and revisited later: it has no normal expiry timer. Existing
-vanilla battle wrecks containing hero ships are also made persistent when found
-by the census. Normal recovery mechanics, hull condition and D-mods still apply.
-Scrapping an unclaimed wreck removes that active copy, making another opportunity
-possible later; simply leaving it intact preserves the original wreck.
-Fleets and wrecks share the same active-copy and acquisition checks.
-The mod does not add heroes to faction doctrine, blueprints or shop stock.
-Fleet appearance and derelict daily chances are configurable in
- data/config/hero_hulls.json. Saving/reloading does not reroll a fleet or the
-same day's derelict trial, and large time skips do not cause spawn bursts.
-
-UPDATING FROM EARLIER 0.1.x BUILDS
-Replace the existing HeroHulls folder; keep only one installed copy enabled.
-Load your existing campaign. Existing hero fleet/wreck copies are detected;
-heroes currently in your fleet or storage are marked as acquired. The old
-once-issued ledger no longer prevents missed ships appearing again. Previously
-checked fleets are not rerolled. If a hero was acquired and completely lost
-before this update, 0.1.0 did not record that history, so it cannot be inferred.
-The new ships are individually eligible under the existing rare-fleet/derelict
-rules; the campaign does not force the two hunters to appear together.
+The mod registers itself when a campaign loads, so it works with existing saves.
+Removing it from a save in progress is not supported.
 
 
-HULLMOD NOTES
-Phase Echo: +20% energy damage and energy weapon flux cost for 3 seconds after a
-completed Phase Skimmer cycle. Another jump refreshes the duration without stacking.
-Run to Ground: Bloodhound's energy hits deal +20% damage to shields only.
-Sentence Passed: Headsman's energy hits deal +15% damage to armour/hull only.
-Hunting Pair: both hunters gain +10% flux dissipation while operational, allied
-and within 1200 units. Bonuses end on separation or loss of a partner; each
-ship's individual damage bonus works on its own. Damage bonuses cover energy
-beams and projectiles, not ballistic weapons or missile mounts.
-Ebb and Flow is the approved permanent handling bonus: +25% turn rate and turn
-acceleration, +20% acceleration/deceleration; no maximum-speed increase or timers.
-Guiding Light applies to this carrier's own fighters returning for recovery,
-within 1000 units. An attached fighter listener removes it if the carrier dies.
-Red Ledger applies only to ballistic hits against the selected enemy. Full
-strength now takes 3 seconds. Each enemy has its own solution, which fades from
-full strength to zero over 8 seconds while unselected or out of range. Selecting
-that enemy again resumes from the remaining progress; charge cannot transfer
-to another enemy.
-Widow's Wake uses an otherwise vanilla EMP Emitter with 625 instead of 500 EMP.
-Weapon EMP receives a separate 25% EMP-only supplement so normal damage and
-repeated beam payloads are not multiplied. This needs an engine-level playtest.
+FEATURES
 
-VALIDATION / LIMITATIONS
-Java compilation passed and 97 behavioural API-proxy checks passed. All nine
-stock test fits match vanilla OP budgets (including Heavy Ballistics Integration)
-and their slot/weapon references and sprite canvas sizes were verified.
-The available compilation API jar is older than the target game; used methods
-were cross-checked against current API source. This is NOT an in-game validation.
-Startup on 0.98a-RC8, derelict creation/recovery in the actual engine,
-weapon/engine visual alignment, EMP processing and combat balance still need
-checking in Starsector. See documentation/Validation.txt.
-If a load error occurs, the relevant starsector.log excerpt will identify it.
+Notable captains and hero ships
+- Hero captains, each with a unique ship. Meet them in bars and earn them through a
+  recruitment mission that rewards both the captain and the ship. Every mission has
+  its own "Recruitment - <captain>" Intel entry with progress, next steps, the
+  opposing fleet and a Show on map button.
+- Hero ships upgrade in stages through the hero refit, keeping a built-in hull mod
+  through every stage.
+- Linked storylines such as The Ninth Throne (Valeria, Aurelian, Jill and Jack).
+- Hero ships no longer appear at random in faction fleets, and are not sold in markets
+  or Custom Production.
 
-SOURCE
-Java source is under src. The runtime jar contains no API stubs, game libraries,
-compiler dependencies or test harness classes. Rebuild with a JDK and the jars
-from the target installation's starsector-core directory. See documentation/BUILDING.txt.
-Removing a content mod after its ships have entered a save is unsupported.
+Command Crew
+- Recruit junior officers into departments (Command, Tactics, Personnel, Medical and
+  more), each with roles, specialisations and traits.
+- Familiarity grows as crew serve together. Crew have conversations, histories and an
+  Intel dossier.
+- Portrait packs, with support for packs from other mods
+  (data/config/ccc_crew_portraits.json).
+- Recruitment leans towards the departments your crew is short of.
 
-0.2.3 VISUAL / MISSION UPDATE
-All ten missions use unequal hull compositions rather than mirror duels.
-Descriptions and force lists are in documentation/Mission_Scenarios.json.
-Hullmod icons are bundled 8-bit RGBA PNGs; mission thumbnails are opaque
-256x256 RGB JPEGs. Lamplighter and Far Horizon icons were re-extracted in colour.
-Ship of Legend now has a bundled local shield emblem.
-Crown of Tides' enclosed central void uses the vanilla Conquest's transparent
-opening. No hull artwork outside that opening was modified by this fix.
+Fleet Command
+- Send out autonomous fleets (Explorers, Traders, Privateers, ship shoppers) that act
+  on their own, keep logs and report back.
+- Explorers salvage by clear rules: a derelict is recovered to base storage if it is a
+  cruiser or capital, worth at least the recovery threshold, or worth more than a set
+  share of your credits; otherwise it is salvaged. Every decision is logged.
+- Sale Docks: leave ships at a market's Sale Dock and a Trader fleet sells them.
+- Fleets avoid dangerous systems and remember fallen fleets.
 
-0.3.0 UPDATE - AUTHOR: Kete
-Adds three hero ships, twelve captain portraits and three asymmetric missions.
-All twelve retain the existing rare encounter, persistent derelict, unique-copy
-and always-recoverable rules. Legendary captains appear aboard NPC heroes and
-in test missions; derelicts remain uncrewed. Recruitment encounters added in 0.4.0; see documentation/Recruitment_Guide.md.
-Replace the previous HeroHulls folder with this one; do not install both.
-Existing player-owned captains and recovered ships remain untouched.
-Full in-game runtime testing remains necessary; see documentation/Validation.txt.
+AI personalities (in development)
+- Defeated AI captains can drop a Neural Network Matrix holding their personality,
+  one per portrait.
 
-0.3.1: Added required mission_text.txt briefings to all three new missions.
-Every registered mission was audited directly inside the finished ZIP.
+Intel and settings
+- Command Crew Intel tabs: Fleet & crew, Officer roster, Missions and AI personalities.
+- The LunaLib settings menu has ten tabs (Hero missions, Recruitment, Command Crew,
+  AI cores, Fleet Command, Explorers, Traders, Privateers, Fleet ships, Debug).
 
-0.3.2: Packaged Doom phase-glow companion textures under the Dead Reckoning
-sprite name. Audited native glow companions for all twelve base hulls.
 
-0.3.3: Mission-specific captain assignment bypasses the campaign player guard;
-mission commanders receive the matching identity and portraits are explicitly
-preloaded. Campaign player-owned captains are still protected.
+COMPATIBILITY
+- Works with Nexerelin and large mod lists. Callbacks from the game are guarded so an
+  error is logged instead of crashing the game.
+- Service Liveries can sell this mod's hero liveries once their captains are recruited.
+- If something goes wrong, check starsector-core/starsector.log and report the error
+  on GitHub with your mod list.
 
-0.4.0 RECRUITMENT TEST BUILD
-Start with an Independent or pirate bar, speak to a legendary NPC fleet,
-recover a hero ship's logs, or discover a survivor transponder. Follow the
-new contact in Intel > Missions. Complete the commission, return to an
-Independent/pirate port and accept recruitment. No deadlines or expiring offers.
-Recruitment rewards the captain and their legendary ship (0.4.2); if you already own the hull, only the captain joins.
-All start at level 6 with six skills (three elite), fixed personality and one
-signature. Normal officer XP/levelling continues towards level 10; higher
-global caps from other mods are respected. Signatures use a zero-OP hullmod
-that follows the captain and consumes no skill picks.
-This is a first, short-objective implementation, not a fully staged narrative
-campaign. Refugees/convoy survivors use a mission manifest rather than separate
-AI-controlled civilian escort fleets. The combat jobs spawn real hostile ships.
-Existing campaigns are supported by the load-time registration. Back up the
-save before testing this substantial campaign feature update.
-Full 0.98a-RC8 runtime remains untested in this environment.
 
-0.4.1 DEBUG PLAYER BARS
-Visit any player-owned colony's bar and select
-  Hero recruitment terminal [debug]
-Choose any of the twelve captains to accept or review a job. The terminal is
-persistent and bypasses random bar-event selection, including already visited
-bars. Player-owned ports can complete the return/debrief stage in debug mode.
-It does not bypass job requirements, officer capacity or one-time recruitment.
-To disable, set debugPlayerBars to false in data/config/hero_hulls.json, then
-restart the game. Normal Independent/pirate encounters remain enabled.
+LICENCE
+Code: MIT. Original art and writing: CC BY-NC 4.0. Starsector's own assets remain the
+property of Fractal Softworks; third-party assets keep their authors' terms. See
+LICENSE for details.
