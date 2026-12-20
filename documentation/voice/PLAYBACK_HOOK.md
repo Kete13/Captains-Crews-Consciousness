@@ -30,6 +30,16 @@ Register once, for example in `onApplicationLoad`. Listener errors are caught an
 
 The short exchanges between teammates (Kade and Holt, the Terms and Conditions trio and so on) are not in `CaptainChatter.LINES`, so they have no ID. The first line arrives as `radio_call` and the answer 1.5 seconds later as `radio_reply`. Several of them depend on the story stage, so a voice mod should match these by exact `text`.
 
+## Playing the recordings
+
+CCC plays the pack's recordings itself (`VoicePlayback`), so the pack needs no Java.
+
+- When the `ccc_voice_pack` mod is enabled, CCC reads the pack's `data/config/sounds.json` at startup and remembers which sound ids exist.
+- A `chatter` line plays the sound `ccc_voice_<Line ID with dots as underscores>`, for example `14_seraphine_marr.kill.1` plays `ccc_voice_14_seraphine_marr_kill_1`, when that sound exists.
+- Lines are played without a position, so they are heard wherever the camera is. Only captains on the player's side are voiced; enemy captains stay text only. Radio exchanges have no recordings yet.
+- LunaLib settings (Voices tab): `kete_voice_enabled` (default on) and `kete_voice_volume` (0-100, default 100).
+- A line with no recording is silent and its text still appears as before. If the pack is absent nothing changes.
+
 ## Not covered yet
 
 Dialog scenes (recruitment, group stories, missions) and AI-core chatter do not call the hook yet. `VoiceApi.VERSION` is bumped when a signature changes.
