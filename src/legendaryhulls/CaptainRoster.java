@@ -44,6 +44,8 @@ public class CaptainRoster {
   if(!p.hasTag(LEVEL_TAG))p.addTag(LEVEL_TAG);
   // Ilyra Sable became aggressive in 0.82.1; existing saves are moved over once, so a later change sticks.
   if(i==ILYRA&&!p.hasTag(ILYRA_AGGRESSIVE_TAG)){p.setPersonality(PERSONALITY[i]);p.addTag(ILYRA_AGGRESSIVE_TAG);}
+  // Ilyra Sable was created as male up to 0.83.0; existing saves are corrected on load (idempotent).
+  if(i==ILYRA&&p.getName()!=null&&p.getName().getGender()!=FullName.Gender.FEMALE)p.setName(new FullName(p.getName().getFirst(),p.getName().getLast(),FullName.Gender.FEMALE));
   // Eight captains moved from cautious or timid to steady in 0.82.3; existing saves are moved over once, so a later change sticks.
   if(STEADIER.contains(i)&&!p.hasTag(STEADIER_TAG)){p.setPersonality(PERSONALITY[i]);p.addTag(STEADIER_TAG);}
   // Signature skill: given to the captain, and re-checked here so existing saves receive it too.
