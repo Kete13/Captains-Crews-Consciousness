@@ -717,7 +717,7 @@ public class CaptainChatter implements AdvanceableListener {
  private final int[] previous = new int[8]; // one-based, zero means no take yet
  private boolean say(int event,float cooldown){
   if(clock-last[event]<cooldown || (event!=LOW && clock-lastAny<4f))return false;
-  String line=GroupRadio.call(ship,who,event);
+  String line=GroupRadio.call(ship,who,event);int voiced=-1;
   if(line==null){
    String[] variants=LINES[who][event];
    // Jack and Jill only trade victory boasts when both are present.
@@ -729,13 +729,14 @@ public class CaptainChatter implements AdvanceableListener {
    int pick=first+rng.nextInt(avoid ? count-1 : count);
    if(avoid && pick>=skip)pick++;
    previous[event]=pick+1;
-   line=variants[pick];
+   line=variants[pick];voiced=pick;
   }
   last[event]=clock;
   lastAny=clock;
   String name=CaptainRoster.NAMES[who];Color c=TONE[who];
   try{Global.getCombatEngine().getCombatUI().addMessage(1,ship,c,name+": ",Color.WHITE,line);}catch(Throwable t){}
   try{Global.getCombatEngine().addFloatingText(ship.getLocation(),line,18f,c,ship,0.25f,2f);}catch(Throwable t){}
+  VoiceApi.chatter(ship,who,event,voiced,line);
   return true;
  }
  public void advance(float amount){
