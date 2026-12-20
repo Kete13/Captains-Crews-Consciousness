@@ -79,14 +79,14 @@ public class CaptainChatter implements AdvanceableListener {
   },
   // 6  Nyx Serrano
   {
-   {"Still getting me on your screens? Good.", "Miss me?", "Try to keep this off the record.", "Afterimage. Just passing through."}, // deploy
+   {"Try to keep up", "Miss me?", "Try to keep this off the record.", "Afterimage reporting."}, // deploy
    {"Too slow.", "You blinked.", "Bye.", "Never saw us.", "Nice try."}, // kill
    {"Big one down. Hold on, let me enjoy it.", "Can we get a picture?", "Oh, that looked expensive."}, // bigkill
-   {"They actually hit me. Rude.", "Hey! That was close.", "They can see me?"}, // hurt
-   {"I'm hit bad. Get me out of sight.", "I need to disappear. Now.", "I'm not dying twice."}, // low
-   {"Overloaded, I'm exposed. Move.", "Bad time to be visible.", "Cover me. Quick!"}, // overload
-   {"Who just dropped off my scope?", "Wait, who vanished?", "Check for pods. I'll wait."}, // allylost
-   {"Done. They never saw it coming.", "Still officially dead.", "You didn't see me."}, // victory
+   {"They actually hit me!", "Hey! That was close.", "They actually tracked that?"}, // hurt
+   {"I'm hit bad. Get me out of here!", "I need to jump clear. Now.", "I'm not dying twice."}, // low
+   {"Overloaded, I'm exposed!", "Bad time to be standing still.", "Cover me. Quick!"}, // overload
+   {"Who just dropped off my scope?", "Wait, who vanished?", "Check for pods!"}, // allylost
+   {"Done. They never saw it coming.", "Still officially dead.", "Blink and you missed me."}, // victory
   },
   // 7  Esme Kade
   {
@@ -530,14 +530,14 @@ public class CaptainChatter implements AdvanceableListener {
   },
   // 47  Valeria 'The Red Viper'
   {
-   {"Serpent's Kiss, on the hunt. Try to keep up.", "Raise my colours!", "Oh, look at them all!", "Your queen is here. Try to keep up."}, // deploy
-   {"Bitten. Next.", "Next!", "Down you go.", "Oh, lovely.", "There's a lesson."}, // kill
-   {"A big one. Put it in the chronicles.", "What a magnificent sight!", "I want that painted!"}, // bigkill
-   {"A little blood. Queens bleed too.", "Queens bleed too.", "They'll pay for that."}, // hurt
-   {"Still flying. Crowns are earned the hard way.", "I haven't had my crown yet!", "Hold together, you beautiful thing!"}, // low
-   {"Overloaded. Worth it.", "Worth it. Cover me!", "I regret nothing!"}, // overload
-   {"A loyal ship, gone. Someone answers for that.", "Who did that? Give me a name.", "They sailed under my colours."}, // allylost
-   {"They broke. Of course they broke.", "Somebody fetch me a throne.", "Well? Where's my applause?"}, // victory
+   {"Serpent's Kiss, on the hunt!", "Raise my colours!", "Oh, look at them all!", "Your queen is here. Try to keep up."}, // deploy
+   {"Bitten. Next.", "Next!", "Down you go.", "Oh, lovely.", "Now there's a lesson."}, // kill
+   {"A big one. Put that in the chronicles.", "What a magnificent sight!", "I'm going to commission a painting"}, // bigkill
+   {"A little blood. Queens bleed too.", "My blue blood is all over the console", "They'll pay for that."}, // hurt
+   {"Still flying.", "They haven't bested me yet!", "Hold together, you beautiful thing!"}, // low
+   {"Overloaded. Worth it.", "Cover me!", "I regret nothing!"}, // overload
+   {"A loyal ship, gone.", "Who did that?", "They sailed under my colours."}, // allylost
+   {"They broke. Of course they broke.", "Sometimes queenie has to come and sort things out.", "Well? Where's my applause?"}, // victory
   },
   // 48  Aurelian 'The Black Baron'
   {
