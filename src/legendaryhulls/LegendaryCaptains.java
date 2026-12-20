@@ -14,7 +14,7 @@ public class LegendaryCaptains {
  public static void loadPortrait(int i){try{Global.getSettings().loadTexture(portrait(i));}catch(java.io.IOException ex){throw new RuntimeException("Could not load notable portrait: "+portrait(i),ex);}}
  private static void identity(PersonAPI p,int i){
   loadPortrait(i);
-  Gender g=(i==0||i==1||i==3||i==6||i==7||i==10||i==14||i==15||i==17||i==18||i==20||i==21||i==25||i==27||i==28||i==30||i==33||i==35||i==38||i==39||i==40||i==42||i==44||i==45||i==46||i==47||i==50||i==53||i==55||i==56||i==58||i==59||i==60||i==62)?Gender.FEMALE:Gender.MALE;
+  Gender g=(i==0||i==1||i==3||i==6||i==7||i==10||i==14||i==15||i==17||i==18||i==20||i==21||i==25||i==27||i==28||i==30||i==33||i==35||i==38||i==39||i==40||i==42||i==44||i==45||i==46||i==47||i==50||i==52||i==53||i==55||i==56||i==58||i==59||i==60||i==62)?Gender.FEMALE:Gender.MALE;
   p.setName(new FullName(FIRST[i],LAST[i],g));p.setPortraitSprite(portrait(i));
  }
  public static PersonAPI create(int i){PersonAPI p=Global.getFactory().createPerson();p.setFaction("independent");identity(p,i);CaptainRoster.initialize(p,i);return p;}
