@@ -2,15 +2,19 @@ package legendaryhulls;
 import java.util.*;
 import com.fs.starfarer.api.Global;
 import org.json.JSONObject;
+import com.fs.starfarer.api.SoundAPI;
 /**
  * Plays the CCC Voice Pack's recordings for combat chatter. Does nothing unless that mod is enabled and has a
  * sound registered for the line. Lines are played without a position, so they are heard wherever the camera is,
- * and only for the player's side: enemy captains stay text only.
+ * and only for the player's side: enemy captains stay text only. A {@link VoiceChannel} keeps captains from talking
+ * over each other.
  */
 public final class VoicePlayback implements VoiceApi.Listener {
- public static final String PACK="ccc_voice_pack",SOUNDS="data/config/sounds.json",ENABLED="kete_voice_enabled",VOLUME="kete_voice_volume";
+ public static final String PACK="ccc_voice_pack",SOUNDS="data/config/sounds.json",LENGTHS="data/config/ccc_voice_lengths.json",ENABLED="kete_voice_enabled",VOLUME="kete_voice_volume";
  private static volatile Set<String> known=Collections.emptySet();
+ private static volatile Map<String,Float> lengths=Collections.emptyMap();
  private static boolean installed;
+ private static VoiceChannel channel;private static Object channelEngine;
  /** Registers the listener once. Safe to call when the voice pack is absent. */
  public static void install(){
   if(installed)return;
@@ -20,16 +24,43 @@ public final class VoicePlayback implements VoiceApi.Listener {
    Set<String> ids=new HashSet<String>();
    Iterator<?> keys=sounds.keys();while(keys.hasNext())ids.add(String.valueOf(keys.next()));
    known=Collections.unmodifiableSet(ids);
+   lengths=loadLengths();
    VoiceApi.register(new VoicePlayback());
    installed=true;
    Global.getLogger(VoicePlayback.class).info("Voice pack found: "+ids.size()+" recorded lines.");
   }catch(Throwable t){try{Global.getLogger(VoicePlayback.class).warn("Voice playback not installed: "+t);}catch(Throwable ignored){}}
  }
+ /** Clip lengths in seconds, written by the pack's build_sounds.py. Missing or unreadable means lengths are unknown, and a clip counts as busy until it stops. */
+ private static Map<String,Float> loadLengths(){
+  Map<String,Float> out=new HashMap<String,Float>();
+  try{
+   JSONObject j=Global.getSettings().loadJSON(LENGTHS,PACK);
+   Iterator<?> keys=j.keys();while(keys.hasNext()){String k=String.valueOf(keys.next());out.put(k,(float)j.getDouble(k));}
+  }catch(Throwable t){out.clear();}
+  return out;
+ }
+ private static float now(){return System.nanoTime()/1e9f;}
+ /** The channel for the battle in progress; a new battle starts with a clean one. */
+ private static VoiceChannel channel(){
+  Object engine=Global.getCombatEngine();
+  if(channel==null||engine!=channelEngine){
+   if(channel!=null)channel.clear();
+   channelEngine=engine;
+   channel=new VoiceChannel(new VoiceChannel.Out(){public VoiceChannel.Handle play(String sound){
+    final SoundAPI s=Global.getSoundPlayer().playUISound(sound,1f,volume());
+    if(s==null)return null;
+    return new VoiceChannel.Handle(){public boolean isPlaying(){return s.isPlaying();}public void stop(){s.stop();}};
+   }},lengths);
+  }
+  return channel;
+ }
+ /** Called every combat frame: lets a waiting deployment or victory line speak once the channel is free. */
+ public static void tick(){if(installed&&channel!=null&&Global.getCombatEngine()==channelEngine)channel.advance(now());}
  /** The sound id for a pack line: its Line ID with the dots turned into underscores. */
  public static String soundId(String lineId){return "ccc_voice_"+lineId.replace('.','_');}
  /** The sound to play for this line, or null: only chatter on the player's side, only when enabled and recorded. */
  static String choose(VoiceApi.Line line,Set<String> recorded,boolean enabled){
-  if(!enabled||line==null||line.id==null||!VoiceApi.CHATTER.equals(line.kind)||line.owner()!=0)return null;
+  if(!enabled||line==null||line.id==null||!VoiceApi.CHATTER.equals(line.kind)||line.owner()!=0||!line.primary)return null;
   String id=soundId(line.id);
   return recorded.contains(id)?id:null;
  }
@@ -38,8 +69,7 @@ public final class VoicePlayback implements VoiceApi.Listener {
  public void onLine(VoiceApi.Line line){
   String sound=choose(line,known,enabled());
   if(sound==null)return;
-  float volume=volume();
-  if(volume<=0f)return;
-  Global.getSoundPlayer().playUISound(sound,1f,volume);
+  if(volume()<=0f||Global.getCombatEngine()==null)return;
+  channel().request(sound,line.event,now());
  }
 }

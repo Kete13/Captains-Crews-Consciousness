@@ -24,6 +24,8 @@ public class VoicePlaybackTests {
         check(VoicePlayback.choose(line(null,"radio_call",0),recorded,true)==null,"radio lines have no recording");
         check(VoicePlayback.choose(line("14_seraphine_marr.kill.1","radio_reply",0),recorded,true)==null,"only chatter");
         check(VoicePlayback.choose(null,recorded,true)==null,"null line");
+        VoiceApi.Line other=new VoiceApi.Line("14_seraphine_marr.kill.1","chatter",14,"kill",1,"x",ship(0),false);
+        check(VoicePlayback.choose(other,recorded,true)==null,"a kill another captain is nearer to is silent");
         check(VoicePlayback.choose(line("14_seraphine_marr.kill.1","chatter",0),Collections.<String>emptySet(),true)==null,"no pack");
         // Every Line ID maps to the id build_sounds.py gives the file in the voice pack.
         for(int c=0;c<CaptainRoster.NAMES.length;c++)check(VoicePlayback.soundId(VoiceApi.lineId(c,0,0)).startsWith("ccc_voice_"+String.format("%02d_",c)),"prefix "+c);
