@@ -24,14 +24,14 @@ public class CaptainChatter implements AdvanceableListener {
   },
   // 1  Sable Okonkwo
   {
-   {"Let them think we haven't seen them.", "I have them in my sights. It won't be quick but it will be lethal!", "Listen to that traffic.", "Sable here. I'm following a lead."}, // deploy
-   {"One voice less on the net.", "Gone quiet.", "Cross that one off.", "There's the cutoff.", "No more chatter from them."}, // kill
+   {"Let them think we haven't seen them.", "I have them in my sights... This won't be quick. But it will be lethal.", "Listen to that traffic.", "Sable here."}, // deploy
+   {"One voice less on the net.", "Gone quiet.", "Cross that one off.", "Silence.", "No more chatter."}, // kill
    {"That's where the orders were coming from.", "Listen. They're scrambling.", "That'll shake the rest loose."}, // bigkill
-   {"They found me. Hull's taking it.", "I heard that.", "They've picked us up."}, // hurt
-   {"Hull's thin. I hear every plate.", "Hull's splitting. I can hear it.", "Keep this channel open for me."}, // low
-   {"Systems dark. Not for long.", "Static. Cover me.", "Overload. Give me a second."}, // overload
-   {"I lost someone on the net. Who was it?", "Who cut out just then?", "Listen for a distress call."}, // allylost
-   {"Silence. Finally.", "Net's clear.", "Let me hear that last transmission again."}, // victory
+   {"They found me. Hull's taking it for now.", "They've sniffed me out!", "They've picked us up."}, // hurt
+   {"Hull's buckling.", "Hull's splitting. I can hear it.", "Keep this channel open for me."}, // low
+   {"My system's dark.", "Static. Cover me.", "Overloading. Give me a second."}, // overload
+   {"I lost someone on the net. Who was it?", "Who cut out just then?", "They took them out!"}, // allylost
+   {"Silence. Finally.", "The net's clear.", "Let me hear that last transmission again."}, // victory
   },
   // 2  Mateo Rook
   {
@@ -168,13 +168,13 @@ public class CaptainChatter implements AdvanceableListener {
   // 14  Seraphine Marr
   {
    {"Oh, darling. You should have called me sooner.", "Miss me, darling?", "Make room for something beautiful.", "Oh, this looks promising."}, // deploy
-   {"An expensive misunderstanding.", "How unfortunate.", "Thank you, darling.", "Lovely.", "There goes the resale value."}, // kill
-   {"And I was rather hoping to keep that one.", "Such a waste of good taste.", "Oh, that was gorgeous."}, // bigkill
-   {"That paint was bespoke.", "Mind the upholstery!", "Someone's getting bold."}, // hurt
+   {"How unpleasant.", "How unfortunate.", "Thank you, darling.", "Lovely.", "Burn for me, darling."}, // kill
+   {"There goes a girthy one!", "Such a waste of good taste.", "Oh, that was gorgeous."}, // bigkill
+   {"That paint was bespoke.", "Mind the finishing!", "Someone's getting bold."}, // hurt
    {"Get us out of here, darling. Quickly.", "Find me an exit. Quickly!", "I'm rather attached to living."}, // low
    {"A brief intermission, darlings.", "A little privacy, please.", "Oh dear. Cover me."}, // overload
-   {"Get their people out. Charge it to me.", "I'll pay for the recovery.", "Go back. I'll make room."}, // allylost
-   {"Victory. Someone else is buying the drinks.", "I believe we're even.", "Who wants a drink?"}, // victory
+   {"Save them darling!", "I'll pay for the recovery.", "Parting is such sweet sorrow..."}, // allylost
+   {"Who's going to pay for this damage?!", "I believe we're even.", "Who wants a drink?"}, // victory
   },
   // 15  Mara Venn
   {
