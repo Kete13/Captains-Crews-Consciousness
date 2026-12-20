@@ -36,20 +36,29 @@ public class VoiceChannelTests {
         check(r.ids().size()==3,"later lines wait for the low-hull clip");
         r.at(3f);ch.request("lo2","low",3f);
         check(r.ids().size()==4,"low plays even while another low is playing");
-        // Deployment: first speaks, the rest queue in order, extras beyond the limit are dropped.
-        Rig r2=new Rig();VoiceChannel d=new VoiceChannel(r2,r2.lengths);
-        for(String s:new String[]{"d1","d2","d3","d4","d5","d6"})r2.lengths.put(s,2f);
-        r2.at(0);for(String s:new String[]{"d1","d2","d3","d4","d5","d6"})d.request(s,"deploy",0);
-        check(r2.ids().equals(Arrays.asList("d1"))&&d.waiting()==VoiceChannel.QUEUE_MAX,"queue limit");
-        r2.at(0.9f);d.advance(0.9f);check(r2.ids().size()==1,"still too early");
-        r2.at(1.0f);d.advance(1.0f);check(r2.ids().equals(Arrays.asList("d1","d2")),"next waits for the overlap window");
-        r2.at(2.0f);d.advance(2.0f);check(r2.ids().equals(Arrays.asList("d1","d2","d3")),"in order");
-        // Non-queued lines are dropped while a queue is waiting.
-        r2.lengths.put("k","k".length()*1f);r2.at(2.1f);d.request("k","kill",2.1f);
-        check(!r2.ids().contains("k"),"kill does not jump the queue");
+        // Deployment: lines gather briefly, then speak one at a time in random order; extras beyond the limit are dropped.
+        Rig r2=new Rig();VoiceChannel d=new VoiceChannel(r2,r2.lengths,new Random(7));
+        String[] ds={"d1","d2","d3","d4","d5","d6"};
+        for(String s:ds)r2.lengths.put(s,2f);
+        r2.at(0);for(String s:ds)d.request(s,"deploy",0);
+        check(r2.ids().isEmpty()&&d.waiting()==VoiceChannel.QUEUE_MAX,"queue limit, held while gathering");
+        r2.at(0.35f);d.advance(0.35f);check(r2.ids().size()==1,"first speaks after the gather");
+        r2.at(1.0f);d.advance(1.0f);check(r2.ids().size()==1,"next waits for the overlap window");
+        r2.at(1.4f);d.advance(1.4f);check(r2.ids().size()==2,"overlaps in the last second");
+        for(float t=2f;t<12f;t+=.5f){r2.at(t);d.advance(t);}
+        check(r2.ids().size()==VoiceChannel.QUEUE_MAX&&new HashSet<String>(r2.ids()).size()==VoiceChannel.QUEUE_MAX,"each queued line spoke once");
+        // The order is random: across seeds, more than one captain speaks first.
+        Set<String> firsts=new HashSet<String>();
+        for(long seed=0;seed<30;seed++){Rig q=new Rig();VoiceChannel c=new VoiceChannel(q,q.lengths,new Random(seed));
+         for(String s:ds)q.lengths.put(s,2f);q.at(0);for(String s:ds)c.request(s,"deploy",0);q.at(.4f);c.advance(.4f);if(!q.ids().isEmpty())firsts.add(q.ids().get(0));}
+        check(firsts.size()>1,"order is shuffled");
+        // A kill does not jump a waiting queue.
+        Rig k=new Rig();VoiceChannel kc=new VoiceChannel(k,k.lengths,new Random(1));k.lengths.put("a",2f);k.lengths.put("b",2f);
+        k.at(0);kc.request("a","deploy",0);kc.request("b","deploy",0);k.at(.1f);kc.request("kx","kill",.1f);
+        check(!k.ids().contains("kx"),"kill is dropped while a deploy queue waits");
         // Waiting lines expire.
         Rig r3=new Rig();VoiceChannel e=new VoiceChannel(r3,r3.lengths);r3.lengths.put("v1",20f);r3.lengths.put("v2",2f);
-        r3.at(0);e.request("v1","victory",0);e.request("v2","victory",0);
+        r3.at(0);e.request("v1","victory",0);e.advance(.4f);r3.at(.4f);e.request("v2","victory",.4f);
         r3.at(VoiceChannel.QUEUE_WAIT+1);e.advance(VoiceChannel.QUEUE_WAIT+1);
         check(r3.ids().equals(Arrays.asList("v1"))&&e.waiting()==0,"expired");
         // Unknown length: busy until the clip stops.
