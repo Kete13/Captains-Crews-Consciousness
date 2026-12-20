@@ -147,3 +147,6 @@ kete_fc_retreatDays,Window for counting retreats (days),Double,60,,Default 60.,5
 kete_dbgHdr,Debug,Header,Debug,,Leave these off unless you are testing.,,,Debug
 lh_debugMode,Enable debug mode,Boolean,false,,Shows the hero debug console in bars. Includes instant recruitment with ships and conversation testing. Off by default. Close and reopen the bar after changing this setting.,,,Debug
 kete_aipv_debug,AI personality debug log,Boolean,false,,Write combat personality lines to starsector.log.,,,Debug
+kete_voiceHdr,Voices,Header,Voices,,Spoken combat lines from the CCC Voice Pack. Needs that mod enabled; without it these do nothing.,,,Voices
+kete_voice_enabled,Play captain voices,Boolean,true,,Speak combat lines for captains on your side. Enemy captains stay text only.,,,Voices
+kete_voice_volume,Voice volume (percent),Int,100,,How loud captain voices are.,0,100,Voices

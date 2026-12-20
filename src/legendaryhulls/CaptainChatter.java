@@ -715,7 +715,21 @@ public class CaptainChatter implements AdvanceableListener {
   s.addListener(new CaptainChatter(s,captain));
  }
  private final int[] previous = new int[8]; // one-based, zero means no take yet
- private boolean say(int event,float cooldown){
+ private static float dist2(ShipAPI a,ShipAPI b){float dx=a.getLocation().x-b.getLocation().x,dy=a.getLocation().y-b.getLocation().y;return dx*dx+dy*dy;}
+ /** True when no other living captain on this ship's side is nearer the wreck (ties go to the lower roster index). */
+ private boolean nearest(ShipAPI wreck){
+  CombatEngineAPI e=Global.getCombatEngine();if(e==null||wreck==null)return true;
+  float best=dist2(ship,wreck);
+  for(ShipAPI o:e.getShips()){
+   if(o==ship||o.getOwner()!=ship.getOwner()||!o.isAlive()||o.isHulk()||o.isFighter())continue;
+   int oi=CaptainRoster.index(o.getCaptain());if(oi<0)continue;
+   float d=dist2(o,wreck);if(d<best||(d==best&&oi<who))return false;
+  }
+  return true;
+ }
+ private boolean say(int event,float cooldown){return say(event,cooldown,null);}
+ /** {@code wreck}: the ship this line reacts to, so only the nearest captain is voiced for it. */
+ private boolean say(int event,float cooldown,ShipAPI wreck){
   if(clock-last[event]<cooldown || (event!=LOW && clock-lastAny<4f))return false;
   String line=GroupRadio.call(ship,who,event);int voiced=-1;
   if(line==null){
@@ -736,13 +750,13 @@ public class CaptainChatter implements AdvanceableListener {
   String name=CaptainRoster.NAMES[who];Color c=TONE[who];
   try{Global.getCombatEngine().getCombatUI().addMessage(1,ship,c,name+": ",Color.WHITE,line);}catch(Throwable t){}
   try{Global.getCombatEngine().addFloatingText(ship.getLocation(),line,18f,c,ship,0.25f,2f);}catch(Throwable t){}
-  VoiceApi.chatter(ship,who,event,voiced,line);
+  VoiceApi.chatter(ship,who,event,voiced,line,wreck==null||nearest(wreck));
   return true;
  }
  public void advance(float amount){
  try{
   CombatEngineAPI e=Global.getCombatEngine();if(e==null||e.isPaused()||ship==null)return;
-  GroupRadio.advance();clock+=amount;
+  GroupRadio.advance();VoicePlayback.tick();clock+=amount;
   if(!ship.isAlive()){return;}
   if(!deployed&&clock>1.5f){deployed=true;say(DEPLOY,0f);}
   float hp=ship.getHullLevel();
@@ -762,7 +776,7 @@ public class CaptainChatter implements AdvanceableListener {
     float dx=s.getLocation().x-ship.getLocation().x,dy=s.getLocation().y-ship.getLocation().y;
     if(dx*dx+dy*dy>2500f*2500f)continue;
     boolean big=s.getHullSize()==HullSize.CRUISER||s.getHullSize()==HullSize.CAPITAL_SHIP;
-    if(big)say(BIGKILL,10f);else if(s.getHullSize()!=HullSize.FRIGATE)say(KILL,10f);
+    if(big)say(BIGKILL,10f,s);else if(s.getHullSize()!=HullSize.FRIGATE)say(KILL,10f,s);
    }else if(s.getHullSize()!=HullSize.FRIGATE)say(ALLYLOST,15f);
   }
   if(enemies>0)wasFighting=true;

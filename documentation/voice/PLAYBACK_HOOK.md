@@ -21,6 +21,7 @@ Register once, for example in `onApplicationLoad`. Listener errors are caught an
 | `variant` | Position of the line within its event (-1 for radio lines) |
 | `text` | The line as shown on screen |
 | `ship`, `owner()` | The speaking ship and its side (0 is the player's) |
+| `primary` | False when another captain was nearer the same wreck; a voice mod should stay quiet |
 
 ## Line IDs
 
@@ -29,6 +30,19 @@ Register once, for example in `onApplicationLoad`. Listener errors are caught an
 ## Group radio
 
 The short exchanges between teammates (Kade and Holt, the Terms and Conditions trio and so on) are not in `CaptainChatter.LINES`, so they have no ID. The first line arrives as `radio_call` and the answer 1.5 seconds later as `radio_reply`. Several of them depend on the story stage, so a voice mod should match these by exact `text`.
+
+## Playing the recordings
+
+CCC plays the pack's recordings itself (`VoicePlayback`), so the pack needs no Java.
+
+- When the `ccc_voice_pack` mod is enabled, CCC reads the pack's `data/config/sounds.json` at startup and remembers which sound ids exist.
+- A `chatter` line plays the sound `ccc_voice_<Line ID with dots as underscores>`, for example `14_seraphine_marr.kill.1` plays `ccc_voice_14_seraphine_marr_kill_1`, when that sound exists.
+- Lines are played without a position, so they are heard wherever the camera is. Only captains on the player's side are voiced; enemy captains stay text only. Radio exchanges have no recordings yet.
+- LunaLib settings (Voices tab): `kete_voice_enabled` (default on) and `kete_voice_volume` (0-100, default 100).
+- Captains do not talk over each other (`VoiceChannel`). One clip may start while the last has a second or less left; otherwise the new line is dropped (its text still shows). A low-hull line ignores these rules: it always plays at once, over anything else without cutting it off, and a little louder than other lines (ordinary lines play at 85% of the volume setting, low-hull at the full setting). Deployment and victory lines are held for 0.3 seconds so every captain's line arrives, then spoken in random order (up to 5), each starting when the last has 1 second or less left. A line that could not finish within 20 seconds of being called is dropped.
+- When several captains react to the same wreck, only the nearest is voiced (`Line.primary` is false for the others). Their text still shows.
+- Clip lengths come from the pack's `data/config/ccc_voice_lengths.json`. Without it a clip counts as busy until it stops playing, with no overlap.
+- A line with no recording is silent and its text still appears as before. If the pack is absent nothing changes.
 
 ## Not covered yet
 
