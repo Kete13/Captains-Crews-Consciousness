@@ -10,7 +10,7 @@ import com.fs.starfarer.api.combat.ShipAPI;
  */
 public final class VoiceApi {
  /** Bumped when these signatures change. */
- public static final int VERSION=1;
+ public static final int VERSION=2;
  /** Event names, in the order of {@link CaptainChatter}'s DEPLOY..VICTORY constants. */
  public static final String[] EVENTS={"deploy","kill","bigkill","hurt","low","overload","allylost","victory"};
  /** Kinds of line. CHATTER lines come from {@code CaptainChatter.LINES} and have an id; radio lines do not. */
@@ -18,7 +18,10 @@ public final class VoiceApi {
  /** One spoken line. {@code id} and {@code variant} are set for CHATTER and are null and -1 for radio lines, which vary with the story stage: match those by exact text. */
  public static final class Line {
   public final String id,kind,event,text;public final int captain,variant;public final ShipAPI ship;
-  Line(String id,String kind,int captain,String event,int variant,String text,ShipAPI ship){this.id=id;this.kind=kind;this.captain=captain;this.event=event;this.variant=variant;this.text=text;this.ship=ship;}
+  /** False when several captains reacted to the same wreck and this one is not the nearest: show its text, but a voice mod should stay quiet. */
+  public final boolean primary;
+  Line(String id,String kind,int captain,String event,int variant,String text,ShipAPI ship){this(id,kind,captain,event,variant,text,ship,true);}
+  Line(String id,String kind,int captain,String event,int variant,String text,ShipAPI ship,boolean primary){this.id=id;this.kind=kind;this.captain=captain;this.event=event;this.variant=variant;this.text=text;this.ship=ship;this.primary=primary;}
   /** The side the speaking ship fights for: 0 is the player's side. */
   public int owner(){return ship==null?-1:ship.getOwner();}
  }
@@ -35,9 +38,10 @@ public final class VoiceApi {
  public static String lineId(int captain,int event,int variant){
   return String.format(Locale.ROOT,"%02d_%s.%s.%d",captain,slug(CaptainRoster.NAMES[captain]),EVENTS[event],variant);
  }
- static void chatter(ShipAPI ship,int captain,int event,int variant,String text){
+ static void chatter(ShipAPI ship,int captain,int event,int variant,String text){chatter(ship,captain,event,variant,text,true);}
+ static void chatter(ShipAPI ship,int captain,int event,int variant,String text,boolean primary){
   if(captain<0||captain>=CaptainRoster.NAMES.length||event<0||event>=EVENTS.length)return;
-  if(variant>=0)fire(new Line(lineId(captain,event,variant),CHATTER,captain,EVENTS[event],variant,text,ship));
+  if(variant>=0)fire(new Line(lineId(captain,event,variant),CHATTER,captain,EVENTS[event],variant,text,ship,primary));
   else fire(new Line(null,RADIO_CALL,captain,EVENTS[event],-1,text,ship));
  }
  static void radioReply(ShipAPI ship,int captain,String text){

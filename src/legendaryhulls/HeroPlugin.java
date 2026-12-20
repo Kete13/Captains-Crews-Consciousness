@@ -9,7 +9,7 @@ import com.fs.starfarer.api.combat.ShipAPI;
 import com.fs.starfarer.api.fleet.FleetMemberAPI;
 
 public class HeroPlugin extends BaseModPlugin {
-    public void onApplicationLoad() throws Exception {ExternalHeroes.define(SeveredSkills.KEY,SeveredSkills.INDEX,"convergence",true);LegendaryCaptains.preloadPortraits();kete.fo.DossierCrew.load();kete.fo.AiVariety.load();kete.fo.AiChatter.load();new kete.fo.Plugin().onApplicationLoad();FiveVariants.install();HeroLiveries.loadLighting();}
+    public void onApplicationLoad() throws Exception {ExternalHeroes.define(SeveredSkills.KEY,SeveredSkills.INDEX,"convergence",true);LegendaryCaptains.preloadPortraits();kete.fo.DossierCrew.load();kete.fo.AiVariety.load();kete.fo.AiChatter.load();new kete.fo.Plugin().onApplicationLoad();FiveVariants.install();HeroLiveries.loadLighting();kete.fo.Safe.run("HeroPlugin.voicePlayback",VoicePlayback::install);}
     /** Each feature installs on its own: one failing step is logged and skipped instead of stopping the game loading (or leaving the later features uninstalled). */
     public void onGameLoad(boolean newGame) {
         Safe.run("HeroPlugin.onGameLoad:0",()->{
