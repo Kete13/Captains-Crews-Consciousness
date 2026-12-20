@@ -43,9 +43,9 @@ public class VoiceChannelTests {
         r2.at(0);for(String s:ds)d.request(s,"deploy",0);
         check(r2.ids().isEmpty()&&d.waiting()==VoiceChannel.QUEUE_MAX,"queue limit, held while gathering");
         r2.at(0.35f);d.advance(0.35f);check(r2.ids().size()==1,"first speaks after the gather");
-        r2.at(2.3f);d.advance(2.3f);check(r2.ids().size()==1,"next waits for the overlap window");
-        r2.at(2.4f);d.advance(2.4f);check(r2.ids().size()==2,"deploy lines overlap by two seconds");
-        for(float t=2.5f;t<19f;t+=.5f){r2.at(t);d.advance(t);}
+        r2.at(3.3f);d.advance(3.3f);check(r2.ids().size()==1,"next waits for the overlap window");
+        r2.at(3.4f);d.advance(3.4f);check(r2.ids().size()==2,"deploy lines overlap by one second");
+        for(float t=3.5f;t<19f;t+=.5f){r2.at(t);d.advance(t);}
         check(r2.ids().size()==VoiceChannel.QUEUE_MAX&&new HashSet<String>(r2.ids()).size()==VoiceChannel.QUEUE_MAX,"each queued line spoke once");
         // The order is random: across seeds, more than one captain speaks first.
         Set<String> firsts=new HashSet<String>();

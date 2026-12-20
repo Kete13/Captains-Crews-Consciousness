@@ -3,14 +3,14 @@ import java.util.*;
 /**
  * One shared speaking channel, so captains do not talk over each other.
  * <ul>
- * <li>A clip may start while the last one has {@link #OVERLAP} seconds or less left (deployment and victory lines: {@link #QUEUE_OVERLAP}).</li>
+ * <li>A clip may start while the last one has {@link #OVERLAP} seconds or less left.</li>
  * <li>Otherwise a line is dropped (its text still shows), except that deployment and victory lines wait in a short
  * queue, spoken in random order, and all finished within {@link #QUEUE_SPAN} seconds of being called or dropped. A low-hull line ignores all of this: it always plays at once, over anything else, and is played louder.</li>
  * </ul>
  * Times are seconds on any steadily increasing clock the caller supplies.
  */
 public final class VoiceChannel {
- public static final float OVERLAP=1f,QUEUE_OVERLAP=2f,QUEUE_SPAN=20f,GATHER=.3f;
+ public static final float OVERLAP=1f,QUEUE_SPAN=20f,GATHER=.3f;
  public static final int QUEUE_MAX=5;
  public interface Handle{boolean isPlaying();void stop();}
  /** @param loud true for a low-hull line, which should be played slightly louder than the rest. */
@@ -45,7 +45,7 @@ public final class VoiceChannel {
  /** Call every frame: plays the next waiting line once the channel is free. */
  public void advance(float now){
   while(!queue.isEmpty()&&queue.peek().expires<now)queue.poll();
-  if(queue.isEmpty()||!free(now,QUEUE_OVERLAP))return;
+  if(queue.isEmpty()||!free(now,OVERLAP))return;
   List<Queued> ready=new ArrayList<Queued>();
   for(Queued q:queue)if(q.ready<=now)ready.add(q);
   if(ready.isEmpty())return;
