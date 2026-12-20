@@ -11,8 +11,8 @@ public class VoiceChannelTests {
         public void stop(){stopped=true;}
     }
     static final class Rig implements VoiceChannel.Out{
-        final List<Clip> played=new ArrayList<Clip>();float now;final Map<String,Float> lengths=new HashMap<String,Float>();
-        public VoiceChannel.Handle play(String sound){Float l=lengths.get(sound);Clip c=new Clip(sound,now,l==null?3f:l);played.add(c);return c;}
+        final List<Clip> played=new ArrayList<Clip>();final List<Boolean> loud=new ArrayList<Boolean>();float now;final Map<String,Float> lengths=new HashMap<String,Float>();
+        public VoiceChannel.Handle play(String sound,boolean isLoud){loud.add(isLoud);Float l=lengths.get(sound);Clip c=new Clip(sound,now,l==null?3f:l);played.add(c);return c;}
         void at(float t){now=t;for(Clip c:played)c.now=t;}
         List<String> ids(){List<String> r=new ArrayList<String>();for(Clip c:played)r.add(c.id);return r;}
     }
@@ -28,9 +28,14 @@ public class VoiceChannelTests {
         // With a second left the next line may overlap.
         r.at(2.0f);ch.request("b","hurt",2.0f);
         check(r.ids().equals(Arrays.asList("a","b")),"overlaps in the last second");
-        // Low hull cuts off the playing clip.
-        r.at(3f);ch.request("c","low",3f);
-        check(r.ids().equals(Arrays.asList("a","b","c"))&&r.played.get(1).stopped,"low interrupts");
+        // Low hull ignores the rules: it plays at once, over the clip, without cutting it off, and louder.
+        r.at(2.1f);ch.request("c","low",2.1f);
+        check(r.ids().equals(Arrays.asList("a","b","c"))&&!r.played.get(1).stopped,"low plays over without cutting off");
+        check(r.loud.equals(Arrays.asList(false,false,true)),"only low is loud");
+        r.at(2.2f);ch.request("e","kill",2.2f);
+        check(r.ids().size()==3,"later lines wait for the low-hull clip");
+        r.at(3f);ch.request("lo2","low",3f);
+        check(r.ids().size()==4,"low plays even while another low is playing");
         // Deployment: first speaks, the rest queue in order, extras beyond the limit are dropped.
         Rig r2=new Rig();VoiceChannel d=new VoiceChannel(r2,r2.lengths);
         for(String s:new String[]{"d1","d2","d3","d4","d5","d6"})r2.lengths.put(s,2f);

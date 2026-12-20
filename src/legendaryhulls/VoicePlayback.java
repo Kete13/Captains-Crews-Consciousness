@@ -14,6 +14,8 @@ public final class VoicePlayback implements VoiceApi.Listener {
  private static volatile Set<String> known=Collections.emptySet();
  private static volatile Map<String,Float> lengths=Collections.emptyMap();
  private static boolean installed;
+ /** Ordinary lines play a little under the volume setting so a low-hull warning can stand out at the full setting. */
+ static final float NORMAL_GAIN=0.85f;
  private static VoiceChannel channel;private static Object channelEngine;
  /** Registers the listener once. Safe to call when the voice pack is absent. */
  public static void install(){
@@ -46,8 +48,8 @@ public final class VoicePlayback implements VoiceApi.Listener {
   if(channel==null||engine!=channelEngine){
    if(channel!=null)channel.clear();
    channelEngine=engine;
-   channel=new VoiceChannel(new VoiceChannel.Out(){public VoiceChannel.Handle play(String sound){
-    final SoundAPI s=Global.getSoundPlayer().playUISound(sound,1f,volume());
+   channel=new VoiceChannel(new VoiceChannel.Out(){public VoiceChannel.Handle play(String sound,boolean loud){
+    final SoundAPI s=Global.getSoundPlayer().playUISound(sound,1f,volume()*(loud?1f:NORMAL_GAIN));
     if(s==null)return null;
     return new VoiceChannel.Handle(){public boolean isPlaying(){return s.isPlaying();}public void stop(){s.stop();}};
    }},lengths);
