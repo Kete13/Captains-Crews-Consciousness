@@ -60,8 +60,8 @@ public class CaptainChatter implements AdvanceableListener {
    {"What have we got this time?", "Far Horizon checking in.", "Bring the survey feed up.", "Let's see what's out here."}, // deploy
    {"Lost the contact. Confirmed down.", "Mark that spot.", "Contact faded.", "Confirmed gone.", "Another little cross."}, // kill
    {"Look at the size of that debris field.", "We'll see that wreck for years.", "That changed the view."}, // bigkill
-   {"We'll patch it. We've patched worse.", "Mind the instruments.", "Well, that's new damage."}, // hurt
-   {"Not dying here. Not after fourteen years.", "Somebody take the logs.", "We need a short way home."}, // low
+   {"We'll patch it. We've patched worse.", "Mind the instruments.", "Damage control to the lab please."}, // hurt
+   {"Not dying here. Not after fourteen years.", "Somebody save the logs.", "We need a short way home."}, // low
    {"Flux overload. Systems recovering.", "Readings pinned.", "Lost the board. Bear with me."}, // overload
    {"We lost a ship. Mark the coordinates.", "Save their last fix.", "Zoom in. Look for lights."}, // allylost
    {"Done. Now, where to next?", "Back to the survey.", "Where were we?"}, // victory
@@ -93,7 +93,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"I've got a lead. Follow me in.", "Bloodhound here. Who are we after?", "That's a familiar face.", "Let me go first."}, // deploy
    {"Got you.", "Found you.", "That's one.", "Next name, please.", "Stay down."}, // kill
    {"That's the one I wanted.", "Worth the chase.", "Save that one for the report."}, // bigkill
-   {"They bit. I'll bite back.", "They've got teeth.", "Felt that one."}, // hurt
+   {"They've got bite.", "They've got teeth.", "Felt that one."}, // hurt
    {"I'm hurt. Not finished.", "I'm in trouble here.", "Help me shake them!"}, // low
    {"Overloaded. Cover me, quick.", "Lost my edge. Cover me.", "I'm stuck out here!"}, // overload
    {"We're one short. Who saw them go down?", "Who got them?", "Somebody find that crew."}, // allylost
@@ -244,14 +244,14 @@ public class CaptainChatter implements AdvanceableListener {
   },
   // 21  Mei Arakawa
   {
-   {"Paper Tiger. Please tell me we have an exit.", "Okay. Deep breaths.", "You did say escort, right?", "I'll just stay over here."}, // deploy
+   {"Paper Tiger. Make sure we have an exit.", "Okay. Deep breaths.", "You did say escort, right?", "I'll just stay over here."}, // deploy
    {"They stopped shooting. Good.", "Is it gone?", "Oh, good.", "That was us?", "One fewer. Okay."}, // kill
-   {"That was enormous. Are we safe now?", "We did that?", "Please say that was the biggest."}, // bigkill
-   {"The shields were supposed to stop that.", "I felt that!", "That's not supposed to happen."}, // hurt
+   {"That was enormous. Are we safe now?", "We did that?", "Please say that was the last one."}, // bigkill
+   {"It cut straight through my shields!", "I felt that!", "That's not supposed to happen."}, // hurt
    {"Not today. Please, not today.", "I want to go home.", "Please, somebody help me!"}, // low
    {"Flux spike. I need cover.", "They're down! My shields!", "Cover me, please!"}, // overload
    {"There were people in there.", "Did they get out?", "We can go back, can't we?"}, // allylost
-   {"Still here. That counts.", "Can I breathe now?", "Oh thank goodness."}, // victory
+   {"Still here.", "Can I breathe now?", "Oh thank goodness."}, // victory
   },
   // 22  Dr. Silas Wren
   {
@@ -673,7 +673,7 @@ public class CaptainChatter implements AdvanceableListener {
   },
   // 60  Beatrice Havelock
   {
-   {"Satisfaction, on the field. Name your terms.", "By your leave.", "Shall we begin?", "I trust they've been warned."}, // deploy
+   {"So it begins.", "By your leave.", "Shall we begin?", "I trust they've been warned."}, // deploy
    {"One contest decided.", "Settled.", "A fair result.", "Well met.", "The point is ours."}, // kill
    {"A worthy opponent. I'll grant them that.", "My respects to them.", "An honourable contest."}, // bigkill
    {"A hit. Well struck.", "Fairly struck.", "I acknowledge the hit."}, // hurt
