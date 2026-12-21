@@ -61,6 +61,14 @@ Fleet Command
 AI personalities (in development)
 - Defeated AI captains can drop a Neural Network Matrix holding their personality,
   one per portrait.
+- Each personality has two favourite hulls, one small and one large. You are told in
+  three places: the choice screen lists them ("Favourites: ..."), the AI personalities
+  tab and the crew board show each one with its days of service (out of 90) and bonus,
+  and a message appears when one is earned.
+- To earn a favourite: serve on that hull with all three subroutines developed (90 days).
+  The ship then gets the hull's bonus, a gold marker on the fleet screen and a matching
+  paintjob (unless you picked a finish yourself; the bonus is kept either way).
+- The full list of favourites is in documentation/CCC-Hull-Affinity.csv.
 
 Intel and settings
 - Command Crew Intel tabs: Fleet & crew, Officer roster, Missions and AI personalities.

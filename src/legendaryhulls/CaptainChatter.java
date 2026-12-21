@@ -548,7 +548,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Withdrawing to a stronger position. That is not a retreat.", "A dignified withdrawal, please!", "I require assistance. Immediately."}, // low
    {"Overloaded. That was not in the plan.", "Take my place for a moment.", "Some cover, if you please."}, // overload
    {"A vassal lost. I take that personally.", "A personal loss.", "I shall see to their families."}, // allylost
-   {"Victory, on schedule. Note the time.", "Exactly as planned.", "Note the time, please."}, // victory
+   {"Victory, on schedule.", "Exactly as planned.", "Note the time, please."}, // victory
   },
   // 49  The Ninth Throne
   {
