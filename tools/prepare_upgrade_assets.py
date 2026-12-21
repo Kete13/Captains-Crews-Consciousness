@@ -99,6 +99,7 @@ def main():
         hero=HEROES[design['captainIndex']]
         numeral='II' if design['stage']==2 else 'III'
         ident=hero+'_'+numeral.lower();name=design['originalName']+' '+numeral
+        reviewed = ident in {'lh_carrion_ii', 'lh_jackdaw_ii'}
         hull=design['baseHull'];base=Image.open(ROOT/f'tools/upgrade_inputs/base/{hull}.png').convert('RGBA')
         stem=ROOT/'assets/hero_upgrades'/design['stem']
         paint=Path(str(stem)+'_paintjob_concept.png')
@@ -107,6 +108,15 @@ def main():
         entries={}
         for kind,source in [('paintjob',paint),('custom',custom)]:
             sprite_id=ident+('_paintjob' if kind=='paintjob' else '')
+            if reviewed and kind == 'custom':
+                # Preserve hand-aligned native artwork and the matching frame.
+                sprite = SPRITES / (ident + '.png')
+                im = Image.open(ROOT / sprite).convert('RGBA')
+                lighting(im, ident)
+                entries[kind] = dict(source=str(source.relative_to(ROOT)), sprite=str(sprite),
+                    sourceSHA256=hashlib.sha256(source.read_bytes()).hexdigest(),
+                    spriteSHA256=hashlib.sha256((ROOT / sprite).read_bytes()).hexdigest(), fixedRegionPixels=0)
+                continue
             im,mask=prepare(source,base,REGIONS[hull],kind=='paintjob',
                             custom_id=ident)
             path=SPRITES/f'{sprite_id}.png';im.save(ROOT/path)
@@ -127,7 +137,7 @@ def main():
         # Preserve explicit hero systems, otherwise inherit the new stock hull's.
         if 'systemId' in original:skin['systemId']=original['systemId']
         if hero in SIGNATURE_SYSTEMS:skin['systemId']=SIGNATURE_SYSTEMS[hero]
-        (ROOT/f'data/hulls/skins/{ident}.skin').write_text(json.dumps(skin,indent=2)+'\n')
+        if not reviewed: (ROOT/f'data/hulls/skins/{ident}.skin').write_text(json.dumps(skin,indent=2)+'\n')
         variant={'variantId':ident+'_Hull','hullId':ident,'displayName':'Refit-ready',
                  'fluxCapacitors':0,'fluxVents':0,'goalVariant':False,'hullMods':[],
                  'permaMods':[],'sMods':[],'weaponGroups':[],
@@ -140,6 +150,9 @@ def main():
         lights.append(dict(id=ident,type='ship',frame='',magnitude='1',map='normal',path=str(LIGHTS/f'{ident}_normal.png')))
         manifest.append(dict(design,hullId=ident,originalHeroId=hero,shipName=name,
                              variantId=ident+'_Hull',hullClassName=hull_class_name(original,hull),size=list(base.size),assets=entries))
+        if reviewed:
+            manifest[-1].update(size=list(im.size), geometryHullId='ccc_'+ident[3:]+'_frame',
+                                artworkPreparation='reviewed')
     append_csv(ROOT/'data/config/paintjobs/magic_paintjobs.csv',paintjobs,'ccc_upgrade_')
     # Only replace our explicit IDs: preserve the original lighting registrations.
     path=ROOT/'data/lights/ccc_hero_texture_data.csv'

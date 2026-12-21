@@ -279,9 +279,9 @@
     "heightmap": "lh_afterimage_height.png",
     "normalmap": "lh_afterimage_normal.png",
     "alphaMatches": true,
-    "sha256": "e1a3a486494e1fb4e1ac0d2df9c3c8c5076535a80f540544f50e656554fdd229",
-    "artworkRevision": "2026-12-03 clean redraw; no stock RGB overlays",
-    "hardwareAcceptance": "pending in-game alignment check"
+    "sha256": "febf9ad199384bb8fa88848936baca3378291afad3e976ba78218caa4e3e586f",
+    "artworkRevision": "Reviewed angular Medusa",
+    "hardwareAcceptance": "Reviewed coordinates on ccc_afterimage_frame, pending in-game test"
   },
   {
     "hullId": "lh_the_ark",
