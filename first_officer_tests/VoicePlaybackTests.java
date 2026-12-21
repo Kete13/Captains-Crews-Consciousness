@@ -25,8 +25,16 @@ public class VoicePlaybackTests {
         check(VoicePlayback.choose(line("14_seraphine_marr.kill.1","radio_reply",0),recorded,true)==null,"only chatter");
         check(VoicePlayback.choose(null,recorded,true)==null,"null line");
         VoiceApi.Line other=new VoiceApi.Line("14_seraphine_marr.kill.1","chatter",14,"kill",1,"x",ship(0),false);
-        check(VoicePlayback.choose(other,recorded,true)==null,"a kill another captain is nearer to is silent");
+        check(VoicePlayback.choose(other,recorded,true)==null,"a kill another captain is voiced for is silent");
         check(VoicePlayback.choose(line("14_seraphine_marr.kill.1","chatter",0),Collections.<String>emptySet(),true)==null,"no pack");
+        // Wreck claims: an unvoiced captain can't take the wreck from a voiced one; only the first voiced captain speaks.
+        Object wreck=new Object(),other2=new Object();
+        check(!WreckClaims.claim(wreck,false),"unvoiced captain does not claim");
+        check(WreckClaims.claim(wreck,true),"first voiced captain is heard");
+        check(!WreckClaims.claim(wreck,true),"second voiced captain stays quiet");
+        check(WreckClaims.claim(other2,true),"a different wreck is separate");
+        check(WreckClaims.claim(null,false),"lines not about a wreck are always primary");
+        WreckClaims.clear();
         // Every Line ID maps to the id build_sounds.py gives the file in the voice pack.
         for(int c=0;c<CaptainRoster.NAMES.length;c++)check(VoicePlayback.soundId(VoiceApi.lineId(c,0,0)).startsWith("ccc_voice_"+String.format("%02d_",c)),"prefix "+c);
         System.out.println("VoicePlaybackTests passed");

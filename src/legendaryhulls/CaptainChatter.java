@@ -715,20 +715,9 @@ public class CaptainChatter implements AdvanceableListener {
   s.addListener(new CaptainChatter(s,captain));
  }
  private final int[] previous = new int[8]; // one-based, zero means no take yet
- private static float dist2(ShipAPI a,ShipAPI b){float dx=a.getLocation().x-b.getLocation().x,dy=a.getLocation().y-b.getLocation().y;return dx*dx+dy*dy;}
  /** True when no other living captain on this ship's side is nearer the wreck (ties go to the lower roster index). */
- private boolean nearest(ShipAPI wreck){
-  CombatEngineAPI e=Global.getCombatEngine();if(e==null||wreck==null)return true;
-  float best=dist2(ship,wreck);
-  for(ShipAPI o:e.getShips()){
-   if(o==ship||o.getOwner()!=ship.getOwner()||!o.isAlive()||o.isHulk()||o.isFighter())continue;
-   int oi=CaptainRoster.index(o.getCaptain());if(oi<0)continue;
-   float d=dist2(o,wreck);if(d<best||(d==best&&oi<who))return false;
-  }
-  return true;
- }
  private boolean say(int event,float cooldown){return say(event,cooldown,null);}
- /** {@code wreck}: the ship this line reacts to, so only the nearest captain is voiced for it. */
+ /** {@code wreck}: the ship this line reacts to, so only one captain is voiced for it: the first with a recording for its line. */
  private boolean say(int event,float cooldown,ShipAPI wreck){
   if(clock-last[event]<cooldown || (event!=LOW && clock-lastAny<4f))return false;
   String line=GroupRadio.call(ship,who,event);int voiced=-1;
@@ -750,7 +739,7 @@ public class CaptainChatter implements AdvanceableListener {
   String name=CaptainRoster.NAMES[who];Color c=TONE[who];
   try{Global.getCombatEngine().getCombatUI().addMessage(1,ship,c,name+": ",Color.WHITE,line);}catch(Throwable t){}
   try{Global.getCombatEngine().addFloatingText(ship.getLocation(),line,18f,c,ship,0.25f,2f);}catch(Throwable t){}
-  VoiceApi.chatter(ship,who,event,voiced,line,wreck==null||nearest(wreck));
+  VoiceApi.chatter(ship,who,event,voiced,line,wreck==null||WreckClaims.claim(wreck,voiced>=0&&VoicePlayback.recorded(VoiceApi.lineId(who,event,voiced))));
   return true;
  }
  public void advance(float amount){
