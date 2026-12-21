@@ -15,7 +15,7 @@ public class VoiceApiTests {
             check(ids.add(VoiceApi.lineId(c,e,v)),"duplicate id "+VoiceApi.lineId(c,e,v));total++;
         }
         check(total==ids.size(),"unique");
-        check(total==CaptainRoster.NAMES.length*27,"27 lines per captain, got "+total);
+        check(total==CaptainRoster.NAMES.length*29,"29 lines per captain (27 combat lines and 2 death lines), got "+total);
         // A failing listener must not stop the others or escape.
         final int[] heard={0};
         VoiceApi.Listener bad=new VoiceApi.Listener(){public void onLine(VoiceApi.Line l){throw new IllegalStateException("boom");}};
