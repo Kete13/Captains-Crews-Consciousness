@@ -81,7 +81,7 @@ def rebuild():
     with stats_path.open(newline='') as f:
         reader=csv.DictReader(f);fields=reader.fieldnames;rows=list(reader)
     for entry in manifest:
-        if entry['hullId']=='lh_needle_ii':continue
+        if entry['hullId'] in {'lh_needle_ii','lh_carrion_ii','lh_jackdaw_ii'}:continue
         asset=entry['assets']['custom'];base=Image.open(ROOT/f"tools/upgrade_inputs/base/{entry['baseHull']}.png").convert('RGBA')
         image=proportional_sprite(ROOT/asset['source'],base)
         image.save(ROOT/asset['sprite']);lighting(image,entry['hullId'])
@@ -102,6 +102,6 @@ def rebuild():
     with stats_path.open('w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=fields);writer.writeheader();writer.writerows(rows)
     path.write_text(json.dumps(manifest,indent=2)+'\n')
-    print('Integrated 35 proportional sprites, lighting pairs and hull frames; approved Needle II unchanged')
+    print('Integrated 33 proportional sprites, lighting pairs and hull frames; reviewed frames unchanged')
 
 if __name__=='__main__':rebuild()

@@ -570,12 +570,12 @@
         "source": "assets/hero_upgrades/murder_of_crows/carrion_fury_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_carrion_ii.png",
         "sourceSHA256": "dc51a3dfa533c996d9cf74a4a8284a2340fe29056b3ed0f3e29466a57bd77735",
-        "spriteSHA256": "6675809890d41d2c14cfb54802e328a1259a5deeb8c972b603b0a99d209cdb81",
+        "spriteSHA256": "98d83f2b427f269e45d19fba62546a3d9b0be53a8099a5d1708fda7c79c2553d",
         "fixedRegionPixels": 0
       }
     },
     "geometryHullId": "ccc_carrion_ii_frame",
-    "artworkPreparation": "proportional"
+    "artworkPreparation": "reviewed"
   },
   {
     "captainIndex": 43,
@@ -638,12 +638,12 @@
         "source": "assets/hero_upgrades/murder_of_crows/jackdaw_fury_custom_concept.png",
         "sprite": "graphics/ships/legendaryhulls/upgrades/lh_jackdaw_ii.png",
         "sourceSHA256": "07fbacd81e8a5b0a139611fa66f77556d675942363f2694a380c8ac0a3d58aaa",
-        "spriteSHA256": "2d741e829fadf43f93821bf1eee5cb517235e20403b126e254751b95cba389ac",
+        "spriteSHA256": "74fb6b4f90f93247ecd5220f6e846ce64973927260c951b1ee724ee3ea693e22",
         "fixedRegionPixels": 0
       }
     },
     "geometryHullId": "ccc_jackdaw_ii_frame",
-    "artworkPreparation": "proportional"
+    "artworkPreparation": "reviewed"
   },
   {
     "captainIndex": 45,
