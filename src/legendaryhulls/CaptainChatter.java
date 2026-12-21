@@ -8,7 +8,7 @@ import com.fs.starfarer.api.combat.ShipAPI.HullSize;
 import com.fs.starfarer.api.combat.listeners.AdvanceableListener;
 /** Battle chatter: each legendary captain comments on deployment, kills, damage, overloads, lost allies and victory. Text only. */
 public class CaptainChatter implements AdvanceableListener {
- public static final int DEPLOY=0,KILL=1,BIGKILL=2,HURT=3,LOW=4,OVERLOAD=5,ALLYLOST=6,VICTORY=7;
+ public static final int DEPLOY=0,KILL=1,BIGKILL=2,HURT=3,LOW=4,OVERLOAD=5,ALLYLOST=6,VICTORY=7,DEATH=8;
  /** [captain][event][variant] */
  public static final String[][][] LINES={
   // 0  Irena Voss
@@ -21,6 +21,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Shields down. Stay close.", "I'm exposed here.", "Cover us a moment, please."}, // overload
    {"Who did we lose? Give me a name.", "Go back for them.", "Somebody answer that beacon."}, // allylost
    {"Let's see who needs a lift.", "You did well today.", "All right. Who needs us?"}, // victory
+   {"Tell them I held the—", "The files are in my—"}, // death
   },
   // 1  Sable Okonkwo
   {
@@ -32,6 +33,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"My system's dark.", "Static. Cover me.", "Overloading. Give me a second."}, // overload
    {"I lost someone on the net. Who was it?", "Who cut out just then?", "They took them out!"}, // allylost
    {"Silence. Finally.", "The net's clear.", "Let me hear that last transmission again."}, // victory
+   {"Should've stayed in the dark—", "I can hear it go—"}, // death
   },
   // 2  Mateo Rook
   {
@@ -43,6 +45,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"I'm wide open. Anyone free?", "I'm out of tricks here.", "Overload. Anyone got me?"}, // overload
    {"Damn it. I knew that crew.", "We owe them a ride home.", "Get me their crew list."}, // allylost
    {"Profit, for once.", "Call it a day.", "Drinks are on me. One round."}, // victory
+   {"Put it on my acc—", "Close the ledger, I—"}, // death
   },
   // 3  Hana Imani
   {
@@ -54,6 +57,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"We're overloaded. I need cover.", "Deck's gone dark.", "I can't protect you right now."}, // overload
    {"Ship lost. Search and recover, now.", "Start looking for suits.", "I want those people found."}, // allylost
    {"Flight deck, give me a head count.", "You can unstrap now.", "Thank you for trusting me."}, // victory
+   {"Launch everything! Launch—", "Did they all get o—"}, // death
   },
   // 4  Lin Qadir
   {
@@ -65,6 +69,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Flux overload. Systems recovering.", "Readings pinned.", "Lost the board. Bear with me."}, // overload
    {"We lost a ship. Mark the coordinates.", "Save their last fix.", "Zoom in. Look for lights."}, // allylost
    {"Done. Now, where to next?", "Back to the survey.", "Where were we?"}, // victory
+   {"Fourteen years and I never—", "Save the lo—"}, // death
   },
   // 5  Lucien Valcourt
   {
@@ -76,6 +81,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. A momentary indignity.", "A moment, gentlemen.", "Shields, if you please!"}, // overload
    {"A ship lost. We honour the fallen.", "Attend to their people.", "I knew their colours."}, // allylost
    {"Victory, and with honour intact.", "You have my thanks.", "A splendid showing, all of you."}, // victory
+   {"A Valcourt does not—", "Tell my house I—"}, // death
   },
   // 6  Nyx Serrano
   {
@@ -87,6 +93,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded, I'm exposed!", "Bad time to be standing still.", "Cover me. Quick!"}, // overload
    {"Who just dropped off my scope?", "Wait, who vanished?", "Check for pods!"}, // allylost
    {"Done. They never saw it coming.", "Still officially dead.", "Blink and you missed me."}, // victory
+   {"Too slow. I was too—", "Jumping cl—"}, // death
   },
   // 7  Esme Kade
   {
@@ -98,6 +105,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Cover me, quick.", "Lost my edge. Cover me.", "I'm stuck out here!"}, // overload
    {"We're one short. Who saw them go down?", "Who got them?", "Somebody find that crew."}, // allylost
    {"Hunt's over. We did it.", "That's my lot.", "Any outstanding warrants?"}, // victory
+   {"I almost had th—", "Follow the trail, it—"}, // death
   },
   // 8  Darius Holt
   {
@@ -109,6 +117,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Give me cover.", "No shields. Stand by.", "Need a few seconds."}, // overload
    {"One of ours is down.", "Get their names.", "We'll come back for them."}, // allylost
    {"Case closed. Everyone's paid.", "File the report.", "We're done here."}, // victory
+   {"Send them my—", "The sentence stands, I—"}, // death
   },
   // 9  Sevrin Vale
   {
@@ -120,6 +129,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Phase systems dark. Not for long.", "Phase systems dark.", "I'm stuck on this side."}, // overload
    {"I still hear them. Their ship's gone.", "Where did they go?", "I can still see their light."}, // allylost
    {"No. It's still out there.", "Keep looking.", "Wait. There's another sound."}, // victory
+   {"It's here. It's inside th—", "I see it n—"}, // death
   },
   // 10  Amara Sayegh
   {
@@ -131,6 +141,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Cover the Ark.", "We need help over here.", "The Ark's exposed!"}, // overload
    {"We lost a ship. Search for survivors, now.", "Make room for their wounded.", "How many can we take?"}, // allylost
    {"You can let them out of the shelters now.", "Open the doors slowly.", "Tell them it's over."}, // victory
+   {"Is everyone below? Is ev—", "Keep them safe, keep—"}, // death
   },
   // 11  Basilio Quill
   {
@@ -142,6 +153,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. This is not in my contract.", "Power trouble. One moment.", "I could use an escort here."}, // overload
    {"We lost a ship. Tell their families I'm sorry.", "Make space in the hold.", "Put their people aboard."}, // allylost
    {"Somebody go and check the seals.", "Check the inventory.", "Is that all? Oh, good."}, // victory
+   {"Forget the cargo, just—", "Worth every cred—"}, // death
   },
   // 12  Admiral Cassian Thorne
   {
@@ -153,6 +165,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Flux saturated. Keep the line.", "Cover this position.", "Shields down. Close ranks."}, // overload
    {"Recover their crews. That is an order.", "Get their boats clear.", "I'll answer for that loss."}, // allylost
    {"A battle worth fighting, at last.", "Stand down by divisions.", "My compliments to the crews."}, // victory
+   {"Hold the line. Hold—", "Get my people of—"}, // death
   },
   // 13  Dr. Elian Vey
   {
@@ -164,6 +177,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. It's still drawing power.", "It's taking everything.", "I can't get control back."}, // overload
    {"How many were aboard? Does it know?", "That wasn't a number.", "Did it predict that too?"}, // allylost
    {"It has stopped. Thank you.", "It's quiet again.", "Please disconnect me."}, // victory
+   {"It's not listening any m—", "I never gave it perm—"}, // death
   },
   // 14  Seraphine Marr
   {
@@ -175,6 +189,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"A brief intermission, darlings.", "A little privacy, please.", "Oh dear. Cover me."}, // overload
    {"Save them darling!", "I'll pay for the recovery.", "Parting is such sweet sorrow..."}, // allylost
    {"Who's going to pay for this damage?!", "I believe we're even.", "Who wants a drink?"}, // victory
+   {"Oh, darling, I don't think I—", "Save me a dr—"}, // death
   },
   // 15  Mara Venn
   {
@@ -186,6 +201,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Keep moving.", "Shields are down. Go on.", "Don't wait. We're overloaded."}, // overload
    {"Launch rescue boats. Now.", "Get me a rescue crew.", "Please tell me someone got out."}, // allylost
    {"Count them. Every life we saved.", "Count the living first.", "Can we go down and help?"}, // victory
+   {"Nobody burns tod—", "Forgive m—"}, // death
   },
   // 16  Elias Corven
   {
@@ -197,6 +213,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Power saturated. Steady.", "A little time, Commander.", "We have lost our shields."}, // overload
    {"Their names will be remembered.", "Bring their people to me.", "We shall carry their names."}, // allylost
    {"Any word from home?", "Send word to my family.", "We live to search another day."}, // victory
+   {"Not again. Not another—", "Tell my family I—"}, // death
   },
   // 17  Dr. Nadiya Sol
   {
@@ -208,6 +225,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"We're on reserve power. Check life support.", "Keep the monitors running.", "Backup power to the ward."}, // overload
    {"There may be survivors. Look again.", "Find the breathing ones.", "Send a medic with them."}, // allylost
    {"Start with the quiet ones. Check every pod.", "Triage teams, you're up.", "Bring me the casualty list."}, // victory
+   {"Get the patients to the pod—", "Pressure's gone, I—"}, // death
   },
   // 18  Juno Rask
   {
@@ -219,6 +237,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"A brief delay. Please hold.", "Hold the applause.", "Little help here?"}, // overload
    {"Wait. That was one of ours.", "Oh. No jokes this time.", "Damn. I liked them."}, // allylost
    {"Still alive. Terrible habit of mine.", "Beat the odds again.", "Who's collecting?"}, // victory
+   {"Third time's the char—", "Ha. Here we go agai—"}, // death
   },
   // 19  Elias Finch
   {
@@ -230,6 +249,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"That is rather more charge than expected.", "That's off the scale.", "Oh. Give it a second."}, // overload
    {"Shut down the test. Recover the crew.", "Stop the test. Get them out.", "Did anyone see a pod?"}, // allylost
    {"Did anyone get a reading on that?", "Keep those readings.", "I want to try that again."}, // victory
+   {"Ah. That capacitor was not st—", "Note for next time: d—"}, // death
   },
   // 20  Petra Korr
   {
@@ -241,6 +261,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overload. Hold our bearing.", "No power. Hold steady.", "Overload. Watch my side."}, // overload
    {"Mark the wreck. Save the crew.", "Mark their position.", "Get a boat to them."}, // allylost
    {"Stand down. Good shooting.", "Clear the board.", "That's enough for today."}, // victory
+   {"One more shot. Just one m—", "Range confirmed, fir—"}, // death
   },
   // 21  Mei Arakawa
   {
@@ -252,6 +273,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Flux spike. I need cover.", "They're down! My shields!", "Cover me, please!"}, // overload
    {"There were people in there.", "Did they get out?", "We can go back, can't we?"}, // allylost
    {"Still here.", "Can I breathe now?", "Oh thank goodness."}, // victory
+   {"I just wanted to go h—", "Please, not tod—"}, // death
   },
   // 22  Dr. Silas Wren
   {
@@ -263,6 +285,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Field saturated. Resetting.", "Field's saturated.", "Lost reference. Hold on."}, // overload
    {"Mark their last coordinates.", "Fix their last position.", "How long since we lost them?"}, // allylost
    {"Run it back. Did we get a match?", "Compare the two traces.", "Show me the missing interval."}, // victory
+   {"Spatial reference l—", "We're coming ap—"}, // death
   },
   // 23  Orin Black
   {
@@ -274,6 +297,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Give the bus a moment to cool.", "Let her cool a moment.", "Lights out. Hang on."}, // overload
    {"Find their pods. Hulls can wait.", "Leave the parts. Find the crew.", "I know that ship. Go back."}, // allylost
    {"Well, she got us through it.", "I owe her a coat of paint.", "Let's see what needs fixing."}, // victory
+   {"Easy, girl. Eas—", "Should've bolted that d—"}, // death
   },
   // 24  Dr. Ivo Reznik
   {
@@ -285,6 +309,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. I can hear both of them.", "Too many voices.", "I've lost the picture."}, // overload
    {"Keep their names. Please.", "Please write their names down.", "Who was it? Remind me."}, // allylost
    {"Stop the recording. We are alive.", "Play it back for me.", "We lived through that one."}, // victory
+   {"Keep recording. Keep rec—", "Remember the na—"}, // death
   },
   // 25  Zora Flint
   {
@@ -296,6 +321,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Guns cold. I need cover.", "I'm exposed. Help me out.", "Overloaded. Damn it!"}, // overload
    {"Crew before cargo. Get them out.", "No one gets left to them.", "Get those people back."}, // allylost
    {"Check the pods. I'm looking for someone.", "Let me see the survivors.", "We're still missing names."}, // victory
+   {"I haven't found th—", "Not finished with y—"}, // death
   },
   // 26  Balthazar Pike
   {
@@ -307,6 +333,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Bus is hot. Give her a moment.", "Lost power. Mind the tow.", "Give her time to cool."}, // overload
    {"Leave the scrap. Rescue boats out.", "Leave the wreck. Find the suits.", "Somebody get a line to them."}, // allylost
    {"Good work. Check every wreck.", "Now the work starts.", "Listen for tapping."}, // victory
+   {"The seam's gone. The s—", "Bring them h—"}, // death
   },
   // 27  Commander Tamsin Dacre
   {
@@ -318,6 +345,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. They'll have our position.", "Power spike. They saw us.", "Overload. Keep me covered."}, // overload
    {"One channel lost. Recover their crew.", "Retrieve the crew quietly.", "Last position recorded."}, // allylost
    {"Dead air. Keep it that way.", "Go dark.", "Change our signature again."}, // victory
+   {"Quietus, going dar—", "Break contact, br—"}, // death
   },
   // 28  Sister Ysabet
   {
@@ -329,6 +357,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Shields down. Stand by me.", "We stand unguarded.", "Give us shelter."}, // overload
    {"Find the living. Our prayers can wait.", "Save them. Pray later.", "Bring them into the light."}, // allylost
    {"Mercy survives. That is enough.", "Tend to the living.", "We are spared another day."}, // victory
+   {"I have not given leave t—", "Stand between them and—"}, // death
   },
   // 29  Octavian Rehn
   {
@@ -340,6 +369,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. A little assistance, please.", "A brief interruption.", "I find myself exposed."}, // overload
    {"Who was aboard? I want names.", "Account for their people.", "I'll notify the families myself."}, // allylost
    {"The account remains open.", "Our business here is concluded.", "A pleasure, Commander."}, // victory
+   {"This is most undign—", "Account for my peo—"}, // death
   },
   // 30  Ilya Chen
   {
@@ -351,6 +381,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Lock broken. Need cover.", "Lost the link.", "I'm exposed. Cover me."}, // overload
    {"Who's missing? Check the feed.", "Who's gone? Check again.", "Save their last transmission."}, // allylost
    {"Wipe the logs. We're leaving.", "Clear our tracks.", "They'll know it was me."}, // victory
+   {"Signal lo—", "Redact th—"}, // death
   },
   // 31  Dax Mercer
   {
@@ -362,6 +393,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Guns cold. Give me a moment.", "Okay, time out.", "Can't do much here."}, // overload
    {"That was a person, not an asset.", "Forget the score. Go back.", "Damn. I knew that voice."}, // allylost
    {"Notice served.", "You can thank me later.", "Who kept score?"}, // victory
+   {"Okay, that's a final not—", "Big help would've been gr—"}, // death
   },
   // 32  Admiral Roland Harker
   {
@@ -373,6 +405,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overload. Maintain formation.", "No shields. Hold formation.", "Stay close until we're back."}, // overload
    {"Recover their crews. All of them.", "Get their people clear.", "Who's got eyes on their boats?"}, // allylost
    {"Sound off. Who's still out there?", "Report by section.", "All right. Bring them in."}, // victory
+   {"Everyone comes ho—", "The line st—"}, // death
   },
   // 33  Lieutenant Branka Drazic
   {
@@ -384,6 +417,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Shield bus overloaded. Cover.", "Overload. Need cover.", "Shields down on my side."}, // overload
    {"One of ours is missing. Look again.", "I can see the wreck.", "Going back for their crew."}, // allylost
    {"Last Bastion standing by for relief.", "Standing by, Commander.", "Request permission to stand down."}, // victory
+   {"Requesting reli—", "Take my posit—"}, // death
   },
   // 34  Commander Gideon Shaw
   {
@@ -395,6 +429,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overload. Wings, cover us.", "Cover the deck.", "Shields down. Stay clear."}, // overload
    {"Rescue boats out. I will cover.", "I'll cover the boats.", "Send a wing to look for pods."}, // allylost
    {"Bring the last wing in.", "Count them in.", "Deck's open. Come home."}, // victory
+   {"Wave them off! Wave—", "Pilots, don't come b—"}, // death
   },
   // 35  Captain Rhea Vance
   {
@@ -406,6 +441,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Someone take the lead.", "Lost power. Keep going.", "Need you in front for a bit."}, // overload
    {"Find their pods. Cargo can wait.", "We've got room. Bring them over.", "We'll come back for the freight."}, // allylost
    {"Nothing to declare.", "Smooth as you please.", "Just another routine crossing."}, // victory
+   {"Out of chan—", "I'll explain la—"}, // death
   },
   // 36  Tomas Greaves
   {
@@ -417,6 +453,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Power's out. Stand by.", "No power.", "Cover us a moment."}, // overload
    {"Get them aboard. Make room.", "Open the hold for them.", "How many survivors?"}, // allylost
    {"Inspection concluded.", "Papers still good.", "We're through."}, // victory
+   {"If they ask, I was never h—", "Time to le—"}, // death
   },
   // 37  Jett Halden
   {
@@ -428,6 +465,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"I've lost power. Get past me!", "I'm stuck! Go round!", "Power's gone. Bad timing!"}, // overload
    {"Can we go back for them?", "Turn us around!", "I can get to them!"}, // allylost
    {"Still here. Still fast.", "Can we do that again?", "Who's racing me home?"}, // victory
+   {"There was ro—", "Watch th—"}, // death
   },
   // 38  Mavis Tolland
   {
@@ -439,6 +477,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"We're on reserves. Watch the draw.", "Emergency power only.", "Turn off everything we can spare."}, // overload
    {"Use the reserve fuel. Go back for them.", "How many seats do we have?", "Count the pods twice."}, // allylost
    {"Count everyone twice before we leave.", "Check the stores again.", "Everybody sign back in."}, // victory
+   {"Check the stra—", "Use the reser—"}, // death
   },
   // 39  Dr. Selene Arct
   {
@@ -450,6 +489,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"The link is saturated.", "Too much at once.", "I can't separate the inputs."}, // overload
    {"Another mind has gone silent.", "I felt them go.", "Can you still hear them?"}, // allylost
    {"Are we still two?", "I can hear myself again.", "We're both here."}, // victory
+   {"Echo, are you still th—", "Don't let me disapp—"}, // death
   },
   // 40  Unit ECHO-7
   {
@@ -461,6 +501,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Feedback. Filtering.", "Filtering failed.", "We cannot hear each other."}, // overload
    {"There was someone in that signal.", "A human voice ceased.", "We remember the last sound."}, // allylost
    {"Two voices remain.", "She is still here.", "We remain distinct."}, // victory
+   {"Connection lo— lo— lost. Selene, I—", "Do not close the conn—"}, // death
   },
   // 41  Corvin Rook
   {
@@ -472,6 +513,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Somebody cover me.", "Shields down. Close in.", "Cover me for a moment."}, // overload
    {"Name the missing. We go back.", "Count off. Who's missing?", "We go back for our own."}, // allylost
    {"Count heads before we count the credits.", "Everybody check in.", "All right. Gather round."}, // victory
+   {"Crows, scat—", "Not a funer—"}, // death
   },
   // 42  Vesper Kade
   {
@@ -483,6 +525,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Guns cold. Cover me.", "I'm open. Somebody help!", "Come on, come back up!"}, // overload
    {"Who went down? Tell me!", "I'm going back for them!", "Say something, damn you!"}, // allylost
    {"Who's buying?", "Tell me you saw that.", "That's more like it."}, // victory
+   {"I saw an open—", "Carrion going d—"}, // death
   },
   // 43  Silas Venn
   {
@@ -494,6 +537,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Power saturated. I need cover.", "Lost power. Stay on this channel.", "Cover us until we're back."}, // overload
    {"One channel is missing.", "Who just cut out?", "Try their backup channel."}, // allylost
    {"Nothing left on their channel.", "All channels clear.", "Switching back to fleet net."}, // victory
+   {"Raven, channel clos—", "Raven down, Rav—"}, // death
   },
   // 44  Mira Quill
   {
@@ -505,6 +549,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"I'm overloaded. Cover me!", "My shields are gone!", "I'm stuck. Help!"}, // overload
    {"Tell me they got out.", "Can we go get them?", "They're coming back, right?"}, // allylost
    {"All that trouble, and we are still here.", "We did it!", "Did you see how close that was?"}, // victory
+   {"Can someone come get m—", "I went first, I—"}, // death
   },
   // 45  Tamsin Grey
   {
@@ -516,6 +561,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Shield bus saturated.", "No shields. Mind the gap.", "A little help on the outside?"}, // overload
    {"Rescue launches before salvage.", "Find the boats first.", "Who's going back for them?"}, // allylost
    {"Check every pod. Then we leave.", "Everybody in? Good.", "I'll take one last look."}, // victory
+   {"Outer screen's br—", "Magpie, losing the scr—"}, // death
   },
   // 46  Elian Voss
   {
@@ -527,6 +573,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. I still have our position.", "Lost my fix.", "Overloaded. Give me a bearing."}, // overload
    {"We lost a ship. Mark the position.", "Mark where we lost them.", "Save their final coordinates."}, // allylost
    {"The chart holds. Good.", "Back on course.", "Log the passage."}, // victory
+   {"Not lost again. Not ag—", "Mind the dead st—"}, // death
   },
   // 47  Valeria 'The Red Viper'
   {
@@ -538,6 +585,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Worth it.", "Cover me!", "I regret nothing!"}, // overload
    {"A loyal ship, gone.", "Who did that?", "They sailed under my colours."}, // allylost
    {"They broke. Of course they broke.", "Sometimes queenie has to come and sort things out.", "Well? Where's my applause?"}, // victory
+   {"Not bested, just—", "Serpent's Kiss, going d—"}, // death
   },
   // 48  Aurelian 'The Black Baron'
   {
@@ -549,6 +597,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. That was not in the plan.", "Take my place for a moment.", "Some cover, if you please."}, // overload
    {"A vassal lost. I take that personally.", "A personal loss.", "I shall see to their families."}, // allylost
    {"Victory, on schedule.", "Exactly as planned.", "Note the time, please."}, // victory
+   {"This was not in the pl—", "A dignified withdr—"}, // death
   },
   // 49  The Ninth Throne
   {
@@ -560,6 +609,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Somebody's idea, not mine.", "Whose idea was this?", "We require a moment."}, // overload
    {"A loyal ship lost. The court mourns.", "We shall remember their service.", "Find them. We command it."}, // allylost
    {"The realm is secure. For today.", "Our first unanimous decision.", "The realm endures."}, // victory
+   {"Court is adjour—", "Together, to the en—"}, // death
   },
   // 50  Jill
   {
@@ -571,6 +621,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. My fault, my problem.", "Give me a second!", "Okay, that was my fault."}, // overload
    {"We lost one. Make them pay.", "Who got hit?", "Get those idiots out of there!"}, // allylost
    {"Over. Somebody tell Jack I counted more kills.", "That's how it's done.", "I make that a win."}, // victory
+   {"Tell Jack I counted m—", "Keep shoot—"}, // death
   },
   // 51  Jack
   {
@@ -582,6 +633,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Flux spike. Give me cover.", "Power's out. One moment.", "I need a bit of cover."}, // overload
    {"We lost a ship. Get the survivors.", "Get the survivors.", "Who needs a lift?"}, // allylost
    {"Victory. Jill will say she counted more kills. She didn't.", "Let's go home in one piece.", "All right. Tools out."}, // victory
+   {"Tell Jill she didn't co—", "Brace it, bra—"}, // death
   },
   // 52  Ilyra Sable
   {
@@ -593,6 +645,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Hold what you've got.", "Brace. Power's gone.", "Hold those seals manually."}, // overload
    {"We lost one. Who's missing?", "How many aboard?", "Who's missing? Names now."}, // allylost
    {"Clear. Check every compartment before we stand down.", "Check every compartment.", "Count again. Include the sealed decks."}, // victory
+   {"There are still people in th—", "Do not v—"}, // death
   },
   // 53  Anouk Bisset
   {
@@ -604,6 +657,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Somebody keep eyes on the door.", "Somebody watch my side.", "Shields down. Stay awake."}, // overload
    {"Who's taking their watch? \u2026I will.", "Cover their sector.", "Who did we just lose?"}, // allylost
    {"Can I stand down now?", "Quiet again. Good.", "Wake me if anything changes."}, // victory
+   {"Third Watch, relieved of—", "Go. I'll ho—"}, // death
   },
   // 54  Oswald Nkrumah
   {
@@ -615,6 +669,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Static everywhere.", "Nothing but static.", "Lost the feed. Cover me."}, // overload
    {"I had them a second ago. Say something.", "Try calling them again.", "No answer. Keep trying."}, // allylost
    {"Something is listening. Stay quiet.", "Don't transmit.", "I can still hear something."}, // victory
+   {"Listen for my bea—", "Can you still hear m—"}, // death
   },
   // 55  Leonie Sokolov
   {
@@ -626,6 +681,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Don't wait for me.", "Go round me!", "No power. You keep moving."}, // overload
    {"Who didn't make it through?", "Go back. I'll guide you.", "Who's still out there?"}, // allylost
    {"Lane's clear. Count heads.", "Keep moving till we're clear.", "All through? Good."}, // victory
+   {"I knew three ways o—", "Boxed i—"}, // death
   },
   // 56  Bridget Penrose
   {
@@ -637,6 +693,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Keep them moving.", "Keep them moving.", "I'm exposed. Stay behind me."}, // overload
    {"Did anyone see their boats get clear?", "I'm going back for them.", "Somebody count those boats."}, // allylost
    {"Nobody left behind. Not today.", "Count them again.", "I'll wait for the last one."}, // victory
+   {"I'm not leaving y—", "Stay with the slow—"}, // death
   },
   // 57  Felix Dumas
   {
@@ -648,6 +705,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Don't wait.", "Power's gone. Go on!", "I'm stuck here!"}, // overload
    {"Turn around. We can still pick them up.", "Wait, they were with us!", "Who can take their people?"}, // allylost
    {"Can I go now?", "Still sealed. Good.", "I need to make a delivery."}, // victory
+   {"Return to sen—", "Checking the exi—"}, // death
   },
   // 58  Dr Priya Deshmukh
   {
@@ -659,6 +717,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Instruments dark.", "I've lost the instruments.", "Overloaded. Mark the gap."}, // overload
    {"I have their last position. Sending it now.", "Save the last fix.", "Look for their beacon."}, // allylost
    {"Survey complete. Results intact.", "Back up everything.", "We have enough for a paper."}, // victory
+   {"Transmit the res—", "Data incomp—"}, // death
   },
   // 59  Oksana Belov
   {
@@ -670,6 +729,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Hold formation.", "Power's out. Stay together.", "Cover my crew."}, // overload
    {"They were under my command. Who got out?", "Who got clear?", "I'll take care of their families."}, // allylost
    {"Nobody is for sale.", "My people come first.", "We're free to go."}, // victory
+   {"My ship, my ter—", "Get my crew cl—"}, // death
   },
   // 60  Beatrice Havelock
   {
@@ -681,6 +741,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Remain disciplined.", "A moment, please.", "Stand firm. Shields down."}, // overload
    {"Lower our colours for them.", "They fought with honour.", "See to their survivors."}, // allylost
    {"The matter is closed.", "Honour satisfied.", "My compliments to the field."}, // victory
+   {"I did not yi—", "A worthy oppon—"}, // death
   },
   // 61  Rafael Montoya
   {
@@ -692,6 +753,7 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Please hold.", "Technical difficulties, folks.", "We've lost the lights!"}, // overload
    {"Cut the feed. That's one of ours.", "Stop recording. Who was that?", "Somebody get them help. Now."}, // allylost
    {"That's the show. Thanks for listening.", "Stay tuned.", "And we're clear."}, // victory
+   {"We're going off the ai—", "That's the sh—"}, // death
   },
   // 62  Edith Farrow
   {
@@ -703,24 +765,26 @@ public class CaptainChatter implements AdvanceableListener {
    {"Overloaded. Standing by.", "Lost power. Watch my side.", "No shields. I'll wait."}, // overload
    {"Get me the names. I'll see to the families.", "Who saw them go down?", "Start a list of the missing."}, // allylost
    {"Evidence secured.", "Check everything twice.", "That closes the file."}, // victory
+   {"I know that na—", "Take the files and g—"}, // death
   },
  };
  private static final Color[] TONE={new Color(200,200,215),new Color(150,210,255),new Color(240,200,120),new Color(255,190,140),new Color(120,220,200),new Color(220,190,255),new Color(120,255,200),new Color(255,160,160),new Color(255,215,120),new Color(170,170,255),new Color(255,225,170),new Color(190,230,140),new Color(220,190,150),new Color(150,220,255),new Color(255,210,120),new Color(190,150,140),new Color(220,200,130),new Color(140,220,210),new Color(220,140,210),new Color(140,210,255),new Color(170,210,220),new Color(170,220,190),new Color(180,160,245),new Color(220,190,130),new Color(200,180,225),new Color(245,155,90),new Color(180,210,120),new Color(150,200,230),new Color(240,205,145),new Color(180,220,230),new Color(180,220,230),new Color(180,220,230),new Color(180,220,230),new Color(180,220,230),new Color(180,220,230),new Color(180,220,230),new Color(180,220,230),new Color(180,220,230),new Color(180,220,230),new Color(180,220,230),new Color(180,220,230),new Color(210,200,180),new Color(210,200,180),new Color(210,200,180),new Color(210,200,180),new Color(210,200,180),new Color(120,170,230),new Color(205,45,65),new Color(225,215,190),new Color(215,180,95),new Color(230,90,80),new Color(170,180,195),new Color(120,190,150),new Color(110,170,220),new Color(170,150,230),new Color(240,170,110),new Color(150,190,120),new Color(230,180,90),new Color(130,200,220),new Color(210,140,110),new Color(120,170,120),new Color(220,100,100),new Color(170,170,180)};
  private final ShipAPI ship;private final int who;private final Random rng=new Random();
- private float clock,lastAny=-99f;private final float[] last=new float[8];
- private boolean deployed,hurt,low,overloaded,won,wasFighting;private final Set<ShipAPI> counted=new HashSet<ShipAPI>();
+ private float clock,lastAny=-99f;private final float[] last=new float[9];
+ private boolean deployed,hurt,low,overloaded,won,wasFighting,dead;private final Set<ShipAPI> counted=new HashSet<ShipAPI>();
  public CaptainChatter(ShipAPI s,int captain){ship=s;who=captain;Arrays.fill(last,-99f);}
  public static void attach(ShipAPI s,int captain){
   if(s==null||s.hasListenerOfClass(CaptainChatter.class))return;
   s.addListener(new CaptainChatter(s,captain));
  }
- private final int[] previous = new int[8]; // one-based, zero means no take yet
+ private final int[] previous = new int[9]; // one-based, zero means no take yet
  /** True when no other living captain on this ship's side is nearer the wreck (ties go to the lower roster index). */
  private boolean say(int event,float cooldown){return say(event,cooldown,null);}
  /** {@code wreck}: the ship this line reacts to, so only one captain is voiced for it: the first with a recording for its line. */
  private boolean say(int event,float cooldown,ShipAPI wreck){
-  if(clock-last[event]<cooldown || (event!=LOW && clock-lastAny<4f))return false;
-  String line=GroupRadio.call(ship,who,event);int voiced=-1;
+  if(clock-last[event]<cooldown || (event!=LOW && event!=DEATH && clock-lastAny<4f))return false;
+  // Death lines are each captain's own, never a group radio call.
+  String line=event==DEATH?null:GroupRadio.call(ship,who,event);int voiced=-1;
   if(line==null){
    String[] variants=LINES[who][event];
    // Jack and Jill only trade victory boasts when both are present.
@@ -742,11 +806,20 @@ public class CaptainChatter implements AdvanceableListener {
   VoiceApi.chatter(ship,who,event,voiced,line,wreck==null||WreckClaims.claim(wreck,voiced>=0&&VoicePlayback.recorded(VoiceApi.lineId(who,event,voiced))));
   return true;
  }
+ private static final List<CaptainChatter> ACTIVE=new ArrayList<CaptainChatter>();private static Object activeEngine;
+ private static void sayDeaths(CombatEngineAPI e){
+  if(e!=activeEngine){ACTIVE.clear();activeEngine=e;}
+  for(int i=0;i<ACTIVE.size();i++){CaptainChatter c=ACTIVE.get(i);if(!c.dead&&c.ship.isHulk()){c.dead=true;c.say(DEATH,0f);}}
+ }
  public void advance(float amount){
  try{
   CombatEngineAPI e=Global.getCombatEngine();if(e==null||e.isPaused()||ship==null)return;
+  if(e!=activeEngine){ACTIVE.clear();activeEngine=e;}if(!ACTIVE.contains(this))ACTIVE.add(this);
   GroupRadio.advance();VoicePlayback.tick();clock+=amount;
-  if(!ship.isAlive()){return;}
+  // A destroyed ship gets one last, cut-off line. Retreated ships are not hulks and stay quiet.
+  // A wreck's own listener may stop advancing, so every captain still flying also checks the others.
+  sayDeaths(e);
+  if(!ship.isAlive())return;
   if(!deployed&&clock>1.5f){deployed=true;say(DEPLOY,0f);}
   float hp=ship.getHullLevel();
   if(!low&&hp<0.25f){low=true;hurt=true;say(LOW,0f);}

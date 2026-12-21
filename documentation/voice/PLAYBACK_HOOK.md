@@ -17,7 +17,7 @@ Register once, for example in `onApplicationLoad`. Listener errors are caught an
 | `kind` | `chatter`, `radio_call` or `radio_reply` |
 | `id` | Line ID such as `00_irena_voss.deploy.0`. Set for `chatter`, `null` for radio lines |
 | `captain` | Roster index (0-62) |
-| `event` | `deploy`, `kill`, `bigkill`, `hurt`, `low`, `overload`, `allylost`, `victory`; `radio` for a reply |
+| `event` | `deploy`, `kill`, `bigkill`, `hurt`, `low`, `overload`, `allylost`, `victory`, `death`; `radio` for a reply |
 | `variant` | Position of the line within its event (-1 for radio lines) |
 | `text` | The line as shown on screen |
 | `ship`, `owner()` | The speaking ship and its side (0 is the player's) |
@@ -40,10 +40,11 @@ CCC plays the pack's recordings itself (`VoicePlayback`), so the pack needs no J
 - Lines are played without a position, so they are heard wherever the camera is. Only captains on the player's side are voiced; enemy captains stay text only. Radio exchanges have no recordings yet.
 - LunaLib settings (Voices tab): `kete_voice_enabled` (default on) and `kete_voice_volume` (0-100, default 100).
 - Captains do not talk over each other (`VoiceChannel`). One clip may start while the last has a second or less left; otherwise the new line is dropped (its text still shows). A low-hull line ignores these rules: it always plays at once, over anything else without cutting it off, and a little louder than other lines (ordinary lines play at 85% of the volume setting, low-hull at the full setting). Deployment and victory lines are held for 0.3 seconds so every captain's line arrives, then spoken in random order (up to 5), each starting when the last has 1 second or less left. A line that could not finish within 20 seconds of being called is dropped.
+- `death` is said once when a captain's ship is destroyed (not when it retreats): two cut-off lines per captain. It plays at once over anything else, at the normal volume. A wreck's own ship listener may stop advancing, so any captain still flying also checks for fresh wrecks and speaks for them.
 - When several captains react to the same wreck, only one is voiced: the first whose line has a recording (`Line.primary` is false for the others). Captains with no recording never take the wreck, so an unvoiced captain can't silence a voiced one. Their text still shows.
 - Clip lengths come from the pack's `data/config/ccc_voice_lengths.json`. Without it a clip counts as busy until it stops playing, with no overlap.
 - A line with no recording is silent and its text still appears as before. If the pack is absent nothing changes.
 
 ## Not covered yet
 
-Dialog scenes (recruitment, group stories, missions) and AI-core chatter do not call the hook yet. `VoiceApi.VERSION` is bumped when a signature changes.
+Dialog scenes (recruitment, group stories, missions) and AI-core chatter do not call the hook yet. `VoiceApi.VERSION` is bumped when a signature or the event list changes (3 added `death`).

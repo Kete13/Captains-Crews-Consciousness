@@ -11,7 +11,7 @@ public class VoiceApiTests {
         check("unit_echo_7".equals(VoiceApi.slug("Unit ECHO-7")),"hyphen");
         check("00_irena_voss.deploy.0".equals(VoiceApi.lineId(0,CaptainChatter.DEPLOY,0)),"first id");
         Set<String> ids=new HashSet<String>();int total=0;
-        for(int c=0;c<CaptainRoster.NAMES.length;c++)for(int e=0;e<8;e++)for(int v=0;v<CaptainChatter.LINES[c][e].length;v++){
+        for(int c=0;c<CaptainRoster.NAMES.length;c++)for(int e=0;e<VoiceApi.EVENTS.length;e++)for(int v=0;v<CaptainChatter.LINES[c][e].length;v++){
             check(ids.add(VoiceApi.lineId(c,e,v)),"duplicate id "+VoiceApi.lineId(c,e,v));total++;
         }
         check(total==ids.size(),"unique");

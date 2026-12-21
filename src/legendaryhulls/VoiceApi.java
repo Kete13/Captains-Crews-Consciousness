@@ -10,9 +10,9 @@ import com.fs.starfarer.api.combat.ShipAPI;
  */
 public final class VoiceApi {
  /** Bumped when these signatures change. */
- public static final int VERSION=2;
- /** Event names, in the order of {@link CaptainChatter}'s DEPLOY..VICTORY constants. */
- public static final String[] EVENTS={"deploy","kill","bigkill","hurt","low","overload","allylost","victory"};
+ public static final int VERSION=3;
+ /** Event names, in the order of {@link CaptainChatter}'s DEPLOY..DEATH constants. */
+ public static final String[] EVENTS={"deploy","kill","bigkill","hurt","low","overload","allylost","victory","death"};
  /** Kinds of line. CHATTER lines come from {@code CaptainChatter.LINES} and have an id; radio lines do not. */
  public static final String CHATTER="chatter",RADIO_CALL="radio_call",RADIO_REPLY="radio_reply";
  /** One spoken line. {@code id} and {@code variant} are set for CHATTER and are null and -1 for radio lines, which vary with the story stage: match those by exact text. */
