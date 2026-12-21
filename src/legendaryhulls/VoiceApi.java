@@ -18,7 +18,7 @@ public final class VoiceApi {
  /** One spoken line. {@code id} and {@code variant} are set for CHATTER and are null and -1 for radio lines, which vary with the story stage: match those by exact text. */
  public static final class Line {
   public final String id,kind,event,text;public final int captain,variant;public final ShipAPI ship;
-  /** False when several captains reacted to the same wreck and this one is not the nearest: show its text, but a voice mod should stay quiet. */
+  /** False when several captains reacted to the same wreck and another is voiced for it, or this line has no recording: show its text, but a voice mod should stay quiet. */
   public final boolean primary;
   Line(String id,String kind,int captain,String event,int variant,String text,ShipAPI ship){this(id,kind,captain,event,variant,text,ship,true);}
   Line(String id,String kind,int captain,String event,int variant,String text,ShipAPI ship,boolean primary){this.id=id;this.kind=kind;this.captain=captain;this.event=event;this.variant=variant;this.text=text;this.ship=ship;this.primary=primary;}

@@ -60,6 +60,8 @@ public final class VoicePlayback implements VoiceApi.Listener {
  public static void tick(){if(installed&&channel!=null&&Global.getCombatEngine()==channelEngine)channel.advance(now());}
  /** The sound id for a pack line: its Line ID with the dots turned into underscores. */
  public static String soundId(String lineId){return "ccc_voice_"+lineId.replace('.','_');}
+ /** True if the voice pack is installed and has a recording for this chatter Line ID. */
+ static boolean recorded(String lineId){return installed&&lineId!=null&&known.contains(soundId(lineId));}
  /** The sound to play for this line, or null: only chatter on the player's side, only when enabled and recorded. */
  static String choose(VoiceApi.Line line,Set<String> recorded,boolean enabled){
   if(!enabled||line==null||line.id==null||!VoiceApi.CHATTER.equals(line.kind)||line.owner()!=0||!line.primary)return null;
