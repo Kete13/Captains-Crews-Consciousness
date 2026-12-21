@@ -53,7 +53,7 @@ These instructions apply to the entire repository. Follow any more specific inst
 - If asked to proceed without access to GitHub Projects, use repository issue data as a fallback and identify the limitations.
 
 ## Ship sprite alignment
-- Open [CCC Alignment](tools/CCC-Alignment.html) locally in a browser to review Carrion II, Jackdaw II and Afterimage. This standalone snapshot embeds the artwork from PR #249 and the pre-adjustment slot coordinates. Check against current sprites and hull definitions before applying corrections.
+- Open [CCC Alignment](tools/CCC-Alignment.html) locally in a browser to review Carrion II, Jackdaw II and Afterimage. This standalone snapshot embeds the artwork from PR #249 and the reviewed slot coordinates. Check against current sprites and hull definitions before applying corrections.
 - On mobile, swipe outside the rings and labels to scroll, or enable **Scroll only**. Drag cyan weapon and orange engine markers in editing mode. **Save all corrections** exports all three ships to `CCC-corrections.json` before closing.
-- Match weapons by slot ID and engines by their original array order (E1 is the first engine). Verify original positions and use the exported `location` pair in hull coordinates. Preserve unrelated slot properties. Afterimage inherits the vanilla Medusa layout. Keep adjustments local to Afterimage.
-- Refresh the embedded data when the artwork or geometry changes. Check equipped weapons in refit and engine plumes in combat.
+- Match weapons by slot ID and engines by their original array order (E1 is the first engine). Verify original positions and use the exported `location` pair in hull coordinates. Preserve unrelated slot properties. Afterimage uses its own ccc_afterimage_frame in PR #249. Keep adjustments local to Afterimage.
+- The [hosted tool](https://kete13.github.io/Captains-Crews-Consciousness/) saves drafts in browser local storage. Use a new draft key when replacing the baseline and mirror the tool to gh-pages/index.html. Refresh the embedded data when the artwork or geometry changes. Check equipped weapons in refit and engine plumes in combat.
