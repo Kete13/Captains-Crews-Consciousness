@@ -12,6 +12,10 @@ public class LegendBarEvent extends BaseBarEvent {
  public static final String ID="lh_normal_hero_offer",CACHE="$BarCMD_shownEvents",TAKEN="$lh_hero_offer_taken_month";
  private transient MarketAPI market;
  public static float chance(){return 1f/LegendSettings.barsPerMission();}
+ static final BarRollLog ROLLS=new BarRollLog();
+ static void logRoll(MarketAPI m,long bucket,float roll,int eligible,boolean offer,int who){
+  try{if(!LegendSettings.debugMode())return;String line=ROLLS.record(m.getName()+" ("+m.getId()+")",bucket,roll,chance(),eligible,offer,who>=0?CaptainRoster.NAMES[who]:"");if(line!=null)Global.getLogger(LegendBarEvent.class).info(line);}catch(RuntimeException|LinkageError ignored){}
+ }
  public static long bucket(){return Global.getSector().getClock().getCycle()*12L+Global.getSector().getClock().getMonth();}
  public static void install(){
   com.fs.starfarer.api.impl.campaign.intel.bar.PortsideBarData data=com.fs.starfarer.api.impl.campaign.intel.bar.PortsideBarData.getInstance();
@@ -44,15 +48,16 @@ public class LegendBarEvent extends BaseBarEvent {
   List<Integer> choices=new ArrayList<Integer>();
   for(int i=0;i<CaptainRoster.NAMES.length;i++)if(i!=8&&LegendRecruitment.state(i).phase==LegendState.AVAILABLE&&CaptainRoster.barEligible(i)&&!LegendRecruitment.state(i).betrayed&&!LegendRecruitment.locked(i))choices.add(i);
   for(int i=0;i<CaptainRoster.NAMES.length;i++){LegendState d=LegendRecruitment.state(i);if(d.departed&&d.phase==LegendState.READY&&!d.betrayed)choices.add(i);}// captains who left your service can be met again
-  if(choices.isEmpty())return false;
+  if(choices.isEmpty()){logRoll(m,bucket(),0f,0,false,-1);return false;}
   // Seeded per bar and per month, so re-entering or reloading does not reroll the offer.
   long bucket=bucket();
   Random r=new Random(m.getId().hashCode()*7919L+bucket);
-  if(r.nextFloat()>=chance())return false;
+  float rolled=r.nextFloat();
+  if(rolled>=chance()){logRoll(m,bucket,rolled,choices.size(),false,-1);return false;}
   float total=0f;for(int i:choices)total+=weight(i);
   float roll=r.nextFloat()*total;
-  for(int i:choices){roll-=weight(i);if(roll<=0f){index=i;return true;}}
-  index=choices.get(choices.size()-1);return true;
+  for(int i:choices){roll-=weight(i);if(roll<=0f){index=i;logRoll(m,bucket,rolled,choices.size(),true,i);return true;}}
+  index=choices.get(choices.size()-1);logRoll(m,bucket,rolled,choices.size(),true,index);return true;
  }
  public void addPromptAndOption(InteractionDialogAPI d,Map<String,MemoryAPI> memory){if(!shouldShowAtMarket(d.getInteractionTarget().getMarket()))return;
   if(LegendRecruitment.state(index).departed){d.getTextPanel().addPara("A familiar figure sits alone at a corner table: "+CaptainRoster.NAMES[index]+", who once flew under your command. They look up as you come in.");d.getOptionPanel().addOption("Speak with "+CaptainRoster.NAMES[index],this);return;}
