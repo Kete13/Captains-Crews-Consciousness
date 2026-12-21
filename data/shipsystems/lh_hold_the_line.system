@@ -1,7 +1,0 @@
-{
-  "id": "lh_hold_the_line",
-  "type": "STAT_MOD",
-  "statsScript": "legendaryhulls.LegendSystems$Hold",
-  "aiScript": "legendaryhulls.SixSystemAI",
-  "aiType": "CUSTOM"
-}

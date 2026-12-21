@@ -1,7 +1,0 @@
-{
-  "_comment": "Heroes no longer spawn at random in fleets or as derelicts; they come only from recruitment missions.",
-  "barMissionEveryBars": 8,
-  "_barMissionEveryBars_comment": "Offer one new mission out of this many eligible bars on average; default 8 (12.5%). LunaLib setting overrides this fallback. Rolls are stable per market per month, with at most one accepted normal offer per market per month. Completed-mission follow-ups are always available.",
-  "debugMode": false,
-  "_debugMode_comment": "Shows the hero debug console in bars, including instant captain recruitment. Off by default. LunaLib overrides this fallback."
-}
