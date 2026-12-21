@@ -154,7 +154,26 @@ public final class HeroUpgrades implements EveryFrameScript {
         if(plan==null||member==null||member.isFighterWing()||member.isFlagship())return false;
         PersonAPI captain=member.getCaptain();
         if(captain!=null&&(captain.isPlayer()||captain.isAICore()))return false;
-        return HeroUpgradePlans.matchesDonor(plan.baseHull,member.getHullSpec().getHullId());
+        return DonorHulls.matches(plan.baseHull,member.getHullSpec().getHullId());
+    }
+    /**
+     * A faction or modded donor can have weapon slots or fighter bays the hero hull lacks. Whatever sat in them goes
+     * to the player's cargo instead of staying fitted to a slot that no longer exists.
+     */
+    static void returnOrphans(ShipVariantAPI variant,CampaignFleetAPI player) {
+        try {
+            com.fs.starfarer.api.combat.ShipHullSpecAPI spec=variant.getHullSpec();
+            for(String slot:new ArrayList<String>(variant.getNonBuiltInWeaponSlots())) {
+                if(spec.getWeaponSlotAPI(slot)!=null)continue;
+                String weapon=variant.getWeaponId(slot);variant.clearSlot(slot);
+                if(weapon!=null&&player!=null)player.getCargo().addWeapons(weapon,1);
+            }
+            for(int bay=spec.getFighterBays();bay<variant.getWings().size();bay++) {
+                String wing=variant.getWingId(bay);if(wing==null)continue;
+                variant.setWingId(bay,null);
+                if(player!=null)player.getCargo().addFighters(wing,1);
+            }
+        } catch(RuntimeException keep) { /* the handover itself still succeeds with the fit as it was */ }
     }
     public static List<FleetMemberAPI> donors(Record r) {
         List<FleetMemberAPI> out=new ArrayList<FleetMemberAPI>();
@@ -174,6 +193,7 @@ public final class HeroUpgrades implements EveryFrameScript {
         try {
             converted=old.clone();converted.setSource(VariantSource.REFIT);
             converted.setHullSpecAPI(Global.getSettings().getHullSpec(plan.hullId));
+            returnOrphans(converted,player);
             converted.setHullVariantId(plan.hullId+"_refit_"+UUID.randomUUID().toString());
             // MagicLib stores the selected stock livery in variant tags. Keeping
             // that selection would paint over the newly converted custom hull.

@@ -1,0 +1,2 @@
+hullId,baseHullId,mode,notes
+# Link or exclude hulls when a hero upgrade asks for a donor hull. hullId counts as a version of baseHullId (mode link, the default); mode exclude never accepts it.,,,

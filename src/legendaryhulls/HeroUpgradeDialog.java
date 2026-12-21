@@ -42,8 +42,8 @@ public class HeroUpgradeDialog implements InteractionDialogPlugin {
         }
         if(first) {
             line(HeroUpgradeText.reason(captain));
-            line("Find me a standard "+plan.baseHull+" hull and I'll take it in for conversion. I'll be away for thirty days. Keep my present ship; I only need the donor.");
-            dialog.getTextPanel().addPara("Cost: the selected vanilla ship and this captain's temporary absence. No credits. The donor's weapons, wings, hullmods, S-mods, D-mods and condition stay with that ship. Other captains and Command Crew remain with your fleet.");
+            line("Find me a standard "+plan.baseHull+" hull, or any faction or modded version of one, and I'll take it in for conversion. I'll be away for thirty days. Keep my present ship; I only need the donor.");
+            dialog.getTextPanel().addPara("Cost: the selected ship and this captain's temporary absence. No credits. The donor's weapons, wings, hullmods, S-mods, D-mods and condition stay with that ship. Other captains and Command Crew remain with your fleet.");
         }
         if(selected!=null) {
             FleetMemberAPI ship=HeroUpgrades.member(selected);
