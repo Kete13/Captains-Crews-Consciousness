@@ -5,7 +5,7 @@ import java.util.*;
  * <ul>
  * <li>A clip may start while the last one has {@link #OVERLAP} seconds or less left.</li>
  * <li>Otherwise a line is dropped (its text still shows), except that deployment and victory lines wait in a short
- * queue, spoken in random order, and all finished within {@link #QUEUE_SPAN} seconds of being called or dropped. A low-hull line ignores all of this: it always plays at once, over anything else, and is played louder.</li>
+ * queue, spoken in random order, and all finished within {@link #QUEUE_SPAN} seconds of being called or dropped. A low-hull line ignores all of this: it always plays at once, over anything else, and is played louder. A death line also plays at once, over anything else, at the normal volume.</li>
  * </ul>
  * Times are seconds on any steadily increasing clock the caller supplies.
  */
@@ -35,6 +35,7 @@ public final class VoiceChannel {
  /** A line wants to be heard. {@code event} is one of {@link VoiceApi#EVENTS}. */
  public void request(String sound,String event,float now){
   if("low".equals(event)){play(sound,true,now);return;}
+  if("death".equals(event)){play(sound,false,now);return;}
   if("deploy".equals(event)||"victory".equals(event)){
    // Held for a moment so every captain's line arrives, then spoken in random order.
    if(queue.size()<QUEUE_MAX)queue.add(new Queued(sound,now+GATHER,now+QUEUE_SPAN));
