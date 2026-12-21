@@ -81,8 +81,21 @@ public final class HeroUpgradePlans {
     public static boolean prerequisites(int captain,int chenStage,int mercerStage) {
         return captain!=29 || chenStage>=2 && mercerStage>=2;
     }
-    /** Accept stock hulls and their generated damaged form, never skins/hero hulls. */
+    /** The stock hull or its generated damaged form only: the rule before hull families. */
     public static boolean matchesDonor(String required,String actual) {
-        return required!=null && (required.equals(actual) || (required+"_default_D").equals(actual));
+        return matchesDonor(required,actual,null);
+    }
+    /**
+     * The requested hull, its damaged form, or any other member of its family (faction and pirate versions,
+     * modded copies such as "Eradicator (HV)"), never one of this mod's hero hulls.
+     * @param families the loaded hull families, or null to accept the exact hull only
+     */
+    public static boolean matchesDonor(String required,String actual,HullFamilies families) {
+        if(required==null||actual==null)return false;
+        if(required.equals(actual)||(required+"_default_D").equals(actual))return true;
+        if(families==null||DonorHulls.ours(actual))return false;
+        String hull=actual.endsWith("_default_D")?actual.substring(0,actual.length()-10):actual;
+        String wanted=families.root(required);
+        return wanted!=null&&wanted.equals(families.root(hull));
     }
 }

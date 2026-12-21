@@ -26,7 +26,7 @@ public class HeroUpgradeIntel extends BaseIntelPlugin implements CrewIntelConten
         if(r.phase==HeroUpgradeProgress.DONE)return "All planned upgrades complete.";
         if(r.phase==HeroUpgradeProgress.REFIT)return "Captain away: "+Math.max(0,(int)Math.ceil(30-r.refitDays))+" days until refit completion.";
         if(r.phase==HeroUpgradeProgress.READY)return HeroUpgrades.market(r)==null?"Refit complete; waiting for a safe rendezvous market.":"Ready to return: meet at "+HeroUpgrades.market(r).getName()+".";
-        if(r.phase==HeroUpgradeProgress.REQUEST)return "Obtain a standard "+plan.baseHull+" for "+plan.shipName+". Contact the captain to hand it over.";
+        if(r.phase==HeroUpgradeProgress.REQUEST)return "Obtain a "+plan.baseHull+" (or a faction or modded version) for "+plan.shipName+". Contact the captain to hand it over.";
         return "Serving together before the next upgrade request.";
     }
     public void createIntelInfo(TooltipMakerAPI t,ListInfoMode mode){t.addPara(getName(),0);t.addPara(status(),5);}
@@ -42,7 +42,7 @@ public class HeroUpgradeIntel extends BaseIntelPlugin implements CrewIntelConten
         talking=false;
         t.addSectionHeading("Ship upgrade",Alignment.MID,5);t.addPara(status(),5);
         if(plan!=null) {
-            t.addPara("Requested donor: standard vanilla "+plan.baseHull+". New ship: "+plan.shipName+".",8);
+            t.addPara("Requested donor: a standard "+plan.baseHull+", or any faction or modded version of it. New ship: "+plan.shipName+".",8);
             t.addPara("No credit fee. Only the selected donor ship and this captain leave. Your original hero ship, other captains and Command Crew remain in your fleet. The donor's complete fitting, hullmods and condition are retained.",8);
         }
         if(r.phase==HeroUpgradeProgress.REQUEST) {
@@ -66,7 +66,7 @@ public class HeroUpgradeIntel extends BaseIntelPlugin implements CrewIntelConten
             else t.addPara("Travel to the marked rendezvous before collecting the captain and ship. There is no deadline.",8);
         } else {
             t.addPara(HeroUpgradeText.reason(captain),8);
-            t.addPara("Find me a standard "+plan.baseHull+" and I'll take it in for conversion into "+plan.shipName+". I'll be away for thirty days. Keep my present ship.",8);
+            t.addPara("Find me a standard "+plan.baseHull+", or any faction or modded version of one, and I'll take it in for conversion into "+plan.shipName+". I'll be away for thirty days. Keep my present ship.",8);
             t.addPara("No credits are charged. The selected donor's fitting, S-mods, D-mods and condition stay with it. Other officers and Command Crew remain in your fleet.",8);
             FleetMemberAPI selected=HeroUpgrades.member(selectedDonor);
             if(selectedDonor!=null&&!HeroUpgrades.donor(plan,selected))selectedDonor=null;

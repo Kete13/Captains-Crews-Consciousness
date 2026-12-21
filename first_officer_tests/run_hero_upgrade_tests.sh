@@ -8,13 +8,15 @@ trap 'rm -rf "$test_classes"' EXIT HUP INT TERM
 cp="jars/HeroHulls.jar:$LUNALIB_JAR"
 for dependency in "$STARSECTOR_CORE"/*.jar; do cp="$cp:$dependency"; done
 javac -implicit:none -sourcepath '' -Xlint:-options -source 8 -target 8 -cp "$cp" -d "$test_classes" \
- src/legendaryhulls/HeroUpgrade*.java src/legendaryhulls/LegendRecruitment.java \
+ src/legendaryhulls/HeroUpgrade*.java src/legendaryhulls/DonorHulls.java src/legendaryhulls/HullFamilies.java src/legendaryhulls/LegendRecruitment.java \
  src/legendaryhulls/HeroPlugin.java src/legendaryhulls/HeroCampaign.java \
  src/kete/fo/CrewIntelView.java src/kete/fo/CrewBoard.java \
  first_officer_tests/HeroUpgradeProgressTests.java \
+ first_officer_tests/DonorHullTests.java \
  first_officer_tests/HeroUpgradeMissionTests.java \
  first_officer_tests/HeroUpgradeIntelTests.java \
  first_officer_tests/HeroUpgradeSaveTests.java
+java -cp "$test_classes:$cp" legendaryhulls.DonorHullTests
 java -cp "$test_classes:$cp" legendaryhulls.HeroUpgradeProgressTests
 java -cp "$test_classes:$cp" legendaryhulls.HeroUpgradeMissionTests
 java -cp "$test_classes:$cp" legendaryhulls.HeroUpgradeIntelTests
