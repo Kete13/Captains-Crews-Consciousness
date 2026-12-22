@@ -6,7 +6,7 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI;
 import java.util.*;
 public class Link extends BaseHullMod {
  public void applyEffectsBeforeShipCreation(ShipAPI.HullSize size,MutableShipStatsAPI stats,String id){
- try{DossierEffects.clear(stats);NamedCrewEffects.clear(stats);Role.clear(stats);Trait.clear(stats);FleetSupport.clear(stats);AiSub.clear(stats);if(!Plugin.fleetReady())return;for(Plugin.Officer o:Plugin.active(stats.getFleetMember())){o.role.applyScaled(stats,size,Affinity.factor(o,stats,size)*Familiarity.factor(o,stats.getFleetMember()));Trait.apply(o,stats);}FleetSupport.apply(stats,size);NamedCrewEffects.apply(stats);DossierEffects.apply(stats);AiSub.apply(stats,size);
+ try{DossierEffects.clear(stats);NamedCrewEffects.clear(stats);Role.clear(stats);Trait.clear(stats);FleetSupport.clear(stats);AiSub.clear(stats);HullAffinity.clear(stats);if(!Plugin.fleetReady())return;for(Plugin.Officer o:Plugin.active(stats.getFleetMember())){o.role.applyScaled(stats,size,Affinity.factor(o,stats,size)*Familiarity.factor(o,stats.getFleetMember()));Trait.apply(o,stats);}FleetSupport.apply(stats,size);NamedCrewEffects.apply(stats);DossierEffects.apply(stats);AiSub.apply(stats,size);HullAffinity.applyTo(stats);
  }catch(Throwable lhFail){Safe.fail("Link.applyEffectsBeforeShipCreation:8",lhFail);}
 }
  public void applyEffectsAfterShipCreation(ShipAPI ship,String id){

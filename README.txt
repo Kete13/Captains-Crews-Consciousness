@@ -61,14 +61,22 @@ Fleet Command
 AI personalities (in development)
 - Defeated AI captains can drop a Neural Network Matrix holding their personality,
   one per portrait.
-- Each personality has two favourite hulls, one small and one large. You are told in
-  three places: the choice screen lists them ("Favourites: ..."), the AI personalities
-  tab and the crew board show each one with its days of service (out of 90) and bonus,
-  and a message appears when one is earned.
-- To earn a favourite: serve on that hull with all three subroutines developed (90 days).
-  The ship then gets the hull's bonus, a gold marker on the fleet screen and a matching
-  paintjob (unless you picked a finish yourself; the bonus is kept either way).
-- The full list of favourites is in documentation/CCC-Hull-Affinity.csv.
+- Each personality prefers one class of ship: frigate, destroyer, cruiser, capital ship,
+  carrier or phase ship. Any ship of that class counts, modded ships included. The first
+  four come from the hull size; carrier and phase ship come from the game's own flags,
+  so a phase cruiser is both. You are told in three places: the choice screen ("Favourite
+  ship class: ..."), the AI personalities tab and the crew board (the class, then the
+  bonus once it is earned), and a message appears when the attachment is complete.
+- To earn it: develop all three subroutines, then serve in a ship of that class. After
+  30 to 60 days of service (each personality has its own fixed length; both limits are
+  LunaLib settings) the personality is attuned for good, like an officer skill. It
+  keeps the bonus on any ship of its class it later commands: frigate +10% maximum speed,
+  destroyer +15% weapon turn rate, cruiser +8% flux dissipation, capital ship -20% EMP
+  damage taken, carrier -15% fighter replacement time, phase ship -15% phase cloak
+  cooldown. The ship also gets a gold marker on the fleet screen, and a matching paintjob
+  when it is one of the eight painted hulls (unless you picked a finish yourself; the
+  bonus is kept either way).
+- The full list of favourite classes is in documentation/CCC-Hull-Affinity.csv.
 
 Intel and settings
 - Command Crew Intel tabs: Fleet & crew, Officer roster, Missions and AI personalities.
