@@ -10,18 +10,21 @@ import com.fs.starfarer.api.combat.ShipAPI;
  */
 public final class VoiceApi {
  /** Bumped when these signatures change. */
- public static final int VERSION=3;
+ public static final int VERSION=4;
  /** Event names, in the order of {@link CaptainChatter}'s DEPLOY..DEATH constants. */
  public static final String[] EVENTS={"deploy","kill","bigkill","hurt","low","overload","allylost","victory","death"};
- /** Kinds of line. CHATTER lines come from {@code CaptainChatter.LINES} and have an id; radio lines do not. */
+ /** Kinds of line. CHATTER lines come from {@code CaptainChatter.LINES}, or from AI personality chatter (captain -1, id {@code ai_<look>.<set>.<trigger>.<n>}), and have an id; radio lines do not. */
  public static final String CHATTER="chatter",RADIO_CALL="radio_call",RADIO_REPLY="radio_reply";
  /** One spoken line. {@code id} and {@code variant} are set for CHATTER and are null and -1 for radio lines, which vary with the story stage: match those by exact text. */
  public static final class Line {
   public final String id,kind,event,text;public final int captain,variant;public final ShipAPI ship;
   /** False when several captains reacted to the same wreck and another is voiced for it, or this line has no recording: show its text, but a voice mod should stay quiet. */
   public final boolean primary;
+  /** Playback pitch, which also sets speed: 1 for captains; AI cores are lower or higher by tier. */
+  public final float pitch;
   Line(String id,String kind,int captain,String event,int variant,String text,ShipAPI ship){this(id,kind,captain,event,variant,text,ship,true);}
-  Line(String id,String kind,int captain,String event,int variant,String text,ShipAPI ship,boolean primary){this.id=id;this.kind=kind;this.captain=captain;this.event=event;this.variant=variant;this.text=text;this.ship=ship;this.primary=primary;}
+  Line(String id,String kind,int captain,String event,int variant,String text,ShipAPI ship,boolean primary){this(id,kind,captain,event,variant,text,ship,primary,1f);}
+  Line(String id,String kind,int captain,String event,int variant,String text,ShipAPI ship,boolean primary,float pitch){this.id=id;this.kind=kind;this.captain=captain;this.event=event;this.variant=variant;this.text=text;this.ship=ship;this.primary=primary;this.pitch=pitch;}
   /** The side the speaking ship fights for: 0 is the player's side. */
   public int owner(){return ship==null?-1:ship.getOwner();}
  }
@@ -43,6 +46,11 @@ public final class VoiceApi {
   if(captain<0||captain>=CaptainRoster.NAMES.length||event<0||event>=EVENTS.length)return;
   if(variant>=0)fire(new Line(lineId(captain,event,variant),CHATTER,captain,EVENTS[event],variant,text,ship,primary));
   else fire(new Line(null,RADIO_CALL,captain,EVENTS[event],-1,text,ship));
+ }
+ /** An AI personality's chatter line. {@code event} is one of {@link #EVENTS}, for the speaking channel. */
+ public static void aiChatter(ShipAPI ship,String id,String event,String text,float pitch){
+  if(id==null||event==null)return;
+  fire(new Line(id,CHATTER,-1,event,-1,text,ship,true,pitch));
  }
  static void radioReply(ShipAPI ship,int captain,String text){
   if(captain<0||captain>=CaptainRoster.NAMES.length)return;

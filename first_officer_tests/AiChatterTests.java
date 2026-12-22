@@ -33,17 +33,18 @@ public class AiChatterTests extends AiPersonalityTests {
 
  static void data()throws Exception{
   load();
-  ok(AiChatter.voices.keySet().containsAll(Arrays.asList("edge","ledger","neutral"))&&AiChatter.voices.size()==3,"three voices: clipped, measured, neutral");
+  ok(AiChatter.voices.keySet().containsAll(Arrays.asList(AiVariety.TEMPERAMENTS))&&AiChatter.voices.size()==4,"one line set per temperament");
   for(String v:AiChatter.voices.keySet())for(String t:AiChatter.TRIGGERS)ok(AiChatter.voices.get(v).get(t).size()>=5,"voice "+v+" has at least five lines for "+t);
   Set<String> all=new HashSet<String>();for(Map<String,List<String>> b:AiChatter.voices.values())for(List<String> l:b.values())for(String line:l){ok(all.add(line)||true,"x");ok(line.length()<=60&&!line.isEmpty(),"short line: "+line);}
   ok(AiChatter.traits.size()==8,"eight flavour traits");
   for(AiChatter.Trait t:AiChatter.traits.values()){ok(t.name!=null&&t.text!=null&&!t.quirks.isEmpty(),"trait "+t.id+" is complete");for(List<String> l:t.quirks.values())for(String line:l)ok(line.length()<=60,"short quirk: "+line);}
-  ok("edge".equals(AiChatter.voiceFor("gamma_core","reckless"))&&"edge".equals(AiChatter.voiceFor("beta_core","aggressive"))&&"ledger".equals(AiChatter.voiceFor("alpha_core","cautious"))&&"ledger".equals(AiChatter.voiceFor("omega_core","steady")),"vanilla cores speak by temperament");
-  ok("ledger".equals(AiChatter.voiceFor("gamma_core","timid")),"a stored timid temperament reads as cautious");
-  ok("neutral".equals(AiChatter.voiceFor("rat_chronos_core","reckless"))&&"neutral".equals(AiChatter.voiceFor("tahlan_daemoncore","steady"))&&"neutral".equals(AiChatter.voiceFor(null,"steady"))&&"neutral".equals(AiChatter.voiceFor("gamma_core",null)),"modded or unknown cores and unknown temperaments use the neutral voice");
+  ok("reckless".equals(AiChatter.voiceFor("gamma_core","reckless"))&&"aggressive".equals(AiChatter.voiceFor("beta_core","aggressive"))&&"cautious".equals(AiChatter.voiceFor("alpha_core","cautious"))&&"steady".equals(AiChatter.voiceFor("omega_core","steady")),"vanilla cores speak by temperament");
+  ok("cautious".equals(AiChatter.voiceFor("gamma_core","timid")),"a stored timid temperament reads as cautious");
+  ok("reckless".equals(AiChatter.voiceFor("rat_chronos_core","reckless"))&&"steady".equals(AiChatter.voiceFor("tahlan_daemoncore","steady"))&&"steady".equals(AiChatter.voiceFor(null,"steady")),"modded and unknown cores speak by temperament too");
+  ok("steady".equals(AiChatter.voiceFor("gamma_core",null))&&"steady".equals(AiChatter.voiceFor("gamma_core","whimsical")),"an unknown temperament uses the neutral set (steady)");
   // A broken file switches chatter and traits off, nothing else.
   String real=read(AiChatter.CONFIG);
-  org.json.JSONObject bad=new org.json.JSONObject(real);bad.getJSONObject("voices").getJSONObject("edge").getJSONObject("banks").put("victory",new org.json.JSONArray());final String empty=bad.toString();
+  org.json.JSONObject bad=new org.json.JSONObject(real);bad.getJSONObject("voices").getJSONObject("reckless").getJSONObject("banks").put("victory",new org.json.JSONArray());final String empty=bad.toString();
   Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("loadJSON")?AiVarietyTests.json(empty):null));AiChatter.load();ok(AiChatter.voices.isEmpty()&&AiChatter.traits.isEmpty(),"an empty bank disables chatter and traits");
   org.json.JSONObject bad2=new org.json.JSONObject(real);bad2.getJSONObject("temperamentVoices").put("reckless","nobody");final String unknown=bad2.toString();
   Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("loadJSON")?AiVarietyTests.json(unknown):null));AiChatter.load();ok(AiChatter.voices.isEmpty(),"a temperament mapped to an unknown voice is rejected");
@@ -51,7 +52,7 @@ public class AiChatterTests extends AiPersonalityTests {
   Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("loadJSON")?AiVarietyTests.json(missing):null));AiChatter.load();ok(AiChatter.voices.isEmpty(),"every temperament needs a voice");
   org.json.JSONObject bad4=new org.json.JSONObject(real);bad4.getJSONObject("traits").getJSONObject("dry").getJSONObject("quirks").put("dancing",new org.json.JSONArray().put("x"));final String trigger=bad4.toString();
   Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("loadJSON")?AiVarietyTests.json(trigger):null));AiChatter.load();ok(AiChatter.voices.isEmpty(),"a quirk for an unknown trigger is rejected");
-  Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("loadJSON")?AiVarietyTests.json("{"+"\"voices\":{}}"):null));AiChatter.load();ok(AiChatter.voices.isEmpty()&&AiChatter.pickTraits("x").isEmpty()&&"neutral".equals(AiChatter.voiceFor("gamma_core","reckless")),"with chatter off everything degrades quietly");
+  Global.setSettings(proxy(SettingsAPI.class,(n,t,a)->n.equals("loadJSON")?AiVarietyTests.json("{"+"\"voices\":{}}"):null));AiChatter.load();ok(AiChatter.voices.isEmpty()&&AiChatter.pickTraits("x").isEmpty()&&"steady".equals(AiChatter.voiceFor("gamma_core","reckless")),"with chatter off everything degrades quietly");
  }
 
  static void traits()throws Exception{
@@ -76,33 +77,33 @@ public class AiChatterTests extends AiPersonalityTests {
  static void brain()throws Exception{
   load();
   AiChatter.Brain b=new AiChatter.Brain(AiChatter.Limits.of(AiChatter.NORMAL),new Random(1));
-  String first=b.say(10f,"p1","edge","engage",null);ok(first!=null&&AiChatter.voices.get("edge").get("engage").contains(first),"a line from the voice's bank for that trigger");
-  ok(b.say(12f,"p2","ledger","engage",null)==null,"overall cooldown: nobody else within 6 s");
-  ok(b.say(17f,"p2","ledger","engage",null)!=null,"another personality may speak after 6 s");
-  ok(b.say(25f,"p1","edge","damage",null)==null,"per-personality cooldown: 25 s");
-  ok(b.say(36f,"p1","edge","damage",null)!=null,"the same personality speaks again after 25 s");
-  ok(b.say(100f,"p3","nobody","engage",null)==null&&b.say(100f,"p3","edge","dancing",null)==null,"an unknown voice or trigger says nothing");
+  String first=b.say(10f,"p1","reckless","engage",null);ok(first!=null&&AiChatter.voices.get("reckless").get("engage").contains(first),"a line from the voice's bank for that trigger");
+  ok(b.say(12f,"p2","cautious","engage",null)==null,"overall cooldown: nobody else within 6 s");
+  ok(b.say(17f,"p2","cautious","engage",null)!=null,"another personality may speak after 6 s");
+  ok(b.say(25f,"p1","reckless","damage",null)==null,"per-personality cooldown: 25 s");
+  ok(b.say(36f,"p1","reckless","damage",null)!=null,"the same personality speaks again after 25 s");
+  ok(b.say(100f,"p3","nobody","engage",null)==null&&b.say(100f,"p3","reckless","dancing",null)==null,"an unknown voice or trigger says nothing");
   ok(b.said()==3,"three lines so far");
   // Battle cap: 12 normal.
   b=new AiChatter.Brain(AiChatter.Limits.of(AiChatter.NORMAL),new Random(2));int n=0;float t=0;
-  for(int i=0;i<200;i++){t+=30f;if(b.say(t,"p"+(i%5),"neutral",AiChatter.TRIGGERS[i%7],null)!=null)n++;}
+  for(int i=0;i<200;i++){t+=30f;if(b.say(t,"p"+(i%5),"steady",AiChatter.TRIGGERS[i%7],null)!=null)n++;}
   ok(n==12&&b.said()==12,"at most twelve lines a battle (normal): "+n);
   b=new AiChatter.Brain(AiChatter.Limits.of(AiChatter.SPARSE),new Random(3));n=0;t=0;
-  for(int i=0;i<200;i++){t+=45f;if(b.say(t,"p"+(i%5),"neutral",AiChatter.TRIGGERS[i%7],null)!=null)n++;}
+  for(int i=0;i<200;i++){t+=45f;if(b.say(t,"p"+(i%5),"steady",AiChatter.TRIGGERS[i%7],null)!=null)n++;}
   ok(n==6,"sparse allows six lines: "+n);
   AiChatter.Limits sparse=AiChatter.Limits.of(AiChatter.SPARSE),normal=AiChatter.Limits.of(AiChatter.NORMAL);
   ok(sparse.overall>normal.overall&&sparse.perPersonality>normal.perPersonality&&sparse.perBattle<normal.perBattle,"sparse is quieter than normal on every limit");
-  b=new AiChatter.Brain(sparse,new Random(4));ok(b.say(0f,"p1","edge","engage",null)!=null&&b.say(9f,"p2","edge","engage",null)==null&&b.say(10.5f,"p2","edge","engage",null)!=null,"sparse overall cooldown is 10 s");
+  b=new AiChatter.Brain(sparse,new Random(4));ok(b.say(0f,"p1","reckless","engage",null)!=null&&b.say(9f,"p2","reckless","engage",null)==null&&b.say(10.5f,"p2","reckless","engage",null)!=null,"sparse overall cooldown is 10 s");
   // Never the same line twice for a personality in one battle.
   b=new AiChatter.Brain(normal,new Random(5));Set<String> lines=new HashSet<String>();t=0;int tries=0;
-  while(tries++<60){t+=100f;String line=b.say(t,"solo","edge","victory",null);if(line==null){continue;}ok(lines.add(line),"line not repeated: "+line);}
+  while(tries++<60){t+=100f;String line=b.say(t,"solo","reckless","victory",null);if(line==null){continue;}ok(lines.add(line),"line not repeated: "+line);}
   ok(lines.size()==5||lines.size()==12,"the personality uses its five victory lines, then falls silent for that trigger: "+lines.size());
   // Quirks: used some of the time, once each, and only for the personality's traits.
   b=new AiChatter.Brain(new AiChatter.Limits(0f,0f,10000,.5f),new Random(6));List<String> dry=Arrays.asList("dry");Set<String> quirks=new HashSet<String>(AiChatter.traits.get("dry").quirks.get("victory"));int quirk=0,plain=0;
-  for(int i=0;i<40;i++){String line=b.say(i,"q"+i,"ledger","victory",dry);if(line==null)continue;if(quirks.contains(line))quirk++;else plain++;}
+  for(int i=0;i<40;i++){String line=b.say(i,"q"+i,"cautious","victory",dry);if(line==null)continue;if(quirks.contains(line))quirk++;else plain++;}
   ok(quirk>5&&plain>5,"a quirk line replaces a bank line some of the time: "+quirk+"/"+plain);
-  b=new AiChatter.Brain(new AiChatter.Limits(0f,0f,10000,1f),new Random(7));String q1=b.say(1f,"z","ledger","victory",dry);String q2=b.say(2f,"z","ledger","victory",dry);ok(quirks.contains(q1)&&(q2==null||!q2.equals(q1)),"a quirk is used once per battle");
-  b=new AiChatter.Brain(new AiChatter.Limits(0f,0f,10000,1f),new Random(8));String noQuirk=b.say(1f,"z","ledger","overload",Arrays.asList("curious"));ok(noQuirk!=null,"a trigger the trait has no quirk for falls back to the bank");
+  b=new AiChatter.Brain(new AiChatter.Limits(0f,0f,10000,1f),new Random(7));String q1=b.say(1f,"z","cautious","victory",dry);String q2=b.say(2f,"z","cautious","victory",dry);ok(quirks.contains(q1)&&(q2==null||!q2.equals(q1)),"a quirk is used once per battle");
+  b=new AiChatter.Brain(new AiChatter.Limits(0f,0f,10000,1f),new Random(8));String noQuirk=b.say(1f,"z","cautious","overload",Arrays.asList("curious"));ok(noQuirk!=null,"a trigger the trait has no quirk for falls back to the bank");
  }
 
  static void battle()throws Exception{
@@ -145,19 +146,49 @@ public class AiChatterTests extends AiPersonalityTests {
   // Victory once enemies are gone.
   f1.owner=0;f2.fighter=false;f1.hull=1f;f1.retreating=false;f2.overloaded=false;AiChatter.Plugin win=new AiChatter.Plugin(AiChatter.Limits.of(AiChatter.NORMAL));said.clear();
   win.scan(engine,3f);foe.hulk=false;win.fought=true;big.hulk=true;foe.hulk=true;foe2.hulk=true;win.scan(engine,60f);if(!win.won)win.scan(engine,70f);
-  boolean victory=false;for(String[] l:said)for(String line:AiChatter.voices.get("edge").get("victory"))if(l[1].equals(line))victory=true;for(String[] l:said)for(String line:AiChatter.voices.get("ledger").get("victory"))if(l[1].equals(line))victory=true;for(String[] l:said)for(AiChatter.Trait tr:AiChatter.traits.values()){List<String> qs=tr.quirks.get("victory");if(qs!=null&&qs.contains(l[1]))victory=true;}
+  boolean victory=false;for(String[] l:said)for(String line:AiChatter.voices.get("reckless").get("victory"))if(l[1].equals(line))victory=true;for(String[] l:said)for(String line:AiChatter.voices.get("cautious").get("victory"))if(l[1].equals(line))victory=true;for(String[] l:said)for(AiChatter.Trait tr:AiChatter.traits.values()){List<String> qs=tr.quirks.get("victory");if(qs!=null&&qs.contains(l[1]))victory=true;}
   ok(win.won&&victory,"victory is announced once the enemy is gone: won="+win.won+" said="+Arrays.deepToString(said.toArray()));
   // Voices follow temperament.
-  boolean edgeInEdge=false;for(String[] l:said)if(l[0].equals("Edge")){for(List<String> bank:AiChatter.voices.get("edge").values())if(bank.contains(l[1]))edgeInEdge=true;}
-  ok(edgeInEdge||said.stream().noneMatch(l->l[0].equals("Edge")),"a reckless personality speaks in the clipped voice");
+  boolean edgeInEdge=false;for(String[] l:said)if(l[0].equals("Edge")){for(List<String> bank:AiChatter.voices.get("reckless").values())if(bank.contains(l[1]))edgeInEdge=true;}
+  ok(edgeInEdge||said.stream().noneMatch(l->l[0].equals("Edge")),"a reckless personality speaks from the reckless set");
   // The hook.
   String hero=read("src/legendaryhulls/HeroPlugin.java");ok(hero.contains("kete.fo.AiChatter.ensure();return kete.fo.AiVariety.pickShipAI")&&hero.contains("kete.fo.AiChatter.load()"),"loaded at start-up and started when ships are created");
   String luna=read("data/config/LunaSettings.csv");ok(luna.contains("kete_aipc_mode,AI personality chatter,Int,0,"),"the setting exists and defaults to off");
   Global.setCombatEngine(null);
  }
 
+ /** The voice pack hook: every line has an id in its portrait's look, pitched by core tier, sent as a chatter line. */
+ static void voiced()throws Exception{
+  load();
+  ok(AiChatter.lookOf.size()==488,"every AI core portrait has a look: "+AiChatter.lookOf.size());
+  Set<String> looks=new HashSet<String>(AiChatter.lookOf.values());ok(looks.equals(new HashSet<String>(Arrays.asList("female","male","robotic","animalistic","other"))),"five looks: "+looks);
+  ok("robotic".equals(AiChatter.lookFor(null))&&"robotic".equals(AiChatter.lookFor("graphics/portraits/nobody.png")),"a portrait with no look is voiced as robotic");
+  ok("female".equals(AiChatter.lookFor("graphics/portraits/omega_core/omega_01_female_steady.png")),"a portrait's look comes from the looks file");
+  ok(AiChatter.pitchFor("gamma_core")<AiChatter.pitchFor("beta_core")&&AiChatter.pitchFor("beta_core")<AiChatter.pitchFor("alpha_core")&&AiChatter.pitchFor("alpha_core")<AiChatter.pitchFor("omega_core"),"pitch rises with core tier");
+  ok(AiChatter.pitchFor("gamma_core")>=AiChatter.PITCH_MIN&&AiChatter.pitchFor("omega_core")<=AiChatter.PITCH_MAX&&AiChatter.pitchFor("rat_chronos_core")==AiChatter.defaultPitch&&AiChatter.pitchFor(null)==AiChatter.defaultPitch,"pitch stays within its limits; modded cores use the default");
+  ok(AiChatter.clampPitch(2f)==AiChatter.PITCH_MAX&&AiChatter.clampPitch(.1f)==AiChatter.PITCH_MIN,"pitch is capped both ways");
+  String first=AiChatter.voices.get("reckless").get("engage").get(0);
+  ok("ai_female.reckless.engage.0".equals(AiChatter.voiceId("female","reckless",first)),"a set line's id: look, set, trigger, place");
+  String quirk=AiChatter.traits.get("dry").quirks.get("victory").get(0);
+  ok("ai_other.quirk_dry.victory.0".equals(AiChatter.voiceId("other","steady",quirk)),"a quirk's id names its trait");
+  ok(AiChatter.voiceId("male","reckless","Not a real line.")==null,"a line not in the data has no id");
+  Set<String> ids=new HashSet<String>();int n=0;
+  for(String v:AiChatter.voices.keySet())for(String t:AiChatter.TRIGGERS)for(String l:AiChatter.voices.get(v).get(t)){n++;ids.add(AiChatter.voiceId("male",v,l));}
+  for(AiChatter.Trait t:AiChatter.traits.values())for(List<String> l:t.quirks.values())for(String q:l){n++;ids.add(AiChatter.voiceId("male","steady",q));}
+  ok(n==234&&ids.size()==234&&!ids.contains(null),"234 lines, each with its own id: "+ids.size());
+  for(String t:AiChatter.TRIGGERS)ok(Arrays.asList(legendaryhulls.VoiceApi.EVENTS).contains(AiChatter.EVENT_OF.get(t))||"retreat".equals(AiChatter.EVENT_OF.get(t)),"trigger "+t+" maps to a channel event");
+  // The line reaches a voice listener with its id and pitch.
+  final List<legendaryhulls.VoiceApi.Line> heard=new ArrayList<legendaryhulls.VoiceApi.Line>();legendaryhulls.VoiceApi.Listener ear=heard::add;legendaryhulls.VoiceApi.register(ear);
+  try{
+   AiPersonality.Person p=make("gamma_core","Echo",gp(3),"reckless");
+   AiChatter.voice(null,p,"reckless","engage",first);
+   ok(heard.size()==1&&heard.get(0).id.equals("ai_"+AiChatter.lookFor(p.portrait)+".reckless.engage.0")&&legendaryhulls.VoiceApi.CHATTER.equals(heard.get(0).kind)&&"deploy".equals(heard.get(0).event)&&heard.get(0).pitch==AiChatter.pitchFor("gamma_core")&&heard.get(0).captain==-1,"the voice pack hears the line, its look, event and pitch");
+   AiChatter.voice(null,p,"reckless","engage","Not a real line.");ok(heard.size()==1,"a line with no id is not sent");
+  }finally{legendaryhulls.VoiceApi.unregister(ear);}
+ }
+
  public static void main(String[] args)throws Exception{
-  init();data();traits();brain();battle();
+  init();data();traits();brain();battle();voiced();
   System.out.println("PASS: "+checks+" ai chatter checks");
  }
 }

@@ -10,13 +10,30 @@ public class VoiceChannelTests {
         public boolean isPlaying(){return !stopped&&now<start+length;}
         public void stop(){stopped=true;}
     }
-    static final class Rig implements VoiceChannel.Out{
+    static class Rig implements VoiceChannel.Out{
         final List<Clip> played=new ArrayList<Clip>();final List<Boolean> loud=new ArrayList<Boolean>();float now;final Map<String,Float> lengths=new HashMap<String,Float>();
         public VoiceChannel.Handle play(String sound,boolean isLoud){loud.add(isLoud);Float l=lengths.get(sound);Clip c=new Clip(sound,now,l==null?3f:l);played.add(c);return c;}
         void at(float t){now=t;for(Clip c:played)c.now=t;}
         List<String> ids(){List<String> r=new ArrayList<String>();for(Clip c:played)r.add(c.id);return r;}
     }
+    /** Pitch: passed through for AI cores, and a lower pitch keeps the channel busy for longer. */
+    static void pitch(){
+        final List<Float> pitches=new ArrayList<Float>();
+        Rig r=new Rig(){public VoiceChannel.Handle play(String sound,boolean isLoud,float p){pitches.add(p);return play(sound,isLoud);}};
+        r.lengths.put("slow",2f);r.lengths.put("next",2f);
+        VoiceChannel ch=new VoiceChannel(r,r.lengths);
+        r.at(0);ch.request("slow","kill",0,.8f);
+        check(pitches.equals(Arrays.asList(.8f)),"the pitch reaches the player");
+        // 2 s at 0.8 lasts 2.5 s, so the channel is busy until 1.5 s (one second of overlap).
+        r.at(1.2f);ch.request("next","kill",1.2f);
+        check(r.ids().size()==1,"a slower clip keeps the channel busy longer");
+        r.at(1.6f);ch.request("next","kill",1.6f);
+        check(r.ids().size()==2&&pitches.size()==1,"then the next plays, at normal pitch through the old call");
+        r.at(9f);ch.request("next","kill",9f,0f);
+        check(r.ids().size()==3&&pitches.size()==1,"a bad pitch is treated as normal");
+    }
     public static void main(String[] args){
+        pitch();
         // A free channel plays the line.
         Rig r=new Rig();r.lengths.put("a",3f);r.lengths.put("b",3f);r.lengths.put("c",3f);
         VoiceChannel ch=new VoiceChannel(r,r.lengths);

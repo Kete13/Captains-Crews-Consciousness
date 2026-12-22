@@ -48,8 +48,9 @@ public final class VoicePlayback implements VoiceApi.Listener {
   if(channel==null||engine!=channelEngine){
    if(channel!=null)channel.clear();
    channelEngine=engine;
-   channel=new VoiceChannel(new VoiceChannel.Out(){public VoiceChannel.Handle play(String sound,boolean loud){
-    final SoundAPI s=Global.getSoundPlayer().playUISound(sound,1f,volume()*(loud?1f:NORMAL_GAIN));
+   channel=new VoiceChannel(new VoiceChannel.Out(){public VoiceChannel.Handle play(String sound,boolean loud){return play(sound,loud,1f);}
+    public VoiceChannel.Handle play(String sound,boolean loud,float pitch){
+    final SoundAPI s=Global.getSoundPlayer().playUISound(sound,pitch,volume()*(loud?1f:NORMAL_GAIN));
     if(s==null)return null;
     return new VoiceChannel.Handle(){public boolean isPlaying(){return s.isPlaying();}public void stop(){s.stop();}};
    }},lengths);
@@ -74,6 +75,6 @@ public final class VoicePlayback implements VoiceApi.Listener {
   String sound=choose(line,known,enabled());
   if(sound==null)return;
   if(volume()<=0f||Global.getCombatEngine()==null)return;
-  channel().request(sound,line.event,now());
+  channel().request(sound,line.event,now(),line.pitch);
  }
 }
