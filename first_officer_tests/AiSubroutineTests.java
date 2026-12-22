@@ -24,7 +24,7 @@ public class AiSubroutineTests extends BridgeCrewTests {
  /** An AI core "captain". Distinct id per core, like a real core person. */
  static PersonAPI core(String id,String grade){
   final Map<String,Object> memory=new HashMap<String,Object>();
-  final MemoryAPI mem=proxy(MemoryAPI.class,(n,t,a)->{if(n.equals("get"))return memory.get(a[0]);if(n.equals("contains"))return memory.containsKey(a[0]);if(n.equals("set")){memory.put((String)a[0],a[1]);return null;}if(n.equals("getFloat")){Object v=memory.get(a[0]);return v==null?0f:((Number)v).floatValue();}if(n.equals("unset")){memory.remove(a[0]);return null;}return null;});
+  final MemoryAPI mem=proxy(MemoryAPI.class,(n,t,a)->{if(n.equals("get"))return memory.get(a[0]);if(n.equals("contains"))return memory.containsKey(a[0]);if(n.equals("set")){memory.put((String)a[0],a[1]);return null;}if(n.equals("getString")){Object v=memory.get(a[0]);return v==null?null:String.valueOf(v);}if(n.equals("getFloat")){Object v=memory.get(a[0]);return v==null?0f:((Number)v).floatValue();}if(n.equals("unset")){memory.remove(a[0]);return null;}return null;});
   return proxy(PersonAPI.class,(n,t,a)->{if(n.equals("getId")||n.equals("getNameString"))return id;if(n.equals("isAICore"))return grade!=null;if(n.equals("getAICoreId"))return grade;if(n.equals("getMemoryWithoutUpdate"))return mem;return null;});
  }
  static CargoAPI cargo(){
@@ -42,13 +42,14 @@ public class AiSubroutineTests extends BridgeCrewTests {
   Global.setSector(proxy(SectorAPI.class,(n,t,a)->n.equals("getPersistentData")?persistent:n.equals("getPlayerFleet")?player:n.equals("getPlayerFaction")?faction:n.equals("getCampaignUI")?ui:n.equals("getClock")?clock:n.equals("isPaused")?paused:null));
   reset();paused=false;persistent.remove(AiSub.KEY);AiSub.storage=r->AiSub.UNKNOWN;AiPortraits.source=()->Arrays.asList("p/a.png","p/b.png","p/c.png");AiPortraits.reset();
  }
- static Ship aiShip(String shipId,PersonAPI core){Ship s=new Ship(shipId,HullSize.CRUISER);s.captain=core;return s;}
+ static Ship aiShip(String shipId,PersonAPI core){Ship s=new Ship(shipId,HullSize.CRUISER);s.captain=core;if(core!=null&&AiPersonality.state()!=null){AiPersonality.Watch w=new AiPersonality.Watch();w.person=core.getId();w.offered=true;AiPersonality.state().watches.add(w);}return s;}
+ static Ship freshShip(String shipId,PersonAPI core){Ship s=new Ship(shipId,HullSize.CRUISER);s.captain=core;return s;}
  static void days(int n){for(int i=0;i<n;i++)AiSub.advance(1f);}
  static AiSub.Profile open(){AiSub.Profile p=new AiSub.Profile();p.carrier=true;p.phase=true;p.ecm=true;p.surveying=true;p.fuel=500;p.cargo=500;p.speed=130;p.armor=800;return p;}
  static boolean told(String fragment){for(String m:messages)if(m.contains(fragment))return true;return false;}
 
  public static void main(String[] args)throws Exception{
-  init();eligibility();serviceAndDevelopment();generation();affordability();slotStates();portraits();iconAssets();surfaces();bindingAndLoss();storageRules();persistence();effects();npc();integration();csvRows();
+  init();eligibility();serviceAndDevelopment();generation();affordability();slotStates();portraits();iconAssets();surfaces();bindingAndLoss();storageRules();persistence();effects();npc();integration();csvRows();personalityFirst();
   System.out.println("PASS: "+checks+" AI subroutine eligibility, development, binding, storage, save, effect, NPC and integration checks");
  }
 
@@ -441,5 +442,31 @@ public class AiSubroutineTests extends BridgeCrewTests {
   screen.captain=person(false);for(int i=0;i<10;i++)sync.advance(0f);ok(!sr.active&&sr.subs.size()==1&&told("inactive but preserved"),"a core removed on a paused screen is deactivated at once and preserved");
   screen.captain=core("screen_back","gamma_core");for(int i=0;i<10;i++)sync.advance(0f);ok(sr.active&&AiSub.count(screen.api)==1,"putting a core of that type back on a paused screen reactivates the set");paused=false;
   Global.setSector(null);AiSub.advance(1f);AiSub.reconcile();ok(AiSub.state()==null,"no sector, no failure");init();
+ }
+
+ /** A core with no personality yet: the personality comes first, and subroutine service only counts once it has taken command. */
+ static void personalityFirst(){
+  world();Ship fresh=freshShip("fresh",core("fresh_core","gamma_core"));
+  days(100);AiSub.Record r=AiSub.find(fresh.api);
+  ok(r!=null&&r.service==0f&&AiSub.pendingOffer()==null,"before a personality, subroutine service does not count");
+  ok(AiSub.initiationBlock(fresh.api).contains("personality comes first"),"development says the personality comes first");
+  for(int i=0;i<29;i++)AiPersonality.advance(1f);
+  ok(AiPersonality.pendingOffer()==null,"personality not ready at 29 days");
+  AiPersonality.advance(1f);ok(AiPersonality.pendingOffer()==fresh.api,"personality offered after 30 days");
+  AiPersonality.markOffered(fresh.api);
+  days(59);ok(AiSub.find(fresh.api).service==59f&&AiSub.pendingOffer()==null,"once the personality offer is shown, subroutine service counts");
+  days(1);ok(AiSub.pendingOffer()==AiSub.find(fresh.api),"subroutine offer comes a set time after the personality");
+  // Detaching a personality starts the core over: personality first, then subroutines.
+  world();Ship ship=freshShip("again",core("again_core","gamma_core"));
+  AiPersonality.Candidate c=new AiPersonality.Candidate();c.name="Tester";c.portrait="p/a.png";c.temperament="steady";
+  AiPersonality.Person p=AiPersonality.create(c,"gamma_core");
+  ok(AiPersonality.invoke(p.id,ship.api)==null,"personality invoked");
+  days(100);ok(AiSub.find(ship.api).service>=100f,"with a personality on board, subroutine service counts");
+  ok(AiPersonality.detach(ship.api)==null,"personality detached, core left in");
+  days(5);AiSub.Record after=AiSub.find(ship.api);
+  ok(after.service==0f&&AiSub.pendingOffer()==null,"after detaching, subroutine service is back to zero");
+  for(int i=0;i<29;i++)AiPersonality.advance(1f);
+  ok(AiPersonality.pendingOffer()==null,"personality timer restarted after detaching");
+  AiPersonality.advance(1f);ok(AiPersonality.pendingOffer()==ship.api,"a new personality is offered 30 days after detaching");
  }
 }
