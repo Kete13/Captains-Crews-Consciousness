@@ -27,6 +27,8 @@ final class AiCorePopup {
     private CustomPanelAPI popup;
     private AiCoreView view;
     private boolean closeRequested, closed;
+    private String reason = "requested";
+    private float age;
 
     private AiCorePopup(UIPanelAPI parent, FleetMemberAPI member, CoreUITabId tab) { this.parent = parent; this.member = member; this.tab = tab; }
 
@@ -57,6 +59,8 @@ final class AiCorePopup {
 
     private void close() { closeRequested = true; remove(); }
 
+    private void log(String why) { Global.getLogger(AiCorePopup.class).info("AI core window for " + member.getShipName() + " closed: " + why + " (open " + Math.round(age * 100) / 100f + "s)"); }
+
     private void remove() {
         if (closed) return;
         closed = true;
@@ -72,8 +76,13 @@ final class AiCorePopup {
         public void advance(float amount) {
             try {
                 if (closed) return;
-                if (closeRequested || Global.getSector() == null || Global.getSector().getCampaignUI().getCurrentCoreTab() != tab
-                        || Plugin.member(member.getId()) == null) remove();
+                age += amount;
+                CoreUITabId now = Global.getSector() == null ? null : Global.getSector().getCampaignUI().getCurrentCoreTab();
+                if (closeRequested) { log(reason); remove(); return; }
+                if (now != tab) { log("screen changed from " + tab + " to " + now); remove(); return; }
+                if (Plugin.member(member.getId()) == null) { log("ship left the fleet"); remove(); return; }
+                // The screen under the window may re-sort its children; keep the window on top every frame.
+                if (popup != null) parent.bringComponentToTop(popup);
             } catch (Throwable failure) { Safe.fail("AiCorePopup.Closer", failure); remove(); }
         }
     }
@@ -96,9 +105,9 @@ final class AiCorePopup {
         public void processInput(List<InputEventAPI> events) {
             for (InputEventAPI event : events) {
                 if (event.isConsumed()) continue;
-                if (event.isKeyUpEvent() && event.getEventValue() == Keyboard.KEY_ESCAPE) { closeRequested = true; event.consume(); continue; }
+                if (event.isKeyUpEvent() && event.getEventValue() == Keyboard.KEY_ESCAPE) { reason = "Escape"; closeRequested = true; event.consume(); continue; }
                 if (event.isKeyboardEvent()) event.consume();
-                else if (event.isMouseDownEvent()) { if (position != null && !position.containsEvent(event)) closeRequested = true; event.consume(); }
+                else if (event.isMouseDownEvent()) { if (age > .4f && position != null && !position.containsEvent(event)) { reason = "click outside"; closeRequested = true; } event.consume(); }
                 else if (event.isMouseMoveEvent() || event.isMouseScrollEvent()) event.consume();
             }
         }

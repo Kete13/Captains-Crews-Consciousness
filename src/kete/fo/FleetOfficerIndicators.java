@@ -38,9 +38,10 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  static FleetMemberAPI pendingCoreWindow;
  /** The widest root panel found on the last scan: the AI core window is added there so it sits over the whole screen. */
  private UIPanelAPI popupRoot(){
-  UIPanelAPI best=null;float area=0;
-  List<Object> list=rootCache==null?roots():rootCache;
-  for(Object o:list)if(o instanceof UIPanelAPI){PositionAPI p=((UIPanelAPI)o).getPosition();if(p==null)continue;float a=p.getWidth()*p.getHeight();if(a>area){area=a;best=(UIPanelAPI)o;}}
+  // The core panel, as on the Refit screen, is the layer the Fleet tab itself lives on; take the first root that covers most of the screen.
+  UIPanelAPI best=null;float area=0,screen=Global.getSettings().getScreenWidth()*Global.getSettings().getScreenHeight();
+  List<Object> list=roots();
+  for(Object o:list)if(o instanceof UIPanelAPI){PositionAPI p=((UIPanelAPI)o).getPosition();if(p==null)continue;float a=p.getWidth()*p.getHeight();if(a>=screen*.6f)return (UIPanelAPI)o;if(a>area){area=a;best=(UIPanelAPI)o;}}
   return best;
  }
  private void clear(){for(Attached a:attached.values())try{a.parent.removeComponent(a.panel);}catch(RuntimeException ignored){}attached.clear();for(Attached a:chips.values())try{a.parent.removeComponent(a.panel);}catch(RuntimeException ignored){}chips.clear();}
@@ -195,7 +196,7 @@ public class FleetOfficerIndicators implements EveryFrameScript {
   Attached old=chips.get(tile);
   if(old!=null&&(!member.getId().equals(old.memberId)||old.parent!=parent)){try{old.parent.removeComponent(old.panel);}catch(RuntimeException ignored){}chips.remove(tile);old=null;}
   if(old!=null){old.panel.getPosition().inTL(x,y);return;}
-  CustomPanelAPI panel=Global.getSettings().createCustom(CoreChip.SIZE,CoreChip.SIZE,new CoreChip(member));
+  CustomPanelAPI panel=Global.getSettings().createCustom(CoreChip.SIZE,CoreChip.SIZE,new CoreChip(new Runnable(){public void run(){pendingCoreWindow=member;}}));
   parent.addComponent(panel).inTL(x,y);parent.bringComponentToTop(panel);
   chips.put(tile,new Attached(parent,panel,member.getId()));
  }
@@ -245,8 +246,8 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  /** The AI core chip: a small button in the top-right corner of an automated ship's tile (the ship sprite), not on the captain slot. */
  static final class CoreChip implements CustomUIPanelPlugin{
   static final float SIZE=22f;
-  final FleetMemberAPI ship;PositionAPI position;boolean hover;
-  CoreChip(FleetMemberAPI ship){this.ship=ship;}
+  final Runnable click;PositionAPI position;boolean hover;
+  CoreChip(Runnable click){this.click=click;}
   public void positionChanged(PositionAPI p){position=p;}public void advance(float a){}public void renderBelow(float a){}public void buttonPressed(Object id){}
   private boolean over(com.fs.starfarer.api.input.InputEventAPI e){return position!=null&&e.getX()>=position.getX()&&e.getX()<=position.getX()+position.getWidth()&&e.getY()>=position.getY()&&e.getY()<=position.getY()+position.getHeight();}
   public void processInput(List<com.fs.starfarer.api.input.InputEventAPI> events){
@@ -254,7 +255,7 @@ public class FleetOfficerIndicators implements EveryFrameScript {
    for(com.fs.starfarer.api.input.InputEventAPI e:events){
     if(e.isConsumed())continue;
     if(e.isMouseMoveEvent())hover=over(e);
-    else if(e.isLMBDownEvent()&&over(e)){pendingCoreWindow=ship;e.consume();return;}
+    else if(e.isLMBDownEvent()&&over(e)){click.run();e.consume();return;}
    }
   }
   /** A small core: a square with pins and a centre, brighter under the mouse. */
