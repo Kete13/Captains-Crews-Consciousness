@@ -306,7 +306,7 @@ public class CrewBoard extends BaseIntelPlugin {
   t.addCustom(card,10);
  }
  private void personalityLine(TooltipMakerAPI t,AiPersonality.Person p,String text){personalityLine(t,p,text,null,null,null);}
- private void personalityLine(TooltipMakerAPI t,AiPersonality.Person p,String text,CrewButtons buttons,String buttonLabel,String buttonId){HullAffinity.show(t,p,null);String quirks=AiChatter.traitNames(AiPersonality.traitsOf(p));cardBadge=coreIcon(p.coreType);try{face(t,p.portrait,FACE_LIST,p.name,quirks.isEmpty()?text:text+" | "+quirks,buttons,buttonLabel,buttonId);}finally{cardBadge=null;}}
+ private void personalityLine(TooltipMakerAPI t,AiPersonality.Person p,String text,CrewButtons buttons,String buttonLabel,String buttonId){String quirks=AiChatter.traitNames(AiPersonality.traitsOf(p));cardBadge=coreIcon(p.coreType);try{face(t,p.portrait,FACE_LIST,p.name,quirks.isEmpty()?text:text+" | "+quirks,buttons,buttonLabel,buttonId,HullAffinity.lines(p,null));}finally{cardBadge=null;}}
  private void personalityPanel(TooltipMakerAPI right,FleetMemberAPI ship,float rightW,CrewButtons buttons){
   right.addSectionHeading("AI captain: "+ship.getShipName(),Alignment.MID,0);
   AiPersonality.Person p=AiPersonality.on(ship);

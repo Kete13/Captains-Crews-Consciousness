@@ -101,10 +101,8 @@ final class HullAffinity {
         List<HullAffinity> pair = p == null ? null : BY_PORTRAIT.get(p.portrait);
         if (pair == null) return out;
         for (HullAffinity a : pair) {
-            int d = (int)a.days(p);
             boolean here = a.matches(m);
-            String status = d >= DAYS ? (here ? "active" : "unlocked") : d + "/" + DAYS + " days";
-            out.add("Favourite hull: " + a.title() + "  |  " + status);
+            out.add("Favourite hull: " + a.title());
             if (here) out.add("Hull Attunement: " + a.bonus());
         }
         if (m != null) {
