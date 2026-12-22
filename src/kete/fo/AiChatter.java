@@ -230,7 +230,15 @@ public final class AiChatter {
  static java.util.function.Consumer<String[]> sink=new java.util.function.Consumer<String[]>(){public void accept(String[] nameAndLine){}};
  /** Hands the line to the voice pack, if one is listening: in the portrait's look, pitched by core tier. */
  static void voice(ShipAPI ship,AiPersonality.Person p,String voice,String trigger,String line){
-  try{String id=voiceId(lookFor(p.portrait),voice,line);if(id!=null)legendaryhulls.VoiceApi.aiChatter(ship,id,EVENT_OF.get(trigger),line,pitchFor(p.coreType));}catch(Throwable ignored){}
+  try{
+   String who=p.name+" on "+(ship==null?"?":ship.getName())+" ("+trigger+")";
+   if(!legendaryhulls.VoiceApi.listening()){legendaryhulls.VoiceApi.debug("AI line shown but not voiced: "+who+": the voice pack is not listening (not installed, or its playback failed to start).");return;}
+   String look=lookFor(p.portrait),id=voiceId(look,voice,line),event=EVENT_OF.get(trigger);
+   if(id==null){legendaryhulls.VoiceApi.debug("AI line shown but not voiced: "+who+": no voice-pack id for the line \""+line+"\" (voice "+voice+", look "+look+").");return;}
+   if(event==null){legendaryhulls.VoiceApi.debug("AI line shown but not voiced: "+who+": trigger has no voice event.");return;}
+   legendaryhulls.VoiceApi.debug("AI line sent to the voice pack: "+who+" -> "+id);
+   legendaryhulls.VoiceApi.aiChatter(ship,id,event,line,pitchFor(p.coreType));
+  }catch(Throwable failure){try{legendaryhulls.VoiceApi.debug("AI line shown but not voiced: "+failure);}catch(Throwable ignored){}}
  }
  static void show(ShipAPI ship,AiPersonality.Person p,String line){
   try{sink.accept(new String[]{p.name,line});}catch(RuntimeException ignored){}

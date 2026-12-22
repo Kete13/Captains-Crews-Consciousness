@@ -1,6 +1,7 @@
 package legendaryhulls;
 import java.util.*;
 import com.fs.starfarer.api.Global;
+import kete.fo.Safe;
 import org.json.JSONObject;
 import com.fs.starfarer.api.SoundAPI;
 /**
@@ -48,6 +49,9 @@ public final class VoicePlayback implements VoiceApi.Listener {
   if(channel==null||engine!=channelEngine){
    if(channel!=null)channel.clear();
    channelEngine=engine;
+   // Waiting deployment and victory lines are released by tick(). Captain chatter calls it, but a battle with only AI personalities
+   // on the player's side has no captain chatter, so the channel gets its own every-frame plugin (paused or not).
+   if(engine instanceof com.fs.starfarer.api.combat.CombatEngineAPI)try{((com.fs.starfarer.api.combat.CombatEngineAPI)engine).addPlugin(new Ticker());}catch(RuntimeException ignored){}
    channel=new VoiceChannel(new VoiceChannel.Out(){public VoiceChannel.Handle play(String sound,boolean loud){return play(sound,loud,1f);}
     public VoiceChannel.Handle play(String sound,boolean loud,float pitch){
     final SoundAPI s=Global.getSoundPlayer().playUISound(sound,pitch,volume()*(loud?1f:NORMAL_GAIN));
@@ -57,6 +61,10 @@ public final class VoicePlayback implements VoiceApi.Listener {
    channel.onDrop(new VoiceChannel.Drop(){public void dropped(String sound,String event,String reason){debug("Voice line not played: "+sound+" ("+event+"): "+reason+".");}});
   }
   return channel;
+ }
+ /** Keeps the speaking channel moving for the battle in progress, whoever is talking. */
+ static final class Ticker extends com.fs.starfarer.api.combat.BaseEveryFrameCombatPlugin{
+  @Override public void advance(float amount,List<com.fs.starfarer.api.input.InputEventAPI> events){try{tick();}catch(Throwable failure){Safe.fail("VoicePlayback.Ticker",failure);}}
  }
  /** Called every combat frame: lets a waiting deployment or victory line speak once the channel is free. */
  public static void tick(){if(installed&&channel!=null&&Global.getCombatEngine()==channelEngine)channel.advance(now());}
@@ -80,7 +88,7 @@ public final class VoicePlayback implements VoiceApi.Listener {
    if(line!=null&&line.id!=null&&VoiceApi.CHATTER.equals(line.kind)&&line.owner()==0&&line.primary&&enabled())debug("Voice line not played: "+soundId(line.id)+" ("+line.event+"): no recording in the voice pack.");
    return;
   }
-  if(volume()<=0f||Global.getCombatEngine()==null)return;
+  if(volume()<=0f||Global.getCombatEngine()==null){debug("Voice line not played: "+sound+": voice volume is 0 or no battle is running.");return;}
   channel().request(sound,line.event,now(),line.pitch);
  }
 }
