@@ -43,6 +43,36 @@ final class AiCoreView implements CustomUIPanelPlugin {
         new RefitClickButton(t, label, action, width, enabled, this::queue);
     }
 
+    private static final java.awt.Color TEAL = new java.awt.Color(70, 140, 150), GOLD = new java.awt.Color(230, 190, 70), GREY = new java.awt.Color(90, 100, 105);
+
+    /**
+     * One framed card: the picture on the left, then the name and stats, then the action button, all inside one outline,
+     * so each picture is clearly tied to its own stats and button. The card grows to hold wrapped text.
+     */
+    private void card(TooltipMakerAPI column, String image, int size, float width, java.awt.Color edge, String title, List<String> lines,
+                      String label, String action, boolean enabled) {
+        float textX = size + 18, inner = width - textX - 10;
+        float need = 8 + 22 + 6 + 30;
+        for (String line : lines) need += CrewBoard.wrapped(line, inner) + 2;
+        float height = Math.max(size + 16, need);
+        CustomPanelAPI card = Global.getSettings().createCustom(width, height, new CrewBoard.CardFrame(edge));
+        if (image != null) {
+            try {
+                TooltipMakerAPI pic = card.createUIElement(size, size, false);
+                pic.addImage(image, size, size, 0);
+                card.addUIElement(pic).inTL(8, 8);
+            } catch (RuntimeException unloadable) { /* picture missing: text only */ }
+        }
+        TooltipMakerAPI body = card.createUIElement(inner + 4, height - 10, false);
+        body.setParaFontVictor14();
+        LabelAPI name = OfficerRow.text(body, title, 0);
+        if (name != null) { name.setHighlight(title); name.setHighlightColors(com.fs.starfarer.api.util.Misc.getBasePlayerColor()); }
+        for (String line : lines) OfficerRow.text(body, line, 2);
+        button(body, label, action, Math.min(220f, inner - 6), enabled);
+        card.addUIElement(body).inTL(textX, 5);
+        column.addCustom(card, 8);
+    }
+
     private String signature() {
         StringBuilder s = new StringBuilder(String.valueOf(AiCoreSwap.installedCoreId(member)));
         AiPersonality.Person on = AiPersonality.on(member);
@@ -69,13 +99,14 @@ final class AiCoreView implements CustomUIPanelPlugin {
 
         left = content.createUIElement(leftW, bodyH, true);
         left.addSectionHeading("Cores", Alignment.MID, 0);
+        float leftCard = leftW - 22, rightCard = rightW - 22;
         List<AiCoreSwap.CoreRow> cores = AiCoreSwap.cores(member);
         if (cores.isEmpty()) left.addPara("No AI cores in cargo.", 6);
         for (AiCoreSwap.CoreRow r : cores) {
-            left.addSpacer(6);
-            OfficerRow.text(left, r.name + (r.installed ? "  (installed)" : ""), 0);
-            OfficerRow.text(left, "In cargo: " + r.cargo + "  |  Personalities: " + r.people + " (" + r.free + " free)", 2);
-            button(left, r.id.equals(selected) ? "Selected" : "Select", "select:" + r.id, leftW - 24, !r.id.equals(selected));
+            boolean chosen = r.id.equals(selected);
+            card(left, CrewBoard.coreIcon(r.id), 56, leftCard, chosen ? GOLD : TEAL, r.name + (r.installed ? "  (installed)" : ""),
+                    Arrays.asList("In cargo: " + r.cargo, "Personalities: " + r.people + " (" + r.free + " free)"),
+                    chosen ? "Selected" : "Select", "select:" + r.id, !chosen);
         }
         content.addUIElement(left).inTL(12, 104);
 
@@ -86,17 +117,21 @@ final class AiCoreView implements CustomUIPanelPlugin {
         } else {
             right.addSectionHeading(AiSub.coreName(selected) + " - personalities", Alignment.MID, 0);
             boolean blankHere = selected.equals(installed) && on == null;
-            right.addSpacer(6);
-            OfficerRow.text(right, "Blank core", 0);
-            OfficerRow.text(right, "No personality. One can develop after " + AiPersonality.developDays() + " days of service.", 2);
-            button(right, blankHere ? "Installed" : selected.equals(installed) ? "Remove personality" : "Install blank core", "install:" + selected + ":-", rightW - 24, !blankHere);
+            card(right, CrewBoard.coreIcon(selected), 72, rightCard, blankHere ? GOLD : TEAL, "Blank core",
+                    Arrays.asList("No personality.", "One can develop after " + AiPersonality.developDays() + " days of service."),
+                    blankHere ? "Installed" : selected.equals(installed) ? "Remove personality" : "Install blank core", "install:" + selected + ":-", !blankHere);
             for (AiCoreSwap.PersonRow r : AiCoreSwap.personalities(selected, member)) {
-                right.addSpacer(8);
-                OfficerRow.text(right, r.person.name + "  |  " + capital(r.temperament) + (r.attuned ? "  |  attuned" : ""), 0);
-                OfficerRow.text(right, r.favourite == null ? "No favourite ship class." : "Favourite ship class: " + r.favourite, 2);
-                if ("here".equals(r.state)) button(right, "In command", "install:" + selected + ":" + r.person.id, rightW - 24, false);
-                else if ("elsewhere".equals(r.state)) button(right, "On " + (r.shipName == null ? "another ship" : r.shipName), "install:" + selected + ":" + r.person.id, rightW - 24, false);
-                else button(right, selected.equals(installed) ? "Take command" : AiCores.count(selected) > 0 ? "Install with this personality" : "No core in cargo", "install:" + selected + ":" + r.person.id, rightW - 24, selected.equals(installed) || AiCores.count(selected) > 0);
+                List<String> lines = new ArrayList<String>();
+                lines.add(capital(r.temperament) + (r.attuned ? "  |  attuned" : ""));
+                lines.add(r.favourite == null ? "No favourite ship class." : "Favourite ship class: " + r.favourite);
+                String quirks = AiChatter.traitNames(AiPersonality.traitsOf(r.person));
+                if (!quirks.isEmpty()) lines.add(quirks);
+                String label; boolean enabled;
+                if ("here".equals(r.state)) { label = "In command"; enabled = false; }
+                else if ("elsewhere".equals(r.state)) { label = "On " + (r.shipName == null ? "another ship" : r.shipName); enabled = false; }
+                else { label = selected.equals(installed) ? "Take command" : AiCores.count(selected) > 0 ? "Install with this personality" : "No core in cargo"; enabled = selected.equals(installed) || AiCores.count(selected) > 0; }
+                card(right, r.person.portrait, 72, rightCard, "here".equals(r.state) ? GOLD : "elsewhere".equals(r.state) ? GREY : TEAL,
+                        r.person.name, lines, label, "install:" + selected + ":" + r.person.id, enabled);
             }
         }
         content.addUIElement(right).inTL(leftW + 36, 104);

@@ -266,7 +266,7 @@ public class CrewBoard extends BaseIntelPlugin {
  /** Width available to the cards on the AI Ships right-hand side; set when the page is built. */
  private float cardWidth=520;
  /** Draws the frame of a personality card: dark fill and an outline, so each portrait and its text read as one unit. */
- private static final class CardFrame implements CustomUIPanelPlugin{
+ static final class CardFrame implements CustomUIPanelPlugin{
   private PositionAPI pos;private final Color edge;
   CardFrame(Color edge){this.edge=edge;}
   public void positionChanged(PositionAPI p){pos=p;}public void advance(float a){}public void buttonPressed(Object id){}public void processInput(List<InputEventAPI> events){}public void render(float alpha){}

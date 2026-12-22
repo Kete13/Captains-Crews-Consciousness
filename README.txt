@@ -78,10 +78,11 @@ AI personalities (in development)
   bonus is kept either way).
 - You can fit a core and choose its personality without opening Intel. On the Refit screen,
   click the Command Crew box beside the captain portrait of an automated ship; on the Fleet
-  screen, click the small core chip in the top-right corner of its captain portrait. The window
-  lists your cores (cargo count and personality totals); picking a core shows a second column
-  with a blank core at the top, then each personality with its temperament and favourite ship
-  class. A different core type is swapped in from cargo and the old one goes back to cargo.
+  screen, click the small core chip in the top-right corner of its ship tile (the ship sprite, not the captain slot). The window
+  shows each core and each personality as a card: its picture with its own stats and button
+  beside it (cargo count and personality totals for cores; temperament, favourite ship class and
+  quirks for personalities). Picking a core shows a second column of cards with a blank core at
+  the top, then each personality. A different core type is swapped in from cargo and the old one goes back to cargo.
 - The full list of favourite classes is in documentation/CCC-Hull-Affinity.csv.
 
 Intel and settings
