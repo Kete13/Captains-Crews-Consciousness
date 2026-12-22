@@ -80,7 +80,7 @@ public final class VoicePlayback implements VoiceApi.Listener {
    if(line!=null&&line.id!=null&&VoiceApi.CHATTER.equals(line.kind)&&line.owner()==0&&line.primary&&enabled())debug("Voice line not played: "+soundId(line.id)+" ("+line.event+"): no recording in the voice pack.");
    return;
   }
-  if(volume()<=0f||Global.getCombatEngine()==null)return;
+  if(volume()<=0f||Global.getCombatEngine()==null){debug("Voice line not played: "+sound+": voice volume is 0 or no battle is running.");return;}
   channel().request(sound,line.event,now(),line.pitch);
  }
 }

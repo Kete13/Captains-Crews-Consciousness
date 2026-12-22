@@ -56,6 +56,10 @@ public final class VoiceApi {
   if(captain<0||captain>=CaptainRoster.NAMES.length)return;
   fire(new Line(null,RADIO_REPLY,captain,"radio",-1,text,ship));
  }
+ /** True when a voice pack is listening. */
+ public static boolean listening(){return !LISTENERS.isEmpty();}
+ /** Debug mode only: a line in the log about why a spoken line did or did not happen. */
+ public static void debug(String message){VoicePlayback.debug(message);}
  static void fire(Line line){
   if(LISTENERS.isEmpty())return;
   for(Listener l:LISTENERS){try{l.onLine(line);}catch(Throwable t){try{Global.getLogger(VoiceApi.class).warn("Voice listener failed: "+t);}catch(Throwable ignored){}}}
