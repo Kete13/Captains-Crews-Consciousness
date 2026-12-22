@@ -88,6 +88,15 @@ public class VoiceChannelTests {
         r4.at(0);u.request("x","kill",0);r4.at(2.9f);u.request("y","kill",2.9f);
         check(r4.ids().equals(Arrays.asList("x")),"unknown length stays busy");
         r4.at(3.1f);u.request("y","kill",3.1f);check(r4.ids().equals(Arrays.asList("x","y")),"free once it stops");
+        // Every dropped line is reported with a reason.
+        {Rig dr=new Rig();final List<String> why=new ArrayList<String>();VoiceChannel c=new VoiceChannel(dr,dr.lengths,new Random(3));
+         c.onDrop(new VoiceChannel.Drop(){public void dropped(String sound,String event,String reason){why.add(sound+"/"+event+"/"+reason);}});
+         dr.lengths.put("busy",10f);dr.at(0);c.request("busy","kill",0);dr.at(1);c.request("late","kill",1);
+         check(why.size()==1&&why.get(0).contains("another clip was still playing"),"busy drop is reported: "+why);
+         Rig qr=new Rig();final List<String> qw=new ArrayList<String>();VoiceChannel qc=new VoiceChannel(qr,qr.lengths,new Random(3));
+         qc.onDrop(new VoiceChannel.Drop(){public void dropped(String sound,String event,String reason){qw.add(reason);}});
+         for(int i=0;i<VoiceChannel.QUEUE_MAX+2;i++)qc.request("d"+i,"deploy",0);
+         check(qw.size()==2&&qw.get(0).contains("queue full"),"queue-full drops are reported: "+qw);}
         // clear
         u.clear();check(r4.played.get(1).stopped,"clear stops");
         System.out.println("VoiceChannelTests passed");
