@@ -33,7 +33,16 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  public static List<Color> colours(FleetMemberAPI ship){List<Color> result=new ArrayList<Color>();for(Department department:departments(ship))result.add(department.color);return result;}
 
  /** Command Crew pips, or the distinct AI Subroutine marker for an AI-captained ship. */
- static boolean marked(FleetMemberAPI ship){return !departments(ship).isEmpty()||AiSub.view(ship)!=null;}
+ static boolean marked(FleetMemberAPI ship){return !departments(ship).isEmpty()||AiSub.view(ship)!=null||AiCores.automated(ship);}
+ /** The ship whose AI core button was clicked on the fleet screen; opened from this script's advance, never from inside the click. */
+ static FleetMemberAPI pendingCoreWindow;
+ /** The widest root panel found on the last scan: the AI core window is added there so it sits over the whole screen. */
+ private UIPanelAPI popupRoot(){
+  UIPanelAPI best=null;float area=0;
+  List<Object> list=rootCache==null?roots():rootCache;
+  for(Object o:list)if(o instanceof UIPanelAPI){PositionAPI p=((UIPanelAPI)o).getPosition();if(p==null)continue;float a=p.getWidth()*p.getHeight();if(a>area){area=a;best=(UIPanelAPI)o;}}
+  return best;
+ }
  private void clear(){for(Attached a:attached.values())try{a.parent.removeComponent(a.panel);}catch(RuntimeException ignored){}attached.clear();}
 
  public void advance(float amount){
@@ -48,7 +57,8 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  private int wait;private List<Object> rootCache;private int rootAge;
  private void step(){
   CoreUITabId tab=Global.getSector().getCampaignUI().getCurrentCoreTab();
-  if(!Plugin.fleetReady()||tab!=CoreUITabId.FLEET){clear();lastTab=null;rootCache=null;return;}
+  if(!Plugin.fleetReady()||tab!=CoreUITabId.FLEET){clear();lastTab=null;rootCache=null;pendingCoreWindow=null;return;}
+  if(pendingCoreWindow!=null){FleetMemberAPI request=pendingCoreWindow;pendingCoreWindow=null;if(!AiCorePopup.isOpen())AiCorePopup.open(popupRoot(),request,new Runnable(){public void run(){}});}
   if(tab!=lastTab){clear();lastTab=tab;scansOnTab=0;rootCache=null;wait=0;}
   // Cheap, every frame: keep existing markers glued to their portraits (the grid scrolls).
   reposition();
@@ -214,8 +224,42 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  }
 
  static class Badges implements CustomUIPanelPlugin {
-  final FleetMemberAPI ship;PositionAPI position;List<Department> cached=new ArrayList<Department>();int tick=0;AiSub.View aiView;boolean attuned;Badges(FleetMemberAPI ship){this.ship=ship;}
-  public void positionChanged(PositionAPI p){position=p;}public void advance(float a){}public void renderBelow(float a){}public void processInput(List<com.fs.starfarer.api.input.InputEventAPI> events){}public void buttonPressed(Object id){}
+  final FleetMemberAPI ship;PositionAPI position;List<Department> cached=new ArrayList<Department>();int tick=0;AiSub.View aiView;boolean attuned,automated,hover;Badges(FleetMemberAPI ship){this.ship=ship;automated=AiCores.automated(ship);}
+  public void positionChanged(PositionAPI p){position=p;}public void advance(float a){}public void renderBelow(float a){}public void buttonPressed(Object id){}
+  static final float BUTTON=20f;
+  /** The AI core button: top-right corner of the captain portrait, automated ships only. */
+  private boolean overButton(com.fs.starfarer.api.input.InputEventAPI e){
+   if(position==null)return false;
+   float x=position.getX()+position.getWidth()-BUTTON-3,y=position.getY()+position.getHeight()-BUTTON-3;
+   return e.getX()>=x&&e.getX()<=x+BUTTON&&e.getY()>=y&&e.getY()<=y+BUTTON;
+  }
+  public void processInput(List<com.fs.starfarer.api.input.InputEventAPI> events){
+   if(!automated||position==null||AiCorePopup.isOpen())return;
+   for(com.fs.starfarer.api.input.InputEventAPI e:events){
+    if(e.isConsumed())continue;
+    if(e.isMouseMoveEvent())hover=overButton(e);
+    else if(e.isLMBDownEvent()&&overButton(e)){pendingCoreWindow=ship;e.consume();return;}
+   }
+  }
+  /** A small core chip: a square with pins and a centre, brighter under the mouse. */
+  void renderCoreButton(float alpha){
+   float x=position.getX()+position.getWidth()-BUTTON-3,y=position.getY()+position.getHeight()-BUTTON-3,pin=3f,inset=5f;
+   float a=hover?1f:.8f;
+   GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
+   try{
+    GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glEnable(GL11.GL_BLEND);GL11.glBlendFunc(GL11.GL_SRC_ALPHA,GL11.GL_ONE_MINUS_SRC_ALPHA);
+    GL11.glColor4f(.02f,.04f,.05f,.92f*alpha);GL11.glRectf(x,y,x+BUTTON,y+BUTTON);
+    GL11.glColor4f(.35f,.85f,.95f,a*alpha);GL11.glLineWidth(1.5f);
+    GL11.glBegin(GL11.GL_LINE_LOOP);GL11.glVertex2f(x,y);GL11.glVertex2f(x+BUTTON,y);GL11.glVertex2f(x+BUTTON,y+BUTTON);GL11.glVertex2f(x,y+BUTTON);GL11.glEnd();
+    GL11.glBegin(GL11.GL_LINE_LOOP);GL11.glVertex2f(x+inset,y+inset);GL11.glVertex2f(x+BUTTON-inset,y+inset);GL11.glVertex2f(x+BUTTON-inset,y+BUTTON-inset);GL11.glVertex2f(x+inset,y+BUTTON-inset);GL11.glEnd();
+    GL11.glBegin(GL11.GL_LINES);
+    for(float t:new float[]{BUTTON/3f,BUTTON*2f/3f}){
+     GL11.glVertex2f(x+t,y);GL11.glVertex2f(x+t,y+pin);GL11.glVertex2f(x+t,y+BUTTON);GL11.glVertex2f(x+t,y+BUTTON-pin);
+     GL11.glVertex2f(x,y+t);GL11.glVertex2f(x+pin,y+t);GL11.glVertex2f(x+BUTTON,y+t);GL11.glVertex2f(x+BUTTON-pin,y+t);
+    }
+    GL11.glEnd();
+   }finally{GL11.glPopAttrib();}
+  }
   /** Specialisation silhouettes per developed subroutine plus empty slots; dim grey when the set is preserved but inactive. */
   void renderAi(float alpha){
    float radius=Math.max(3f,Math.min(5f,position.getWidth()*.07f)),spacing=radius*2.6f;
@@ -234,6 +278,10 @@ public class FleetOfficerIndicators implements EveryFrameScript {
    AiIcons.row(aiView.specs,AiSub.MAX_SUBS,x,y,radius,spacing,aiView.active?AiIcons.ACTIVE:AiIcons.INACTIVE,aiView.active?alpha:alpha*.7f);
   }
   public void render(float alpha){
+   renderMarks(alpha);
+   if(automated&&position!=null)renderCoreButton(alpha);
+  }
+  void renderMarks(float alpha){
    if(position==null)return;if(tick++%30==0){cached=departments(ship);aiView=AiSub.view(ship);attuned=aiView!=null && HullAffinity.active(ship);}List<Department> departments=cached;if(departments.isEmpty()){if(aiView!=null)renderAi(alpha);return;}
    float size=Math.max(5,Math.min(9,Math.min(position.getWidth()*.14f,(position.getWidth()-4)/departments.size()-2)));
    GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);

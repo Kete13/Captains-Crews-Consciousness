@@ -76,6 +76,12 @@ AI personalities (in development)
   cooldown. The ship also gets a gold marker on the fleet screen, and a matching paintjob
   when it is one of the eight painted hulls (unless you picked a finish yourself; the
   bonus is kept either way).
+- You can fit a core and choose its personality without opening Intel. On the Refit screen,
+  click the Command Crew box beside the captain portrait of an automated ship; on the Fleet
+  screen, click the small core chip in the top-right corner of its captain portrait. The window
+  lists your cores (cargo count and personality totals); picking a core shows a second column
+  with a blank core at the top, then each personality with its temperament and favourite ship
+  class. A different core type is swapped in from cargo and the old one goes back to cargo.
 - The full list of favourite classes is in documentation/CCC-Hull-Affinity.csv.
 
 Intel and settings

@@ -101,6 +101,8 @@ public class RefitCrewBox implements EveryFrameScript {
     }
     private void openPicker(UIPanelAPI parent){
         if(popup!=null)return;
+        // Automated ships: the box opens the AI core window (cores and personalities) instead of the human crew picker.
+        if(AiCores.automated(member)){AiCorePopup.open(parent,member,new Runnable(){public void run(){RefitButtonAdder.setRequiresVariantUpdate(true);}});return;}
         float width=Math.min(820,Global.getSettings().getScreenWidth()-80),height=Math.min(660,Global.getSettings().getScreenHeight()-120);
         PopupPlugin backdrop=new PopupPlugin();popup=Global.getSettings().createCustom(width,height,backdrop);popupParent=parent;
         parent.addComponent(popup).inMid();parent.bringComponentToTop(popup);
@@ -111,7 +113,7 @@ public class RefitCrewBox implements EveryFrameScript {
         picker.initialise();
     }
     private void closePopup(){if(picker!=null)picker.dispose();if(popup!=null&&popupParent!=null)popupParent.removeComponent(popup);picker=null;popup=null;popupParent=null;}
-    private void detach(){closePopup();if(box!=null&&attachedTo!=null)attachedTo.removeComponent(box);box=null;attachedTo=null;captain=null;member=null;variant=null;openRequested=false;closeRequested=false;}
+    private void detach(){AiCorePopup.closeCurrent();closePopup();if(box!=null&&attachedTo!=null)attachedTo.removeComponent(box);box=null;attachedTo=null;captain=null;member=null;variant=null;openRequested=false;closeRequested=false;}
 
     /** AI-captained ships, and ships holding only a preserved AI set, show the subroutine strip instead of the human crew box. */
     private boolean aiMode(){if(member==null)return false;AiSub.View v=AiSub.view(member);return v!=null&&(v.active||!Plugin.captain(member));}
@@ -162,7 +164,7 @@ public class RefitCrewBox implements EveryFrameScript {
             }finally{GL11.glPopAttrib();}
         }
         public void render(float alpha){}
-        public void processInput(List<InputEventAPI> events){if(position==null||popup!=null)return;for(InputEventAPI event:events){if(event.isConsumed())continue;if(event.isLMBDownEvent()&&position.containsEvent(event)){if(!aiMode())openRequested=true;event.consume();break;}}}
+        public void processInput(List<InputEventAPI> events){if(position==null||popup!=null||AiCorePopup.isOpen())return;for(InputEventAPI event:events){if(event.isConsumed())continue;if(event.isLMBDownEvent()&&position.containsEvent(event)){if(!aiMode()||AiCores.automated(member))openRequested=true;event.consume();break;}}}
         public void buttonPressed(Object data){}
     }
     private class PopupPlugin implements CustomUIPanelPlugin {

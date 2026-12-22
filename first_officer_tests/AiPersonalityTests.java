@@ -477,7 +477,7 @@ public class AiPersonalityTests extends AiSubroutineTests {
 
  static void tabs()throws Exception{
   String src=new String(java.nio.file.Files.readAllBytes(new java.io.File("src/kete/fo/CrewBoard.java").toPath()),"UTF-8");
-  ok(src.contains("\"tab:ai\"")&&src.contains("\"AI Ships\"")&&src.contains("createAiDescription"),"AI Ships tab is wired");
+  ok(src.contains("\"tab:ai\"")&&src.contains("\"AI personalities\"")&&src.contains("createAiDescription"),"AI personalities tab is wired");
   int fleet=src.indexOf("private void createFleetDescription"),ai=src.indexOf("private void createAiDescription"),next=src.indexOf("private void personalityLine");
   ok(!src.substring(fleet,ai).contains("aiPanel(right"),"Fleet & Crew no longer shows the AI panel");
   setup();List<AiPersonality.Person> mixed=new ArrayList<AiPersonality.Person>(Arrays.asList(make("alpha_core","Zed",null,"steady"),make("gamma_core","Mo",null,"steady"),make("rat_seraph_core","Sera",null,"steady"),make("beta_core","Bo",null,"steady"),make("gamma_core","Al",null,"steady")));
@@ -488,8 +488,37 @@ public class AiPersonalityTests extends AiSubroutineTests {
  }
 
  public static void main(String[] args)throws Exception{
-  init();classification();generating();invokeAndDetach();rules();development();enemies();named();dialogSprite();captainLimit();boundSubroutines();legacy();reconcileRules();lossAndStorage();duplicateClaims();savedState();recovery();tabs();cores();
+  init();classification();generating();invokeAndDetach();rules();development();enemies();named();dialogSprite();captainLimit();boundSubroutines();legacy();reconcileRules();lossAndStorage();duplicateClaims();savedState();recovery();tabs();cores();coreWindow();
   System.out.println("PASS: "+checks+" ai personality checks");
+ }
+
+ /** The AI core window's rules: totals, blank cores, personality swaps, and swapping to another core type. */
+ static void coreWindow()throws Exception{
+  setup();
+  AiCores.factory=id->new Core(id,"Fresh "+id,"graphics/portraits/core_generic.png","steady").api;
+  AiCores.knownIds=()->new ArrayList<String>(Arrays.asList("gamma_core","beta_core","alpha_core","omega_core"));
+  Ship s=autoShip("w1");
+  AiPersonality.Person ada=make("gamma_core","Ada",gp(1),"steady"),bo=make("gamma_core","Bo",gp(2),"reckless"),cy=make("beta_core","Cy",gp(3),"cautious");
+  float gammas=commodities.get("gamma_core"),betas=commodities.get("beta_core");
+  boolean listed=false;for(AiCoreSwap.CoreRow r:AiCoreSwap.cores(s.api))if(r.id.equals("gamma_core")&&r.cargo==(int)gammas&&r.people==2&&r.free==2&&!r.installed)listed=true;
+  ok(listed&&AiCoreSwap.cores(s.api).size()==2,"cores list their cargo count and personality totals; empty types are not listed");
+  ok(AiCoreSwap.apply(s.api,"gamma_core",ada.id)==null&&AiPersonality.on(s.api)==ada&&"gamma_core".equals(AiCoreSwap.installedCoreId(s.api))&&commodities.get("gamma_core")==gammas-1,"install a core with a chosen personality");
+  AiCoreSwap.PersonRow first=AiCoreSwap.personalities("gamma_core",s.api).get(0);
+  ok(first.person==ada&&"here".equals(first.state)&&AiCoreSwap.personalities("gamma_core",s.api).get(1).person==bo&&first.temperament.equals("steady")&&first.favourite!=null,"the personality on this ship is listed first, with temperament and favourite class");
+  ok(AiCoreSwap.apply(s.api,"gamma_core",bo.id)==null&&AiPersonality.on(s.api)==bo&&ada.status.equals(AiPersonality.ROSTER)&&commodities.get("gamma_core")==gammas-1,"same core type: only the personality changes, nothing is taken from cargo");
+  ok(AiCoreSwap.apply(s.api,"gamma_core",bo.id).contains("already in command"),"choosing the one in command is refused");
+  ok(AiCoreSwap.apply(s.api,"gamma_core",null)==null&&AiPersonality.on(s.api)==null&&bo.status.equals(AiPersonality.ROSTER)&&"gamma_core".equals(AiCoreSwap.installedCoreId(s.api)),"a blank core: the personality goes back to the roster, the core stays");
+  ok(AiCoreSwap.apply(s.api,"gamma_core",null).contains("already has a blank"),"choosing a blank core twice is refused");
+  ok(AiCoreSwap.apply(s.api,"beta_core",ada.id).contains("needs a"),"a personality needs its own core type");
+  ok(AiCoreSwap.apply(s.api,"beta_core",cy.id)==null&&AiPersonality.on(s.api)==cy&&commodities.get("gamma_core")==gammas&&commodities.get("beta_core")==betas-1,"another core type: the old core returns to cargo and the new one is taken");
+  Ship other=autoShip("w2");
+  ok(AiCoreSwap.apply(other.api,"beta_core",cy.id).contains("already active on"),"a personality on another ship cannot be taken");
+  boolean shown=false;for(AiCoreSwap.PersonRow r:AiCoreSwap.personalities("beta_core",other.api))if(r.person==cy&&"elsewhere".equals(r.state)&&r.shipName!=null)shown=true;
+  ok(shown,"a personality on another ship is listed as elsewhere");
+  commodities.put("omega_core",0f);
+  ok(AiCoreSwap.apply(s.api,"omega_core",null)!=null&&"beta_core".equals(AiCoreSwap.installedCoreId(s.api))&&AiPersonality.on(s.api)==cy,"no core in cargo: refused, and the ship keeps what it has");
+  ok(AiCoreSwap.remove(s.api)==null&&AiCoreSwap.installedCoreId(s.api)==null&&cy.status.equals(AiPersonality.ROSTER)&&commodities.get("beta_core")==betas,"removing the core returns it to cargo and the personality to the roster");
+  ok(AiCoreSwap.apply(null,"gamma_core",null)!=null&&AiCoreSwap.apply(s.api,null,null)!=null,"no ship or no core is refused");
  }
 }
 
