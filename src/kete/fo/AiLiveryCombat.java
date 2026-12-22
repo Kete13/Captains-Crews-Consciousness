@@ -63,20 +63,20 @@ public final class AiLiveryCombat extends BaseEveryFrameCombatPlugin {
                 checked.add(ship);
                 continue;
             }
-            HullAffinity affinity = fighter ? null : HullAffinity.deployed(ship);
-            if (affinity != null) affinity.apply(ship.getMutableStats());
-            // Respect a manually selected finish without losing the performance bonus.
-            if (affinity != null && ship.getVariant() != null) {
+            // The class bonus itself is applied to every ship by the Link hullmod; here only the paintjob for the painted hulls.
+            String attuned = fighter ? null : HullAffinity.paint(ship);
+            // Respect a manually selected finish.
+            if (attuned != null && ship.getVariant() != null) {
                 for (String tag : ship.getVariant().getTags())
-                    if (tag.startsWith("ML_paintjob-")) { affinity = null; break; }
+                    if (tag.startsWith("ML_paintjob-")) { attuned = null; break; }
             }
-            String paint = affinity == null ? scheme(source, fighter) : affinity.sprite();
+            String paint = attuned == null ? scheme(source, fighter) : attuned;
             checked.add(ship);
             if (paint == null) continue;
             SpriteAPI old = ship.getSpriteAPI();
             if (old == null) continue;
             float w = old.getWidth(), h = old.getHeight(), x = old.getCenterX(), y = old.getCenterY();
-            ship.setSprite("ccc_ai", affinity == null ? AiLiveryPlugin.aiId(hull, paint) : paint);
+            ship.setSprite("ccc_ai", attuned == null ? AiLiveryPlugin.aiId(hull, paint) : paint);
             SpriteAPI painted = ship.getSpriteAPI();
             painted.setSize(w, h);
             painted.setCenter(x, y);

@@ -57,6 +57,8 @@ kete_ai_credits1,Credits: first subroutine,Int,15000,,Credits charged up front. 
 kete_ai_credits2,Credits: second subroutine,Int,30000,,Credits charged up front. Also costs 1 Gamma Core.,0,10000000,AI cores
 kete_ai_credits3,Credits: third subroutine,Int,60000,,Credits charged up front. Also costs 1 Beta Core.,0,10000000,AI cores
 kete_ai_upkeepPct,Supply upkeep per subroutine (percent),Int,10,,Added to supply maintenance per installed subroutine on automated hulls only. Default 10.,0,50,AI cores
+kete_ai_attuneMinDays,Class attunement: shortest (days),Int,30,,"Days of service in a ship of its favourite class, after all three subroutines are developed, before an AI personality is attuned and keeps a bonus for that class. Each personality gets a fixed value between the shortest and longest.",1,365,AI cores
+kete_ai_attuneMaxDays,Class attunement: longest (days),Int,60,,"The longest attunement time (see the shortest). Set both equal for the same time for every personality.",1,365,AI cores
 kete_ai_mitigationPct,Automation penalty reduction per subroutine (percent),Int,10,,Share of the original Automation penalty removed per subroutine. The total is capped at 30 percent.,0,30,AI cores
 kete_aipvHeader,Personalities,Header,Personalities,,"Personalities develop on AI cores after service, and enemy AI captains receive one.",,,AI cores
 kete_aipv_enabled,AI personalities,Boolean,true,,Personalities develop on AI cores after service and enemy AI captains receive one. Turn off to stop new personalities; existing ones stay.,,,AI cores
