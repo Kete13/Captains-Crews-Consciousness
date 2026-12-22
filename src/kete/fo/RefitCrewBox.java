@@ -21,7 +21,9 @@ public class RefitCrewBox implements EveryFrameScript {
     private FleetMemberAPI member;
     private ShipVariantAPI variant;
     private CrewRefitPanel picker;
-    private boolean openRequested, closeRequested, logged;
+    private boolean openRequested, closeRequested, logged, coreWindowRequested, ownsCoreWindow;
+    /** The explicit AI core button beside the box, and the live captain portrait drawn over the vanilla slot (which only refreshes when the ship is re-selected). */
+    private CustomPanelAPI chip, portraitOverlay;
     private int frame, missedAnchorFrames;
     private float size=79;
 
@@ -77,6 +79,9 @@ public class RefitCrewBox implements EveryFrameScript {
                 }else if(++missedAnchorFrames==120){Global.getLogger(RefitCrewBox.class).warn("Command Crew portrait anchor not found: refit="+(refit==null?"missing":refit.getClass().getName())+", officerPanel="+(panel==null?"missing":panel.getClass().getName()));}
             }
             if(box!=null&&captain!=null)box.getPosition().rightOfTop(captain,8);
+            if(chip!=null&&box!=null)chip.getPosition().rightOfTop(box,6);
+            if(portraitOverlay!=null&&captain!=null&&attachedTo!=null){PositionAPI cp=captain.getPosition(),pp=attachedTo.getPosition();if(cp!=null&&pp!=null)portraitOverlay.getPosition().inTL(cp.getX()-pp.getX(),pp.getY()+pp.getHeight()-cp.getY()-cp.getHeight());}
+            if(coreWindowRequested){coreWindowRequested=false;if(AiCores.automated(member)&&!AiCorePopup.isOpen())ownsCoreWindow=AiCorePopup.open(adder.getCorePanel(),member,new Runnable(){public void run(){RefitButtonAdder.setRequiresVariantUpdate(true);}});}
             if(openRequested){openRequested=false;openPicker(adder.getCorePanel());}
         }catch(RuntimeException failure){
             if(!logged){Global.getLogger(RefitCrewBox.class).warn("Could not attach captain-side Command Crew box; Additional Options remains available",failure);logged=true;}
@@ -86,13 +91,19 @@ public class RefitCrewBox implements EveryFrameScript {
  }catch(Throwable lhFail){Safe.fail("RefitCrewBox.advance:57",lhFail);}
 }
     private void attach(UIPanelAPI panel,UIComponentAPI portrait){
-        if(box!=null&&attachedTo!=null)attachedTo.removeComponent(box);
+        removeExtras();if(box!=null&&attachedTo!=null)attachedTo.removeComponent(box);
         attachedTo=panel;captain=portrait;size=portrait.getPosition().getWidth()*.8f;
         BoxPlugin plugin=new BoxPlugin();box=Global.getSettings().createCustom(size,size+20,plugin);
         attachedTo.addComponent(box).rightOfTop(portrait,8);
         TooltipMakerAPI label=box.createUIElement(size,size+20,false);label.addSpacer(size+2);
         plugin.label=label.addPara(""+Plugin.assigned(member.getId()).size()+"/"+Plugin.slots(member),0);plugin.label.setAlignment(Alignment.MID);
         box.addUIElement(label).inTL(0,0);
+        if(AiCores.automated(member)){
+            chip=Global.getSettings().createCustom(FleetOfficerIndicators.CoreChip.SIZE,FleetOfficerIndicators.CoreChip.SIZE,new FleetOfficerIndicators.CoreChip(new Runnable(){public void run(){coreWindowRequested=true;}}));
+            attachedTo.addComponent(chip).rightOfTop(box,6);
+            portraitOverlay=Global.getSettings().createCustom(portrait.getPosition().getWidth(),portrait.getPosition().getHeight(),new PortraitOverlay());
+            attachedTo.addComponent(portraitOverlay).inTL(0,0);attachedTo.bringComponentToTop(box);attachedTo.bringComponentToTop(chip);
+        }
         label.addTooltipToPrevious(new TooltipMakerAPI.TooltipCreator(){
             public boolean isTooltipExpandable(Object data){return false;}
             public float getTooltipWidth(Object data){return 360;}
@@ -101,6 +112,8 @@ public class RefitCrewBox implements EveryFrameScript {
     }
     private void openPicker(UIPanelAPI parent){
         if(popup!=null)return;
+        // Automated ships: the box opens the AI core window (cores and personalities) instead of the human crew picker.
+        if(AiCores.automated(member)){ownsCoreWindow=AiCorePopup.open(parent,member,new Runnable(){public void run(){RefitButtonAdder.setRequiresVariantUpdate(true);}});return;}
         float width=Math.min(820,Global.getSettings().getScreenWidth()-80),height=Math.min(660,Global.getSettings().getScreenHeight()-120);
         PopupPlugin backdrop=new PopupPlugin();popup=Global.getSettings().createCustom(width,height,backdrop);popupParent=parent;
         parent.addComponent(popup).inMid();parent.bringComponentToTop(popup);
@@ -111,7 +124,9 @@ public class RefitCrewBox implements EveryFrameScript {
         picker.initialise();
     }
     private void closePopup(){if(picker!=null)picker.dispose();if(popup!=null&&popupParent!=null)popupParent.removeComponent(popup);picker=null;popup=null;popupParent=null;}
-    private void detach(){closePopup();if(box!=null&&attachedTo!=null)attachedTo.removeComponent(box);box=null;attachedTo=null;captain=null;member=null;variant=null;openRequested=false;closeRequested=false;}
+    private void removeExtras(){if(attachedTo!=null){if(chip!=null)attachedTo.removeComponent(chip);if(portraitOverlay!=null)attachedTo.removeComponent(portraitOverlay);}chip=null;portraitOverlay=null;}
+    /** detach() runs every frame on every tab but Refit, so it may only close a window this box opened, never one opened from the Fleet screen. */
+    private void detach(){if(ownsCoreWindow){ownsCoreWindow=false;AiCorePopup.closeCurrent();}closePopup();removeExtras();if(box!=null&&attachedTo!=null)attachedTo.removeComponent(box);box=null;attachedTo=null;captain=null;member=null;variant=null;openRequested=false;closeRequested=false;}
 
     /** AI-captained ships, and ships holding only a preserved AI set, show the subroutine strip instead of the human crew box. */
     private boolean aiMode(){if(member==null)return false;AiSub.View v=AiSub.view(member);return v!=null&&(v.active||!Plugin.captain(member));}
@@ -135,6 +150,24 @@ public class RefitCrewBox implements EveryFrameScript {
             GL11.glColor4f(.1f,.14f,.16f,alpha);GL11.glRectf(left,by,left+size-4,by+3);
             if(v.active)GL11.glColor4f(AiIcons.ACTIVE.getRed()/255f,AiIcons.ACTIVE.getGreen()/255f,AiIcons.ACTIVE.getBlue()/255f,alpha);else GL11.glColor4f(.55f,.6f,.62f,alpha);
             GL11.glRectf(left,by,left+(size-4)*done,by+3);}
+    }
+
+    /**
+     * Draws the ship captain's current portrait over the vanilla captain slot of an AI ship. The vanilla slot only redraws when the
+     * ship is selected again, so after a personality is fitted it would keep showing the old face. Drawing only; clicks pass through.
+     */
+    private class PortraitOverlay implements CustomUIPanelPlugin {
+        PositionAPI position;
+        public void positionChanged(PositionAPI p){position=p;}public void advance(float a){}public void renderBelow(float a){}public void buttonPressed(Object id){}public void processInput(List<InputEventAPI> events){}
+        public void render(float alpha){
+            try{
+                if(position==null||member==null||!AiCores.automated(member)||member.getCaptain()==null||!member.getCaptain().isAICore())return;
+                String path=member.getCaptain().getPortraitSprite();if(path==null)return;
+                com.fs.starfarer.api.graphics.SpriteAPI sprite=Global.getSettings().getSprite(path);if(sprite==null)return;
+                float inset=3f;sprite.setSize(position.getWidth()-2*inset,position.getHeight()-2*inset);sprite.setAlphaMult(alpha);sprite.setColor(java.awt.Color.WHITE);
+                sprite.render(position.getX()+inset,position.getY()+inset);
+            }catch(Throwable failure){Safe.fail("RefitCrewBox.PortraitOverlay",failure);}
+        }
     }
 
     private class BoxPlugin implements CustomUIPanelPlugin {
@@ -162,7 +195,7 @@ public class RefitCrewBox implements EveryFrameScript {
             }finally{GL11.glPopAttrib();}
         }
         public void render(float alpha){}
-        public void processInput(List<InputEventAPI> events){if(position==null||popup!=null)return;for(InputEventAPI event:events){if(event.isConsumed())continue;if(event.isLMBDownEvent()&&position.containsEvent(event)){if(!aiMode())openRequested=true;event.consume();break;}}}
+        public void processInput(List<InputEventAPI> events){if(position==null||popup!=null||AiCorePopup.isOpen())return;for(InputEventAPI event:events){if(event.isConsumed())continue;if(event.isLMBDownEvent()&&position.containsEvent(event)){if(!aiMode())openRequested=true;event.consume();break;}}}
         public void buttonPressed(Object data){}
     }
     private class PopupPlugin implements CustomUIPanelPlugin {

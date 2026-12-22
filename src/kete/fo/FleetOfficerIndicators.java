@@ -21,7 +21,7 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  private static final String[] PERSON_METHODS={"getPerson","getOfficer","getCaptain"};
  private static final String[] ROOT_METHODS={"getCore","getScreenPanel","getCoreUI"};
  private static final String[] DUMP_METHODS={"getMember","getFleetMember","getShip","getPerson","getOfficer","getCaptain","getPortrait","getCaptainPortrait","getOfficerPortrait","getFleet","getFleetData"};
- private final Map<UIComponentAPI,Attached> attached=new IdentityHashMap<UIComponentAPI,Attached>();
+ private final Map<UIComponentAPI,Attached> attached=new IdentityHashMap<UIComponentAPI,Attached>(),chips=new IdentityHashMap<UIComponentAPI,Attached>();
  private CoreUITabId lastTab;private int scansOnTab,frames;
  private final Set<CoreUITabId> dumped=EnumSet.noneOf(CoreUITabId.class),announced=EnumSet.noneOf(CoreUITabId.class);
  static class Attached {UIPanelAPI parent;CustomPanelAPI panel;String memberId;Attached(UIPanelAPI p,CustomPanelAPI c,String id){parent=p;panel=c;memberId=id;}}
@@ -33,8 +33,18 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  public static List<Color> colours(FleetMemberAPI ship){List<Color> result=new ArrayList<Color>();for(Department department:departments(ship))result.add(department.color);return result;}
 
  /** Command Crew pips, or the distinct AI Subroutine marker for an AI-captained ship. */
- static boolean marked(FleetMemberAPI ship){return !departments(ship).isEmpty()||AiSub.view(ship)!=null;}
- private void clear(){for(Attached a:attached.values())try{a.parent.removeComponent(a.panel);}catch(RuntimeException ignored){}attached.clear();}
+ static boolean marked(FleetMemberAPI ship){return !departments(ship).isEmpty()||AiSub.view(ship)!=null||AiCores.automated(ship);}
+ /** The ship whose AI core button was clicked on the fleet screen; opened from this script's advance, never from inside the click. */
+ static FleetMemberAPI pendingCoreWindow;
+ /** The widest root panel found on the last scan: the AI core window is added there so it sits over the whole screen. */
+ private UIPanelAPI popupRoot(){
+  // The core panel, as on the Refit screen, is the layer the Fleet tab itself lives on; take the first root that covers most of the screen.
+  UIPanelAPI best=null;float area=0,screen=Global.getSettings().getScreenWidth()*Global.getSettings().getScreenHeight();
+  List<Object> list=roots();
+  for(Object o:list)if(o instanceof UIPanelAPI){PositionAPI p=((UIPanelAPI)o).getPosition();if(p==null)continue;float a=p.getWidth()*p.getHeight();if(a>=screen*.6f)return (UIPanelAPI)o;if(a>area){area=a;best=(UIPanelAPI)o;}}
+  return best;
+ }
+ private void clear(){for(Attached a:attached.values())try{a.parent.removeComponent(a.panel);}catch(RuntimeException ignored){}attached.clear();for(Attached a:chips.values())try{a.parent.removeComponent(a.panel);}catch(RuntimeException ignored){}chips.clear();}
 
  public void advance(float amount){
  try{
@@ -48,7 +58,8 @@ public class FleetOfficerIndicators implements EveryFrameScript {
  private int wait;private List<Object> rootCache;private int rootAge;
  private void step(){
   CoreUITabId tab=Global.getSector().getCampaignUI().getCurrentCoreTab();
-  if(!Plugin.fleetReady()||tab!=CoreUITabId.FLEET){clear();lastTab=null;rootCache=null;return;}
+  if(!Plugin.fleetReady()||tab!=CoreUITabId.FLEET){clear();lastTab=null;rootCache=null;pendingCoreWindow=null;return;}
+  if(pendingCoreWindow!=null){FleetMemberAPI request=pendingCoreWindow;pendingCoreWindow=null;if(!AiCorePopup.isOpen())AiCorePopup.open(popupRoot(),request,new Runnable(){public void run(){}});}
   if(tab!=lastTab){clear();lastTab=tab;scansOnTab=0;rootCache=null;wait=0;}
   // Cheap, every frame: keep existing markers glued to their portraits (the grid scrolls).
   reposition();
@@ -65,10 +76,16 @@ public class FleetOfficerIndicators implements EveryFrameScript {
   if(tab==CoreUITabId.FLEET)for(Object root:roots)scan(root,null,tab,seen,visited,matches);
   Iterator<Map.Entry<UIComponentAPI,Attached>> it=attached.entrySet().iterator();
   while(it.hasNext()){Map.Entry<UIComponentAPI,Attached> e=it.next();if(!seen.contains(e.getKey())){try{e.getValue().parent.removeComponent(e.getValue().panel);}catch(RuntimeException ignored){}it.remove();}}
+  Iterator<Map.Entry<UIComponentAPI,Attached>> ci=chips.entrySet().iterator();
+  while(ci.hasNext()){Map.Entry<UIComponentAPI,Attached> e=ci.next();if(!seen.contains(e.getKey())){try{e.getValue().parent.removeComponent(e.getValue().panel);}catch(RuntimeException ignored){}ci.remove();}}
   // If nothing was recognised after a few scans, leave a one-off description of the UI in starsector.log.
   if(matches[0]==0&&++scansOnTab==8&&dumped.add(tab))dump(roots,tab);
  }
  private void reposition(){
+  for(Map.Entry<UIComponentAPI,Attached> e:chips.entrySet()){
+   Attached a=e.getValue();PositionAPI pos=e.getKey().getPosition(),pp=a.parent.getPosition();if(pos==null||pp==null)continue;
+   a.panel.getPosition().inTL(pos.getX()-pp.getX()+pos.getWidth()-CoreChip.SIZE-4,pp.getY()+pp.getHeight()-pos.getY()-pos.getHeight()+4);
+  }
   for(Map.Entry<UIComponentAPI,Attached> e:attached.entrySet()){
    Attached a=e.getValue();PositionAPI pos=e.getKey().getPosition(),pp=a.parent.getPosition();if(pos==null||pp==null)continue;
    a.panel.getPosition().inTL(pos.getX()-pp.getX(),pp.getY()+pp.getHeight()-pos.getY()-pos.getHeight());
@@ -102,6 +119,7 @@ public class FleetOfficerIndicators implements EveryFrameScript {
   if(parent!=null&&node instanceof UIComponentAPI&&isFleetTile((UIComponentAPI)node)&&!node.getClass().getName().endsWith("FleetMemberView")){
    FleetMemberAPI member=memberOf(node);
    if(member!=null){
+    if(AiCores.automated(member)){seen.add((UIComponentAPI)node);attachChip(parent,(UIComponentAPI)node,member);}
     if(marked(member)){
      Object[] found=findPortrait((UIPanelAPI)node,0,seen);
      if(found!=null&&attach((UIPanelAPI)found[0],(UIComponentAPI)found[1],member,true,seen))matches[0]++;
@@ -171,6 +189,18 @@ public class FleetOfficerIndicators implements EveryFrameScript {
   return p.getX()+w*.5f<screenW*.3f;
  }
 
+ /** Puts (or moves) the core chip in the top-right corner of the ship tile. */
+ private void attachChip(UIPanelAPI parent,UIComponentAPI tile,FleetMemberAPI member){
+  PositionAPI pos=tile.getPosition(),pp=parent.getPosition();if(pos==null||pp==null)return;
+  float x=pos.getX()-pp.getX()+pos.getWidth()-CoreChip.SIZE-4,y=pp.getY()+pp.getHeight()-pos.getY()-pos.getHeight()+4;
+  Attached old=chips.get(tile);
+  if(old!=null&&(!member.getId().equals(old.memberId)||old.parent!=parent)){try{old.parent.removeComponent(old.panel);}catch(RuntimeException ignored){}chips.remove(tile);old=null;}
+  if(old!=null){old.panel.getPosition().inTL(x,y);return;}
+  CustomPanelAPI panel=Global.getSettings().createCustom(CoreChip.SIZE,CoreChip.SIZE,new CoreChip(new Runnable(){public void run(){pendingCoreWindow=member;}}));
+  parent.addComponent(panel).inTL(x,y);parent.bringComponentToTop(panel);
+  chips.put(tile,new Attached(parent,panel,member.getId()));
+ }
+
  private boolean attach(UIPanelAPI parent,UIComponentAPI target,FleetMemberAPI member,boolean square,Set<UIComponentAPI> seen){
   PositionAPI pos=target.getPosition();
   if(pos==null||pos.getWidth()<24||pos.getHeight()<24)return false;
@@ -213,9 +243,44 @@ public class FleetOfficerIndicators implements EveryFrameScript {
   Global.getLogger(FleetOfficerIndicators.class).warn(out.toString());
  }
 
+ /** The AI core chip: a small button in the top-right corner of an automated ship's tile (the ship sprite), not on the captain slot. */
+ static final class CoreChip implements CustomUIPanelPlugin{
+  static final float SIZE=22f;
+  final Runnable click;PositionAPI position;boolean hover;
+  CoreChip(Runnable click){this.click=click;}
+  public void positionChanged(PositionAPI p){position=p;}public void advance(float a){}public void renderBelow(float a){}public void buttonPressed(Object id){}
+  private boolean over(com.fs.starfarer.api.input.InputEventAPI e){return position!=null&&e.getX()>=position.getX()&&e.getX()<=position.getX()+position.getWidth()&&e.getY()>=position.getY()&&e.getY()<=position.getY()+position.getHeight();}
+  public void processInput(List<com.fs.starfarer.api.input.InputEventAPI> events){
+   if(position==null||AiCorePopup.isOpen())return;
+   for(com.fs.starfarer.api.input.InputEventAPI e:events){
+    if(e.isConsumed())continue;
+    if(e.isMouseMoveEvent())hover=over(e);
+    else if(e.isLMBDownEvent()&&over(e)){click.run();e.consume();return;}
+   }
+  }
+  /** A small core: a square with pins and a centre, brighter under the mouse. */
+  public void render(float alpha){
+   if(position==null)return;
+   float x=position.getX(),y=position.getY(),S=SIZE,pin=3f,inset=6f,a=hover?1f:.8f;
+   GL11.glPushAttrib(GL11.GL_ALL_ATTRIB_BITS);
+   try{
+    GL11.glDisable(GL11.GL_TEXTURE_2D);GL11.glEnable(GL11.GL_BLEND);GL11.glBlendFunc(GL11.GL_SRC_ALPHA,GL11.GL_ONE_MINUS_SRC_ALPHA);
+    GL11.glColor4f(.02f,.04f,.05f,.92f*alpha);GL11.glRectf(x,y,x+S,y+S);
+    GL11.glColor4f(.35f,.85f,.95f,a*alpha);GL11.glLineWidth(1.5f);
+    GL11.glBegin(GL11.GL_LINE_LOOP);GL11.glVertex2f(x,y);GL11.glVertex2f(x+S,y);GL11.glVertex2f(x+S,y+S);GL11.glVertex2f(x,y+S);GL11.glEnd();
+    GL11.glBegin(GL11.GL_LINE_LOOP);GL11.glVertex2f(x+inset,y+inset);GL11.glVertex2f(x+S-inset,y+inset);GL11.glVertex2f(x+S-inset,y+S-inset);GL11.glVertex2f(x+inset,y+S-inset);GL11.glEnd();
+    GL11.glBegin(GL11.GL_LINES);
+    for(float t:new float[]{S/3f,S*2f/3f}){
+     GL11.glVertex2f(x+t,y);GL11.glVertex2f(x+t,y+pin);GL11.glVertex2f(x+t,y+S);GL11.glVertex2f(x+t,y+S-pin);
+     GL11.glVertex2f(x,y+t);GL11.glVertex2f(x+pin,y+t);GL11.glVertex2f(x+S,y+t);GL11.glVertex2f(x+S-pin,y+t);
+    }
+    GL11.glEnd();
+   }finally{GL11.glPopAttrib();}
+  }
+ }
  static class Badges implements CustomUIPanelPlugin {
   final FleetMemberAPI ship;PositionAPI position;List<Department> cached=new ArrayList<Department>();int tick=0;AiSub.View aiView;boolean attuned;Badges(FleetMemberAPI ship){this.ship=ship;}
-  public void positionChanged(PositionAPI p){position=p;}public void advance(float a){}public void renderBelow(float a){}public void processInput(List<com.fs.starfarer.api.input.InputEventAPI> events){}public void buttonPressed(Object id){}
+  public void positionChanged(PositionAPI p){position=p;}public void advance(float a){}public void renderBelow(float a){}public void buttonPressed(Object id){}public void processInput(List<com.fs.starfarer.api.input.InputEventAPI> events){}
   /** Specialisation silhouettes per developed subroutine plus empty slots; dim grey when the set is preserved but inactive. */
   void renderAi(float alpha){
    float radius=Math.max(3f,Math.min(5f,position.getWidth()*.07f)),spacing=radius*2.6f;
