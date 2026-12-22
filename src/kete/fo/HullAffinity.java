@@ -92,23 +92,27 @@ final class HullAffinity {
     }
 
     static void show(TooltipMakerAPI t, AiPersonality.Person p, FleetMemberAPI m) {
+        for (String line : lines(p, m)) OfficerRow.text(t, line, 2);
+    }
+
+    /** The favourite-hull text for a personality: its two favourite hulls with progress, the active bonus, and a progress hint when on a ship. Empty when it has none. */
+    static List<String> lines(AiPersonality.Person p, FleetMemberAPI m) {
+        List<String> out = new java.util.ArrayList<String>();
         List<HullAffinity> pair = p == null ? null : BY_PORTRAIT.get(p.portrait);
-        if (pair == null) return;
+        if (pair == null) return out;
         for (HullAffinity a : pair) {
-            int d = (int)a.days(p);
             boolean here = a.matches(m);
-            String status = d >= DAYS ? (here ? "active" : "unlocked") : d + "/" + DAYS + " days";
-            String group = small(a.hull) ? "Small" : "Large";
-            OfficerRow.text(t, group + " favourite: " + a.title() + "  |  " + status, 3);
-            if (here) OfficerRow.text(t, "Hull Attunement: " + a.bonus(), 2);
+            out.add("Favourite hull: " + a.title());
+            if (here) out.add("Hull Attunement: " + a.bonus());
         }
         if (m != null) {
             HullAffinity a = current(p, m);
-            if (a == null) OfficerRow.text(t, "Serve on a favourite hull to progress.", 2);
-            else if (a.days(p) < DAYS) OfficerRow.text(t, m.isMothballed() ? "Paused while mothballed."
+            if (a == null) out.add("Serve on a favourite hull to progress.");
+            else if (a.days(p) < DAYS) out.add(m.isMothballed() ? "Paused while mothballed."
                 : AiSub.count(m) < AiSub.MAX_SUBS ? "Develop all three subroutines to start attunement."
-                : "Attunement in progress. Each favourite takes 90 days of service.", 2);
+                : "Attunement in progress. Each favourite takes 90 days of service.");
         }
+        return out;
     }
 
     String bonus() {
