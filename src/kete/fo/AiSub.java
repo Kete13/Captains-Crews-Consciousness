@@ -238,6 +238,7 @@ public class AiSub {
   if(m.isMothballed())return "Reactivate this ship first.";
   if(r.dev!=null)return "Development is already in progress.";
   if(r.subs.size()>=MAX_SUBS)return "All "+MAX_SUBS+" subroutine slots are filled.";
+  if(AiPersonality.awaitsPersonality(m)){int left=AiPersonality.daysLeft(m);return left>0?"A personality comes first: this core can develop one in "+left+" more days. Subroutine service counts once it has taken command.":"A personality is ready to develop. Choose it first; subroutine service counts once it has taken command.";}
   if(r.service<eligibleDays())return "Not yet eligible: "+(int)Math.ceil(eligibleDays()-r.service)+" more days of service.";
   CampaignFleetAPI fleet=Global.getSector()==null?null:Global.getSector().getPlayerFleet();if(fleet==null)return "No fleet.";CargoAPI cargo=fleet.getCargo();
   int slot=r.subs.size(),price=credits(slot);String core=coreCost(slot);
@@ -286,7 +287,7 @@ public class AiSub {
  }
  public static Record pendingOffer(){
   State s=state();if(s==null)return null;
-  for(Record r:s.records){FleetMemberAPI m=Plugin.member(r.ship);if(m!=null&&!m.isMothballed()&&find(m)==r&&r.dev==null&&!r.offered&&r.subs.size()<MAX_SUBS&&r.service>=eligibleDays())return r;}
+  for(Record r:s.records){FleetMemberAPI m=Plugin.member(r.ship);if(m!=null&&!m.isMothballed()&&find(m)==r&&r.dev==null&&!r.offered&&r.subs.size()<MAX_SUBS&&r.service>=eligibleDays()&&!AiPersonality.awaitsPersonality(m))return r;}
   return null;
  }
 
@@ -299,7 +300,7 @@ public class AiSub {
    if(!eligibleShip(m)||m.isMothballed())continue;
    Record r=ensure(m);if(r==null)continue;
    if(r.dev!=null){r.dev.left-=days;if(r.dev.left<=0)complete(r,m);}
-   else if(r.subs.size()<MAX_SUBS)r.service+=days;
+   else if(r.subs.size()<MAX_SUBS){if(AiPersonality.awaitsPersonality(m))r.service=0;else r.service+=days;}
   }
  }
 
@@ -544,6 +545,7 @@ public class AiSub {
    }
    if(r.dev!=null)out.add("Developing slot "+(r.dev.slot+1)+": "+(int)Math.ceil(r.dev.left)+" of "+(int)r.dev.total+" days remaining.");
    else if(r.subs.size()>=MAX_SUBS)out.add("All subroutine slots filled.");
+   else if(AiPersonality.awaitsPersonality(m))out.add("A personality comes first; subroutine service counts once it has taken command.");
    else if(r.service>=eligibleDays()){out.add("Eligible: "+credits(r.subs.size())+" credits + 1 "+coreName(coreCost(r.subs.size()))+", "+devDays(r.subs.size())+" days.");String lack=shortfall(r.subs.size());if(lack!=null)out.add("Cannot afford yet: still need "+lack+".");}
    else out.add("Eligible in "+(int)Math.ceil(eligibleDays()-r.service)+" days of service.");
    if(!r.subs.isEmpty()||r.dev!=null)out.add("Removing this core deactivates these subroutines and pauses development. They stay on this ship and return when "+(r.personality==null?"a "+r.coreName+" is reinstalled.":owner(r)+" returns to this ship."));

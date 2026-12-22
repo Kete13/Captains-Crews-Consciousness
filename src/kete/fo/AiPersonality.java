@@ -155,6 +155,16 @@ public final class AiPersonality {
   Watch w=watch(m.getCaptain().getId());float left=developDays()-(w==null?0:w.days);return Math.max(0,(int)Math.ceil(left));
  }
  public static boolean ready(FleetMemberAPI m){return daysLeft(m)==0;}
+ /**
+  * True while this ship's core has no personality and has not yet been offered one: the personality comes first, and subroutine
+  * service only counts once it has taken command. False for named characters, enemy-style cores that already have one, a core
+  * whose offer was already shown (declined), and when personalities are switched off.
+  */
+ public static boolean awaitsPersonality(FleetMemberAPI m){
+  if(m==null||state()==null||!AiVariety.master||!AiSub.eligibleShip(m)||named(m)||on(m)!=null)return false;
+  PersonAPI core=m.getCaptain();if(memo(core,NPC_DONE)!=null)return false;
+  Watch w=watch(core.getId());return w==null||!w.offered;
+ }
  /** Adds service days for every core on a ship without a personality (not while mothballed). */
  public static void advance(float seconds){
   State s=state();if(s==null||Global.getSector()==null||Global.getSector().getClock()==null||!Plugin.fleetReady())return;
@@ -212,7 +222,10 @@ public final class AiPersonality {
  /** Returns the ship's personality to the roster and restores the core's own name, portrait and temperament. */
  public static String detach(FleetMemberAPI m){
   Person p=on(m);if(p==null)return "No personality is active on this ship.";
-  release(p,m.getCaptain(),"Left "+m.getShipName()+".");
+  PersonAPI core=m.getCaptain();
+  release(p,core,"Left "+m.getShipName()+".");
+  // With no personality the core starts again as if just installed: a new personality first, subroutines a set time after that.
+  Watch w=core==null?null:watch(core.getId());if(w!=null)state().watches.remove(w);
   AiSub.tell("AI Personality: "+p.name+" returned to the roster.");
   Plugin.Sync.signatures.remove(m.getId());
   return null;
