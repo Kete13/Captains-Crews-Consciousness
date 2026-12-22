@@ -37,6 +37,10 @@ public class VoicePlaybackTests {
         WreckClaims.clear();
         // Every Line ID maps to the id build_sounds.py gives the file in the voice pack.
         for(int c=0;c<CaptainRoster.NAMES.length;c++)check(VoicePlayback.soundId(VoiceApi.lineId(c,0,0)).startsWith("ccc_voice_"+String.format("%02d_",c)),"prefix "+c);
+        // A battle with no captain chatter still moves the channel: the ticker is an every-frame plugin that calls tick() and never throws, even with no battle.
+        VoicePlayback.Ticker ticker=new VoicePlayback.Ticker();
+        ticker.advance(0f,null);ticker.advance(0.016f,new ArrayList<com.fs.starfarer.api.input.InputEventAPI>());
+        check(ticker instanceof com.fs.starfarer.api.combat.EveryFrameCombatPlugin,"the channel has its own every-frame plugin");
         System.out.println("VoicePlaybackTests passed");
     }
 }
