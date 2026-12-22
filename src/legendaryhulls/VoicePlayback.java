@@ -51,9 +51,10 @@ public final class VoicePlayback implements VoiceApi.Listener {
    channel=new VoiceChannel(new VoiceChannel.Out(){public VoiceChannel.Handle play(String sound,boolean loud){return play(sound,loud,1f);}
     public VoiceChannel.Handle play(String sound,boolean loud,float pitch){
     final SoundAPI s=Global.getSoundPlayer().playUISound(sound,pitch,volume()*(loud?1f:NORMAL_GAIN));
-    if(s==null)return null;
+    if(s==null){debug("Voice line not played: "+sound+": the game could not play that sound id.");return null;}
     return new VoiceChannel.Handle(){public boolean isPlaying(){return s.isPlaying();}public void stop(){s.stop();}};
    }},lengths);
+   channel.onDrop(new VoiceChannel.Drop(){public void dropped(String sound,String event,String reason){debug("Voice line not played: "+sound+" ("+event+"): "+reason+".");}});
   }
   return channel;
  }
@@ -71,9 +72,14 @@ public final class VoicePlayback implements VoiceApi.Listener {
  }
  static boolean enabled(){try{Boolean b=lunalib.lunaSettings.LunaSettings.getBoolean(LegendSettings.MOD,ENABLED);return b==null||b;}catch(Throwable t){return true;}}
  static float volume(){try{Integer v=lunalib.lunaSettings.LunaSettings.getInt(LegendSettings.MOD,VOLUME);return v==null?1f:Math.max(0,Math.min(100,v))/100f;}catch(Throwable t){return 1f;}}
+ /** Debug mode only: says in the log why a line was not voiced. */
+ static void debug(String message){try{if(LegendSettings.debugMode())Global.getLogger(VoicePlayback.class).info(message);}catch(RuntimeException|LinkageError ignored){}}
  public void onLine(VoiceApi.Line line){
   String sound=choose(line,known,enabled());
-  if(sound==null)return;
+  if(sound==null){
+   if(line!=null&&line.id!=null&&VoiceApi.CHATTER.equals(line.kind)&&line.owner()==0&&line.primary&&enabled())debug("Voice line not played: "+soundId(line.id)+" ("+line.event+"): no recording in the voice pack.");
+   return;
+  }
   if(volume()<=0f||Global.getCombatEngine()==null)return;
   channel().request(sound,line.event,now(),line.pitch);
  }
