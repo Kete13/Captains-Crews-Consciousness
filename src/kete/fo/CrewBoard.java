@@ -287,13 +287,19 @@ public class CrewBoard extends BaseIntelPlugin {
   */
  private void face(TooltipMakerAPI t,String portrait,int size,String title,String text){face(t,portrait,size,title,text,null,null,null);}
  /** As above, with an optional action button inside the card so it clearly belongs to this personality. */
- private void face(TooltipMakerAPI t,String portrait,int size,String title,String text,CrewButtons buttons,String buttonLabel,String buttonId){
+ private void face(TooltipMakerAPI t,String portrait,int size,String title,String text,CrewButtons buttons,String buttonLabel,String buttonId){face(t,portrait,size,title,text,buttons,buttonLabel,buttonId,null);}
+ /** Rough height of wrapped text in the card, so a card with extra lines grows to hold them instead of overflowing its outline. */
+ static float wrapped(String s,float width){return Math.max(1,(int)Math.ceil(s.length()*7.5f/Math.max(80f,width)))*17f;}
+ /** As above, with extra lines inside the card under the text (the card grows to fit them). */
+ private void face(TooltipMakerAPI t,String portrait,int size,String title,String text,CrewButtons buttons,String buttonLabel,String buttonId,List<String> more){
   float width=Math.max(260,cardWidth),height=size+14,textX=size+18;
+  if(more!=null&&!more.isEmpty()){float inner=width-textX-8,need=14+22+wrapped(text,inner)+8;for(String m:more)need+=wrapped(m,inner)+2;height=Math.max(height,need);}
   CustomPanelAPI card=Global.getSettings().createCustom(width,height,new CardFrame(new Color(70,140,150)));
   if(portrait!=null){try{TooltipMakerAPI image=card.createUIElement(size,size,false);image.addImage(portrait,size,size,0);card.addUIElement(image).inTL(7,7);}catch(RuntimeException unloadable){/* portrait missing: text only */}}
   TooltipMakerAPI body=card.createUIElement(width-textX-8,height-10,false);body.setParaFontVictor14();
   LabelAPI name=OfficerRow.text(body,title,0);if(name!=null){name.setHighlight(title);name.setHighlightColors(Misc.getBasePlayerColor());}
   OfficerRow.text(body,text,4);
+  if(more!=null)for(String line:more)OfficerRow.text(body,line,2);
   if(buttons!=null&&buttonLabel!=null)buttons.add(body,buttonLabel,buttonId,Math.min(220,width-textX-20),22,6);
   card.addUIElement(body).inTL(textX,5);
   if(cardBadge!=null){try{TooltipMakerAPI badge=card.createUIElement(28,28,false);badge.addImage(cardBadge,28,28,0);card.addUIElement(badge).inTL(width-36,6);}catch(RuntimeException unloadable){/* no badge */}}
@@ -304,7 +310,6 @@ public class CrewBoard extends BaseIntelPlugin {
  private void personalityPanel(TooltipMakerAPI right,FleetMemberAPI ship,float rightW,CrewButtons buttons){
   right.addSectionHeading("AI captain: "+ship.getShipName(),Alignment.MID,0);
   AiPersonality.Person p=AiPersonality.on(ship);
-  HullAffinity.show(right,p,ship);
   List<AiCores.Core> cores=AiCores.available();
   StringBuilder cargoLine=new StringBuilder("AI cores in cargo: ");for(int i=0;i<cores.size();i++)cargoLine.append(i>0?", ":"").append(cores.get(i).name).append(" x").append(cores.get(i).count);if(cores.isEmpty())cargoLine.append("none");
   OfficerRow.text(right,cargoLine.toString(),3);
@@ -316,8 +321,8 @@ public class CrewBoard extends BaseIntelPlugin {
   }
   String type=ship.getCaptain().getAICoreId(),core=AiSub.coreName(type);
   if(p!=null){
-   face(right,p.portrait!=null?p.portrait:ship.getCaptain().getPortraitSprite(),FACE_MAIN,p.name,core+" | "+(p.temperament==null?"own temperament":p.temperament)+" | "+AiPersonality.flavour(p.temperament));
-   for(String line:AiChatter.traitLines(AiPersonality.traitsOf(p)))OfficerRow.text(right,line,2);
+   List<String> inside=new ArrayList<String>(AiChatter.traitLines(AiPersonality.traitsOf(p)));inside.addAll(HullAffinity.lines(p,ship));
+   face(right,p.portrait!=null?p.portrait:ship.getCaptain().getPortraitSprite(),FACE_MAIN,p.name,core+" | "+(p.temperament==null?"own temperament":p.temperament)+" | "+AiPersonality.flavour(p.temperament),null,null,null,inside);
    buttons.add(right,"Detach personality","aip:detach",160,24,4);
   }else if(AiPersonality.named(ship)){
    face(right,ship.getCaptain().getPortraitSprite(),FACE_MAIN,ship.getCaptain().getNameString(),core+" | named character: keeps its own personality. Subroutines develop as for any AI core.");
