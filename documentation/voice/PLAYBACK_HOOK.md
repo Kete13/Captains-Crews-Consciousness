@@ -48,3 +48,11 @@ CCC plays the pack's recordings itself (`VoicePlayback`), so the pack needs no J
 ## Not covered yet
 
 Dialog scenes (recruitment, group stories, missions) and AI-core chatter do not call the hook yet. `VoiceApi.VERSION` is bumped when a signature or the event list changes (3 added `death`).
+
+## AI personality chatter
+
+AI core personalities (`kete.fo.AiChatter`) send their lines through the same hook, as `CHATTER` lines with `captain` -1:
+
+- `id` is `ai_<look>.<set>.<trigger>.<n>`, or `ai_<look>.quirk_<trait>.<trigger>.<n>` for a trait quirk; the sound is `ccc_voice_` plus the id with dots as underscores. `<look>` comes from the portrait (`data/config/kete_ai_looks.json`: female, male, robotic, animalistic, other; robotic if the portrait has none). `<set>` is the temperament (reckless, aggressive, steady, cautious). `<n>` counts from 0 in the order of `data/config/kete_ai_voices.json`.
+- `event` is the channel event for the trigger: engage is `deploy`, damage `hurt`, overload `overload`, ally_lost `allylost`, big_kill `bigkill`, retreat `retreat`, victory `victory`.
+- `pitch` sets playback pitch and speed by core tier (`tierPitch` in `kete_ai_voices.json`, kept between 0.85 and 1.08). Captains' lines are always 1.

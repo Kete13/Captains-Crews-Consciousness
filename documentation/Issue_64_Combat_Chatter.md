@@ -33,3 +33,7 @@ Throttling, caps, no repeats, quirk use, gating (off, master switch), trigger de
 - [ ] Opening, damage, overload, retreat, kill/loss and victory lines each appear at sensible moments.
 - [ ] Traits appear on the personality card; old saves get traits lazily.
 - [ ] No lines from enemy ships, fighters or unbound cores.
+
+## Voices (2026-12-22)
+
+Lines now come in one set per temperament (reckless, aggressive, steady, cautious) on every core type; the old edge, ledger and neutral sets are gone, and steady is used when a temperament is unknown. Eight traits each have quirks for every trigger. With the CCC Voice Pack each line is spoken in the voice of the portrait's look, pitched by core tier: see `documentation/voice/PLAYBACK_HOOK.md`.

@@ -16,13 +16,20 @@ import org.json.JSONObject;
  * Combat chatter for AI personalities (issue #64): short text lines on the combat message area, by temperament voice, with an
  * occasional quirk line from the personality's flavour traits. Text only; no effect on combat. Off by default; sparse by design.
  *
- * <p>Voices, trait quirks and the temperament-to-voice map are data ({@code kete_ai_voices.json}). Only personalities on the
+ * <p>Voices, trait quirks and the temperament-to-voice map are data ({@code kete_ai_voices.json}). With the CCC Voice Pack each
+ * line is also spoken, in the voice of the personality's portrait look ({@code kete_ai_looks.json}), pitched by core tier. Only personalities on the
  * player's roster that are in battle on the player's side speak. Throttling (per personality, overall, per battle, and never the
  * same line twice for one personality in one battle) lives in {@link Brain}, which has no engine dependencies and is unit tested.
  */
 public final class AiChatter {
  private AiChatter(){}
- public static final String CONFIG="data/config/kete_ai_voices.json",KEY="kete_ai_chatter",MOD="legendary_hero_hulls";
+ public static final String CONFIG="data/config/kete_ai_voices.json",LOOKS="data/config/kete_ai_looks.json",KEY="kete_ai_chatter",MOD="legendary_hero_hulls";
+ /** A portrait with no look in kete_ai_looks.json is voiced as this look. */
+ public static final String DEFAULT_LOOK="robotic";
+ /** The voice pack's event for each trigger, which decides how its speaking channel treats the line. */
+ static final Map<String,String> EVENT_OF=new HashMap<String,String>();
+ static{EVENT_OF.put("engage","deploy");EVENT_OF.put("damage","hurt");EVENT_OF.put("overload","overload");EVENT_OF.put("ally_lost","allylost");EVENT_OF.put("big_kill","bigkill");EVENT_OF.put("retreat","retreat");EVENT_OF.put("victory","victory");}
+ static final float PITCH_MIN=.85f,PITCH_MAX=1.08f;
  public static final String[] TRIGGERS={"engage","damage","overload","ally_lost","big_kill","retreat","victory"};
  public static final int OFF=0,SPARSE=1,NORMAL=2;
 
@@ -30,7 +37,11 @@ public final class AiChatter {
  static final Map<String,Map<String,List<String>>> voices=new LinkedHashMap<String,Map<String,List<String>>>();
  static final Map<String,String> temperamentVoices=new HashMap<String,String>();
  static final Set<String> vanillaCores=new HashSet<String>();
- static String neutralVoice="neutral";
+ static String neutralVoice="steady";
+ /** Each portrait's look, and the voice-pack id of every line: set lines by voice and text, quirks by text. */
+ static final Map<String,String> lookOf=new HashMap<String,String>(),setIds=new HashMap<String,String>(),quirkIds=new HashMap<String,String>();
+ static final Map<String,Float> tierPitch=new HashMap<String,Float>();
+ static float defaultPitch=1f;
  /** A flavour trait: display name, one-line description and quirk lines by trigger. */
  public static final class Trait{public String id,name,text;public Map<String,List<String>> quirks=new HashMap<String,List<String>>();}
  static final Map<String,Trait> traits=new LinkedHashMap<String,Trait>();
@@ -40,7 +51,7 @@ public final class AiChatter {
 
  /** Loads the voices and traits. A bad file switches chatter and traits off rather than breaking anything. */
  public static void load(){
-  voices.clear();temperamentVoices.clear();vanillaCores.clear();traits.clear();neutralVoice="neutral";
+  voices.clear();temperamentVoices.clear();vanillaCores.clear();traits.clear();neutralVoice="steady";setIds.clear();quirkIds.clear();tierPitch.clear();defaultPitch=1f;
   try{
    JSONObject config=Global.getSettings().loadJSON(CONFIG,MOD);
    Map<String,Map<String,List<String>>> readVoices=new LinkedHashMap<String,Map<String,List<String>>>();
@@ -62,14 +73,35 @@ public final class AiChatter {
     readTraits.put(id,t);
    }
    voices.putAll(readVoices);neutralVoice=neutral;temperamentVoices.putAll(readMap);vanillaCores.addAll(readCores);traits.putAll(readTraits);
-  }catch(Exception ex){voices.clear();temperamentVoices.clear();vanillaCores.clear();traits.clear();Global.getLogger(AiChatter.class).error("AI chatter and traits disabled: invalid config",ex);}
+   for(Map.Entry<String,Map<String,List<String>>> e:voices.entrySet())for(Map.Entry<String,List<String>> b:e.getValue().entrySet())for(int i=0;i<b.getValue().size();i++)setIds.put(e.getKey()+"\n"+b.getValue().get(i),e.getKey()+"."+b.getKey()+"."+i);
+   for(Trait t:traits.values())for(Map.Entry<String,List<String>> b:t.quirks.entrySet())for(int i=0;i<b.getValue().size();i++)quirkIds.put(b.getValue().get(i),"quirk_"+t.id+"."+b.getKey()+"."+i);
+   JSONObject tp=config.optJSONObject("tierPitch");
+   if(tp!=null)for(Iterator<?> it=tp.keys();it.hasNext();){String k=(String)it.next();if(k.startsWith("_"))continue;float f=clampPitch((float)tp.getDouble(k));if("default".equals(k))defaultPitch=f;else tierPitch.put(k,f);}
+  }catch(Exception ex){voices.clear();temperamentVoices.clear();vanillaCores.clear();traits.clear();setIds.clear();quirkIds.clear();tierPitch.clear();Global.getLogger(AiChatter.class).error("AI chatter and traits disabled: invalid config",ex);}
+  loadLooks();
+ }
+ /** Portrait looks for voicing. A missing or bad file only means every portrait uses the default look. */
+ static void loadLooks(){
+  lookOf.clear();
+  try{JSONObject p=Global.getSettings().loadJSON(LOOKS,MOD).getJSONObject("portraits");for(Iterator<?> it=p.keys();it.hasNext();){String k=(String)it.next();lookOf.put(k,p.getString(k));}}
+  catch(Throwable t){lookOf.clear();try{Global.getLogger(AiChatter.class).warn("AI portrait looks not loaded: "+t);}catch(Throwable ignored){}}
+ }
+ static float clampPitch(float f){return Math.max(PITCH_MIN,Math.min(PITCH_MAX,f));}
+ /** The look a portrait is voiced in. */
+ public static String lookFor(String portrait){String l=portrait==null?null:lookOf.get(portrait);return l==null?DEFAULT_LOOK:l;}
+ /** Pitch (and speed) of a core type's voice: lower for weaker tiers, higher for stronger ones. */
+ public static float pitchFor(String coreType){Float f=coreType==null?null:tierPitch.get(coreType);return f==null?defaultPitch:f;}
+ /** The voice-pack Line ID of a line, such as {@code ai_female.reckless.engage.0}, or null for a line not in the data. */
+ public static String voiceId(String look,String voice,String line){
+  String id=quirkIds.get(line);if(id==null)id=setIds.get(voice+"\n"+line);
+  return id==null?null:"ai_"+(look==null?DEFAULT_LOOK:look)+"."+id;
  }
 
  // ---- voices and traits --------------------------------------------------------------------------------
- /** The voice a personality speaks in: by temperament on the vanilla core types, neutral on any other (modded) core. */
+ /** The line set a personality speaks from: its temperament's, on any core type; the neutral set when the temperament is unknown. */
  public static String voiceFor(String coreType,String temperament){
-  if(coreType!=null&&vanillaCores.contains(coreType)){String v=temperamentVoices.get(AiVariety.normalise(temperament));if(v!=null)return v;}
-  return neutralVoice;
+  String v=temperament==null?null:temperamentVoices.get(AiVariety.normalise(temperament));
+  return v==null?neutralVoice:v;
  }
  public static Trait trait(String id){return traits.get(id);}
  /** Number of flavour traits every personality has. */
@@ -186,14 +218,20 @@ public final class AiChatter {
    return best;
   }
   boolean say(ShipAPI ship,AiPersonality.Person p,String trigger,float now){
-   String line=brain.say(now,p.id,voiceFor(p.coreType,p.temperament),trigger,AiPersonality.traitsOf(p));
+   String voice=voiceFor(p.coreType,p.temperament);
+   String line=brain.say(now,p.id,voice,trigger,AiPersonality.traitsOf(p));
    if(line==null)return false;
-   show(ship,p,line);return true;
+   show(ship,p,line);
+   voice(ship,p,voice,trigger,line);return true;
   }
  }
 
  /** Replaceable in tests. */
  static java.util.function.Consumer<String[]> sink=new java.util.function.Consumer<String[]>(){public void accept(String[] nameAndLine){}};
+ /** Hands the line to the voice pack, if one is listening: in the portrait's look, pitched by core tier. */
+ static void voice(ShipAPI ship,AiPersonality.Person p,String voice,String trigger,String line){
+  try{String id=voiceId(lookFor(p.portrait),voice,line);if(id!=null)legendaryhulls.VoiceApi.aiChatter(ship,id,EVENT_OF.get(trigger),line,pitchFor(p.coreType));}catch(Throwable ignored){}
+ }
  static void show(ShipAPI ship,AiPersonality.Person p,String line){
   try{sink.accept(new String[]{p.name,line});}catch(RuntimeException ignored){}
   try{Global.getCombatEngine().getCombatUI().addMessage(1,ship,new Color(190,215,255),p.name+": ",Color.WHITE,line);}catch(Throwable ignored){}
