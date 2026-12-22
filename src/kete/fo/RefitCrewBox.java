@@ -21,7 +21,7 @@ public class RefitCrewBox implements EveryFrameScript {
     private FleetMemberAPI member;
     private ShipVariantAPI variant;
     private CrewRefitPanel picker;
-    private boolean openRequested, closeRequested, logged, coreWindowRequested;
+    private boolean openRequested, closeRequested, logged, coreWindowRequested, ownsCoreWindow;
     /** The explicit AI core button beside the box, and the live captain portrait drawn over the vanilla slot (which only refreshes when the ship is re-selected). */
     private CustomPanelAPI chip, portraitOverlay;
     private int frame, missedAnchorFrames;
@@ -81,7 +81,7 @@ public class RefitCrewBox implements EveryFrameScript {
             if(box!=null&&captain!=null)box.getPosition().rightOfTop(captain,8);
             if(chip!=null&&box!=null)chip.getPosition().rightOfTop(box,6);
             if(portraitOverlay!=null&&captain!=null&&attachedTo!=null){PositionAPI cp=captain.getPosition(),pp=attachedTo.getPosition();if(cp!=null&&pp!=null)portraitOverlay.getPosition().inTL(cp.getX()-pp.getX(),pp.getY()+pp.getHeight()-cp.getY()-cp.getHeight());}
-            if(coreWindowRequested){coreWindowRequested=false;if(AiCores.automated(member)&&!AiCorePopup.isOpen())AiCorePopup.open(adder.getCorePanel(),member,new Runnable(){public void run(){RefitButtonAdder.setRequiresVariantUpdate(true);}});}
+            if(coreWindowRequested){coreWindowRequested=false;if(AiCores.automated(member)&&!AiCorePopup.isOpen())ownsCoreWindow=AiCorePopup.open(adder.getCorePanel(),member,new Runnable(){public void run(){RefitButtonAdder.setRequiresVariantUpdate(true);}});}
             if(openRequested){openRequested=false;openPicker(adder.getCorePanel());}
         }catch(RuntimeException failure){
             if(!logged){Global.getLogger(RefitCrewBox.class).warn("Could not attach captain-side Command Crew box; Additional Options remains available",failure);logged=true;}
@@ -113,7 +113,7 @@ public class RefitCrewBox implements EveryFrameScript {
     private void openPicker(UIPanelAPI parent){
         if(popup!=null)return;
         // Automated ships: the box opens the AI core window (cores and personalities) instead of the human crew picker.
-        if(AiCores.automated(member)){AiCorePopup.open(parent,member,new Runnable(){public void run(){RefitButtonAdder.setRequiresVariantUpdate(true);}});return;}
+        if(AiCores.automated(member)){ownsCoreWindow=AiCorePopup.open(parent,member,new Runnable(){public void run(){RefitButtonAdder.setRequiresVariantUpdate(true);}});return;}
         float width=Math.min(820,Global.getSettings().getScreenWidth()-80),height=Math.min(660,Global.getSettings().getScreenHeight()-120);
         PopupPlugin backdrop=new PopupPlugin();popup=Global.getSettings().createCustom(width,height,backdrop);popupParent=parent;
         parent.addComponent(popup).inMid();parent.bringComponentToTop(popup);
@@ -125,7 +125,8 @@ public class RefitCrewBox implements EveryFrameScript {
     }
     private void closePopup(){if(picker!=null)picker.dispose();if(popup!=null&&popupParent!=null)popupParent.removeComponent(popup);picker=null;popup=null;popupParent=null;}
     private void removeExtras(){if(attachedTo!=null){if(chip!=null)attachedTo.removeComponent(chip);if(portraitOverlay!=null)attachedTo.removeComponent(portraitOverlay);}chip=null;portraitOverlay=null;}
-    private void detach(){AiCorePopup.closeCurrent();closePopup();removeExtras();if(box!=null&&attachedTo!=null)attachedTo.removeComponent(box);box=null;attachedTo=null;captain=null;member=null;variant=null;openRequested=false;closeRequested=false;}
+    /** detach() runs every frame on every tab but Refit, so it may only close a window this box opened, never one opened from the Fleet screen. */
+    private void detach(){if(ownsCoreWindow){ownsCoreWindow=false;AiCorePopup.closeCurrent();}closePopup();removeExtras();if(box!=null&&attachedTo!=null)attachedTo.removeComponent(box);box=null;attachedTo=null;captain=null;member=null;variant=null;openRequested=false;closeRequested=false;}
 
     /** AI-captained ships, and ships holding only a preserved AI set, show the subroutine strip instead of the human crew box. */
     private boolean aiMode(){if(member==null)return false;AiSub.View v=AiSub.view(member);return v!=null&&(v.active||!Plugin.captain(member));}

@@ -76,7 +76,7 @@ final class AiCorePopup {
         public void advance(float amount) {
             try {
                 if (closed) return;
-                age += amount;
+                age += amount > 0 ? amount : 1f / 60f;
                 CoreUITabId now = Global.getSector() == null ? null : Global.getSector().getCampaignUI().getCurrentCoreTab();
                 if (closeRequested) { log(reason); remove(); return; }
                 if (now != tab) { log("screen changed from " + tab + " to " + now); remove(); return; }
