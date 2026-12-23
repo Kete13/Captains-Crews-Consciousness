@@ -80,10 +80,17 @@ public class AiChatterTests extends AiPersonalityTests {
   String first=b.say(10f,"p1","reckless","engage",null);ok(first!=null&&AiChatter.voices.get("reckless").get("engage").contains(first),"a line from the voice's bank for that trigger");
   ok(b.say(12f,"p2","cautious","engage",null)==null,"overall cooldown: nobody else within 6 s");
   ok(b.say(17f,"p2","cautious","engage",null)!=null,"another personality may speak after 6 s");
-  ok(b.say(25f,"p1","reckless","damage",null)==null,"per-personality cooldown: 25 s");
+  ok(b.say(25f,"p1","reckless","victory",null)==null,"per-personality cooldown: 25 s");
   ok(b.say(36f,"p1","reckless","damage",null)!=null,"the same personality speaks again after 25 s");
   ok(b.say(100f,"p3","nobody","engage",null)==null&&b.say(100f,"p3","reckless","dancing",null)==null,"an unknown voice or trigger says nothing");
   ok(b.said()==3,"three lines so far");
+  // Status lines (damaged, overloaded, last words) skip the spacing; ordinary ones do not; last words also skip the battle cap.
+  AiChatter.Brain st=new AiChatter.Brain(AiChatter.Limits.of(AiChatter.NORMAL),new Random(11));
+  ok(st.say(10f,"p1","reckless","engage",null)!=null&&st.say(11f,"p2","steady","damage",null)!=null&&st.say(12f,"p2","steady","overload",null)!=null&&st.say(12.5f,"p1","reckless","damage",null)!=null,"damaged and overloaded lines ignore the overall and per-personality spacing");
+  ok(st.say(13f,"p3","cautious","engage",null)==null,"an ordinary line still waits");
+  AiChatter.Brain capped=new AiChatter.Brain(new AiChatter.Limits(0f,0f,1,0f),new Random(12));
+  ok(capped.say(1f,"p1","steady","victory",null)!=null&&capped.say(2f,"p1","steady","damage",null)==null&&capped.say(3f,"p1","steady","death",null)!=null,"last words come through the per-battle cap");
+  for(String v:AiChatter.voices.keySet()){String last=AiChatter.voices.get(v).get("death").get(0);ok(last.endsWith("—")||last.endsWith("-"),"last words break off: "+last);}
   // Battle cap: 12 normal.
   b=new AiChatter.Brain(AiChatter.Limits.of(AiChatter.NORMAL),new Random(2));int n=0;float t=0;
   for(int i=0;i<200;i++){t+=30f;if(b.say(t,"p"+(i%5),"steady",AiChatter.TRIGGERS[i%7],null)!=null)n++;}
@@ -137,6 +144,13 @@ public class AiChatterTests extends AiPersonalityTests {
   // Ally lost near a speaker; a far one is ignored.
   Fighter foe2=new Fighter(ship("foe2",gamma("Foe2")).api,1);ships.add(foe2);int before=said.size();foe.hulk=true;foe.loc.set(9000f,0f);plugin.scan(engine,200f);ok(said.size()==before,"a kill far from every speaking ship is ignored");
   Fighter lost=new Fighter(ship("lost",gamma("Lost")).api,0);lost.hulk=true;lost.loc.set(100f,0f);ships.add(lost);plugin.scan(engine,300f);ok(said.size()>before,"a lost ally nearby is mentioned");
+  // A speaking ship that becomes a wreck says one last line, once; a retreating one does not.
+  {AiChatter.Plugin d=new AiChatter.Plugin(AiChatter.Limits.of(AiChatter.NORMAL));said.clear();
+   d.scan(engine,50f);d.scan(engine,90f);int alive=said.size();
+   f2.hulk=true;d.scan(engine,200f);int dead=said.size();
+   boolean last=false;for(String[] l:said)if(l[0].equals("Ledger"))for(String line:AiChatter.voices.get("cautious").get("death"))if(l[1].equals(line))last=true;
+   d.scan(engine,300f);ok(dead==alive+1&&last&&said.size()==dead,"a destroyed personality's ship says its last words once: "+(dead-alive)+" "+last);
+   f2.hulk=false;}
   // Never above the cap whatever happens.
   for(int i=0;i<100;i++){f1.retreating=i%2==0;f2.overloaded=i%2==1;f1.hull=.1f;plugin.scan(engine,400f+i*40f);}
   ok(said.size()<=12,"never more than twelve lines in a battle: "+said.size());
@@ -175,7 +189,7 @@ public class AiChatterTests extends AiPersonalityTests {
   Set<String> ids=new HashSet<String>();int n=0;
   for(String v:AiChatter.voices.keySet())for(String t:AiChatter.TRIGGERS)for(String l:AiChatter.voices.get(v).get(t)){n++;ids.add(AiChatter.voiceId("male",v,l));}
   for(AiChatter.Trait t:AiChatter.traits.values())for(List<String> l:t.quirks.values())for(String q:l){n++;ids.add(AiChatter.voiceId("male","steady",q));}
-  ok(n==234&&ids.size()==234&&!ids.contains(null),"234 lines, each with its own id: "+ids.size());
+  ok(n==254&&ids.size()==254&&!ids.contains(null),"254 lines, each with its own id: "+ids.size());
   for(String t:AiChatter.TRIGGERS)ok(Arrays.asList(legendaryhulls.VoiceApi.EVENTS).contains(AiChatter.EVENT_OF.get(t))||"retreat".equals(AiChatter.EVENT_OF.get(t)),"trigger "+t+" maps to a channel event");
   // The line reaches a voice listener with its id and pitch.
   final List<legendaryhulls.VoiceApi.Line> heard=new ArrayList<legendaryhulls.VoiceApi.Line>();legendaryhulls.VoiceApi.Listener ear=heard::add;legendaryhulls.VoiceApi.register(ear);

@@ -28,9 +28,11 @@ public final class AiChatter {
  public static final String DEFAULT_LOOK="robotic";
  /** The voice pack's event for each trigger, which decides how its speaking channel treats the line. */
  static final Map<String,String> EVENT_OF=new HashMap<String,String>();
- static{EVENT_OF.put("engage","deploy");EVENT_OF.put("damage","hurt");EVENT_OF.put("overload","overload");EVENT_OF.put("ally_lost","allylost");EVENT_OF.put("big_kill","bigkill");EVENT_OF.put("retreat","retreat");EVENT_OF.put("victory","victory");}
+ static{EVENT_OF.put("engage","deploy");EVENT_OF.put("damage","hurt");EVENT_OF.put("overload","overload");EVENT_OF.put("ally_lost","allylost");EVENT_OF.put("big_kill","bigkill");EVENT_OF.put("retreat","retreat");EVENT_OF.put("victory","victory");EVENT_OF.put("death","death");}
  static final float PITCH_MIN=.85f,PITCH_MAX=1.08f;
- public static final String[] TRIGGERS={"engage","damage","overload","ally_lost","big_kill","retreat","victory"};
+ /** Triggers that always get through the chatter spacing (see {@link Brain#say}). */
+ static final Set<String> STATUS=new HashSet<String>(Arrays.asList("damage","overload","death"));
+ public static final String[] TRIGGERS={"engage","damage","overload","ally_lost","big_kill","retreat","victory","death"};
  public static final int OFF=0,SPARSE=1,NORMAL=2;
 
  // ---- data (reset on every load) ------------------------------------------------------------------
@@ -141,9 +143,11 @@ public final class AiChatter {
    * The caller must only ask for triggers that actually happened.
    */
   public String say(float now,String personId,String voice,String trigger,List<String> traitIds){
-   if(said>=limits.perBattle)return null;
-   if(now-lastAny<limits.overall)return null;
-   Float last=lastBy.get(personId);if(last!=null&&now-last<limits.perPersonality)return null;
+   // Damaged, overloaded and last-words lines are status lines: the voice layer ranks them per speaker, so the chatter spacing does not hold them back. A last line also ignores the per-battle cap.
+   boolean status=STATUS.contains(trigger);
+   if(said>=limits.perBattle&&!"death".equals(trigger))return null;
+   if(!status&&now-lastAny<limits.overall)return null;
+   Float last=lastBy.get(personId);if(!status&&last!=null&&now-last<limits.perPersonality)return null;
    List<String> bank=voices.containsKey(voice)?voices.get(voice).get(trigger):null;if(bank==null)return null;
    Set<String> done=used.get(personId);if(done==null){done=new HashSet<String>();used.put(personId,done);}
    List<String> quirks=new ArrayList<String>();if(traitIds!=null)for(String id:traitIds){Trait t=traits.get(id);if(t!=null&&t.quirks.get(trigger)!=null)for(String q:t.quirks.get(trigger))if(!done.contains(q))quirks.add(q);}
@@ -158,7 +162,7 @@ public final class AiChatter {
 
  // ---- combat ------------------------------------------------------------------------------------------------
  /** Facts about one ship that triggers need, read by the plugin so trigger logic stays testable. */
- static final class Seen{boolean engaged,hurt50,hurt25,overloaded,retreating;}
+ static final class Seen{boolean engaged,hurt50,hurt25,overloaded,retreating,died;AiPersonality.Person person;}
 
  /** Starts chatter for this battle if it is switched on. Called when ships are created; safe to call many times. */
  public static void ensure(){
@@ -194,8 +198,14 @@ public final class AiChatter {
     if(speaker(ship)!=null)mine.add(ship);
    }
    if(foes>0)fought=true;
+   // A speaking ship that is now a wreck gets one last, cut-off line. Retreated ships are not wrecks and stay quiet.
+   for(Map.Entry<ShipAPI,Seen> e:new ArrayList<Map.Entry<ShipAPI,Seen>>(seen.entrySet())){
+    ShipAPI gone=e.getKey();Seen was=e.getValue();
+    if(was.died||was.person==null||!gone.isHulk()||gone.getOwner()!=0)continue;
+    was.died=true;say(gone,was.person,"death",now);
+   }
    for(ShipAPI ship:mine){
-    AiPersonality.Person p=speaker(ship);if(p==null)continue;Seen s=seen.get(ship);if(s==null){s=new Seen();seen.put(ship,s);}
+    AiPersonality.Person p=speaker(ship);if(p==null)continue;Seen s=seen.get(ship);if(s==null){s=new Seen();seen.put(ship,s);}s.person=p;
     if(!s.engaged&&foes>0&&now>2f&&now<40f){if(say(ship,p,"engage",now))s.engaged=true;}
     float hp=ship.getHullLevel();
     if(!s.hurt50&&hp<.5f){s.hurt50=true;say(ship,p,"damage",now);}
