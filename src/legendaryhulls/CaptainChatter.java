@@ -782,7 +782,7 @@ public class CaptainChatter implements AdvanceableListener {
  private boolean say(int event,float cooldown){return say(event,cooldown,null);}
  /** {@code wreck}: the ship this line reacts to, so only one captain is voiced for it: the first with a recording for its line. */
  private boolean say(int event,float cooldown,ShipAPI wreck){
-  if(clock-last[event]<cooldown || (event!=LOW && event!=DEATH && clock-lastAny<4f))return false;
+  if(clock-last[event]<cooldown || (event!=LOW && event!=DEATH && event!=HURT && event!=OVERLOAD && clock-lastAny<4f))return false;
   // Death lines are each captain's own, never a group radio call.
   String line=event==DEATH?null:GroupRadio.call(ship,who,event);int voiced=-1;
   if(line==null){

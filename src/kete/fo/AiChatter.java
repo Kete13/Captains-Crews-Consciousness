@@ -199,7 +199,7 @@ public final class AiChatter {
     if(!s.engaged&&foes>0&&now>2f&&now<40f){if(say(ship,p,"engage",now))s.engaged=true;}
     float hp=ship.getHullLevel();
     if(!s.hurt50&&hp<.5f){s.hurt50=true;say(ship,p,"damage",now);}
-    if(!s.hurt25&&hp<.25f){s.hurt25=true;say(ship,p,"damage",now);}
+    if(!s.hurt25&&hp<.25f){s.hurt25=true;say(ship,p,"damage",now,"low",null);}
     boolean ov=ship.getFluxTracker()!=null&&ship.getFluxTracker().isOverloaded();if(ov&&!s.overloaded)say(ship,p,"overload",now);s.overloaded=ov;
     boolean out=ship.isRetreating()||ship.isDirectRetreat();if(out&&!s.retreating)say(ship,p,"retreat",now);s.retreating=out;
    }
@@ -208,7 +208,7 @@ public final class AiChatter {
     if(!hulk.isHulk()||hulk.isFighter()||hulk.isShuttlePod()||counted.contains(hulk))continue;counted.add(hulk);
     ShipAPI near=nearest(mine,hulk);if(near==null)continue;AiPersonality.Person p=speaker(near);if(p==null)continue;
     if(hulk.getOwner()==0){say(near,p,"ally_lost",now);}
-    else if(hulk.getHullSize()==HullSize.CRUISER||hulk.getHullSize()==HullSize.CAPITAL_SHIP)say(near,p,"big_kill",now);
+    else if(hulk.getHullSize()==HullSize.CRUISER||hulk.getHullSize()==HullSize.CAPITAL_SHIP)say(near,p,"big_kill",now,null,hulk);
    }
    if(fought&&foes==0&&!won&&!mine.isEmpty()&&now>30f){for(ShipAPI first:mine){AiPersonality.Person p=speaker(first);if(p!=null&&say(first,p,"victory",now)){won=true;break;}}}
   }
@@ -217,27 +217,30 @@ public final class AiChatter {
    for(ShipAPI s:mine){if(s==hulk||s.getLocation()==null||hulk.getLocation()==null)continue;float dx=s.getLocation().x-hulk.getLocation().x,dy=s.getLocation().y-hulk.getLocation().y,d=dx*dx+dy*dy;if(d<bestD){bestD=d;best=s;}}
    return best;
   }
-  boolean say(ShipAPI ship,AiPersonality.Person p,String trigger,float now){
+  boolean say(ShipAPI ship,AiPersonality.Person p,String trigger,float now){return say(ship,p,trigger,now,null,null);}
+  /** {@code event}: the voice event when it is not the trigger's usual one; {@code wreck}: the ship this line reacts to, so only one speaker (captain or personality) is voiced for it. */
+  boolean say(ShipAPI ship,AiPersonality.Person p,String trigger,float now,String event,ShipAPI wreck){
    String voice=voiceFor(p.coreType,p.temperament);
    String line=brain.say(now,p.id,voice,trigger,AiPersonality.traitsOf(p));
    if(line==null)return false;
    show(ship,p,line);
-   voice(ship,p,voice,trigger,line);return true;
+   voice(ship,p,voice,trigger,line,event,wreck);return true;
   }
  }
 
  /** Replaceable in tests. */
  static java.util.function.Consumer<String[]> sink=new java.util.function.Consumer<String[]>(){public void accept(String[] nameAndLine){}};
  /** Hands the line to the voice pack, if one is listening: in the portrait's look, pitched by core tier. */
- static void voice(ShipAPI ship,AiPersonality.Person p,String voice,String trigger,String line){
+ static void voice(ShipAPI ship,AiPersonality.Person p,String voice,String trigger,String line){voice(ship,p,voice,trigger,line,null,null);}
+ static void voice(ShipAPI ship,AiPersonality.Person p,String voice,String trigger,String line,String eventOverride,ShipAPI wreck){
   try{
    String who=p.name+" on "+(ship==null?"?":ship.getName())+" ("+trigger+")";
    if(!legendaryhulls.VoiceApi.listening()){legendaryhulls.VoiceApi.debug("AI line shown but not voiced: "+who+": the voice pack is not listening (not installed, or its playback failed to start).");return;}
-   String look=lookFor(p.portrait),id=voiceId(look,voice,line),event=EVENT_OF.get(trigger);
+   String look=lookFor(p.portrait),id=voiceId(look,voice,line),event=eventOverride!=null?eventOverride:EVENT_OF.get(trigger);
    if(id==null){legendaryhulls.VoiceApi.debug("AI line shown but not voiced: "+who+": no voice-pack id for the line \""+line+"\" (voice "+voice+", look "+look+").");return;}
    if(event==null){legendaryhulls.VoiceApi.debug("AI line shown but not voiced: "+who+": trigger has no voice event.");return;}
    legendaryhulls.VoiceApi.debug("AI line sent to the voice pack: "+who+" -> "+id);
-   legendaryhulls.VoiceApi.aiChatter(ship,id,event,line,pitchFor(p.coreType));
+   legendaryhulls.VoiceApi.aiChatter(ship,id,event,line,pitchFor(p.coreType),wreck==null||legendaryhulls.VoiceApi.claimWreck(wreck,id));
   }catch(Throwable failure){try{legendaryhulls.VoiceApi.debug("AI line shown but not voiced: "+failure);}catch(Throwable ignored){}}
  }
  static void show(ShipAPI ship,AiPersonality.Person p,String line){

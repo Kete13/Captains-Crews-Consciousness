@@ -183,6 +183,10 @@ public class AiChatterTests extends AiPersonalityTests {
    AiPersonality.Person p=make("gamma_core","Echo",gp(3),"reckless");
    AiChatter.voice(null,p,"reckless","engage",first);
    ok(heard.size()==1&&heard.get(0).id.equals("ai_"+AiChatter.lookFor(p.portrait)+".reckless.engage.0")&&legendaryhulls.VoiceApi.CHATTER.equals(heard.get(0).kind)&&"deploy".equals(heard.get(0).event)&&heard.get(0).pitch==AiChatter.pitchFor("gamma_core")&&heard.get(0).captain==-1,"the voice pack hears the line, its look, event and pitch");
+   String hurtLine=AiChatter.voices.get("reckless").get("damage").get(0);heard.clear();
+   AiChatter.voice(null,p,"reckless","damage",hurtLine);AiChatter.voice(null,p,"reckless","damage",hurtLine,"low",null);
+   ok(heard.size()==2&&"hurt".equals(heard.get(0).event)&&"low".equals(heard.get(1).event)&&heard.get(1).primary,"half hull is damaged, quarter hull is badly damaged, for the status layer");
+   heard.clear();AiChatter.voice(null,p,"reckless","engage",first);
    AiChatter.voice(null,p,"reckless","engage","Not a real line.");ok(heard.size()==1,"a line with no id is not sent");
   }finally{legendaryhulls.VoiceApi.unregister(ear);}
  }
