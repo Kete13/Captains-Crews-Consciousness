@@ -97,6 +97,21 @@ public class VoiceChannelTests {
          qc.onDrop(new VoiceChannel.Drop(){public void dropped(String sound,String event,String reason){qw.add(reason);}});
          for(int i=0;i<VoiceChannel.QUEUE_MAX+2;i++)qc.request("d"+i,"deploy",0);
          check(qw.size()==2&&qw.get(0).contains("queue full"),"queue-full drops are reported: "+qw);}
+        // Death lines: cut off the speaker and the waiting queue, but never each other.
+        {Rig dr=new Rig();VoiceChannel c=new VoiceChannel(dr,dr.lengths,new Random(5));
+         dr.lengths.put("talk",8f);dr.lengths.put("d1",3f);dr.lengths.put("d2",3f);dr.lengths.put("d3",3f);
+         dr.at(0);c.request("talk","kill",0);c.request("q1","deploy",0);
+         dr.at(2);c.request("d1","death",2);
+         check(dr.played.get(0).stopped&&dr.ids().equals(Arrays.asList("talk","d1")),"a death line cuts off the clip that is speaking");
+         dr.at(3);c.advance(3);check(dr.ids().size()==2&&c.waiting()==0,"and clears the waiting deployment line");
+         dr.at(2.5f);c.request("d2","death",2.5f);c.request("d3","death",2.5f);
+         check(!dr.played.get(1).stopped&&dr.ids().size()==2&&c.waiting()==2,"a second death line waits instead of cutting the first");
+         dr.at(4.1f);c.advance(4.1f);check(dr.ids().equals(Arrays.asList("talk","d1","d2")),"it speaks when the first is nearly done");
+         dr.at(7.2f);c.advance(7.2f);check(dr.ids().size()==4&&c.waiting()==0,"and the next follows");
+         c.request("k","kill",7.2f);check(dr.ids().size()==4,"ordinary lines wait while death lines speak");
+         Rig er=new Rig();VoiceChannel ec=new VoiceChannel(er,er.lengths,new Random(5));
+         er.lengths.put("tail",2f);er.at(0);ec.request("tail","kill",0);er.at(1.5f);ec.request("d","death",1.5f);
+         check(!er.played.get(0).stopped,"a clip within a second of ending is let finish");}
         // clear
         u.clear();check(r4.played.get(1).stopped,"clear stops");
         System.out.println("VoiceChannelTests passed");

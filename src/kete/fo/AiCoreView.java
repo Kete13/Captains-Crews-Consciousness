@@ -38,6 +38,15 @@ final class AiCoreView implements CustomUIPanelPlugin {
 
     private void queue(String action) { if (!disposed) pending = action; }
 
+    /** " (Destroyer)" for the ship an active personality serves on, or nothing when that ship cannot be found. */
+    private static String shipClass(AiPersonality.Person p) {
+        try {
+            FleetMemberAPI at = p == null ? null : Plugin.member(p.shipId);
+            String c = at == null ? "" : HullAffinity.classNames(at);
+            return c.isEmpty() ? "" : " (" + c + ")";
+        } catch (RuntimeException e) { return ""; }
+    }
+
     private void button(TooltipMakerAPI t, String label, String action, float width, boolean enabled) {
         t.addSpacer(3);
         new RefitClickButton(t, label, action, width, enabled, this::queue);
@@ -127,8 +136,9 @@ final class AiCoreView implements CustomUIPanelPlugin {
                 String quirks = AiChatter.traitNames(AiPersonality.traitsOf(r.person));
                 if (!quirks.isEmpty()) lines.add(quirks);
                 String label; boolean enabled;
-                if ("here".equals(r.state)) { label = "In command"; enabled = false; }
-                else if ("elsewhere".equals(r.state)) { label = "On " + (r.shipName == null ? "another ship" : r.shipName); enabled = false; }
+                if ("here".equals(r.state)) { label = "In command"; enabled = false; String c = HullAffinity.classNames(member); lines.add("Serving on this ship" + (c.isEmpty() ? "" : " (" + c + ")")); }
+                else if ("elsewhere".equals(r.state)) { label = "On " + (r.shipName == null ? "another ship" : r.shipName);
+                    lines.add("Serving on " + (r.shipName == null ? "another ship" : r.shipName) + shipClass(r.person)); enabled = false; }
                 else { label = selected.equals(installed) ? "Take command" : AiCores.count(selected) > 0 ? "Install with this personality" : "No core in cargo"; enabled = selected.equals(installed) || AiCores.count(selected) > 0; }
                 card(right, r.person.portrait, 72, rightCard, "here".equals(r.state) ? GOLD : "elsewhere".equals(r.state) ? GREY : TEAL,
                         r.person.name, lines, label, "install:" + selected + ":" + r.person.id, enabled);
