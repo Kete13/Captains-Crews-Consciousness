@@ -9,9 +9,9 @@
 - New: AI personalities speak in combat from a line set for their temperament, with their own quirk lines. Each also has last words when their ship is destroyed. Switch it on with the "AI personality chatter" setting in LunaLib (off by default).
 - New: optional voice acting through the separate CCC Voice Pack mod. CCC announces each spoken line and plays the pack's recordings for your side only, with "Play captain voices" and "Voice volume" settings in LunaLib. Captains do not talk over each other: deployment and victory lines queue, and overloaded, damaged, badly damaged and death lines are on their own layer that always plays. For one speaker the priority is overloaded, then damaged, then badly damaged, then dead, and a higher line cuts off that speaker's other lines. Those four events are always the captain's own line and never a group radio call. Only one speaker, a captain or an AI personality, is voiced for each wreck. Nothing changes without the pack installed.
 - Fixed: voice lines never played in a battle where only AI personalities were on your side.
-- Captains who join you now bring their minimum crew, and rescue freighters were removed from enemy fleets in hostile missions.
+- Captains who join you now bring their minimum crew, and rescue freighters no longer turn up in enemy fleets.
 - Fleet Command: fleet bases can use abandoned stations such as derelict terraforming platforms. Traders skip fuel stock runs the trip would use up, and buy fuel capacity when small tanks stop them stocking the base.
-- Hero upgrades accept any version of the donor hull. Fixed a crash when handing over an upgrade for the newer groups' captains.
+- Hero upgrades accept any version of the donor hull. Fixed a crash when looking up the upgrade hull of the newer groups' captains.
 - Ilyra Sable is now female; existing saves are corrected when loaded.
 - Debug mode now logs why a voice line was not played, why a recruitment roll at the bar came out as it did, and why an AI line was shown but not voiced.
 
