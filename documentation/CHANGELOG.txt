@@ -1,3 +1,16 @@
+0.84.0 - Three new captain groups, AI personality overhaul, voice playback
+- New: three captain groups with ten new captains, taking the roster to 63. The Quiet Hours (Anouk Bisset, Oswald Nkrumah, Leonie Sokolov), The Unclaimed (Bridget Penrose, Felix Dumas, Dr Priya Deshmukh, Oksana Belov) and The Last Word (Beatrice Havelock, Rafael Montoya, Edith Farrow).
+- Groups: founding and joining conversations, and a team paintjob set that unlocks when a group forms (it also unlocks every member's own starting and upgrade paintjobs).
+- AI personalities: a much larger pool, with 488 portraits across the core types (at least five per temperament in each) and a look (female, male, robotic, animalistic or other) for every portrait. Remnant paintjobs are now earned through AI personalities: five finishes on eight hulls, plus matching Flare and Lux fighters.
+- AI personalities now prefer a ship class (frigate, destroyer, cruiser, capital, carrier or phase). After enough service on a ship of that class with every subroutine slot filled, the personality is attuned and gets that class's bonus on any ship of the class.
+- New AI core window: a button on the Fleet screen (top right of the ship tile) and next to the Command Crew box on the Refit screen opens a window with picture cards for the cores in cargo and the personalities of the chosen core. Install, swap or remove a personality or core from there.
+- Combat chatter: every captain now has 27 takes across the eight combat events, repeats are avoided, critical-hull warnings take priority, and dozens of lines were reworded. Captains whose ship is destroyed say a last, cut-off line.
+- New: AI personalities speak in combat from a line set for their temperament, with their own quirk lines. Each also has last words when their ship is destroyed.
+- New: optional voice acting through the separate CCC Voice Pack mod. CCC announces each spoken line and plays the pack's recordings for your side only, with "Play captain voices" and "Voice volume" settings in LunaLib. Captains do not talk over each other: deployment and victory lines queue, and overloaded, damaged, badly damaged and death lines are on their own layer that always plays.
+- Captains who join you now bring their minimum crew.
+- Fleet Command: fleet bases can use abandoned stations such as derelict terraforming platforms. Traders skip fuel stock runs the trip would use up, and buy fuel capacity when small tanks stop them stocking the base.
+- Hero upgrades accept any version of the donor hull.
+
 0.83.0 - Recruitment Intel entries, mission marker artwork, tab rename
 - New: every captain recruitment mission now has its own "Recruitment - <captain>" Intel entry, listed on the Intel map and under Fleet management. It shows progress, what to do next, the opposition fleet and its ships, and a Show on map button that points at the next stage or meeting point. The entry ends itself when the captain is recruited.
 - New mission marker artwork: six site sprites (rendezvous beacon, survey probe, listening post, supply depot, cargo cache, rescue wreck), drawn in the sector at twice the previous size, with brighter icons on the map. Each objective uses the sprite that fits its mission.

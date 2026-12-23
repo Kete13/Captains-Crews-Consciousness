@@ -2,7 +2,7 @@
 
 **CCC** is a Starsector mod by **Kete**, adding notable captains and their unique ships, specialist Command Crew, AI personalities and autonomous fleets.
 
-This guide was checked on **17 December 2026** against current `main` (mod metadata **0.83.0**, Starsector **0.98.5a-RC8**), including the expanded AI personalities, Remnant liveries and recent fleet fixes. Your packaged release may predate that work even if its version label matches. Saved LunaLib settings take precedence over defaults.
+This guide was checked on **17 December 2026** against current `main` (mod metadata **0.84.0**, Starsector **0.98.5a-RC8**), including the expanded AI personalities, Remnant liveries and recent fleet fixes. Your packaged release may predate that work even if its version label matches. Saved LunaLib settings take precedence over defaults.
 
 **Updated:** [Recent changes](Recent-Changes) · [206 base-game AI personalities](AI-Personality-Gallery) · [Remnant liveries](AI-Liveries) · [Trader stocking](Fleet-Command#trader-stocking-and-fuel-capacity)
 

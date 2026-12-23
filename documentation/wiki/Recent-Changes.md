@@ -1,6 +1,6 @@
 # Recent changes
 
-Checked **17 December 2026** against main at [ea1486c](https://github.com/Kete13/Captains-Crews-Consciousness/commit/ea1486c6a56fcb519d54b415de707dad411fd0e5). Mod metadata is **0.83.0**; the current branch includes later merged content which an earlier packaged 0.83.0 download may not contain.
+Checked **17 December 2026** against main at [ea1486c](https://github.com/Kete13/Captains-Crews-Consciousness/commit/ea1486c6a56fcb519d54b415de707dad411fd0e5). Mod metadata is **0.84.0**, which includes everything on this page. This page was last fully checked on 17 December; the 0.84.0 additions (voice playback, the AI core window, ship-class attunement and AI last words) are summarised in the changelog and are not yet written up in the wiki pages.
 
 ## Updates since 14 December
 
