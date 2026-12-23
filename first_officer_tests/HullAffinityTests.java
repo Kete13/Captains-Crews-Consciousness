@@ -45,6 +45,7 @@ public class HullAffinityTests {
         check(HullAffinity.ShipClass.CRUISER.matches(phaseCruiser) && HullAffinity.ShipClass.PHASE.matches(phaseCruiser), "phase cruiser is two classes");
         check(HullAffinity.ShipClass.CAPITAL.matches(carrierCapital) && HullAffinity.ShipClass.CARRIER.matches(carrierCapital), "carrier capital is two classes");
         check(!HullAffinity.ShipClass.CAPITAL.matches(null), "no ship");
+        check(HullAffinity.classNames(phaseCruiser).equals("Cruiser, Phase ship") && HullAffinity.classNames(carrierCapital).equals("Capital ship, Carrier") && HullAffinity.classNames(frigate).equals("Frigate") && HullAffinity.classNames(null).isEmpty(), "class names for the AI ship list");
 
         // Attunement time: fixed per personality, inside the range, and the order of the limits does not matter.
         Set<Integer> seen = new HashSet<>();

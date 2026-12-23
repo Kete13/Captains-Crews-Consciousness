@@ -85,6 +85,13 @@ final class HullAffinity {
             throw new IllegalStateException("Duplicate affinity " + portrait);
     }
 
+    /** The ship classes a ship belongs to, such as "Destroyer, Carrier" (its size, plus carrier or phase), or "" for none. */
+    static String classNames(FleetMemberAPI m) {
+        StringBuilder out = new StringBuilder();
+        for (ShipClass c : ShipClass.values()) if (c.matches(m)) { if (out.length() > 0) out.append(", "); out.append(c.title); }
+        return out.toString();
+    }
+
     static Pref pref(AiPersonality.Person p) { return p == null ? null : BY_PORTRAIT.get(p.portrait); }
 
     static void describeChoices(List<AiPersonality.Candidate> choices) {

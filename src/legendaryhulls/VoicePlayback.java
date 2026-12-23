@@ -89,6 +89,6 @@ public final class VoicePlayback implements VoiceApi.Listener {
    return;
   }
   if(volume()<=0f||Global.getCombatEngine()==null){debug("Voice line not played: "+sound+": voice volume is 0 or no battle is running.");return;}
-  channel().request(sound,line.event,now(),line.pitch);
+  channel().request(sound,line.event,now(),line.pitch,line.ship);
  }
 }

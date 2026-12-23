@@ -49,9 +49,15 @@ public final class VoiceApi {
  }
  /** An AI personality's chatter line. {@code event} is one of {@link #EVENTS}, for the speaking channel. */
  public static void aiChatter(ShipAPI ship,String id,String event,String text,float pitch){
-  if(id==null||event==null)return;
-  fire(new Line(id,CHATTER,-1,event,-1,text,ship,true,pitch));
+  aiChatter(ship,id,event,text,pitch,true);
  }
+ /** As above; {@code primary} false when another speaker is voiced for the same wreck (see {@link #claimWreck}). */
+ public static void aiChatter(ShipAPI ship,String id,String event,String text,float pitch,boolean primary){
+  if(id==null||event==null)return;
+  fire(new Line(id,CHATTER,-1,event,-1,text,ship,primary,pitch));
+ }
+ /** True if this line should be voiced for {@code wreck}: it has a recording and no other captain or AI personality has claimed the wreck. The same claim the named captains use. */
+ public static boolean claimWreck(Object wreck,String lineId){return WreckClaims.claim(wreck,VoicePlayback.recorded(lineId));}
  static void radioReply(ShipAPI ship,int captain,String text){
   if(captain<0||captain>=CaptainRoster.NAMES.length)return;
   fire(new Line(null,RADIO_REPLY,captain,"radio",-1,text,ship));

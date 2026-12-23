@@ -45,12 +45,10 @@ public class VoiceChannelTests {
         // With a second left the next line may overlap.
         r.at(2.0f);ch.request("b","hurt",2.0f);
         check(r.ids().equals(Arrays.asList("a","b")),"overlaps in the last second");
-        // Low hull ignores the rules: it plays at once, over the clip, without cutting it off, and louder.
+        // Badly damaged is a status line: it plays at once, over the clip, without cutting it off (another speaker), and louder.
         r.at(2.1f);ch.request("c","low",2.1f);
         check(r.ids().equals(Arrays.asList("a","b","c"))&&!r.played.get(1).stopped,"low plays over without cutting off");
         check(r.loud.equals(Arrays.asList(false,false,true)),"only low is loud");
-        r.at(2.2f);ch.request("e","kill",2.2f);
-        check(r.ids().size()==3,"later lines wait for the low-hull clip");
         r.at(3f);ch.request("lo2","low",3f);
         check(r.ids().size()==4,"low plays even while another low is playing");
         // Deployment: lines gather briefly, then speak one at a time in random order; extras beyond the limit are dropped.
@@ -97,6 +95,36 @@ public class VoiceChannelTests {
          qc.onDrop(new VoiceChannel.Drop(){public void dropped(String sound,String event,String reason){qw.add(reason);}});
          for(int i=0;i<VoiceChannel.QUEUE_MAX+2;i++)qc.request("d"+i,"deploy",0);
          check(qw.size()==2&&qw.get(0).contains("queue full"),"queue-full drops are reported: "+qw);}
+        // Status layer: overloaded < damaged < badly damaged < dead. Always plays; ranked only against the same speaker.
+        {Rig sr=new Rig();VoiceChannel c=new VoiceChannel(sr,sr.lengths,new Random(5));Object a1=new Object(),b1=new Object();
+         for(String id:new String[]{"talk","ov","hu","lo","de","other","ov2"})sr.lengths.put(id,6f);
+         sr.at(0);c.request("talk","kill",0,1f,a1);
+         sr.at(1);c.request("other","bigkill",1,1f,b1);
+         check(sr.ids().equals(Arrays.asList("talk")),"an ordinary line from another speaker is dropped while the channel is busy");
+         c.request("ov","overload",1,1f,b1);
+         check(sr.ids().equals(Arrays.asList("talk","ov"))&&!sr.played.get(0).stopped,"an overload line always plays, and does not touch another speaker");
+         c.request("ov2","overload",1.2f,1f,a1);
+         check(sr.ids().size()==3&&sr.played.get(0).stopped,"an overload line cuts off that speaker's own ordinary line");
+         sr.at(2);c.request("hu","hurt",2,1f,a1);
+         check(sr.ids().size()==4&&sr.played.get(2).stopped,"damaged cuts off overloaded from the same speaker");
+         sr.at(3);c.request("ov","overload",3,1f,a1);
+         check(sr.ids().size()==4,"a lower line is dropped while the same speaker says a higher one");
+         c.request("k","kill",3,1f,a1);check(sr.ids().size()==4,"and so is an ordinary line");
+         sr.at(4);c.request("lo","low",4,1f,a1);
+         check(sr.ids().size()==5&&sr.played.get(3).stopped&&sr.loud.get(4),"badly damaged cuts off damaged, and is louder");
+         sr.at(5);c.request("de","death",5,1f,a1);
+         check(sr.ids().size()==6&&sr.played.get(4).stopped&&!sr.played.get(5).stopped,"death cuts off badly damaged");
+         sr.at(5.5f);c.request("lo","low",5.5f,1f,a1);check(sr.ids().size()==6,"nothing cuts off a death line");
+         check(!sr.played.get(1).stopped,"the other speaker's overload line was never cut");
+         sr.at(20);c.request("k2","kill",20,1f,a1);check(sr.ids().size()==7,"the speaker can talk again once the death clip is done");
+         // A speaker's ordinary clip cut by a status line frees the channel for the next ordinary line.
+         Rig fr=new Rig();VoiceChannel f=new VoiceChannel(fr,fr.lengths,new Random(1));Object x=new Object(),y=new Object();
+         fr.lengths.put("t",8f);fr.lengths.put("n",2f);fr.lengths.put("h",2f);
+         fr.at(0);f.request("t","kill",0,1f,x);f.request("h","hurt",1,1f,x);fr.at(1);f.request("n","kill",1,1f,y);
+         check(fr.ids().equals(Arrays.asList("t","h","n")),"a status line frees the channel when it cuts the speaker's ordinary line");
+         // Without a speaker, status lines still always play.
+         Rig nr=new Rig();VoiceChannel n=new VoiceChannel(nr,nr.lengths);nr.at(0);n.request("a","kill",0);n.request("d","death",0);n.request("o","overload",0);
+         check(nr.ids().equals(Arrays.asList("a","d","o")),"status lines play with no speaker given");}
         // clear
         u.clear();check(r4.played.get(1).stopped,"clear stops");
         System.out.println("VoiceChannelTests passed");

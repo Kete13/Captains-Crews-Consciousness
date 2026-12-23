@@ -779,12 +779,13 @@ public class CaptainChatter implements AdvanceableListener {
  }
  private final int[] previous = new int[9]; // one-based, zero means no take yet
  /** True when no other living captain on this ship's side is nearer the wreck (ties go to the lower roster index). */
+ /** Damaged, badly damaged, overloaded and death lines: always the captain's own recorded line (never a group radio call, which would be a second thing said at once), and never held back by the gap between lines. */
+ static boolean status(int event){return event==HURT||event==LOW||event==OVERLOAD||event==DEATH;}
  private boolean say(int event,float cooldown){return say(event,cooldown,null);}
  /** {@code wreck}: the ship this line reacts to, so only one captain is voiced for it: the first with a recording for its line. */
  private boolean say(int event,float cooldown,ShipAPI wreck){
-  if(clock-last[event]<cooldown || (event!=LOW && event!=DEATH && clock-lastAny<4f))return false;
-  // Death lines are each captain's own, never a group radio call.
-  String line=event==DEATH?null:GroupRadio.call(ship,who,event);int voiced=-1;
+  if(clock-last[event]<cooldown || (!status(event) && clock-lastAny<4f))return false;
+    String line=status(event)?null:GroupRadio.call(ship,who,event);int voiced=-1;
   if(line==null){
    String[] variants=LINES[who][event];
    // Jack and Jill only trade victory boasts when both are present.

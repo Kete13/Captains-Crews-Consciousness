@@ -199,7 +199,7 @@ public class CrewBoard extends BaseIntelPlugin {
    float textX=FACE_LIST+14;
    TooltipMakerAPI txt=row.createUIElement(leftW-textX-90,rowH-8,false);txt.setParaFontVictor14();
    OfficerRow.text(txt,pers!=null?pers.name:core?(AiPersonality.named(m)?m.getCaptain().getNameString():"Unbound "+AiSub.coreName(m.getCaptain().getAICoreId())):"No core",0);
-   OfficerRow.text(txt,m.getShipName()+" - "+m.getHullSpec().getHullNameWithDashClass(),1);
+   OfficerRow.text(txt,m.getShipName()+" - "+m.getHullSpec().getHullNameWithDashClass()+(HullAffinity.classNames(m).isEmpty()?"":" ("+HullAffinity.classNames(m)+")"),1);
    int wait=AiPersonality.daysLeft(m);
    OfficerRow.text(txt,pers!=null?(pers.temperament==null?"":pers.temperament):wait>0?"Personality in "+wait+" d":wait==0?"Personality ready":AiPersonality.named(m)?"Named character":"",1);
    row.addUIElement(txt).inTL(textX,4);
