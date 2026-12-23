@@ -29,7 +29,7 @@ See [Troubleshooting](Troubleshooting) for missing Intel entries and load errors
 
 ## Version and current main
 
-The repository metadata is **0.83.0**, while `main` also includes later merged work including the expanded AI personality pools and personality-linked Remnant liveries. A release zip with the same metadata can predate those commits. Use [Recent changes](Recent-Changes) to see what this wiki includes, and check the maintainer's packaged release rather than assuming every source-branch feature is already in your installation.
+The repository metadata is **0.84.0**, which includes the expanded AI personality pools, personality-linked Remnant liveries, the new groups and the voice playback hook. A zip with an older version label will not contain them, and `main` can be ahead of the latest zip. Use [Recent changes](Recent-Changes) to see what this wiki includes, and check the maintainer's packaged release rather than assuming every source-branch feature is already in your installation.
 
 Eight captains moved from cautious/timid to steady, and already-saved copies are migrated once. Aurelian also settles to steady after his first upgrade. Replacing CCC updates the artwork and mission-marker presentation without changing the identity of your recruited captains. Sol Renn's saved display name is an exception: existing recruited copies may retain his old title.
 

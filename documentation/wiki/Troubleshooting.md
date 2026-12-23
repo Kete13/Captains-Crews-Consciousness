@@ -6,7 +6,7 @@
 | Startup or load error | Confirm Starsector version and LunaLib; retain the relevant `starsector.log` error and stack trace |
 | No Command Crew page | Look under **Intel → Fleet management**; load the campaign with the current packaged mod enabled |
 | No crew candidate | Check market bars, cooldown and revisit settings; recruitment is probabilistic |
-| Cannot see a newly documented group | Check the actual build/commit; current main has merged group content beyond earlier 0.83.0 packages |
+| Cannot see a newly documented group | Check the actual build/commit; groups arrived in 0.84.0; earlier packages do not contain them |
 | No notable captain offer | Check mission frequency and notable captain limit; not every registered identity has its own bar commission |
 | Cannot assign a specialist | Check department duplication, ship capacity and carrier/phase role compatibility |
 | Familiarity seems unchanged | Check active service with that captain and completed tier threshold; default gains occur every 50 eligible days |

@@ -1,4 +1,4 @@
-CAPTAINS, CREWS & CONSCIOUSNESS 0.83.0
+CAPTAINS, CREWS & CONSCIOUSNESS 0.84.0
 Mod id: legendary_hero_hulls · Author: Kete · Target: Starsector 0.98.5a-RC8
 
 Notable captains with unique ships and missions; junior captains and command crews
