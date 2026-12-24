@@ -376,6 +376,17 @@ public final class AiPersonality {
     continue;
    }
    int where=storage.apply(p.shipId);
+   if(where==AiSub.IN_STORAGE&&!FleetCommand.holds(p.shipId)){
+    // Left in a market's storage: the ship is out of your fleet, so its personality comes back to the roster, free for another core. (A ship away with a Fleet Command fleet is not in storage and keeps it.)
+    if(!settled)continue;
+    FleetMemberAPI parked=AiSub.stored(p.shipId);PersonAPI core=parked==null?null:parked.getCaptain();
+    String where2=p.shipName==null?"its ship":p.shipName;
+    release(p,core,"Released when "+where2+" went into storage.");
+    Watch w=core==null?null:watch(core.getId());if(w!=null)s.watches.remove(w);
+    AiSub.tell("AI Personality: "+p.name+" was released when "+where2+" went into storage and is back on the roster.");
+    if(parked!=null)Plugin.Sync.signatures.remove(parked.getId());
+    continue;
+   }
    if(where==AiSub.NOT_FOUND){
     if(!settled)continue;
     if(++p.missing<MISSING_LIMIT)continue;

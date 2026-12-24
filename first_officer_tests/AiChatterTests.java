@@ -167,7 +167,7 @@ public class AiChatterTests extends AiPersonalityTests {
   ok(edgeInEdge||said.stream().noneMatch(l->l[0].equals("Edge")),"a reckless personality speaks from the reckless set");
   // The hook.
   String hero=read("src/legendaryhulls/HeroPlugin.java");ok(hero.contains("kete.fo.AiChatter.ensure();return kete.fo.AiVariety.pickShipAI")&&hero.contains("kete.fo.AiChatter.load()"),"loaded at start-up and started when ships are created");
-  String luna=read("data/config/LunaSettings.csv");ok(luna.contains("kete_aipc_mode,AI personality chatter,Int,0,"),"the setting exists and defaults to off");
+  String luna=read("data/config/LunaSettings.csv");ok(luna.contains("kete_aipc_mode,AI personality chatter,Int,2,"),"the setting exists and defaults to normal");
   Global.setCombatEngine(null);
  }
 

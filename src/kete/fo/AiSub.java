@@ -144,6 +144,17 @@ public class AiSub {
  /** Storage probe results. Uncertainty must never destroy anything. */
  public static final int IN_STORAGE=0,NOT_FOUND=2,UNKNOWN=3;
  /** Replaceable in tests. Looks for the ship in any storage; what is installed on it is irrelevant, sets are preserved. */
+ /** The ship with this id as it sits in a market's storage, or null (also null when it is not stored, or away in a Fleet Command fleet). */
+ public static FleetMemberAPI stored(String shipId){
+  try{
+   if(shipId==null||Global.getSector()==null||Global.getSector().getEconomy()==null)return null;
+   for(MarketAPI market:Global.getSector().getEconomy().getMarketsCopy()){
+    SubmarketAPI sub=market.getSubmarket(Submarkets.SUBMARKET_STORAGE);if(sub==null||sub.getCargo()==null||sub.getCargo().getMothballedShips()==null)continue;
+    for(FleetMemberAPI m:sub.getCargo().getMothballedShips().getMembersListCopy())if(shipId.equals(m.getId()))return m;
+   }
+  }catch(Throwable t){}
+  return null;
+ }
  public static java.util.function.Function<Record,Integer> storage=new java.util.function.Function<Record,Integer>(){
   public Integer apply(Record r){
    try{
