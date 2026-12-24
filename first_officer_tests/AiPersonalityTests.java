@@ -151,7 +151,9 @@ public class AiPersonalityTests extends AiSubroutineTests {
   fleet.remove(s.api);where.put("lost_ship",AiSub.NOT_FOUND);for(int i=0;i<50;i++)AiPersonality.reconcile(false);ok(p.status.equals(AiPersonality.ACTIVE)&&p.shipId.equals("lost_ship")&&p.missing==0,"50 paused checks with the ship missing change nothing");
   fleet.add(s.api);PersonAPI heldCore=s.captain;s.captain=null;for(int i=0;i<50;i++)AiPersonality.reconcile(false);ok(p.status.equals(AiPersonality.ACTIVE),"a captainless ship while paused keeps its personality active");
   s.captain=heldCore;AiPersonality.reconcile(false);ok(p.status.equals(AiPersonality.ACTIVE),"and it is intact when the core is back");
-  fleet.remove(s.api);where.put("lost_ship",AiSub.IN_STORAGE);for(int i=0;i<10;i++)AiPersonality.reconcile();ok(p.status.equals(AiPersonality.ACTIVE)&&p.shipId.equals("lost_ship"),"a stored ship keeps its personality");
+  fleet.remove(s.api);where.put("lost_ship",AiSub.IN_STORAGE);AiPersonality.reconcile(false);ok(p.status.equals(AiPersonality.ACTIVE),"a ship dragged about the fleet screen keeps its personality while the game is paused");
+  for(int i=0;i<3;i++)AiPersonality.reconcile();ok(p.status.equals(AiPersonality.ROSTER)&&p.shipId==null&&p.history.get(p.history.size()-1).contains("went into storage"),"a ship left in storage releases its personality");
+  p.status=AiPersonality.ACTIVE;p.shipId="lost_ship";p.missing=0;// back as it was, for the checks below
   where.put("lost_ship",AiSub.UNKNOWN);for(int i=0;i<10;i++)AiPersonality.reconcile();ok(p.status.equals(AiPersonality.ACTIVE),"an unknown storage answer never changes anything");
   where.put("lost_ship",AiSub.NOT_FOUND);messages.clear();for(int i=0;i<3;i++)AiPersonality.reconcile();
   ok(p.status.equals(AiPersonality.ROSTER)&&p.shipId==null&&AiPersonality.get(p.id)==p,"after three missing checks the ship is lost and the personality survives on the roster");ok(told("survived the loss"),"player is told");
