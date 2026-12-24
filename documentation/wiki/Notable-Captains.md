@@ -24,7 +24,9 @@ Newly granted captain ships arrive with their **minimum crew complement**. This 
 
 ## Combat chatter
 
-All 63 registered captain identities have expanded combat lines across deployment, kills, damage, overload, allied losses and victory. Repeated triggers avoid immediately repeating the same take; critical-hull warnings take priority over ordinary chatter. Group exchanges still depend on the appropriate companions being present.
+All 63 registered captain identities have 27 takes across deployment, kills, damage, overload, allied losses and victory, plus two cut-off last-word lines each for ship destruction. Retreat does not trigger last words. Repeated triggers avoid immediately repeating the same take; critical-hull warnings take priority. Group exchanges still depend on the appropriate companions being present.
+
+The optional [CCC Voice Pack](Combat-Voices) provides recorded combat speech where a matching clip exists. Ordinary lines share a channel, while urgent status has a separate priority layer. Enemy captains remain text-only.
 
 ## Recovery and later progression
 
@@ -108,7 +110,7 @@ A carrier commander who measures success by the pilots she brings home. Her miss
 
 Steady, curious and resourceful, Lin still asks where to go next after fourteen years of isolation. Field repairs and careful charting have become habits of survival, but they have not extinguished his interest in the unknown.
 
-An expedition navigator presumed dead for fourteen years. He has kept his Apogee alive with salvaged machinery beyond settled space, only to find her escape blocked by reawakened automated defenders.
+An expedition navigator presumed dead for fourteen years. He has kept his Apogee alive with salvaged machinery beyond settled space, only to find his escape blocked by reawakened automated defenders.
 #### Lucien Valcourt
 
 | Captain | Ship 1 |
@@ -126,7 +128,7 @@ The last heir of a dynasty that once ruled three systems, still impeccably court
 
 | Captain | Ship 1 | Ship 2 |
 | --- | --- | --- |
-| <img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/portraits/legendaryhulls/07_nyx_serrano.png" alt="Nyx Serrano" width="96"><br>**Nyx Serrano** | <a href="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/90db7744cac1d686c677465450a90c64d9644413/graphics/ships/legendaryhulls/redesigns/lh_afterimage.png"><img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/90db7744cac1d686c677465450a90c64d9644413/graphics/ships/legendaryhulls/redesigns/lh_afterimage.png" alt="Afterimage" width="134"></a><br>**Afterimage**<br>Medusa | <a href="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/ships/legendaryhulls/upgrades/lh_afterimage_ii.png"><img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/ships/legendaryhulls/upgrades/lh_afterimage_ii.png" alt="Afterimage II" width="135"></a><br>**Afterimage II**<br>Aurora |
+| <img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/portraits/legendaryhulls/07_nyx_serrano.png" alt="Nyx Serrano" width="96"><br>**Nyx Serrano** | <a href="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/5e04a7bb339bd2caf2560c8f04e40c7ff02f8176/graphics/ships/legendaryhulls/redesigns/lh_afterimage.png"><img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/5e04a7bb339bd2caf2560c8f04e40c7ff02f8176/graphics/ships/legendaryhulls/redesigns/lh_afterimage.png" alt="Afterimage" width="134"></a><br>**Afterimage**<br>Medusa | <a href="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/ships/legendaryhulls/upgrades/lh_afterimage_ii.png"><img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/ships/legendaryhulls/upgrades/lh_afterimage_ii.png" alt="Afterimage II" width="135"></a><br>**Afterimage II**<br>Aurora |
 
 **Combat temperament:** aggressive  
 **Signature:** Second Nature — Ship-system cooldown decreases by 10 percent.
@@ -649,7 +651,7 @@ The Eagle captain leading the Crows. His Unhurried Verdict anchors a group whose
 
 | Captain | Ship 1 | Ship 2 |
 | --- | --- | --- |
-| <img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/portraits/legendaryhulls/43_carrion.png" alt="Vesper Kade" width="96"><br>**Vesper Kade** | <a href="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/ships/legendaryhulls/redesigns/lh_carrion.png"><img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/ships/legendaryhulls/redesigns/lh_carrion.png" alt="Carrion" width="52"></a><br>**Carrion**<br>Wolf | <a href="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/ships/legendaryhulls/upgrades/lh_carrion_ii.png"><img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/ships/legendaryhulls/upgrades/lh_carrion_ii.png" alt="Carrion II" width="140"></a><br>**Carrion II**<br>Fury |
+| <img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/portraits/legendaryhulls/43_carrion.png" alt="Vesper Kade" width="96"><br>**Vesper Kade** | <a href="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/ships/legendaryhulls/redesigns/lh_carrion.png"><img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/ships/legendaryhulls/redesigns/lh_carrion.png" alt="Carrion" width="52"></a><br>**Carrion**<br>Wolf | <a href="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/5e04a7bb339bd2caf2560c8f04e40c7ff02f8176/graphics/ships/legendaryhulls/upgrades/lh_carrion_ii.png"><img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/5e04a7bb339bd2caf2560c8f04e40c7ff02f8176/graphics/ships/legendaryhulls/upgrades/lh_carrion_ii.png" alt="Carrion II" width="140"></a><br>**Carrion II**<br>Fury |
 
 **Combat temperament:** aggressive  
 **Signature:** First to Feed — Energy weapon firing flux decreases by 5 percent.
@@ -675,7 +677,7 @@ A Wolf captain whose Quiet Interference supports the group's ability to unsettle
 
 | Captain | Ship 1 | Ship 2 |
 | --- | --- | --- |
-| <img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/portraits/legendaryhulls/45_jackdaw.png" alt="Mira Quill" width="96"><br>**Mira Quill** | <a href="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/ships/legendaryhulls/redesigns/lh_jackdaw.png"><img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/ships/legendaryhulls/redesigns/lh_jackdaw.png" alt="Jackdaw" width="52"></a><br>**Jackdaw**<br>Wolf | <a href="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/ships/legendaryhulls/upgrades/lh_jackdaw_ii.png"><img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/ships/legendaryhulls/upgrades/lh_jackdaw_ii.png" alt="Jackdaw II" width="160"></a><br>**Jackdaw II**<br>Fury |
+| <img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/portraits/legendaryhulls/45_jackdaw.png" alt="Mira Quill" width="96"><br>**Mira Quill** | <a href="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/ships/legendaryhulls/redesigns/lh_jackdaw.png"><img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/ccfd7cf79833f8e0cd41d4b32319fa1fe6e4fdc5/graphics/ships/legendaryhulls/redesigns/lh_jackdaw.png" alt="Jackdaw" width="52"></a><br>**Jackdaw**<br>Wolf | <a href="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/5e04a7bb339bd2caf2560c8f04e40c7ff02f8176/graphics/ships/legendaryhulls/upgrades/lh_jackdaw_ii.png"><img src="https://raw.githubusercontent.com/Kete13/Captains-Crews-Consciousness/5e04a7bb339bd2caf2560c8f04e40c7ff02f8176/graphics/ships/legendaryhulls/upgrades/lh_jackdaw_ii.png" alt="Jackdaw II" width="160"></a><br>**Jackdaw II**<br>Fury |
 
 **Combat temperament:** aggressive  
 **Signature:** Narrow Margins — Turning and turn acceleration increase by 15 percent.

@@ -12,7 +12,7 @@
 | Familiarity seems unchanged | Check active service with that captain and completed tier threshold; default gains occur every 50 eligible days |
 | Cannot find a conversation entry | Captain and crew conversation entries are currently hidden from the mission index |
 | Recruitment card disappeared | Recruitment Intel ends when recruitment is finished; use Officer roster or Fleet & crew for the recruited character |
-| Cannot select an upgrade donor | Bring the exact requested stock hull into the fleet; remove flagship/player/AI-core exclusions |
+| Cannot select an upgrade donor | Bring the requested hull or a recognised family version into the fleet; hero hulls, flagship and player/AI-core assignments are excluded |
 | Refit finished but no collection | Travel physically to the current rendezvous; use its bar or the Intel collection action |
 | AI personality not offered | Check service gate, core eligibility, existing binding and protected named characters |
 | Matrix cannot be claimed | Its portrait may already be on the roster; a refused duplicate remains in cargo |
@@ -42,7 +42,7 @@ Back up the save before reproducing a destructive failure. State whether it occu
 
 | Symptom | Check |
 |---|---|
-| A new personality is missing from the gallery in your game | Verify the actual packaged build; the wiki uses the 17 December main snapshot. Existing saved personalities are retained rather than redrawn |
+| A new personality is missing from the gallery in your game | Verify the actual packaged build; this wiki describes CCC 0.84.0 at the 24 December source snapshot. Existing saved personalities are retained rather than redrawn |
 | A personality’s filename mentions another core | Art has moved between new-draw pools while retaining stable filenames; use the current core pool and temperament, not the filename prefix |
 | Remnant paint is locked | Enable MagicLib’s paintjob system and acquire a qualifying personality into the active or reserve roster in this save. Bare cores, unaccepted offers, matrices still in cargo and enemy sightings do not unlock it |
 | A Beta personality does not automatically use violet | Beta defaults to midnight navy and silver. Violet and indigo is an additional manual choice |
@@ -54,3 +54,21 @@ Back up the save before reproducing a destructive failure. State whether it occu
 | New group upgrade hull causes a captain-lookup crash | Update to a build containing the merged upgrade-hull lookup fix (#230), and retain the first error trace if it persists |
 
 [Remnant livery rules and gallery](AI-Liveries) · [Trader stocking](Fleet-Command#trader-stocking-and-fuel-capacity).
+
+## AI window, attunement and voices
+
+| Symptom | Check |
+|---|---|
+| Cannot find the AI core window on Fleet | Click the small core chip at the top-right of the automated ship's tile, over the ship sprite |
+| Cannot find the AI core window on Refit | Use the core chip beside the Command Crew box near the captain portrait |
+| A personality card cannot take command | It must match the selected core type and be free. Detach it from its other ship first; a different physical core type must be available in cargo |
+| Subroutine service stays at zero on a blank core | Personality development comes first. Let its first offer appear or invoke an existing personality; declining an already-shown offer does not permanently block subroutines |
+| Attunement is not advancing | Match the favourite ship class, finish all three subroutines on that ship, and keep it unmothballed. Check the card's progress hint and configured 30–60-day period |
+| There is no fourth subroutine button | Class attunement is a permanent personality milestone, separate from the three subroutine slots |
+| Attuned ship has no circuitry artwork | Only eight Remnant hulls have themed textures. The class bonus can apply to other matching hulls; manual paint overrides automatic art |
+| Old favourites have changed | Current preferences are ship classes. Earlier favourite-hull progress migrates using the greater old counter |
+| Combat text appears without speech | Enable the optional Voice Pack and voice setting, check volume and recording coverage; ordinary lines may be skipped while the shared channel is busy |
+| AI personality is silent | Check AI chatter mode as well as voice playback. Saved settings can retain Off; an enabled pack still needs the particular recording |
+| A status report interrupts a line | Status has a separate layer; death, critical hull, damage and overload take priority over that same speaker's lower-priority clips |
+
+[Attunement guide](AI-Attunement) · [Combat voice settings and priority](Combat-Voices). For an unexplained audio failure, capture the relevant debug reason from starsector.log, then turn debug off again.

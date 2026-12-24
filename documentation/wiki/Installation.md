@@ -6,7 +6,7 @@
 |---|---|
 | Starsector | 0.98.5a-RC8, as declared in current mod metadata |
 | Required dependency | LunaLib |
-| Optional | MagicLib for manual livery application and unlocks; Convergence for Ilyra Sable's external recruitment |
+| Optional | MagicLib for manual livery application and unlocks; Convergence for Ilyra Sable's external recruitment; CCC Voice Pack for recorded combat speech |
 | CCC | A packaged build containing `mod_info.json`, `jars/HeroHulls.jar`, `data` and `graphics` |
 
 1. Install LunaLib in `Starsector/mods`.
@@ -29,8 +29,10 @@ See [Troubleshooting](Troubleshooting) for missing Intel entries and load errors
 
 ## Version and current main
 
-The repository metadata is **0.84.0**, which includes the expanded AI personality pools, personality-linked Remnant liveries, the new groups and the voice playback hook. A zip with an older version label will not contain them, and `main` can be ahead of the latest zip. Use [Recent changes](Recent-Changes) to see what this wiki includes, and check the maintainer's packaged release rather than assuming every source-branch feature is already in your installation.
+The current published release is [CCC 0.84.0](https://github.com/Kete13/Captains-Crews-Consciousness/releases/tag/0.84.0), targeting **Starsector 0.98.5a-RC8**. It includes the expanded AI pools and Remnant liveries, ship-class attunement, AI core window, voice playback support and the new captain groups. These pages were checked on **24 December 2026** against its merged source at 5e04a7b. Check [Recent changes](Recent-Changes) when comparing an older package.
 
 Eight captains moved from cautious/timid to steady, and already-saved copies are migrated once. Aurelian also settles to steady after his first upgrade. Replacing CCC updates the artwork and mission-marker presentation without changing the identity of your recruited captains. Sol Renn's saved display name is an exception: existing recruited copies may retain his old title.
 
 AI artwork updates include reassigned pools and revised temperament assignments. New personality draws follow the current configuration; existing saved portraits, matrices and roster identities are preserved. Base-game Remnant paint requirements follow core type rather than old portrait filenames. See [AI personalities](AI-Personalities) and [AI liveries](AI-Liveries).
+
+Ilyra Sable is now explicitly female, and existing saved copies are corrected on load. Earlier favourite-hull attunement progress migrates into the current favourite-class system. The optional [CCC Voice Pack](Combat-Voices) is installed and enabled separately; CCC remains usable without recordings.

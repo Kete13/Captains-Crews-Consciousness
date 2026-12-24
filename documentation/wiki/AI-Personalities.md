@@ -2,6 +2,17 @@
 
 Manage automated ships under **Command Crew → AI personalities**. An AI personality has a name, portrait, core type, temperament and history. It is separate from the physical AI core.
 
+## AI core window on Fleet and Refit
+
+You can fit a core and choose a personality without opening Intel:
+
+- **Fleet screen:** click the small core chip at the **top-right of the ship tile**, over the ship sprite.
+- **Refit screen:** click the core chip beside the Command Crew box near the captain portrait of an automated ship.
+
+The left column shows core types in cargo and the installed core, with cargo counts and personality totals. Selecting a core shows a second column: a blank-core card, then its compatible personalities with temperament, favourite class, quirks and current assignment.
+
+Choose a free personality to take command. Switching core type consumes that core from cargo and returns the previous physical core to cargo. Selecting **Blank core / Remove personality** returns the personality to reserve; **Remove core** returns the physical core to cargo. A personality serving elsewhere must be detached there first. Escape, Close or clicking outside dismisses the window.
+
 ## Developing and invoking
 
 An eligible core develops a personality after **30 days of service** by default. Choose from three directions in the development dialog. If you defer, return to **Develop a personality...** on the ship's AI panel.
@@ -37,6 +48,12 @@ A sample of each temperament from the current pools:
 See the [AI personality gallery](AI-Personality-Gallery) for every base-game personality. Artwork assignments were rebalanced for new draws; existing saved personalities and matrices keep their original portrait identities. Older filename prefixes do not necessarily identify the core that now offers them.
 
 Acquiring an active or reserve personality also unlocks [Remnant liveries](AI-Liveries). For base-game cores the paint follows the **actual core type**, rather than the portrait filename or temperament.
+
+## Favourite class, attunement and voice
+
+Each personality prefers one ship class. After all three subroutines are developed, eligible service on that class builds permanent [class attunement](AI-Attunement). The personality keeps its earned class bonus when transferred; the ship's subroutine set stays behind.
+
+The [personality gallery](AI-Personality-Gallery) now shows favourite class and voice look for each base-game personality. Combat lines follow temperament and quirks; optional [voice recordings](Combat-Voices) use the portrait's look and the core's playback pitch.
 
 ## Neural Network Matrices
 

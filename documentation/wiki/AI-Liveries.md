@@ -21,9 +21,13 @@ Unlocking a finish makes it available across all eight supported hulls in that c
 
 Supported modded personalities currently use a portrait-theme fallback. Unlisted portraits grant no theme; that fallback is separate from the base-game core mapping above.
 
+## Attunement finishes
+
+An attuned personality on a matching class can replace its ordinary core-colour appearance with a themed circuitry-and-cabling finish on the eight painted hulls. See [Class attunement and its 48-image gallery](AI-Attunement). Manual MagicLib paint still takes priority; it does not remove the earned class bonus.
+
 ## Automatic combat paint
 
-A supported hull commanded by an AI personality receives its core’s finish on deployment. This is a combat presentation change; it does not rewrite the campaign variant. Enemy AI personalities can also display an automatic finish, but seeing them does not unlock it for you.
+A supported hull commanded by an AI personality receives its core’s finish on deployment, unless matching class attunement supplies its themed finish. This is a combat presentation change; it does not rewrite the campaign variant. Enemy AI personalities can also display an automatic finish, but seeing them does not unlock it for you.
 
 A manually selected MagicLib paintjob takes priority. Flare and Lux fighters inherit their carrier’s personality finish, or one of these manually selected finishes on the carrier. An ordinary core without a personality keeps the normal hull appearance.
 
@@ -103,4 +107,4 @@ Click an image to see the native sprite. Large hulls are reduced to fit; small s
 
 [AI personalities](AI-Personalities) · [Personality gallery](AI-Personality-Gallery) · [Troubleshooting](Troubleshooting)
 
-*Checked 17 December 2026 against main at ea1486c. Final aligned artwork is registered; in-game fit and presentation should be checked in your installed build.*
+*Checked 24 December 2026 against CCC 0.84.0 at 5e04a7b. Final aligned artwork is registered; in-game fit and presentation should be checked in your installed build.*

@@ -14,6 +14,8 @@
 - [AI Personalities](AI-Personalities)
 - [AI personality gallery](AI-Personality-Gallery)
 - [AI liveries](AI-Liveries)
+- [AI class attunement](AI-Attunement)
+- [Combat voices](Combat-Voices)
 - [AI Subroutines](AI-Subroutines)
 - [Fleet Command](Fleet-Command)
 - [Settings](Settings)

@@ -4,7 +4,7 @@ Subroutines provide specialist bonuses for AI ships. Select a ship in **Command 
 
 ## Default development schedule
 
-The service gate is **60 days** of eligible service toward each proposal. The panel determines when the active core/personality is eligible to begin development.
+The service gate is **60 days** of eligible service toward each proposal. A new blank core is offered a personality first (normally after 30 days). While it still awaits its first personality offer, subroutine service stays at zero. Once a personality takes command—or that first offer has been shown and declined—the subroutine service counter can advance. The panel determines when the active core/personality is eligible to begin development.
 
 | Slot | Development time | Credit cost | Additional core consumed |
 |---|---|---|---|
@@ -27,3 +27,7 @@ A set belongs to **ship + core type + personality**. Moving a personality leaves
 Core removal or replacement preserves personality-bound sets but makes them inactive. **Losing a ship destroys its subroutine sets**, while its personality can survive.
 
 Legacy unbound sets are adopted automatically, once, when a personality takes command there and has no existing set of its own. Historical Adopt/Keep button instructions no longer describe this flow.
+
+## Fourth milestone: class attunement
+
+Completing all three slots lets a personality begin [class attunement](AI-Attunement) while serving on its favourite class, normally for another 30–60 eligible days. This is a separate permanent personality benefit, not a fourth subroutine slot. Its progress survives moving the personality; the three ship-bound subroutine sets keep the rules above.

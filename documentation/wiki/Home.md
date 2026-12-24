@@ -2,9 +2,9 @@
 
 **CCC** is a Starsector mod by **Kete**, adding notable captains and their unique ships, specialist Command Crew, AI personalities and autonomous fleets.
 
-This guide was checked on **17 December 2026** against current `main` (mod metadata **0.84.0**, Starsector **0.98.5a-RC8**), including the expanded AI personalities, Remnant liveries and recent fleet fixes. Your packaged release may predate that work even if its version label matches. Saved LunaLib settings take precedence over defaults.
+This guide was checked on **24 December 2026** against **CCC 0.84.0** (source 5e04a7b), targeting **Starsector 0.98.5a-RC8**. The [0.84.0 release](https://github.com/Kete13/Captains-Crews-Consciousness/releases/tag/0.84.0) is published. Saved LunaLib settings take precedence over defaults.
 
-**Updated:** [Recent changes](Recent-Changes) · [206 base-game AI personalities](AI-Personality-Gallery) · [Remnant liveries](AI-Liveries) · [Trader stocking](Fleet-Command#trader-stocking-and-fuel-capacity)
+**Updated:** [Recent changes](Recent-Changes) · [AI class attunement](AI-Attunement) · [Combat voices](Combat-Voices) · [AI core window](AI-Personalities#ai-core-window-on-fleet-and-refit)
 
 ## Start here
 
@@ -30,6 +30,8 @@ This guide was checked on **17 December 2026** against current `main` (mod metad
 | [Ship upgrades](Ship-Upgrades) | Donor hulls, service timers and rendezvous |
 | [AI personalities](AI-Personalities) | Development, invocation and Neural Network Matrices |
 | [AI liveries](AI-Liveries) | Personality unlocks, core colours and Remnant ship/fighter gallery |
+| [AI class attunement](AI-Attunement) | Favourite classes, permanent bonuses and 48 themed ship images |
+| [Combat voices](Combat-Voices) | Optional Voice Pack, chatter, priorities and silent-line checks |
 | [AI subroutines](AI-Subroutines) | Development costs, bonuses and binding |
 | [Fleet Command](Fleet-Command) | Explorers, Traders, Privateers and Sale Docks |
 | [Settings](Settings) | Key defaults and where to change them |
